@@ -120,4 +120,4 @@ The `pttrn-toggle` event fires on an item after the user opens or closes it. It 
 
 ## License
 
-CC-BY-4.0. See the repository for attribution.
+MIT. `NOTICE.md` in this package credits the work it builds on.

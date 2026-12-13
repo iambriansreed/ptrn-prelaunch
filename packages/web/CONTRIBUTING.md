@@ -7,7 +7,7 @@
 Copy this list into the pull request and check each box as it is verified.
 
 1. **Read the spec, or write it.** The React component's `spec.ts` is the contract: its behaviors are the tests you will write. If the React component has none yet, write it there first (and register its behaviors in the React suite); the scaffold refuses to run without one.
-2. **Map the props.** Write a table of React prop to attribute, slot or event (the Accordion table in `plans/web-components.md` is the model). Get design and user experience engineering to review it before writing the element.
+2. **Map the props.** Write a table of React prop to attribute, slot or event (for Accordion, `items` became child `pttrn-accordion-item` elements, `singleOpen` became `multiple` and `item.title` became `heading`). Get design and user experience engineering to review it before writing the element.
 3. **Scaffold.** `npm run newc -- <Name>` (the React component name, for example `TabGroup`). It writes the element, its stylesheet, the test, the `src/index.ts` and `package.json` exports, and a docs demo file with a generic wrapper, and registers the name in the docs.
 4. **Build the element and its styles.** Copy the rules from the React component's Sass. Start the stylesheet with `@use '../../styles/reset';`.
 5. **Write the tests.** `describeBehaviors(spec, ...)` in `tests/<name>.spec.ts` with one test per behavior id, mirroring the presets in the React component's example file, plus element-specific cases (events, reflected attributes) and an axe run scoped to the element. `npm run build && npm test`. `npm run lint:specs` in `@ptrn/react` checks that the suite exists and uses the spec.
@@ -31,4 +31,4 @@ Copy this list into the pull request and check each box as it is verified.
 
 ## Known gaps
 
-The full log, with the reasoning, is in `plans/web-components.md`. The ones that will come up again: components whose demo presets contain other pttrn components (their generated usage code shows React markup until those components exist here), and the docs data for each component being registered by hand.
+Two will come up again: components whose demo presets contain other pttrn components (their generated usage code shows React markup until those components exist here), and the docs data for each component being registered by hand.

@@ -1,0 +1,12 @@
+{
+    "version": "0.0.1",
+    "configurations": [
+        {
+            "name": "docs-preview",
+            "runtimeExecutable": "npx",
+            "runtimeArgs": ["vite", "preview", "--host", "127.0.0.1", "--port", "8056", "--strictPort"],
+            "cwd": "docs",
+            "port": 8056
+        }
+    ]
+}

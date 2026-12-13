@@ -166,7 +166,7 @@ What is left of the backlog that takes pttrn to its first public release and bey
 - **Web Components.** Port the rest of the library in the order leaf components, one-state controls, form-associated controls with `ElementInternals`, then compositions. After four components, revisit sharing Sass between React and Web Components.
 - **Model Context Protocol and coding assistants.** Read the Model Context Protocol server's component data from `@ptrn/react` instead of the docs metadata; validate markup and Web Component code against the Custom Elements Manifest; an installable component registry with an agent skill; a hosted version of the server (maintainer: hostname and hosting account).
 - **Automated checks.** Pin GitHub Actions to commit hashes and run `npm audit` (Dependabot already runs weekly).
-- **Process.** Turn `plans/*.md` into architecture decision records with a status, and record the decisions behind this plan as new ones.
+- **Process.** Keep architecture decision records in the repository, each with a status, starting with the decisions behind this plan.
 
 ### Later
 
