@@ -7,30 +7,30 @@ import { describeBehaviors } from './spec';
 
 /** The React example has no presets; these are its usage and the variants its demo shows. */
 const PRESETS = {
-    Default: '<pttrn-link href="https://example.com" label="Example" trailing-icon="external"></pttrn-link>',
-    Subtle: '<pttrn-link href="/a" label="Subtle" variant="subtle" size="small"></pttrn-link>',
+    Default: '<ptrn-link href="https://example.com" label="Example" trailing-icon="external"></ptrn-link>',
+    Subtle: '<ptrn-link href="/a" label="Subtle" variant="subtle" size="small"></ptrn-link>',
     'Subtle inverse': `<div style="background: black; padding: 8px">
-        <pttrn-link href="/a" label="Inverse" variant="subtle-inverse" size="large" trailing-icon="chevron"></pttrn-link>
+        <ptrn-link href="/a" label="Inverse" variant="subtle-inverse" size="large" trailing-icon="chevron"></ptrn-link>
     </div>`,
 };
 
 const link = (page: Page) => page.getByRole('link');
 
-test.describe('pttrn-link', () => {
+test.describe('ptrn-link', () => {
     test('takes its colors from the link tokens', async ({ page }) => {
-        await mount(page, '<pttrn-link href="#fresh-target" label="Example"></pttrn-link>');
+        await mount(page, '<ptrn-link href="#fresh-target" label="Example"></ptrn-link>');
         await expect(link(page)).toHaveCSS('color', await tokenColor(page, '--component-link-color'));
         await link(page).hover();
         await expect(link(page)).toHaveCSS('color', await tokenColor(page, '--component-link-hover-color'));
 
         await page.mouse.move(0, 0);
-        await mount(page, '<pttrn-link href="/a" label="Subtle" variant="subtle"></pttrn-link>');
+        await mount(page, '<ptrn-link href="/a" label="Subtle" variant="subtle"></ptrn-link>');
         await expect(link(page)).toHaveCSS('color', await tokenColor(page, '--theme-body-text-color'));
         await expect(link(page)).toHaveCSS('text-decoration-line', 'none');
     });
 
     test('Enter follows the link', async ({ page }) => {
-        await mount(page, '<pttrn-link href="#done" label="Jump"></pttrn-link>');
+        await mount(page, '<ptrn-link href="#done" label="Jump"></ptrn-link>');
         await page.keyboard.press('Tab');
         await expect(link(page)).toBeFocused();
         await page.keyboard.press('Enter');
@@ -38,7 +38,7 @@ test.describe('pttrn-link', () => {
     });
 
     test('a disabled link is greyed out and ignores the pointer', async ({ page }) => {
-        await mount(page, '<pttrn-link href="/a" label="Off" disabled></pttrn-link>');
+        await mount(page, '<ptrn-link href="/a" label="Off" disabled></ptrn-link>');
         await expect(link(page)).toHaveAttribute('disabled', '');
         await expect(link(page)).toHaveCSS('pointer-events', 'none');
         await expect(link(page)).toHaveCSS('color', await tokenColor(page, '--theme-color-disabled-dark'));
@@ -47,7 +47,7 @@ test.describe('pttrn-link', () => {
 
 describeBehaviors(spec, {
     'renders-link': async ({ page }) => {
-        await mount(page, '<pttrn-link href="/pricing" label="Pricing"></pttrn-link>');
+        await mount(page, '<ptrn-link href="/pricing" label="Pricing"></ptrn-link>');
         await expect(page.getByRole('link', { name: 'Pricing' })).toHaveAttribute('href', '/pricing');
     },
     external: async ({ page }) => {
@@ -58,14 +58,14 @@ describeBehaviors(spec, {
         await expect(page.getByText('(opens in a new tab)')).toHaveCSS('position', 'absolute');
     },
     target: async ({ page }) => {
-        await mount(page, '<pttrn-link href="/a" label="A"></pttrn-link>');
+        await mount(page, '<ptrn-link href="/a" label="A"></ptrn-link>');
         await expect(link(page)).toHaveAttribute('target', '_self');
 
-        await mount(page, '<pttrn-link href="/a" label="A" target="_parent"></pttrn-link>');
+        await mount(page, '<ptrn-link href="/a" label="A" target="_parent"></ptrn-link>');
         await expect(link(page)).toHaveAttribute('target', '_parent');
     },
     'trailing-icon': async ({ page }) => {
-        await mount(page, '<pttrn-link href="/next" label="Next" trailing-icon="chevron"></pttrn-link>');
+        await mount(page, '<ptrn-link href="/next" label="Next" trailing-icon="chevron"></ptrn-link>');
         await expect(link(page)).toHaveAttribute('data-trailing-icon', 'chevron');
         const icon = link(page).locator('[data-link-icon]');
         await expect(icon).toHaveAttribute('aria-hidden', 'true');
@@ -75,7 +75,7 @@ describeBehaviors(spec, {
         await expect(link(page)).toHaveAccessibleName('Next');
     },
     variants: async ({ page }) => {
-        await mount(page, '<pttrn-link href="/a" label="A" size="small" variant="subtle"></pttrn-link>');
+        await mount(page, '<ptrn-link href="/a" label="A" size="small" variant="subtle"></ptrn-link>');
         await expect(link(page)).toHaveAttribute('data-size', 'small');
         await expect(link(page)).toHaveAttribute('data-subtle');
         await expect(link(page)).toHaveCSS('font-size', '14px');
@@ -88,7 +88,7 @@ describeBehaviors(spec, {
     'axe-clean': async ({ page }) => {
         for (const html of Object.values(PRESETS)) {
             await mount(page, html);
-            const results = await new AxeBuilder({ page }).include('pttrn-link').analyze();
+            const results = await new AxeBuilder({ page }).include('ptrn-link').analyze();
             expect(results.violations).toEqual([]);
         }
     },

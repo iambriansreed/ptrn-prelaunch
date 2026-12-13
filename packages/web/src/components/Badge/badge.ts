@@ -13,10 +13,10 @@ import styles from './badge.scss';
  * Assistive technology reads the number alone, so the element the badge is attached to says what it counts in its own
  * label, for example "Messages, 5 unread".
  *
- * @element pttrn-badge
+ * @element ptrn-badge
  * @slot - The element the badge is attached to, such as a button or an avatar. Optional.
  */
-export class PttrnBadge extends LitElement {
+export class PtrnBadge extends LitElement {
     static properties = {
         count: { type: Number },
         size: { type: String },
@@ -66,7 +66,7 @@ export class PttrnBadge extends LitElement {
                     ? html`<sup
                           ?data-attachment=${attached}
                           data-color=${this.color || 'primary'}
-                          data-pttrn="badge"
+                          data-ptrn="badge"
                           data-size=${this.size || 'small'}
                           ?data-surface-border=${this.surfaceBorder}
                           >${count > 99 ? '99+' : count}</sup
@@ -77,10 +77,10 @@ export class PttrnBadge extends LitElement {
     }
 }
 
-define('pttrn-badge', PttrnBadge);
+define('ptrn-badge', PtrnBadge);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-badge': PttrnBadge;
+        'ptrn-badge': PtrnBadge;
     }
 }

@@ -7,7 +7,7 @@ import { attrs, escapeText, flag, iconHtml, slotted } from 'src/wc/demo-html';
 import { WebComponentDemo } from 'src/wc/types';
 
 /** The element as a React component for the demo. A boolean attribute is '' for on and undefined for off. */
-const PttrnButton = 'pttrn-button' as unknown as ComponentType<any>;
+const PtrnButton = 'ptrn-button' as unknown as ComponentType<any>;
 
 type DemoProps = Partial<ButtonProps> & { href?: string };
 
@@ -28,7 +28,7 @@ function ButtonWc({
     width,
 }: DemoProps) {
     return (
-        <PttrnButton
+        <PtrnButton
             aria-label={ariaLabel || undefined}
             destructive={flag(destructive)}
             disabled={flag(disabled)}
@@ -43,7 +43,7 @@ function ButtonWc({
         >
             {slotted(icon)}
             {typeof children === 'string' ? children : null}
-        </PttrnButton>
+        </PtrnButton>
     );
 }
 
@@ -64,26 +64,26 @@ async function buttonToHtml(props: Record<string, unknown>) {
         'aria-label': props['aria-label'],
     });
     const inner = [icons, text].filter(Boolean).join('\n');
-    return `<pttrn-button${attributes}>${inner ? `\n${inner}\n` : ''}</pttrn-button>`;
+    return `<ptrn-button${attributes}>${inner ? `\n${inner}\n` : ''}</ptrn-button>`;
 }
 
 const ADD = addIcon.trim().replace('<svg', '<svg slot="icon"');
 
-const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/pttrn-web.min.js"></script>
+const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
 <div style="display: flex; flex-wrap: wrap; gap: var(--usa-spacing-2); align-items: center">
-    <pttrn-button label="Add item">
+    <ptrn-button label="Add item">
         ${ADD}
-    </pttrn-button>
-    <pttrn-button label="Cancel" variant="secondary"></pttrn-button>
-    <pttrn-button label="Delete" variant="tertiary" destructive></pttrn-button>
-    <pttrn-button label="Add" icon-only>
+    </ptrn-button>
+    <ptrn-button label="Cancel" variant="secondary"></ptrn-button>
+    <ptrn-button label="Delete" variant="tertiary" destructive></ptrn-button>
+    <ptrn-button label="Add" icon-only>
         ${ADD}
-    </pttrn-button>
+    </ptrn-button>
 </div>`;
 
 export const buttonWc: WebComponentDemo = {
-    tag: 'pttrn-button',
+    tag: 'ptrn-button',
     usage: USAGE,
     usageDescription:
         'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. Put an icon in the `icon` slot (the raw `.svg` files of `@ptrn/icons` work as they are) and listen for the native `click` event.',

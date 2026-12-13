@@ -162,7 +162,7 @@ export function Avatar({
             aria-labelledby={initialsInName ? undefined : tooltipId}
             aria-roledescription="person"
             data-color={color}
-            data-pttrn="avatar"
+            data-ptrn="avatar"
             data-size={size}
             onClickCapture={disabled ? undefined : onClick}
             role={interactive ? 'button' : 'img'}

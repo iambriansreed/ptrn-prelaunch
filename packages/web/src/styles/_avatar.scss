@@ -1,7 +1,7 @@
-// The avatar circle, shared by pttrn-avatar and the overflow button of pttrn-avatar-group, as React's avatar.scss.
+// The avatar circle, shared by ptrn-avatar and the overflow button of ptrn-avatar-group, as React's avatar.scss.
 @use 'color-variants';
 
-[data-pttrn='avatar'] {
+[data-ptrn='avatar'] {
     /*!
     --avatar-border: is set by the parent, such as an avatar group
     --foreground: is set by the color-variants mixin

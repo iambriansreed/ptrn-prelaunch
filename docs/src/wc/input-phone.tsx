@@ -14,7 +14,7 @@ import {
 import { WebComponentDemo } from 'src/wc/types';
 
 /** The element as a React component for the demo. A boolean attribute is '' for on and undefined for off. */
-const PttrnInputPhone = 'pttrn-input-phone' as unknown as ComponentType<any>;
+const PtrnInputPhone = 'ptrn-input-phone' as unknown as ComponentType<any>;
 
 type ChangeDetail = { value: string; countryCode: Parameters<InputPhoneProps['onChange']>[1] };
 
@@ -29,36 +29,36 @@ const inputPhoneAttributes = (props: Partial<InputPhoneProps>): Attributes => ({
 
 /** The React demo state (the props table) rendered as the element; typing updates the state as onChange does. */
 function InputPhoneWc(props: Partial<InputPhoneProps>) {
-    const ref = useElementEvent<CustomEvent<ChangeDetail>>('pttrn-change', (event) =>
+    const ref = useElementEvent<CustomEvent<ChangeDetail>>('ptrn-change', (event) =>
         props.onChange?.(event.detail.value, event.detail.countryCode),
     );
-    return <PttrnInputPhone {...defined(inputPhoneAttributes(props))} ref={ref} />;
+    return <PtrnInputPhone {...defined(inputPhoneAttributes(props))} ref={ref} />;
 }
 
 /** The markup a Web Component user writes for the current demo state. */
 const inputPhoneToHtml = (props: Record<string, unknown>) =>
-    elementHtml('pttrn-input-phone', inputPhoneAttributes(props as Partial<InputPhoneProps>));
+    elementHtml('ptrn-input-phone', inputPhoneAttributes(props as Partial<InputPhoneProps>));
 
-const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/pttrn-web.min.js"></script>
+const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
 <form style="width: 320px">
-    <pttrn-input-phone
+    <ptrn-input-phone
         label="Example Input Phone"
         helper-text="The phone input allows you to enter a phone number with country code."
         country-code="US"
         name="example-name"
-    ></pttrn-input-phone>
+    ></ptrn-input-phone>
 </form>
 
 <script type="module">
-    const phone = document.querySelector('pttrn-input-phone');
-    phone.addEventListener('pttrn-change', (event) => console.log(event.detail.value, event.detail.countryCode));
+    const phone = document.querySelector('ptrn-input-phone');
+    phone.addEventListener('ptrn-change', (event) => console.log(event.detail.value, event.detail.countryCode));
     // Optional: shown beside each country, such as a flag image. Any string, node or Lit template; here, the country code.
     phone.renderFlag = (code) => code;
 </script>`;
 
 export const inputPhoneWc: WebComponentDemo = {
-    tag: 'pttrn-input-phone',
+    tag: 'ptrn-input-phone',
     usage: USAGE,
     usageDescription: `${USAGE_DESCRIPTION} The form receives the number under \`name\` and the country under \`<name>-country-code\`.`,
     Wrapper: InputPhoneWc,

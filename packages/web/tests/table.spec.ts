@@ -41,7 +41,7 @@ const table = ({
     const tr = rows
         .map((row) => `<tr>${columns.map(({ key }) => `<td>${row[key] ?? ''}</td>`).join('')}</tr>`)
         .join('');
-    return `<pttrn-table ${attributes}><table>${caption ? `<caption>${caption}</caption>` : ''}<thead><tr>${th}</tr></thead><tbody>${tr}</tbody></table></pttrn-table>`;
+    return `<ptrn-table ${attributes}><table>${caption ? `<caption>${caption}</caption>` : ''}<thead><tr>${th}</tr></thead><tbody>${tr}</tbody></table></ptrn-table>`;
 };
 
 const PHASES = ['Stable', 'Stable', 'Dev', 'Stable', 'Backlog', 'Stable'];
@@ -84,35 +84,35 @@ const PRESETS = {
     'Page buttons': table({ rows: many(12), attributes: 'page-size="5"' }),
 };
 
-const root = (page: Page) => page.locator('pttrn-table [data-pttrn="table"]');
+const root = (page: Page) => page.locator('ptrn-table [data-ptrn="table"]');
 const header = (page: Page, name: string) => page.getByRole('columnheader', { name });
 const sortButton = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
 /** The text of one column, top to bottom. */
 const column = (page: Page, key: string) =>
     page
-        .locator(`pttrn-table td[data-cell="${key}"]`)
+        .locator(`ptrn-table td[data-cell="${key}"]`)
         .evaluateAll((cells) => cells.map((cell) => cell.textContent?.trim()));
-const liveRegion = (page: Page) => page.locator('pttrn-table [aria-live]');
+const liveRegion = (page: Page) => page.locator('ptrn-table [aria-live]');
 
 /** Gives the table its data from script, the way the React props do. */
 async function setData(page: Page, script: string) {
-    await page.evaluate(`(() => { const table = document.querySelector('pttrn-table'); ${script} })()`);
+    await page.evaluate(`(() => { const table = document.querySelector('ptrn-table'); ${script} })()`);
     await page
-        .locator('pttrn-table')
+        .locator('ptrn-table')
         .evaluate((el) => (el as HTMLElement & { updateComplete: Promise<boolean> }).updateComplete);
 }
 
-test.describe('pttrn-table', () => {
+test.describe('ptrn-table', () => {
     test('hides the child table it reads and draws its own', async ({ page }) => {
         await mount(page, table());
         await expect(page.getByRole('table')).toHaveCount(1);
-        expect(await page.locator('pttrn-table > table').boundingBox()).toBeNull();
+        expect(await page.locator('ptrn-table > table').boundingBox()).toBeNull();
     });
 
     test('redraws when the child table changes', async ({ page }) => {
         await mount(page, table());
         await page
-            .locator('pttrn-table > table td')
+            .locator('ptrn-table > table td')
             .first()
             .evaluate((td) => (td.textContent = 'Arkansas'));
         await expect.poll(() => column(page, 'state')).toEqual(['Arkansas', 'Vermont', 'Alabama']);
@@ -121,7 +121,7 @@ test.describe('pttrn-table', () => {
     test('sorts by data-sort-value when a cell has one', async ({ page }) => {
         await mount(page, table());
         await page
-            .locator('pttrn-table > table td')
+            .locator('ptrn-table > table td')
             .evaluateAll((cells) =>
                 cells
                     .filter((_, index) => index % 3 === 2)
@@ -176,16 +176,16 @@ describeBehaviors(spec, {
 
         await expect(root(page).locator('tbody tr')).toHaveCount(3);
         expect(await column(page, 'capital')).toEqual(['Juneau', 'Montpelier', 'Montgomery']);
-        const population = page.locator('pttrn-table td[data-cell="population"]').first();
+        const population = page.locator('ptrn-table td[data-cell="population"]').first();
         await expect(population).toHaveAttribute('data-align', 'right');
         await expect(population).toHaveAttribute('data-valign', 'center');
-        await expect(page.locator('pttrn-table td[data-cell="state"]').first()).toHaveAttribute('data-align', 'left');
+        await expect(page.locator('ptrn-table td[data-cell="state"]').first()).toHaveAttribute('data-align', 'left');
 
         await mount(page, table({ caption: '' }));
         await expect(root(page).locator('caption')).toHaveCount(0);
     },
     'aria-counts': async ({ page }) => {
-        await mount(page, '<pttrn-table page-size="5"></pttrn-table>');
+        await mount(page, '<ptrn-table page-size="5"></ptrn-table>');
         await setData(
             page,
             `table.columns = [{ key: 'state', label: 'State', sort: 'string' }, false, { key: 'capital', label: 'Capital' }];
@@ -198,7 +198,7 @@ describeBehaviors(spec, {
         await expect(root(page).locator('tbody tr')).toHaveCount(5);
     },
     'formats-cells': async ({ page }) => {
-        await mount(page, '<pttrn-table size="small"></pttrn-table>');
+        await mount(page, '<ptrn-table size="small"></ptrn-table>');
         await setData(
             page,
             `window.formatterCalls = [];
@@ -222,18 +222,18 @@ describeBehaviors(spec, {
         expect(await column(page, 'state')).toEqual(['Vermont']);
         expect(await column(page, 'population')).toEqual(['7919']);
         expect(await column(page, 'tags')).toEqual(['green, maple']);
-        await expect(page.locator('pttrn-table td[data-cell="flag"] em')).toHaveText('Flag of Vermont');
-        await expect(page.locator('pttrn-table td[data-cell="capital"] b')).toHaveText('Montpelier');
+        await expect(page.locator('ptrn-table td[data-cell="flag"] em')).toHaveText('Flag of Vermont');
+        await expect(page.locator('ptrn-table td[data-cell="capital"] b')).toHaveText('Montpelier');
         expect(
             await page.evaluate(() => (window as unknown as { formatterCalls: unknown[] }).formatterCalls),
         ).toContainEqual(['vt', 'small']);
 
         // From the child table, a cell's markup renders as it is.
         await mount(page, table({ rows: [{ state: '<em>Vermont</em>', capital: 'Montpelier', population: 1 }] }));
-        await expect(page.locator('pttrn-table td[data-cell="state"] em')).toHaveText('Vermont');
+        await expect(page.locator('ptrn-table td[data-cell="state"] em')).toHaveText('Vermont');
     },
     'sort-cycle': async ({ page }) => {
-        await mount(page, '<pttrn-table caption="State Capitals"></pttrn-table>');
+        await mount(page, '<ptrn-table caption="State Capitals"></ptrn-table>');
         await setData(
             page,
             `window.rows = ${JSON.stringify(STATES.map((row, i) => ({ id: `r${i}`, ...row })))};
@@ -272,7 +272,7 @@ describeBehaviors(spec, {
         await sortButton(page, 'Population').click();
         expect(await column(page, 'population')).toEqual(['7919', '32756', '198525']);
 
-        await mount(page, '<pttrn-table></pttrn-table>');
+        await mount(page, '<ptrn-table></ptrn-table>');
         await setData(
             page,
             `window.compared = [];
@@ -380,7 +380,7 @@ describeBehaviors(spec, {
         await expect(page.getByText('Showing 11-12 of 12 results')).toBeVisible();
 
         await page
-            .locator('pttrn-table > table tbody tr')
+            .locator('ptrn-table > table tbody tr')
             .last()
             .evaluate((tr) => tr.remove());
         await expect(page.getByText('Showing 1-5 of 11 results')).toBeVisible();
@@ -389,10 +389,10 @@ describeBehaviors(spec, {
     variants: async ({ page }) => {
         await mount(page, table());
         await expect(root(page)).toHaveAttribute('data-size', 'medium');
-        await expect(page.locator('pttrn-table')).toHaveAttribute('size', 'medium');
+        await expect(page.locator('ptrn-table')).toHaveAttribute('size', 'medium');
         await expect(root(page)).not.toHaveAttribute('data-has-pagination');
 
-        await page.locator('pttrn-table').evaluate((el) => el.setAttribute('size', 'small'));
+        await page.locator('ptrn-table').evaluate((el) => el.setAttribute('size', 'small'));
         await expect(root(page)).toHaveAttribute('data-size', 'small');
 
         await mount(page, PRESETS['Page buttons']);
@@ -401,13 +401,13 @@ describeBehaviors(spec, {
     'axe-clean': async ({ page }) => {
         for (const html of Object.values(PRESETS)) {
             await mount(page, html);
-            const results = await new AxeBuilder({ page }).include('pttrn-table').analyze();
+            const results = await new AxeBuilder({ page }).include('ptrn-table').analyze();
             expect(results.violations).toEqual([]);
         }
         // Sorted, so the arrow and the tinted column are covered too.
         await mount(page, PRESETS.Usage);
         await sortButton(page, 'State').click();
-        const results = await new AxeBuilder({ page }).include('pttrn-table').analyze();
+        const results = await new AxeBuilder({ page }).include('ptrn-table').analyze();
         expect(results.violations).toEqual([]);
     },
 });

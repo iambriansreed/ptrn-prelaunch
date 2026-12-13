@@ -43,7 +43,7 @@ export function SegmentedControl({
     return (
         <TabList
             {...containerProps}
-            data-pttrn="segmented-control"
+            data-ptrn="segmented-control"
             iconsOnly={iconsOnly}
             onChange={onChange}
             options={options}

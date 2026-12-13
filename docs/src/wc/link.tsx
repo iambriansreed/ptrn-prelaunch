@@ -6,7 +6,7 @@ import { version as webVersion } from '../../../packages/web/package.json';
 import { WebComponentDemo } from 'src/wc/types';
 
 /** The element as a React component for the demo. A boolean attribute is '' for on and undefined for off. */
-const PttrnLink = 'pttrn-link' as unknown as ComponentType<any>;
+const PtrnLink = 'ptrn-link' as unknown as ComponentType<any>;
 
 /** The demo state as attributes, in the order the markup shows them; defaults are left out. */
 const attributes = ({ label, href, trailingIcon, size, variant, target, disabled }: Partial<LinkProps>) => ({
@@ -21,7 +21,7 @@ const attributes = ({ label, href, trailingIcon, size, variant, target, disabled
 
 /** The element in place of the React Link. */
 function LinkElement(props: LinkProps) {
-    return <PttrnLink {...attributes(props)} />;
+    return <PtrnLink {...attributes(props)} />;
 }
 
 /** The React demo state rendered as the element, inside the React example's own layout (a dark band for inverse). */
@@ -41,16 +41,16 @@ function linkToHtml(props: Partial<LinkProps>) {
         .map(([key, value]) =>
             value === '' ? key : `${key}="${String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;')}"`,
         );
-    return `<pttrn-link${attrs.map((attr) => ` ${attr}`).join('')}></pttrn-link>`;
+    return `<ptrn-link${attrs.map((attr) => ` ${attr}`).join('')}></ptrn-link>`;
 }
 
-const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/pttrn-web.min.js"></script>
+const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
-<pttrn-link href="https://example.com" label="Example label" trailing-icon="external"></pttrn-link>
-<pttrn-link href="/components" label="All components" trailing-icon="chevron" size="small"></pttrn-link>`;
+<ptrn-link href="https://example.com" label="Example label" trailing-icon="external"></ptrn-link>
+<ptrn-link href="/components" label="All components" trailing-icon="chevron" size="small"></ptrn-link>`;
 
 export const linkWc: WebComponentDemo = {
-    tag: 'pttrn-link',
+    tag: 'ptrn-link',
     usage: USAGE,
     usageDescription:
         'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens.',

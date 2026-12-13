@@ -63,7 +63,7 @@ export function Badge({ count: countProp, size = 'small', surfaceBorder, childre
         <sup
             data-attachment={!!children || undefined}
             data-color={color}
-            data-pttrn="badge"
+            data-ptrn="badge"
             data-size={size}
             data-surface-border={surfaceBorder || undefined}
         >

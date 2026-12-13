@@ -2,7 +2,7 @@
  * Derives the project-theme-dark mode of the USWDS Theme collection from project-theme.
  *
  * The Figma kit's dark mode only swaps ink and ink-reverse, which leaves every surface light under white text and every
- * status tone too dark for the dark page. pttrn owns its dark theme instead, as a rule over the light theme, so a fresh
+ * status tone too dark for the dark page. ptrn owns its dark theme instead, as a rule over the light theme, so a fresh
  * Figma export regenerates it the same way (`npm run build` runs this first; `--derive-dark` on build.ts):
  *
  * - Each color family's ladder is mirrored: lightest and darkest, lighter and darker, light and dark swap values. medium

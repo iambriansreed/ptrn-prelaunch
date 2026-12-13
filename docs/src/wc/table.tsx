@@ -5,7 +5,7 @@ import { version as webVersion } from '../../../packages/web/package.json';
 import { WebComponentDemo } from 'src/wc/types';
 
 /** The element as a React component for the demo. */
-const PttrnTable = 'pttrn-table' as unknown as ComponentType<any>;
+const PtrnTable = 'ptrn-table' as unknown as ComponentType<any>;
 
 type Props = Partial<TableProps<TableRow>>;
 
@@ -36,7 +36,7 @@ const text = (value: unknown): string =>
 function TableWc({ columns, data = [], title, size, pageSize }: Props) {
     const shown = columnsOf(columns);
     return (
-        <PttrnTable page-size={pageSize} size={size}>
+        <PtrnTable page-size={pageSize} size={size}>
             <table>
                 {title && <caption>{title}</caption>}
                 <thead>
@@ -58,7 +58,7 @@ function TableWc({ columns, data = [], title, size, pageSize }: Props) {
                     ))}
                 </tbody>
             </table>
-        </PttrnTable>
+        </PtrnTable>
     );
 }
 
@@ -78,21 +78,21 @@ function tableToHtml({ columns, data = [], title, size, pageSize }: Props) {
         (row) => `<tr>${shown.map((column) => `<td>${escape(text(row[column.key]))}</td>`).join('')}</tr>`,
     );
     return [
-        `<pttrn-table${attributeList({ size: size === 'medium' ? undefined : size, 'page-size': pageSize })}>`,
+        `<ptrn-table${attributeList({ size: size === 'medium' ? undefined : size, 'page-size': pageSize })}>`,
         '<table>',
         title && `<caption>${escape(title)}</caption>`,
         `<thead><tr>${header.join('')}</tr></thead>`,
         `<tbody>${rows.join('\n')}</tbody>`,
         '</table>',
-        '</pttrn-table>',
+        '</ptrn-table>',
     ]
         .filter(Boolean)
         .join('\n');
 }
 
-const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/pttrn-web.min.js"></script>
+const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
-<pttrn-table>
+<ptrn-table>
     <table>
         <caption>U.S. States: Capitals and Quick Facts</caption>
         <thead>
@@ -109,10 +109,10 @@ const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web
             <tr><td>Hawaii</td><td>Honolulu</td><td data-sort-value="1415872">1,415,872</td></tr>
         </tbody>
     </table>
-</pttrn-table>`;
+</ptrn-table>`;
 
 export const tableWc: WebComponentDemo = {
-    tag: 'pttrn-table',
+    tag: 'ptrn-table',
     usage: USAGE,
     usageDescription:
         'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. Write the data as a plain `<table>` inside the element, with column options as `data-*` attributes on each `th`; from script, set the `columns` and `data` properties instead, which also take sort functions and cell formatters.',

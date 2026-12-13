@@ -6,17 +6,17 @@ import { describeBehaviors } from './spec';
 
 const BODY = 'There was an error processing your request.';
 const subject = (attributes = '') =>
-    `<pttrn-banner-alert body="${BODY}" header="Error" ${attributes}></pttrn-banner-alert>`;
+    `<ptrn-banner-alert body="${BODY}" header="Error" ${attributes}></ptrn-banner-alert>`;
 
 /** Mirrors the presets in `packages/react/src/components/BannerAlert/BannerAlertExample.tsx`. */
 const PRESETS = {
-    'With CallToAction': `<pttrn-banner-alert action-label="Click me" body="With CallToAction body" closable header="With CallToAction Header"></pttrn-banner-alert>`,
-    'Without OnClose': `<pttrn-banner-alert body="Without OnClose body" header="Without OnClose Header"></pttrn-banner-alert>`,
+    'With CallToAction': `<ptrn-banner-alert action-label="Click me" body="With CallToAction body" closable header="With CallToAction Header"></ptrn-banner-alert>`,
+    'Without OnClose': `<ptrn-banner-alert body="Without OnClose body" header="Without OnClose Header"></ptrn-banner-alert>`,
 };
 
 const alert = (page: Page) => page.getByRole('alert');
 
-/** Counts the `pttrn-*` events of a name that reach the document. */
+/** Counts the `ptrn-*` events of a name that reach the document. */
 async function counter(page: Page, name: string) {
     return page.evaluateHandle((event) => {
         const seen = { count: 0 };
@@ -25,9 +25,9 @@ async function counter(page: Page, name: string) {
     }, name);
 }
 
-test.describe('pttrn-banner-alert', () => {
+test.describe('ptrn-banner-alert', () => {
     test('text in the default slot takes the place of body', async ({ page }) => {
-        await mount(page, '<pttrn-banner-alert body="Ignored" header="Note">From the slot</pttrn-banner-alert>');
+        await mount(page, '<ptrn-banner-alert body="Ignored" header="Note">From the slot</ptrn-banner-alert>');
         await expect(page.getByText('From the slot')).toBeVisible();
         await expect(page.getByText('Ignored')).toHaveCount(0);
     });
@@ -48,32 +48,30 @@ test.describe('pttrn-banner-alert', () => {
 describeBehaviors(spec, {
     'renders-content': async ({ page }) => {
         await mount(page, subject());
-        await expect(alert(page)).toHaveAttribute('data-pttrn', 'banner-alert');
+        await expect(alert(page)).toHaveAttribute('data-ptrn', 'banner-alert');
         await expect(alert(page).getByText('Error', { exact: true })).toBeVisible();
         await expect(alert(page).getByText(BODY)).toBeVisible();
     },
     variant: async ({ page }) => {
         await mount(page, subject());
-        await expect(page.locator('pttrn-banner-alert')).toHaveAttribute('variant', 'informational');
+        await expect(page.locator('ptrn-banner-alert')).toHaveAttribute('variant', 'informational');
         await expect(alert(page)).toHaveAttribute('data-variant', 'informational');
         const icon = alert(page).locator('[data-icon-bar] svg');
-        await expect(icon).toHaveAttribute('data-pttrn-name', 'InfoFill');
+        await expect(icon).toHaveAttribute('data-ptrn-name', 'InfoFill');
 
         for (const [variant, name] of [
             ['error', 'ErrorFill'],
             ['success', 'CheckCircleFill'],
             ['warning', 'WarningFill'],
         ]) {
-            await page
-                .locator('pttrn-banner-alert')
-                .evaluate((el, value) => el.setAttribute('variant', value), variant);
+            await page.locator('ptrn-banner-alert').evaluate((el, value) => el.setAttribute('variant', value), variant);
             await expect(alert(page)).toHaveAttribute('data-variant', variant);
-            await expect(icon).toHaveAttribute('data-pttrn-name', name);
+            await expect(icon).toHaveAttribute('data-ptrn-name', name);
         }
     },
     'close-button': async ({ page }) => {
         await mount(page, subject('closable'));
-        const closes = await counter(page, 'pttrn-close');
+        const closes = await counter(page, 'ptrn-close');
         await page.getByRole('button', { name: 'Close' }).click();
         expect(await closes.evaluate((seen) => seen.count)).toBe(1);
         await page.keyboard.press('Enter');
@@ -84,7 +82,7 @@ describeBehaviors(spec, {
     },
     'call-to-action': async ({ page }) => {
         await mount(page, subject('action-label="Retry"'));
-        const actions = await counter(page, 'pttrn-action');
+        const actions = await counter(page, 'ptrn-action');
         await page.getByRole('button', { name: 'Retry' }).click();
         expect(await actions.evaluate((seen) => seen.count)).toBe(1);
 
@@ -97,7 +95,7 @@ describeBehaviors(spec, {
         await expect(alert(page)).toHaveCSS('box-shadow', 'none');
 
         await mount(page, subject('elevated'));
-        await expect(page.locator('pttrn-banner-alert')).toHaveAttribute('elevated', '');
+        await expect(page.locator('ptrn-banner-alert')).toHaveAttribute('elevated', '');
         await expect(alert(page)).toHaveAttribute('data-elevated', '');
         await expect(alert(page)).not.toHaveCSS('box-shadow', 'none');
     },
@@ -108,7 +106,7 @@ describeBehaviors(spec, {
     'axe-clean': async ({ page }) => {
         for (const html of Object.values(PRESETS)) {
             await mount(page, html);
-            const results = await new AxeBuilder({ page }).include('pttrn-banner-alert').analyze();
+            const results = await new AxeBuilder({ page }).include('ptrn-banner-alert').analyze();
             expect(results.violations).toEqual([]);
         }
     },

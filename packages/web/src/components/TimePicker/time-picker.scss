@@ -8,7 +8,7 @@
 }
 
 // The same rules as the React field (packages/react/src/components/TimePicker/time-picker.scss).
-[data-pttrn='time-picker'] {
+[data-ptrn='time-picker'] {
     --border-color: var(--theme-color-base-medium);
 
     display: flex;
@@ -193,7 +193,7 @@
     }
 }
 
-[data-pttrn='tooltip'] {
+[data-ptrn='tooltip'] {
     @include tooltip.tooltip;
 }
 

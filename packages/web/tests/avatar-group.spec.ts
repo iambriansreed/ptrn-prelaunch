@@ -10,16 +10,16 @@ const IMAGE = 'data:image/gif;base64,R0lGODlhAQABAAAAACw=';
 const PEOPLE = ['Fezzik', 'Inigo Montoya', 'Miracle Max', 'Princess Buttercup', 'Westley', 'Valerie'];
 
 const group = (people: string[], attributes = '') =>
-    `<pttrn-avatar-group ${attributes}>${people.map((name) => `<pttrn-avatar name="${name}"></pttrn-avatar>`).join('')}</pttrn-avatar-group>`;
+    `<ptrn-avatar-group ${attributes}>${people.map((name) => `<ptrn-avatar name="${name}"></ptrn-avatar>`).join('')}</ptrn-avatar-group>`;
 
 /** Mirrors the presets in `packages/react/src/components/AvatarGroup/AvatarGroupExample.tsx`. */
 const PRESETS = {
-    Stacked: `<pttrn-avatar-group max="10" variant="stacked">
-        <pttrn-avatar name="Fezzik" image="${IMAGE}"></pttrn-avatar>
-        <pttrn-avatar name="Inigo Montoya" initials="IM" color="info"></pttrn-avatar>
-        <pttrn-avatar name="Miracle Max" initials="MM" color="success"></pttrn-avatar>
-        <pttrn-avatar name="Princess Buttercup" show-icon color="accent-cool"></pttrn-avatar>
-    </pttrn-avatar-group>`,
+    Stacked: `<ptrn-avatar-group max="10" variant="stacked">
+        <ptrn-avatar name="Fezzik" image="${IMAGE}"></ptrn-avatar>
+        <ptrn-avatar name="Inigo Montoya" initials="IM" color="info"></ptrn-avatar>
+        <ptrn-avatar name="Miracle Max" initials="MM" color="success"></ptrn-avatar>
+        <ptrn-avatar name="Princess Buttercup" show-icon color="accent-cool"></ptrn-avatar>
+    </ptrn-avatar-group>`,
     'Stacked With Overflow': group(
         Array.from({ length: 11 }, (_, index) => `Person ${index + 1}`),
         'max="5" variant="stacked"',
@@ -28,12 +28,12 @@ const PRESETS = {
 
 const overflow = (page: Page) => page.getByRole('button', { name: /more avatars?$/ });
 
-test.describe('pttrn-avatar-group', () => {
+test.describe('ptrn-avatar-group', () => {
     test('stacked avatars overlap by a spacing unit and spread ones keep one apart', async ({ page }) => {
         const unit = async () => parseFloat(await tokenLength(page, '--usa-spacing-1'));
         const lefts = () =>
             page
-                .locator('pttrn-avatar [data-pttrn="avatar"]')
+                .locator('ptrn-avatar [data-ptrn="avatar"]')
                 .evaluateAll((all) => all.map((avatar) => avatar.getBoundingClientRect().left));
         await mount(page, group(PEOPLE.slice(0, 3)));
         const stacked = await lefts();
@@ -52,9 +52,9 @@ test.describe('pttrn-avatar-group', () => {
         await mount(page, group(PEOPLE.slice(0, 5), 'max="4"'));
         await expect(overflow(page)).toHaveAccessibleName('+1 more avatar');
         await page
-            .locator('pttrn-avatar-group')
+            .locator('ptrn-avatar-group')
             .evaluate((element) =>
-                element.insertAdjacentHTML('beforeend', '<pttrn-avatar name="Valerie"></pttrn-avatar>'),
+                element.insertAdjacentHTML('beforeend', '<ptrn-avatar name="Valerie"></ptrn-avatar>'),
             );
         await expect(overflow(page)).toHaveAccessibleName('+2 more avatars');
     });
@@ -129,7 +129,7 @@ describeBehaviors(spec, {
         await expect(page.getByRole('menu')).toHaveCount(0);
     },
     variants: async ({ page }) => {
-        const root = page.locator('pttrn-avatar-group [data-pttrn="avatar-group"]');
+        const root = page.locator('ptrn-avatar-group [data-ptrn="avatar-group"]');
         await mount(page, group(PEOPLE.slice(0, 2), 'max="5"'));
         await expect(root).toHaveAttribute('data-variant', 'stacked');
         await expect(root).toHaveAttribute('data-size', 'small');
@@ -139,23 +139,23 @@ describeBehaviors(spec, {
         await expect(root).toHaveAttribute('data-variant', 'spread');
         await expect(root).toHaveAttribute('data-size', 'large');
         // Every avatar takes the group's size.
-        await expect(page.locator('pttrn-avatar [data-pttrn="avatar"]').first()).toHaveAttribute('data-size', 'large');
+        await expect(page.locator('ptrn-avatar [data-ptrn="avatar"]').first()).toHaveAttribute('data-size', 'large');
     },
     empty: async ({ page }) => {
-        await mount(page, '<pttrn-avatar-group></pttrn-avatar-group>');
-        await expect(page.locator('pttrn-avatar-group [data-pttrn="avatar-group"]')).toHaveCount(0);
-        expect((await page.locator('pttrn-avatar-group').boundingBox())?.width ?? 0).toBe(0);
+        await mount(page, '<ptrn-avatar-group></ptrn-avatar-group>');
+        await expect(page.locator('ptrn-avatar-group [data-ptrn="avatar-group"]')).toHaveCount(0);
+        expect((await page.locator('ptrn-avatar-group').boundingBox())?.width ?? 0).toBe(0);
     },
     'axe-clean': async ({ page }) => {
         for (const html of Object.values(PRESETS)) {
             await mount(page, html);
-            const results = await new AxeBuilder({ page }).include('pttrn-avatar-group').analyze();
+            const results = await new AxeBuilder({ page }).include('ptrn-avatar-group').analyze();
             expect(results.violations).toEqual([]);
         }
         await mount(page, group(PEOPLE, 'max="4"'));
         await overflow(page).click();
         await expect(page.getByRole('menu')).toBeVisible();
-        const results = await new AxeBuilder({ page }).include('pttrn-avatar-group').analyze();
+        const results = await new AxeBuilder({ page }).include('ptrn-avatar-group').analyze();
         expect(results.violations).toEqual([]);
     },
 });

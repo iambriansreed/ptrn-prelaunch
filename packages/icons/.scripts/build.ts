@@ -148,7 +148,7 @@ function optimizeIcons(iconData: IconData[]) {
 
         icon.optimized = icon.optimized?.replace(
             '<svg ',
-            `<svg data-pttrn-name="${icon.name}"${icon.filled ? ' data-filled="true" ' : ' '}data-type="${icon.type}" xmlns="http://www.w3.org/2000/svg" `,
+            `<svg data-ptrn-name="${icon.name}"${icon.filled ? ' data-filled="true" ' : ' '}data-type="${icon.type}" xmlns="http://www.w3.org/2000/svg" `,
         );
 
         //
@@ -197,7 +197,7 @@ function generateComponent(iconData: IconData[]) {
             path.join('src', icon.name + '.tsx'),
             svgrOutput
                 .replace('import * as React from "react";\n', '')
-                .replace('export {', `${namedExport}.pttrnName = 'Icon';\nexport {`)
+                .replace('export {', `${namedExport}.ptrnName = 'Icon';\nexport {`)
                 .replace('{...props}', '{...props} width={width}')
                 .replace(
                     'props: SVGProps<SVGSVGElement>',
@@ -250,7 +250,7 @@ if(!Svg) {
     </Suspense>);
 }
 
-SvgIcon.pttrnName = 'Icon';
+SvgIcon.ptrnName = 'Icon';
 
 export { SvgIcon };
 `,

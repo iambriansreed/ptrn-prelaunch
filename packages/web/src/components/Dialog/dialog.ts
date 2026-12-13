@@ -10,11 +10,11 @@ export type DialogCloseDetail = { reason: 'escape' | 'scrim' };
  * Dialogs display important information that users need to acknowledge. They appear over the interface and may block
  * further interactions until an action is selected.
  *
- * Also known as: Tray, Drawer, Flyout, Sheet. `pttrn-modal` builds the standard header and footer on top of it.
+ * Also known as: Tray, Drawer, Flyout, Sheet. `ptrn-modal` builds the standard header and footer on top of it.
  *
  * With `open` the element shows its content in a native `<dialog>` opened with `showModal()`: in the top layer, with
  * the rest of the page inert and its scrolling locked. Focus moves to the first control inside, Tab and Shift+Tab stay
- * inside, and closing returns focus to where it was. Escape and a click on the scrim fire `pttrn-close`, then close the
+ * inside, and closing returns focus to where it was. Escape and a click on the scrim fire `ptrn-close`, then close the
  * dialog unless the event is cancelled (`preventDefault()`), so the page can keep it open or close it itself.
  *
  * The dialog needs a name. `aria-labelledby` cannot reach from the `<dialog>` in the shadow root to a heading in your
@@ -22,7 +22,7 @@ export type DialogCloseDetail = { reason: 'escape' | 'scrim' };
  *
  * How the React props carry over:
  *
- * - `open` becomes the `open` attribute; `onClose` becomes the `pttrn-close` event
+ * - `open` becomes the `open` attribute; `onClose` becomes the `ptrn-close` event
  * - `placement` becomes the `placement` attribute
  * - `showScrim` (default true) becomes the `hide-scrim` attribute (inverted)
  * - `widthFull` becomes the `width-full` attribute
@@ -33,13 +33,13 @@ export type DialogCloseDetail = { reason: 'escape' | 'scrim' };
  *   `describedby` and `description` attributes
  * - `children` becomes the default slot
  *
- * @fires {CustomEvent<{ reason: 'escape' | 'scrim' }>} pttrn-close - When Escape or a click on the scrim asks to close.
+ * @fires {CustomEvent<{ reason: 'escape' | 'scrim' }>} ptrn-close - When Escape or a click on the scrim asks to close.
  *   Cancel it to keep the dialog open.
- * @element pttrn-dialog
+ * @element ptrn-dialog
  * @slot - The content.
  * @csspart dialog - The box that holds the content.
  */
-export class PttrnDialog extends LitElement {
+export class PtrnDialog extends LitElement {
     static properties = {
         open: { type: Boolean, reflect: true },
         placement: { type: String, reflect: true },
@@ -177,7 +177,7 @@ export class PttrnDialog extends LitElement {
 
     /** Asks to close; closes unless a listener cancels the event. */
     private _requestClose(reason: DialogCloseDetail['reason']) {
-        const event = new CustomEvent<DialogCloseDetail>('pttrn-close', {
+        const event = new CustomEvent<DialogCloseDetail>('ptrn-close', {
             bubbles: true,
             composed: true,
             cancelable: true,
@@ -207,7 +207,7 @@ export class PttrnDialog extends LitElement {
             aria-label=${ifDefined(this.label || this._name || undefined)}
             aria-modal="true"
             data-placement=${this.placement || 'center'}
-            data-pttrn="dialog"
+            data-ptrn="dialog"
             ?data-contained=${this.contained}
             @cancel=${this._onCancel}
             @keydown=${this._onKeyDown}
@@ -228,10 +228,10 @@ export class PttrnDialog extends LitElement {
     }
 }
 
-define('pttrn-dialog', PttrnDialog);
+define('ptrn-dialog', PtrnDialog);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-dialog': PttrnDialog;
+        'ptrn-dialog': PtrnDialog;
     }
 }

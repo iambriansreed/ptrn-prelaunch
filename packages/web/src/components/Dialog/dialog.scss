@@ -6,9 +6,9 @@
     display: contents;
 }
 
-// React's `[data-pttrn='dialog']` container: the native <dialog> fills the screen, without the UA box, and lays the
+// React's `[data-ptrn='dialog']` container: the native <dialog> fills the screen, without the UA box, and lays the
 // box out by placement. Its own backdrop stays clear: the scrim inside it dims the page, as React's Scrim does.
-dialog[data-pttrn='dialog'] {
+dialog[data-ptrn='dialog'] {
     --height: 100vh;
     --width: 100vw;
 

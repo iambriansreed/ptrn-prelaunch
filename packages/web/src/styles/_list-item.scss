@@ -1,5 +1,5 @@
-// The row of @ptrn/react's ListItem (`[data-pttrn='list-item']`), for elements that render list items in their own
-// shadow root (pttrn-list-item, and the menus of Breadcrumb, Menu and Select). Include it in the rule for the row. The
+// The row of @ptrn/react's ListItem (`[data-ptrn='list-item']`), for elements that render list items in their own
+// shadow root (ptrn-list-item, and the menus of Breadcrumb, Menu and Select). Include it in the rule for the row. The
 // row carries the React data attributes (data-action, data-active, data-disabled, data-readonly, data-width) and holds
 // [data-leading], [data-item-label] (with [data-text] and [data-sub-text]) and [data-trailing].
 @mixin list-item {

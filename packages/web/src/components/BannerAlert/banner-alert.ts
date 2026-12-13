@@ -28,16 +28,16 @@ const VARIANT_ICON: Record<BannerAlertVariant, string> = {
  *
  * - `variant`, `header`, `body` and `elevated` become attributes of the same name; text in the default slot takes the
  *   place of `body`.
- * - `onClose` becomes the `closable` attribute, which shows the Close button, and the `pttrn-close` event it fires. The
+ * - `onClose` becomes the `closable` attribute, which shows the Close button, and the `ptrn-close` event it fires. The
  *   element does not remove itself: remove or hide it in the listener, as the React parent does.
- * - `callToAction` becomes the `action-label` attribute, which shows the button, and the `pttrn-action` event it fires.
+ * - `callToAction` becomes the `action-label` attribute, which shows the button, and the `ptrn-action` event it fires.
  *
- * @fires {CustomEvent<null>} pttrn-close - The Close button was activated.
- * @fires {CustomEvent<null>} pttrn-action - The call-to-action button was activated.
- * @element pttrn-banner-alert
+ * @fires {CustomEvent<null>} ptrn-close - The Close button was activated.
+ * @fires {CustomEvent<null>} ptrn-action - The call-to-action button was activated.
+ * @element ptrn-banner-alert
  * @slot - The body text. Text here takes the place of `body`.
  */
-export class PttrnBannerAlert extends LitElement {
+export class PtrnBannerAlert extends LitElement {
     static properties = {
         variant: { type: String, reflect: true },
         header: { type: String },
@@ -58,9 +58,9 @@ export class PttrnBannerAlert extends LitElement {
     declare body: string;
     /** Adds a drop shadow. */
     declare elevated: boolean;
-    /** Shows a Close button, which fires `pttrn-close`. */
+    /** Shows a Close button, which fires `ptrn-close`. */
     declare closable: boolean;
-    /** The label of the call-to-action button, which fires `pttrn-action`. Without it there is no button. */
+    /** The label of the call-to-action button, which fires `ptrn-action`. Without it there is no button. */
     declare actionLabel: string;
     declare _hasContent: boolean;
 
@@ -85,7 +85,7 @@ export class PttrnBannerAlert extends LitElement {
         const icon = VARIANT_ICON[this.variant] ?? VARIANT_ICON.informational;
         return html`<div
             data-elevated=${ifDefined(this.elevated ? '' : undefined)}
-            data-pttrn="banner-alert"
+            data-ptrn="banner-alert"
             data-variant=${this.variant}
             role="alert"
         >
@@ -97,13 +97,13 @@ export class PttrnBannerAlert extends LitElement {
                               <span>${this.header}</span>
                               ${
                                   this.closable
-                                      ? html`<pttrn-button
+                                      ? html`<ptrn-button
                                             icon-only
                                             label="Close"
                                             size="small"
                                             variant="tertiary"
-                                            @click=${() => emit(this, 'pttrn-close', null)}
-                                            >${unsafeSVG(close.replace('<svg', '<svg slot="icon"'))}</pttrn-button
+                                            @click=${() => emit(this, 'ptrn-close', null)}
+                                            >${unsafeSVG(close.replace('<svg', '<svg slot="icon"'))}</ptrn-button
                                         >`
                                       : nothing
                               }
@@ -116,12 +116,12 @@ export class PttrnBannerAlert extends LitElement {
                     >
                     ${
                         this.actionLabel
-                            ? html`<pttrn-button
+                            ? html`<ptrn-button
                                   label=${this.actionLabel}
                                   size="small"
                                   variant="tertiary"
-                                  @click=${() => emit(this, 'pttrn-action', null)}
-                              ></pttrn-button>`
+                                  @click=${() => emit(this, 'ptrn-action', null)}
+                              ></ptrn-button>`
                             : nothing
                     }
                 </div>
@@ -130,10 +130,10 @@ export class PttrnBannerAlert extends LitElement {
     }
 }
 
-define('pttrn-banner-alert', PttrnBannerAlert);
+define('ptrn-banner-alert', PtrnBannerAlert);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-banner-alert': PttrnBannerAlert;
+        'ptrn-banner-alert': PtrnBannerAlert;
     }
 }

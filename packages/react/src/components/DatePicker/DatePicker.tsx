@@ -101,7 +101,7 @@ export function DatePicker({
 
     return (
         <div
-            data-pttrn="date-picker"
+            data-ptrn="date-picker"
             ref={(node) => {
                 elements.setReference(node);
             }}
@@ -138,7 +138,7 @@ export function DatePicker({
                 <div
                     aria-label="Choose Date"
                     aria-modal="true"
-                    data-pttrn="calendar-popup"
+                    data-ptrn="calendar-popup"
                     ref={(node) => elements.setFloating(node)}
                     role="dialog"
                     style={{ ...floatingStyles }}

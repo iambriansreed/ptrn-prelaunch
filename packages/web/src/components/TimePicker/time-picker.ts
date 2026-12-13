@@ -58,7 +58,7 @@ type Internals = ElementInternals & { ariaDescribedByElements?: Element[] | null
  * | React               | Web Component                  | Note                                                     |
  * | ------------------- | ------------------------------ | -------------------------------------------------------- |
  * | `value`             | `value` attribute and property | "HH:mm"; the attribute is the default a reset restores.  |
- * | `onChange`          | `pttrn-change` event           | `detail.value`. The element also sets `value`.           |
+ * | `onChange`          | `ptrn-change` event            | `detail.value`. The element also sets `value`.           |
  * | `name`              | `name` attribute               | Submitted with the form through ElementInternals.        |
  * | `id`                | `id` attribute                 | A `<label for>` focuses the hours.                       |
  * | `disabled`          | `disabled` attribute           |                                                          |
@@ -69,11 +69,11 @@ type Internals = ElementInternals & { ariaDescribedByElements?: Element[] | null
  * | `aria-describedby`  | `aria-describedby` attribute   | On the element.                                          |
  * | `aria-errormessage` | `aria-errormessage` attribute  | Describes the group when there is no `aria-describedby`. |
  *
- * @fires {CustomEvent<{ value: string }>} pttrn-change - When the user changes the time, with the new "HH:mm" value (''
+ * @fires {CustomEvent<{ value: string }>} ptrn-change - When the user changes the time, with the new "HH:mm" value (''
  *   while the hours or minutes are cleared).
- * @element pttrn-time-picker
+ * @element ptrn-time-picker
  */
-export class PttrnTimePicker extends LitElement {
+export class PtrnTimePicker extends LitElement {
     static formAssociated = true;
 
     static shadowRootOptions: ShadowRootInit = { ...LitElement.shadowRootOptions, delegatesFocus: true };
@@ -113,7 +113,7 @@ export class PttrnTimePicker extends LitElement {
     declare _activeOptions: Record<Segment, string>;
 
     private readonly _internals: Internals;
-    private readonly _generatedId = uniqueId('pttrn-time-picker');
+    private readonly _generatedId = uniqueId('ptrn-time-picker');
     private readonly _onDocumentPointerDown = (event: Event) => {
         const path = event.composedPath();
         if (!path.includes(this._popup as EventTarget) && !path.includes(this._toggle as EventTarget)) {
@@ -122,7 +122,7 @@ export class PttrnTimePicker extends LitElement {
     };
     private _stopPlacing: (() => void) | null = null;
     private readonly _tooltip = new TooltipController(this, {
-        popover: () => this.renderRoot.querySelector<HTMLElement>('[data-pttrn="tooltip"]'),
+        popover: () => this.renderRoot.querySelector<HTMLElement>('[data-ptrn="tooltip"]'),
     });
 
     constructor() {
@@ -298,7 +298,7 @@ export class PttrnTimePicker extends LitElement {
         const next = { ...parts, [kind]: part || undefined };
         const value = partsToValue(next.hours, next.minutes, (next.meridiem || 'AM') as Meridiem);
         this.value = value;
-        emit<TimePickerChangeDetail>(this, 'pttrn-change', { value });
+        emit<TimePickerChangeDetail>(this, 'ptrn-change', { value });
     }
 
     private _neighbor(element: HTMLElement, step: 1 | -1) {
@@ -540,7 +540,7 @@ export class PttrnTimePicker extends LitElement {
                 ?data-invalid=${this.invalid}
                 data-name=${this.name || nothing}
                 ?data-open=${this._open}
-                data-pttrn="time-picker"
+                data-ptrn="time-picker"
                 ?data-readonly=${this.readOnly}
                 data-size=${this.size || nothing}
                 data-value=${this.value || nothing}
@@ -559,10 +559,10 @@ export class PttrnTimePicker extends LitElement {
     }
 }
 
-define('pttrn-time-picker', PttrnTimePicker);
+define('ptrn-time-picker', PtrnTimePicker);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-time-picker': PttrnTimePicker;
+        'ptrn-time-picker': PtrnTimePicker;
     }
 }

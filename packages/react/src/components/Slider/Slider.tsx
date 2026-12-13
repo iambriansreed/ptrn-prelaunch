@@ -216,7 +216,7 @@ export function Slider<V = SliderValue>({
     }, []);
 
     return (
-        <div data-disabled={disabled || undefined} data-pttrn="slider" data-readonly={readOnly || undefined}>
+        <div data-disabled={disabled || undefined} data-ptrn="slider" data-readonly={readOnly || undefined}>
             <input name={name} type="hidden" value={isRange ? `${val0},${val1}` : val0} />
             <div data-top-labels>
                 <Txt variant="labels-small">{label}</Txt>

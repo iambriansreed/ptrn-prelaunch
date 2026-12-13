@@ -10,20 +10,20 @@ const password = (attributes = '') => {
     const own = Object.entries(defaults)
         .filter(([key]) => !new RegExp(`(^|\\s)${key}=`).test(attributes))
         .map(([key, value]) => `${key}="${value}"`);
-    return `<div style="width: 320px"><pttrn-password ${[...own, attributes].join(' ')}></pttrn-password></div>`;
+    return `<div style="width: 320px"><ptrn-password ${[...own, attributes].join(' ')}></ptrn-password></div>`;
 };
 
 /** Mirrors `packages/react/src/components/Password/PasswordExample.tsx` and its usage example. */
 const PRESETS = {
     Default: password('aria-label="password aria-label" value=""'),
-    Field: `<div style="width: 320px"><pttrn-password label="Password" helper-text="The password field allows you to enter a secure password." name="password"></pttrn-password></div>`,
-    Error: `<div style="width: 320px"><pttrn-password label="Password" error-message="Enter your password" name="password" required></pttrn-password></div>`,
+    Field: `<div style="width: 320px"><ptrn-password label="Password" helper-text="The password field allows you to enter a secure password." name="password"></ptrn-password></div>`,
+    Error: `<div style="width: 320px"><ptrn-password label="Password" error-message="Enter your password" name="password" required></ptrn-password></div>`,
 };
 
 /** The native input (a password input has no role). */
-const field = (page: Page) => page.locator('pttrn-password input');
+const field = (page: Page) => page.locator('ptrn-password input');
 
-test.describe('pttrn-password', () => {
+test.describe('ptrn-password', () => {
     test('submits its name and value with a form and resets to the value attribute', async ({ page }) => {
         await mount(page, `<form>${password()}<button type="reset">Reset</button></form>`);
         const entries = () => page.evaluate(() => [...new FormData(document.querySelector('form')!).entries()]);
@@ -78,7 +78,7 @@ describeBehaviors(spec, {
         const values = page.evaluate(
             () =>
                 new Promise<string>((resolve) =>
-                    document.addEventListener('pttrn-change', (event) => resolve((event as CustomEvent).detail.value), {
+                    document.addEventListener('ptrn-change', (event) => resolve((event as CustomEvent).detail.value), {
                         once: true,
                     }),
                 ),
@@ -101,7 +101,7 @@ describeBehaviors(spec, {
     'axe-clean': async ({ page }) => {
         for (const html of Object.values(PRESETS)) {
             await mount(page, html);
-            const results = await new AxeBuilder({ page }).include('pttrn-password').analyze();
+            const results = await new AxeBuilder({ page }).include('ptrn-password').analyze();
             expect(results.violations).toEqual([]);
         }
     },

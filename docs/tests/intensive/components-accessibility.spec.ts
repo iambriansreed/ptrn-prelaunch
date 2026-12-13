@@ -7,15 +7,15 @@ import { gotoUrl, componentsWithDemo } from '../utils';
 /**
  * The accessibility matrix: axe-core on every component's main example in every theme.
  *
- * PTTRN_THEME narrows the run to one theme so CI can run the themes as parallel jobs. Each test asserts the theme the
+ * PTRN_THEME narrows the run to one theme so CI can run the themes as parallel jobs. Each test asserts the theme the
  * page actually applied before scanning, so a broken query string fails loudly instead of scanning the default theme
  * for every row of the matrix.
  */
-const requested = process.env.PTTRN_THEME;
+const requested = process.env.PTRN_THEME;
 const themes = requested ? COLOR_THEMES.filter((theme) => theme === requested) : [...COLOR_THEMES];
 
 if (requested && themes.length === 0) {
-    throw new Error(`PTTRN_THEME=${requested} is not a theme. Known themes: ${COLOR_THEMES.join(', ')}`);
+    throw new Error(`PTRN_THEME=${requested} is not a theme. Known themes: ${COLOR_THEMES.join(', ')}`);
 }
 
 for (const theme of themes) {

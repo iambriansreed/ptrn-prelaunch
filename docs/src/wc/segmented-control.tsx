@@ -6,15 +6,15 @@ import { iconSlotHtml, slottedIcon } from 'src/wc/tab-list-demo';
 import { WebComponentDemo } from 'src/wc/types';
 
 /** The elements as React components for the demo. A boolean attribute is '' for on and undefined for off. */
-const PttrnSegmentedControl = 'pttrn-segmented-control' as unknown as ComponentType<any>;
-const PttrnSegmentedControlItem = 'pttrn-segmented-control-item' as unknown as ComponentType<any>;
+const PtrnSegmentedControl = 'ptrn-segmented-control' as unknown as ComponentType<any>;
+const PtrnSegmentedControlItem = 'ptrn-segmented-control-item' as unknown as ComponentType<any>;
 
 const escapeAttr = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
-/** The React demo state rendered as the `pttrn-segmented-control` element tree. */
+/** The React demo state rendered as the `ptrn-segmented-control` element tree. */
 function SegmentedControlWc({ options = [], value, label, size, width, iconsOnly }: Partial<SegmentedControlProps>) {
     return (
-        <PttrnSegmentedControl
+        <PtrnSegmentedControl
             icons-only={iconsOnly ? '' : undefined}
             label={label}
             size={size}
@@ -22,7 +22,7 @@ function SegmentedControlWc({ options = [], value, label, size, width, iconsOnly
             width={width}
         >
             {options.map((option, index) => (
-                <PttrnSegmentedControlItem
+                <PtrnSegmentedControlItem
                     disabled={option.disabled ? '' : undefined}
                     key={`${option.value}-${index}`}
                     label={option.label}
@@ -30,9 +30,9 @@ function SegmentedControlWc({ options = [], value, label, size, width, iconsOnly
                 >
                     {slottedIcon(option.icon, 'icon')}
                     {slottedIcon(option.iconSelected, 'icon-selected')}
-                </PttrnSegmentedControlItem>
+                </PtrnSegmentedControlItem>
             ))}
-        </PttrnSegmentedControl>
+        </PtrnSegmentedControl>
     );
 }
 
@@ -62,31 +62,31 @@ function segmentedControlToHtml({
             const icons = [iconSlotHtml(option.icon, 'icon'), iconSlotHtml(option.iconSelected, 'icon-selected')]
                 .filter(Boolean)
                 .join('\n');
-            return `<pttrn-segmented-control-item ${itemAttrs.join(' ')}>${icons ? `\n${icons}\n` : ''}</pttrn-segmented-control-item>`;
+            return `<ptrn-segmented-control-item ${itemAttrs.join(' ')}>${icons ? `\n${icons}\n` : ''}</ptrn-segmented-control-item>`;
         })
         .join('\n');
-    return `<pttrn-segmented-control${attrs.length ? ` ${attrs.join(' ')}` : ''}>\n${items}\n</pttrn-segmented-control>`;
+    return `<ptrn-segmented-control${attrs.length ? ` ${attrs.join(' ')}` : ''}>\n${items}\n</ptrn-segmented-control>`;
 }
 
-const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/pttrn-web.min.js"></script>
+const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
-<pttrn-segmented-control label="View" value="1">
-    <pttrn-segmented-control-item value="1" label="Option 1"></pttrn-segmented-control-item>
-    <pttrn-segmented-control-item value="2" label="Option 2"></pttrn-segmented-control-item>
-    <pttrn-segmented-control-item value="3" label="Option 3"></pttrn-segmented-control-item>
-</pttrn-segmented-control>
+<ptrn-segmented-control label="View" value="1">
+    <ptrn-segmented-control-item value="1" label="Option 1"></ptrn-segmented-control-item>
+    <ptrn-segmented-control-item value="2" label="Option 2"></ptrn-segmented-control-item>
+    <ptrn-segmented-control-item value="3" label="Option 3"></ptrn-segmented-control-item>
+</ptrn-segmented-control>
 
 <script>
-    document.querySelector('pttrn-segmented-control').addEventListener('pttrn-change', (event) => {
+    document.querySelector('ptrn-segmented-control').addEventListener('ptrn-change', (event) => {
         console.log('Selected', event.detail.value);
     });
 </script>`;
 
 export const segmentedControlWc: WebComponentDemo = {
-    tag: 'pttrn-segmented-control',
+    tag: 'ptrn-segmented-control',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. Selecting a segment sets `value` and fires `pttrn-change`; put an icon in the `icon` and `icon-selected` slots of an item.',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. Selecting a segment sets `value` and fires `ptrn-change`; put an icon in the `icon` and `icon-selected` slots of an item.',
     Wrapper: SegmentedControlWc,
     toHtml: segmentedControlToHtml,
 };

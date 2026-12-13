@@ -4,7 +4,7 @@ import { hasNoBasicA11yIssues } from '-/rtl/hasNoBasicA11yIssues';
 import { describeBehaviors } from '-/rtl/spec';
 import { render, screen } from '-/rtl/util';
 
-const bar = () => document.querySelector('[data-pttrn="progression-stepper-bar"]') as HTMLElement;
+const bar = () => document.querySelector('[data-ptrn="progression-stepper-bar"]') as HTMLElement;
 const segments = () => Array.from(bar().querySelectorAll<HTMLElement>('[data-step]'));
 const completed = () => segments().map((segment) => segment.hasAttribute('data-complete'));
 

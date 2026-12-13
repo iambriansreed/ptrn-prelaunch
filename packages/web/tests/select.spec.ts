@@ -10,14 +10,14 @@ const mount = (page: Page, html: string) => mountQuirks(page, `<!doctype html>${
 type Option = { value: string; label: string; disabled?: boolean; subText?: string; trailing?: string };
 
 const item = ({ value, label, disabled, subText, trailing }: Option) =>
-    `<pttrn-select-item value="${value}" label="${label}"${disabled ? ' disabled' : ''}${
+    `<ptrn-select-item value="${value}" label="${label}"${disabled ? ' disabled' : ''}${
         subText ? ` sub-text="${subText}"` : ''
-    }>${trailing ? `<span slot="trailing">${trailing}</span>` : ''}</pttrn-select-item>`;
+    }>${trailing ? `<span slot="trailing">${trailing}</span>` : ''}</ptrn-select-item>`;
 
 const select = (attributes = '', options: Option[] = OPTIONS) =>
-    `<div style="width: 320px"><pttrn-select aria-label="Letter" name="letter" placeholder="Pick one" ${attributes}>${options
+    `<div style="width: 320px"><ptrn-select aria-label="Letter" name="letter" placeholder="Pick one" ${attributes}>${options
         .map(item)
-        .join('')}</pttrn-select></div><p>Outside</p>`;
+        .join('')}</ptrn-select></div><p>Outside</p>`;
 
 const OPTIONS: Option[] = [
     { value: 'a', label: 'Alpha' },
@@ -46,20 +46,20 @@ const PRESETS = {
 };
 
 const control = (page: Page) => page.getByRole('combobox');
-const listbox = (page: Page) => page.locator('pttrn-select [role="listbox"]');
+const listbox = (page: Page) => page.locator('ptrn-select [role="listbox"]');
 const option = (page: Page, name: string) => page.getByRole('option', { name, exact: true });
 
-/** Records `pttrn-change` values on the page. */
+/** Records `ptrn-change` values on the page. */
 const recordChanges = (page: Page) =>
     page.evaluate(() => {
         (window as unknown as { changes: string[] }).changes = [];
-        document.addEventListener('pttrn-change', (event) =>
+        document.addEventListener('ptrn-change', (event) =>
             (window as unknown as { changes: string[] }).changes.push((event as CustomEvent).detail.value),
         );
     });
 const changes = (page: Page) => page.evaluate(() => (window as unknown as { changes: string[] }).changes);
 
-test.describe('pttrn-select', () => {
+test.describe('ptrn-select', () => {
     test('the list is as wide as the control, under it, unless menu-width says otherwise', async ({ page }) => {
         await mount(page, select());
         await control(page).click();
@@ -134,14 +134,14 @@ describeBehaviors(spec, {
         await option(page, 'Gamma').click();
         expect(await changes(page)).toEqual(['c']);
         await expect(control(page)).toHaveAttribute('aria-expanded', 'false');
-        await expect(page.locator('pttrn-select')).toHaveJSProperty('value', 'c');
+        await expect(page.locator('ptrn-select')).toHaveJSProperty('value', 'c');
     },
     'shows-selection': async ({ page }) => {
         await mount(page, `<form>${select()}</form>`);
         await expect(control(page)).toContainText('Pick one');
         const value = () => page.evaluate(() => new FormData(document.querySelector('form')!).get('letter'));
         expect(await value()).toBeNull();
-        await page.locator('pttrn-select').evaluate((el) => ((el as HTMLElement & { value: string }).value = 'c'));
+        await page.locator('ptrn-select').evaluate((el) => ((el as HTMLElement & { value: string }).value = 'c'));
         await expect(control(page)).toContainText('Gamma');
         expect(await value()).toBe('c');
     },
@@ -197,19 +197,19 @@ describeBehaviors(spec, {
     labelled: async ({ page }) => {
         await mount(page, select());
         await expect(control(page)).toHaveAccessibleName('Letter Pick one');
-        await page.locator('pttrn-select').evaluate((el) => ((el as HTMLElement & { value: string }).value = 'a'));
+        await page.locator('ptrn-select').evaluate((el) => ((el as HTMLElement & { value: string }).value = 'a'));
         await expect(control(page)).toHaveAccessibleName('Letter Alpha');
-        await page.locator('pttrn-select').evaluate((el) => el.removeAttribute('aria-label'));
+        await page.locator('ptrn-select').evaluate((el) => el.removeAttribute('aria-label'));
         await expect(control(page)).toHaveAccessibleName('Alpha');
     },
     'axe-clean': async ({ page }) => {
         for (const html of Object.values(PRESETS)) {
             await mount(page, html);
-            let results = await new AxeBuilder({ page }).include('pttrn-select').analyze();
+            let results = await new AxeBuilder({ page }).include('ptrn-select').analyze();
             expect(results.violations).toEqual([]);
             await control(page).click();
             await expect(listbox(page)).toBeVisible();
-            results = await new AxeBuilder({ page }).include('pttrn-select').analyze();
+            results = await new AxeBuilder({ page }).include('ptrn-select').analyze();
             expect(results.violations).toEqual([]);
         }
     },

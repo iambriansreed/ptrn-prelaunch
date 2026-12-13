@@ -74,7 +74,7 @@ function deepEqualObjects(obj1: Record<string, any>, obj2: Record<string, any>, 
 
 export function ComponentProvider({ children, component }: PropsWithChildren<{ component: DemoComponent }>) {
     const { name, defaultState, presets, functionProps } = component;
-    const key = `pttrn-${VERSION}.${BUILD}-${name}`;
+    const key = `ptrn-${VERSION}.${BUILD}-${name}`;
 
     const [propState, setPropStateBase, resetPropState, hasPropStore] = useStoreState<Record<string, any>>(
         `${key}-prop-state`,

@@ -16,12 +16,12 @@ import styles from './chip.scss';
  *   a trailing icon.
  * - `onClick` becomes the native `click` event; a disabled chip stops it.
  *
- * @element pttrn-chip
+ * @element ptrn-chip
  * @slot leading-icon - An icon before the label, decorative (aria-hidden).
  * @slot trailing-icon - An icon after the label, decorative (aria-hidden). It replaces the badge.
  * @csspart chip - The inner `<button>`.
  */
-export class PttrnChip extends LitElement {
+export class PtrnChip extends LitElement {
     static shadowRootOptions = { ...LitElement.shadowRootOptions, delegatesFocus: true };
 
     static properties = {
@@ -100,7 +100,7 @@ export class PttrnChip extends LitElement {
             aria-pressed=${ifDefined(pressed)}
             data-disabled=${ifDefined(this.disabled ? '' : undefined)}
             data-flat=${ifDefined(this.flat ? '' : undefined)}
-            data-pttrn="chip"
+            data-ptrn="chip"
             data-selected=${ifDefined(this.selected ? '' : undefined)}
             data-touch-target-parent
             part="chip"
@@ -120,10 +120,10 @@ export class PttrnChip extends LitElement {
     }
 }
 
-define('pttrn-chip', PttrnChip);
+define('ptrn-chip', PtrnChip);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-chip': PttrnChip;
+        'ptrn-chip': PtrnChip;
     }
 }

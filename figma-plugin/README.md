@@ -1,15 +1,15 @@
-# pttrn Export Tokens
+# ptrn Export Tokens
 
 A Figma plugin that exports the file's variables and styles (paint, effect, text and grid) as token files in the standard design token format and as a stylesheet of custom properties. The token files are the source `@ptrn/styles` builds from; the stylesheet works on its own for anyone else.
 
 ## Install it in Figma
 
-From Figma: **Plugins > Development > "Import Plugin from Manifest..."** and select `manifest.json` from the [`figma-plugin`](https://github.com/iambriansreed/pttrn/tree/main/figma-plugin) folder.
+From Figma: **Plugins > Development > "Import Plugin from Manifest..."** and select `manifest.json` from the [`figma-plugin`](https://github.com/iambriansreed/ptrn/tree/main/figma-plugin) folder.
 
 ## Run it
 
 1. Build the plugin: `npm run build --workspace ptrn-figma-plugin` from the monorepo root (or `npm run dev --workspace ptrn-figma-plugin` while developing).
-2. In Figma: **Plugins > Development > pttrn Export Tokens**.
+2. In Figma: **Plugins > Development > ptrn Export Tokens**.
 3. Wait for the progress bar to finish, then click **Download CSS** (a single `.css` file) or **Copy CSS**. When the export has image fills or theme files, the download becomes **Download ZIP**: the stylesheets plus an `images/` folder.
 4. Unzip it into your project, or paste the copied stylesheet into a `.css` file.
 
@@ -26,7 +26,7 @@ Load `tokens.css`, then one theme file. Each theme file is complete, so it does 
 
 The ZIP always holds a `tokens/` folder: `manifest.json` and one file in the [standard design token format](https://www.designtokens.org/) per variable collection, or one per mode for a collection with several modes (`<collection>/<mode>.tokens.json`). Styles are grouped the same way (`effect-styles.tokens.json`). The manifest records the Figma file, the export time and the plugin version, and lists every collection with its `data-*` attribute, modes and default mode.
 
-Each file's top-level group is the collection slug, so a reference is unambiguous across collections (`{color.usa.color.red.50}`). Every token carries `$extensions.pttrn.css` (its custom property name, exactly as the stylesheet declares it) and `$extensions.pttrn.figma` (its name in Figma). Colors are `srgb` objects with a hex fallback, sizes are `dimension` objects, font names are `fontFamily`, and a Figma string that no standard type fits uses `string`, pttrn's extension of the type list. A value the standard format cannot express (a gradient, an image fill, a `font` shorthand) stays in the stylesheet only; the header lists them.
+Each file's top-level group is the collection slug, so a reference is unambiguous across collections (`{color.usa.color.red.50}`). Every token carries `$extensions.ptrn.css` (its custom property name, exactly as the stylesheet declares it) and `$extensions.ptrn.figma` (its name in Figma). Colors are `srgb` objects with a hex fallback, sizes are `dimension` objects, font names are `fontFamily`, and a Figma string that no standard type fits uses `string`, ptrn's extension of the type list. A value the standard format cannot express (a gradient, an image fill, a `font` shorthand) stays in the stylesheet only; the header lists them.
 
 To refresh `@ptrn/styles`, replace its `tokens/` folder with the one from the ZIP and run `npm run build --workspace @ptrn/styles`.
 

@@ -11,7 +11,7 @@ const Subject = (props: Partial<InputProps>) => (
     <Input aria-label="Example label" name="input-name" onChange={() => {}} value="text value" {...props} />
 );
 const input = () => screen.getByRole('textbox');
-const container = () => document.querySelector('[data-pttrn="input"]') as HTMLElement;
+const container = () => document.querySelector('[data-ptrn="input"]') as HTMLElement;
 const clearButton = () => screen.queryByRole('button', { name: 'Clear' });
 
 describe('Input (RTL)', () => {

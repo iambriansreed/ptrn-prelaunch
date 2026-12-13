@@ -51,10 +51,10 @@ function dots(currentIndex: number, total: number) {
  * | `gap`       | `gap` attribute        | Pixels between slides; 16 by default.                     |
  * | `style`     | `style` attribute      | On the element itself.                                    |
  *
- * @element pttrn-carousel
+ * @element ptrn-carousel
  * @slot - The slides, one per child element.
  */
-export class PttrnCarousel extends LitElement {
+export class PtrnCarousel extends LitElement {
     static shadowRootOptions: ShadowRootInit = { ...LitElement.shadowRootOptions, slotAssignment: 'manual' };
 
     static properties = {
@@ -76,8 +76,8 @@ export class PttrnCarousel extends LitElement {
     declare _index: number;
     declare _count: number;
 
-    private readonly _previousTipId = uniqueId('pttrn-carousel-previous');
-    private readonly _nextTipId = uniqueId('pttrn-carousel-next');
+    private readonly _previousTipId = uniqueId('ptrn-carousel-previous');
+    private readonly _nextTipId = uniqueId('ptrn-carousel-next');
     private readonly _observer = new MutationObserver(() => this._countSlides());
     private _touchStart: number | null = null;
     private _touchEnd: number | null = null;
@@ -203,7 +203,7 @@ export class PttrnCarousel extends LitElement {
             <div
                 aria-label=${this.label || 'carousel'}
                 aria-roledescription="carousel"
-                data-pttrn="carousel"
+                data-ptrn="carousel"
                 role="region"
                 style=${style}
             >
@@ -241,10 +241,10 @@ export class PttrnCarousel extends LitElement {
     }
 }
 
-define('pttrn-carousel', PttrnCarousel);
+define('ptrn-carousel', PtrnCarousel);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-carousel': PttrnCarousel;
+        'ptrn-carousel': PtrnCarousel;
     }
 }

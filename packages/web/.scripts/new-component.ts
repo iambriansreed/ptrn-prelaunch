@@ -25,7 +25,7 @@ const kebab = name
     .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
     .replace(/([A-Z])([A-Z][a-z])/g, '$1-$2')
     .toLowerCase();
-const tag = `pttrn-${kebab}`;
+const tag = `ptrn-${kebab}`;
 const dir = path.join(root, 'src/components', name);
 
 if (fs.existsSync(dir)) {
@@ -49,7 +49,7 @@ import { version as webVersion } from '../../../packages/web/package.json';
 import { WebComponentDemo } from 'src/wc/types';
 
 /** The element as a React component for the demo. A boolean attribute is '' for on and undefined for off. */
-const Pttrn__NAME__ = '__TAG__' as unknown as ComponentType<any>;
+const Ptrn__NAME__ = '__TAG__' as unknown as ComponentType<any>;
 
 const escapeAttr = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
@@ -64,7 +64,7 @@ const attributes = (props: Record<string, unknown>) =>
 
 /** The React demo state (the props table) rendered as the element. */
 function __NAME__Wc({ children, ...props }: Partial<__NAME__Props> & { children?: ReactNode }) {
-    return <Pttrn__NAME__ {...attributes(props)}>{children}</Pttrn__NAME__>;
+    return <Ptrn__NAME__ {...attributes(props)}>{children}</Ptrn__NAME__>;
 }
 
 /** The HTML a Web Component user writes for the current demo state. */
@@ -76,7 +76,7 @@ function __CAMEL__ToHtml({ children, ...props }: Record<string, unknown>) {
     return \`<__TAG__\${attrs.length ? \` \${attrs.join(' ')}\` : ''}>\${inner}</__TAG__>\`;
 }
 
-const USAGE = \`<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@\${webVersion}/dist/cdn/pttrn-web.min.js"></script>
+const USAGE = \`<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@\${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
 <__TAG__>Content</__TAG__>\`;
 
@@ -108,7 +108,7 @@ import styles from './${kebab}.scss';
  * @element ${tag}
  * @slot - The content.
  */
-export class Pttrn${name} extends LitElement {
+export class Ptrn${name} extends LitElement {
     static properties = {};
 
     static styles = styles;
@@ -118,11 +118,11 @@ export class Pttrn${name} extends LitElement {
     }
 }
 
-define('${tag}', Pttrn${name});
+define('${tag}', Ptrn${name});
 
 declare global {
     interface HTMLElementTagNameMap {
-        '${tag}': Pttrn${name};
+        '${tag}': Ptrn${name};
     }
 }
 `,

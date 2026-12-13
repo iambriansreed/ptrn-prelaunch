@@ -5,7 +5,7 @@ import { mount } from './mount';
 import { describeBehaviors } from './spec';
 
 // Monday 10 June 2024. The grid covers that month in six weeks, from Sunday 26 May to Saturday 6 July.
-const calendar = (attributes = 'value="2024-06-10"') => `<pttrn-calendar ${attributes}></pttrn-calendar>`;
+const calendar = (attributes = 'value="2024-06-10"') => `<ptrn-calendar ${attributes}></ptrn-calendar>`;
 
 /** Mirrors the presets in `packages/react/src/components/Calendar/CalendarExample.tsx`. */
 const PRESETS = {
@@ -35,7 +35,7 @@ const today = () => {
     };
 };
 
-const host = (page: Page) => page.locator('pttrn-calendar');
+const host = (page: Page) => page.locator('ptrn-calendar');
 const title = (page: Page) => host(page).locator('[data-title]');
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
 // A day is a cell named with its full date.
@@ -60,24 +60,24 @@ const setValue = (page: Page, value: string | null) =>
         (el, next) => (next === null ? el.removeAttribute('value') : el.setAttribute('value', next)),
         value,
     );
-/** Records each pttrn-change detail value. */
+/** Records each ptrn-change detail value. */
 const record = (page: Page) =>
     page.evaluate(() => {
         (window as unknown as { changes: string[] }).changes = [];
-        document.addEventListener('pttrn-change', (event) =>
+        document.addEventListener('ptrn-change', (event) =>
             (window as unknown as { changes: string[] }).changes.push((event as CustomEvent).detail.value),
         );
     });
 const changes = (page: Page) => page.evaluate(() => (window as unknown as { changes: string[] }).changes);
 const focusedIsBody = (page: Page) => page.evaluate(() => document.activeElement === document.body);
 
-test.describe('pttrn-calendar', () => {
-    test('choosing a day sets value and fires pttrn-change with the Date', async ({ page }) => {
+test.describe('ptrn-calendar', () => {
+    test('choosing a day sets value and fires ptrn-change with the Date', async ({ page }) => {
         await mount(page, calendar());
         const detail = page.evaluate(
             () =>
                 new Promise<{ value: string; date: string }>((resolve) =>
-                    document.addEventListener('pttrn-change', (event) => {
+                    document.addEventListener('ptrn-change', (event) => {
                         const { value, date } = (event as CustomEvent).detail;
                         resolve({ value, date: (date as Date).toDateString() });
                     }),
@@ -260,7 +260,7 @@ describeBehaviors(spec, {
     ids: async ({ page }) => {
         await mount(page, calendar('id="cal" value="2024-06-10"'));
 
-        await expect(host(page).locator('[data-pttrn="calendar"]')).toHaveAttribute('id', 'cal');
+        await expect(host(page).locator('[data-ptrn="calendar"]')).toHaveAttribute('id', 'cal');
         await expect(title(page)).toHaveAttribute('id', 'cal-title');
         await expect(page.getByRole('grid')).toHaveAttribute('aria-labelledby', 'cal-title');
         await expect(day(page, '10 June 2024')).toHaveAttribute('id', 'cal-option-06-10-2024');
@@ -323,7 +323,7 @@ describeBehaviors(spec, {
     'axe-clean': async ({ page }) => {
         for (const html of Object.values(PRESETS)) {
             await mount(page, html);
-            const results = await new AxeBuilder({ page }).include('pttrn-calendar').analyze();
+            const results = await new AxeBuilder({ page }).include('ptrn-calendar').analyze();
             expect(results.violations).toEqual([]);
         }
     },

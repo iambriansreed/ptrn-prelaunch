@@ -8,9 +8,9 @@ const ITEMS = ['Apple Pie', 'Apple Tart', 'Banana Split', 'Cherry Tart'];
 
 /** A search bar named "Desserts" with the four items, plus `attributes`. */
 const searchBar = (attributes = '', items = ITEMS) =>
-    `<div style="width: 320px"><pttrn-search-bar aria-label="Desserts" name="dessert" ${attributes}>${items
-        .map((label) => `<pttrn-search-bar-item label="${label}"></pttrn-search-bar-item>`)
-        .join('')}</pttrn-search-bar></div>`;
+    `<div style="width: 320px"><ptrn-search-bar aria-label="Desserts" name="dessert" ${attributes}>${items
+        .map((label) => `<ptrn-search-bar-item label="${label}"></ptrn-search-bar-item>`)
+        .join('')}</ptrn-search-bar></div>`;
 
 const DESSERTS = [
     'Apple Pie',
@@ -28,32 +28,32 @@ const DESSERTS = [
 /** Mirrors `packages/react/src/components/SearchBar/SearchBarExample.tsx` (its default items) and the field case. */
 const PRESETS = {
     Default: searchBar('aria-label="search bar aria-label"', DESSERTS),
-    Field: `<div style="width: 320px"><pttrn-search-bar label="Dessert" helper-text="Search the menu" name="dessert">${DESSERTS.map(
-        (label) => `<pttrn-search-bar-item label="${label}"></pttrn-search-bar-item>`,
-    ).join('')}</pttrn-search-bar></div>`,
+    Field: `<div style="width: 320px"><ptrn-search-bar label="Dessert" helper-text="Search the menu" name="dessert">${DESSERTS.map(
+        (label) => `<ptrn-search-bar-item label="${label}"></ptrn-search-bar-item>`,
+    ).join('')}</ptrn-search-bar></div>`,
 };
 
 const field = (page: Page) => page.getByRole('combobox', { name: 'Desserts' });
 const listbox = (page: Page) => page.getByRole('listbox', { name: 'Search results' });
 const active = (page: Page) =>
-    page.locator('pttrn-search-bar').evaluate((host) => {
+    page.locator('ptrn-search-bar').evaluate((host) => {
         const input = host.shadowRoot!.querySelector('input')!;
         const id = input.getAttribute('aria-activedescendant');
         return id ? host.shadowRoot!.getElementById(id)?.textContent?.trim() : null;
     });
 const options = (page: Page) => page.getByRole('option').filter({ hasNot: page.locator('[aria-disabled]') });
 
-/** Collects the `detail` of every `pttrn-change`. */
+/** Collects the `detail` of every `ptrn-change`. */
 async function recordChanges(page: Page) {
     await page.evaluate(() => {
         const seen: unknown[] = [];
         (window as unknown as { seen: unknown[] }).seen = seen;
-        document.addEventListener('pttrn-change', (event) => seen.push((event as CustomEvent).detail));
+        document.addEventListener('ptrn-change', (event) => seen.push((event as CustomEvent).detail));
     });
     return () => page.evaluate(() => (window as unknown as { seen: { value: string; item?: object }[] }).seen);
 }
 
-test.describe('pttrn-search-bar', () => {
+test.describe('ptrn-search-bar', () => {
     test('submits the text with a form', async ({ page }) => {
         await mount(page, `<form>${searchBar()}</form>`);
         await field(page).fill('Apple');
@@ -66,7 +66,7 @@ test.describe('pttrn-search-bar', () => {
         await mount(page, `<button>Before</button>${searchBar()}`);
         await field(page).pressSequentially('a');
         await expect(listbox(page)).toBeVisible();
-        const box = (await page.locator('pttrn-search-bar [data-pttrn="input"]').boundingBox())!;
+        const box = (await page.locator('ptrn-search-bar [data-ptrn="input"]').boundingBox())!;
         const list = (await listbox(page).boundingBox())!;
         expect(list.width).toBeCloseTo(box.width, 0);
         expect(list.y).toBeCloseTo(box.y + box.height + 4, 0);
@@ -80,7 +80,7 @@ test.describe('pttrn-search-bar', () => {
         await page.setViewportSize({ width: 800, height: 400 });
         await mount(page, `<div style="position: fixed; bottom: 8px; left: 8px">${searchBar()}</div>`);
         await field(page).pressSequentially('a');
-        const box = (await page.locator('pttrn-search-bar [data-pttrn="input"]').boundingBox())!;
+        const box = (await page.locator('ptrn-search-bar [data-ptrn="input"]').boundingBox())!;
         const list = (await listbox(page).boundingBox())!;
         expect(list.y + list.height).toBeCloseTo(box.y - 4, 0);
     });
@@ -183,19 +183,19 @@ describeBehaviors(spec, {
         const row = page.getByRole('option', { name: /No results found/ });
         await expect(row).toHaveAttribute('aria-disabled', 'true');
         expect(await active(page)).toContain('No results found');
-        const live = page.locator('pttrn-search-bar [aria-live]');
+        const live = page.locator('ptrn-search-bar [aria-live]');
         await expect(live).toHaveText('No results found');
         await expect(live).toHaveAttribute('aria-live', 'assertive');
     },
     'axe-clean': async ({ page }) => {
         for (const html of Object.values(PRESETS)) {
             await mount(page, html);
-            let results = await new AxeBuilder({ page }).include('pttrn-search-bar').analyze();
+            let results = await new AxeBuilder({ page }).include('ptrn-search-bar').analyze();
             expect(results.violations).toEqual([]);
 
             await page.getByRole('combobox').pressSequentially('a');
             await expect(page.getByRole('listbox')).toBeVisible();
-            results = await new AxeBuilder({ page }).include('pttrn-search-bar').analyze();
+            results = await new AxeBuilder({ page }).include('ptrn-search-bar').analyze();
             expect(results.violations).toEqual([]);
         }
     },

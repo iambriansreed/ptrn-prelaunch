@@ -1,8 +1,8 @@
 // The tooltip of `TooltipController` (src/utils/tooltip.ts), used by Button and Fab, with the rules of
-// `[data-pttrn='tooltip']` in @ptrn/react. It opens as a manual popover, so the user agent's popover box (inset, margin,
+// `[data-ptrn='tooltip']` in @ptrn/react. It opens as a manual popover, so the user agent's popover box (inset, margin,
 // border, padding, background) is reset. Avatar and Tag use a separate helper (internal/tooltip.ts, _tooltip.scss); merge
-// the two once pttrn-tooltip lands.
-[data-pttrn='tooltip'] {
+// the two once ptrn-tooltip lands.
+[data-ptrn='tooltip'] {
     --arrow-size: var(--usa-spacing-05);
     --arrow-offset: calc(var(--arrow-size) * -2);
     --arrow-color: var(--theme-color-ink);

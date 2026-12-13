@@ -16,7 +16,7 @@ export default ({ mode, command }: { mode: string; command: 'build' | 'serve' })
     process.env = { ...process.env, ...loadEnv(mode, process.cwd()) };
 
     // Set VITE_DEV_HOST (for example in docs/.env.local) when the dev server is reached through a local HTTPS proxy
-    // such as https://pttrn.local: the HMR socket then connects through that origin on 443 instead of localhost.
+    // such as https://ptrn.local: the HMR socket then connects through that origin on 443 instead of localhost.
     const proxyHost = process.env.VITE_DEV_HOST;
 
     return defineConfig({

@@ -97,7 +97,7 @@ describe('exporting the fixture with the kit theme collection', () => {
     it('writes a manifest with provenance and every collection', () => {
         const manifest = tokenFile(result, 'manifest.json');
         assert.equal(manifest.source.figmaFile, fixture.name);
-        assert.equal(manifest.source.exporter, 'pttrn Export Tokens');
+        assert.equal(manifest.source.exporter, 'ptrn Export Tokens');
         assert.equal(manifest.source.pluginVersion, version);
         assert.match(manifest.source.exportedAt, /^[A-Z][a-z]+ \d{1,2}, \d{4} at /);
 
@@ -141,12 +141,12 @@ describe('exporting the fixture with the kit theme collection', () => {
         assert.equal(result.tokenFiles.length, listed.length + 1);
     });
 
-    it('writes DTCG tokens with types, aliases and the pttrn extension', () => {
+    it('writes DTCG tokens with types, aliases and the ptrn extension', () => {
         const color = tokensOf(tokenFile(result, 'color.tokens.json'));
         assert.deepEqual(color['color.usa.color.red.50'], {
             $type: 'color',
             $value: { colorSpace: 'srgb', components: [0.8471, 0.2235, 0.2], alpha: 1, hex: '#d83933' },
-            $extensions: { pttrn: { css: '--usa-color-red-50', figma: '!-usa/color/red/50' } },
+            $extensions: { ptrn: { css: '--usa-color-red-50', figma: '!-usa/color/red/50' } },
         });
         assert.equal(color['color.usa.color.black-transparent.10'].$value.alpha, 0.1);
 
@@ -154,13 +154,13 @@ describe('exporting the fixture with the kit theme collection', () => {
         assert.deepEqual(spacing['spacing.usa.spacing.1'].$value, { value: 8, unit: 'px' });
         assert.equal(spacing['spacing.usa.spacing.1'].$type, 'dimension');
         const spacing2 = tokensOf(tokenFile(result, 'spacing-2.tokens.json'));
-        assert.equal(spacing2['spacing-2.usa.spacing.1'].$extensions.pttrn.css, '--spacing-usa-spacing-1');
+        assert.equal(spacing2['spacing-2.usa.spacing.1'].$extensions.ptrn.css, '--spacing-usa-spacing-1');
 
         const font = tokensOf(tokenFile(result, 'font.tokens.json'));
         assert.deepEqual(font['font.usa.font-weight.bold'], {
             $type: 'number',
             $value: 700,
-            $extensions: { pttrn: { css: '--usa-font-weight-bold', figma: '!-usa/font-weight/bold' } },
+            $extensions: { ptrn: { css: '--usa-font-weight-bold', figma: '!-usa/font-weight/bold' } },
         });
         assert.equal(font['font.usa.font-family.sans'].$type, 'fontFamily');
         assert.equal(font['font.usa.font-family.sans'].$value, 'Public Sans');
@@ -172,7 +172,7 @@ describe('exporting the fixture with the kit theme collection', () => {
         assert.deepEqual(dark['uswds-theme.theme.focus.style'], {
             $type: 'string',
             $value: 'outline',
-            $extensions: { pttrn: { css: '--theme-focus-style', figma: '#-theme/focus/style' } },
+            $extensions: { ptrn: { css: '--theme-focus-style', figma: '#-theme/focus/style' } },
         });
         const light = tokensOf(tokenFile(result, 'uswds-theme/default.tokens.json'));
         assert.equal(light['uswds-theme.theme.color.ink'].$value, '{color.usa.color.gray.90}');

@@ -8,7 +8,7 @@ import { describeBehaviors } from '-/rtl/spec';
 import { render, screen } from '-/rtl/util';
 
 const presets = presetsFor(() => {});
-const item = () => document.querySelector('[data-pttrn="list-item"]') as HTMLElement;
+const item = () => document.querySelector('[data-ptrn="list-item"]') as HTMLElement;
 
 describe('ListItem (RTL)', () => {
     it('renders', () => {

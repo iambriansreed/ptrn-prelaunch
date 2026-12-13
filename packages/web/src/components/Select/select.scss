@@ -9,7 +9,7 @@
 }
 
 // React's Select button (select.scss), with the ListItem it shows the current option in.
-[data-pttrn='select'] {
+[data-ptrn='select'] {
     --select-background: var(--theme-body-background-color);
     --select-border-color: var(--theme-color-base-medium);
     --select-text-color: var(--theme-body-text-color);
@@ -43,7 +43,7 @@
         width: var(--usa-spacing-3);
     }
 
-    > [data-pttrn='list-item'] {
+    > [data-ptrn='list-item'] {
         @include list-item.list-item;
 
         background: transparent;
@@ -114,7 +114,7 @@
         display: none;
     }
 
-    [data-pttrn='list-item'] {
+    [data-ptrn='list-item'] {
         @include list-item.list-item;
     }
 }

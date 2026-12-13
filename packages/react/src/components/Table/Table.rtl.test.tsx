@@ -67,7 +67,7 @@ const Subject = (props: Partial<TableProps<StateRow>>) => (
     <Table columns={COLUMNS} data={states()} title="State Capitals" {...props} />
 );
 
-const root = () => document.querySelector('[data-pttrn="table"]') as HTMLElement;
+const root = () => document.querySelector('[data-ptrn="table"]') as HTMLElement;
 const table = () => screen.getByRole('table');
 const header = (name: string) => screen.getByRole('columnheader', { name });
 const sortButton = (name: string) => screen.getByRole('button', { name });
@@ -75,7 +75,7 @@ const bodyRows = () => Array.from(document.querySelectorAll('tbody tr'));
 /** The text of one column, top to bottom. */
 const column = (key: string) =>
     Array.from(document.querySelectorAll(`td[data-cell="${key}"]`), (cell) => cell.textContent);
-const liveRegion = () => document.querySelector('[data-pttrn-aria-live]');
+const liveRegion = () => document.querySelector('[data-ptrn-aria-live]');
 
 describe('Table (RTL)', () => {
     it('has no basic a11y issues', hasNoBasicA11yIssues(<Subject />));

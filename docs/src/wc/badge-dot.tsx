@@ -7,17 +7,17 @@ import { version as webVersion } from '../../../packages/web/package.json';
 import { WebComponentDemo } from 'src/wc/types';
 
 /** The elements as React components for the demo. A boolean attribute is '' for on and undefined for off. */
-const PttrnBadgeDot = 'pttrn-badge-dot' as unknown as ComponentType<any>;
-const PttrnAvatar = 'pttrn-avatar' as unknown as ComponentType<any>;
-const PttrnButton = 'pttrn-button' as unknown as ComponentType<any>;
+const PtrnBadgeDot = 'ptrn-badge-dot' as unknown as ComponentType<any>;
+const PtrnAvatar = 'ptrn-avatar' as unknown as ComponentType<any>;
+const PtrnButton = 'ptrn-button' as unknown as ComponentType<any>;
 
 /** What the dot is attached to in the React example (`BadgeDotExample.tsx`): a button when outlined, else an avatar. */
 const attachedTo = (outline?: boolean) =>
-    outline ? <PttrnButton label="Button" size="large" /> : <PttrnAvatar image="/avatar-01.png" name="Andre Giant" />;
+    outline ? <PtrnButton label="Button" size="large" /> : <PtrnAvatar image="/avatar-01.png" name="Andre Giant" />;
 const attachedToHtml = (outline?: boolean) =>
     outline
-        ? '<pttrn-button label="Button" size="large"></pttrn-button>'
-        : '<pttrn-avatar image="/avatar-01.png" name="Andre Giant"></pttrn-avatar>';
+        ? '<ptrn-button label="Button" size="large"></ptrn-button>'
+        : '<ptrn-avatar image="/avatar-01.png" name="Andre Giant"></ptrn-avatar>';
 
 /** The demo state as attributes, in the order the markup shows them. */
 const attributes = ({ color, size, outline }: Partial<BadgeDotProps>) => ({
@@ -28,7 +28,7 @@ const attributes = ({ color, size, outline }: Partial<BadgeDotProps>) => ({
 
 /** The React demo state (the props table) rendered as the element. */
 function BadgeDotWc(props: Partial<BadgeDotProps>) {
-    return <PttrnBadgeDot {...attributes(props)}>{attachedTo(props.outline)}</PttrnBadgeDot>;
+    return <PtrnBadgeDot {...attributes(props)}>{attachedTo(props.outline)}</PtrnBadgeDot>;
 }
 
 /** The markup a Web Component user writes for the current demo state. */
@@ -36,18 +36,18 @@ function badgeDotToHtml(props: Partial<BadgeDotProps>) {
     const attrs = Object.entries(attributes(props))
         .filter(([, value]) => value !== undefined)
         .map(([key, value]) => (value === '' ? key : `${key}="${value}"`));
-    return `<pttrn-badge-dot${attrs.map((attr) => ` ${attr}`).join('')}>\n${attachedToHtml(props.outline)}\n</pttrn-badge-dot>`;
+    return `<ptrn-badge-dot${attrs.map((attr) => ` ${attr}`).join('')}>\n${attachedToHtml(props.outline)}\n</ptrn-badge-dot>`;
 }
 
-const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/pttrn-web.min.js"></script>
+const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
 <!-- The dot is decorative: the element it marks says what it means in its label. -->
-<pttrn-badge-dot color="secondary" size="12" outline>
+<ptrn-badge-dot color="secondary" size="12" outline>
     <button type="button" aria-label="Messages, new">Messages</button>
-</pttrn-badge-dot>`;
+</ptrn-badge-dot>`;
 
 export const badgeDotWc: WebComponentDemo = {
-    tag: 'pttrn-badge-dot',
+    tag: 'ptrn-badge-dot',
     usage: USAGE,
     usageDescription:
         'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens.',

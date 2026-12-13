@@ -43,7 +43,7 @@ export function UIProvider({ children }: UIProviderProps) {
 
     return (
         <UIContext.Provider
-            data-pttrn-utility="ui-provider"
+            data-ptrn-utility="ui-provider"
             value={{
                 theme,
                 setTheme,

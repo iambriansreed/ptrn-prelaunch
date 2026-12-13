@@ -15,11 +15,11 @@ type Host = ReactiveControllerHost & HTMLElement;
  * ancestor or stacking context hides it. It is placed above the trigger and flips below when there is no room, like
  * `<Tooltip placement="top">` in @ptrn/react. Style it with `@use '../../styles/tooltip';`.
  *
- * This is a private piece of those elements, not the `pttrn-tooltip` element.
+ * This is a private piece of those elements, not the `ptrn-tooltip` element.
  */
 export class TooltipController implements ReactiveController {
     /** The tooltip's id, for the trigger's `aria-labelledby` or `aria-describedby`. */
-    readonly id = uniqueId('pttrn-tooltip');
+    readonly id = uniqueId('ptrn-tooltip');
 
     private _trigger: HTMLElement | null = null;
     private readonly _host: Host;
@@ -55,7 +55,7 @@ export class TooltipController implements ReactiveController {
     /** The tooltip itself. Render it next to the trigger, and only when there is a label. */
     render(label: string) {
         if (!label) return nothing;
-        return html`<div data-pttrn="tooltip" id=${this.id} popover="manual" role="tooltip">
+        return html`<div data-ptrn="tooltip" id=${this.id} popover="manual" role="tooltip">
             <span data-text>${label}</span>
             <span aria-hidden="true" data-arrow></span>
         </div>`;

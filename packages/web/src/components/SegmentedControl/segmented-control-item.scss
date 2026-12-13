@@ -91,6 +91,6 @@
     clip: rect(1px, 1px, 1px, 1px);
 }
 
-[data-pttrn='tooltip'] {
+[data-ptrn='tooltip'] {
     @include tooltip.tooltip;
 }

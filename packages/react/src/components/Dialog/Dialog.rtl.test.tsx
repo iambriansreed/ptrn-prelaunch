@@ -31,7 +31,7 @@ function Opener(props: Partial<DialogProps>) {
     );
 }
 
-const scrim = () => document.querySelector('[data-pttrn="scrim"]') as HTMLElement;
+const scrim = () => document.querySelector('[data-ptrn="scrim"]') as HTMLElement;
 
 describe('Dialog (RTL)', () => {
     it('renders', () => {
@@ -65,7 +65,7 @@ describeBehaviors(spec, {
 
         const dialog = screen.getByRole('dialog');
         expect(dialog).toContainElement(screen.getByText('This is the content of the dialog.'));
-        expect(dialog.closest('[data-pttrn="dialog"]')?.parentElement).toBe(document.body);
+        expect(dialog.closest('[data-ptrn="dialog"]')?.parentElement).toBe(document.body);
     },
     'escape-closes': async () => {
         const user = userEvent.setup();
@@ -119,7 +119,7 @@ describeBehaviors(spec, {
         expect(dialog).toHaveAttribute('aria-modal', 'true');
         expect(dialog).toHaveAttribute('aria-describedby', 'desc');
         expect(dialog).toHaveAttribute('aria-description', 'A description');
-        expect(dialog.parentElement?.closest('[data-pttrn="dialog"]')).toHaveAttribute('role', 'presentation');
+        expect(dialog.parentElement?.closest('[data-ptrn="dialog"]')).toHaveAttribute('role', 'presentation');
     },
     placement: () => {
         const { rerender } = render(
@@ -127,14 +127,14 @@ describeBehaviors(spec, {
                 <Content />
             </Dialog>,
         );
-        expect(document.querySelector('[data-pttrn="dialog"]')).toHaveAttribute('data-placement', 'center');
+        expect(document.querySelector('[data-ptrn="dialog"]')).toHaveAttribute('data-placement', 'center');
 
         rerender(
             <Dialog aria-labelledby="title" onClose={() => {}} open placement="right">
                 <Content />
             </Dialog>,
         );
-        expect(document.querySelector('[data-pttrn="dialog"]')).toHaveAttribute('data-placement', 'right');
+        expect(document.querySelector('[data-ptrn="dialog"]')).toHaveAttribute('data-placement', 'right');
     },
     'focus-moves-in': async () => {
         const user = userEvent.setup();

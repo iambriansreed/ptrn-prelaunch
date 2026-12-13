@@ -1,4 +1,4 @@
-[data-pttrn='accordion'] {
+[data-ptrn='accordion'] {
     display: block;
     width: 100%;
     padding: var(--usa-spacing-1);
@@ -7,7 +7,7 @@
         display: none;
     }
 
-    > [data-pttrn='accordion-item'] {
+    > [data-ptrn='accordion-item'] {
         --border-bottom-color: var(--theme-color-base-medium);
 
         display: flex;

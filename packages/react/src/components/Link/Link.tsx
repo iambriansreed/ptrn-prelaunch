@@ -14,7 +14,7 @@ export type LinkProps = Pick<CommonPropsLibrary, 'disabled'> & {
      * The [href](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a#href) of the link.
      *
      * @example
-     *     https://pttrn.iambrian.com
+     *     https://ptrn.iambrian.com
      */
     href: AnchorHTMLAttributes<unknown>['href'];
     /**
@@ -67,7 +67,7 @@ export function Link({ label, trailingIcon, size, variant, target = '_self', ...
     return (
         <a
             {...props}
-            data-pttrn="link"
+            data-ptrn="link"
             data-size={size}
             data-subtle={variant === 'subtle' || undefined}
             data-subtle-inverse={variant === 'subtle-inverse' || undefined}

@@ -9,7 +9,7 @@ const ICON = '<svg aria-hidden="true" height="16" viewBox="0 0 16 16" width="16"
 const ICON_BUTTON = `<button type="button">${ICON}</button>`;
 
 const tooltip = (attributes = 'label="Example label"', trigger = ICON_BUTTON) =>
-    `<div style="padding: 80px 240px"><pttrn-tooltip ${attributes}>${trigger}</pttrn-tooltip></div>`;
+    `<div style="padding: 80px 240px"><ptrn-tooltip ${attributes}>${trigger}</ptrn-tooltip></div>`;
 
 /**
  * Mirrors the presets in `packages/react/src/components/Tooltip/TooltipExample.tsx`, with buttons as triggers so they
@@ -26,9 +26,9 @@ const PRESETS = {
 
 const trigger = (page: Page) => page.getByRole('button');
 /** The floating box in the shadow root (the top-layer popover). */
-const floating = (page: Page) => page.locator('pttrn-tooltip [data-pttrn="tooltip"]');
+const floating = (page: Page) => page.locator('ptrn-tooltip [data-ptrn="tooltip"]');
 
-test.describe('pttrn-tooltip', () => {
+test.describe('ptrn-tooltip', () => {
     test('renders the label inside the floating box', async ({ page }) => {
         await mount(page, PRESETS.Default);
         await trigger(page).hover();
@@ -44,7 +44,7 @@ test.describe('pttrn-tooltip', () => {
             const [box, button, arrow] = await Promise.all([
                 floating(page).boundingBox(),
                 trigger(page).boundingBox(),
-                page.locator('pttrn-tooltip [data-arrow]').boundingBox(),
+                page.locator('ptrn-tooltip [data-arrow]').boundingBox(),
             ]);
             const gap = {
                 top: button!.y - (box!.y + box!.height),
@@ -63,7 +63,7 @@ test.describe('pttrn-tooltip', () => {
     test('flips to the other side when there is no room', async ({ page }) => {
         await mount(
             page,
-            '<pttrn-tooltip label="Example label" placement="top"><button type="button">Trigger button</button></pttrn-tooltip>',
+            '<ptrn-tooltip label="Example label" placement="top"><button type="button">Trigger button</button></ptrn-tooltip>',
         );
         await trigger(page).hover();
         await expect(floating(page)).toHaveAttribute('data-placement', 'bottom');
@@ -72,7 +72,7 @@ test.describe('pttrn-tooltip', () => {
     test('hide-tail hides the arrow and halves the gap', async ({ page }) => {
         await mount(page, tooltip('label="Example label" hide-tail'));
         await trigger(page).hover();
-        await expect(page.locator('pttrn-tooltip [data-arrow]')).toHaveCSS('opacity', '0');
+        await expect(page.locator('ptrn-tooltip [data-arrow]')).toHaveCSS('opacity', '0');
         const [box, button] = await Promise.all([floating(page).boundingBox(), trigger(page).boundingBox()]);
         expect(button!.y - (box!.y + box!.height)).toBeCloseTo(4, 0);
     });
@@ -91,7 +91,7 @@ test.describe('pttrn-tooltip', () => {
 
     test('removes its wiring when the label is cleared, and restores it when set again', async ({ page }) => {
         await mount(page, PRESETS.Default);
-        const element = page.locator('pttrn-tooltip');
+        const element = page.locator('ptrn-tooltip');
         await element.evaluate((el) => el.setAttribute('label', ''));
         await expect(trigger(page)).not.toHaveAttribute('aria-labelledby');
         await expect(page.locator('[role="tooltip"]')).toHaveCount(0);
@@ -150,7 +150,7 @@ describeBehaviors(spec, {
         for (const html of Object.values(PRESETS)) {
             await mount(page, html);
             await trigger(page).hover();
-            const results = await new AxeBuilder({ page }).include('pttrn-tooltip').analyze();
+            const results = await new AxeBuilder({ page }).include('ptrn-tooltip').analyze();
             expect(results.violations).toEqual([]);
         }
     },

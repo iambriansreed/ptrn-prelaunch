@@ -1,7 +1,7 @@
 {
     "name": "@ptrn/web",
     "version": "0.0.1",
-    "description": "pttrn Web Components: framework-free custom elements built with Lit.",
+    "description": "ptrn Web Components: framework-free custom elements built with Lit.",
     "license": "MIT",
     "publishConfig": {
         "access": "public"
@@ -16,7 +16,7 @@
     ],
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/iambriansreed/pttrn",
+        "url": "git+https://github.com/iambriansreed/ptrn",
         "directory": "packages/web"
     },
     "engines": {
@@ -30,7 +30,7 @@
             "types": "./dist/index.d.ts",
             "default": "./dist/index.js"
         },
-        "./cdn": "./dist/cdn/pttrn-web.min.js",
+        "./cdn": "./dist/cdn/ptrn-web.min.js",
         "./custom-elements.json": "./dist/custom-elements.json",
         "./Accordion": {
             "types": "./dist/components/Accordion/index.d.ts",

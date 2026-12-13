@@ -1,6 +1,6 @@
 # Design tokens
 
-Every color, size, radius, shadow and type setting in pttrn is a design token: a named value that lives in Figma, in
+Every color, size, radius, shadow and type setting in ptrn is a design token: a named value that lives in Figma, in
 the token files, and in the stylesheets under the same name. Components never carry a hardcoded value where a token
 exists, and the build fails on a custom property that is not one.
 
@@ -8,12 +8,12 @@ exists, and the build fails on a custom property that is not one.
 
 Designers own the tokens as variables in the **U.S. Web Design System Design Kit** in Figma. From there:
 
-1. The pttrn Figma plugin, **pttrn Export Tokens**, exports the Figma variables as token files in
+1. The ptrn Figma plugin, **ptrn Export Tokens**, exports the Figma variables as token files in
    [the standard design token format](https://www.designtokens.org/): `tokens/*.tokens.json`.
 2. `@ptrn/styles` builds the stylesheets (`tokens.css` and `themes/*.css`) and a typed catalog (`tokens.js`) from those
    files.
 
-Every token keeps its Figma name as a comment in the stylesheets and as `$extensions.pttrn.figma` in the token files,
+Every token keeps its Figma name as a comment in the stylesheets and as `$extensions.ptrn.figma` in the token files,
 so a designer and an engineer searching for the same string land on the same thing.
 
 The primitives are meant to match the U.S. Web Design System code. `npm run tokens:check-uswds` in `@ptrn/styles`
@@ -79,7 +79,7 @@ value in a name that may change (`large`, not `24`).
 ## Changing a token
 
 1. Change the variable in the Figma file.
-2. Export with **pttrn Export Tokens** and replace `packages/styles/tokens/` with the `tokens/` folder from the zip
+2. Export with **ptrn Export Tokens** and replace `packages/styles/tokens/` with the `tokens/` folder from the zip
    file.
 3. Run `npm run build --workspace @ptrn/styles`. The stylesheets and the catalog regenerate; the automated checks fail
    if they do not match the token files.

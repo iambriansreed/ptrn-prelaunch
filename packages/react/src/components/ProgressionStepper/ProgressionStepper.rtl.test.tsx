@@ -11,7 +11,7 @@ const Subject = (props: Partial<ProgressionStepperProps>) => (
     <ProgressionStepper completedStep={1} steps={STEPS} {...props} />
 );
 
-const container = () => document.querySelector('[data-pttrn="progression-stepper"]') as HTMLElement;
+const container = () => document.querySelector('[data-ptrn="progression-stepper"]') as HTMLElement;
 const item = (step: number) => container().querySelector(`li[data-step="${step}"]`) as HTMLElement;
 const circle = (step: number) => item(step).querySelector('[data-circle]') as HTMLElement;
 const statuses = () => screen.getAllByRole('listitem').map((li) => li.getAttribute('data-status'));
@@ -71,7 +71,7 @@ describeBehaviors(spec, {
 
         const check = circle(1).querySelector('svg');
         expect(check).toHaveAttribute('aria-hidden', 'true');
-        expect(check).toHaveAttribute('data-pttrn-name', 'Check');
+        expect(check).toHaveAttribute('data-ptrn-name', 'Check');
         expect(circle(1)).toHaveTextContent('');
         expect(item(1)).toHaveTextContent('Account, completed');
         expect(item(1).querySelector('[data-sr-only]')).toHaveTextContent(', completed');

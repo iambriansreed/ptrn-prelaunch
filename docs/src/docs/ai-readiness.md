@@ -1,7 +1,7 @@
 # Coding assistants
 
-A coding assistant that builds an interface with pttrn should do what a person reading these docs does: reach for a
-real component, pass only the props it takes, import icons by their real names, and style with tokens. pttrn gives
+A coding assistant that builds an interface with ptrn should do what a person reading these docs does: reach for a
+real component, pass only the props it takes, import icons by their real names, and style with tokens. ptrn gives
 assistants three ways to learn the system, all built from the same component metadata as this site, so none of them
 can say something the packages do not do.
 
@@ -10,7 +10,7 @@ can say something the packages do not do.
 `@ptrn/mcp` is a [Model Context Protocol](https://modelcontextprotocol.io) server. Connected to a coding assistant
 (Claude, Cursor, or any other assistant that supports the protocol), it gives the assistant the whole catalog: every
 component's props with their types, allowed values and defaults, the import path, a usage example and the behavior
-spec; the icons; the tokens with their value in each theme; and the rules for building with pttrn. Its `validate_code`
+spec; the icons; the tokens with their value in each theme; and the rules for building with ptrn. Its `validate_code`
 tool checks the React code the assistant wrote and returns a suggested fix for each problem: an import that does not
 exist, a prop the component does not have, a value outside a prop's allowed set, a hardcoded color or pixel spacing
 that has a token, a raw `<button>` where `Button` exists.
@@ -19,7 +19,7 @@ The assistant writes the code; the server supplies the system and checks the res
 language model, so there is no key, cost or rate limit on our side.
 
 ```bash
-claude mcp add pttrn -- npx -y @ptrn/mcp
+claude mcp add ptrn -- npx -y @ptrn/mcp
 ```
 
 Any other assistant takes the same command in its server settings:
@@ -27,7 +27,7 @@ Any other assistant takes the same command in its server settings:
 ```json
 {
     "mcpServers": {
-        "pttrn": {
+        "ptrn": {
             "command": "npx",
             "args": ["-y", "@ptrn/mcp"]
         }
@@ -49,11 +49,11 @@ component's props.
 ## llms.txt and DESIGN.md
 
 [/llms.txt](/llms.txt) is the index of this site for language models, in the
-[llms.txt](https://llmstxt.org) format: what pttrn is, the rules that matter most, and a link to every component page
+[llms.txt](https://llmstxt.org) format: what ptrn is, the rules that matter most, and a link to every component page
 with its import path, grouped by phase.
 
 [/DESIGN.md](/DESIGN.md) is the whole system in one file: setup for React and for Web Components, how to connect the
-Model Context Protocol server, the rules for building with pttrn, every rule `validate_code` enforces, the token tiers
+Model Context Protocol server, the rules for building with ptrn, every rule `validate_code` enforces, the token tiers
 and how tokens are named, and every component with its import path. `@ptrn/react` ships the same file, so an assistant
 working in an app finds it at `node_modules/@ptrn/react/DESIGN.md`.
 
@@ -63,12 +63,12 @@ server's guide and tools, and the validator's rules. When a component, a rule or
 ## Agent-Ready signals
 
 The Agent-Ready Design Systems Index scores a design system on five signals. Wrappers and third-party shims do not
-count. Where pttrn stands:
+count. Where ptrn stands:
 
-| Signal                         | Status      | Notes                                                                                                                                                                                                                                            |
-| ------------------------------ | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Model Context Protocol server  | Built       | `@ptrn/mcp` runs over standard input and output and publishes to npm with the other `@ptrn` packages. A hosted web endpoint, for assistants that only take a web address, is planned.                                                            |
-| llms.txt                       | Done        | [/llms.txt](/llms.txt), with [/DESIGN.md](/DESIGN.md) beside it, generated at build time.                                                                                                                                                        |
-| Tokens in the standard format  | Done        | The Figma plugin exports the U.S. Web Design System Design Kit variables as token files in the standard design token format. `@ptrn/styles` builds its stylesheets from them and ships them as `@ptrn/styles/tokens/*.tokens.json`.              |
-| Installable component registry | Not started | A `registry.json` the shadcn command-line tool can install from, and an agent skill that teaches the import paths, the token rules and the validator.                                                                                            |
-| Code Connect                   | Not started | Figma Code Connect mappings, so Figma's own Model Context Protocol server hands assistants real `@ptrn/react` imports. They need a pttrn component library in Figma; the U.S. Web Design System Design Kit alone has no pttrn components to map. |
+| Signal                         | Status      | Notes                                                                                                                                                                                                                                          |
+| ------------------------------ | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Model Context Protocol server  | Built       | `@ptrn/mcp` runs over standard input and output and publishes to npm with the other `@ptrn` packages. A hosted web endpoint, for assistants that only take a web address, is planned.                                                          |
+| llms.txt                       | Done        | [/llms.txt](/llms.txt), with [/DESIGN.md](/DESIGN.md) beside it, generated at build time.                                                                                                                                                      |
+| Tokens in the standard format  | Done        | The Figma plugin exports the U.S. Web Design System Design Kit variables as token files in the standard design token format. `@ptrn/styles` builds its stylesheets from them and ships them as `@ptrn/styles/tokens/*.tokens.json`.            |
+| Installable component registry | Not started | A `registry.json` the shadcn command-line tool can install from, and an agent skill that teaches the import paths, the token rules and the validator.                                                                                          |
+| Code Connect                   | Not started | Figma Code Connect mappings, so Figma's own Model Context Protocol server hands assistants real `@ptrn/react` imports. They need a ptrn component library in Figma; the U.S. Web Design System Design Kit alone has no ptrn components to map. |

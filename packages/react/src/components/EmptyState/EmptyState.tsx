@@ -50,7 +50,7 @@ export type EmptyStateProps = {
  */
 export function EmptyState({ children, header, body, callToAction, bodyAlign = 'center' }: EmptyStateProps) {
     return (
-        <Flex align="center" data-pttrn="empty-state" direction="column" gap="16">
+        <Flex align="center" data-ptrn="empty-state" direction="column" gap="16">
             {children}
             <Flex
                 align={bodyAlign === 'left' ? 'flex-start' : 'center'}

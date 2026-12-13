@@ -13,16 +13,16 @@ const BLOCK = '<div style="height: 100px; width: 100px; background: #eee"></div>
  * for horizontal and a row for vertical.
  */
 const horizontal = (attributes = '') =>
-    `<div style="display: flex; flex-direction: column; width: 300px">${BLOCK}<pttrn-divider ${attributes}></pttrn-divider>${BLOCK}</div>`;
+    `<div style="display: flex; flex-direction: column; width: 300px">${BLOCK}<ptrn-divider ${attributes}></ptrn-divider>${BLOCK}</div>`;
 const vertical = (attributes = '') =>
-    `<div style="display: flex; flex-direction: row; align-items: center; height: 300px">${BLOCK}<pttrn-divider orientation="vertical" ${attributes}></pttrn-divider>${BLOCK}</div>`;
+    `<div style="display: flex; flex-direction: row; align-items: center; height: 300px">${BLOCK}<ptrn-divider orientation="vertical" ${attributes}></ptrn-divider>${BLOCK}</div>`;
 
 const PRESETS = {
     'Divider - Horizontal': horizontal(),
     'Divider - Vertical': vertical(),
 };
 
-const line = (page: Page) => page.locator('pttrn-divider [data-pttrn="divider"]');
+const line = (page: Page) => page.locator('ptrn-divider [data-ptrn="divider"]');
 
 const measure = (page: Page) =>
     line(page).evaluate((element) => {
@@ -37,7 +37,7 @@ const measure = (page: Page) =>
         };
     });
 
-test.describe('pttrn-divider', () => {
+test.describe('ptrn-divider', () => {
     test('is hidden from assistive technology', async ({ page }) => {
         await mount(page, PRESETS['Divider - Horizontal']);
         await expect(line(page)).toHaveAttribute('aria-hidden', 'true');
@@ -48,7 +48,7 @@ test.describe('pttrn-divider', () => {
     test('follows properties set from code', async ({ page }) => {
         await mount(page, horizontal());
         await page
-            .locator('pttrn-divider')
+            .locator('ptrn-divider')
             .evaluate((element) => Object.assign(element, { thickness: 'heavy', hidePadding: true, inset: 2 }));
         await expect(line(page)).toHaveAttribute('data-thickness', 'heavy');
         expect(await measure(page)).toMatchObject({
@@ -121,7 +121,7 @@ describeBehaviors(spec, {
     'axe-clean': async ({ page }) => {
         for (const html of Object.values(PRESETS)) {
             await mount(page, html);
-            const results = await new AxeBuilder({ page }).include('pttrn-divider').analyze();
+            const results = await new AxeBuilder({ page }).include('ptrn-divider').analyze();
             expect(results.violations).toEqual([]);
         }
     },

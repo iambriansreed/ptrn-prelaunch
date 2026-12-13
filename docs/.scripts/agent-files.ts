@@ -1,6 +1,6 @@
 // cspell:words llms
 /**
- * Serves `/llms.txt` and `/DESIGN.md`, the files coding agents read to learn pttrn, at the site root.
+ * Serves `/llms.txt` and `/DESIGN.md`, the files coding agents read to learn ptrn, at the site root.
  *
  * Both are rendered from what the MCP server serves (`packages/mcp/scripts/agent-docs.ts`: the component catalog, the
  * consumer guide, the server's tools and the validator's rules), so the site, the server and the packages cannot
@@ -21,7 +21,7 @@ const root = path.resolve(__dirname, '../..');
 
 export function agentFiles(): Plugin {
     return {
-        name: 'pttrn-agent-files',
+        name: 'ptrn-agent-files',
         async generateBundle() {
             const input = await loadAgentDocsInput(root);
             for (const fileName of Object.keys(FILES)) {

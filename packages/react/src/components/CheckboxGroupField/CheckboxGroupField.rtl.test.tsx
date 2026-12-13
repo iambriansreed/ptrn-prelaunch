@@ -22,7 +22,7 @@ const Subject = (props: Partial<CheckboxGroupFieldProps>) => (
         {...props}
     />
 );
-const control = () => document.querySelector('[data-pttrn="checkbox-group"]') as HTMLElement;
+const control = () => document.querySelector('[data-ptrn="checkbox-group"]') as HTMLElement;
 const inputs = () => screen.getAllByRole('checkbox');
 
 describe('CheckboxGroupField (RTL)', () => {

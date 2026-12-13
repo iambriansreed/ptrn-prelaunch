@@ -13,7 +13,7 @@ import { join, resolve } from 'node:path';
 
 const reactMajor = process.argv[2] || '18';
 const root = resolve(import.meta.dirname, '..');
-const dir = mkdtempSync(join(tmpdir(), `pttrn-consumer-react${reactMajor}-`));
+const dir = mkdtempSync(join(tmpdir(), `ptrn-consumer-react${reactMajor}-`));
 const run = (command, cwd = dir) => execSync(command, { cwd, stdio: 'inherit' });
 
 try {
@@ -33,7 +33,7 @@ try {
         join(dir, 'package.json'),
         JSON.stringify(
             {
-                name: 'pttrn-consumer',
+                name: 'ptrn-consumer',
                 private: true,
                 type: 'module',
                 dependencies: {

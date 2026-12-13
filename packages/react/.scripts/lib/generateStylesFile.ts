@@ -10,7 +10,7 @@ export const generateAndWriteStylesFile = async (componentName: string, filePath
 export const generateStylesFile = (componentName: string) => {
     const slug = kebabCase(componentName);
 
-    return `[data-pttrn='${slug}'] {
+    return `[data-ptrn='${slug}'] {
         display: flex;
         flex-direction: column;
         justify-content: center;

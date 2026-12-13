@@ -165,7 +165,7 @@ export function TimePicker({
                 data-invalid={invalid || undefined}
                 data-name={name || undefined}
                 data-open={open || undefined}
-                data-pttrn="time-picker"
+                data-ptrn="time-picker"
                 data-readonly={readOnly || undefined}
                 data-size={size || undefined}
                 data-value={value || undefined}

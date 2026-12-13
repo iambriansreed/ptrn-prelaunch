@@ -75,7 +75,7 @@ export function Txt<As extends ElementType = ElementType>({
     return (
         <As
             {...containerProps}
-            data-pttrn="txt"
+            data-ptrn="txt"
             style={{
                 // A word wider than its container breaks instead of overflowing it, as a large display size on a phone.
                 overflowWrap: 'break-word',

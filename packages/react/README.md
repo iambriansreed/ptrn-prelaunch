@@ -57,5 +57,5 @@ import '@ptrn/react/styles/components.css';
 ```
 
 ```html
-<html data-pttrn-styles="external"></html>
+<html data-ptrn-styles="external"></html>
 ```

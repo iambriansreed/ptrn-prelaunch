@@ -14,7 +14,7 @@ import {
 import { WebComponentDemo } from 'src/wc/types';
 
 /** The element as a React component for the demo. A boolean attribute is '' for on and undefined for off. */
-const PttrnOTPInput = 'pttrn-otp-input' as unknown as ComponentType<any>;
+const PtrnOTPInput = 'ptrn-otp-input' as unknown as ComponentType<any>;
 
 /** The React props as attributes; `defaultValue` is the `value` attribute, the default a form reset goes back to. */
 const otpAttributes = (props: Partial<OTPInputProps>): Attributes => ({
@@ -27,30 +27,30 @@ const otpAttributes = (props: Partial<OTPInputProps>): Attributes => ({
 
 /** The React demo state (the props table) rendered as the element; a complete code calls onChange as React does. */
 function OTPInputWc(props: Partial<OTPInputProps>) {
-    const ref = useElementEvent<CustomEvent<{ value: string }>>('pttrn-change', (event) =>
+    const ref = useElementEvent<CustomEvent<{ value: string }>>('ptrn-change', (event) =>
         props.onChange?.(event.detail.value),
     );
     // A new length or default value starts a fresh element, as the React demo remounts on a preset.
-    return <PttrnOTPInput {...defined(otpAttributes(props))} key={`${props.length}-${props.defaultValue}`} ref={ref} />;
+    return <PtrnOTPInput {...defined(otpAttributes(props))} key={`${props.length}-${props.defaultValue}`} ref={ref} />;
 }
 
 /** The markup a Web Component user writes for the current demo state. */
 const otpToHtml = (props: Record<string, unknown>) =>
-    elementHtml('pttrn-otp-input', otpAttributes(props as Partial<OTPInputProps>));
+    elementHtml('ptrn-otp-input', otpAttributes(props as Partial<OTPInputProps>));
 
-const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/pttrn-web.min.js"></script>
+const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
 <form>
-    <pttrn-otp-input name="2-auth" length="6" value="8675"></pttrn-otp-input>
+    <ptrn-otp-input name="2-auth" length="6" value="8675"></ptrn-otp-input>
 </form>
 
 <script type="module">
     // Fires once the last cell fills: verify the code here.
-    document.querySelector('pttrn-otp-input').addEventListener('pttrn-change', (event) => console.log(event.detail.value));
+    document.querySelector('ptrn-otp-input').addEventListener('ptrn-change', (event) => console.log(event.detail.value));
 </script>`;
 
 export const otpInputWc: WebComponentDemo = {
-    tag: 'pttrn-otp-input',
+    tag: 'ptrn-otp-input',
     usage: USAGE,
     usageDescription: USAGE_DESCRIPTION,
     Wrapper: OTPInputWc,

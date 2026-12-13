@@ -1,4 +1,4 @@
-ul[data-pttrn-utility='tab-list'][data-pttrn='bottom-navigation'] {
+ul[data-ptrn-utility='tab-list'][data-ptrn='bottom-navigation'] {
     width: 100%;
     border-top: solid var(--usa-spacing-1px) var(--theme-color-base-lighter);
     box-sizing: border-box;
@@ -81,7 +81,7 @@ ul[data-pttrn-utility='tab-list'][data-pttrn='bottom-navigation'] {
 }
 
 @media (width >= 640px) {
-    ul[data-pttrn-utility='tab-list'][data-pttrn='bottom-navigation'] {
+    ul[data-ptrn-utility='tab-list'][data-ptrn='bottom-navigation'] {
         li {
             flex-direction: row;
             align-items: center;

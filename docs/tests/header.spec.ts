@@ -35,10 +35,10 @@ test.describe('on a 320px screen', () => {
 
         const boxes = await page.evaluate(() =>
             [
-                '[data-header] > [data-pttrn="button"]',
+                '[data-header] > [data-ptrn="button"]',
                 '[data-brand]',
                 '[data-version]',
-                '[data-navbar-right] > [data-pttrn="button"]',
+                '[data-navbar-right] > [data-ptrn="button"]',
             ].flatMap((selector) =>
                 [...document.querySelectorAll(selector)]
                     .filter((element) => element.getBoundingClientRect().width > 0)

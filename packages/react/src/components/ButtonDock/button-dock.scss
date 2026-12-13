@@ -1,4 +1,4 @@
-[data-pttrn='button-dock'] {
+[data-ptrn='button-dock'] {
     display: flex;
     flex-direction: row;
     justify-content: center;
@@ -10,7 +10,7 @@
     &[data-arrangement='fill'] {
         display: flex;
 
-        [data-pttrn='button'] {
+        [data-ptrn='button'] {
             flex: 1;
         }
     }
@@ -18,7 +18,7 @@
     &[data-arrangement='spread'] {
         justify-content: space-between;
 
-        [data-pttrn='button'] {
+        [data-ptrn='button'] {
             min-width: var(--usa-spacing-6);
             justify-self: stretch;
         }

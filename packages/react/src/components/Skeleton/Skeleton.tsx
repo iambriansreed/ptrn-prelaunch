@@ -72,7 +72,7 @@ export function Skeleton({ width = 100, height = 100, variant = 'rectangular', c
         <div
             aria-busy="true"
             aria-label="Loading"
-            data-pttrn="skeleton"
+            data-ptrn="skeleton"
             data-variant={variant}
             role="status"
             style={cssWithVars({

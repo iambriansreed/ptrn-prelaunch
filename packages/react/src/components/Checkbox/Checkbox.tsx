@@ -81,7 +81,7 @@ export function Checkbox({
     }, [indeterminate]);
 
     return (
-        <span data-pttrn="checkbox">
+        <span data-ptrn="checkbox">
             <input
                 {...props}
                 aria-describedby={props['aria-describedby'] || undefined}

@@ -2,7 +2,7 @@
     "name": "@ptrn/styles",
     "version": "0.0.1",
     "license": "MIT",
-    "description": "pttrn design tokens: the DTCG token source exported from the USWDS Design Kit in Figma, the stylesheets built from it, the reset shared by @ptrn/react and @ptrn/web, and USWDS prose styles.",
+    "description": "ptrn design tokens: the DTCG token source exported from the USWDS Design Kit in Figma, the stylesheets built from it, the reset shared by @ptrn/react and @ptrn/web, and USWDS prose styles.",
     "files": [
         "*.css",
         "themes",
@@ -21,7 +21,7 @@
     },
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/iambriansreed/pttrn",
+        "url": "git+https://github.com/iambriansreed/ptrn",
         "directory": "packages/styles"
     },
     "engines": {

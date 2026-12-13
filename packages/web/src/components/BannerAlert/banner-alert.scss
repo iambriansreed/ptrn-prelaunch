@@ -11,7 +11,7 @@
     display: none;
 }
 
-[data-pttrn='banner-alert'] {
+[data-ptrn='banner-alert'] {
     --color: var(--theme-color-info-dark);
     --on-color: var(--theme-color-ink);
 
@@ -85,7 +85,7 @@
                 font: 400 var(--usa-font-size-sans-5) / 24px var(--usa-font-family-body);
             }
 
-            pttrn-button {
+            ptrn-button {
                 margin-left: auto;
             }
         }
@@ -93,11 +93,11 @@
         // In @ptrn/react the `[data-header] span` and `[data-body] span` rules above also reach the spans inside the
         // Close and call-to-action Buttons: the close icon takes the body text color and the call-to-action label the
         // body type. The buttons here have their own shadow roots, so the same look is set through their part.
-        [data-header] pttrn-button::part(button) {
+        [data-header] ptrn-button::part(button) {
             color: var(--theme-body-text-color);
         }
 
-        [data-body] pttrn-button::part(button) {
+        [data-body] ptrn-button::part(button) {
             font: 400 var(--usa-font-size-sans-5) / 24px var(--usa-font-family-body);
         }
     }

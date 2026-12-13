@@ -22,13 +22,13 @@ export const RULES = {
         severity: 'error',
         description: 'An icon imported under any name but its `Svg` export: `SvgPerson` from `@ptrn/icons/Person`.',
     },
-    'missing-import': { severity: 'error', description: 'A pttrn component used without importing it.' },
+    'missing-import': { severity: 'error', description: 'A ptrn component used without importing it.' },
     'unknown-prop': { severity: 'warning', description: 'A prop the component does not have.' },
     'invalid-prop-value': { severity: 'error', description: "A literal value outside a prop's allowed set." },
     'missing-required-prop': { severity: 'error', description: 'A required prop left out.' },
     'raw-html': {
         severity: 'warning',
-        description: 'A raw HTML element that has a pttrn component: `<button>` for `Button`, `<a>` for `Link`.',
+        description: 'A raw HTML element that has a ptrn component: `<button>` for `Button`, `<a>` for `Link`.',
     },
     'hardcoded-color': {
         severity: 'warning',
@@ -158,7 +158,7 @@ export function validateCode(catalog: Catalog, code: string): ValidationResult {
     const spacingTokens = catalog.tokens.filter((t) => t.kind === 'spacing');
     const colorTokens = catalog.tokens.filter((t) => tokenHex(t.value) !== undefined);
 
-    /** Local name to the pttrn component it was imported as. */
+    /** Local name to the ptrn component it was imported as. */
     const bound = new Map<string, Component>();
     /** Every name the file declares itself, so a local `Button` is not reported as a missing import. */
     const declared = new Set<string>();
@@ -215,7 +215,7 @@ export function validateCode(catalog: Catalog, code: string): ValidationResult {
                 add(
                     node,
                     'unknown-import',
-                    `There is no pttrn component at ${specifier}.`,
+                    `There is no ptrn component at ${specifier}.`,
                     suggestion
                         ? `Did you mean '@ptrn/react/${suggestion}'?`
                         : 'Use search_components to find the right component.',
@@ -338,7 +338,7 @@ export function validateCode(catalog: Catalog, code: string): ValidationResult {
         add(
             node,
             'raw-html',
-            `<${tag}> has a pttrn equivalent.`,
+            `<${tag}> has a ptrn equivalent.`,
             `Use <${target}> from '@ptrn/react/${target}'. Look it up with get_component.`,
         );
     };

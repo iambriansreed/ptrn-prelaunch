@@ -11,14 +11,14 @@ import { componentsWithDemo, gotoUrl } from '../utils';
  * shows expected, actual and diff side by side.
  *
  * The baselines are rendered on Linux (CI's platform). Update them with `npm run test:visual:update` on Linux, or with
- * the "Update visual baselines" workflow, which uploads a fresh set as an artifact to commit. PTTRN_THEME narrows the
+ * the "Update visual baselines" workflow, which uploads a fresh set as an artifact to commit. PTRN_THEME narrows the
  * run to one theme.
  */
-const requested = process.env.PTTRN_THEME;
+const requested = process.env.PTRN_THEME;
 const themes = requested ? COLOR_THEMES.filter((theme) => theme === requested) : [...COLOR_THEMES];
 
 if (requested && themes.length === 0) {
-    throw new Error(`PTTRN_THEME=${requested} is not a theme. Known themes: ${COLOR_THEMES.join(', ')}`);
+    throw new Error(`PTRN_THEME=${requested} is not a theme. Known themes: ${COLOR_THEMES.join(', ')}`);
 }
 
 const RENDER = '[data-main-example] [data-example-render]';

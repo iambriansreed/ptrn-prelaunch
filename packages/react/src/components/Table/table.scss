@@ -2,7 +2,7 @@
  * The USWDS table (usa-table, striped): every cell bordered in ink, a gray header row, odd rows striped, the sorted
  * column tinted. Colors come from the USWDS Design Kit's table tokens, so every theme restyles it.
  */
-[data-pttrn='table'] {
+[data-ptrn='table'] {
     /*! --template-columns: is set via inline style */
 
     --white-background: var(--component-table-background-color);
@@ -262,7 +262,7 @@
             min-width: fit-content;
         }
 
-        [data-pttrn='pagination'] {
+        [data-ptrn='pagination'] {
             flex-grow: 0;
         }
     }

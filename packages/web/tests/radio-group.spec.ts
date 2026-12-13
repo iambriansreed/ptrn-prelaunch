@@ -10,12 +10,12 @@ const items = (options: Option[]) =>
     options
         .map(
             ({ value, label, description, disabled }) =>
-                `<pttrn-radio-group-item value="${value}" label="${label}"${description ? ` description="${description}"` : ''}${disabled ? ' disabled' : ''}></pttrn-radio-group-item>`,
+                `<ptrn-radio-group-item value="${value}" label="${label}"${description ? ` description="${description}"` : ''}${disabled ? ' disabled' : ''}></ptrn-radio-group-item>`,
         )
         .join('');
 
 const group = (attributes: string, options: Option[]) =>
-    `<div style="width: 320px"><pttrn-radio-group ${attributes}>${items(options)}</pttrn-radio-group></div>`;
+    `<div style="width: 320px"><ptrn-radio-group ${attributes}>${items(options)}</ptrn-radio-group></div>`;
 
 const OPTIONS: Option[] = [
     { value: '1', label: 'Option 1', description: 'First' },
@@ -62,7 +62,7 @@ const PRESETS = {
 
 const radio = (page: Page, name: string) => page.getByRole('radio', { name, exact: true });
 
-test.describe('pttrn-radio-group', () => {
+test.describe('ptrn-radio-group', () => {
     test('submits the chosen value with a form and resets to the value attribute', async ({ page }) => {
         await mount(page, `<form>${subject()}<button type="reset">Reset</button></form>`);
         const entries = () => page.evaluate(() => [...new FormData(document.querySelector('form')!).entries()]);
@@ -90,15 +90,15 @@ test.describe('pttrn-radio-group', () => {
 
     test('options added later and value set from code are drawn', async ({ page }) => {
         await mount(page, subject());
-        await page.locator('pttrn-radio-group').evaluate((el) => {
+        await page.locator('ptrn-radio-group').evaluate((el) => {
             el.insertAdjacentHTML(
                 'beforeend',
-                '<pttrn-radio-group-item value="4" label="Option 4"></pttrn-radio-group-item>',
+                '<ptrn-radio-group-item value="4" label="Option 4"></ptrn-radio-group-item>',
             );
             (el as HTMLElement & { value: string }).value = '4';
         });
         await expect(radio(page, 'Option 4')).toBeChecked();
-        await page.locator('pttrn-radio-group-item[value="4"]').evaluate((el) => el.setAttribute('label', 'Fourth'));
+        await page.locator('ptrn-radio-group-item[value="4"]').evaluate((el) => el.setAttribute('label', 'Fourth'));
         await expect(radio(page, 'Fourth')).toBeChecked();
     });
 
@@ -129,14 +129,14 @@ describeBehaviors(spec, {
         const changed = page.evaluate(
             () =>
                 new Promise((resolve) =>
-                    document.addEventListener('pttrn-change', (e) => resolve((e as CustomEvent).detail.value), {
+                    document.addEventListener('ptrn-change', (e) => resolve((e as CustomEvent).detail.value), {
                         once: true,
                     }),
                 ),
         );
         await page.getByText('Option 3').click();
         expect(await changed).toBe('3');
-        await expect(page.locator('pttrn-radio-group')).toHaveJSProperty('value', '3');
+        await expect(page.locator('ptrn-radio-group')).toHaveJSProperty('value', '3');
     },
     'arrow-keys': async ({ page }) => {
         await mount(page, subject());
@@ -144,7 +144,7 @@ describeBehaviors(spec, {
         await page.keyboard.press('ArrowDown');
         await expect(radio(page, 'Option 3')).toBeChecked();
         await expect(radio(page, 'Option 3')).toBeFocused();
-        await expect(page.locator('pttrn-radio-group')).toHaveJSProperty('value', '3');
+        await expect(page.locator('ptrn-radio-group')).toHaveJSProperty('value', '3');
         await page.keyboard.press('ArrowUp');
         await expect(radio(page, 'Option 1 - First')).toBeChecked();
     },
@@ -159,7 +159,7 @@ describeBehaviors(spec, {
     'axe-clean': async ({ page }) => {
         for (const html of Object.values(PRESETS)) {
             await mount(page, html);
-            const results = await new AxeBuilder({ page }).include('pttrn-radio-group').analyze();
+            const results = await new AxeBuilder({ page }).include('ptrn-radio-group').analyze();
             expect(results.violations).toEqual([]);
         }
     },

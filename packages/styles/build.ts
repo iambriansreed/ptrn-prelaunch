@@ -7,7 +7,7 @@
  * Both default to this package: the token files in `tokens/` and the built files in the package root. The Figma
  * plugin's tests point them at a temporary export to prove the plugin's token files build into its own stylesheets.
  *
- * Style Dictionary loads and validates the token files and resolves every reference; the formats below are pttrn's own,
+ * Style Dictionary loads and validates the token files and resolves every reference; the formats below are ptrn's own,
  * because the stylesheets encode Figma's collections and modes as attribute-scoped blocks that no stock format
  * produces:
  *
@@ -58,7 +58,7 @@ type SdToken = {
     $type?: string;
     $value: unknown;
     original: { $value: unknown; $type?: string };
-    $extensions?: { pttrn?: { css: string; figma: string } };
+    $extensions?: { ptrn?: { css: string; figma: string } };
 };
 
 const defaultFile = (collection: Collection) =>
@@ -86,8 +86,8 @@ function main() {
 
         const cssOf = (tokenPath: string) => {
             const target = byPath.get(tokenPath);
-            if (!target?.$extensions?.pttrn) throw new Error(`reference to unknown token {${tokenPath}}`);
-            return target.$extensions.pttrn.css;
+            if (!target?.$extensions?.ptrn) throw new Error(`reference to unknown token {${tokenPath}}`);
+            return target.$extensions.ptrn.css;
         };
         const typeOf = (token: SdToken): string | undefined => {
             if (token.$type) return token.$type;
@@ -108,8 +108,8 @@ function main() {
         for (const collection of manifest.collections) {
             for (const token of defaults) {
                 if (token.path[0] !== collection.slug) continue;
-                const meta = token.$extensions?.pttrn;
-                if (!meta) throw new Error(`${token.path.join('.')} has no $extensions.pttrn`);
+                const meta = token.$extensions?.ptrn;
+                if (!meta) throw new Error(`${token.path.join('.')} has no $extensions.ptrn`);
                 const prop: Prop = {
                     collection,
                     path: token.path.join('.'),
@@ -136,7 +136,7 @@ function main() {
                 const modeTokens = await loadTokens(files);
                 for (const token of modeTokens) {
                     if (token.path[0] !== collection.slug) continue;
-                    const prop = propByName.get(token.$extensions!.pttrn!.css);
+                    const prop = propByName.get(token.$extensions!.ptrn!.css);
                     if (prop) prop.modes.set(mode, valueOf(token));
                 }
             }

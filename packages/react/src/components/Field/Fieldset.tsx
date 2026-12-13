@@ -51,7 +51,7 @@ export function Fieldset({
     ...props
 }: FieldProps) {
     return (
-        <div {...props} data-pttrn-utility="field">
+        <div {...props} data-ptrn-utility="field">
             <fieldset role="group">
                 <legend>
                     <span data-field-label id={labelledById(id)}>

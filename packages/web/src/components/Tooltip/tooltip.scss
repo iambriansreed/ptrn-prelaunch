@@ -6,6 +6,6 @@
     display: contents;
 }
 
-[data-pttrn='tooltip'] {
+[data-ptrn='tooltip'] {
     @include tooltip.tooltip;
 }

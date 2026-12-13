@@ -11,17 +11,17 @@
 }
 
 // The rules of the React input-phone.scss.
-[data-pttrn='input-phone'] {
+[data-ptrn='input-phone'] {
     position: relative;
     width: 100%;
 
     // The country list is anchored to the Input box.
-    [data-pttrn='input'] {
-        anchor-name: --pttrn-field;
+    [data-ptrn='input'] {
+        anchor-name: --ptrn-field;
     }
 }
 
-[data-pttrn-owner='input-phone'][data-pttrn='input'] {
+[data-ptrn-owner='input-phone'][data-ptrn='input'] {
     padding-left: 0;
 
     &:focus-within {

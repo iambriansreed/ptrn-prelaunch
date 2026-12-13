@@ -13,12 +13,12 @@ import styles from './textarea.scss';
  * with its form, mirrors the native textarea's validity (`required`, `maxlength`), and goes back to its `value`
  * attribute on form reset.
  *
- * @fires {CustomEvent<{ value: string }>} pttrn-change - After the user changes the text. `detail.value` is the new
+ * @fires {CustomEvent<{ value: string }>} ptrn-change - After the user changes the text. `detail.value` is the new
  *   value.
- * @fires {Event} change - With `pttrn-change`, so code that listens for the native event works too.
- * @element pttrn-textarea
+ * @fires {Event} change - With `ptrn-change`, so code that listens for the native event works too.
+ * @element ptrn-textarea
  */
-export class PttrnTextarea extends FieldControl {
+export class PtrnTextarea extends FieldControl {
     static properties = {
         value: { type: String },
         placeholder: { type: String },
@@ -86,7 +86,7 @@ export class PttrnTextarea extends FieldControl {
 
         return this._renderField(html`
             <div
-                data-pttrn="textarea"
+                data-ptrn="textarea"
                 data-size=${this.size}
                 style=${styleMap({ '--min-rows': String(this.minRows), '--max-rows': String(this.maxRows) })}
                 ?data-disabled=${disabled}
@@ -117,10 +117,10 @@ export class PttrnTextarea extends FieldControl {
     }
 }
 
-define('pttrn-textarea', PttrnTextarea);
+define('ptrn-textarea', PtrnTextarea);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-textarea': PttrnTextarea;
+        'ptrn-textarea': PtrnTextarea;
     }
 }

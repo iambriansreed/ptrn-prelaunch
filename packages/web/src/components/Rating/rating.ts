@@ -31,10 +31,10 @@ function fillOf(star: number, value: number | undefined): 'full' | 'half' | unde
  * before a choice), and the arrow keys move the choice and focus. An interactive rating is a form control: inside a
  * `<form>` it submits `name` and the chosen number, and a form reset goes back to the `value` attribute.
  *
- * @fires {CustomEvent<{ value: number }>} pttrn-change - After the user chooses a star. `detail.value` is its number.
- * @element pttrn-rating
+ * @fires {CustomEvent<{ value: number }>} ptrn-change - After the user chooses a star. `detail.value` is its number.
+ * @element ptrn-rating
  */
-export class PttrnRating extends LitElement {
+export class PtrnRating extends LitElement {
     static formAssociated = true;
 
     static properties = {
@@ -100,11 +100,11 @@ export class PttrnRating extends LitElement {
     private _choose(star: number, focus = false) {
         const next = Math.min(MAX_STARS, Math.max(1, star));
         this.value = next;
-        emit<{ value: number }>(this, 'pttrn-change', { value: next });
+        emit<{ value: number }>(this, 'ptrn-change', { value: next });
         if (!focus) return;
         this.updateComplete.then(() =>
             this.renderRoot
-                .querySelectorAll<HTMLButtonElement>('[data-pttrn="rating"] > [data-star]')
+                .querySelectorAll<HTMLButtonElement>('[data-ptrn="rating"] > [data-star]')
                 [next - 1]?.focus(),
         );
     }
@@ -128,7 +128,7 @@ export class PttrnRating extends LitElement {
         const stars = Array.from({ length: MAX_STARS }, (_, index) => index + 1);
 
         if (!this.interactive) {
-            return html`<div aria-label=${this._label} data-pttrn="rating" data-size=${this.size} role="img">
+            return html`<div aria-label=${this._label} data-ptrn="rating" data-size=${this.size} role="img">
                 ${stars.map((star) => {
                     const fill = fillOf(star, value);
                     return html`<div data-fill=${fill ?? nothing} data-star role="presentation" tabindex="-1">
@@ -139,7 +139,7 @@ export class PttrnRating extends LitElement {
         }
 
         const chosen = this._chosenStar;
-        return html`<div aria-label=${this._label} data-pttrn="rating" data-size=${this.size} role="radiogroup">
+        return html`<div aria-label=${this._label} data-ptrn="rating" data-size=${this.size} role="radiogroup">
             ${stars.map((star) => {
                 const fill = fillOf(star, value);
                 const selected = chosen === star;
@@ -161,10 +161,10 @@ export class PttrnRating extends LitElement {
     }
 }
 
-define('pttrn-rating', PttrnRating);
+define('ptrn-rating', PtrnRating);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-rating': PttrnRating;
+        'ptrn-rating': PtrnRating;
     }
 }

@@ -80,7 +80,7 @@ export function ProgressionStepper({
     if (!steps?.length) return null;
 
     return (
-        <div {...containerProps} data-pttrn="progression-stepper" data-variant={variant}>
+        <div {...containerProps} data-ptrn="progression-stepper" data-variant={variant}>
             {variant === 'widget' && (
                 <div data-header>
                     <span data-title>{currentStep.name}</span>

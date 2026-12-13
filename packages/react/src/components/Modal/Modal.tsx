@@ -168,7 +168,7 @@ export function Modal({
             showScrim
         >
             <div
-                data-pttrn="modal"
+                data-ptrn="modal"
                 ref={(node) => {
                     innerRef?.(node);
                     setElement(node);

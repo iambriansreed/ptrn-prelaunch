@@ -16,21 +16,21 @@ const NO_RESULTS_ID = 'no-results';
 /**
  * An input field that allows customers to input search queries and retrieve results.
  *
- * The results are `pttrn-search-bar-item` children. Typing opens the ones whose label contains the query (any case),
+ * The results are `ptrn-search-bar-item` children. Typing opens the ones whose label contains the query (any case),
  * with the first one active; ArrowDown opens them all from an empty field. The field is a combobox and focus never
  * leaves it: ArrowDown and ArrowUp move the active result, Enter chooses it and Escape closes the list until the next
  * keystroke, while ArrowLeft, ArrowRight and Space edit the text. A query without matches shows "No results found" and
  * announces it. The field needs a name: `aria-label`, or `label` for a visible one. It is a form control: it submits
  * `name` and the text with its form.
  *
- * @fires {CustomEvent<{ value: string; item?: { label: string } }>} pttrn-change - After the user types, clears the
+ * @fires {CustomEvent<{ value: string; item?: { label: string } }>} ptrn-change - After the user types, clears the
  *   field or chooses a result. `detail.value` is the new text; `detail.item` is the result chosen, if any.
- * @fires {Event} change - With `pttrn-change`, so code that listens for the native event works too.
- * @element pttrn-search-bar
- * @slot - `pttrn-search-bar-item` elements, one per result.
+ * @fires {Event} change - With `ptrn-change`, so code that listens for the native event works too.
+ * @element ptrn-search-bar
+ * @slot - `ptrn-search-bar-item` elements, one per result.
  * @slot trailing - Shown after the input, before the clear button.
  */
-export class PttrnSearchBar extends InputBase {
+export class PtrnSearchBar extends InputBase {
     static properties = {
         noResultsMessage: { type: String, attribute: 'no-results-message' },
         scrollLimit: { type: Number, attribute: 'scroll-limit' },
@@ -67,7 +67,7 @@ export class PttrnSearchBar extends InputBase {
 
     private get _items(): Result[] {
         return [...this.children]
-            .filter((child) => child.localName === 'pttrn-search-bar-item')
+            .filter((child) => child.localName === 'ptrn-search-bar-item')
             .map((item, index) => ({ id: `result-${index}`, label: item.getAttribute('label') ?? '' }))
             .filter((item) => item.label);
     }
@@ -187,8 +187,8 @@ export class PttrnSearchBar extends InputBase {
 
         return html`<div
             aria-label="Search results"
-            data-pttrn-owner="select"
-            data-pttrn-utility="menu"
+            data-ptrn-owner="select"
+            data-ptrn-utility="menu"
             id=${MENU_ID}
             popover="manual"
             role="listbox"
@@ -203,7 +203,7 @@ export class PttrnSearchBar extends InputBase {
                     ? html`<div
                           aria-disabled="true"
                           aria-selected="false"
-                          data-pttrn="no-items-found"
+                          data-ptrn="no-items-found"
                           id=${NO_RESULTS_ID}
                           role="option"
                       >
@@ -217,8 +217,8 @@ export class PttrnSearchBar extends InputBase {
                     html`<div
                         aria-selected=${String(value === result.label)}
                         data-action
-                        data-pttrn="list-item"
-                        data-pttrn-owner="select"
+                        data-ptrn="list-item"
+                        data-ptrn-owner="select"
                         id=${result.id}
                         role="option"
                         tabindex="-1"
@@ -253,7 +253,7 @@ export class PttrnSearchBar extends InputBase {
             onKeyDown: (event) => this._onKeyDown(event),
         });
 
-        return html`<div data-pttrn="search-bar" @focusout=${this._onFocusOut}>${this._renderField(box)}</div>
+        return html`<div data-ptrn="search-bar" @focusout=${this._onFocusOut}>${this._renderField(box)}</div>
             ${this._renderResults()}
             ${keyed(
                 this._announcements,
@@ -265,10 +265,10 @@ export class PttrnSearchBar extends InputBase {
     }
 }
 
-define('pttrn-search-bar', PttrnSearchBar);
+define('ptrn-search-bar', PtrnSearchBar);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-search-bar': PttrnSearchBar;
+        'ptrn-search-bar': PtrnSearchBar;
     }
 }

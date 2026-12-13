@@ -6,7 +6,7 @@ import { define } from '../../utils/define';
 import { FIELD_IDS, FieldControl } from '../../utils/field-control';
 import { autoUpdate, place } from '../../utils/floating';
 import './select-item';
-import type { PttrnSelectItem } from './select-item';
+import type { PtrnSelectItem } from './select-item';
 import styles from './select.scss';
 
 const MENU_ID = 'menu';
@@ -17,7 +17,7 @@ type Option = {
     label: string;
     subText: string;
     disabled: boolean;
-    source: PttrnSelectItem;
+    source: PtrnSelectItem;
     leading: Node[];
     trailing: Node[];
 };
@@ -36,17 +36,17 @@ const cloneSlot = (item: Element, slot: string) =>
  * A field control that opens a list of options and takes one of them as its value.
  *
  * The control is a combobox showing the selected option or the placeholder; it opens a listbox of the
- * `pttrn-select-item` children in a popover in the top layer, as wide as the control unless `menu-width` says
- * otherwise. Focus stays on the control and the active option is virtual (`aria-activedescendant`). Choosing an option
- * sets `value` and fires `pttrn-change` (and `change`). The element takes part in forms (ElementInternals): it submits
- * `name` and `value`, follows a disabled `<fieldset>` and resets with its form. `label`, `helper-text` and
- * `error-message` draw the Field around it.
+ * `ptrn-select-item` children in a popover in the top layer, as wide as the control unless `menu-width` says otherwise.
+ * Focus stays on the control and the active option is virtual (`aria-activedescendant`). Choosing an option sets
+ * `value` and fires `ptrn-change` (and `change`). The element takes part in forms (ElementInternals): it submits `name`
+ * and `value`, follows a disabled `<fieldset>` and resets with its form. `label`, `helper-text` and `error-message`
+ * draw the Field around it.
  *
  * How the React props carry over:
  *
- * - `options` becomes `pttrn-select-item` child elements (`value`, `label`, `sub-text`, `disabled`; `leading` and
+ * - `options` becomes `ptrn-select-item` child elements (`value`, `label`, `sub-text`, `disabled`; `leading` and
  *   `trailing` are slots)
- * - `value` and `onChange` become the `value` attribute and the `pttrn-change` event
+ * - `value` and `onChange` become the `value` attribute and the `ptrn-change` event
  * - `placeholder`, `size`, `name`, `disabled`, `readOnly`, `required` and `invalid` become the attributes of the same
  *   names (`readonly`)
  * - `scrollLimit` becomes the `scroll-limit` attribute; `menuWidth` becomes the `menu-width` attribute
@@ -55,11 +55,11 @@ const cloneSlot = (item: Element, slot: string) =>
  *
  * Escape also closes the list.
  *
- * @fires {CustomEvent<{ value: string }>} pttrn-change - After the user chooses an option.
- * @element pttrn-select
- * @slot - `pttrn-select-item` elements.
+ * @fires {CustomEvent<{ value: string }>} ptrn-change - After the user chooses an option.
+ * @element ptrn-select
+ * @slot - `ptrn-select-item` elements.
  */
-export class PttrnSelect extends FieldControl {
+export class PtrnSelect extends FieldControl {
     static properties = {
         value: { type: String },
         placeholder: { type: String },
@@ -115,18 +115,16 @@ export class PttrnSelect extends FieldControl {
     }
 
     private _readItems() {
-        this._options = [...this.querySelectorAll<PttrnSelectItem>(':scope > pttrn-select-item')].map(
-            (item, index) => ({
-                id: `option-${index}`,
-                value: item.getAttribute('value') ?? '',
-                label: item.getAttribute('label') ?? '',
-                subText: item.getAttribute('sub-text') ?? '',
-                disabled: item.hasAttribute('disabled'),
-                source: item,
-                leading: cloneSlot(item, 'leading'),
-                trailing: cloneSlot(item, 'trailing'),
-            }),
-        );
+        this._options = [...this.querySelectorAll<PtrnSelectItem>(':scope > ptrn-select-item')].map((item, index) => ({
+            id: `option-${index}`,
+            value: item.getAttribute('value') ?? '',
+            label: item.getAttribute('label') ?? '',
+            subText: item.getAttribute('sub-text') ?? '',
+            disabled: item.hasAttribute('disabled'),
+            source: item,
+            leading: cloneSlot(item, 'leading'),
+            trailing: cloneSlot(item, 'trailing'),
+        }));
         this._controlParts = null;
     }
 
@@ -284,7 +282,7 @@ export class PttrnSelect extends FieldControl {
         const limit = Number(this.scrollLimit);
         const scrolls = this._open && limit > 0 && limit <= this._options.length;
         return html`<div
-            data-pttrn-utility="menu"
+            data-ptrn-utility="menu"
             id=${MENU_ID}
             popover="manual"
             role="listbox"
@@ -299,7 +297,7 @@ export class PttrnSelect extends FieldControl {
                 (option) =>
                     html`<div
                         aria-selected=${String(option.value === this.value)}
-                        data-pttrn="list-item"
+                        data-ptrn="list-item"
                         id=${option.id}
                         role="option"
                         tabindex="-1"
@@ -337,7 +335,7 @@ export class PttrnSelect extends FieldControl {
                     aria-label=${name}
                     aria-readonly=${this.readOnly ? 'true' : nothing}
                     aria-required=${this.required ? 'true' : nothing}
-                    data-pttrn="select"
+                    data-ptrn="select"
                     data-size=${this.size || 'medium'}
                     id=${FIELD_IDS.control}
                     role="combobox"
@@ -349,7 +347,7 @@ export class PttrnSelect extends FieldControl {
                     @click=${this._onClick}
                     @keydown=${this._onKeyDown}
                 >
-                    <span data-pttrn="list-item" ?data-placeholder=${!selected}
+                    <span data-ptrn="list-item" ?data-placeholder=${!selected}
                         >${this._listItem(current, '', parts.leading, parts.trailing)}</span
                     >${unsafeSVG(arrowDown)}
                 </button>`,
@@ -357,10 +355,10 @@ export class PttrnSelect extends FieldControl {
     }
 }
 
-define('pttrn-select', PttrnSelect);
+define('ptrn-select', PtrnSelect);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-select': PttrnSelect;
+        'ptrn-select': PtrnSelect;
     }
 }

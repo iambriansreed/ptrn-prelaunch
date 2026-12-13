@@ -17,7 +17,7 @@ const item = (attributes: Record<string, string | number | undefined> = {}) => {
     const list = Object.entries(all)
         .filter(([, value]) => value !== undefined)
         .map(([name, value]) => `${name}="${value}"`);
-    return `<div style="width: 600px"><pttrn-file-upload-item ${list.join(' ')}></pttrn-file-upload-item></div>`;
+    return `<div style="width: 600px"><ptrn-file-upload-item ${list.join(' ')}></ptrn-file-upload-item></div>`;
 };
 
 /** Mirrors the presets in `packages/react/src/components/FileUploadItem/FileUploadItemExample.tsx`. */
@@ -57,7 +57,7 @@ const PRESETS = {
     }),
 };
 
-const host = (page: Page) => page.locator('pttrn-file-upload-item');
+const host = (page: Page) => page.locator('ptrn-file-upload-item');
 const details = (page: Page) => host(page).locator('[data-file-details]');
 // The button names its file, after the visible tooltip text.
 const cancelButton = (page: Page, label = 'Cancel') =>
@@ -71,17 +71,17 @@ const set = (page: Page, attributes: Record<string, string | null>) =>
             else el.setAttribute(name, value);
         }
     }, attributes);
-/** Collects pttrn-cancel details on the window. */
+/** Collects ptrn-cancel details on the window. */
 const listen = (page: Page) =>
     page.evaluate(() => {
         (window as unknown as { cancels: unknown[] }).cancels = [];
-        document.addEventListener('pttrn-cancel', (event) =>
+        document.addEventListener('ptrn-cancel', (event) =>
             (window as unknown as { cancels: unknown[] }).cancels.push((event as CustomEvent).detail),
         );
     });
 const cancels = (page: Page) => page.evaluate(() => (window as unknown as { cancels: unknown[] }).cancels);
 
-test.describe('pttrn-file-upload-item', () => {
+test.describe('ptrn-file-upload-item', () => {
     test('a cut-off name gets a tooltip with the full name', async ({ page }) => {
         await mount(page, item({ 'file-name': `${'very-'.repeat(30)}long.png` }));
         const name = host(page).locator('[data-file-name]');
@@ -238,13 +238,13 @@ describeBehaviors(spec, {
     'axe-clean': async ({ page }) => {
         for (const html of Object.values(PRESETS)) {
             await mount(page, html);
-            const results = await new AxeBuilder({ page }).include('pttrn-file-upload-item').analyze();
+            const results = await new AxeBuilder({ page }).include('ptrn-file-upload-item').analyze();
             expect(results.violations).toEqual([]);
         }
         // With the tooltip open, too.
         await mount(page, PRESETS['state: uploading']);
         await page.getByRole('button').focus();
-        const results = await new AxeBuilder({ page }).include('pttrn-file-upload-item').analyze();
+        const results = await new AxeBuilder({ page }).include('ptrn-file-upload-item').analyze();
         expect(results.violations).toEqual([]);
     },
 });

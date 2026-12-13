@@ -2,10 +2,10 @@ import { LitElement, html, nothing } from 'lit';
 import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import { define } from '../../utils/define';
 import './snackbar';
-import type { PttrnSnackbar } from './snackbar';
+import type { PtrnSnackbar } from './snackbar';
 
-const SEND_EVENT = 'pttrn-snackbar-send';
-const CLEAR_EVENT = 'pttrn-snackbar-clear';
+const SEND_EVENT = 'ptrn-snackbar-send';
+const CLEAR_EVENT = 'ptrn-snackbar-clear';
 
 /** What `sendSnackbar` takes: the snackbar's settings, with `icon` as `<svg>` markup. */
 export type SendSnackbarOptions = {
@@ -21,14 +21,14 @@ export type SendSnackbarOptions = {
 };
 
 /**
- * Shows a snackbar through the page's `pttrn-snackbar-manager`, replacing any it shows. A string is the text, with the
+ * Shows a snackbar through the page's `ptrn-snackbar-manager`, replacing any it shows. A string is the text, with the
  * manager's default timeout.
  */
 export function sendSnackbar(options: SendSnackbarOptions | string) {
     document.dispatchEvent(new CustomEvent(SEND_EVENT, { detail: options }));
 }
 
-/** Removes the snackbar the page's `pttrn-snackbar-manager` shows. */
+/** Removes the snackbar the page's `ptrn-snackbar-manager` shows. */
 export function clearSnackbar() {
     document.dispatchEvent(new CustomEvent(CLEAR_EVENT));
 }
@@ -41,9 +41,9 @@ export function clearSnackbar() {
  * - `defaultTimeout` becomes the `default-timeout` attribute
  * - `sendSnackbar` and `clearSnackbar` become the functions of the same names, exported by `@ptrn/web/Snackbar`
  *
- * @element pttrn-snackbar-manager
+ * @element ptrn-snackbar-manager
  */
-export class PttrnSnackbarManager extends LitElement {
+export class PtrnSnackbarManager extends LitElement {
     static properties = {
         defaultTimeout: { type: Number, attribute: 'default-timeout' },
         _current: { state: true },
@@ -89,7 +89,7 @@ export class PttrnSnackbarManager extends LitElement {
     };
 
     private _onClose(event: Event) {
-        if ((event.target as PttrnSnackbar).localName !== 'pttrn-snackbar') return;
+        if ((event.target as PtrnSnackbar).localName !== 'ptrn-snackbar') return;
         const current = this._current;
         this._current = undefined;
         current?.onClose?.();
@@ -98,23 +98,23 @@ export class PttrnSnackbarManager extends LitElement {
     render() {
         const current = this._current;
         if (!current) return nothing;
-        return html`<pttrn-snackbar
+        return html`<ptrn-snackbar
             close-button-label=${current.closeButtonLabel ?? 'Dismiss'}
             open
             text=${current.text}
             timeout=${current.timeout ?? nothing}
             ?disable-focus-trap=${!!current.disableFocusTrap}
             ?hide-close-button=${current.closeButton === false}
-            @pttrn-close=${this._onClose}
-            >${current.icon ? unsafeSVG(current.icon.replace('<svg', '<svg slot="icon"')) : nothing}</pttrn-snackbar
+            @ptrn-close=${this._onClose}
+            >${current.icon ? unsafeSVG(current.icon.replace('<svg', '<svg slot="icon"')) : nothing}</ptrn-snackbar
         >`;
     }
 }
 
-define('pttrn-snackbar-manager', PttrnSnackbarManager);
+define('ptrn-snackbar-manager', PtrnSnackbarManager);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-snackbar-manager': PttrnSnackbarManager;
+        'ptrn-snackbar-manager': PtrnSnackbarManager;
     }
 }

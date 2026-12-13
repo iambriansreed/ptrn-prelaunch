@@ -77,15 +77,13 @@ for (const path of PAGES) {
                 el.tagName.toLowerCase() +
                 [...el.attributes]
                     .filter(
-                        (a) => a.name.startsWith('data-pttrn') || a.name === 'data-size' || a.name === 'data-variant',
+                        (a) => a.name.startsWith('data-ptrn') || a.name === 'data-size' || a.name === 'data-variant',
                     )
                     .map((a) => `[${a.name}="${a.value}"]`)
                     .join('');
             const exempt = (el: Element) =>
                 el.matches('[data-touch-target]') ||
-                !!el.closest(
-                    '[data-pttrn="table"], [data-pttrn="carousel"], [data-pttrn="chip-group"][data-scroll], pre',
-                );
+                !!el.closest('[data-ptrn="table"], [data-ptrn="carousel"], [data-ptrn="chip-group"][data-scroll], pre');
             const problems: string[] = [];
             for (const box of document.querySelectorAll('[data-example-render], [data-option-render]')) {
                 const edge = box.getBoundingClientRect().right;
@@ -102,7 +100,7 @@ for (const path of PAGES) {
         expect.soft(tooWide, 'every demo fits its box').toEqual([]);
 
         const clippedLabels = await page.evaluate(() =>
-            [...document.querySelectorAll('[data-pttrn="segmented-control"] li')]
+            [...document.querySelectorAll('[data-ptrn="segmented-control"] li')]
                 .filter((li) => {
                     const label = li.querySelector('[data-label]');
                     if (!label) return false;

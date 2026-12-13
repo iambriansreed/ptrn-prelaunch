@@ -5,36 +5,35 @@ import { mount } from './mount';
 import { describeBehaviors } from './spec';
 
 /**
- * CheckboxGroupField has no element of its own: `pttrn-checkbox-group` renders the Field parts (a fieldset named by its
+ * CheckboxGroupField has no element of its own: `ptrn-checkbox-group` renders the Field parts (a fieldset named by its
  * legend, the helper text, the error alert) when it has a `label`, as every `@ptrn/web` form control does. These tests
  * hold that to the CheckboxGroupField spec.
  */
 const OPTIONS = ['Option 1', 'Option 2', 'Option 3']
     .map(
-        (label, index) =>
-            `<pttrn-checkbox-group-item value="${index + 1}" label="${label}"></pttrn-checkbox-group-item>`,
+        (label, index) => `<ptrn-checkbox-group-item value="${index + 1}" label="${label}"></ptrn-checkbox-group-item>`,
     )
     .join('');
 
 const field = (attributes = '') =>
-    `<div style="width: 320px"><pttrn-checkbox-group label="Example field label" name="example-field-name" ${attributes}>${OPTIONS}</pttrn-checkbox-group></div>`;
+    `<div style="width: 320px"><ptrn-checkbox-group label="Example field label" name="example-field-name" ${attributes}>${OPTIONS}</ptrn-checkbox-group></div>`;
 
 const described = (n: number, extra = '') =>
-    `<pttrn-checkbox-group-item value="option${n}" label="Option ${n}" description="Description for option ${n}" ${extra}></pttrn-checkbox-group-item>`;
+    `<ptrn-checkbox-group-item value="option${n}" label="Option ${n}" description="Description for option ${n}" ${extra}></ptrn-checkbox-group-item>`;
 
 /** Mirrors the CheckboxGroupField presets: the CheckboxGroup presets with a label. */
 const PRESETS = {
-    'With Descriptions': `<pttrn-checkbox-group label="Checkbox Group Field" name="with-descriptions">
+    'With Descriptions': `<ptrn-checkbox-group label="Checkbox Group Field" name="with-descriptions">
         ${described(1)}${described(2, 'disabled checked')}${described(3)}
-    </pttrn-checkbox-group>`,
-    'Group disabled': `<pttrn-checkbox-group disabled label="Checkbox Group Field" name="group-disabled">
+    </ptrn-checkbox-group>`,
+    'Group disabled': `<ptrn-checkbox-group disabled label="Checkbox Group Field" name="group-disabled">
         ${described(1)}${described(2, 'checked')}${described(3)}
-    </pttrn-checkbox-group>`,
+    </ptrn-checkbox-group>`,
     Helper: field('helper-text="Pick what applies" required label-trailing="Optional" select-all'),
     Error: field('error-message="Choose one" select-all'),
 };
 
-const control = (page: Page) => page.locator('pttrn-checkbox-group [data-pttrn="checkbox-group"]');
+const control = (page: Page) => page.locator('ptrn-checkbox-group [data-ptrn="checkbox-group"]');
 
 describeBehaviors(spec, {
     'legend-names-group': async ({ page }) => {
@@ -42,7 +41,7 @@ describeBehaviors(spec, {
         const fieldset = page.getByRole('group', { name: 'Example field label' });
         await expect(fieldset).toBeVisible();
         expect(await fieldset.evaluate((el) => el.tagName)).toBe('FIELDSET');
-        expect(await fieldset.evaluate((el) => !!el.querySelector('[data-pttrn="checkbox-group"]'))).toBe(true);
+        expect(await fieldset.evaluate((el) => !!el.querySelector('[data-ptrn="checkbox-group"]'))).toBe(true);
         await expect(control(page)).toHaveAttribute('role', 'group');
         await expect(page.getByRole('checkbox')).toHaveCount(3);
     },
@@ -85,7 +84,7 @@ describeBehaviors(spec, {
         await mount(page, field());
         const values = await page.evaluateHandle(() => {
             const seen: string[][] = [];
-            document.addEventListener('pttrn-change', (event) => seen.push((event as CustomEvent).detail.value));
+            document.addEventListener('ptrn-change', (event) => seen.push((event as CustomEvent).detail.value));
             return seen;
         });
         await page.getByRole('checkbox', { name: 'Option 2' }).click();
@@ -94,15 +93,15 @@ describeBehaviors(spec, {
     'axe-clean': async ({ page }) => {
         for (const html of Object.values(PRESETS)) {
             await mount(page, html);
-            const results = await new AxeBuilder({ page }).include('pttrn-checkbox-group').analyze();
+            const results = await new AxeBuilder({ page }).include('ptrn-checkbox-group').analyze();
             expect(results.violations).toEqual([]);
         }
     },
 });
 
-test.describe('pttrn-checkbox-group as CheckboxGroupField', () => {
+test.describe('ptrn-checkbox-group as CheckboxGroupField', () => {
     test('takes the full width of its container, as the React Field does', async ({ page }) => {
         await mount(page, field());
-        expect((await page.locator('pttrn-checkbox-group').boundingBox())!.width).toBe(320);
+        expect((await page.locator('ptrn-checkbox-group').boundingBox())!.width).toBe(320);
     });
 });

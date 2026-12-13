@@ -9,7 +9,7 @@ const link = () => screen.getByRole('link');
 
 describe('Link (RTL)', () => {
     it('renders', async () => {
-        render(<Link href="https://pttrn.iambrian.com" label="Example link" trailingIcon="external" />);
+        render(<Link href="https://ptrn.iambrian.com" label="Example link" trailingIcon="external" />);
 
         expect(await screen.findByText('Example link')).toBeInTheDocument();
     });

@@ -20,10 +20,10 @@ const toLength = (value: number | string) => (/^\d+(\.\d+)?$/.test(String(value)
  *
  * The placeholder is a busy status labelled "Loading", and its pulse stops under reduced motion.
  *
- * @element pttrn-skeleton
+ * @element ptrn-skeleton
  * @slot - The loaded content. While it is empty, the placeholder shows.
  */
-export class PttrnSkeleton extends LitElement {
+export class PtrnSkeleton extends LitElement {
     static properties = {
         variant: { type: String },
         width: { type: String },
@@ -59,7 +59,7 @@ export class PttrnSkeleton extends LitElement {
             aria-busy="true"
             aria-label="Loading"
             data-animated
-            data-pttrn="skeleton"
+            data-ptrn="skeleton"
             data-variant=${this.variant || 'rectangular'}
             role="status"
             style=${styleMap({ '--height': toLength(this.height ?? 100), '--width': toLength(this.width ?? 100) })}
@@ -68,10 +68,10 @@ export class PttrnSkeleton extends LitElement {
     }
 }
 
-define('pttrn-skeleton', PttrnSkeleton);
+define('ptrn-skeleton', PtrnSkeleton);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-skeleton': PttrnSkeleton;
+        'ptrn-skeleton': PtrnSkeleton;
     }
 }

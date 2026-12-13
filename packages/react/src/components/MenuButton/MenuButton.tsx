@@ -15,7 +15,7 @@ export type MenuButtonItem = CommonProps<'disabled'> &
         /**
          * An icon before the label.
          *
-         * @type PttrnIcon
+         * @type PtrnIcon
          */
         leading?: ReactNode;
         /**

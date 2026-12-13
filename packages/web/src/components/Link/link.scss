@@ -13,8 +13,8 @@
     clip: rect(1px, 1px, 1px, 1px);
 }
 
-// React's `%link` and `[data-pttrn='link']` rules from its base stylesheet.
-[data-pttrn='link'] {
+// React's `%link` and `[data-ptrn='link']` rules from its base stylesheet.
+[data-ptrn='link'] {
     color: var(--component-link-color);
     display: inline-flex;
     flex-direction: row;

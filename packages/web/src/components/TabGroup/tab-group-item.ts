@@ -1,16 +1,16 @@
 import { PropertyDeclarations, html, nothing } from 'lit';
 import { define } from '../../utils/define';
-import { PttrnTabListItemBase } from '../SegmentedControl/tab-list';
+import { PtrnTabListItemBase } from '../SegmentedControl/tab-list';
 import styles from './tab-group-item.scss';
 
 /**
- * One tab of a `pttrn-tab-group`: the tab itself, with an optional icon and badge count.
+ * One tab of a `ptrn-tab-group`: the tab itself, with an optional icon and badge count.
  *
- * @element pttrn-tab-group-item
+ * @element ptrn-tab-group-item
  * @slot icon - An icon shown before the label while the tab is not selected.
  * @slot icon-selected - An icon shown instead while the tab is selected.
  */
-export class PttrnTabGroupItem extends PttrnTabListItemBase {
+export class PtrnTabGroupItem extends PtrnTabListItemBase {
     static properties: PropertyDeclarations = {
         badge: { type: Number },
     };
@@ -35,10 +35,10 @@ export class PttrnTabGroupItem extends PttrnTabListItemBase {
     }
 }
 
-define('pttrn-tab-group-item', PttrnTabGroupItem);
+define('ptrn-tab-group-item', PtrnTabGroupItem);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-tab-group-item': PttrnTabGroupItem;
+        'ptrn-tab-group-item': PtrnTabGroupItem;
     }
 }

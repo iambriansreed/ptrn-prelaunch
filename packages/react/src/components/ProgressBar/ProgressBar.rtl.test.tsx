@@ -6,7 +6,7 @@ import { render, screen } from '-/rtl/util';
 
 const Subject = (props: Partial<ProgressBarProps>) => <ProgressBar completion={50} label="Uploading" {...props} />;
 const bar = () => screen.getByRole('progressbar');
-const container = () => document.querySelector('[data-pttrn="progress-bar"]') as HTMLElement;
+const container = () => document.querySelector('[data-ptrn="progress-bar"]') as HTMLElement;
 
 describe('ProgressBar (RTL)', () => {
     it('renders', () => {

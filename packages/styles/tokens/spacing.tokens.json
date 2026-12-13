@@ -9,7 +9,7 @@
                         "unit": "px"
                     },
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--usa-spacing-0",
                             "figma": "!-usa/spacing/0"
                         }
@@ -22,7 +22,7 @@
                         "unit": "px"
                     },
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--usa-spacing-1",
                             "figma": "!-usa/spacing/1"
                         }
@@ -35,7 +35,7 @@
                         "unit": "px"
                     },
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--usa-spacing-2",
                             "figma": "!-usa/spacing/2"
                         }
@@ -48,7 +48,7 @@
                         "unit": "px"
                     },
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--usa-spacing-3",
                             "figma": "!-usa/spacing/3"
                         }
@@ -61,7 +61,7 @@
                         "unit": "px"
                     },
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--usa-spacing-4",
                             "figma": "!-usa/spacing/4"
                         }
@@ -74,7 +74,7 @@
                         "unit": "px"
                     },
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--usa-spacing-5",
                             "figma": "!-usa/spacing/5"
                         }
@@ -87,7 +87,7 @@
                         "unit": "px"
                     },
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--usa-spacing-6",
                             "figma": "!-usa/spacing/6"
                         }
@@ -100,7 +100,7 @@
                         "unit": "px"
                     },
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--usa-spacing-7",
                             "figma": "!-usa/spacing/7"
                         }
@@ -113,7 +113,7 @@
                         "unit": "px"
                     },
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--usa-spacing-8",
                             "figma": "!-usa/spacing/8"
                         }
@@ -126,7 +126,7 @@
                         "unit": "px"
                     },
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--usa-spacing-9",
                             "figma": "!-usa/spacing/9"
                         }
@@ -139,7 +139,7 @@
                         "unit": "px"
                     },
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--usa-spacing-10",
                             "figma": "!-usa/spacing/10"
                         }
@@ -152,7 +152,7 @@
                         "unit": "px"
                     },
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--usa-spacing-15",
                             "figma": "!-usa/spacing/15"
                         }
@@ -165,7 +165,7 @@
                         "unit": "px"
                     },
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--usa-spacing-105",
                             "figma": "!-usa/spacing/105"
                         }
@@ -178,7 +178,7 @@
                         "unit": "px"
                     },
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--usa-spacing-205",
                             "figma": "!-usa/spacing/205"
                         }
@@ -191,7 +191,7 @@
                         "unit": "px"
                     },
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--usa-spacing-1px",
                             "figma": "!-usa/spacing/1px"
                         }
@@ -204,7 +204,7 @@
                         "unit": "px"
                     },
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--usa-spacing-2px",
                             "figma": "!-usa/spacing/2px"
                         }
@@ -217,7 +217,7 @@
                         "unit": "px"
                     },
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--usa-spacing-05",
                             "figma": "!-usa/spacing/05"
                         }
@@ -230,7 +230,7 @@
                         "unit": "px"
                     },
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--usa-spacing-card",
                             "figma": "!-usa/spacing/card"
                         }
@@ -243,7 +243,7 @@
                         "unit": "px"
                     },
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--usa-spacing-card-lg",
                             "figma": "!-usa/spacing/card-lg"
                         }
@@ -256,7 +256,7 @@
                         "unit": "px"
                     },
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--usa-spacing-mobile",
                             "figma": "!-usa/spacing/mobile"
                         }
@@ -269,7 +269,7 @@
                         "unit": "px"
                     },
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--usa-spacing-mobile-lg",
                             "figma": "!-usa/spacing/mobile-lg"
                         }
@@ -282,7 +282,7 @@
                         "unit": "px"
                     },
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--usa-spacing-tablet",
                             "figma": "!-usa/spacing/tablet"
                         }
@@ -295,7 +295,7 @@
                         "unit": "px"
                     },
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--usa-spacing-tablet-lg",
                             "figma": "!-usa/spacing/tablet-lg"
                         }
@@ -308,7 +308,7 @@
                         "unit": "px"
                     },
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--usa-spacing-desktop",
                             "figma": "!-usa/spacing/desktop"
                         }
@@ -321,7 +321,7 @@
                         "unit": "px"
                     },
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--usa-spacing-desktop-lg",
                             "figma": "!-usa/spacing/desktop-lg"
                         }
@@ -334,7 +334,7 @@
                         "unit": "px"
                     },
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--usa-spacing-widescreen",
                             "figma": "!-usa/spacing/widescreen"
                         }
@@ -343,7 +343,7 @@
                 "touch-minimum": {
                     "$value": "{spacing.usa.spacing.6}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--usa-spacing-touch-minimum",
                             "figma": "!-usa/spacing/touch-minimum"
                         }
@@ -352,7 +352,7 @@
                 "pointer-minimum": {
                     "$value": "{spacing.usa.spacing.3}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--usa-spacing-pointer-minimum",
                             "figma": "!-usa/spacing/pointer-minimum"
                         }

@@ -34,7 +34,7 @@ export function formatFileSize(fileSize?: number) {
 
 /**
  * A component that represents an uploaded item and its status: the file name, its size and status over a progress bar
- * or an error alert, with a button that cancels it. Usually used inside `pttrn-file-upload`.
+ * or an error alert, with a button that cancels it. Usually used inside `ptrn-file-upload`.
  *
  * The item has no role. The cancel button is named by `cancel-button-label` followed by the file name ("Cancel
  * holiday-photo.png"), and shows the label alone as its tooltip. The progress bar is a native `progress` element named
@@ -52,12 +52,12 @@ export function formatFileSize(fileSize?: number) {
  * | `errorMessage`      | `error-message` attribute       | Shown when `status` is `error`.                    |
  * | `cancelButtonLabel` | `cancel-button-label` attribute | `Cancel` by default.                               |
  * | `id`                | `id` attribute                  |                                                    |
- * | `onCancel`          | `pttrn-cancel` event            | `detail.fileName`.                                 |
+ * | `onCancel`          | `ptrn-cancel` event             | `detail.fileName`.                                 |
  *
- * @fires {CustomEvent<{ fileName: string }>} pttrn-cancel - When the user presses the cancel button.
- * @element pttrn-file-upload-item
+ * @fires {CustomEvent<{ fileName: string }>} ptrn-cancel - When the user presses the cancel button.
+ * @element ptrn-file-upload-item
  */
-export class PttrnFileUploadItem extends LitElement {
+export class PtrnFileUploadItem extends LitElement {
     static properties = {
         fileName: { type: String, attribute: 'file-name' },
         fileSize: { type: Number, attribute: 'file-size' },
@@ -84,9 +84,9 @@ export class PttrnFileUploadItem extends LitElement {
     declare cancelButtonLabel: string;
     declare _truncated: boolean;
 
-    private readonly _progressId = uniqueId('pttrn-file-upload-item-progress');
-    private readonly _cancelTipId = uniqueId('pttrn-file-upload-item-cancel');
-    private readonly _nameTipId = uniqueId('pttrn-file-upload-item-name');
+    private readonly _progressId = uniqueId('ptrn-file-upload-item-progress');
+    private readonly _cancelTipId = uniqueId('ptrn-file-upload-item-cancel');
+    private readonly _nameTipId = uniqueId('ptrn-file-upload-item-name');
     private readonly _resize = new ResizeObserver(() => this._measure());
 
     constructor() {
@@ -126,7 +126,7 @@ export class PttrnFileUploadItem extends LitElement {
     }
 
     private _cancel() {
-        emit<FileUploadItemCancelDetail>(this, 'pttrn-cancel', { fileName: this.fileName });
+        emit<FileUploadItemCancelDetail>(this, 'ptrn-cancel', { fileName: this.fileName });
     }
 
     private _status() {
@@ -160,7 +160,7 @@ export class PttrnFileUploadItem extends LitElement {
         const truncated = this._truncated;
 
         return html`
-            <div data-pttrn="file-upload-item">
+            <div data-ptrn="file-upload-item">
                 <div data-row>
                     <div data-icon>${ICONS.draft}</div>
                     <div data-info>
@@ -198,10 +198,10 @@ export class PttrnFileUploadItem extends LitElement {
     }
 }
 
-define('pttrn-file-upload-item', PttrnFileUploadItem);
+define('ptrn-file-upload-item', PtrnFileUploadItem);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-file-upload-item': PttrnFileUploadItem;
+        'ptrn-file-upload-item': PtrnFileUploadItem;
     }
 }

@@ -207,8 +207,8 @@ export function reactElementToString(element: React.ReactElement): string {
 /**
  * The props of a component's example as JSX source, for the docs' code playgrounds.
  *
- * @param typesMeta The types an array prop's items can be (by `arrayType`), so an item field typed `PttrnIcon` prints
- *   as an icon element rather than its name.
+ * @param typesMeta The types an array prop's items can be (by `arrayType`), so an item field typed `PtrnIcon` prints as
+ *   an icon element rather than its name.
  */
 export function componentToString<Props extends Record<string, any> = Record<string, any>>(
     componentName: string,
@@ -223,7 +223,7 @@ export function componentToString<Props extends Record<string, any> = Record<str
             let formattedValue;
             if (typeof value === 'string') {
                 formattedValue = `"${value}"`;
-                if (propMeta?.type === 'PttrnIcon') formattedValue = `{<Svg${value} />}`;
+                if (propMeta?.type === 'PtrnIcon') formattedValue = `{<Svg${value} />}`;
             } else if (typeof value === 'boolean' || typeof value === 'number') {
                 formattedValue = `{${value}}`;
             } else if (isReactElement(value)) {
@@ -255,7 +255,7 @@ export function componentToString<Props extends Record<string, any> = Record<str
 
 /**
  * One array item as source. A plain object prints as an object literal (template literals of objects print as `[object
- * Object]`, which no parser accepts), with a field typed `PttrnIcon` given as its icon element.
+ * Object]`, which no parser accepts), with a field typed `PtrnIcon` given as its icon element.
  */
 function valueToCode(value: unknown, propertiesMeta?: TypeProperty[]): string {
     if (typeof value === 'function') return '() => {}';
@@ -263,7 +263,7 @@ function valueToCode(value: unknown, propertiesMeta?: TypeProperty[]): string {
     const fields = Object.entries(value)
         .filter(([, fieldValue]) => fieldValue !== undefined)
         .map(([field, fieldValue]) => {
-            const isIcon = propertiesMeta?.find((prop) => prop.name === field)?.type === 'PttrnIcon';
+            const isIcon = propertiesMeta?.find((prop) => prop.name === field)?.type === 'PtrnIcon';
             return `${field}: ${isIcon && typeof fieldValue === 'string' ? `<Svg${fieldValue} />` : valueToCode(fieldValue)}`;
         });
     return `{ ${fields.join(', ')} }`;

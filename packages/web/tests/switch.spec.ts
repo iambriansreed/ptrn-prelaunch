@@ -4,15 +4,15 @@ import { spec } from '../../react/src/components/Switch/spec';
 import { mount } from './mount';
 import { describeBehaviors } from './spec';
 
-const subject = (attributes = '') => `<pttrn-switch aria-label="Dark mode" name="dark" ${attributes}></pttrn-switch>`;
+const subject = (attributes = '') => `<ptrn-switch aria-label="Dark mode" name="dark" ${attributes}></ptrn-switch>`;
 
 const control = (page: Page) => page.getByRole('switch');
 
-/** Records the `detail.checked` of every `pttrn-change` that reaches the document. */
+/** Records the `detail.checked` of every `ptrn-change` that reaches the document. */
 async function changes(page: Page) {
     return page.evaluateHandle(() => {
         const seen: boolean[] = [];
-        document.addEventListener('pttrn-change', (event) => seen.push((event as CustomEvent).detail.checked));
+        document.addEventListener('ptrn-change', (event) => seen.push((event as CustomEvent).detail.checked));
         return seen;
     });
 }
@@ -21,7 +21,7 @@ async function changes(page: Page) {
 const formData = (page: Page) =>
     page.locator('form').evaluate((form) => [...new FormData(form as HTMLFormElement)].map(([k, v]) => `${k}=${v}`));
 
-test.describe('pttrn-switch', () => {
+test.describe('ptrn-switch', () => {
     test('takes part in a form: submits its value while on, resets, follows a disabled fieldset', async ({ page }) => {
         await mount(page, `<form><fieldset>${subject('value="yes"')}</fieldset></form>`);
         expect(await formData(page)).toEqual([]);
@@ -30,7 +30,7 @@ test.describe('pttrn-switch', () => {
 
         await page.locator('form').evaluate((form) => (form as HTMLFormElement).reset());
         await expect(control(page)).not.toBeChecked();
-        await expect(page.locator('pttrn-switch')).not.toHaveAttribute('checked');
+        await expect(page.locator('ptrn-switch')).not.toHaveAttribute('checked');
         expect(await formData(page)).toEqual([]);
 
         await page.locator('fieldset').evaluate((fieldset) => fieldset.setAttribute('disabled', ''));
@@ -46,7 +46,7 @@ test.describe('pttrn-switch', () => {
     });
 
     test('a <label for> names it and toggles it', async ({ page }) => {
-        await mount(page, '<label for="dark">Dark mode</label> <pttrn-switch id="dark"></pttrn-switch>');
+        await mount(page, '<label for="dark">Dark mode</label> <ptrn-switch id="dark"></ptrn-switch>');
         const events = await changes(page);
         await expect(page.getByRole('switch', { name: 'Dark mode' })).toBeVisible();
         await page.getByText('Dark mode').click();
@@ -55,7 +55,7 @@ test.describe('pttrn-switch', () => {
     });
 
     test('a wrapping <label> names it, and a click on the switch toggles it once', async ({ page }) => {
-        await mount(page, '<label><pttrn-switch></pttrn-switch> Dark mode</label>');
+        await mount(page, '<label><ptrn-switch></ptrn-switch> Dark mode</label>');
         const events = await changes(page);
         await expect(page.getByRole('switch', { name: 'Dark mode' })).toBeVisible();
         await control(page).click();
@@ -74,12 +74,12 @@ test.describe('pttrn-switch', () => {
         });
         await control(page).click();
         expect(await native.evaluate((seen) => seen.count)).toBe(1);
-        await expect(page.locator('pttrn-switch')).toHaveAttribute('checked', '');
+        await expect(page.locator('ptrn-switch')).toHaveAttribute('checked', '');
     });
 
     test('measures like the React switch', async ({ page }) => {
         await mount(page, subject());
-        const track = await page.locator('pttrn-switch [data-pttrn="switch"]').boundingBox();
+        const track = await page.locator('ptrn-switch [data-ptrn="switch"]').boundingBox();
         expect([track!.width, track!.height]).toEqual([36, 20]);
     });
 });
@@ -92,7 +92,7 @@ describeBehaviors(spec, {
         await mount(page, subject('checked'));
         await expect(control(page)).toBeChecked();
         await page
-            .locator('pttrn-switch')
+            .locator('ptrn-switch')
             .evaluate((el) => ((el as HTMLElement & { checked: boolean }).checked = false));
         await expect(control(page)).not.toBeChecked();
     },
@@ -117,7 +117,7 @@ describeBehaviors(spec, {
         const events = await changes(page);
         await expect(control(page)).toBeDisabled();
         await control(page).click({ force: true });
-        await page.locator('pttrn-switch').evaluate((el) => (el as HTMLElement).click());
+        await page.locator('ptrn-switch').evaluate((el) => (el as HTMLElement).click());
         await expect(control(page)).not.toBeChecked();
         expect(await events.jsonValue()).toEqual([]);
         await page.keyboard.press('Tab');
@@ -132,7 +132,7 @@ describeBehaviors(spec, {
     },
     'axe-clean': async ({ page }) => {
         await mount(page, subject('checked'));
-        const results = await new AxeBuilder({ page }).include('pttrn-switch').analyze();
+        const results = await new AxeBuilder({ page }).include('ptrn-switch').analyze();
         expect(results.violations).toEqual([]);
     },
 });

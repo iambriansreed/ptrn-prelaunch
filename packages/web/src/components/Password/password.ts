@@ -11,11 +11,11 @@ import styles from './password.scss';
  * Password) or `aria-label`. It is a form control: it submits `name` and `value` with its form, mirrors the native
  * input's validity, and goes back to its `value` attribute on form reset.
  *
- * @fires {CustomEvent<{ value: string }>} pttrn-change - After the user types. `detail.value` is the new value.
- * @fires {Event} change - With `pttrn-change`, so code that listens for the native event works too.
- * @element pttrn-password
+ * @fires {CustomEvent<{ value: string }>} ptrn-change - After the user types. `detail.value` is the new value.
+ * @fires {Event} change - With `ptrn-change`, so code that listens for the native event works too.
+ * @element ptrn-password
  */
-export class PttrnPassword extends InputBase {
+export class PtrnPassword extends InputBase {
     static properties = {
         _showing: { state: true },
     };
@@ -62,10 +62,10 @@ export class PttrnPassword extends InputBase {
     }
 }
 
-define('pttrn-password', PttrnPassword);
+define('ptrn-password', PtrnPassword);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-password': PttrnPassword;
+        'ptrn-password': PtrnPassword;
     }
 }

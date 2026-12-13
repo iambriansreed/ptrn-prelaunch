@@ -1,4 +1,4 @@
-# pttrn
+# ptrn
 
 A monorepo for the Pattern Design System: React components, Web Components, icons, styles, and the docs site that documents them.
 
@@ -19,7 +19,7 @@ A monorepo for the Pattern Design System: React components, Web Components, icon
 ```bash
 npm install @ptrn/react   # React components
 npm install @ptrn/web     # Web Components, no React needed
-claude mcp add pttrn -- npx -y @ptrn/mcp   # MCP server for AI coding tools
+claude mcp add ptrn -- npx -y @ptrn/mcp   # MCP server for AI coding tools
 ```
 
 Both take their design tokens from the `@ptrn/styles` stylesheets on the page (see [Theme](#theme)). No `.npmrc` or token is needed.
@@ -56,4 +56,4 @@ import { StylesProvider } from '@ptrn/react/StylesProvider';
 
 ## Attribution
 
-pttrn is released under the [MIT License](LICENSE). See [NOTICE.md](NOTICE.md) for where this code came from and for the licenses of the third-party assets it includes.
+ptrn is released under the [MIT License](LICENSE). See [NOTICE.md](NOTICE.md) for where this code came from and for the licenses of the third-party assets it includes.

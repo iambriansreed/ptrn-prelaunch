@@ -7,7 +7,7 @@ import { attrs, flag, iconHtml, slotted } from 'src/wc/demo-html';
 import { WebComponentDemo } from 'src/wc/types';
 
 /** The element as a React component for the demo. A boolean attribute is '' for on and undefined for off. */
-const PttrnFab = 'pttrn-fab' as unknown as ComponentType<any>;
+const PtrnFab = 'ptrn-fab' as unknown as ComponentType<any>;
 
 type DemoProps = Partial<FabProps> & { href?: string };
 
@@ -26,7 +26,7 @@ function FabWc({
     variant,
 }: DemoProps) {
     return (
-        <PttrnFab
+        <PtrnFab
             aria-label={ariaLabel || undefined}
             container={container}
             href={href}
@@ -39,7 +39,7 @@ function FabWc({
             variant={variant}
         >
             {slotted(icon)}
-        </PttrnFab>
+        </PtrnFab>
     );
 }
 
@@ -57,21 +57,21 @@ async function fabToHtml(props: Record<string, unknown>) {
         tooltip: props.tooltip,
         'aria-label': props['aria-label'],
     });
-    return `<pttrn-fab${attributes}>${svg ? `\n${svg}\n` : ''}</pttrn-fab>`;
+    return `<ptrn-fab${attributes}>${svg ? `\n${svg}\n` : ''}</ptrn-fab>`;
 }
 
 const BOLT = boltIcon.trim().replace('<svg', '<svg slot="icon"');
 
-const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/pttrn-web.min.js"></script>
+const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
 <div style="position: relative; height: var(--usa-spacing-15)">
-    <pttrn-fab label="Example label" variant="neutral">
+    <ptrn-fab label="Example label" variant="neutral">
         ${BOLT}
-    </pttrn-fab>
+    </ptrn-fab>
 </div>`;
 
 export const fabWc: WebComponentDemo = {
-    tag: 'pttrn-fab',
+    tag: 'ptrn-fab',
     usage: USAGE,
     usageDescription:
         'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. The element sits in a corner of its nearest positioned ancestor, or of the viewport with `container="page"`.',

@@ -13,36 +13,36 @@ const input = (attributes = '', content = '') => {
     const own = Object.entries(defaults)
         .filter(([key]) => !new RegExp(`(^|\\s)${key}=`).test(attributes))
         .map(([key, value]) => `${key}="${value}"`);
-    return `<pttrn-input ${[...own, attributes].join(' ')}>${content}</pttrn-input>`;
+    return `<ptrn-input ${[...own, attributes].join(' ')}>${content}</ptrn-input>`;
 };
 
 /** Mirrors the presets in `packages/react/src/components/Input/InputExample.tsx`, in a 320px column like the demo. */
 const PRESETS = {
-    Default: `<pttrn-input aria-label="input aria-label" placeholder="Waterfront condo with great views"></pttrn-input>`,
-    Currency: `<pttrn-input label="Balance" helper-text="Enter the current balance" name="currency" placeholder="0.00" type="number"><span slot="leading">$</span></pttrn-input>`,
-    Percent: `<pttrn-input label="Growth Rate" helper-text="Enter the expected growth rate" name="percent" placeholder="0" type="number"><span slot="trailing">%</span></pttrn-input>`,
-    Dimension: `<pttrn-input label="Land Size" helper-text="Enter the size of the land" name="dimension" placeholder="0" type="number"><span slot="trailing">Acre(s)</span></pttrn-input>`,
-    Error: `<pttrn-input label="Email address" error-message="Enter an email address" name="email" required></pttrn-input>`,
+    Default: `<ptrn-input aria-label="input aria-label" placeholder="Waterfront condo with great views"></ptrn-input>`,
+    Currency: `<ptrn-input label="Balance" helper-text="Enter the current balance" name="currency" placeholder="0.00" type="number"><span slot="leading">$</span></ptrn-input>`,
+    Percent: `<ptrn-input label="Growth Rate" helper-text="Enter the expected growth rate" name="percent" placeholder="0" type="number"><span slot="trailing">%</span></ptrn-input>`,
+    Dimension: `<ptrn-input label="Land Size" helper-text="Enter the size of the land" name="dimension" placeholder="0" type="number"><span slot="trailing">Acre(s)</span></ptrn-input>`,
+    Error: `<ptrn-input label="Email address" error-message="Enter an email address" name="email" required></ptrn-input>`,
 };
 
 const column = (html: string) => `<div style="width: 320px">${html}</div>`;
 
 const textbox = (page: import('@playwright/test').Page) => page.getByRole('textbox');
-const container = (page: import('@playwright/test').Page) => page.locator('pttrn-input [data-pttrn="input"]').first();
-const clearButton = (page: import('@playwright/test').Page) => page.locator('pttrn-input [data-clear-button]');
+const container = (page: import('@playwright/test').Page) => page.locator('ptrn-input [data-ptrn="input"]').first();
+const clearButton = (page: import('@playwright/test').Page) => page.locator('ptrn-input [data-clear-button]');
 
-/** Collects the `detail.value` of every `pttrn-change`, and counts `change`. */
+/** Collects the `detail.value` of every `ptrn-change`, and counts `change`. */
 async function recordChanges(page: import('@playwright/test').Page) {
     await page.evaluate(() => {
         const log = { values: [] as unknown[], change: 0 };
         (window as unknown as { log: typeof log }).log = log;
-        document.addEventListener('pttrn-change', (event) => log.values.push((event as CustomEvent).detail.value));
+        document.addEventListener('ptrn-change', (event) => log.values.push((event as CustomEvent).detail.value));
         document.addEventListener('change', () => (log.change += 1));
     });
     return () => page.evaluate(() => (window as unknown as { log: { values: unknown[]; change: number } }).log);
 }
 
-test.describe('pttrn-input', () => {
+test.describe('ptrn-input', () => {
     test('submits its name and value with a form and resets to the value attribute', async ({ page }) => {
         await mount(page, `<form>${input()}<button type="reset">Reset</button></form>`);
         const entries = () => page.evaluate(() => [...new FormData(document.querySelector('form')!).entries()]);
@@ -60,7 +60,7 @@ test.describe('pttrn-input', () => {
         await mount(page, `<form>${input('required value=""')}</form>`);
         const valid = () =>
             page.evaluate(() => ({
-                element: document.querySelector('pttrn-input')!.checkValidity(),
+                element: document.querySelector('ptrn-input')!.checkValidity(),
                 form: document.querySelector('form')!.checkValidity(),
             }));
         expect(await valid()).toEqual({ element: false, form: false });
@@ -79,13 +79,13 @@ test.describe('pttrn-input', () => {
     }) => {
         await mount(
             page,
-            `<pttrn-input label="Email address" helper-text="We never share it." name="email"></pttrn-input>`,
+            `<ptrn-input label="Email address" helper-text="We never share it." name="email"></ptrn-input>`,
         );
         const field = page.getByRole('textbox', { name: 'Email address' });
         await expect(field).toHaveAccessibleDescription('We never share it.');
         await expect(field).not.toHaveAttribute('aria-invalid');
 
-        await page.locator('pttrn-input').evaluate((el) => el.setAttribute('error-message', 'Enter an email address'));
+        await page.locator('ptrn-input').evaluate((el) => el.setAttribute('error-message', 'Enter an email address'));
         await expect(page.getByRole('alert')).toHaveText('Enter an email address');
         await expect(page.getByText('We never share it.')).toHaveCount(0);
         await expect(field).toHaveAttribute('aria-invalid', 'true');
@@ -94,7 +94,7 @@ test.describe('pttrn-input', () => {
     });
 
     test('required adds " (Required)" to the label', async ({ page }) => {
-        await mount(page, `<pttrn-input label="Email address" required label-trailing="Optional hint"></pttrn-input>`);
+        await mount(page, `<ptrn-input label="Email address" required label-trailing="Optional hint"></ptrn-input>`);
         await expect(page.getByRole('textbox', { name: 'Email address (Required)' })).toBeVisible();
         await expect(page.getByText('Optional hint')).toHaveAttribute('aria-hidden', 'true');
     });
@@ -102,7 +102,7 @@ test.describe('pttrn-input', () => {
     test('setting value from code fires no event', async ({ page }) => {
         await mount(page, input());
         const log = await recordChanges(page);
-        await page.locator('pttrn-input').evaluate((el) => ((el as HTMLInputElement).value = 'from code'));
+        await page.locator('ptrn-input').evaluate((el) => ((el as HTMLInputElement).value = 'from code'));
         await expect(textbox(page)).toHaveValue('from code');
         expect(await log()).toEqual({ values: [], change: 0 });
     });
@@ -130,7 +130,7 @@ describeBehaviors(spec, {
         const log = await recordChanges(page);
         await textbox(page).pressSequentially('ab');
         expect(await log()).toEqual({ values: ['a', 'ab'], change: 2 });
-        await expect(page.locator('pttrn-input')).toHaveJSProperty('value', 'ab');
+        await expect(page.locator('ptrn-input')).toHaveJSProperty('value', 'ab');
     },
     'clear-button': async ({ page }) => {
         await mount(page, input());
@@ -171,7 +171,7 @@ describeBehaviors(spec, {
         await expect(container(page)).toHaveAttribute('data-invalid', '');
     },
     labelled: async ({ page }) => {
-        await mount(page, `<pttrn-input label="Email address" name="email"></pttrn-input>`);
+        await mount(page, `<ptrn-input label="Email address" name="email"></ptrn-input>`);
         const field = page.getByRole('textbox', { name: 'Email address' });
         await expect(field).toBeVisible();
         await expect(field).not.toHaveAttribute('aria-label');
@@ -179,15 +179,15 @@ describeBehaviors(spec, {
         await mount(page, input('aria-label="Search"'));
         await expect(page.getByRole('textbox', { name: 'Search' })).toBeVisible();
 
-        await mount(page, `<pttrn-input name="unnamed"></pttrn-input>`);
+        await mount(page, `<ptrn-input name="unnamed"></ptrn-input>`);
         await expect(textbox(page)).toHaveAccessibleName('');
     },
     'axe-clean': async ({ page }) => {
         for (const html of [...Object.values(PRESETS), input()]) {
             await mount(page, column(html));
             // Focused, so the clear button is in the tree too.
-            await page.locator('pttrn-input input').first().focus();
-            const results = await new AxeBuilder({ page }).include('pttrn-input').analyze();
+            await page.locator('ptrn-input input').first().focus();
+            const results = await new AxeBuilder({ page }).include('ptrn-input').analyze();
             expect(results.violations).toEqual([]);
         }
     },

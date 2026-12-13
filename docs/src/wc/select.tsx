@@ -11,10 +11,10 @@ import { attrs, flag } from 'src/wc/demo-html';
 import { WebComponentDemo } from 'src/wc/types';
 
 /** The elements as React components for the demo. A boolean attribute is '' for on and undefined for off. */
-const PttrnAvatar = 'pttrn-avatar' as unknown as ComponentType<any>;
-const PttrnSelect = 'pttrn-select' as unknown as ComponentType<any>;
-const PttrnSelectItem = 'pttrn-select-item' as unknown as ComponentType<any>;
-const PttrnTag = 'pttrn-tag' as unknown as ComponentType<any>;
+const PtrnAvatar = 'ptrn-avatar' as unknown as ComponentType<any>;
+const PtrnSelect = 'ptrn-select' as unknown as ComponentType<any>;
+const PtrnSelectItem = 'ptrn-select-item' as unknown as ComponentType<any>;
+const PtrnTag = 'ptrn-tag' as unknown as ComponentType<any>;
 
 type DemoProps = Partial<SelectProps>;
 
@@ -25,8 +25,8 @@ type DemoProps = Partial<SelectProps>;
 function asElement(node: ReactNode): ReactNode {
     if (!isValidElement(node)) return node;
     const props = node.props as Record<string, unknown>;
-    if (node.type === Tag) return <PttrnTag color={props.color} label={props.label} size={props.size} />;
-    if (node.type === Avatar) return <PttrnAvatar name={props.name} size={props.size} />;
+    if (node.type === Tag) return <PtrnTag color={props.color} label={props.label} size={props.size} />;
+    if (node.type === Avatar) return <PtrnAvatar name={props.name} size={props.size} />;
     return node;
 }
 
@@ -37,7 +37,7 @@ const slotHtml = (node: ReactNode, slot: string) => {
         : '';
 };
 
-/** The attributes of `pttrn-select` for the demo state. */
+/** The attributes of `ptrn-select` for the demo state. */
 const selectAttributes = (props: DemoProps) => ({
     'aria-label': props['aria-label'],
     name: props.name,
@@ -52,7 +52,7 @@ const selectAttributes = (props: DemoProps) => ({
     required: !!props.required,
 });
 
-/** The React demo state rendered as the elements; `pttrn-change` calls the demo's `onChange`, as React's does. */
+/** The React demo state rendered as the elements; `ptrn-change` calls the demo's `onChange`, as React's does. */
 function SelectWc(props: DemoProps) {
     const ref = useRef<HTMLElement>(null);
     const { options = [], onChange } = props;
@@ -62,12 +62,12 @@ function SelectWc(props: DemoProps) {
         const element = ref.current;
         if (!element || !onChange) return undefined;
         const listener = (event: Event) => onChange((event as CustomEvent<{ value: string }>).detail.value);
-        element.addEventListener('pttrn-change', listener);
-        return () => element.removeEventListener('pttrn-change', listener);
+        element.addEventListener('ptrn-change', listener);
+        return () => element.removeEventListener('ptrn-change', listener);
     }, [onChange]);
 
     return (
-        <PttrnSelect
+        <PtrnSelect
             aria-label={attributes['aria-label']}
             disabled={flag(attributes.disabled)}
             invalid={flag(attributes.invalid)}
@@ -82,7 +82,7 @@ function SelectWc(props: DemoProps) {
             value={props.value ?? ''}
         >
             {options.map((option: SelectOption, index) => (
-                <PttrnSelectItem
+                <PtrnSelectItem
                     disabled={flag(option.disabled)}
                     key={`${option.value}-${index}`}
                     label={option.label}
@@ -91,9 +91,9 @@ function SelectWc(props: DemoProps) {
                 >
                     {option.leading && <span slot="leading">{asElement(option.leading)}</span>}
                     {option.trailing && <span slot="trailing">{asElement(option.trailing)}</span>}
-                </PttrnSelectItem>
+                </PtrnSelectItem>
             ))}
-        </PttrnSelect>
+        </PtrnSelect>
     );
 }
 
@@ -105,41 +105,41 @@ function selectToHtml(props: Record<string, unknown>) {
             const inner = [slotHtml(option.leading, 'leading'), slotHtml(option.trailing, 'trailing')]
                 .filter(Boolean)
                 .join('');
-            return `<pttrn-select-item${attrs({
+            return `<ptrn-select-item${attrs({
                 value: option.value,
                 label: option.label,
                 'sub-text': option.subText,
                 disabled: !!option.disabled,
-            })}>${inner}</pttrn-select-item>`;
+            })}>${inner}</ptrn-select-item>`;
         })
         .join('\n');
-    return `<pttrn-select${attrs(selectAttributes(demo))}>\n${items}\n</pttrn-select>`;
+    return `<ptrn-select${attrs(selectAttributes(demo))}>\n${items}\n</ptrn-select>`;
 }
 
-const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/pttrn-web.min.js"></script>
+const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
 <div style="width: 320px">
-    <pttrn-select
+    <ptrn-select
         label="Select an option"
         helper-text="The select allows you to choose one option from a list of options."
         name="example-select"
         placeholder="Select an option"
         scroll-limit="5"
     >
-        <pttrn-select-item value="1" label="Option 1"></pttrn-select-item>
-        <pttrn-select-item value="2" label="Option 2"></pttrn-select-item>
-        <pttrn-select-item value="3" label="Option 3"></pttrn-select-item>
-        <pttrn-select-item value="4" label="Option 4"></pttrn-select-item>
-        <pttrn-select-item value="5" label="Option 5"></pttrn-select-item>
-        <pttrn-select-item value="6" label="Option 6"></pttrn-select-item>
-    </pttrn-select>
+        <ptrn-select-item value="1" label="Option 1"></ptrn-select-item>
+        <ptrn-select-item value="2" label="Option 2"></ptrn-select-item>
+        <ptrn-select-item value="3" label="Option 3"></ptrn-select-item>
+        <ptrn-select-item value="4" label="Option 4"></ptrn-select-item>
+        <ptrn-select-item value="5" label="Option 5"></ptrn-select-item>
+        <ptrn-select-item value="6" label="Option 6"></ptrn-select-item>
+    </ptrn-select>
 </div>`;
 
 export const selectWc: WebComponentDemo = {
-    tag: 'pttrn-select',
+    tag: 'ptrn-select',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. Choosing an option sets `value` and fires `pttrn-change`; the element submits `name` and `value` with its form. `label`, `helper-text` and `error-message` draw the field around it.',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. Choosing an option sets `value` and fires `ptrn-change`; the element submits `name` and `value` with its form. `label`, `helper-text` and `error-message` draw the field around it.',
     Wrapper: SelectWc,
     toHtml: selectToHtml,
 };

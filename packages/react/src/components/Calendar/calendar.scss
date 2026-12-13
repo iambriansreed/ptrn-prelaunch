@@ -1,4 +1,4 @@
-[data-pttrn='calendar'] {
+[data-ptrn='calendar'] {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -24,7 +24,7 @@
             align-items: center;
             justify-content: center;
 
-            [data-pttrn='button'] {
+            [data-ptrn='button'] {
                 font: inherit;
 
                 &[data-month],
@@ -35,7 +35,7 @@
             }
         }
 
-        [data-pttrn='button'] {
+        [data-ptrn='button'] {
             border-radius: var(--theme-border-radius-md);
         }
     }

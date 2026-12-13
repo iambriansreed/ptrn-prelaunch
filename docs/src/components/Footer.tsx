@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { EXTERNAL_LINK_PROPS } from 'src/utils/externalLink';
 import { DOCUMENTED_PACKAGE } from 'src/utils/packages';
 
-const REPOSITORY = 'https://github.com/iambriansreed/pttrn';
+const REPOSITORY = 'https://github.com/iambriansreed/ptrn';
 
 type FooterLink = { label: string; href: string } | { label: string; to: string };
 
@@ -71,7 +71,7 @@ export function Footer() {
                 ))}
             </div>
             <p data-footer-legal>
-                pttrn is released under the{' '}
+                ptrn is released under the{' '}
                 <Link
                     href={`${REPOSITORY}/blob/main/LICENSE`}
                     label="MIT License"

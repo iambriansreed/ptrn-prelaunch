@@ -15,9 +15,7 @@ const CHIPS = [
     ['Star', 'Close'],
     ['Cloud', 'KeyboardArrowDown'],
 ]
-    .map(
-        ([leading, trailing], i) => `<pttrn-chip label="chip ${i + 1}">${lead(leading)}${trail(trailing)}</pttrn-chip>`,
-    )
+    .map(([leading, trailing], i) => `<ptrn-chip label="chip ${i + 1}">${lead(leading)}${trail(trailing)}</ptrn-chip>`)
     .join('');
 
 const FLAT = [
@@ -29,24 +27,24 @@ const FLAT = [
 ]
     .map(([leading, count], i) =>
         i === 2
-            ? `<pttrn-chip flat label="chip 3">${lead(String(leading))}${trail('Close')}</pttrn-chip>`
-            : `<pttrn-chip badge-count="${count}" badge-size="x-small" flat label="chip ${i + 1}">${lead(String(leading))}</pttrn-chip>`,
+            ? `<ptrn-chip flat label="chip 3">${lead(String(leading))}${trail('Close')}</ptrn-chip>`
+            : `<ptrn-chip badge-count="${count}" badge-size="x-small" flat label="chip ${i + 1}">${lead(String(leading))}</ptrn-chip>`,
     )
     .join('');
 
 /** Mirrors the default state and the presets in `packages/react/src/components/ChipGroup/ChipGroupExample.tsx`. */
 const PRESETS = {
-    Default: `<div style="width: 600px"><pttrn-chip-group>${CHIPS}</pttrn-chip-group></div>`,
-    Scroll: `<div style="width: 600px"><pttrn-chip-group overflow="scroll">${CHIPS}</pttrn-chip-group></div>`,
-    'Scroll: Flat chips': `<div style="width: 600px"><pttrn-chip-group overflow="scroll">${FLAT}</pttrn-chip-group></div>`,
+    Default: `<div style="width: 600px"><ptrn-chip-group>${CHIPS}</ptrn-chip-group></div>`,
+    Scroll: `<div style="width: 600px"><ptrn-chip-group overflow="scroll">${CHIPS}</ptrn-chip-group></div>`,
+    'Scroll: Flat chips': `<div style="width: 600px"><ptrn-chip-group overflow="scroll">${FLAT}</ptrn-chip-group></div>`,
 };
 
-const group = (page: import('@playwright/test').Page) => page.locator('pttrn-chip-group [data-pttrn="chip-group"]');
+const group = (page: import('@playwright/test').Page) => page.locator('ptrn-chip-group [data-ptrn="chip-group"]');
 
-test.describe('pttrn-chip-group', () => {
+test.describe('ptrn-chip-group', () => {
     test('wraps onto a second line, or scrolls sideways on one', async ({ page }) => {
         const narrow = (overflow: string) =>
-            `<div style="width: 300px"><pttrn-chip-group ${overflow}>${CHIPS}</pttrn-chip-group></div>`;
+            `<div style="width: 300px"><ptrn-chip-group ${overflow}>${CHIPS}</ptrn-chip-group></div>`;
         await mount(page, narrow(''));
         const wrapped = await group(page).evaluate((el) => ({
             h: el.clientHeight,
@@ -67,16 +65,13 @@ test.describe('pttrn-chip-group', () => {
 
 describeBehaviors(spec, {
     'renders-chips': async ({ page }) => {
-        await mount(
-            page,
-            `<pttrn-chip-group>${CHIPS}<pttrn-chip label="last" selected></pttrn-chip></pttrn-chip-group>`,
-        );
+        await mount(page, `<ptrn-chip-group>${CHIPS}<ptrn-chip label="last" selected></ptrn-chip></ptrn-chip-group>`);
         await expect(page.getByRole('button')).toHaveCount(6);
         const last = page.getByRole('button', { name: 'last' });
         await expect(last).toHaveAttribute('aria-pressed', 'true');
         const clicks = await page.evaluateHandle(() => {
             const seen = { count: 0 };
-            document.querySelector('pttrn-chip[label="last"]')!.addEventListener('click', () => seen.count++);
+            document.querySelector('ptrn-chip[label="last"]')!.addEventListener('click', () => seen.count++);
             return seen;
         });
         await last.click();
@@ -84,23 +79,23 @@ describeBehaviors(spec, {
     },
     overflow: async ({ page }) => {
         await mount(page, PRESETS.Default);
-        await expect(page.locator('pttrn-chip-group')).toHaveAttribute('overflow', 'wrap');
+        await expect(page.locator('ptrn-chip-group')).toHaveAttribute('overflow', 'wrap');
         await expect(group(page)).not.toHaveAttribute('data-scroll');
         await expect(group(page)).toHaveCSS('flex-wrap', 'wrap');
 
         await mount(page, PRESETS.Scroll);
-        await expect(page.locator('pttrn-chip-group')).toHaveAttribute('overflow', 'scroll');
+        await expect(page.locator('ptrn-chip-group')).toHaveAttribute('overflow', 'scroll');
         await expect(group(page)).toHaveAttribute('data-scroll', '');
         await expect(group(page)).toHaveCSS('flex-wrap', 'nowrap');
     },
     empty: async ({ page }) => {
-        await mount(page, '<pttrn-chip-group> </pttrn-chip-group>');
+        await mount(page, '<ptrn-chip-group> </ptrn-chip-group>');
         await expect(group(page)).toBeHidden();
-        expect(await page.locator('pttrn-chip-group').evaluate((el) => el.getBoundingClientRect().height)).toBe(0);
+        expect(await page.locator('ptrn-chip-group').evaluate((el) => el.getBoundingClientRect().height)).toBe(0);
 
         // A chip added later shows the group.
-        await page.locator('pttrn-chip-group').evaluate((el) => {
-            const chip = document.createElement('pttrn-chip');
+        await page.locator('ptrn-chip-group').evaluate((el) => {
+            const chip = document.createElement('ptrn-chip');
             chip.setAttribute('label', 'New');
             el.append(chip);
         });
@@ -109,7 +104,7 @@ describeBehaviors(spec, {
     'axe-clean': async ({ page }) => {
         for (const html of Object.values(PRESETS)) {
             await mount(page, html);
-            const results = await new AxeBuilder({ page }).include('pttrn-chip-group').analyze();
+            const results = await new AxeBuilder({ page }).include('ptrn-chip-group').analyze();
             expect(results.violations).toEqual([]);
         }
     },

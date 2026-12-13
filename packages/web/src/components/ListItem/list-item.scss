@@ -13,17 +13,17 @@
     max-width: 100%;
 }
 
-[data-pttrn='list-item'] {
+[data-ptrn='list-item'] {
     @include list-item.list-item;
 }
 
 // With a role of its own the element is the item, and takes the focus ring.
-:host(:focus-visible) [data-pttrn='list-item'] {
+:host(:focus-visible) [data-ptrn='list-item'] {
     outline: solid var(--usa-spacing-2px) var(--theme-global-focus-color);
     isolation: isolate;
 }
 
-:host([aria-selected='true']) [data-pttrn='list-item'] {
+:host([aria-selected='true']) [data-ptrn='list-item'] {
     background-color: var(--theme-color-primary-lighter);
 }
 
@@ -41,6 +41,6 @@
     }
 }
 
-[data-pttrn='tooltip'] {
+[data-ptrn='tooltip'] {
     @include tooltip.tooltip;
 }

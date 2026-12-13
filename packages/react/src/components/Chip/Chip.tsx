@@ -37,7 +37,7 @@ export type ChipProps = {
     /**
      * The leading icon of the chip.
      *
-     * @type PttrnIcon
+     * @type PtrnIcon
      */
     leadingIcon?: ReactNode;
     /**
@@ -46,7 +46,7 @@ export type ChipProps = {
      * You can only have one of the trailing options, trailingIcon **or** trailingBadge. If both are present, the
      * trailingIcon is shown.
      *
-     * @type PttrnIcon
+     * @type PtrnIcon
      */
     trailingIcon?: ReactNode;
     /**
@@ -86,7 +86,7 @@ export function Chip({
             aria-pressed={selected === undefined ? undefined : selected}
             data-disabled={disabled || undefined}
             data-flat={flat || undefined}
-            data-pttrn="chip"
+            data-ptrn="chip"
             data-selected={selected || undefined}
             data-touch-target-parent
             disabled={disabled}

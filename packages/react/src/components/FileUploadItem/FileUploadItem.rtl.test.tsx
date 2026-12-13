@@ -19,7 +19,7 @@ const Subject = (props: Partial<FileUploadItemProps>) => (
     />
 );
 
-const item = () => document.querySelector('[data-pttrn="file-upload-item"]') as HTMLElement;
+const item = () => document.querySelector('[data-ptrn="file-upload-item"]') as HTMLElement;
 const details = () => item().querySelector('[data-file-details]') as HTMLElement;
 // The button names its file, after the visible tooltip text.
 const cancelButton = (label = 'Cancel') => screen.getByRole('button', { name: `${label} holiday-photo.png` });
@@ -79,7 +79,7 @@ describeBehaviors(spec, {
         const { rerender } = render(<Subject progress={42.4} />);
         expect(progressbar('42%')).toHaveAttribute('aria-valuenow', '42');
         expect(progressbar('42%')).toHaveAttribute('aria-busy', 'true');
-        expect(progressbar('42%').closest('[data-pttrn="progress-bar"]')).toHaveAttribute('data-align', 'left');
+        expect(progressbar('42%').closest('[data-ptrn="progress-bar"]')).toHaveAttribute('data-align', 'left');
         expect(screen.queryByRole('alert')).not.toBeInTheDocument();
 
         rerender(<Subject progress={100} status="complete" />);

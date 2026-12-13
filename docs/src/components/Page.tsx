@@ -10,9 +10,9 @@ export function Page({ children, style }: PageProps) {
 
     useEffect(() => {
         if (routeMeta?.title) {
-            document.title = `pttrn - ${routeMeta.title} `;
+            document.title = `ptrn - ${routeMeta.title} `;
         } else {
-            document.title = 'pttrn';
+            document.title = 'ptrn';
         }
     }, [routeMeta?.title]);
 

@@ -5,7 +5,7 @@ import { version as webVersion } from '../../../packages/web/package.json';
 import { WebComponentDemo } from 'src/wc/types';
 
 /** The element as a React component for the demo. A boolean attribute is '' for on and undefined for off. */
-const PttrnProgressBar = 'pttrn-progress-bar' as unknown as ComponentType<any>;
+const PtrnProgressBar = 'ptrn-progress-bar' as unknown as ComponentType<any>;
 
 /** The demo state as attributes, in the order the markup shows them; defaults are left out. */
 const attributes = ({ label, completion, size, align, successColor, successHidden }: Partial<ProgressBarProps>) => ({
@@ -19,7 +19,7 @@ const attributes = ({ label, completion, size, align, successColor, successHidde
 
 /** The React demo state (the props table) rendered as the element. */
 function ProgressBarWc(props: Partial<ProgressBarProps>) {
-    return <PttrnProgressBar {...attributes(props)} />;
+    return <PtrnProgressBar {...attributes(props)} />;
 }
 
 /** The markup a Web Component user writes for the current demo state. */
@@ -29,17 +29,17 @@ function progressBarToHtml(props: Partial<ProgressBarProps>) {
         .map(([key, value]) =>
             value === '' ? key : `${key}="${String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;')}"`,
         );
-    return `<pttrn-progress-bar${attrs.map((attr) => ` ${attr}`).join('')}></pttrn-progress-bar>`;
+    return `<ptrn-progress-bar${attrs.map((attr) => ` ${attr}`).join('')}></ptrn-progress-bar>`;
 }
 
-const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/pttrn-web.min.js"></script>
+const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
 <div style="width: 320px">
-    <pttrn-progress-bar label="Uploading 3 of 6 files" completion="50"></pttrn-progress-bar>
+    <ptrn-progress-bar label="Uploading 3 of 6 files" completion="50"></ptrn-progress-bar>
 </div>`;
 
 export const progressBarWc: WebComponentDemo = {
-    tag: 'pttrn-progress-bar',
+    tag: 'ptrn-progress-bar',
     usage: USAGE,
     usageDescription:
         'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens.',

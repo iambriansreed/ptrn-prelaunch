@@ -2,7 +2,7 @@ import { ReactElement } from 'react';
 import { useEventListener } from '-/hooks/useEventListener';
 
 /**
- * What a pttrn custom event may carry: plain data, functions, and rendered React elements (a snackbar's icon). Events
+ * What a ptrn custom event may carry: plain data, functions, and rendered React elements (a snackbar's icon). Events
  * stay inside the document, so nothing here is ever serialized.
  */
 export type CustomEventDetail =
@@ -27,7 +27,7 @@ export type CustomEventHandler<TDetail extends CustomEventDetail> = (detail: TDe
  * This generator ensures only safe detail types are used. !important;
  */
 export function createCustomEvent<TDetail extends CustomEventDetail>(
-    /** The name of the custom event to create. Prefix with 'pttrn-' to avoid conflicts. */
+    /** The name of the custom event to create. Prefix with 'ptrn-' to avoid conflicts. */
     eventName: string,
 ) {
     return {

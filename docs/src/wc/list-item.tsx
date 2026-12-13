@@ -9,7 +9,7 @@ import { action } from 'src/utils/actions';
 import { WebComponentDemo } from 'src/wc/types';
 
 /** The element as a React component for the demo. A boolean attribute is '' for on and undefined for off. */
-const PttrnListItem = 'pttrn-list-item' as unknown as ComponentType<any>;
+const PtrnListItem = 'ptrn-list-item' as unknown as ComponentType<any>;
 
 const escapeAttr = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 const flag = (value: unknown) => (value ? '' : undefined);
@@ -49,7 +49,7 @@ function ListItemWc(props: DemoProps) {
     }, [onClick]);
 
     return (
-        <PttrnListItem
+        <PtrnListItem
             active={flag(active)}
             aria-disabled={props['aria-disabled'] ? 'true' : undefined}
             aria-readonly={props['aria-readonly'] ? 'true' : undefined}
@@ -65,7 +65,7 @@ function ListItemWc(props: DemoProps) {
         >
             {leading && <span slot="leading">{leading}</span>}
             {trailing && <span slot="trailing">{trailing}</span>}
-        </PttrnListItem>
+        </PtrnListItem>
     );
 }
 
@@ -90,24 +90,24 @@ function listItemToHtml(props: Record<string, unknown>) {
         return element ? `<span slot="${name}">${renderToStaticMarkup(element)}</span>` : '';
     };
     const inner = [slot('leading'), slot('trailing')].filter(Boolean).join('\n');
-    return `<pttrn-list-item ${attrs.join(' ')}>${inner ? `\n${inner}\n` : ''}</pttrn-list-item>`;
+    return `<ptrn-list-item ${attrs.join(' ')}>${inner ? `\n${inner}\n` : ''}</ptrn-list-item>`;
 }
 
-const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/pttrn-web.min.js"></script>
+const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
 <div style="width: 300px">
-    <pttrn-list-item label="File 13" sub-text="Last modified: Jan 21, 2024" clickable></pttrn-list-item>
-    <pttrn-list-item label="Death Star Plans" sub-text="Last modified: May 25, 1977" href="#plans"></pttrn-list-item>
+    <ptrn-list-item label="File 13" sub-text="Last modified: Jan 21, 2024" clickable></ptrn-list-item>
+    <ptrn-list-item label="Death Star Plans" sub-text="Last modified: May 25, 1977" href="#plans"></ptrn-list-item>
 </div>
 
 <script>
-    document.querySelector('pttrn-list-item[clickable]').addEventListener('click', () => {
+    document.querySelector('ptrn-list-item[clickable]').addEventListener('click', () => {
         console.log('Opening File 13');
     });
 </script>`;
 
 export const listItemWc: WebComponentDemo = {
-    tag: 'pttrn-list-item',
+    tag: 'ptrn-list-item',
     usage: USAGE,
     usageDescription:
         'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. Add `clickable` and listen for `click` for a button row, or set `href` for a link row; put icons, images or controls in the `leading` and `trailing` slots.',

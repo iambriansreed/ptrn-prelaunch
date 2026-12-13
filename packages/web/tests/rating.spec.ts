@@ -6,32 +6,32 @@ import { describeBehaviors } from './spec';
 
 /** Mirrors the presets in `packages/react/src/components/Rating/RatingExample.tsx`. */
 const PRESETS = {
-    'Read Only, No Value': '<pttrn-rating></pttrn-rating>',
-    'Read Only': '<pttrn-rating value="4.5"></pttrn-rating>',
-    Interactive: '<pttrn-rating interactive></pttrn-rating>',
-    'Interactive with a value': '<pttrn-rating interactive value="3" size="large"></pttrn-rating>',
+    'Read Only, No Value': '<ptrn-rating></ptrn-rating>',
+    'Read Only': '<ptrn-rating value="4.5"></ptrn-rating>',
+    Interactive: '<ptrn-rating interactive></ptrn-rating>',
+    'Interactive with a value': '<ptrn-rating interactive value="3" size="large"></ptrn-rating>',
 };
 
-const stars = (page: Page) => page.locator('pttrn-rating [data-pttrn="rating"] > [data-star]');
+const stars = (page: Page) => page.locator('ptrn-rating [data-ptrn="rating"] > [data-star]');
 const radio = (page: Page, n: number) => page.getByRole('radio', { name: `Rate ${n}` });
 const attributeOf = (page: Page, name: string) =>
     stars(page).evaluateAll((all, attribute) => all.map((star) => star.getAttribute(attribute)), name);
 
-/** Collects `detail.value` of every `pttrn-change`. */
+/** Collects `detail.value` of every `ptrn-change`. */
 async function recordChanges(page: Page) {
     await page.evaluate(() => {
         const seen: number[] = [];
         (window as unknown as { seen: number[] }).seen = seen;
-        document.addEventListener('pttrn-change', (event) => seen.push((event as CustomEvent).detail.value));
+        document.addEventListener('ptrn-change', (event) => seen.push((event as CustomEvent).detail.value));
     });
     return () => page.evaluate(() => (window as unknown as { seen: number[] }).seen);
 }
 
-test.describe('pttrn-rating', () => {
+test.describe('ptrn-rating', () => {
     test('an interactive rating submits its name and value with a form and resets', async ({ page }) => {
         await mount(
             page,
-            '<form><pttrn-rating interactive name="stars" value="2"></pttrn-rating><button type="reset">Reset</button></form>',
+            '<form><ptrn-rating interactive name="stars" value="2"></ptrn-rating><button type="reset">Reset</button></form>',
         );
         const entries = () => page.evaluate(() => [...new FormData(document.querySelector('form')!).entries()]);
         expect(await entries()).toEqual([['stars', '2']]);
@@ -42,7 +42,7 @@ test.describe('pttrn-rating', () => {
     });
 
     test('a read-only rating submits nothing', async ({ page }) => {
-        await mount(page, '<form><pttrn-rating name="stars" value="4"></pttrn-rating></form>');
+        await mount(page, '<form><ptrn-rating name="stars" value="4"></ptrn-rating></form>');
         expect(await page.evaluate(() => [...new FormData(document.querySelector('form')!).entries()])).toEqual([]);
     });
 
@@ -52,7 +52,7 @@ test.describe('pttrn-rating', () => {
             ['medium', 32],
             ['large', 40],
         ] as const) {
-            await mount(page, `<pttrn-rating size="${size}" value="3"></pttrn-rating>`);
+            await mount(page, `<ptrn-rating size="${size}" value="3"></ptrn-rating>`);
             const first = (await stars(page).first().boundingBox())!;
             expect([first.width, first.height]).toEqual([box, box]);
         }
@@ -63,7 +63,7 @@ describeBehaviors(spec, {
     'read-only-image': async ({ page }) => {
         await mount(page, PRESETS['Read Only']);
         const image = page.getByRole('img', { name: '4.5 out of 5 stars' });
-        await expect(image).toHaveAttribute('data-pttrn', 'rating');
+        await expect(image).toHaveAttribute('data-ptrn', 'rating');
         await expect(page.getByRole('radio')).toHaveCount(0);
 
         await mount(page, PRESETS['Read Only, No Value']);
@@ -76,11 +76,11 @@ describeBehaviors(spec, {
         const star = (await stars(page).nth(4).boundingBox())!;
         expect(half.width).toBe(star.width / 2);
 
-        await mount(page, '<pttrn-rating value="2"></pttrn-rating>');
+        await mount(page, '<ptrn-rating value="2"></ptrn-rating>');
         expect(await attributeOf(page, 'data-fill')).toEqual(['full', 'full', null, null, null]);
     },
     radiogroup: async ({ page }) => {
-        await mount(page, '<pttrn-rating interactive value="3"></pttrn-rating>');
+        await mount(page, '<ptrn-rating interactive value="3"></ptrn-rating>');
         await expect(page.getByRole('radiogroup', { name: '3 out of 5 stars' })).toBeVisible();
         expect(await attributeOf(page, 'aria-label')).toEqual(['Rate 1', 'Rate 2', 'Rate 3', 'Rate 4', 'Rate 5']);
         await expect(radio(page, 3)).toBeChecked();
@@ -124,16 +124,16 @@ describeBehaviors(spec, {
         expect((await log()).at(-1)).toBe(1);
     },
     sizes: async ({ page }) => {
-        await mount(page, '<pttrn-rating value="3"></pttrn-rating>');
+        await mount(page, '<ptrn-rating value="3"></ptrn-rating>');
         await expect(page.getByRole('img')).toHaveAttribute('data-size', 'medium');
-        await mount(page, '<pttrn-rating size="large" value="3"></pttrn-rating>');
+        await mount(page, '<ptrn-rating size="large" value="3"></ptrn-rating>');
         await expect(page.getByRole('img')).toHaveAttribute('data-size', 'large');
-        await expect(page.locator('pttrn-rating')).toHaveAttribute('size', 'large');
+        await expect(page.locator('ptrn-rating')).toHaveAttribute('size', 'large');
     },
     'axe-clean': async ({ page }) => {
         for (const html of Object.values(PRESETS)) {
             await mount(page, html);
-            const results = await new AxeBuilder({ page }).include('pttrn-rating').analyze();
+            const results = await new AxeBuilder({ page }).include('ptrn-rating').analyze();
             expect(results.violations).toEqual([]);
         }
     },

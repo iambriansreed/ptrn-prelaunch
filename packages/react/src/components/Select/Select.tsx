@@ -187,7 +187,7 @@ export function Select({
                 aria-required={required || undefined}
                 data-invalid={invalid || undefined}
                 data-open={open || undefined}
-                data-pttrn="select"
+                data-ptrn="select"
                 data-size={size}
                 id={id}
                 onBlur={(event) => {
@@ -227,7 +227,7 @@ export function Select({
                 <ListItem
                     as="span"
                     data-placeholder={!selectedItem || undefined}
-                    data-pttrn-owner="select"
+                    data-ptrn-owner="select"
                     id={`${id}-selected-value`}
                     label={selectedItem?.label || placeholder}
                     leading={selectedItem?.leading}

@@ -10,14 +10,14 @@ import styles from './input.scss';
  * control: it submits `name` and `value` with its form, mirrors the native input's validity, and goes back to its
  * `value` attribute on form reset.
  *
- * @fires {CustomEvent<{ value: string }>} pttrn-change - After the user types or clears the field. `detail.value` is
- *   the new value.
- * @fires {Event} change - With `pttrn-change`, so code that listens for the native event works too.
- * @element pttrn-input
+ * @fires {CustomEvent<{ value: string }>} ptrn-change - After the user types or clears the field. `detail.value` is the
+ *   new value.
+ * @fires {Event} change - With `ptrn-change`, so code that listens for the native event works too.
+ * @element ptrn-input
  * @slot leading - Shown before the input: a symbol, an icon or a button.
  * @slot trailing - Shown after the input.
  */
-export class PttrnInput extends InputBase {
+export class PtrnInput extends InputBase {
     static properties = {
         type: { type: String },
         autocomplete: { type: String },
@@ -71,10 +71,10 @@ export class PttrnInput extends InputBase {
     }
 }
 
-define('pttrn-input', PttrnInput);
+define('ptrn-input', PtrnInput);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-input': PttrnInput;
+        'ptrn-input': PtrnInput;
     }
 }

@@ -85,7 +85,7 @@ export function Pagination({
     if (numPages <= 1) return null;
 
     return (
-        <span data-pttrn="pagination" role="group" {...ariaProps}>
+        <span data-ptrn="pagination" role="group" {...ariaProps}>
             <Button
                 disabled={!inBounds(value - 1)}
                 icon={<SvgChevronLeft />}

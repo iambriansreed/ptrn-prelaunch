@@ -1,13 +1,13 @@
 # @ptrn/mcp
 
-A [Model Context Protocol](https://modelcontextprotocol.io) server for the pttrn design system. Connect it to a coding assistant, ask for an interface, and the assistant builds it from real `@ptrn/react` components, `@ptrn/icons` icons and `@ptrn/styles` tokens, then checks its own work.
+A [Model Context Protocol](https://modelcontextprotocol.io) server for the ptrn design system. Connect it to a coding assistant, ask for an interface, and the assistant builds it from real `@ptrn/react` components, `@ptrn/icons` icons and `@ptrn/styles` tokens, then checks its own work.
 
 ## Connect
 
 Claude Code:
 
 ```bash
-claude mcp add pttrn -- npx -y @ptrn/mcp
+claude mcp add ptrn -- npx -y @ptrn/mcp
 ```
 
 Any client that takes a Model Context Protocol server configuration (Claude Desktop, Cursor, and others):
@@ -15,7 +15,7 @@ Any client that takes a Model Context Protocol server configuration (Claude Desk
 ```json
 {
     "mcpServers": {
-        "pttrn": {
+        "ptrn": {
             "command": "npx",
             "args": ["-y", "@ptrn/mcp"]
         }
@@ -43,7 +43,7 @@ Then ask for what you want: "Build a sign-in form with an email field, a passwor
 - components used without an import;
 - props a component does not have, values outside a prop's allowed set, and missing required props;
 - hardcoded colors, and pixel spacing that has a token;
-- native elements that have a pttrn component (`<button>` for `Button`).
+- native elements that have a ptrn component (`<button>` for `Button`).
 
 Nothing here calls a language model. The assistant you already use writes the code, and this server gives it the design system and checks the result.
 

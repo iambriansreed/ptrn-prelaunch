@@ -1,4 +1,4 @@
-ul[data-pttrn-utility='tab-list'] {
+ul[data-ptrn-utility='tab-list'] {
     --item-flex-grow: 0;
 
     display: flex;
@@ -73,7 +73,7 @@ ul[data-pttrn-utility='tab-list'] {
         }
     }
 
-    &:not([data-pttrn]):focus-within {
+    &:not([data-ptrn]):focus-within {
         li:not([aria-disabled]) {
             &[data-active] {
                 background-color: var(--usa-color-black-transparent-10);

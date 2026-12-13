@@ -7,7 +7,7 @@
 
 // React's portal container, as a popover in the top layer: the whole screen, letting clicks through, with the bar at
 // the bottom.
-[data-pttrn='snackbar'] {
+[data-ptrn='snackbar'] {
     position: fixed;
     inset: 0;
     width: auto;
@@ -80,15 +80,15 @@
         white-space: nowrap;
     }
 
-    pttrn-button {
+    ptrn-button {
         flex: 0 0 auto;
     }
 
-    pttrn-button::part(button) {
+    ptrn-button::part(button) {
         color: inherit;
     }
 }
 
-[data-pttrn='tooltip'] {
+[data-ptrn='tooltip'] {
     @include tooltip.tooltip;
 }

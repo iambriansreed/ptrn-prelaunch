@@ -10,32 +10,32 @@ const inputNumber = (attributes = '') => {
     const own = Object.entries(defaults)
         .filter(([key]) => !new RegExp(`(^|\\s)${key}=`).test(attributes))
         .map(([key, value]) => `${key}="${value}"`);
-    return `<div style="width: 320px"><pttrn-input-number ${[...own, attributes].join(' ')}></pttrn-input-number></div>`;
+    return `<div style="width: 320px"><ptrn-input-number ${[...own, attributes].join(' ')}></ptrn-input-number></div>`;
 };
 
 /** Mirrors `packages/react/src/components/InputNumber/InputNumberExample.tsx` and its usage example. */
 const PRESETS = {
     Default: inputNumber('aria-label="input number aria-label" value=""'),
     Left: inputNumber('align="left"'),
-    Field: `<div style="width: 320px"><pttrn-input-number label="Example Input Number" helper-text="The input number allows you to increment or decrement a value." name="example-name"></pttrn-input-number></div>`,
-    Error: `<div style="width: 320px"><pttrn-input-number label="Guests" error-message="Enter at least one guest" name="guests" min="1"></pttrn-input-number></div>`,
+    Field: `<div style="width: 320px"><ptrn-input-number label="Example Input Number" helper-text="The input number allows you to increment or decrement a value." name="example-name"></ptrn-input-number></div>`,
+    Error: `<div style="width: 320px"><ptrn-input-number label="Guests" error-message="Enter at least one guest" name="guests" min="1"></ptrn-input-number></div>`,
 };
 
 const field = (page: Page) => page.getByRole('spinbutton');
 const increase = (page: Page) => page.getByRole('button', { name: 'Increase value' });
 const decrease = (page: Page) => page.getByRole('button', { name: 'Decrease value' });
 
-/** Collects `detail.value` of every `pttrn-change`. */
+/** Collects `detail.value` of every `ptrn-change`. */
 async function recordChanges(page: Page) {
     await page.evaluate(() => {
         const seen: unknown[] = [];
         (window as unknown as { seen: unknown[] }).seen = seen;
-        document.addEventListener('pttrn-change', (event) => seen.push((event as CustomEvent).detail.value));
+        document.addEventListener('ptrn-change', (event) => seen.push((event as CustomEvent).detail.value));
     });
     return () => page.evaluate(() => (window as unknown as { seen: unknown[] }).seen);
 }
 
-test.describe('pttrn-input-number', () => {
+test.describe('ptrn-input-number', () => {
     test('submits the number with a form, resets to the value attribute, and validates the range', async ({ page }) => {
         await mount(page, `<form>${inputNumber('max="30"')}<button type="reset">Reset</button></form>`);
         const entries = () => page.evaluate(() => [...new FormData(document.querySelector('form')!).entries()]);
@@ -78,7 +78,7 @@ test.describe('pttrn-input-number', () => {
         await mount(page, inputNumber());
         const log = await recordChanges(page);
         await page
-            .locator('pttrn-input-number button[aria-label="Increase value"]')
+            .locator('ptrn-input-number button[aria-label="Increase value"]')
             .evaluate((b) => (b as HTMLElement).click());
         expect(await log()).toEqual([25]);
     });
@@ -86,7 +86,7 @@ test.describe('pttrn-input-number', () => {
     test('the field is named "Input number" without a label or aria-label, and by its label with one', async ({
         page,
     }) => {
-        await mount(page, '<pttrn-input-number></pttrn-input-number>');
+        await mount(page, '<ptrn-input-number></ptrn-input-number>');
         await expect(field(page)).toHaveAccessibleName('Input number');
         await mount(page, PRESETS.Field);
         await expect(field(page)).toHaveAccessibleName('Example Input Number');
@@ -157,7 +157,7 @@ describeBehaviors(spec, {
     'axe-clean': async ({ page }) => {
         for (const html of Object.values(PRESETS)) {
             await mount(page, html);
-            const results = await new AxeBuilder({ page }).include('pttrn-input-number').analyze();
+            const results = await new AxeBuilder({ page }).include('ptrn-input-number').analyze();
             expect(results.violations).toEqual([]);
         }
     },

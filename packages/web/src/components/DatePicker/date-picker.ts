@@ -37,11 +37,11 @@ export function parseUsDate(text: string | null | undefined) {
  * An input that allows a customer to type in a date as mm/dd/yyyy, or to choose one from a calendar that opens under
  * the field.
  *
- * It is a form control built on the same Input box as `pttrn-input`: it submits the text under its `name`, mirrors the
+ * It is a form control built on the same Input box as `ptrn-input`: it submits the text under its `name`, mirrors the
  * native input's validity (so `required` works), goes back to its `value` attribute on reset and follows a disabled
  * `<fieldset>`. The text field is named by `aria-label` ("Enter or choose date" without one or a `label`), and `label`,
  * `helper-text` and `error-message` render the Field parts. The toggle ("Toggle calendar") opens a modal "Choose Date"
- * dialog holding a `pttrn-calendar` on the month of the value, which takes focus; choosing a day closes it unless
+ * dialog holding a `ptrn-calendar` on the month of the value, which takes focus; choosing a day closes it unless
  * `keep-open` is set. A click outside or Escape closes it too. Disabled or read-only, there is no toggle.
  *
  * How the React props carry over:
@@ -49,7 +49,7 @@ export function parseUsDate(text: string | null | undefined) {
  * | React                   | Web Component                           | Note                                                |
  * | ----------------------- | --------------------------------------- | --------------------------------------------------- |
  * | `value`                 | `value` attribute and property          | mm/dd/yyyy text; the attribute is the reset value.  |
- * | `onChange`              | `pttrn-change` event                    | `detail.value`, on typing and on choosing a day.    |
+ * | `onChange`              | `ptrn-change` event                     | `detail.value`, on typing and on choosing a day.    |
  * | `closeCalendarOnChange` | `keep-open` attribute                   | Inverted: a boolean attribute cannot default to on. |
  * | `placeholder`           | `placeholder` attribute                 | `mm/dd/yyyy` by default.                            |
  * | `aria-label`            | `aria-label` attribute                  | Names the text field.                               |
@@ -57,13 +57,13 @@ export function parseUsDate(text: string | null | undefined) {
  * | `disabled`, `readOnly`  | `disabled`, `readonly`                  |                                                     |
  * | `invalid`, `required`   | `invalid`, `required`                   |                                                     |
  * | `size`                  | `size` attribute                        |                                                     |
- * | Field around it         | `label`, `helper-text`, `error-message` | As on `pttrn-input`.                                |
+ * | Field around it         | `label`, `helper-text`, `error-message` | As on `ptrn-input`.                                 |
  *
- * @fires {CustomEvent<{ value: string }>} pttrn-change - When the user types or chooses a day, with the text.
- * @fires {Event} change - With `pttrn-change`, so code that listens for the native event works too.
- * @element pttrn-date-picker
+ * @fires {CustomEvent<{ value: string }>} ptrn-change - When the user types or chooses a day, with the text.
+ * @fires {Event} change - With `ptrn-change`, so code that listens for the native event works too.
+ * @element ptrn-date-picker
  */
-export class PttrnDatePicker extends InputBase {
+export class PtrnDatePicker extends InputBase {
     static properties = {
         keepOpen: { type: Boolean, attribute: 'keep-open' },
         _open: { state: true },
@@ -75,10 +75,10 @@ export class PttrnDatePicker extends InputBase {
     declare keepOpen: boolean;
     declare _open: boolean;
 
-    private readonly _generatedId = uniqueId('pttrn-date-picker');
+    private readonly _generatedId = uniqueId('ptrn-date-picker');
     private _stopPlacing: (() => void) | null = null;
     private readonly _tooltip = new TooltipController(this, {
-        popover: () => this.renderRoot.querySelector<HTMLElement>('[data-pttrn="tooltip"]'),
+        popover: () => this.renderRoot.querySelector<HTMLElement>('[data-ptrn="tooltip"]'),
     });
     private readonly _onDocumentPointerDown = (event: Event) => {
         const path = event.composedPath();
@@ -94,12 +94,12 @@ export class PttrnDatePicker extends InputBase {
     }
 
     private get _popup() {
-        return this.renderRoot.querySelector<HTMLElement>('[data-pttrn="calendar-popup"]');
+        return this.renderRoot.querySelector<HTMLElement>('[data-ptrn="calendar-popup"]');
     }
 
     /** The Input box, which the calendar opens under. */
     private get _box() {
-        return this.renderRoot.querySelector<HTMLElement>('[data-pttrn="input"]');
+        return this.renderRoot.querySelector<HTMLElement>('[data-ptrn="input"]');
     }
 
     private get _toggle() {
@@ -166,7 +166,7 @@ export class PttrnDatePicker extends InputBase {
         return html`<div
             aria-label="Choose Date"
             aria-modal="true"
-            data-pttrn="calendar-popup"
+            data-ptrn="calendar-popup"
             popover="manual"
             role="dialog"
             @keydown=${(event: KeyboardEvent) => {
@@ -174,13 +174,13 @@ export class PttrnDatePicker extends InputBase {
                 event.stopPropagation();
                 this._setOpen(false, true);
             }}
-            @pttrn-change=${this._onCalendarChange}
+            @ptrn-change=${this._onCalendarChange}
         >
-            <pttrn-calendar
+            <ptrn-calendar
                 focus-trap
                 id=${`${this.id || this._generatedId}-calendar`}
                 value=${selected ? formatIsoDate(selected) : ''}
-            ></pttrn-calendar>
+            ></ptrn-calendar>
         </div>`;
     }
 
@@ -200,7 +200,7 @@ export class PttrnDatePicker extends InputBase {
             <span aria-hidden="true" data-touch-target></span>
         </button>`;
 
-        return html`<div data-pttrn="date-picker">
+        return html`<div data-ptrn="date-picker">
             ${this._renderField(
                 this._renderInputBox({
                     type: 'text',
@@ -216,10 +216,10 @@ export class PttrnDatePicker extends InputBase {
     }
 }
 
-define('pttrn-date-picker', PttrnDatePicker);
+define('ptrn-date-picker', PtrnDatePicker);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-date-picker': PttrnDatePicker;
+        'ptrn-date-picker': PtrnDatePicker;
     }
 }

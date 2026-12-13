@@ -9,7 +9,7 @@ import { fireEvent, render, screen } from '-/rtl/util';
 
 const Subject = (props: Partial<OTPInputProps>) => <OTPInput name="code" onChange={() => {}} {...props} />;
 
-const group = () => document.querySelector('[data-pttrn="otp-input"]') as HTMLElement;
+const group = () => document.querySelector('[data-ptrn="otp-input"]') as HTMLElement;
 const cells = () => Array.from(document.querySelectorAll<HTMLInputElement>('[data-digit]'));
 const values = () => cells().map((input) => input.value);
 // Every cell is labelled with its position, counted from one.

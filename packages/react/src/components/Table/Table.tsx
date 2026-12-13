@@ -158,7 +158,7 @@ export function Table<R extends TableRow>({
         <div
             {...props}
             data-has-pagination={hasPagination || undefined}
-            data-pttrn="table"
+            data-ptrn="table"
             data-size={size || 'medium'}
             id={tableId}
             style={props.style}

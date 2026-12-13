@@ -5,11 +5,11 @@ import { mount } from './mount';
 import { describeBehaviors } from './spec';
 
 const trail = (count: number, attributes = '') =>
-    `<pttrn-breadcrumb ${attributes}>${Array.from(
+    `<ptrn-breadcrumb ${attributes}>${Array.from(
         { length: count },
         (_, index) =>
-            `<pttrn-breadcrumb-item label="Item ${index + 1}" href="#link-${index + 1}"></pttrn-breadcrumb-item>`,
-    ).join('')}</pttrn-breadcrumb>`;
+            `<ptrn-breadcrumb-item label="Item ${index + 1}" href="#link-${index + 1}"></ptrn-breadcrumb-item>`,
+    ).join('')}</ptrn-breadcrumb>`;
 
 /** Mirrors the presets in `packages/react/src/components/Breadcrumb/BreadcrumbExample.tsx`. */
 const PRESETS = {
@@ -22,7 +22,7 @@ const PRESETS = {
 
 const overflow = (page: Page) => page.getByRole('button', { name: /more pages/ });
 
-test.describe('pttrn-breadcrumb', () => {
+test.describe('ptrn-breadcrumb', () => {
     test('a click outside closes the menu', async ({ page }) => {
         await mount(page, trail(7));
         await overflow(page).click();
@@ -62,11 +62,11 @@ test.describe('pttrn-breadcrumb', () => {
     test('follows changes to its items', async ({ page }) => {
         await mount(page, trail(3));
         await page
-            .locator('pttrn-breadcrumb-item')
+            .locator('ptrn-breadcrumb-item')
             .nth(1)
             .evaluate((el) => el.setAttribute('label', 'Renamed'));
         await expect(page.getByRole('link', { name: 'Renamed' })).toBeVisible();
-        await page.locator('pttrn-breadcrumb').evaluate((el) => el.lastElementChild!.remove());
+        await page.locator('ptrn-breadcrumb').evaluate((el) => el.lastElementChild!.remove());
         await expect(page.getByRole('link')).toHaveCount(1);
         await expect(page.getByText('Renamed')).toBeVisible();
     });
@@ -158,14 +158,14 @@ describeBehaviors(spec, {
     'axe-clean': async ({ page }) => {
         for (const html of Object.values(PRESETS)) {
             await mount(page, html);
-            const results = await new AxeBuilder({ page }).include('pttrn-breadcrumb').analyze();
+            const results = await new AxeBuilder({ page }).include('ptrn-breadcrumb').analyze();
             expect(results.violations).toEqual([]);
         }
 
         await mount(page, trail(7));
         await overflow(page).click();
         await expect(page.getByRole('menu')).toBeVisible();
-        const results = await new AxeBuilder({ page }).include('pttrn-breadcrumb').analyze();
+        const results = await new AxeBuilder({ page }).include('ptrn-breadcrumb').analyze();
         expect(results.violations).toEqual([]);
     },
 });

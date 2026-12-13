@@ -24,11 +24,11 @@ export type FabPlacement = 'bottom-left' | 'bottom-right' | 'top-left' | 'top-ri
  * The element itself is the positioned box: it sits in a corner of its nearest positioned ancestor
  * (`container="local"`) or of the viewport (`container="page"`).
  *
- * @element pttrn-fab
+ * @element ptrn-fab
  * @slot icon - The icon, decorative (aria-hidden). Shown before the label, or alone with `icon-only`.
  * @csspart button - The inner `<button>` (or `<a>` with `href`).
  */
-export class PttrnFab extends LitElement {
+export class PtrnFab extends LitElement {
     static shadowRootOptions = { ...LitElement.shadowRootOptions, delegatesFocus: true };
 
     static properties = {
@@ -111,7 +111,7 @@ export class PttrnFab extends LitElement {
                   aria-describedby=${ifDefined(describedBy)}
                   aria-label=${ifDefined(this.accessibleLabel || this.label || undefined)}
                   aria-labelledby=${ifDefined(labelledBy)}
-                  data-pttrn="fab"
+                  data-ptrn="fab"
                   data-round=${ifDefined(iconOnly ? '' : undefined)}
                   data-size=${this.size}
                   data-variant=${this.variant}
@@ -128,7 +128,7 @@ export class PttrnFab extends LitElement {
                   aria-describedby=${ifDefined(describedBy)}
                   aria-label=${ifDefined(this.accessibleLabel || this.label || undefined)}
                   aria-labelledby=${ifDefined(labelledBy)}
-                  data-pttrn="fab"
+                  data-ptrn="fab"
                   data-round=${ifDefined(iconOnly ? '' : undefined)}
                   data-size=${this.size}
                   data-variant=${this.variant}
@@ -146,10 +146,10 @@ export class PttrnFab extends LitElement {
     }
 }
 
-define('pttrn-fab', PttrnFab);
+define('ptrn-fab', PtrnFab);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-fab': PttrnFab;
+        'ptrn-fab': PtrnFab;
     }
 }

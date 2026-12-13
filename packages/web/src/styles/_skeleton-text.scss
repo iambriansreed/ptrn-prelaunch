@@ -1,8 +1,8 @@
-// The SkeletonText placeholder, shared by pttrn-skeleton-text and pttrn-txt. @ptrn/react has the same rules in its
+// The SkeletonText placeholder, shared by ptrn-skeleton-text and ptrn-txt. @ptrn/react has the same rules in its
 // global base stylesheet.
 @use 'skeleton-pulse';
 
-[data-pttrn='skeleton-text'] {
+[data-ptrn='skeleton-text'] {
     /*!
     --text-margin: is set via inline style
     --text-height: is set via inline style

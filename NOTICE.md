@@ -1,6 +1,6 @@
 # Notice
 
-pttrn (Pattern Design System) is released under the [MIT License](LICENSE). It is built from the **Bespoke Design System** (BSPK), created by [Brian S. Reed](https://github.com/iambriansreed) while at Anywhere Real Estate and released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This file is the attribution that license requires, and the notice for the third-party assets the packages include.
+ptrn (Pattern Design System) is released under the [MIT License](LICENSE). It is built from the **Bespoke Design System** (BSPK), created by [Brian S. Reed](https://github.com/iambriansreed) while at Anywhere Real Estate and released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This file is the attribution that license requires, and the notice for the third-party assets the packages include.
 
 BSPK: Copyright 2025-2026 Anywhere Real Estate, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The material has been changed as described below.
 
@@ -22,7 +22,7 @@ This project keeps the work usable on its own terms. It is not affiliated with, 
 ## What changed
 
 - **Consolidated.** The separate repositories are now one npm workspace.
-- **Renamed.** BSPK is now pttrn, and the packages are published as `@ptrn/*`.
+- **Renamed.** BSPK is now ptrn, and the packages are published as `@ptrn/*`.
 - **One theme.** The nine real estate brand themes are removed. The remaining theme, formerly `anywhere`, became `nowhere`, along with its icon set.
 - **USWDS tokens.** The `nowhere` theme and its design tokens were then removed too. The styles now use the USWDS design tokens, exported from the USWDS Design Kit in Figma.
 - **Country icons removed.** The `country` icon set (flags and currency symbols) was dropped. `InputPhone` shows no flags unless the consumer passes `renderFlag`.

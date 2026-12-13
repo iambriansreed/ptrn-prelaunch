@@ -30,7 +30,7 @@ export function Radio(props: ElementProps<RadioProps, 'input'>) {
     const { checked = false, invalid, disabled, onChange, ...otherProps } = props;
 
     return (
-        <span data-pttrn="radio">
+        <span data-ptrn="radio">
             <input
                 {...otherProps}
                 checked={!!checked}

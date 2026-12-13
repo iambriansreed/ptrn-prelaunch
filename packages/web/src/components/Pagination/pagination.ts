@@ -19,21 +19,21 @@ export type PaginationChangeDetail = { value: number };
  * multiple micro pages.
  *
  * Previous and next, with a button per page or, past seven pages, a page number field. Every change sets `value`, fires
- * `pttrn-change` and is announced as "Page N of M". The element is the group: name it with `aria-label`. With one page
+ * `ptrn-change` and is announced as "Page N of M". The element is the group: name it with `aria-label`. With one page
  * nothing renders.
  *
  * How the React props carry over:
  *
  * - `numPages` becomes the `num-pages` attribute
  * - `value` becomes the `value` attribute
- * - `onChange` becomes the `pttrn-change` event
+ * - `onChange` becomes the `ptrn-change` event
  * - Accessibility attributes (`aria-label`) go on the element, which is the group
  *
- * @fires {CustomEvent<{ value: number }>} pttrn-change - After the user moves to another page. `detail.value` is the
- *   new page; the element's `value` is already updated.
- * @element pttrn-pagination
+ * @fires {CustomEvent<{ value: number }>} ptrn-change - After the user moves to another page. `detail.value` is the new
+ *   page; the element's `value` is already updated.
+ * @element ptrn-pagination
  */
-export class PttrnPagination extends LitElement {
+export class PtrnPagination extends LitElement {
     static properties = {
         numPages: { type: Number, attribute: 'num-pages' },
         value: { type: Number, reflect: true },
@@ -78,7 +78,7 @@ export class PttrnPagination extends LitElement {
     private _go(page: number) {
         if (page === this.value) return;
         this.value = page;
-        emit<PaginationChangeDetail>(this, 'pttrn-change', { value: page });
+        emit<PaginationChangeDetail>(this, 'ptrn-change', { value: page });
         announce(`Page ${page} of ${this.numPages}`);
     }
 
@@ -105,7 +105,7 @@ export class PttrnPagination extends LitElement {
                 : this.value === this.numPages
                   ? 'Last page'
                   : `Next page (${target})`;
-        return html`<pttrn-tooltip label=${label} placement="top">
+        return html`<ptrn-tooltip label=${label} placement="top">
             <button
                 data-size="small"
                 data-variant="tertiary"
@@ -117,7 +117,7 @@ export class PttrnPagination extends LitElement {
                     >${unsafeSVG(direction === 'previous' ? chevronLeft : chevronRight)}</span
                 ><span aria-hidden="true" data-touch-target></span>
             </button>
-        </pttrn-tooltip>`;
+        </ptrn-tooltip>`;
     }
 
     private _pages() {
@@ -172,10 +172,10 @@ export class PttrnPagination extends LitElement {
     }
 }
 
-define('pttrn-pagination', PttrnPagination);
+define('ptrn-pagination', PtrnPagination);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-pagination': PttrnPagination;
+        'ptrn-pagination': PtrnPagination;
     }
 }

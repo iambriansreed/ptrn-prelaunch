@@ -189,7 +189,7 @@ export function FileUpload({
         <>
             <div
                 className={isDragOver ? 'drag-over' : ''}
-                data-pttrn="file-upload"
+                data-ptrn="file-upload"
                 onDragLeave={dragAndDrop ? handleDrag('leave') : undefined}
                 onDragOver={dragAndDrop ? handleDrag('over') : undefined}
                 onDrop={dragAndDrop ? handleDrop : undefined}
@@ -211,7 +211,7 @@ export function FileUpload({
                     <InlineAlert label={files[0].errorMessage || DEFAULT_ERROR_MESSAGE} variant="error" />
                 )}
             </div>
-            <div data-file-entries data-pttrn-owner="file-upload">
+            <div data-file-entries data-ptrn-owner="file-upload">
                 {fileEntries
                     .sort(
                         // files with errors last

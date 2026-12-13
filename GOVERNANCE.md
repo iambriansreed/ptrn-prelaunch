@@ -1,24 +1,24 @@
 # Governance
 
-How pttrn is run: who owns what, how a change gets in, how a component moves from an idea to stable, how things are retired, how releases are numbered, what is supported, and what comes next. This page describes what the repository does today. Where something has not been decided, a **Decision to make** note says so.
+How ptrn is run: who owns what, how a change gets in, how a component moves from an idea to stable, how things are retired, how releases are numbered, what is supported, and what comes next. This page describes what the repository does today. Where something has not been decided, a **Decision to make** note says so.
 
-## How pttrn is run
+## How ptrn is run
 
 Nathan Curtis describes three [team models for a design system](https://medium.com/eightshapes-llc/team-models-for-scaling-a-design-system-2cf9d03be6a0): solitary (one product team builds a system for itself and others adopt it), centralized (a team owns the system and serves the products that use it) and federated (people from the product teams decide together what goes in).
 
-pttrn is centralized, with a team of one. One maintainer owns the system, reviews every change and decides what goes in; `.github/CODEOWNERS` names them for every path. Anyone can propose and build through issues and pull requests, including coding assistants, which open pull requests like any other contributor and go through the same review and the same checks.
+ptrn is centralized, with a team of one. One maintainer owns the system, reviews every change and decides what goes in; `.github/CODEOWNERS` names them for every path. Anyone can propose and build through issues and pull requests, including coding assistants, which open pull requests like any other contributor and go through the same review and the same checks.
 
-> **Decision to make.** Nothing is published to npm yet, so the docs site is the only product that uses pttrn. When a second maintainer or a consuming team arrives, decide whether review stays with the maintainer or moves to a federated group, and write the rule here and in `.github/CODEOWNERS`.
+> **Decision to make.** Nothing is published to npm yet, so the docs site is the only product that uses ptrn. When a second maintainer or a consuming team arrives, decide whether review stays with the maintainer or moves to a federated group, and write the rule here and in `.github/CODEOWNERS`.
 
 ## Who owns what
 
-pttrn separates the design language (what things look like and what they mean: color, type, spacing, the anatomy of a component) from the implementation (the code, tests and docs that deliver it). pttrn does not invent its design language. It takes it from the U.S. Web Design System, through its Design Kit in Figma, and owns everything from the exported tokens onward.
+ptrn separates the design language (what things look like and what they mean: color, type, spacing, the anatomy of a component) from the implementation (the code, tests and docs that deliver it). ptrn does not invent its design language. It takes it from the U.S. Web Design System, through its Design Kit in Figma, and owns everything from the exported tokens onward.
 
 ### The design language
 
 | Layer                              | Owner                                                                                                  | Source of truth                                                    | How it is held                                                                                                                                               |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Primitive tokens (`--usa-*`)       | U.S. Web Design System                                                                                 | Variables in the Design Kit, exported with the pttrn plugin        | `npm run tokens:check-uswds` and a weekly workflow compare them with the U.S. Web Design System Core release recorded in `packages/styles/tokens/uswds.json` |
+| Primitive tokens (`--usa-*`)       | U.S. Web Design System                                                                                 | Variables in the Design Kit, exported with the ptrn plugin         | `npm run tokens:check-uswds` and a weekly workflow compare them with the U.S. Web Design System Core release recorded in `packages/styles/tokens/uswds.json` |
 | Theme tokens (`--theme-*`)         | U.S. Web Design System, except `project-theme-dark`, which `@ptrn/styles` derives from `project-theme` | The kit's `USWDS Theme` collection; `scripts/derive-dark-theme.ts` | The automated checks rebuild the stylesheets and the token module from `packages/styles/tokens/` and fail if they differ from the committed files            |
 | Component tokens (`--component-*`) | The component spec in the Figma kit                                                                    | The same theme collection                                          | The same build check, plus `check:css-vars`, which fails a build that uses a custom property the catalog does not have                                       |
 | Prose styles (`prose.css`)         | U.S. Web Design System (`usa-prose`)                                                                   | `packages/styles/prose.css`                                        | Docs Playwright suite                                                                                                                                        |
@@ -27,14 +27,14 @@ A token changes in Figma first, then reaches code through the plugin export and 
 
 ### The implementation
 
-| Part                                        | Owner                                                               | Source of truth                                                        | How it is held                                                                                                                      |
-| ------------------------------------------- | ------------------------------------------------------------------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Behavior and accessibility contract         | pttrn                                                               | `spec.ts` next to each React component                                 | Both test suites register one test per behavior id; `npm run lint:specs` fails a missing suite or a Stable component without a spec |
-| React components (`@ptrn/react`)            | pttrn                                                               | `packages/react`, the reference implementation                         | Jest with jest-axe, the docs Playwright suite, the accessibility matrix in every theme, the visual baselines                        |
-| Web Components (`@ptrn/web`)                | pttrn                                                               | `packages/web`, which follows the React component                      | The same spec, Playwright with axe, the visual baselines of the Web Component tab                                                   |
-| Icons (`@ptrn/icons`)                       | Google (Material Symbols, Apache 2.0) and pttrn (the `nowhere` set) | `packages/icons`                                                       | Build and package contents checks                                                                                                   |
-| Model Context Protocol server (`@ptrn/mcp`) | pttrn                                                               | Built from the component metadata, the icons and the tokens            | `node:test`, including an integration test over standard input and output                                                           |
-| Docs site and Figma plugin                  | pttrn                                                               | `docs` and `figma-plugin`, private workspaces that are never published | Docs Playwright suites; the plugin runs against a fake Figma file in its tests                                                      |
+| Part                                        | Owner                                                              | Source of truth                                                        | How it is held                                                                                                                      |
+| ------------------------------------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Behavior and accessibility contract         | ptrn                                                               | `spec.ts` next to each React component                                 | Both test suites register one test per behavior id; `npm run lint:specs` fails a missing suite or a Stable component without a spec |
+| React components (`@ptrn/react`)            | ptrn                                                               | `packages/react`, the reference implementation                         | Jest with jest-axe, the docs Playwright suite, the accessibility matrix in every theme, the visual baselines                        |
+| Web Components (`@ptrn/web`)                | ptrn                                                               | `packages/web`, which follows the React component                      | The same spec, Playwright with axe, the visual baselines of the Web Component tab                                                   |
+| Icons (`@ptrn/icons`)                       | Google (Material Symbols, Apache 2.0) and ptrn (the `nowhere` set) | `packages/icons`                                                       | Build and package contents checks                                                                                                   |
+| Model Context Protocol server (`@ptrn/mcp`) | ptrn                                                               | Built from the component metadata, the icons and the tokens            | `node:test`, including an integration test over standard input and output                                                           |
+| Docs site and Figma plugin                  | ptrn                                                               | `docs` and `figma-plugin`, private workspaces that are never published | Docs Playwright suites; the plugin runs against a fake Figma file in its tests                                                      |
 
 > **Decision to make.** The U.S. Web Design System is splitting into two parts, Core and Elements, and the Design Kit used here is a community beta. If the kit stops tracking Core, decide whether the tokens keep coming from the kit or come from the `@uswds/uswds` package, which the cross-check already reads.
 
@@ -108,7 +108,7 @@ Where each phase shows today:
 - The `*Field` components are generated from their control and start in User Experience Review.
 - The Model Context Protocol server, `llms.txt` and `DESIGN.md` offer released components only, with User Experience Review presented as a preview.
 
-> **Decision to make.** The User Experience Review phase describes a user experience team that pttrn does not have: today the maintainer does the design and accessibility review, and who else signs it off is open.
+> **Decision to make.** The User Experience Review phase describes a user experience team that ptrn does not have: today the maintainer does the design and accessibility review, and who else signs it off is open.
 
 ## Deprecation policy
 
@@ -127,7 +127,7 @@ What exists today:
 - Every published package (`@ptrn/react`, `@ptrn/web`, `@ptrn/icons`, `@ptrn/styles`, `@ptrn/mcp`) follows [semantic versioning](https://semver.org/) and is versioned on its own: `.changeset/config.json` neither fixes nor links them. The docs site and the Figma plugin are private and never versioned.
 - Versions come from [changesets](https://github.com/changesets/changesets), not from commit messages. A change to a published package ships with a changeset that names the packages, the bump and the note for the changelog.
 - On every push to `main`, after the automated checks pass, the release job in `.github/workflows/main.yml` opens or updates a "Version Packages" pull request that bumps the versions and writes each package's `CHANGELOG.md`. Merging that pull request publishes, with npm provenance.
-- Publishing is gated behind the `PTTRN_PUBLISH` repository variable, so merging to `main` cannot publish by accident. When one package bumps, the packages that depend on it get their dependency range updated.
+- Publishing is gated behind the `PTRN_PUBLISH` repository variable, so merging to `main` cannot publish by accident. When one package bumps, the packages that depend on it get their dependency range updated.
 - Every package is at 0.0.1 and nothing is on npm. The first public release is 0.1.0.
 
 > **Decision to make.** How breaking changes are numbered before 1.0, and what 1.0 requires. The usual convention is a minor bump for a breaking change and a patch for everything else while the version starts with 0; a `major` changeset would go straight to 1.0.0.
@@ -150,11 +150,11 @@ The site header names the `@ptrn/react` version the site was built from and link
 
 ## Roadmap
 
-What is left of the backlog that takes pttrn to its first public release and beyond, grouped by when it is planned. Items marked (maintainer) need the maintainer's accounts or a decision; everything else is repository work.
+What is left of the backlog that takes ptrn to its first public release and beyond, grouped by when it is planned. Items marked (maintainer) need the maintainer's accounts or a decision; everything else is repository work.
 
 ### Before the first public release
 
-- npm: confirm two-factor authentication on the `ptrn` organization and add an `NPM_TOKEN` for the first publish, then set `PTTRN_PUBLISH` (maintainer).
+- npm: confirm two-factor authentication on the `ptrn` organization and add an `NPM_TOKEN` for the first publish, then set `PTRN_PUBLISH` (maintainer).
 - Merge the Version Packages pull request at 0.1.0, which publishes every package (maintainer).
 - After the first publish, move each package to npm trusted publishing and delete the token (maintainer).
 
@@ -173,6 +173,6 @@ What is left of the backlog that takes pttrn to its first public release and bey
 - Official React wrappers for the Web Components (`@lit/react`) and Angular and Vue typings from the manifest.
 - Server rendering of the Web Components with declarative shadow roots.
 - Align `@ptrn/web` naming and events with U.S. Web Design System Elements where they overlap, and document the differences.
-- Figma Code Connect mappings, once a pttrn component library exists in Figma (maintainer).
-- A usage scanner that reports which components and tokens consumer repositories use, and an automated check that suggests the pttrn component for raw markup in a consumer's pull request.
+- Figma Code Connect mappings, once a ptrn component library exists in Figma (maintainer).
+- A usage scanner that reports which components and tokens consumer repositories use, and an automated check that suggests the ptrn component for raw markup in a consumer's pull request.
 - Bundle size budgets per package and a performance smoke test for the docs site.

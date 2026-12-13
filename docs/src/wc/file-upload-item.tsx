@@ -5,7 +5,7 @@ import { version as webVersion } from '../../../packages/web/package.json';
 import { WebComponentDemo } from 'src/wc/types';
 
 /** The element as a React component for the demo. */
-const PttrnFileUploadItem = 'pttrn-file-upload-item' as unknown as ComponentType<any>;
+const PtrnFileUploadItem = 'ptrn-file-upload-item' as unknown as ComponentType<any>;
 
 type Props = Partial<FileUploadItemProps>;
 
@@ -36,7 +36,7 @@ function FileUploadItemWc(props: Props) {
         return () => clearTimeout(timer);
     }, [props.status, progress]);
 
-    return <PttrnFileUploadItem {...attributes({ ...props, progress })} />;
+    return <PtrnFileUploadItem {...attributes({ ...props, progress })} />;
 }
 
 const escape = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
@@ -49,30 +49,30 @@ function fileUploadItemToHtml(props: Props) {
                 value !== undefined && value !== '' && !(name === 'cancel-button-label' && value === 'Cancel'),
         )
         .map(([name, value]) => `${name}="${escape(String(value))}"`);
-    return `<pttrn-file-upload-item ${attrs.join(' ')}></pttrn-file-upload-item>`;
+    return `<ptrn-file-upload-item ${attrs.join(' ')}></ptrn-file-upload-item>`;
 }
 
-const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/pttrn-web.min.js"></script>
+const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
-<pttrn-file-upload-item
+<ptrn-file-upload-item
     id="dunder"
     file-name="dunder-mifflin-paper-co.jpg"
     file-size="1.43"
     status="uploading"
     progress="40"
-></pttrn-file-upload-item>
+></ptrn-file-upload-item>
 
 <script>
-    document.getElementById('dunder').addEventListener('pttrn-cancel', (event) => {
+    document.getElementById('dunder').addEventListener('ptrn-cancel', (event) => {
         console.log('Cancel', event.detail.fileName);
     });
 </script>`;
 
 export const fileUploadItemWc: WebComponentDemo = {
-    tag: 'pttrn-file-upload-item',
+    tag: 'ptrn-file-upload-item',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. The cancel button fires `pttrn-cancel` with the file name.',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. The cancel button fires `ptrn-cancel` with the file name.',
     Wrapper: FileUploadItemWc,
     toHtml: fileUploadItemToHtml,
 };

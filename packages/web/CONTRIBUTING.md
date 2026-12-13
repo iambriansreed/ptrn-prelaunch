@@ -7,7 +7,7 @@
 Copy this list into the pull request and check each box as it is verified.
 
 1. **Read the spec, or write it.** The React component's `spec.ts` is the contract: its behaviors are the tests you will write. If the React component has none yet, write it there first (and register its behaviors in the React suite); the scaffold refuses to run without one.
-2. **Map the props.** Write a table of React prop to attribute, slot or event (for Accordion, `items` became child `pttrn-accordion-item` elements, `singleOpen` became `multiple` and `item.title` became `heading`). Get design and user experience engineering to review it before writing the element.
+2. **Map the props.** Write a table of React prop to attribute, slot or event (for Accordion, `items` became child `ptrn-accordion-item` elements, `singleOpen` became `multiple` and `item.title` became `heading`). Get design and user experience engineering to review it before writing the element.
 3. **Scaffold.** `npm run newc -- <Name>` (the React component name, for example `TabGroup`). It writes the element, its stylesheet, the test, the `src/index.ts` and `package.json` exports, and a docs demo file with a generic wrapper, and registers the name in the docs.
 4. **Build the element and its styles.** Copy the rules from the React component's Sass. Start the stylesheet with `@use '../../styles/reset';`.
 5. **Write the tests.** `describeBehaviors(spec, ...)` in `tests/<name>.spec.ts` with one test per behavior id, mirroring the presets in the React component's example file, plus element-specific cases (events, reflected attributes) and an axe run scoped to the element. `npm run build && npm test`. `npm run lint:specs` in `@ptrn/react` checks that the suite exists and uses the spec.
@@ -17,13 +17,13 @@ Copy this list into the pull request and check each box as it is verified.
 
 ## Conventions
 
-- **Tag and class.** `pttrn-<kebab-name>`, class `Pttrn<Name>`, registered with `define()` so loading twice is safe.
+- **Tag and class.** `ptrn-<kebab-name>`, class `Ptrn<Name>`, registered with `define()` so loading twice is safe.
 - **Properties.** Declare them in `static properties` and initialize them in the constructor (no class fields: `useDefineForClassFields` is off so Lit's accessors are not shadowed). Reflect state that styles or consumers select on (`open`, `disabled`). Internal state starts with `_` and declares `state: true`; it never becomes an attribute and the manifest leaves it out.
 - **Booleans.** A boolean attribute is present or absent, so it cannot default to true. When the React prop defaults to true, name the Web Component attribute for the opposite (`singleOpen` is `multiple`).
 - **Reserved names.** Do not reuse a global attribute for a different meaning. `title` is the native tooltip, so the accordion uses `heading`. Check `hidden`, `label`, `type`, `role`, `slot` and `id` before naming one.
 - **`ReactNode` props are slots.** `children` is the default slot, and `leading`, `trailing`, `icon` and similar are named slots. Track empty slots with `slotchange` when the wrapper should disappear.
-- **Arrays of objects become child elements.** `items=[{...}]` becomes repeated `pttrn-<name>-item` children.
-- **Events.** `emit(this, 'pttrn-<name>', detail)` from `src/utils/emit.ts` (bubbles and composed). Fire only for user-driven changes, not when a property is set from code.
+- **Arrays of objects become child elements.** `items=[{...}]` becomes repeated `ptrn-<name>-item` children.
+- **Events.** `emit(this, 'ptrn-<name>', detail)` from `src/utils/emit.ts` (bubbles and composed). Fire only for user-driven changes, not when a property is set from code.
 - **Accessibility.** Keep the button and the panel it controls in the same shadow root, because `aria-controls` and `aria-labelledby` cannot cross a shadow boundary.
 - **Icons.** Import the raw file from `@ptrn/icons` (`import arrow from '@ptrn/icons/KeyboardArrowDown.svg'`) and render it with `unsafeSVG`. The build inlines it.
 - **Styles.** Tokens are custom properties, so they inherit into the shadow root. Never hard-code a value that the React styles read from a token.
@@ -31,4 +31,4 @@ Copy this list into the pull request and check each box as it is verified.
 
 ## Known gaps
 
-Two will come up again: components whose demo presets contain other pttrn components (their generated usage code shows React markup until those components exist here), and the docs data for each component being registered by hand.
+Two will come up again: components whose demo presets contain other ptrn components (their generated usage code shows React markup until those components exist here), and the docs data for each component being registered by hand.

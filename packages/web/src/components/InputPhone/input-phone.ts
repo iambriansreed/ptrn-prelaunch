@@ -19,7 +19,7 @@ const MENU_ID = 'menu';
 const optionId = (code: SupportedCountryCode) => `country-${code}`;
 const digits = (value: unknown) => String(value ?? '').replace(/\D/g, '');
 
-/** The `detail` of `pttrn-change`: the number as shown and the country it belongs to. */
+/** The `detail` of `ptrn-change`: the number as shown and the country it belongs to. */
 export type InputPhoneChangeDetail = { value: string; countryCode: SupportedCountryCode };
 
 /**
@@ -32,13 +32,13 @@ export type InputPhoneChangeDetail = { value: string; countryCode: SupportedCoun
  * control: it submits the number under `name` and the country under `<name>-country-code`, and a form reset goes back
  * to the `value` and `country-code` attributes.
  *
- * @fires {CustomEvent<{ value: string; countryCode: string }>} pttrn-change - As the number is typed or cleared:
+ * @fires {CustomEvent<{ value: string; countryCode: string }>} ptrn-change - As the number is typed or cleared:
  *   `detail.value` is the number as shown, `detail.countryCode` its country. Choosing a country fires nothing; the next
  *   change carries it.
- * @fires {Event} change - With `pttrn-change`, so code that listens for the native event works too.
- * @element pttrn-input-phone
+ * @fires {Event} change - With `ptrn-change`, so code that listens for the native event works too.
+ * @element ptrn-input-phone
  */
-export class PttrnInputPhone extends InputBase {
+export class PtrnInputPhone extends InputBase {
     static properties = {
         countryCode: { type: String, attribute: 'country-code' },
         disableFormatting: { type: Boolean, attribute: 'disable-formatting' },
@@ -227,8 +227,8 @@ export class PttrnInputPhone extends InputBase {
         const country = this._country;
         return html`<div
             aria-label="Select country code"
-            data-pttrn-owner="input-phone"
-            data-pttrn-utility="menu"
+            data-ptrn-owner="input-phone"
+            data-ptrn-utility="menu"
             id=${MENU_ID}
             popover="manual"
             role="listbox"
@@ -245,7 +245,7 @@ export class PttrnInputPhone extends InputBase {
                 return html`<div
                     aria-selected=${String(code === country)}
                     data-action
-                    data-pttrn="list-item"
+                    data-ptrn="list-item"
                     id=${optionId(code)}
                     role="option"
                     tabindex="-1"
@@ -271,7 +271,7 @@ export class PttrnInputPhone extends InputBase {
             leading: this._renderCountryButton(),
             onKeyDown: (event) => this._onInputKeyDown(event),
         });
-        return html`<div data-pttrn="input-phone" @focusout=${this._onFocusOut}>
+        return html`<div data-ptrn="input-phone" @focusout=${this._onFocusOut}>
                 ${this._renderField(box)} ${this._renderList()}
             </div>
             ${keyed(
@@ -281,10 +281,10 @@ export class PttrnInputPhone extends InputBase {
     }
 }
 
-define('pttrn-input-phone', PttrnInputPhone);
+define('ptrn-input-phone', PtrnInputPhone);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-input-phone': PttrnInputPhone;
+        'ptrn-input-phone': PtrnInputPhone;
     }
 }

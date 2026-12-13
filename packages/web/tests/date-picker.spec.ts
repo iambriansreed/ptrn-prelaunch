@@ -6,11 +6,11 @@ import { describeBehaviors } from './spec';
 
 /** The React suite's Subject: id and name "date", at 06/03/1985 unless the attributes give a value. */
 const picker = (attributes = '') =>
-    `<pttrn-date-picker id="date" name="date" ${/\bvalue=/.test(attributes) ? '' : 'value="06/03/1985"'} ${attributes}></pttrn-date-picker>`;
+    `<ptrn-date-picker id="date" name="date" ${/\bvalue=/.test(attributes) ? '' : 'value="06/03/1985"'} ${attributes}></ptrn-date-picker>`;
 
 /** The Usage example in `packages/react/src/components/DatePicker/DatePickerExample.tsx`: a required field. */
 const USAGE = `<div style="width: 320px">
-    <pttrn-date-picker id="date1" name="date1" required label="Date" helper-text="The date picker allows you to select a date."></pttrn-date-picker>
+    <ptrn-date-picker id="date1" name="date1" required label="Date" helper-text="The date picker allows you to select a date."></ptrn-date-picker>
 </div>`;
 
 const MONTHS = [
@@ -28,7 +28,7 @@ const MONTHS = [
     'December',
 ];
 
-const host = (page: Page) => page.locator('pttrn-date-picker').first();
+const host = (page: Page) => page.locator('ptrn-date-picker').first();
 const input = (page: Page) => page.getByRole('textbox', { name: 'Enter or choose date' });
 const toggle = (page: Page) => page.getByRole('button', { name: 'Toggle calendar' });
 const calendar = (page: Page) => page.getByRole('dialog', { name: 'Choose Date' });
@@ -41,7 +41,7 @@ const selected = (page: Page) =>
 const record = (page: Page) =>
     page.evaluate(() => {
         (window as unknown as { changes: string[] }).changes = [];
-        document.addEventListener('pttrn-change', (event) =>
+        document.addEventListener('ptrn-change', (event) =>
             (window as unknown as { changes: string[] }).changes.push((event as CustomEvent).detail.value),
         );
     });
@@ -59,7 +59,7 @@ const focusInCalendar = (page: Page) =>
         return !!focused && dialog.contains(focused);
     });
 
-test.describe('pttrn-date-picker', () => {
+test.describe('ptrn-date-picker', () => {
     test('submits its text with the form and requires a value when required', async ({ page }) => {
         await mount(page, `<form>${picker('required')}</form>`);
         const formValue = () => page.evaluate(() => new FormData(document.querySelector('form')!).get('date'));
@@ -84,7 +84,7 @@ test.describe('pttrn-date-picker', () => {
     test('the calendar opens under the field and Escape closes it', async ({ page }) => {
         await mount(page, `<div style="width: 320px">${picker()}</div>`);
         await toggle(page).click();
-        const box = (await host(page).locator('[data-pttrn="input"]').boundingBox())!;
+        const box = (await host(page).locator('[data-ptrn="input"]').boundingBox())!;
         const popup = (await calendar(page).boundingBox())!;
         expect(popup.x).toBeCloseTo(box.x, 0);
         expect(popup.y).toBeCloseTo(box.y + box.height + 4, 0);
@@ -195,12 +195,12 @@ describeBehaviors(spec, {
         await mount(page, picker());
         await toggle(page).click();
         await expect(calendar(page)).toBeVisible();
-        let results = await new AxeBuilder({ page }).include('pttrn-date-picker').analyze();
+        let results = await new AxeBuilder({ page }).include('ptrn-date-picker').analyze();
         expect(results.violations).toEqual([]);
 
         for (const html of [picker(), USAGE]) {
             await mount(page, html);
-            results = await new AxeBuilder({ page }).include('pttrn-date-picker').analyze();
+            results = await new AxeBuilder({ page }).include('ptrn-date-picker').analyze();
             expect(results.violations).toEqual([]);
         }
     },

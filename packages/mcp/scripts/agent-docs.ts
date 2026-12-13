@@ -1,5 +1,5 @@
 /**
- * Renders DESIGN.md and llms.txt, the files coding agents read to learn a design system: what pttrn is, how to install
+ * Renders DESIGN.md and llms.txt, the files coding agents read to learn a design system: what ptrn is, how to install
  * and set it up, the rules the MCP validator enforces, the token tiers, and every component with its import path, phase
  * and docs page.
  *
@@ -55,7 +55,7 @@ export const DOCS_PAGES: DocsPage[] = [
         path: '/ai-readiness',
         title: 'Coding assistants',
         description:
-            'The Model Context Protocol server, llms.txt and DESIGN.md, and where pttrn stands on the Agent-Ready signals.',
+            'The Model Context Protocol server, llms.txt and DESIGN.md, and where ptrn stands on the Agent-Ready signals.',
     },
     {
         path: '/figma-plugin',
@@ -67,7 +67,7 @@ export const DOCS_PAGES: DocsPage[] = [
     {
         path: '/contributing',
         title: 'Contributing',
-        description: 'Working on pttrn itself: setup, scripts, pull requests and how library code is written.',
+        description: 'Working on ptrn itself: setup, scripts, pull requests and how library code is written.',
         optional: true,
     },
 ];
@@ -106,7 +106,7 @@ const PHASES: { phase: ComponentPhase; title: string; description: string }[] = 
 ];
 
 const SUMMARY =
-    'pttrn is a design system built on the U.S. Web Design System (USWDS): React components (`@ptrn/react`), Web ' +
+    'ptrn is a design system built on the U.S. Web Design System (USWDS): React components (`@ptrn/react`), Web ' +
     'Components (`@ptrn/web`), icons (`@ptrn/icons`) and the USWDS Design Kit tokens (`@ptrn/styles`), with an MCP ' +
     'server (`@ptrn/mcp`) that lets an AI look the system up and check the code it writes.';
 
@@ -148,7 +148,7 @@ export function App() {
 
 const MCP_CONFIG = `{
     "mcpServers": {
-        "pttrn": {
+        "ptrn": {
             "command": "npx",
             "args": ["-y", "@ptrn/mcp"]
         }
@@ -189,7 +189,7 @@ export function renderLlmsTxt({ catalog, site, repository }: AgentDocsInput): st
         `- [${c.name}](${pageUrl(site, c)}): \`${c.import}\`. ${oneLine(c.description)}`;
 
     return [
-        '# pttrn',
+        '# ptrn',
         `> ${SUMMARY}`,
         [
             `This index describes @ptrn/react ${catalog.meta.version}. Import each component from its own path ` +
@@ -253,7 +253,7 @@ export function renderDesignMd({ catalog, guide, tools, elements, site, reposito
         : [];
 
     return [
-        '# pttrn design system',
+        '# ptrn design system',
         `> ${SUMMARY}`,
         `This file describes @ptrn/react ${catalog.meta.version} for coding agents and the tools that read a design ` +
             "system's DESIGN.md. It is generated from the component metadata, the token stylesheets and the MCP " +
@@ -297,7 +297,7 @@ export function renderDesignMd({ catalog, guide, tools, elements, site, reposito
             '```html',
             '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ptrn/styles/tokens.css" />',
             '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ptrn/styles/themes/default.css" />',
-            '<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web/dist/cdn/pttrn-web.min.js"></script>',
+            '<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web/dist/cdn/ptrn-web.min.js"></script>',
             '```',
             '',
             'From npm, `npm install @ptrn/web` and import a component to register its elements ' +
@@ -311,7 +311,7 @@ export function renderDesignMd({ catalog, guide, tools, elements, site, reposito
                 'the client writes the code, the server supplies the system and the checks.',
             '',
             '```bash',
-            'claude mcp add pttrn -- npx -y @ptrn/mcp',
+            'claude mcp add ptrn -- npx -y @ptrn/mcp',
             '```',
             '',
             'Any other client (Claude Desktop, Cursor and more) takes the same command in its MCP config:',
@@ -402,7 +402,7 @@ export async function loadAgentDocsInput(root: string): Promise<AgentDocsInput> 
     const { catalog } = buildCatalog(root);
     const guide = fs.readFileSync(path.resolve(root, 'packages/mcp/guide.md'), 'utf-8');
     const cname = path.resolve(root, 'docs/assets/CNAME');
-    const host = fs.existsSync(cname) ? fs.readFileSync(cname, 'utf-8').trim() : 'pttrn.iambrian.com';
+    const host = fs.existsSync(cname) ? fs.readFileSync(cname, 'utf-8').trim() : 'ptrn.iambrian.com';
     const { repository } = JSON.parse(fs.readFileSync(path.resolve(root, 'packages/react/package.json'), 'utf-8')) as {
         repository: { url: string };
     };

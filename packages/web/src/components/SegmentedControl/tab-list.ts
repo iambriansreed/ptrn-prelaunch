@@ -4,7 +4,7 @@ import { emit } from '../../utils/emit';
 export type TabListChangeDetail = { value: string };
 
 /**
- * One option of a tab list: the base of `pttrn-tab-group-item` and `pttrn-segmented-control-item`. The item is the tab
+ * One option of a tab list: the base of `ptrn-tab-group-item` and `ptrn-segmented-control-item`. The item is the tab
  * itself (the host carries `role="tab"`, `aria-selected` and `aria-disabled`), so a consumer can point it at the panel
  * it controls with `aria-controls` in the same tree.
  *
@@ -13,7 +13,7 @@ export type TabListChangeDetail = { value: string };
  * @slot icon-selected - An icon shown instead while the item is selected (as in React, no icon shows when it is
  *   missing).
  */
-export class PttrnTabListItemBase extends LitElement {
+export class PtrnTabListItemBase extends LitElement {
     static properties: PropertyDeclarations = {
         value: { type: String, reflect: true },
         label: { type: String, reflect: true },
@@ -73,15 +73,15 @@ export class PttrnTabListItemBase extends LitElement {
 }
 
 /**
- * A row of tabs, one selected at a time: the base of `pttrn-tab-group` and `pttrn-segmented-control`, the counterpart
- * of React's TabList utility. It renders the `tablist` and slots its items, and owns the selection and the keyboard:
+ * A row of tabs, one selected at a time: the base of `ptrn-tab-group` and `ptrn-segmented-control`, the counterpart of
+ * React's TabList utility. It renders the `tablist` and slots its items, and owns the selection and the keyboard:
  * roving focus (only the active item is in the tab order), the arrow keys move between enabled items and wrap, and
  * Enter or Space selects the active one.
  *
- * @fires {CustomEvent<{ value: string }>} pttrn-change - After the user selects another item. `detail.value` is its
+ * @fires {CustomEvent<{ value: string }>} ptrn-change - After the user selects another item. `detail.value` is its
  *   value; the list's `value` is already updated.
  */
-export class PttrnTabListBase extends LitElement {
+export class PtrnTabListBase extends LitElement {
     static properties: PropertyDeclarations = {
         label: { type: String },
         value: { type: String, reflect: true },
@@ -101,7 +101,7 @@ export class PttrnTabListBase extends LitElement {
     declare _focusVisible: boolean;
 
     /** The item the arrow keys move and Enter selects. */
-    private _active: PttrnTabListItemBase | null = null;
+    private _active: PtrnTabListItemBase | null = null;
     private _focusWithin = false;
     private readonly _observer = new MutationObserver(() => this.requestUpdate());
 
@@ -124,16 +124,16 @@ export class PttrnTabListBase extends LitElement {
     }
 
     /** The items, in order. */
-    get items(): PttrnTabListItemBase[] {
-        return [...this.children].filter((child): child is PttrnTabListItemBase => child.localName === this.itemTag);
+    get items(): PtrnTabListItemBase[] {
+        return [...this.children].filter((child): child is PtrnTabListItemBase => child.localName === this.itemTag);
     }
 
-    protected valueOf(item: PttrnTabListItemBase) {
+    protected valueOf(item: PtrnTabListItemBase) {
         return item.value || item.label;
     }
 
     /** The selected item: the one whose value matches, or the first. */
-    protected get selectedItem(): PttrnTabListItemBase | undefined {
+    protected get selectedItem(): PtrnTabListItemBase | undefined {
         const items = this.items;
         return items.find((item) => this.valueOf(item) === this.value) ?? items[0];
     }
@@ -175,15 +175,15 @@ export class PttrnTabListBase extends LitElement {
     /** The item an event came from, if it came from one. */
     private _itemFrom(event: Event) {
         const items: EventTarget[] = this.items;
-        return event.composedPath().find((node) => items.includes(node)) as PttrnTabListItemBase | undefined;
+        return event.composedPath().find((node) => items.includes(node)) as PtrnTabListItemBase | undefined;
     }
 
-    private _select(item: PttrnTabListItemBase) {
+    private _select(item: PtrnTabListItemBase) {
         if (item.disabled) return;
         const value = this.valueOf(item);
         if (item === this.selectedItem && value === this.value) return;
         this.value = value;
-        emit<TabListChangeDetail>(this, 'pttrn-change', { value });
+        emit<TabListChangeDetail>(this, 'ptrn-change', { value });
     }
 
     private _onClick(event: MouseEvent) {

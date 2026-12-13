@@ -7,7 +7,7 @@ import { useComponentContext } from 'src/components/ComponentProvider';
 import { WebComponentDemo } from 'src/wc/types';
 
 /** The element as a React component for the demo. */
-const PttrnSkeletonText = 'pttrn-skeleton-text' as unknown as ComponentType<any>;
+const PtrnSkeletonText = 'ptrn-skeleton-text' as unknown as ComponentType<any>;
 
 /** The demo state as attributes, in the order the markup shows them; defaults are left out. */
 const attributes = ({ variant, lines }: Partial<SkeletonTextProps>) => ({
@@ -17,7 +17,7 @@ const attributes = ({ variant, lines }: Partial<SkeletonTextProps>) => ({
 
 /** The element in place of the React SkeletonText; what the example passes as children is slotted in. */
 function SkeletonTextElement({ children, ...props }: SkeletonTextProps) {
-    return <PttrnSkeletonText {...attributes(props)}>{children as ReactNode}</PttrnSkeletonText>;
+    return <PtrnSkeletonText {...attributes(props)}>{children as ReactNode}</PtrnSkeletonText>;
 }
 
 /**
@@ -40,21 +40,21 @@ function skeletonTextToHtml(props: Partial<SkeletonTextProps>) {
     const attrs = Object.entries(attributes(props))
         .filter(([, value]) => value !== undefined)
         .map(([key, value]) => `${key}="${value}"`);
-    return `<pttrn-skeleton-text${attrs.map((attr) => ` ${attr}`).join('')}></pttrn-skeleton-text>`;
+    return `<ptrn-skeleton-text${attrs.map((attr) => ` ${attr}`).join('')}></ptrn-skeleton-text>`;
 }
 
-const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/pttrn-web.min.js"></script>
+const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
 <!-- While the text loads, the placeholder shows: one bar per line, in the size of the text. -->
-<pttrn-skeleton-text variant="body-base" lines="2"></pttrn-skeleton-text>
+<ptrn-skeleton-text variant="body-base" lines="2"></ptrn-skeleton-text>
 
 <!-- Once the text is put inside the element, it shows instead. -->
-<pttrn-skeleton-text variant="body-base" lines="2">
-    <pttrn-txt as="p">This is the loaded text content that was previously loading.</pttrn-txt>
-</pttrn-skeleton-text>`;
+<ptrn-skeleton-text variant="body-base" lines="2">
+    <ptrn-txt as="p">This is the loaded text content that was previously loading.</ptrn-txt>
+</ptrn-skeleton-text>`;
 
 export const skeletonTextWc: WebComponentDemo = {
-    tag: 'pttrn-skeleton-text',
+    tag: 'ptrn-skeleton-text',
     usage: USAGE,
     usageDescription:
         'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens.',

@@ -1,31 +1,31 @@
 import { html, nothing } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { live } from 'lit/directives/live.js';
-import { PttrnSwitch } from '../Switch/switch';
+import { PtrnSwitch } from '../Switch/switch';
 import { define } from '../../utils/define';
 import styles from './switch-option.scss';
 
 /**
  * A control that allows users to choose one or more items from a list or turn a feature on or off.
  *
- * If only a switch is needed, consider using the pttrn-switch element directly.
+ * If only a switch is needed, consider using the ptrn-switch element directly.
  *
  * How the React props carry over:
  *
  * - `label` and `description` become attributes of the same name. The switch is named by the label, and by the label and
  *   the description together when there is one.
- * - The props of Switch (`checked`, `disabled`, `name`, `value`, `onChange`) work as on pttrn-switch: the same
- *   attributes, the `pttrn-change` and `change` events, and the form participation.
+ * - The props of Switch (`checked`, `disabled`, `name`, `value`, `onChange`) work as on ptrn-switch: the same attributes,
+ *   the `ptrn-change` and `change` events, and the form participation.
  * - `style` becomes the element's own `style` attribute.
  *
- * @fires {CustomEvent<{ checked: boolean }>} pttrn-change - After the user toggles the switch. `detail.checked` is the
+ * @fires {CustomEvent<{ checked: boolean }>} ptrn-change - After the user toggles the switch. `detail.checked` is the
  *   new state.
  * @fires {Event} change - After the user toggles the switch, as a native checkbox fires it.
- * @element pttrn-switch-option
+ * @element ptrn-switch-option
  */
-export class PttrnSwitchOption extends PttrnSwitch {
+export class PtrnSwitchOption extends PtrnSwitch {
     static properties = {
-        ...PttrnSwitch.properties,
+        ...PtrnSwitch.properties,
         label: { type: String },
         description: { type: String },
     };
@@ -48,12 +48,12 @@ export class PttrnSwitchOption extends PttrnSwitch {
         const name = this.description ? `${this.label} - ${this.description}` : this.label;
         return html`<label
             data-disabled=${ifDefined(disabled ? '' : undefined)}
-            data-pttrn="list-item"
-            data-pttrn-owner="switch-option"
+            data-ptrn="list-item"
+            data-ptrn-owner="switch-option"
             data-width="hug"
         >
             <span data-leading>
-                <span data-pttrn="switch">
+                <span data-ptrn="switch">
                     <input
                         aria-disabled=${ifDefined(disabled ? 'true' : undefined)}
                         aria-label=${ifDefined(this.accessibleLabel || name || undefined)}
@@ -76,10 +76,10 @@ export class PttrnSwitchOption extends PttrnSwitch {
     }
 }
 
-define('pttrn-switch-option', PttrnSwitchOption);
+define('ptrn-switch-option', PtrnSwitchOption);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-switch-option': PttrnSwitchOption;
+        'ptrn-switch-option': PtrnSwitchOption;
     }
 }

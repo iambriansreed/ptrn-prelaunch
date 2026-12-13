@@ -8,7 +8,7 @@ import { version as webVersion } from '../../../packages/web/package.json';
 import { WebComponentDemo } from 'src/wc/types';
 
 /** The element as a React component for the demo. */
-const PttrnCarousel = 'pttrn-carousel' as unknown as ComponentType<any>;
+const PtrnCarousel = 'ptrn-carousel' as unknown as ComponentType<any>;
 
 type Props = Partial<CarouselProps> & { slideCount?: number };
 
@@ -48,9 +48,9 @@ const attributes = ({ label, itemWidth, gap }: Props) => ({
 /** The React demo state rendered as the element with the example's slides. */
 function CarouselWc({ style, slideCount, ...props }: Props) {
     return (
-        <PttrnCarousel {...attributes(props)} style={style}>
+        <PtrnCarousel {...attributes(props)} style={style}>
             {numbers(slideCount).map(slide)}
-        </PttrnCarousel>
+        </PtrnCarousel>
     );
 }
 
@@ -67,20 +67,20 @@ function carouselToHtml({ style, slideCount, ...props }: Props) {
         .filter(([, value]) => value !== undefined && value !== '')
         .map(([name, value]) => `${name}="${escape(String(value))}"`);
     const slides = numbers(slideCount).map((number) => renderToStaticMarkup(slide(number)));
-    return `<pttrn-carousel ${attrs.join(' ')}>\n${slides.join('\n')}\n</pttrn-carousel>`;
+    return `<ptrn-carousel ${attrs.join(' ')}>\n${slides.join('\n')}\n</ptrn-carousel>`;
 }
 
-const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/pttrn-web.min.js"></script>
+const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
-<pttrn-carousel label="Featured stories" item-width="50%">
+<ptrn-carousel label="Featured stories" item-width="50%">
     <article><h3>Rivers</h3><p>Where the water runs between the mountains.</p></article>
     <article><h3>Canyons</h3><p>Rock walls at dusk.</p></article>
     <article><h3>Hills</h3><p>Green slopes under low clouds.</p></article>
     <article><h3>Coasts</h3><p>The shore at sunrise.</p></article>
-</pttrn-carousel>`;
+</ptrn-carousel>`;
 
 export const carouselWc: WebComponentDemo = {
-    tag: 'pttrn-carousel',
+    tag: 'ptrn-carousel',
     usage: USAGE,
     usageDescription:
         'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. Each child element is a slide.',

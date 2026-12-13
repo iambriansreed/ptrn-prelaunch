@@ -10,20 +10,20 @@ const textarea = (attributes = '') => {
     const own = Object.entries(defaults)
         .filter(([key]) => !new RegExp(`(^|\\s)${key}=`).test(attributes))
         .map(([key, value]) => `${key}="${value}"`);
-    return `<div style="width: 320px"><pttrn-textarea ${[...own, attributes].join(' ')}></pttrn-textarea></div>`;
+    return `<div style="width: 320px"><ptrn-textarea ${[...own, attributes].join(' ')}></ptrn-textarea></div>`;
 };
 
 /** Mirrors `packages/react/src/components/Textarea/TextareaExample.tsx` and its usage example. */
 const PRESETS = {
     Default: textarea('aria-label="textarea aria-label" value=""'),
-    Field: `<div style="width: 320px"><pttrn-textarea label="Textarea" helper-text="This is an example textarea field." name="example-name"></pttrn-textarea></div>`,
-    Error: `<div style="width: 320px"><pttrn-textarea label="Notes" error-message="Add a note" name="notes" required></pttrn-textarea></div>`,
+    Field: `<div style="width: 320px"><ptrn-textarea label="Textarea" helper-text="This is an example textarea field." name="example-name"></ptrn-textarea></div>`,
+    Error: `<div style="width: 320px"><ptrn-textarea label="Notes" error-message="Add a note" name="notes" required></ptrn-textarea></div>`,
 };
 
 const field = (page: Page) => page.getByRole('textbox');
-const container = (page: Page) => page.locator('pttrn-textarea [data-pttrn="textarea"]');
+const container = (page: Page) => page.locator('ptrn-textarea [data-ptrn="textarea"]');
 
-test.describe('pttrn-textarea', () => {
+test.describe('ptrn-textarea', () => {
     test('submits its name and value with a form and resets to the value attribute', async ({ page }) => {
         await mount(page, `<form>${textarea()}<button type="reset">Reset</button></form>`);
         const entries = () => page.evaluate(() => [...new FormData(document.querySelector('form')!).entries()]);
@@ -72,7 +72,7 @@ describeBehaviors(spec, {
         await page.evaluate(() => {
             const seen: string[] = [];
             (window as unknown as { seen: string[] }).seen = seen;
-            document.addEventListener('pttrn-change', (event) => seen.push((event as CustomEvent).detail.value));
+            document.addEventListener('ptrn-change', (event) => seen.push((event as CustomEvent).detail.value));
         });
         await field(page).pressSequentially('ab');
         expect(await page.evaluate(() => (window as unknown as { seen: string[] }).seen)).toEqual(['a', 'ab']);
@@ -84,7 +84,7 @@ describeBehaviors(spec, {
         const empty = await height();
 
         await field(page).fill('one\ntwo\nthree\nfour');
-        await expect(page.locator('pttrn-textarea [data-replicated-value]')).toHaveJSProperty(
+        await expect(page.locator('ptrn-textarea [data-replicated-value]')).toHaveJSProperty(
             'textContent',
             'one\ntwo\nthree\nfour\n',
         );
@@ -113,7 +113,7 @@ describeBehaviors(spec, {
         await expect(container(page)).toHaveAttribute('data-invalid', '');
     },
     labelled: async ({ page }) => {
-        await mount(page, `<pttrn-textarea label="Notes" name="notes"></pttrn-textarea>`);
+        await mount(page, `<ptrn-textarea label="Notes" name="notes"></ptrn-textarea>`);
         await expect(page.getByRole('textbox', { name: 'Notes' })).toBeVisible();
 
         await mount(page, textarea('aria-label="Comments"'));
@@ -122,7 +122,7 @@ describeBehaviors(spec, {
     'axe-clean': async ({ page }) => {
         for (const html of Object.values(PRESETS)) {
             await mount(page, html);
-            const results = await new AxeBuilder({ page }).include('pttrn-textarea').analyze();
+            const results = await new AxeBuilder({ page }).include('ptrn-textarea').analyze();
             expect(results.violations).toEqual([]);
         }
     },

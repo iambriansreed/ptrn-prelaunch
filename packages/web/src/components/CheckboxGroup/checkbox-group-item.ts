@@ -2,13 +2,13 @@ import { LitElement, PropertyValues, css } from 'lit';
 import { define } from '../../utils/define';
 
 /**
- * One option of a `pttrn-checkbox-group`, the React `options` entry. It renders nothing itself: the group draws every
+ * One option of a `ptrn-checkbox-group`, the React `options` entry. It renders nothing itself: the group draws every
  * option as a native checkbox in its own shadow root, beside the field's helper text and error, so the aria references
  * between them stay inside one shadow root.
  *
- * @element pttrn-checkbox-group-item
+ * @element ptrn-checkbox-group-item
  */
-export class PttrnCheckboxGroupItem extends LitElement {
+export class PtrnCheckboxGroupItem extends LitElement {
     static properties = {
         value: { type: String, reflect: true },
         label: { type: String, reflect: true },
@@ -62,10 +62,10 @@ export class PttrnCheckboxGroupItem extends LitElement {
     }
 }
 
-define('pttrn-checkbox-group-item', PttrnCheckboxGroupItem);
+define('ptrn-checkbox-group-item', PtrnCheckboxGroupItem);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-checkbox-group-item': PttrnCheckboxGroupItem;
+        'ptrn-checkbox-group-item': PtrnCheckboxGroupItem;
     }
 }

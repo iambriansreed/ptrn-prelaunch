@@ -23,8 +23,8 @@ const elements = (manifest as unknown as { modules: { declarations?: Element[] }
 const componentTags = Object.values(webComponents).map((demo) => demo!.tag);
 
 /**
- * The component an element belongs to: the longest component tag it is, or starts with. `pttrn-badge-dot` is its own
- * component, not a child of `pttrn-badge`, while `pttrn-accordion-item` belongs to `pttrn-accordion`.
+ * The component an element belongs to: the longest component tag it is, or starts with. `ptrn-badge-dot` is its own
+ * component, not a child of `ptrn-badge`, while `ptrn-accordion-item` belongs to `ptrn-accordion`.
  */
 const ownerTag = (tagName: string) =>
     componentTags
@@ -47,7 +47,7 @@ const markup = (text?: string) => (text ? <Markup>{text}</Markup> : '');
  */
 export function WebComponentApi({ tag }: { tag: string }) {
     // The component's own element first, then its children. ownerTag keeps another component's elements out:
-    // `pttrn-input-number` is not part of `pttrn-input`.
+    // `ptrn-input-number` is not part of `ptrn-input`.
     const own = elements
         .filter((element) => ownerTag(element.tagName!) === tag)
         .sort((a, b) => (a.tagName === tag ? -1 : b.tagName === tag ? 1 : 0));

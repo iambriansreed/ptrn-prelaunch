@@ -59,7 +59,7 @@ export const Flag = Object.assign(
                 role="img"
                 {...props}
                 data-flag={code}
-                data-pttrn="flag"
+                data-ptrn="flag"
                 ref={ref}
                 style={cssWithVars({ ...style, '--flag-size': size })}
             />

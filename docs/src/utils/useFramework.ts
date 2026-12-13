@@ -10,7 +10,7 @@ export const FRAMEWORKS: { value: Framework; label: string }[] = [
 ];
 
 const PARAM = 'framework';
-const STORE_KEY = 'pttrn-framework';
+const STORE_KEY = 'ptrn-framework';
 
 function isFramework(value: unknown): value is Framework {
     return FRAMEWORKS.some((framework) => framework.value === value);

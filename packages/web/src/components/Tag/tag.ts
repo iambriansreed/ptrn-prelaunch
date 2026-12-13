@@ -13,9 +13,9 @@ import styles from './tag.scss';
  * assistive technology. A tag never acts, so it is not a button or a link, and color alone must not carry meaning the
  * label does not.
  *
- * @element pttrn-tag
+ * @element ptrn-tag
  */
-export class PttrnTag extends LitElement {
+export class PtrnTag extends LitElement {
     static properties = {
         label: { type: String },
         size: { type: String },
@@ -85,7 +85,7 @@ export class PttrnTag extends LitElement {
         const truncated = this._truncated;
         return html`<span
                 data-color=${this.color || 'base'}
-                data-pttrn="tag"
+                data-ptrn="tag"
                 data-size=${this.size || 'small'}
                 data-variant=${variant}
                 >${
@@ -106,10 +106,10 @@ export class PttrnTag extends LitElement {
     }
 }
 
-define('pttrn-tag', PttrnTag);
+define('ptrn-tag', PtrnTag);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-tag': PttrnTag;
+        'ptrn-tag': PtrnTag;
     }
 }

@@ -49,7 +49,7 @@ export type SwitchProps = CommonProps<'aria-label' | 'disabled' | 'id' | 'name'>
  */
 export function Switch({ checked = false, disabled = false, ...props }: SwitchProps) {
     return (
-        <span data-pttrn="switch">
+        <span data-ptrn="switch">
             <input
                 {...props}
                 aria-disabled={disabled || undefined}

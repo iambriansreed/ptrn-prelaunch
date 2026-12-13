@@ -16,7 +16,7 @@ declare global {
 }
 
 export function GlobalStateProvider({ children }: PropsWithChildren) {
-    const [globalState, setState] = useStoreState<GlobalState>(`pttrn-global-${VERSION}.${BUILD}`, globalStateDefault);
+    const [globalState, setState] = useStoreState<GlobalState>(`ptrn-global-${VERSION}.${BUILD}`, globalStateDefault);
 
     const { theme, setTheme } = useUIContext();
 

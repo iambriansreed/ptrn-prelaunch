@@ -707,13 +707,13 @@ ${componentsWithExamples.map(({ name }) => `    ${name},`).join('\n')}
 }
 
 async function main() {
-    console.log(`${BLUE}Building pttrn UI meta...${RESET}`);
+    console.log(`${BLUE}Building ptrn UI meta...${RESET}`);
 
     await createMeta();
 
     createExamples();
 
-    console.log(`${GREEN}pttrn UI meta build completed successfully${RESET}`);
+    console.log(`${GREEN}ptrn UI meta build completed successfully${RESET}`);
     process.exit(0);
 }
 

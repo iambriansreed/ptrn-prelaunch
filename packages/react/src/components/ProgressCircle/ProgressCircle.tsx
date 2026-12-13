@@ -44,7 +44,7 @@ function ProgressCircle({ label, labelPosition, size = 'medium' }: ProgressCircl
         <div
             aria-labelledby={labelId}
             data-label-position={labelPosition}
-            data-pttrn="progress-circle"
+            data-ptrn="progress-circle"
             data-size={size}
             role="progressbar"
         >

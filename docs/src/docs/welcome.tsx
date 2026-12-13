@@ -84,9 +84,9 @@ export function Welcome() {
                     textAlign: 'center',
                 }}
             >
-                <h2>pttrn: The Foundation for your next Project</h2>
+                <h2>ptrn: The Foundation for your next Project</h2>
                 <p>
-                    A set of custom-designed components that you can extend and build on. pttrn makes the Pattern Design
+                    A set of custom-designed components that you can extend and build on. ptrn makes the Pattern Design
                     System easier to follow. Open source. Open code.
                 </p>
                 <div

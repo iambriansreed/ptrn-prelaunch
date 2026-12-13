@@ -5,7 +5,7 @@ import styles from './menu.scss';
 /**
  * A container housing a simple list of options presented to the customer to select one option at a time.
  *
- * The element is the panel: put `pttrn-list-item` and `pttrn-divider` elements in it. It takes no role of its own; when
+ * The element is the panel: put `ptrn-list-item` and `ptrn-divider` elements in it. It takes no role of its own; when
  * the items follow a pattern, give the element that role (`role="menu"` with `role="menuitem"` items, `role="listbox"`
  * with `role="option"` items) and name it with `label`.
  *
@@ -17,10 +17,10 @@ import styles from './menu.scss';
  * - `width` becomes the `width` attribute (any width)
  * - `as` has no counterpart: give the element the role the other tag would have (`role="navigation"` for `nav`)
  *
- * @element pttrn-menu
- * @slot - `pttrn-list-item` and `pttrn-divider` elements.
+ * @element ptrn-menu
+ * @slot - `ptrn-list-item` and `ptrn-divider` elements.
  */
-export class PttrnMenu extends LitElement {
+export class PtrnMenu extends LitElement {
     static properties = {
         label: { type: String },
         width: { type: String },
@@ -65,10 +65,10 @@ export class PttrnMenu extends LitElement {
     }
 }
 
-define('pttrn-menu', PttrnMenu);
+define('ptrn-menu', PtrnMenu);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-menu': PttrnMenu;
+        'ptrn-menu': PtrnMenu;
     }
 }

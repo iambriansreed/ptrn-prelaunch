@@ -60,9 +60,9 @@ const byStatusThenName = (a: FileEntry, b: FileEntry) =>
  * files, rejects the wrong type or size, and lists every file with its progress or error.
  *
  * It is a form control: inside a `<form>` it submits the accepted files under its `name`, like a file input, and a form
- * reset clears them. Your code does the uploading: listen for `pttrn-upload`, send the files, and report progress by
+ * reset clears them. Your code does the uploading: listen for `ptrn-upload`, send the files, and report progress by
  * setting the `files` property, which updates the entries it names and adds new ones. The list is made of
- * `pttrn-file-upload-item` elements. Cancelling a file fires `pttrn-cancel` and then removes the file from the list and
+ * `ptrn-file-upload-item` elements. Cancelling a file fires `ptrn-cancel` and then removes the file from the list and
  * the form value; call `preventDefault()` on the event to keep it.
  *
  * The zone has no role: the title and subtitle are text and the icon is hidden. Browse is a native button that opens
@@ -80,20 +80,20 @@ const byStatusThenName = (a: FileEntry, b: FileEntry) =>
  * | `maxFileSize`       | `max-file-size` attribute            | In MB, 2 by default.                                           |
  * | `cancelButtonLabel` | `cancel-button-label` attribute      | `Cancel` by default.                                           |
  * | `files`             | `files` property                     | Merged into the list by `id`.                                  |
- * | `onUpload`          | `pttrn-upload` event                 | `detail.files`, each entry with its `File`.                    |
- * | `onError`           | `pttrn-error` event                  | `detail.files`, the rejected entries.                          |
- * | `onCancel`          | `pttrn-cancel` event                 | `detail.fileName` and `detail.id`; cancelable.                 |
+ * | `onUpload`          | `ptrn-upload` event                  | `detail.files`, each entry with its `File`.                    |
+ * | `onError`           | `ptrn-error` event                   | `detail.files`, the rejected entries.                          |
+ * | `onCancel`          | `ptrn-cancel` event                  | `detail.fileName` and `detail.id`; cancelable.                 |
  * | none                | `name` attribute, form participation | The accepted files are the form value.                         |
  *
- * @fires {CustomEvent<{ files: FileEntryUpload[] }>} pttrn-upload - With the files the user chose or dropped that
- *   passed the type and size checks, each with an `id`, its name, its size in MB, status `idle` and the `File`.
- * @fires {CustomEvent<{ files: FileEntryUpload[] }>} pttrn-error - With the files rejected for their type or size, each
+ * @fires {CustomEvent<{ files: FileEntryUpload[] }>} ptrn-upload - With the files the user chose or dropped that passed
+ *   the type and size checks, each with an `id`, its name, its size in MB, status `idle` and the `File`.
+ * @fires {CustomEvent<{ files: FileEntryUpload[] }>} ptrn-error - With the files rejected for their type or size, each
  *   with status `error` and the reason in `errorMessage`.
- * @fires {CustomEvent<{ fileName: string; id: string }>} pttrn-cancel - When the user cancels a file. Cancelable:
- *   unless prevented, the file leaves the list and the form value.
- * @element pttrn-file-upload
+ * @fires {CustomEvent<{ fileName: string; id: string }>} ptrn-cancel - When the user cancels a file. Cancelable: unless
+ *   prevented, the file leaves the list and the form value.
+ * @element ptrn-file-upload
  */
-export class PttrnFileUpload extends LitElement {
+export class PtrnFileUpload extends LitElement {
     static formAssociated = true;
 
     static properties = {
@@ -133,7 +133,7 @@ export class PttrnFileUpload extends LitElement {
     declare _disabled: boolean;
 
     private readonly _internals: ElementInternals;
-    private readonly _inputId = uniqueId('pttrn-file-upload-input');
+    private readonly _inputId = uniqueId('ptrn-file-upload-input');
     /** The chosen files that passed the checks, by entry id: the form value. */
     private readonly _chosen = new Map<string, File>();
 
@@ -252,8 +252,8 @@ export class PttrnFileUpload extends LitElement {
         for (const entry of accepted) this._chosen.set(entry.id, entry.file);
         this._updateFormValue();
 
-        if (rejected.length) emit<FileUploadFilesDetail<FileEntryUpload>>(this, 'pttrn-error', { files: rejected });
-        if (accepted.length) emit<FileUploadFilesDetail<FileEntryUpload>>(this, 'pttrn-upload', { files: accepted });
+        if (rejected.length) emit<FileUploadFilesDetail<FileEntryUpload>>(this, 'ptrn-error', { files: rejected });
+        if (accepted.length) emit<FileUploadFilesDetail<FileEntryUpload>>(this, 'ptrn-upload', { files: accepted });
     }
 
     private _onChange(event: Event) {
@@ -286,7 +286,7 @@ export class PttrnFileUpload extends LitElement {
         const id = (event.target as HTMLElement).id;
         // Dispatched directly rather than through emit(): this one is cancelable.
         const proceed = this.dispatchEvent(
-            new CustomEvent<FileUploadCancelDetail>('pttrn-cancel', {
+            new CustomEvent<FileUploadCancelDetail>('ptrn-cancel', {
                 bubbles: true,
                 composed: true,
                 cancelable: true,
@@ -319,7 +319,7 @@ export class PttrnFileUpload extends LitElement {
         return html`
             <div
                 class=${classMap({ 'drag-over': this._dragOver })}
-                data-pttrn="file-upload"
+                data-ptrn="file-upload"
                 @dragleave=${(event: DragEvent) => this._onDrag(event, false)}
                 @dragover=${(event: DragEvent) => this._onDrag(event, true)}
                 @drop=${this._onDrop}
@@ -348,12 +348,12 @@ export class PttrnFileUpload extends LitElement {
                         : nothing
                 }
             </div>
-            <div data-file-entries @pttrn-cancel=${this._onCancel}>
+            <div data-file-entries @ptrn-cancel=${this._onCancel}>
                 ${repeat(
                     [...this._entries].sort(byStatusThenName),
                     (entry) => entry.id,
                     (entry) =>
-                        html`<pttrn-file-upload-item
+                        html`<ptrn-file-upload-item
                             .cancelButtonLabel=${this.cancelButtonLabel}
                             .errorMessage=${entry.errorMessage || DEFAULT_ERROR_MESSAGE}
                             .fileName=${entry.fileName}
@@ -361,17 +361,17 @@ export class PttrnFileUpload extends LitElement {
                             id=${entry.id}
                             .progress=${entry.progress ?? 0}
                             .status=${entry.status}
-                        ></pttrn-file-upload-item>`,
+                        ></ptrn-file-upload-item>`,
                 )}
             </div>
         `;
     }
 }
 
-define('pttrn-file-upload', PttrnFileUpload);
+define('ptrn-file-upload', PtrnFileUpload);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-file-upload': PttrnFileUpload;
+        'ptrn-file-upload': PtrnFileUpload;
     }
 }

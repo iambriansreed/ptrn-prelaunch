@@ -32,7 +32,7 @@ export type SnackbarProps = CommonProps<'id'> & {
     /**
      * The icon of the button.
      *
-     * @type PttrnIcon
+     * @type PtrnIcon
      */
     icon?: ReactNode;
     /**
@@ -139,7 +139,7 @@ export function Snackbar({
 
     return (
         <Portal>
-            <div aria-live="off" data-pttrn="snackbar" id={id} ref={innerRef}>
+            <div aria-live="off" data-ptrn="snackbar" id={id} ref={innerRef}>
                 <FocusTrap
                     active={!disableFocusTrap}
                     focusTrapOptions={{

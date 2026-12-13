@@ -7,8 +7,8 @@
  * file per mode of a multi-mode collection
  *
  * Each file is a DTCG document whose top-level group is the collection slug, so a reference is unambiguous across
- * collections: `{color.usa.color.red.50}`. Every token carries `$extensions.pttrn.css` (its custom property name,
- * exactly as the stylesheets declare it) and `$extensions.pttrn.figma` (its name in Figma).
+ * collections: `{color.usa.color.red.50}`. Every token carries `$extensions.ptrn.css` (its custom property name,
+ * exactly as the stylesheets declare it) and `$extensions.ptrn.figma` (its name in Figma).
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -65,7 +65,7 @@ export type ShadowValue = {
 export type TokenValue = { $type?: string; $value: unknown };
 
 export type Token = TokenValue & {
-    $extensions: { pttrn: { css: string; figma: string } };
+    $extensions: { ptrn: { css: string; figma: string } };
 };
 
 export const round = (n: number, digits = 4) => Number(n.toFixed(digits));
@@ -198,7 +198,7 @@ export function writeTokenFiles(
                 const text = mode && mode !== collection.defaultMode ? (prop.modes[mode] ?? prop.def) : prop.def;
                 const token: Token = {
                     ...toValue(text, prop),
-                    $extensions: { pttrn: { css: prop.name, figma: prop.comment } },
+                    $extensions: { ptrn: { css: prop.name, figma: prop.comment } },
                 };
                 setToken(root, tokenPath(collection, prop).split('.'), token, prop.name);
             }

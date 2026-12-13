@@ -1,11 +1,11 @@
-# Contributing to pttrn
+# Contributing to ptrn
 
-pttrn is the Pattern Design System: `@ptrn/react`, `@ptrn/web`, `@ptrn/icons`, `@ptrn/styles`, `@ptrn/mcp`, the docs site that dogfoods them, and the Figma plugin that exports the tokens. It is one npm workspace, so one clone and one `npm ci` gives you everything.
+ptrn is the Pattern Design System: `@ptrn/react`, `@ptrn/web`, `@ptrn/icons`, `@ptrn/styles`, `@ptrn/mcp`, the docs site that dogfoods them, and the Figma plugin that exports the tokens. It is one npm workspace, so one clone and one `npm ci` gives you everything.
 
 ## Names
 
-- `pttrn` is the name everywhere: the repository, the site, prose, `data-pttrn` attributes, events, and custom element tags.
-- `@ptrn` is only the npm scope, because `pttrn` was taken on npm. Things that follow the npm name follow it too (the `ptrn-mcp` bin, `ptrn-docs`).
+- `ptrn` is the name everywhere: the repository, the site, prose, `data-ptrn` attributes, events, and custom element tags.
+- `@ptrn` is only the npm scope, because `ptrn` was taken on npm. Things that follow the npm name follow it too (the `ptrn-mcp` bin, `ptrn-docs`).
 
 ## Setup
 
@@ -116,7 +116,7 @@ Tokens come from the U.S. Web Design System Design Kit in Figma, exported with t
 
 ## Releases
 
-Releases use [changesets](https://github.com/changesets/changesets). Configuration is in `.changeset/config.json`. Publishing is gated behind the `PTTRN_PUBLISH` repository variable until the first public release, so merging to `main` never publishes by accident.
+Releases use [changesets](https://github.com/changesets/changesets). Configuration is in `.changeset/config.json`. Publishing is gated behind the `PTRN_PUBLISH` repository variable until the first public release, so merging to `main` never publishes by accident.
 
 ## Reporting issues
 

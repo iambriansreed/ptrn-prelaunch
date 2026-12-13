@@ -6,7 +6,7 @@ import type { Catalog } from './types.js';
 import { validateCode } from './validate.js';
 
 const INSTRUCTIONS =
-    'Builds UI with the pttrn design system (@ptrn/react, @ptrn/icons, @ptrn/styles). Look components up with ' +
+    'Builds UI with the ptrn design system (@ptrn/react, @ptrn/icons, @ptrn/styles). Look components up with ' +
     'search_components and get_component instead of guessing, use tokens instead of hardcoded values, and run ' +
     'validate_code on the result before answering. The build_ui prompt does all of this.';
 
@@ -24,7 +24,7 @@ export function createServer(catalog: Catalog, guide: string): McpServer {
         {
             title: 'List components',
             description:
-                'Lists every released pttrn component with a one-line description and its phase: Stable (production ' +
+                'Lists every released ptrn component with a one-line description and its phase: Stable (production ' +
                 'ready), UXReview (a preview: usable, but the API may still change) or Utility (providers and ' +
                 'building blocks). Use to browse what exists. Prefer Stable components.',
             annotations: readOnly,
@@ -37,7 +37,7 @@ export function createServer(catalog: Catalog, guide: string): McpServer {
         {
             title: 'Search components',
             description:
-                'Finds pttrn components by name or purpose, best match first. Try this before writing any UI, for ' +
+                'Finds ptrn components by name or purpose, best match first. Try this before writing any UI, for ' +
                 'example "date picker", "modal" or "form field".',
             inputSchema: { query: z.string().describe('What the component does, or part of its name.') },
             annotations: readOnly,
@@ -91,7 +91,7 @@ export function createServer(catalog: Catalog, guide: string): McpServer {
         'get_guidelines',
         {
             title: 'Get guidelines',
-            description: 'Returns the rules for building UI with pttrn: setup, imports, tokens and accessibility.',
+            description: 'Returns the rules for building UI with ptrn: setup, imports, tokens and accessibility.',
             annotations: readOnly,
         },
         async () => ({ content: [{ type: 'text' as const, text: guide }] }),
@@ -104,7 +104,7 @@ export function createServer(catalog: Catalog, guide: string): McpServer {
             description:
                 'Checks TSX against the design system and reports unknown components, props or icons, values outside ' +
                 "a prop's allowed set, missing required props, hardcoded colors and spacing that have a token, and " +
-                'raw HTML that has a pttrn component. Each issue has a suggested fix. Run this on generated UI and ' +
+                'raw HTML that has a ptrn component. Each issue has a suggested fix. Run this on generated UI and ' +
                 'fix every error before answering.',
             inputSchema: { code: z.string().describe('The TSX to check. A full file or a snippet.') },
             annotations: readOnly,
@@ -115,8 +115,8 @@ export function createServer(catalog: Catalog, guide: string): McpServer {
     server.registerPrompt(
         'build_ui',
         {
-            title: 'Build UI with pttrn',
-            description: 'Builds the requested UI with pttrn components and tokens, then validates it.',
+            title: 'Build UI with ptrn',
+            description: 'Builds the requested UI with ptrn components and tokens, then validates it.',
             argsSchema: { description: z.string().describe('The UI to build, in plain language.') },
         },
         ({ description }) => ({
@@ -126,7 +126,7 @@ export function createServer(catalog: Catalog, guide: string): McpServer {
                     content: {
                         type: 'text' as const,
                         text: [
-                            `Build this UI with the pttrn design system: ${description}`,
+                            `Build this UI with the ptrn design system: ${description}`,
                             '',
                             'Process:',
                             '1. Use search_components to find the components you need. Use search_icons for icons.',

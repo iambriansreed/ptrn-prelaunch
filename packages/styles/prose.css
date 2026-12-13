@@ -1,5 +1,5 @@
 /*
- * Prose: USWDS typography for long-form content, pttrn's version of USWDS's usa-prose.
+ * Prose: USWDS typography for long-form content, ptrn's version of USWDS's usa-prose.
  *
  * Put data-prose on the element that holds the content. Its direct children (headings, paragraphs, lists, quotes,
  * rules, tables) and the text inside them get the USWDS type scale, spacing and measure. Only direct children are
@@ -124,20 +124,20 @@
 }
 
 /* Inline text */
-[data-prose] a:not([data-pttrn]) {
+[data-prose] a:not([data-ptrn]) {
     color: var(--component-link-color);
     text-decoration: underline;
 }
 
-[data-prose] a:not([data-pttrn]):visited {
+[data-prose] a:not([data-ptrn]):visited {
     color: var(--component-link-visited-color);
 }
 
-[data-prose] a:not([data-pttrn]):hover {
+[data-prose] a:not([data-ptrn]):hover {
     color: var(--component-link-hover-color);
 }
 
-[data-prose] a:not([data-pttrn]):active {
+[data-prose] a:not([data-ptrn]):active {
     color: var(--component-link-active-color);
 }
 

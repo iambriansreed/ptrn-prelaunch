@@ -29,7 +29,7 @@ for (const { file, contentType } of FILES) {
         expect(response.headers()['content-type']).toMatch(contentType);
 
         const text = await response.text();
-        expect(text).toMatch(/^# pttrn/);
+        expect(text).toMatch(/^# ptrn/);
 
         const missing = stable
             .filter(

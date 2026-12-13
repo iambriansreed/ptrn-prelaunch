@@ -41,8 +41,8 @@ export type DataProps = Record<`data-${string}`, string>;
 
 export type ButtonSize = 'large' | 'medium' | 'small' | 'x-small';
 
-/** The name of an icon in the pttrn icon library. */
-export type PttrnIcon = IconName;
+/** The name of an icon in the ptrn icon library. */
+export type PtrnIcon = IconName;
 
 export type CallToActionButton = {
     /**

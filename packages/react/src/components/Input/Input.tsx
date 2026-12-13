@@ -121,8 +121,8 @@ export function Input({
             data-disabled={disabled || undefined}
             data-empty={!value.toString().length || undefined}
             data-invalid={invalid || undefined}
-            data-pttrn="input"
-            data-pttrn-owner={owner || undefined}
+            data-ptrn="input"
+            data-ptrn-owner={owner || undefined}
             data-readonly={readOnly || undefined}
             data-show-clear-button={showClearButton || undefined}
             data-size={size}

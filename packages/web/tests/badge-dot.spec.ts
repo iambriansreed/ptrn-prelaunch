@@ -9,17 +9,17 @@ const BUTTON = '<button type="button">Messages</button>';
 
 /** Mirrors `packages/react/src/components/BadgeDot/BadgeDotExample.tsx`: attached by default, and the outline sizes. */
 const PRESETS = {
-    Default: `<pttrn-badge-dot>${BUTTON}</pttrn-badge-dot>`,
-    Alone: '<pttrn-badge-dot></pttrn-badge-dot>',
+    Default: `<ptrn-badge-dot>${BUTTON}</ptrn-badge-dot>`,
+    Alone: '<ptrn-badge-dot></ptrn-badge-dot>',
     ...Object.fromEntries(
         [6, 8, 10, 12].map((size) => [
             `Outline ${size}`,
-            `<pttrn-badge-dot outline size="${size}">${BUTTON}</pttrn-badge-dot>`,
+            `<ptrn-badge-dot outline size="${size}">${BUTTON}</ptrn-badge-dot>`,
         ]),
     ),
 };
 
-const dot = (page: Page) => page.locator('pttrn-badge-dot [data-pttrn="badge-dot"]').first();
+const dot = (page: Page) => page.locator('ptrn-badge-dot [data-ptrn="badge-dot"]').first();
 
 const box = (page: Page) =>
     dot(page).evaluate((element) => {
@@ -27,17 +27,17 @@ const box = (page: Page) =>
         return { width: style.width, height: style.height, border: style.borderTopWidth, color: style.backgroundColor };
     });
 
-test.describe('pttrn-badge-dot', () => {
+test.describe('ptrn-badge-dot', () => {
     test('whitespace around no children leaves the dot unattached', async ({ page }) => {
-        await mount(page, '<pttrn-badge-dot>\n    \n</pttrn-badge-dot>');
+        await mount(page, '<ptrn-badge-dot>\n    \n</ptrn-badge-dot>');
         await expect(dot(page)).not.toHaveAttribute('data-attachment');
     });
 
     test('attaches and detaches as children come and go', async ({ page }) => {
         await mount(page, PRESETS.Alone);
-        await page.locator('pttrn-badge-dot').evaluate((element) => (element.innerHTML = '<button>Inbox</button>'));
+        await page.locator('ptrn-badge-dot').evaluate((element) => (element.innerHTML = '<button>Inbox</button>'));
         await expect(dot(page)).toHaveAttribute('data-attachment');
-        await page.locator('pttrn-badge-dot').evaluate((element) => (element.innerHTML = ''));
+        await page.locator('ptrn-badge-dot').evaluate((element) => (element.innerHTML = ''));
         await expect(dot(page)).not.toHaveAttribute('data-attachment');
     });
 });
@@ -66,7 +66,7 @@ describeBehaviors(spec, {
         expect(dotBox!.x + dotBox!.width / 2).toBeCloseTo(buttonBox!.x + buttonBox!.width, 0);
         expect(dotBox!.y + dotBox!.height / 2).toBeCloseTo(buttonBox!.y, 0);
         const order = await page
-            .locator('pttrn-badge-dot')
+            .locator('ptrn-badge-dot')
             .evaluate((element) =>
                 [...element.shadowRoot!.querySelector('[data-wrapper]')!.children].map((c) => c.tagName),
             );
@@ -77,18 +77,18 @@ describeBehaviors(spec, {
         await expect(dot(page)).toHaveAttribute('data-outline');
         expect(await box(page)).toMatchObject({ width: '12px', height: '12px', border: '2px' });
 
-        await mount(page, `<pttrn-badge-dot outline size="7">${BUTTON}</pttrn-badge-dot>`);
+        await mount(page, `<ptrn-badge-dot outline size="7">${BUTTON}</ptrn-badge-dot>`);
         expect(await box(page)).toMatchObject({ width: '6px', height: '6px', border: '1px' });
     },
     color: async ({ page }) => {
-        await mount(page, '<pttrn-badge-dot color="secondary"></pttrn-badge-dot>');
+        await mount(page, '<ptrn-badge-dot color="secondary"></ptrn-badge-dot>');
         await expect(dot(page)).toHaveAttribute('data-color', 'secondary');
         expect((await box(page)).color).toBe(await tokenColor(page, '--theme-color-secondary-dark'));
     },
     'axe-clean': async ({ page }) => {
         for (const html of Object.values(PRESETS)) {
             await mount(page, html);
-            const results = await new AxeBuilder({ page }).include('pttrn-badge-dot').analyze();
+            const results = await new AxeBuilder({ page }).include('ptrn-badge-dot').analyze();
             expect(results.violations).toEqual([]);
         }
     },

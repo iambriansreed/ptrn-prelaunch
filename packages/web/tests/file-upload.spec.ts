@@ -30,26 +30,26 @@ const COMPLETE: Entry = { id: 'c1', fileName: 'done.pdf', fileSize: 0.5, status:
 const EXAMPLE =
     'accept="image/png, image/gif, image/svg+xml, image/jpeg" max-file-size="1" upload-subtitle="SVG, PNG, JPG or GIF (up to 1MB)"';
 const PRESETS = {
-    'multiple files': `<pttrn-file-upload multiple ${EXAMPLE}></pttrn-file-upload>`,
-    'Drag and Drop Multiple Files': `<pttrn-file-upload drag-and-drop multiple ${EXAMPLE}></pttrn-file-upload>`,
+    'multiple files': `<ptrn-file-upload multiple ${EXAMPLE}></ptrn-file-upload>`,
+    'Drag and Drop Multiple Files': `<ptrn-file-upload drag-and-drop multiple ${EXAMPLE}></ptrn-file-upload>`,
 };
 
-const host = (page: Page) => page.locator('pttrn-file-upload').first();
-const zone = (page: Page) => host(page).locator('[data-pttrn="file-upload"]');
+const host = (page: Page) => page.locator('ptrn-file-upload').first();
+const zone = (page: Page) => host(page).locator('[data-ptrn="file-upload"]');
 const fileInput = (page: Page) => host(page).locator('input[type="file"]');
 const browse = (page: Page) => page.getByRole('button', { name: 'Browse' });
-const items = (page: Page) => host(page).locator('pttrn-file-upload-item');
+const items = (page: Page) => host(page).locator('ptrn-file-upload-item');
 const itemNames = (page: Page) =>
     items(page).evaluateAll((list) =>
         list.map((item) => item.shadowRoot?.querySelector('[data-file-name]')?.textContent),
     );
 
-/** Records every pttrn-upload, pttrn-error and pttrn-cancel detail, with each File as its name, size and type. */
+/** Records every ptrn-upload, ptrn-error and ptrn-cancel detail, with each File as its name, size and type. */
 async function record(page: Page) {
     await page.evaluate(() => {
         const log: { type: string; detail: unknown }[] = [];
         (window as unknown as { log: typeof log }).log = log;
-        for (const type of ['pttrn-upload', 'pttrn-error', 'pttrn-cancel']) {
+        for (const type of ['ptrn-upload', 'ptrn-error', 'ptrn-cancel']) {
             document.addEventListener(type, (event) => {
                 const detail = (event as CustomEvent).detail;
                 const files = detail.files?.map((entry: { file?: File }) => ({
@@ -84,11 +84,11 @@ async function drop(page: Page, files: { name: string; type: string }[]) {
     await zone(page).dispatchEvent('drop', { dataTransfer });
 }
 
-test.describe('pttrn-file-upload', () => {
+test.describe('ptrn-file-upload', () => {
     test('submits the accepted files with its form, and a reset clears them', async ({ page }) => {
         await mount(
             page,
-            `<form><pttrn-file-upload multiple name="attachments" accept="image/png"></pttrn-file-upload></form>`,
+            `<form><ptrn-file-upload multiple name="attachments" accept="image/png"></ptrn-file-upload></form>`,
         );
         await fileInput(page).setInputFiles([png('a.png'), png('b.png'), { ...png('c.txt'), mimeType: 'text/plain' }]);
         const submitted = () =>
@@ -106,12 +106,12 @@ test.describe('pttrn-file-upload', () => {
     });
 
     test('cancelling removes the file unless the event is prevented', async ({ page }) => {
-        await mount(page, `<form><pttrn-file-upload multiple name="attachments"></pttrn-file-upload></form>`);
+        await mount(page, `<form><ptrn-file-upload multiple name="attachments"></ptrn-file-upload></form>`);
         await record(page);
         await fileInput(page).setInputFiles([png('a.png'), png('b.png')]);
 
         await page.getByRole('button', { name: 'Cancel a.png' }).click();
-        expect(await events(page, 'pttrn-cancel')).toEqual([{ fileName: 'a.png', id: expect.any(String) }]);
+        expect(await events(page, 'ptrn-cancel')).toEqual([{ fileName: 'a.png', id: expect.any(String) }]);
         expect(await itemNames(page)).toEqual(['b.png']);
         expect(
             await page.evaluate(() =>
@@ -119,32 +119,32 @@ test.describe('pttrn-file-upload', () => {
             ),
         ).toEqual(['b.png']);
 
-        await page.evaluate(() => document.addEventListener('pttrn-cancel', (event) => event.preventDefault()));
+        await page.evaluate(() => document.addEventListener('ptrn-cancel', (event) => event.preventDefault()));
         await page.getByRole('button', { name: 'Cancel b.png' }).click();
         expect(await itemNames(page)).toEqual(['b.png']);
     });
 
     test('a disabled fieldset disables Browse', async ({ page }) => {
-        await mount(page, `<form><fieldset disabled><pttrn-file-upload></pttrn-file-upload></fieldset></form>`);
+        await mount(page, `<form><fieldset disabled><ptrn-file-upload></ptrn-file-upload></fieldset></form>`);
         await expect(browse(page)).toBeDisabled();
     });
 
     test('accepts type wildcards and extensions too', async ({ page }) => {
-        await mount(page, `<pttrn-file-upload multiple accept="image/*, .pdf"></pttrn-file-upload>`);
+        await mount(page, `<ptrn-file-upload multiple accept="image/*, .pdf"></ptrn-file-upload>`);
         await record(page);
         await fileInput(page).setInputFiles([
             png('a.png'),
             { name: 'b.pdf', mimeType: 'application/pdf', buffer: Buffer.from('x') },
             { name: 'c.txt', mimeType: 'text/plain', buffer: Buffer.from('x') },
         ]);
-        const [upload] = (await events(page, 'pttrn-upload')) as { files: Entry[] }[];
+        const [upload] = (await events(page, 'ptrn-upload')) as { files: Entry[] }[];
         expect(upload.files.map((entry) => entry.fileName)).toEqual(['a.png', 'b.pdf']);
     });
 });
 
 describeBehaviors(spec, {
     'renders-zone': async ({ page }) => {
-        await mount(page, '<pttrn-file-upload upload-subtitle="PNG or GIF (max. 2MB)"></pttrn-file-upload>');
+        await mount(page, '<ptrn-file-upload upload-subtitle="PNG or GIF (max. 2MB)"></ptrn-file-upload>');
 
         await expect(zone(page)).toContainText('Upload a File');
         await expect(page.getByText('PNG or GIF (max. 2MB)')).toBeVisible();
@@ -157,9 +157,9 @@ describeBehaviors(spec, {
         await expect(fileInput(page)).toHaveAttribute('accept', 'image/png, image/gif');
 
         // A second file upload on the page keeps its own input id.
-        await mount(page, '<pttrn-file-upload></pttrn-file-upload><pttrn-file-upload></pttrn-file-upload>');
+        await mount(page, '<ptrn-file-upload></ptrn-file-upload><ptrn-file-upload></ptrn-file-upload>');
         const ids = await page
-            .locator('pttrn-file-upload input[type="file"]')
+            .locator('ptrn-file-upload input[type="file"]')
             .evaluateAll((inputs) => inputs.map((input) => input.id));
         expect(ids[0]).toBeTruthy();
         expect(ids[0]).not.toBe(ids[1]);
@@ -169,7 +169,7 @@ describeBehaviors(spec, {
         // interception asynchronously, and a key press sent right after waitForEvent could open the picker first.
         const choosers: FileChooser[] = [];
         page.on('filechooser', (chooser) => choosers.push(chooser));
-        await mount(page, '<pttrn-file-upload></pttrn-file-upload>');
+        await mount(page, '<ptrn-file-upload></ptrn-file-upload>');
 
         await page.keyboard.press('Tab');
         await expect(browse(page)).toBeFocused();
@@ -183,13 +183,13 @@ describeBehaviors(spec, {
         await expect.poll(() => choosers.length).toBe(2);
     },
     'uploads-selection': async ({ page }) => {
-        await mount(page, '<pttrn-file-upload></pttrn-file-upload>');
+        await mount(page, '<ptrn-file-upload></ptrn-file-upload>');
         await record(page);
 
         await fileInput(page).setInputFiles(png('photo.png'));
 
-        expect(await events(page, 'pttrn-error')).toEqual([]);
-        expect(await events(page, 'pttrn-upload')).toEqual([
+        expect(await events(page, 'ptrn-error')).toEqual([]);
+        expect(await events(page, 'ptrn-upload')).toEqual([
             {
                 files: [
                     {
@@ -211,7 +211,7 @@ describeBehaviors(spec, {
         await expect(item.getByRole('progressbar', { name: '0%' })).toHaveAttribute('aria-valuenow', '0');
     },
     'rejects-type': async ({ page }) => {
-        await mount(page, '<pttrn-file-upload accept="image/png"></pttrn-file-upload>');
+        await mount(page, '<ptrn-file-upload accept="image/png"></ptrn-file-upload>');
         await record(page);
 
         await fileInput(page).setInputFiles({
@@ -220,8 +220,8 @@ describeBehaviors(spec, {
             buffer: Buffer.from('hello'),
         });
 
-        expect(await events(page, 'pttrn-upload')).toEqual([]);
-        expect(await events(page, 'pttrn-error')).toEqual([
+        expect(await events(page, 'ptrn-upload')).toEqual([]);
+        expect(await events(page, 'ptrn-error')).toEqual([
             {
                 files: [
                     expect.objectContaining({
@@ -240,12 +240,12 @@ describeBehaviors(spec, {
         await expect(item.locator('[data-file-details]')).toContainText('• error');
     },
     'rejects-size': async ({ page }) => {
-        await mount(page, '<pttrn-file-upload max-file-size="1"></pttrn-file-upload>');
+        await mount(page, '<ptrn-file-upload max-file-size="1"></ptrn-file-upload>');
         await record(page);
 
         await fileInput(page).setInputFiles(png('big.png', MB + 1));
-        expect(await events(page, 'pttrn-upload')).toEqual([]);
-        expect(await events(page, 'pttrn-error')).toEqual([
+        expect(await events(page, 'ptrn-upload')).toEqual([]);
+        expect(await events(page, 'ptrn-error')).toEqual([
             {
                 files: [
                     expect.objectContaining({
@@ -259,26 +259,26 @@ describeBehaviors(spec, {
         await expect(page.getByRole('alert')).toHaveText('File too large. Please upload a smaller file: big.png');
 
         await fileInput(page).setInputFiles(png('fits.png', MB));
-        expect(await events(page, 'pttrn-upload')).toEqual([
+        expect(await events(page, 'ptrn-upload')).toEqual([
             { files: [expect.objectContaining({ fileName: 'fits.png', status: 'idle' })] },
         ]);
-        expect(await events(page, 'pttrn-error')).toHaveLength(1);
+        expect(await events(page, 'ptrn-error')).toHaveLength(1);
     },
     'multiple-files': async ({ page }) => {
-        await mount(page, '<pttrn-file-upload multiple></pttrn-file-upload>');
+        await mount(page, '<ptrn-file-upload multiple></ptrn-file-upload>');
         await record(page);
 
         await expect(zone(page)).toContainText('Upload Files');
         await expect(fileInput(page)).toHaveAttribute('multiple');
 
         await fileInput(page).setInputFiles([png('b.png'), png('a.png')]);
-        const uploads = (await events(page, 'pttrn-upload')) as { files: Entry[] }[];
+        const uploads = (await events(page, 'ptrn-upload')) as { files: Entry[] }[];
         expect(uploads).toHaveLength(1);
         expect(uploads[0].files.map((entry) => entry.fileName)).toEqual(['b.png', 'a.png']);
         expect(await itemNames(page)).toEqual(['a.png', 'b.png']);
     },
     'drag-and-drop': async ({ page }) => {
-        await mount(page, '<pttrn-file-upload drag-and-drop></pttrn-file-upload>');
+        await mount(page, '<ptrn-file-upload drag-and-drop></ptrn-file-upload>');
         await record(page);
 
         await expect(zone(page)).toContainText('Drag and Drop');
@@ -289,7 +289,7 @@ describeBehaviors(spec, {
 
         await drop(page, [{ name: 'dropped.png', type: 'image/png' }]);
         await expect(zone(page)).not.toHaveClass('drag-over');
-        expect(await events(page, 'pttrn-upload')).toEqual([
+        expect(await events(page, 'ptrn-upload')).toEqual([
             {
                 files: [
                     expect.objectContaining({
@@ -306,11 +306,11 @@ describeBehaviors(spec, {
         await zone(page).dispatchEvent('dragover');
         await expect(zone(page)).not.toHaveClass('drag-over');
         await drop(page, [{ name: 'ignored.png', type: 'image/png' }]);
-        expect(await events(page, 'pttrn-upload')).toHaveLength(1);
+        expect(await events(page, 'ptrn-upload')).toHaveLength(1);
         await expect(items(page)).toHaveCount(1);
     },
     'lists-files': async ({ page }) => {
-        await mount(page, '<pttrn-file-upload></pttrn-file-upload>');
+        await mount(page, '<ptrn-file-upload></ptrn-file-upload>');
         await setFiles(page, [FAILED, UPLOADING, COMPLETE]);
 
         // By name, with failed files after the rest.
@@ -329,43 +329,43 @@ describeBehaviors(spec, {
         await expect(notes.getByRole('progressbar')).toHaveCount(0);
     },
     'zone-error': async ({ page }) => {
-        await mount(page, '<pttrn-file-upload></pttrn-file-upload>');
+        await mount(page, '<ptrn-file-upload></ptrn-file-upload>');
         await setFiles(page, [FAILED]);
         await expect(zone(page).getByRole('alert')).toHaveText('Not allowed');
         await expect(page.getByRole('alert')).toHaveCount(2);
 
-        await mount(page, '<pttrn-file-upload></pttrn-file-upload>');
+        await mount(page, '<ptrn-file-upload></ptrn-file-upload>');
         await setFiles(page, [{ ...FAILED, errorMessage: undefined } as Entry]);
         await expect(zone(page).getByRole('alert')).toHaveText(
             'There was an error uploading the file. Please try again.',
         );
 
-        await mount(page, '<pttrn-file-upload></pttrn-file-upload>');
+        await mount(page, '<ptrn-file-upload></ptrn-file-upload>');
         await setFiles(page, [FAILED, UPLOADING]);
         await expect(zone(page).getByRole('alert')).toHaveCount(0);
         await expect(page.getByRole('alert')).toHaveCount(1);
     },
     cancel: async ({ page }) => {
-        await mount(page, '<pttrn-file-upload></pttrn-file-upload>');
+        await mount(page, '<ptrn-file-upload></ptrn-file-upload>');
         await record(page);
         // Keep the entry, so the same file can be cancelled again under another label.
-        await page.evaluate(() => document.addEventListener('pttrn-cancel', (event) => event.preventDefault()));
+        await page.evaluate(() => document.addEventListener('ptrn-cancel', (event) => event.preventDefault()));
         await setFiles(page, [UPLOADING]);
 
         await page.getByRole('button', { name: 'Cancel photo.png' }).click();
-        expect(await events(page, 'pttrn-cancel')).toEqual([{ fileName: 'photo.png', id: 'u1' }]);
+        expect(await events(page, 'ptrn-cancel')).toEqual([{ fileName: 'photo.png', id: 'u1' }]);
 
         await host(page).evaluate((el) => el.setAttribute('cancel-button-label', 'Remove'));
         await expect(page.getByRole('button', { name: /^Cancel/ })).toHaveCount(0);
         await page.getByRole('button', { name: 'Remove photo.png' }).focus();
         await page.keyboard.press('Enter');
-        expect(await events(page, 'pttrn-cancel')).toEqual([
+        expect(await events(page, 'ptrn-cancel')).toEqual([
             { fileName: 'photo.png', id: 'u1' },
             { fileName: 'photo.png', id: 'u1' },
         ]);
     },
     'tracks-files-prop': async ({ page }) => {
-        await mount(page, '<pttrn-file-upload></pttrn-file-upload>');
+        await mount(page, '<ptrn-file-upload></ptrn-file-upload>');
         await setFiles(page, [UPLOADING]);
         await expect(page.getByRole('progressbar', { name: '40%' })).toBeVisible();
         const first = await items(page).first().elementHandle();
@@ -385,13 +385,13 @@ describeBehaviors(spec, {
     'axe-clean': async ({ page }) => {
         const cases: [string, Entry[]][] = [
             ...Object.values(PRESETS).map((html): [string, Entry[]] => [html, []]),
-            ['<pttrn-file-upload></pttrn-file-upload>', [FAILED, UPLOADING]],
-            ['<pttrn-file-upload></pttrn-file-upload>', [FAILED]],
+            ['<ptrn-file-upload></ptrn-file-upload>', [FAILED, UPLOADING]],
+            ['<ptrn-file-upload></ptrn-file-upload>', [FAILED]],
         ];
         for (const [html, files] of cases) {
             await mount(page, html);
             if (files.length) await setFiles(page, files);
-            const results = await new AxeBuilder({ page }).include('pttrn-file-upload').analyze();
+            const results = await new AxeBuilder({ page }).include('ptrn-file-upload').analyze();
             expect(results.violations).toEqual([]);
         }
     },

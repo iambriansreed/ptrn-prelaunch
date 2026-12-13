@@ -4,22 +4,22 @@ import { defineConfig, devices } from '@playwright/test';
  * Docs site tests.
  *
  * - `npm test` runs the regular suite (console errors and examples on every page, component behavior).
- * - `npm run test:a11y` (PTTRN_A11Y=1) runs the accessibility matrix instead: axe on every component's main example, in
- *   every theme, or only the theme named by PTTRN_THEME. CI runs one job per theme.
- * - `npm run test:visual` (PTTRN_VISUAL=1) runs the visual regression suite instead: a screenshot of every component's
+ * - `npm run test:a11y` (PTRN_A11Y=1) runs the accessibility matrix instead: axe on every component's main example, in
+ *   every theme, or only the theme named by PTRN_THEME. CI runs one job per theme.
+ * - `npm run test:visual` (PTRN_VISUAL=1) runs the visual regression suite instead: a screenshot of every component's
  *   main example in every theme against the baselines in `tests/visual/__screenshots__`. `npm run test:visual:update`
  *   rewrites the baselines (on Linux, the platform CI renders on).
  * - The site under test is `dist`, served by `vite preview`. Build it first (`npm run build:docs` at the root). Set
  *   TEST_URL to test an already running server instead (`npm run test:dev` targets the dev server).
- * - PTTRN_DOCS_PORT serves the site on another port (default 8055), so several checkouts can run the suite at once
- *   without one reusing another's server.
+ * - PTRN_DOCS_PORT serves the site on another port (default 8055), so several checkouts can run the suite at once without
+ *   one reusing another's server.
  * - PLAYWRIGHT_CHROMIUM_EXECUTABLE points the tests at a Chromium that is already on the machine, for environments that
  *   cannot download the browser Playwright pins. CI leaves it unset and installs the pinned browser.
  */
-const PORT = Number(process.env.PTTRN_DOCS_PORT) || 8055;
+const PORT = Number(process.env.PTRN_DOCS_PORT) || 8055;
 const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE;
-const a11y = !!process.env.PTTRN_A11Y;
-const visual = !!process.env.PTTRN_VISUAL;
+const a11y = !!process.env.PTRN_A11Y;
+const visual = !!process.env.PTRN_VISUAL;
 const baseURL = process.env.TEST_URL || `http://127.0.0.1:${PORT}`;
 
 export default defineConfig({

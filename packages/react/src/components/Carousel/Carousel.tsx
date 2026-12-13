@@ -103,7 +103,7 @@ export function Carousel({
         <div
             aria-label={label}
             aria-roledescription="carousel"
-            data-pttrn="carousel"
+            data-ptrn="carousel"
             role="region"
             style={cssWithVars({
                 ...style,

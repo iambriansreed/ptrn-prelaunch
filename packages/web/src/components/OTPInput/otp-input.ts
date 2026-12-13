@@ -18,12 +18,12 @@ const MAX_LENGTH = 10;
  * input digit 3". It is a form control: it submits `name` and the code with its form, `required` blocks submission
  * until every cell is filled, and a form reset goes back to the `value` attribute.
  *
- * @fires {CustomEvent<{ value: string }>} pttrn-change - When the last cell fills: `detail.value` is the whole code.
- *   Not before.
- * @fires {Event} change - With `pttrn-change`, so code that listens for the native event works too.
- * @element pttrn-otp-input
+ * @fires {CustomEvent<{ value: string }>} ptrn-change - When the last cell fills: `detail.value` is the whole code. Not
+ *   before.
+ * @fires {Event} change - With `ptrn-change`, so code that listens for the native event works too.
+ * @element ptrn-otp-input
  */
-export class PttrnOTPInput extends FieldControl {
+export class PtrnOTPInput extends FieldControl {
     static properties = {
         value: { type: String },
         length: { type: Number },
@@ -246,7 +246,7 @@ export class PttrnOTPInput extends FieldControl {
         const indexes = Array.from({ length }, (_, index) => index);
         const group = html`<div
             aria-label=${this._name}
-            data-pttrn="otp-input"
+            data-ptrn="otp-input"
             data-size=${this.size || 'medium'}
             role="group"
             ?data-disabled=${this._isDisabled}
@@ -281,10 +281,10 @@ export class PttrnOTPInput extends FieldControl {
     }
 }
 
-define('pttrn-otp-input', PttrnOTPInput);
+define('ptrn-otp-input', PtrnOTPInput);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-otp-input': PttrnOTPInput;
+        'ptrn-otp-input': PtrnOTPInput;
     }
 }

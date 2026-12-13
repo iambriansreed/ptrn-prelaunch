@@ -24,7 +24,7 @@ export function define(tag: string, element: CustomElementConstructor) {
     }
 
     class WithDefaults extends (base as unknown as typeof LitElement) {
-        private readonly _pttrnDefaults = new Map<string, [PropertyKey, unknown]>();
+        private readonly _ptrnDefaults = new Map<string, [PropertyKey, unknown]>();
 
         constructor() {
             super();
@@ -32,13 +32,13 @@ export function define(tag: string, element: CustomElementConstructor) {
             for (const [key, options] of base.elementProperties!) {
                 if (options.attribute === false || options.state || options.type === Boolean) continue;
                 const attribute = typeof options.attribute === 'string' ? options.attribute : String(key).toLowerCase();
-                this._pttrnDefaults.set(attribute, [key, (this as unknown as Record<PropertyKey, unknown>)[key]]);
+                this._ptrnDefaults.set(attribute, [key, (this as unknown as Record<PropertyKey, unknown>)[key]]);
             }
         }
 
         attributeChangedCallback(name: string, old: string | null, value: string | null) {
             super.attributeChangedCallback(name, old, value);
-            const initial = value === null ? this._pttrnDefaults.get(name) : undefined;
+            const initial = value === null ? this._ptrnDefaults.get(name) : undefined;
             if (initial) (this as unknown as Record<PropertyKey, unknown>)[initial[0]] = initial[1];
         }
     }

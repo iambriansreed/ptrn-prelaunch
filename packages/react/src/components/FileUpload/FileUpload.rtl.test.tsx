@@ -15,10 +15,10 @@ const Subject = (props: Partial<FileUploadProps>) => (
     <FileUpload onCancel={() => {}} onError={() => {}} onUpload={() => {}} {...props} />
 );
 
-const zone = () => document.querySelector('[data-pttrn="file-upload"]') as HTMLElement;
+const zone = () => document.querySelector('[data-ptrn="file-upload"]') as HTMLElement;
 const fileInput = () => zone().querySelector('input[type="file"]') as HTMLInputElement;
 const browse = () => screen.getByRole('button', { name: 'Browse' });
-const items = () => Array.from(document.querySelectorAll<HTMLElement>('[data-pttrn="file-upload-item"]'));
+const items = () => Array.from(document.querySelectorAll<HTMLElement>('[data-ptrn="file-upload-item"]'));
 
 const UPLOADING: FileEntry = { id: 'u1', fileName: 'photo.png', fileSize: 1.5, status: 'uploading', progress: 40 };
 const FAILED: FileEntry = {
@@ -210,7 +210,7 @@ describeBehaviors(spec, {
         expect(notes).toHaveTextContent('1 MB • error');
         expect(within(notes).getByRole('alert')).toHaveTextContent('Not allowed');
         expect(within(notes).queryByRole('progressbar')).not.toBeInTheDocument();
-        expect(document.querySelector('[data-file-entries]')).toHaveAttribute('data-pttrn-owner', 'file-upload');
+        expect(document.querySelector('[data-file-entries]')).toHaveAttribute('data-ptrn-owner', 'file-upload');
     },
     'zone-error': () => {
         // Fresh mounts rather than rerenders: a changed files prop sends the merge effect into an endless re-render.

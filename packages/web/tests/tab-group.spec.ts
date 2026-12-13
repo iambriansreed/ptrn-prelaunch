@@ -26,16 +26,16 @@ type Option = {
 };
 
 const group = (options: Option[], attributes = 'label="Sections" value="1"') =>
-    `<pttrn-tab-group ${attributes}>${options
+    `<ptrn-tab-group ${attributes}>${options
         .map(
             ({ value, label, disabled, badge, icon, iconSelected }) =>
-                `<pttrn-tab-group-item value="${value}" label="${label}"${disabled ? ' disabled' : ''}${
+                `<ptrn-tab-group-item value="${value}" label="${label}"${disabled ? ' disabled' : ''}${
                     badge ? ` badge="${badge}"` : ''
                 }>${icon ? slotted(icon, 'icon') : ''}${
                     iconSelected ? slotted(iconSelected, 'icon-selected') : ''
-                }</pttrn-tab-group-item>`,
+                }</ptrn-tab-group-item>`,
         )
-        .join('')}</pttrn-tab-group>`;
+        .join('')}</ptrn-tab-group>`;
 
 const OPTIONS: Option[] = [
     { value: '1', label: 'First' },
@@ -76,17 +76,17 @@ const PRESETS = {
 
 const tab = (page: Page, name: string) => page.getByRole('tab', { name, exact: true });
 
-/** Records `pttrn-change` values on the page. */
+/** Records `ptrn-change` values on the page. */
 const recordChanges = (page: Page) =>
     page.evaluate(() => {
         (window as unknown as { changes: string[] }).changes = [];
-        document.addEventListener('pttrn-change', (event) =>
+        document.addEventListener('ptrn-change', (event) =>
             (window as unknown as { changes: string[] }).changes.push((event as CustomEvent).detail.value),
         );
     });
 const changes = (page: Page) => page.evaluate(() => (window as unknown as { changes: string[] }).changes);
 
-test.describe('pttrn-tab-group', () => {
+test.describe('ptrn-tab-group', () => {
     test('underlines the selected tab, inside its padding', async ({ page }) => {
         await mount(page, group(OPTIONS));
         const box = await tab(page, 'First').boundingBox();
@@ -117,16 +117,16 @@ test.describe('pttrn-tab-group', () => {
 
     test('a large tab gets the small badge', async ({ page }) => {
         await mount(page, group(withBadges(OPTIONS), 'label="Sections" size="large"'));
-        const badge = page.locator('pttrn-tab-group-item').first().locator('[data-badge]');
+        const badge = page.locator('ptrn-tab-group-item').first().locator('[data-badge]');
         await expect(badge).toHaveCSS('height', '24px');
     });
 
-    test('updates value on click and fires pttrn-change once per change', async ({ page }) => {
+    test('updates value on click and fires ptrn-change once per change', async ({ page }) => {
         await mount(page, group(OPTIONS));
         await recordChanges(page);
         await tab(page, 'Third').click();
         await tab(page, 'Third').click();
-        await expect(page.locator('pttrn-tab-group')).toHaveAttribute('value', '3');
+        await expect(page.locator('ptrn-tab-group')).toHaveAttribute('value', '3');
         expect(await changes(page)).toEqual(['3']);
     });
 });
@@ -198,7 +198,7 @@ describeBehaviors(spec, {
     'axe-clean': async ({ page }) => {
         for (const html of Object.values(PRESETS)) {
             await mount(page, html);
-            const results = await new AxeBuilder({ page }).include('pttrn-tab-group').analyze();
+            const results = await new AxeBuilder({ page }).include('ptrn-tab-group').analyze();
             expect(results.violations).toEqual([]);
         }
     },

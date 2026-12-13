@@ -1,31 +1,31 @@
 import { PropertyDeclarations, html } from 'lit';
 import { define } from '../../utils/define';
-import { PttrnTabListBase } from '../SegmentedControl/tab-list';
+import { PtrnTabListBase } from '../SegmentedControl/tab-list';
 import './tab-group-item';
 import styles from './tab-group.scss';
 
 /**
  * Navigation tool that organizes content across different screens and views.
  *
- * A row of tabs, one selected at a time. Selecting one sets `value` and fires `pttrn-change`. Each
- * `pttrn-tab-group-item` is the tab itself, so give it `aria-controls` to point at the panel it shows. With fewer than
- * two items nothing renders.
+ * A row of tabs, one selected at a time. Selecting one sets `value` and fires `ptrn-change`. Each `ptrn-tab-group-item`
+ * is the tab itself, so give it `aria-controls` to point at the panel it shows. With fewer than two items nothing
+ * renders.
  *
  * How the React props carry over:
  *
- * - `options` becomes `pttrn-tab-group-item` child elements (`value`, `label`, `disabled`, `badge`; `icon` and
+ * - `options` becomes `ptrn-tab-group-item` child elements (`value`, `label`, `disabled`, `badge`; `icon` and
  *   `iconSelected` are the `icon` and `icon-selected` slots)
  * - `value` becomes the `value` attribute
- * - `onChange` becomes the `pttrn-change` event
+ * - `onChange` becomes the `ptrn-change` event
  * - `label` becomes the `label` attribute
  * - `size` becomes the `size` attribute
  * - `width` becomes the `width` attribute
  * - `showTrail` becomes the `show-trail` attribute
  *
- * @element pttrn-tab-group
- * @slot - `pttrn-tab-group-item` elements.
+ * @element ptrn-tab-group
+ * @slot - `ptrn-tab-group-item` elements.
  */
-export class PttrnTabGroup extends PttrnTabListBase {
+export class PtrnTabGroup extends PtrnTabListBase {
     static properties: PropertyDeclarations = {
         showTrail: { type: Boolean, attribute: 'show-trail', reflect: true },
     };
@@ -41,7 +41,7 @@ export class PttrnTabGroup extends PttrnTabListBase {
     }
 
     protected get itemTag() {
-        return 'pttrn-tab-group-item';
+        return 'ptrn-tab-group-item';
     }
 
     protected syncItems() {
@@ -57,10 +57,10 @@ export class PttrnTabGroup extends PttrnTabListBase {
     }
 }
 
-define('pttrn-tab-group', PttrnTabGroup);
+define('ptrn-tab-group', PtrnTabGroup);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-tab-group': PttrnTabGroup;
+        'ptrn-tab-group': PtrnTabGroup;
     }
 }

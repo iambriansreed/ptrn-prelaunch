@@ -11,7 +11,7 @@ export const FIELD_IDS = {
     error: 'error',
 } as const;
 
-/** The `detail` of `pttrn-change`. */
+/** The `detail` of `ptrn-change`. */
 export type FieldChangeDetail<Value = string> = { value: Value };
 
 type ValidityAnchor = HTMLInputElement | HTMLTextAreaElement;
@@ -174,11 +174,11 @@ export class FieldControl extends LitElement {
     }
 
     /**
-     * Fires `pttrn-change` (and `change`, for code that listens the native way) after a user-driven change. `extra`
-     * adds to the detail, as the item a SearchBar result was chosen from.
+     * Fires `ptrn-change` (and `change`, for code that listens the native way) after a user-driven change. `extra` adds
+     * to the detail, as the item a SearchBar result was chosen from.
      */
     protected _emitChange<Value>(value: Value, extra: Record<string, unknown> = {}) {
-        emit<FieldChangeDetail<Value>>(this, 'pttrn-change', { ...extra, value });
+        emit<FieldChangeDetail<Value>>(this, 'ptrn-change', { ...extra, value });
         this.dispatchEvent(new Event('change', { bubbles: true }));
     }
 

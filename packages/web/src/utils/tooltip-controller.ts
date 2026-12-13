@@ -15,13 +15,13 @@ export type TooltipControllerOptions = {
  * `src/styles/_tooltip.scss`. `text` is its content: the label, or a slot.
  */
 export const tooltipTemplate = (text: unknown) =>
-    html`<div data-pttrn="tooltip" part="tooltip" popover="manual">
+    html`<div data-ptrn="tooltip" part="tooltip" popover="manual">
         <span data-text>${text}</span><span aria-hidden="true" data-arrow></span>
     </div>`;
 
 /**
  * Shows a tooltip next to its trigger while the trigger is hovered or focused, as the React Tooltip does: `mouseover`
- * and `focusin` show it, `mouseleave` and `focusout` hide it. `pttrn-tooltip` uses it for a slotted trigger, and
+ * and `focusin` show it, `mouseleave` and `focusout` hide it. `ptrn-tooltip` uses it for a slotted trigger, and
  * elements that are their own trigger (an icon-only segment) attach it to themselves.
  */
 export class TooltipController implements ReactiveController {

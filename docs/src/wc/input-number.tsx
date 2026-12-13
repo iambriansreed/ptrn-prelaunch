@@ -13,7 +13,7 @@ import {
 import { WebComponentDemo } from 'src/wc/types';
 
 /** The element as a React component for the demo. A boolean attribute is '' for on and undefined for off. */
-const PttrnInputNumber = 'pttrn-input-number' as unknown as ComponentType<any>;
+const PtrnInputNumber = 'ptrn-input-number' as unknown as ComponentType<any>;
 
 const num = (value: unknown) => (typeof value === 'number' && !Number.isNaN(value) ? value : undefined);
 
@@ -28,28 +28,28 @@ const inputNumberAttributes = (props: Partial<InputNumberProps>): Attributes => 
 
 /** The React demo state (the props table) rendered as the element; a change updates the state as onChange does. */
 function InputNumberWc(props: Partial<InputNumberProps>) {
-    const ref = useElementEvent<CustomEvent<{ value: number | undefined }>>('pttrn-change', (event) =>
+    const ref = useElementEvent<CustomEvent<{ value: number | undefined }>>('ptrn-change', (event) =>
         props.onChange?.(event.detail.value),
     );
-    return <PttrnInputNumber {...defined(inputNumberAttributes(props))} ref={ref} />;
+    return <PtrnInputNumber {...defined(inputNumberAttributes(props))} ref={ref} />;
 }
 
 /** The markup a Web Component user writes for the current demo state. */
 const inputNumberToHtml = (props: Record<string, unknown>) =>
-    elementHtml('pttrn-input-number', inputNumberAttributes(props as Partial<InputNumberProps>));
+    elementHtml('ptrn-input-number', inputNumberAttributes(props as Partial<InputNumberProps>));
 
-const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/pttrn-web.min.js"></script>
+const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
 <form style="width: 320px">
-    <pttrn-input-number
+    <ptrn-input-number
         label="Example Input Number"
         helper-text="The input number allows you to increment or decrement a value."
         name="example-name"
-    ></pttrn-input-number>
+    ></ptrn-input-number>
 </form>`;
 
 export const inputNumberWc: WebComponentDemo = {
-    tag: 'pttrn-input-number',
+    tag: 'ptrn-input-number',
     usage: USAGE,
     usageDescription: USAGE_DESCRIPTION,
     Wrapper: InputNumberWc,

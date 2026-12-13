@@ -4,7 +4,7 @@
     display: contents;
 }
 
-[data-pttrn='modal'] {
+[data-ptrn='modal'] {
     // React sizes the modal to the dialog box with script, so the content scrolls inside it; the same cap as the box
     // does it here.
     max-height: calc(100vh - calc(var(--usa-spacing-15) + var(--usa-spacing-3) + var(--usa-spacing-05)));
@@ -56,6 +56,6 @@
     }
 }
 
-pttrn-dialog[contained] [data-pttrn='modal'] {
+ptrn-dialog[contained] [data-ptrn='modal'] {
     max-height: calc(100% - calc(var(--usa-spacing-15) + var(--usa-spacing-3) + var(--usa-spacing-05)));
 }

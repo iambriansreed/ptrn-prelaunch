@@ -5,19 +5,19 @@ import { mount } from './mount';
 import { describeBehaviors } from './spec';
 
 const subject = (attributes = '') =>
-    `<pttrn-checkbox-option label="Subscribe" name="news" value="yes" ${attributes}></pttrn-checkbox-option>`;
+    `<ptrn-checkbox-option label="Subscribe" name="news" value="yes" ${attributes}></ptrn-checkbox-option>`;
 
-/** Records the `detail.checked` of every `pttrn-change` that reaches the document. */
+/** Records the `detail.checked` of every `ptrn-change` that reaches the document. */
 async function changes(page: Page) {
     return page.evaluateHandle(() => {
         const seen: boolean[] = [];
-        document.addEventListener('pttrn-change', (event) => seen.push((event as CustomEvent).detail.checked));
+        document.addEventListener('ptrn-change', (event) => seen.push((event as CustomEvent).detail.checked));
         return seen;
     });
 }
 
-test.describe('pttrn-checkbox-option', () => {
-    test('takes part in a form like pttrn-checkbox', async ({ page }) => {
+test.describe('ptrn-checkbox-option', () => {
+    test('takes part in a form like ptrn-checkbox', async ({ page }) => {
         await mount(page, `<form>${subject()}</form>`);
         await page.getByText('Subscribe').click();
         const entries = await page
@@ -29,7 +29,7 @@ test.describe('pttrn-checkbox-option', () => {
     test('shows the focus ring on the row when the checkbox has keyboard focus', async ({ page }) => {
         await mount(page, subject());
         await page.keyboard.press('Tab');
-        await expect(page.locator('pttrn-checkbox-option label')).toHaveCSS('outline-style', 'solid');
+        await expect(page.locator('ptrn-checkbox-option label')).toHaveCSS('outline-style', 'solid');
     });
 });
 
@@ -54,16 +54,13 @@ describeBehaviors(spec, {
         await mount(page, subject('disabled'));
         const events = await changes(page);
         await expect(page.getByRole('checkbox')).toBeDisabled();
-        await expect(page.locator('pttrn-checkbox-option [data-pttrn="list-item"]')).toHaveAttribute(
-            'data-disabled',
-            '',
-        );
+        await expect(page.locator('ptrn-checkbox-option [data-ptrn="list-item"]')).toHaveAttribute('data-disabled', '');
         await page.getByText('Subscribe').click({ force: true });
         expect(await events.jsonValue()).toEqual([]);
     },
     'axe-clean': async ({ page }) => {
         await mount(page, subject('checked description="Weekly, no spam."'));
-        const results = await new AxeBuilder({ page }).include('pttrn-checkbox-option').analyze();
+        const results = await new AxeBuilder({ page }).include('ptrn-checkbox-option').analyze();
         expect(results.violations).toEqual([]);
     },
 });

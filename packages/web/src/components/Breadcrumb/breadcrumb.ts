@@ -7,7 +7,7 @@ import { autoUpdate, place } from '../../utils/floating';
 import { uniqueId } from '../../utils/id';
 import '../Tooltip/tooltip';
 import './breadcrumb-item';
-import type { PttrnBreadcrumbItem } from './breadcrumb-item';
+import type { PtrnBreadcrumbItem } from './breadcrumb-item';
 import styles from './breadcrumb.scss';
 
 type Crumb = { label: string; href: string };
@@ -26,15 +26,15 @@ const FOLD_AFTER = 5;
  *
  * How the React props carry over:
  *
- * - `items` becomes `pttrn-breadcrumb-item` child elements, each with `label` and `href`
+ * - `items` becomes `ptrn-breadcrumb-item` child elements, each with `label` and `href`
  * - `variant` becomes the `variant` attribute (`subtle`, `subtle-inverse`; the link color)
  * - `scrollLimit` becomes the `scroll-limit` attribute
  * - `id` becomes the `id` attribute on the element (the menu's id is internal)
  *
- * @element pttrn-breadcrumb
- * @slot - `pttrn-breadcrumb-item` elements, first page first.
+ * @element ptrn-breadcrumb
+ * @slot - `ptrn-breadcrumb-item` elements, first page first.
  */
-export class PttrnBreadcrumb extends LitElement {
+export class PtrnBreadcrumb extends LitElement {
     static properties = {
         variant: { type: String, reflect: true },
         scrollLimit: { type: Number, attribute: 'scroll-limit' },
@@ -54,7 +54,7 @@ export class PttrnBreadcrumb extends LitElement {
     /** The index of the focused page in the overflow menu. */
     declare _active: number;
 
-    private readonly _menuId = uniqueId('pttrn-breadcrumb-menu');
+    private readonly _menuId = uniqueId('ptrn-breadcrumb-menu');
     private _stopUpdates: (() => void) | null = null;
     private readonly _observer = new MutationObserver(() => this._readItems());
 
@@ -80,7 +80,7 @@ export class PttrnBreadcrumb extends LitElement {
     }
 
     private _readItems() {
-        this._items = [...this.querySelectorAll<PttrnBreadcrumbItem>(':scope > pttrn-breadcrumb-item')].map((item) => ({
+        this._items = [...this.querySelectorAll<PtrnBreadcrumbItem>(':scope > ptrn-breadcrumb-item')].map((item) => ({
             label: item.getAttribute('label') ?? '',
             href: item.getAttribute('href') ?? '',
         }));
@@ -190,7 +190,7 @@ export class PttrnBreadcrumb extends LitElement {
         const limit = Number(this.scrollLimit);
         const scrolls = limit > 0 && limit <= folded.length;
         return html`<li>
-            <pttrn-tooltip label=${`Show ${label}`} placement="top">
+            <ptrn-tooltip label=${`Show ${label}`} placement="top">
                 <button
                     aria-controls=${this._open ? this._menuId : nothing}
                     aria-expanded=${this._open}
@@ -206,7 +206,7 @@ export class PttrnBreadcrumb extends LitElement {
                     <span aria-hidden="true" data-button-icon>${unsafeSVG(moreHoriz)}</span>
                     <span aria-hidden="true" data-touch-target></span>
                 </button>
-            </pttrn-tooltip>
+            </ptrn-tooltip>
             ${
                 this._open
                     ? html`<div
@@ -247,7 +247,7 @@ export class PttrnBreadcrumb extends LitElement {
         const folded = this._folded;
 
         return html`
-            <nav aria-label="Breadcrumb" data-pttrn="breadcrumb">
+            <nav aria-label="Breadcrumb" data-ptrn="breadcrumb">
                 <ol>
                     <li>${this._link(first)}${chevron}</li>
                     ${
@@ -263,10 +263,10 @@ export class PttrnBreadcrumb extends LitElement {
     }
 }
 
-define('pttrn-breadcrumb', PttrnBreadcrumb);
+define('ptrn-breadcrumb', PtrnBreadcrumb);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-breadcrumb': PttrnBreadcrumb;
+        'ptrn-breadcrumb': PtrnBreadcrumb;
     }
 }

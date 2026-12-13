@@ -71,7 +71,7 @@ export function Breadcrumb({ id: propId, items = [], scrollLimit, variant }: Bre
     if (items.length < 2) return null;
 
     return (
-        <nav aria-label="Breadcrumb" data-pttrn="breadcrumb" id={id}>
+        <nav aria-label="Breadcrumb" data-ptrn="breadcrumb" id={id}>
             <ol>
                 <li>
                     <Link href={items[0].href} label={items[0].label} size="small" variant={variant} />

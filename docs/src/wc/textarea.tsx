@@ -13,7 +13,7 @@ import {
 import { WebComponentDemo } from 'src/wc/types';
 
 /** The element as a React component for the demo. A boolean attribute is '' for on and undefined for off. */
-const PttrnTextarea = 'pttrn-textarea' as unknown as ComponentType<any>;
+const PtrnTextarea = 'ptrn-textarea' as unknown as ComponentType<any>;
 
 const count = (value: unknown) => (typeof value === 'number' && !Number.isNaN(value) ? value : undefined);
 
@@ -29,24 +29,24 @@ const textareaAttributes = (props: Partial<TextareaProps>): Attributes => ({
 
 /** The React demo state (the props table) rendered as the element; typing updates the state as onChange does. */
 function TextareaWc(props: Partial<TextareaProps>) {
-    const ref = useElementEvent<CustomEvent<{ value: string }>>('pttrn-change', (event) =>
+    const ref = useElementEvent<CustomEvent<{ value: string }>>('ptrn-change', (event) =>
         props.onChange?.(event.detail.value),
     );
-    return <PttrnTextarea {...defined(textareaAttributes(props))} ref={ref} />;
+    return <PtrnTextarea {...defined(textareaAttributes(props))} ref={ref} />;
 }
 
 /** The markup a Web Component user writes for the current demo state. */
 const textareaToHtml = (props: Record<string, unknown>) =>
-    elementHtml('pttrn-textarea', textareaAttributes(props as Partial<TextareaProps>));
+    elementHtml('ptrn-textarea', textareaAttributes(props as Partial<TextareaProps>));
 
-const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/pttrn-web.min.js"></script>
+const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
 <form style="width: 320px">
-    <pttrn-textarea label="Textarea" helper-text="This is an example textarea field." name="example-name"></pttrn-textarea>
+    <ptrn-textarea label="Textarea" helper-text="This is an example textarea field." name="example-name"></ptrn-textarea>
 </form>`;
 
 export const textareaWc: WebComponentDemo = {
-    tag: 'pttrn-textarea',
+    tag: 'ptrn-textarea',
     usage: USAGE,
     usageDescription: USAGE_DESCRIPTION,
     Wrapper: TextareaWc,

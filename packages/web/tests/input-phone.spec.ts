@@ -6,12 +6,12 @@ import { describeBehaviors } from './spec';
 
 /** A phone field in the UK, `name="phone"`, plus `attributes`, in a 320px column. */
 const phone = (attributes = '') =>
-    `<div style="width: 320px"><pttrn-input-phone country-code="GB" name="phone" ${attributes}></pttrn-input-phone></div>`;
+    `<div style="width: 320px"><ptrn-input-phone country-code="GB" name="phone" ${attributes}></ptrn-input-phone></div>`;
 
 /** Mirrors `packages/react/src/components/InputPhone/InputPhoneExample.tsx` and its usage example. */
 const PRESETS = {
     Default: phone('aria-label="input phone aria-label"'),
-    Field: `<div style="width: 320px"><pttrn-input-phone label="Example Input Phone" helper-text="The phone input allows you to enter a phone number with country code." country-code="US" name="example-name" value="(937) 555-1060"></pttrn-input-phone></div>`,
+    Field: `<div style="width: 320px"><ptrn-input-phone label="Example Input Phone" helper-text="The phone input allows you to enter a phone number with country code." country-code="US" name="example-name" value="(937) 555-1060"></ptrn-input-phone></div>`,
     Small: phone('size="small" value="07700 900123"'),
     Disabled: phone('disabled value="07700 900123"'),
 };
@@ -19,27 +19,27 @@ const PRESETS = {
 const input = (page: Page) => page.getByRole('textbox');
 const button = (page: Page) => page.getByRole('combobox');
 const listbox = (page: Page) => page.getByRole('listbox', { name: 'Select country code' });
-const options = (page: Page) => page.locator('pttrn-input-phone [role="option"]');
+const options = (page: Page) => page.locator('ptrn-input-phone [role="option"]');
 const optionFor = (page: Page, country: string) =>
     options(page).filter({ has: page.locator('[data-text]', { hasText: new RegExp(`^${country}$`) }) });
-const container = (page: Page) => page.locator('pttrn-input-phone [data-pttrn="input"]');
+const container = (page: Page) => page.locator('ptrn-input-phone [data-ptrn="input"]');
 const active = (page: Page) =>
-    page.locator('pttrn-input-phone').evaluate((host) => {
+    page.locator('ptrn-input-phone').evaluate((host) => {
         const id = host.shadowRoot!.querySelector('[role="combobox"]')!.getAttribute('aria-activedescendant');
         return id ? host.shadowRoot!.getElementById(id)?.querySelector('[data-text]')?.textContent : null;
     });
 
-/** Collects the `detail` of every `pttrn-change`. */
+/** Collects the `detail` of every `ptrn-change`. */
 async function recordChanges(page: Page) {
     await page.evaluate(() => {
         const seen: unknown[] = [];
         (window as unknown as { seen: unknown[] }).seen = seen;
-        document.addEventListener('pttrn-change', (event) => seen.push((event as CustomEvent).detail));
+        document.addEventListener('ptrn-change', (event) => seen.push((event as CustomEvent).detail));
     });
     return () => page.evaluate(() => (window as unknown as { seen: { value: string; countryCode: string }[] }).seen);
 }
 
-test.describe('pttrn-input-phone', () => {
+test.describe('ptrn-input-phone', () => {
     test('submits the number and the country with a form, and resets both', async ({ page }) => {
         await mount(page, `<form>${phone('value="07700 900123"')}<button type="reset">Reset</button></form>`);
         const entries = () => page.evaluate(() => [...new FormData(document.querySelector('form')!).entries()]);
@@ -66,7 +66,7 @@ test.describe('pttrn-input-phone', () => {
     });
 
     test('without a country it guesses from the locale, and US by default', async ({ page }) => {
-        await mount(page, '<pttrn-input-phone name="phone"></pttrn-input-phone>');
+        await mount(page, '<ptrn-input-phone name="phone"></ptrn-input-phone>');
         const expected = await page.evaluate(() => Intl.DateTimeFormat().resolvedOptions().locale.split('-')[1]);
         await expect(button(page)).toHaveText(expected === 'GB' ? '+44' : '+1');
     });
@@ -89,8 +89,8 @@ describeBehaviors(spec, {
         await expect(input(page)).toHaveAttribute('autocomplete', 'off');
         expect(
             await page
-                .locator('pttrn-input-phone')
-                .evaluate((host) => !!host.shadowRoot!.querySelector('[data-pttrn="input-phone"] input')),
+                .locator('ptrn-input-phone')
+                .evaluate((host) => !!host.shadowRoot!.querySelector('[data-ptrn="input-phone"] input')),
         ).toBe(true);
     },
     'country-button': async ({ page }) => {
@@ -101,7 +101,7 @@ describeBehaviors(spec, {
         await expect(button(page)).not.toHaveAttribute('aria-controls');
         await expect(button(page)).toHaveText('+44');
         await expect(button(page).getByText('+44')).toHaveAttribute('aria-hidden', 'true');
-        await expect(page.locator('pttrn-input-phone [role="listbox"]')).toHaveCount(0);
+        await expect(page.locator('ptrn-input-phone [role="listbox"]')).toHaveCount(0);
 
         await mount(page, phone().replace('country-code="GB"', 'country-code="FR"'));
         await expect(button(page)).toHaveText('+33');
@@ -118,7 +118,7 @@ describeBehaviors(spec, {
         expect(await options(page).count()).toBeGreaterThan(200);
         expect(await active(page)).toBe('Andorra');
         await expect(options(page).first()).toHaveAttribute('data-active', '');
-        await expect(page.locator('pttrn-input-phone [role="option"][aria-selected="true"] [data-text]')).toHaveText([
+        await expect(page.locator('ptrn-input-phone [role="option"][aria-selected="true"] [data-text]')).toHaveText([
             'United Kingdom',
         ]);
         await expect(optionFor(page, 'United Kingdom')).toContainText('(+44)');
@@ -129,9 +129,9 @@ describeBehaviors(spec, {
         await button(page).click();
         await optionFor(page, 'France').click();
         await expect(button(page)).toHaveAttribute('aria-expanded', 'false');
-        await expect(page.locator('pttrn-input-phone [role="listbox"]')).toHaveCount(0);
+        await expect(page.locator('ptrn-input-phone [role="listbox"]')).toHaveCount(0);
         await expect(button(page)).toHaveText('+33');
-        const live = page.locator('pttrn-input-phone [aria-live]');
+        const live = page.locator('ptrn-input-phone [aria-live]');
         await expect(live).toHaveText('Selected country code France');
         await expect(live).toHaveAttribute('aria-live', 'polite');
         await expect(input(page)).toBeFocused();
@@ -210,7 +210,7 @@ describeBehaviors(spec, {
         await expect(input(page)).toHaveAttribute('inputmode', 'tel');
         expect(
             await page
-                .locator('pttrn-input-phone')
+                .locator('ptrn-input-phone')
                 .evaluate((host) => [...host.shadowRoot!.querySelectorAll('[inputmode]')].map((el) => el.tagName)),
         ).toEqual(['INPUT']);
     },
@@ -296,19 +296,19 @@ describeBehaviors(spec, {
     },
     'render-flag': async ({ page }) => {
         await mount(page, phone());
-        await expect(page.locator('pttrn-input-phone [data-flag]')).toHaveCount(0);
+        await expect(page.locator('ptrn-input-phone [data-flag]')).toHaveCount(0);
         await button(page).click();
-        await expect(page.locator('pttrn-input-phone [data-flag]')).toHaveCount(0);
+        await expect(page.locator('ptrn-input-phone [data-flag]')).toHaveCount(0);
 
         await mount(page, phone());
-        await page.locator('pttrn-input-phone').evaluate((host) => {
+        await page.locator('ptrn-input-phone').evaluate((host) => {
             (host as HTMLElement & { renderFlag: (code: string) => Node }).renderFlag = (code) => {
                 const flag = document.createElement('i');
                 flag.dataset.testFlag = code;
                 return flag;
             };
         });
-        const flag = page.locator('pttrn-input-phone [role="combobox"] [data-test-flag="GB"]');
+        const flag = page.locator('ptrn-input-phone [role="combobox"] [data-test-flag="GB"]');
         await expect(flag).toHaveCount(1);
         expect(await flag.evaluate((el) => el.parentElement!.getAttribute('aria-hidden'))).toBe('true');
         await button(page).click();
@@ -319,13 +319,13 @@ describeBehaviors(spec, {
     'axe-clean': async ({ page }) => {
         for (const html of Object.values(PRESETS)) {
             await mount(page, html);
-            const results = await new AxeBuilder({ page }).include('pttrn-input-phone').analyze();
+            const results = await new AxeBuilder({ page }).include('ptrn-input-phone').analyze();
             expect(results.violations).toEqual([]);
         }
         await mount(page, phone());
         await button(page).click();
         await expect(listbox(page)).toBeVisible();
-        const results = await new AxeBuilder({ page }).include('pttrn-input-phone').analyze();
+        const results = await new AxeBuilder({ page }).include('ptrn-input-phone').analyze();
         expect(results.violations).toEqual([]);
     },
 });

@@ -14,9 +14,9 @@ import styles from './progress-bar.scss';
  * A native progress element, named by the label, carries the value for assistive technology (role progressbar, 0 to
  * 100, busy until complete); the bar drawn under it is hidden from assistive technology.
  *
- * @element pttrn-progress-bar
+ * @element ptrn-progress-bar
  */
-export class PttrnProgressBar extends LitElement {
+export class PtrnProgressBar extends LitElement {
     static properties = {
         completion: { type: Number },
         size: { type: String },
@@ -41,7 +41,7 @@ export class PttrnProgressBar extends LitElement {
     /** Renders nothing once the bar is complete. A narrow use case: see the guidelines. */
     declare successHidden: boolean;
 
-    private readonly _id = uniqueId('pttrn-progress-bar');
+    private readonly _id = uniqueId('ptrn-progress-bar');
 
     constructor() {
         super();
@@ -59,7 +59,7 @@ export class PttrnProgressBar extends LitElement {
 
         return html`<div
             data-align=${this.align}
-            data-pttrn="progress-bar"
+            data-ptrn="progress-bar"
             data-size=${this.size}
             data-success=${this.successColor && completion === 100 ? 'color' : nothing}
         >
@@ -81,10 +81,10 @@ export class PttrnProgressBar extends LitElement {
     }
 }
 
-define('pttrn-progress-bar', PttrnProgressBar);
+define('ptrn-progress-bar', PtrnProgressBar);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-progress-bar': PttrnProgressBar;
+        'ptrn-progress-bar': PtrnProgressBar;
     }
 }

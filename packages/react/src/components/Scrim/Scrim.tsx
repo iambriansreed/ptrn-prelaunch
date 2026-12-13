@@ -34,8 +34,8 @@ export function Scrim({ visible = true, owner, contained, ...props }: ScrimProps
             aria-hidden="true"
             data-contained={contained || undefined}
             data-hidden={!visible || undefined}
-            data-pttrn="scrim"
-            data-pttrn-owner={owner || undefined}
+            data-ptrn="scrim"
+            data-ptrn-owner={owner || undefined}
         />
     );
 }

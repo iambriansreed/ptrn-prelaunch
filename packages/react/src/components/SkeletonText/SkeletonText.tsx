@@ -51,7 +51,7 @@ export function SkeletonText({ lines = 3, variant = 'body-base', children = null
         <div
             aria-busy="true"
             aria-label="Loading"
-            data-pttrn="skeleton-text"
+            data-ptrn="skeleton-text"
             role="status"
             style={cssWithVars({
                 '--text-height': TXT_STYLES[variant].size,

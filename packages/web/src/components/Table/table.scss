@@ -20,7 +20,7 @@
  * column tinted. Colors come from the USWDS Design Kit's table tokens, so every theme restyles it. The same rules as the
  * React table (packages/react/src/components/Table/table.scss).
  */
-[data-pttrn='table'] {
+[data-ptrn='table'] {
     /*! --template-columns: is set via inline style */
 
     --white-background: var(--component-table-background-color);

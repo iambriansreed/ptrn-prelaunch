@@ -12,25 +12,25 @@ const ICON = '<svg slot="leading" viewBox="0 0 16 16" aria-hidden="true"><circle
 
 /** Mirrors the demo in `packages/react/src/components/Menu/MenuExample.tsx`, with plain HTML for the avatar and switch. */
 const PRESETS = {
-    Default: `<pttrn-menu style="padding: var(--usa-spacing-1)">
-        <pttrn-list-item label="Michael Scott" sub-text="michael.scott@email.com"></pttrn-list-item>
-        <pttrn-divider inset="2"></pttrn-divider>
-        <pttrn-list-item href="#/my-profile" label="My profile">${ICON}</pttrn-list-item>
-        <pttrn-list-item href="#/settings" label="Settings">${ICON}</pttrn-list-item>
-        <pttrn-divider inset="2" hide-padding></pttrn-divider>
-        <pttrn-list-item href="#/help-center" label="Help center">${ICON}</pttrn-list-item>
-        <pttrn-list-item label="Log out" role="button" clickable>${ICON}</pttrn-list-item>
-    </pttrn-menu>`,
-    'Role menu': `<pttrn-menu label="Account" role="menu">
-        <pttrn-list-item label="Profile" role="menuitem" clickable></pttrn-list-item>
-        <pttrn-list-item label="Settings" role="menuitem" clickable></pttrn-list-item>
-    </pttrn-menu>`,
+    Default: `<ptrn-menu style="padding: var(--usa-spacing-1)">
+        <ptrn-list-item label="Michael Scott" sub-text="michael.scott@email.com"></ptrn-list-item>
+        <ptrn-divider inset="2"></ptrn-divider>
+        <ptrn-list-item href="#/my-profile" label="My profile">${ICON}</ptrn-list-item>
+        <ptrn-list-item href="#/settings" label="Settings">${ICON}</ptrn-list-item>
+        <ptrn-divider inset="2" hide-padding></ptrn-divider>
+        <ptrn-list-item href="#/help-center" label="Help center">${ICON}</ptrn-list-item>
+        <ptrn-list-item label="Log out" role="button" clickable>${ICON}</ptrn-list-item>
+    </ptrn-menu>`,
+    'Role menu': `<ptrn-menu label="Account" role="menu">
+        <ptrn-list-item label="Profile" role="menuitem" clickable></ptrn-list-item>
+        <ptrn-list-item label="Settings" role="menuitem" clickable></ptrn-list-item>
+    </ptrn-menu>`,
 };
 
-test.describe('pttrn-menu', () => {
+test.describe('ptrn-menu', () => {
     test('is the 332px panel React draws, with its list items filling it', async ({ page }) => {
         await mount(page, PRESETS['Role menu']);
-        const menu = page.locator('pttrn-menu');
+        const menu = page.locator('ptrn-menu');
         expect((await menu.boundingBox())!.width).toBe(332);
         await expect(menu).toHaveCSS('border-top-width', '1px');
         const item = await page.getByRole('menuitem').first().boundingBox();
@@ -38,8 +38,8 @@ test.describe('pttrn-menu', () => {
     });
 
     test('clearing label and width removes what the element set', async ({ page }) => {
-        await mount(page, '<pttrn-menu label="Account" width="200px">Content</pttrn-menu>');
-        const menu = page.locator('pttrn-menu');
+        await mount(page, '<ptrn-menu label="Account" width="200px">Content</ptrn-menu>');
+        const menu = page.locator('ptrn-menu');
         await menu.evaluate((el) => {
             el.removeAttribute('label');
             el.removeAttribute('width');
@@ -53,10 +53,10 @@ describeBehaviors(spec, {
     'renders-children': async ({ page }) => {
         await mount(
             page,
-            '<pttrn-menu><pttrn-list-item label="First"></pttrn-list-item><pttrn-list-item label="Second"></pttrn-list-item></pttrn-menu>',
+            '<ptrn-menu><ptrn-list-item label="First"></ptrn-list-item><ptrn-list-item label="Second"></ptrn-list-item></ptrn-menu>',
         );
         const [menu, first, second] = await Promise.all([
-            page.locator('pttrn-menu').boundingBox(),
+            page.locator('ptrn-menu').boundingBox(),
             page.getByText('First').boundingBox(),
             page.getByText('Second').boundingBox(),
         ]);
@@ -69,25 +69,25 @@ describeBehaviors(spec, {
         await mount(page, PRESETS['Role menu']);
         const menu = page.getByRole('menu', { name: 'Account' });
         await expect(menu).toBeVisible();
-        expect(await menu.evaluate((el) => el.localName)).toBe('pttrn-menu');
+        expect(await menu.evaluate((el) => el.localName)).toBe('ptrn-menu');
     },
     'as-element': async ({ page }) => {
         // `as` has no counterpart: the element takes the role the other tag would have.
         await mount(
             page,
-            '<pttrn-menu label="Site" role="navigation"><pttrn-list-item href="#home" label="Home"></pttrn-list-item></pttrn-menu>',
+            '<ptrn-menu label="Site" role="navigation"><ptrn-list-item href="#home" label="Home"></ptrn-list-item></ptrn-menu>',
         );
         await expect(page.getByRole('navigation', { name: 'Site' })).toBeVisible();
         await expect(page.getByRole('link', { name: 'Home' })).toBeVisible();
     },
     width: async ({ page }) => {
-        await mount(page, '<pttrn-menu width="240px">Content</pttrn-menu>');
-        expect((await page.locator('pttrn-menu').boundingBox())!.width).toBe(240);
+        await mount(page, '<ptrn-menu width="240px">Content</ptrn-menu>');
+        expect((await page.locator('ptrn-menu').boundingBox())!.width).toBe(240);
     },
     'axe-clean': async ({ page }) => {
         for (const html of Object.values(PRESETS)) {
             await mount(page, html);
-            const results = await new AxeBuilder({ page }).include('pttrn-menu').analyze();
+            const results = await new AxeBuilder({ page }).include('ptrn-menu').analyze();
             expect(results.violations).toEqual([]);
         }
     },

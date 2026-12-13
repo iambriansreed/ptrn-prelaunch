@@ -34,12 +34,12 @@ import styles from './list-item.scss';
  * - `as="label"` has no counterpart: a label in the shadow root cannot reach a slotted control, which handles its own
  *   clicks.
  *
- * @element pttrn-list-item
+ * @element ptrn-list-item
  * @slot leading - An icon, image or avatar before the label.
  * @slot trailing - An icon or control after the label.
  * @csspart item - The row: a link, a button or a plain element.
  */
-export class PttrnListItem extends LitElement {
+export class PtrnListItem extends LitElement {
     static properties = {
         label: { type: String },
         subText: { type: String, attribute: 'sub-text' },
@@ -87,7 +87,7 @@ export class PttrnListItem extends LitElement {
     private _ownTabIndex = false;
     private readonly _observer = new MutationObserver(() => this._readHostAttributes());
     private readonly _tooltip = new TooltipController(this, {
-        popover: () => this.renderRoot.querySelector<HTMLElement>('[data-pttrn="tooltip"]'),
+        popover: () => this.renderRoot.querySelector<HTMLElement>('[data-ptrn="tooltip"]'),
     });
 
     constructor() {
@@ -207,7 +207,7 @@ export class PttrnListItem extends LitElement {
         if (this.href && !this._hostRole) {
             return html`<a
                 aria-label=${ifDefined(ariaLabel)}
-                data-pttrn="list-item"
+                data-ptrn="list-item"
                 data-width=${ifDefined(width)}
                 href=${this.href}
                 part="item"
@@ -224,7 +224,7 @@ export class PttrnListItem extends LitElement {
         if (this.clickable && !this._hostRole) {
             return html`<button
                 aria-label=${ifDefined(ariaLabel)}
-                data-pttrn="list-item"
+                data-ptrn="list-item"
                 data-width=${ifDefined(width)}
                 part="item"
                 tabindex=${actionable ? 0 : -1}
@@ -240,7 +240,7 @@ export class PttrnListItem extends LitElement {
         }
 
         return html`<div
-            data-pttrn="list-item"
+            data-ptrn="list-item"
             data-width=${ifDefined(width)}
             part="item"
             tabindex=${ifDefined(this._hostRole ? undefined : -1)}
@@ -254,10 +254,10 @@ export class PttrnListItem extends LitElement {
     }
 }
 
-define('pttrn-list-item', PttrnListItem);
+define('ptrn-list-item', PtrnListItem);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-list-item': PttrnListItem;
+        'ptrn-list-item': PtrnListItem;
     }
 }

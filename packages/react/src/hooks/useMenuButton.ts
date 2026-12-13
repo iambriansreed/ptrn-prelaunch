@@ -31,9 +31,9 @@ export type UseMenuButtonProps<Item extends MenuButtonHookItem> = {
 };
 
 /**
- * The behavior of a menu button (the WAI-ARIA menu button pattern), for a trigger that is not a pttrn Button.
- * MenuButton uses it, and so does a component whose trigger has its own look, like AvatarGroup's "+3" overflow. Use
- * MenuButton when a Button will do.
+ * The behavior of a menu button (the WAI-ARIA menu button pattern), for a trigger that is not a ptrn Button. MenuButton
+ * uses it, and so does a component whose trigger has its own look, like AvatarGroup's "+3" overflow. Use MenuButton
+ * when a Button will do.
  *
  * Spread `triggerProps` on the button and give it `setReference` as its ref. Render the menu only while `open`, with
  * `menuProps` on it and `itemProps(item)` on each item.

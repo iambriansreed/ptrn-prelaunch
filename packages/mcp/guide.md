@@ -1,4 +1,4 @@
-# Building UI with pttrn
+# Building UI with ptrn
 
 Follow this when generating UI. Look components up with `search_components` and `get_component` instead of guessing, and run `validate_code` on the result.
 
@@ -15,7 +15,7 @@ Follow this when generating UI. Look components up with `search_components` and 
 
 ## Use components, not raw HTML
 
-- Reach for a pttrn component before writing an element: `Button` not `<button>`, `Input` or `InputField` not `<input>`, `Txt` for text, `Link` not `<a>`, `Divider` not `<hr>`, `Table` not `<table>`.
+- Reach for a ptrn component before writing an element: `Button` not `<button>`, `Input` or `InputField` not `<input>`, `Txt` for text, `Link` not `<a>`, `Divider` not `<hr>`, `Table` not `<table>`.
 - Prefer the `*Field` variant (`InputField`, `SelectField`) when a control needs a label, description or error message.
 - Lay out with `Flex` and `Grid` rather than hand-written flexbox or grid CSS.
 - Only pass props the component documents. Union props (`variant`, `size`) accept only their listed values.

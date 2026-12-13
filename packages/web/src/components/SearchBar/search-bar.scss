@@ -11,7 +11,7 @@
 }
 
 // The rules of the React search-bar.scss.
-[data-pttrn='search-bar'] {
+[data-ptrn='search-bar'] {
     display: flex;
     width: 100%;
     min-width: 100px;
@@ -21,7 +21,7 @@
     }
 
     // The results list is anchored to the Input box.
-    [data-pttrn='input'] {
-        anchor-name: --pttrn-field;
+    [data-ptrn='input'] {
+        anchor-name: --ptrn-field;
     }
 }

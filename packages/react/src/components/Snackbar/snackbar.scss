@@ -1,4 +1,4 @@
-[data-pttrn='snackbar'] {
+[data-ptrn='snackbar'] {
     position: fixed;
     z-index: var(--z-index-dialog);
     display: flex;
@@ -46,7 +46,7 @@
             height: var(--usa-spacing-205);
         }
 
-        [data-pttrn='button'][data-variant='tertiary'] {
+        [data-ptrn='button'][data-variant='tertiary'] {
             flex: 0 0 auto; /* prevent button from shrinking */
             color: inherit;
         }

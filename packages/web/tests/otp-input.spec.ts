@@ -5,7 +5,7 @@ import { mount } from './mount';
 import { describeBehaviors } from './spec';
 
 /** An OTP input named "code", plus `attributes`. */
-const otp = (attributes = '') => `<pttrn-otp-input name="code" ${attributes}></pttrn-otp-input>`;
+const otp = (attributes = '') => `<ptrn-otp-input name="code" ${attributes}></ptrn-otp-input>`;
 
 /** Mirrors the presets in `packages/react/src/components/OTPInput/OTPInputExample.tsx`, and the field case. */
 const PRESETS = {
@@ -17,19 +17,19 @@ const PRESETS = {
     Error: `<div style="width: 320px">${otp('label="Verification code" error-message="That code is wrong."')}</div>`,
 };
 
-const cells = (page: Page) => page.locator('pttrn-otp-input [data-digit]');
+const cells = (page: Page) => page.locator('ptrn-otp-input [data-digit]');
 const cell = (page: Page, position: number) => page.getByRole('textbox', { name: `OTP input digit ${position}` });
 const cellAt = (page: Page, position: number) => cells(page).nth(position - 1);
 const values = (page: Page) =>
     cells(page).evaluateAll((inputs) => inputs.map((input) => (input as HTMLInputElement).value));
-const group = (page: Page) => page.locator('pttrn-otp-input [data-pttrn="otp-input"]');
+const group = (page: Page) => page.locator('ptrn-otp-input [data-ptrn="otp-input"]');
 
-/** Collects `detail.value` of every `pttrn-change`. */
+/** Collects `detail.value` of every `ptrn-change`. */
 async function recordChanges(page: Page) {
     await page.evaluate(() => {
         const seen: string[] = [];
         (window as unknown as { seen: string[] }).seen = seen;
-        document.addEventListener('pttrn-change', (event) => seen.push((event as CustomEvent).detail.value));
+        document.addEventListener('ptrn-change', (event) => seen.push((event as CustomEvent).detail.value));
     });
     return () => page.evaluate(() => (window as unknown as { seen: string[] }).seen);
 }
@@ -44,7 +44,7 @@ const paste = (page: Page, text: string) =>
         target!.dispatchEvent(new ClipboardEvent('paste', { clipboardData, bubbles: true, cancelable: true }));
     }, text);
 
-test.describe('pttrn-otp-input', () => {
+test.describe('ptrn-otp-input', () => {
     test('submits the code with a form; required blocks it until every cell is filled; reset restores', async ({
         page,
     }) => {
@@ -58,7 +58,7 @@ test.describe('pttrn-otp-input', () => {
         await page.keyboard.type('34');
         expect(await entries()).toEqual([['code', '1234']]);
         expect(await valid()).toBe(true);
-        await expect(page.locator('pttrn-otp-input')).toHaveJSProperty('value', '1234');
+        await expect(page.locator('ptrn-otp-input')).toHaveJSProperty('value', '1234');
 
         await page.getByRole('button', { name: 'Reset' }).click();
         expect(await values(page)).toEqual(['1', '2', '', '']);
@@ -130,7 +130,7 @@ describeBehaviors(spec, {
         await expect(cell(page, 1)).toHaveValue('7');
         await expect(cell(page, 2)).toBeFocused();
 
-        await page.locator('pttrn-otp-input').evaluate((el) => el.setAttribute('alphanumeric', ''));
+        await page.locator('ptrn-otp-input').evaluate((el) => el.setAttribute('alphanumeric', ''));
         await expect(cell(page, 2)).toHaveAttribute('inputmode', 'text');
         await page.keyboard.type('b');
         await expect(cell(page, 2)).toHaveValue('b');
@@ -159,7 +159,7 @@ describeBehaviors(spec, {
         expect(await values(page)).toEqual(['1', '2', '']);
         expect(await log()).toEqual([]);
 
-        await page.locator('pttrn-otp-input').evaluate((el) => el.setAttribute('alphanumeric', ''));
+        await page.locator('ptrn-otp-input').evaluate((el) => el.setAttribute('alphanumeric', ''));
         await page.keyboard.press('Shift+KeyZ');
         expect(await values(page)).toEqual(['1', '2', 'Z']);
         expect(await log()).toEqual(['12Z']);
@@ -236,7 +236,7 @@ describeBehaviors(spec, {
         for (let position = 1; position <= 4; position++) {
             await expect(cellAt(page, position)).toHaveAttribute('type', 'password');
         }
-        const dots = page.locator('pttrn-otp-input [data-dot]');
+        const dots = page.locator('ptrn-otp-input [data-dot]');
         await expect(dots).toHaveCount(4);
         expect(await dots.evaluateAll((all) => all.map((dot) => !!dot.querySelector('svg')))).toEqual([
             true,
@@ -265,7 +265,7 @@ describeBehaviors(spec, {
     'axe-clean': async ({ page }) => {
         for (const html of Object.values(PRESETS)) {
             await mount(page, html);
-            const results = await new AxeBuilder({ page }).include('pttrn-otp-input').analyze();
+            const results = await new AxeBuilder({ page }).include('ptrn-otp-input').analyze();
             expect(results.violations).toEqual([]);
         }
     },

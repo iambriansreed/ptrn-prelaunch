@@ -54,7 +54,7 @@ export function FileUploadItem({
     const subText = [fileSizeFormat(fileSize), status].filter(Boolean).join(' • ');
 
     return (
-        <div data-pttrn="file-upload-item">
+        <div data-ptrn="file-upload-item">
             <div data-row>
                 <div data-icon>
                     <SvgDraft aria-hidden />

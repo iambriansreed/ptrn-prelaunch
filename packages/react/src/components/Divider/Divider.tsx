@@ -69,7 +69,7 @@ export function Divider({
             aria-orientation={orientation}
             data-hide-padding={!padding || undefined}
             data-orientation={orientation}
-            data-pttrn="divider"
+            data-ptrn="divider"
             data-thickness={thickness}
             role="separator"
             style={cssWithVars({

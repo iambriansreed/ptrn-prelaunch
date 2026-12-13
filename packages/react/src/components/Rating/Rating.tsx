@@ -62,7 +62,7 @@ export function Rating({ size = 'medium', value: valueProp, onChange: onChangePr
         return (
             <div
                 aria-label={value ? `${value} out of ${MAX_STARS} stars` : 'Rating'}
-                data-pttrn="rating"
+                data-ptrn="rating"
                 data-size={size}
                 role="img"
             >
@@ -87,7 +87,7 @@ export function Rating({ size = 'medium', value: valueProp, onChange: onChangePr
     return (
         <div
             aria-label={value ? `${value} out of ${MAX_STARS} stars` : 'Select a star rating'}
-            data-pttrn="rating"
+            data-ptrn="rating"
             data-size={size}
             ref={group}
             role="radiogroup"

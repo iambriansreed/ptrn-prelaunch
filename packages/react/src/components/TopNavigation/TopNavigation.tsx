@@ -12,5 +12,5 @@ export type TopNavigationProps = {
  * @phase Backlog
  */
 export function TopNavigation({ children }: TopNavigationProps) {
-    return <div data-pttrn="top-navigation">{children}</div>;
+    return <div data-ptrn="top-navigation">{children}</div>;
 }

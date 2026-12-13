@@ -5,7 +5,7 @@ import { mount } from './mount';
 import { describeBehaviors } from './spec';
 
 const pagination = (numPages: number, value = 1, extra = '') =>
-    `<pttrn-pagination num-pages="${numPages}" value="${value}" ${extra}></pttrn-pagination>`;
+    `<ptrn-pagination num-pages="${numPages}" value="${value}" ${extra}></ptrn-pagination>`;
 
 /** The React component has no example presets; these are the two layouts its suite checks with axe. */
 const PRESETS = {
@@ -15,17 +15,17 @@ const PRESETS = {
 
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
 
-/** Records `pttrn-change` values on the page. */
+/** Records `ptrn-change` values on the page. */
 const recordChanges = (page: Page) =>
     page.evaluate(() => {
         (window as unknown as { changes: number[] }).changes = [];
-        document.addEventListener('pttrn-change', (event) =>
+        document.addEventListener('ptrn-change', (event) =>
             (window as unknown as { changes: number[] }).changes.push((event as CustomEvent).detail.value),
         );
     });
 const changes = (page: Page) => page.evaluate(() => (window as unknown as { changes: number[] }).changes);
 
-test.describe('pttrn-pagination', () => {
+test.describe('ptrn-pagination', () => {
     test('the current page button is primary and 32px square', async ({ page }) => {
         await mount(page, pagination(4, 2));
         const current = button(page, 'Page 2');
@@ -47,9 +47,9 @@ test.describe('pttrn-pagination', () => {
     test('updates value, and the field follows it', async ({ page }) => {
         await mount(page, pagination(20, 5));
         await button(page, 'Next page (6)').click();
-        await expect(page.locator('pttrn-pagination')).toHaveAttribute('value', '6');
+        await expect(page.locator('ptrn-pagination')).toHaveAttribute('value', '6');
         await expect(page.getByRole('spinbutton')).toHaveValue('6');
-        await page.locator('pttrn-pagination').evaluate((el) => el.setAttribute('value', '12'));
+        await page.locator('ptrn-pagination').evaluate((el) => el.setAttribute('value', '12'));
         await expect(page.getByRole('spinbutton')).toHaveValue('12');
     });
 
@@ -121,7 +121,7 @@ describeBehaviors(spec, {
     announces: async ({ page }) => {
         await mount(page, pagination(4, 1));
         await button(page, 'Page 3').click();
-        const region = page.locator('[data-pttrn-aria-live]');
+        const region = page.locator('[data-ptrn-aria-live]');
         await expect(region).toHaveText('Page 3 of 4');
         await expect(region).toHaveAttribute('aria-live', 'polite');
         await button(page, 'Next page (4)').click();
@@ -136,7 +136,7 @@ describeBehaviors(spec, {
     'axe-clean': async ({ page }) => {
         for (const html of Object.values(PRESETS)) {
             await mount(page, html);
-            const results = await new AxeBuilder({ page }).include('pttrn-pagination').analyze();
+            const results = await new AxeBuilder({ page }).include('ptrn-pagination').analyze();
             expect(results.violations).toEqual([]);
         }
     },

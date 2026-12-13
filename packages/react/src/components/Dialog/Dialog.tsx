@@ -135,8 +135,8 @@ export function Dialog({
                     {...containerProps}
                     data-contained={!!container || undefined}
                     data-placement={placement}
-                    data-pttrn="dialog"
-                    data-pttrn-owner={owner || undefined}
+                    data-ptrn="dialog"
+                    data-ptrn-owner={owner || undefined}
                     id={id}
                     ref={innerRef}
                     role="presentation"

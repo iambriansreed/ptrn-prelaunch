@@ -61,7 +61,7 @@ export function BadgeDot({ children, color = 'primary', size: sizeProp = 6, outl
             data-attachment={!!children || undefined}
             data-color={color}
             data-outline={outline || undefined}
-            data-pttrn="badge-dot"
+            data-ptrn="badge-dot"
             style={cssWithVars({
                 '--size': `${size}px`,
                 '--outline-width': `${OUTLINE_WIDTHS[size]}px`,

@@ -5,7 +5,7 @@ import { version as webVersion } from '../../../packages/web/package.json';
 import { WebComponentDemo } from 'src/wc/types';
 
 /** The element as a React component for the demo. */
-const PttrnTimePicker = 'pttrn-time-picker' as unknown as ComponentType<any>;
+const PtrnTimePicker = 'ptrn-time-picker' as unknown as ComponentType<any>;
 
 type Props = Partial<TimePickerProps>;
 
@@ -31,11 +31,11 @@ function TimePickerWc({ onChange, ...props }: Props) {
         const element = ref.current;
         if (!element || !onChange) return;
         const listener = (event: Event) => onChange((event as CustomEvent<{ value: string }>).detail.value);
-        element.addEventListener('pttrn-change', listener);
-        return () => element.removeEventListener('pttrn-change', listener);
+        element.addEventListener('ptrn-change', listener);
+        return () => element.removeEventListener('ptrn-change', listener);
     }, [onChange]);
 
-    return <PttrnTimePicker {...attributes(props)} ref={ref} />;
+    return <PtrnTimePicker {...attributes(props)} ref={ref} />;
 }
 
 const escape = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
@@ -47,23 +47,23 @@ function timePickerToHtml(props: Props) {
     const attrs = Object.entries({ ...attributes(props), id: undefined })
         .filter(([name, value]) => value !== undefined && (value !== '' || FLAGS.includes(name)))
         .map(([name, value]) => (FLAGS.includes(name) ? name : `${name}="${escape(String(value))}"`));
-    return `<pttrn-time-picker ${attrs.join(' ')}></pttrn-time-picker>`;
+    return `<ptrn-time-picker ${attrs.join(' ')}></ptrn-time-picker>`;
 }
 
-const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/pttrn-web.min.js"></script>
+const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
 <form style="width: 320px">
     <label for="destination-time">Time</label>
-    <pttrn-time-picker
+    <ptrn-time-picker
         id="destination-time"
         name="time"
         aria-describedby="destination-time-help"
-    ></pttrn-time-picker>
+    ></ptrn-time-picker>
     <p id="destination-time-help">The time picker allows you to select a time.</p>
 </form>`;
 
 export const timePickerWc: WebComponentDemo = {
-    tag: 'pttrn-time-picker',
+    tag: 'ptrn-time-picker',
     usage: USAGE,
     usageDescription:
         'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. It is a form control: in a form it submits its "HH:mm" value under its `name`, and a label pointing at it focuses the hours.',

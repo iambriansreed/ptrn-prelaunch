@@ -62,8 +62,8 @@ export function Menu({ as, innerRef, id: idProp, children, owner, label, ...prop
         <As
             {...props}
             aria-label={label || undefined}
-            data-pttrn-owner={owner || undefined}
-            data-pttrn-utility="menu"
+            data-ptrn-owner={owner || undefined}
+            data-ptrn-utility="menu"
             id={menuId}
             ref={innerRef}
             style={{ ...props.style, width: props.width }}

@@ -1,7 +1,7 @@
 import person from '@ptrn/icons/Person.svg';
 import { LitElement, html, nothing } from 'lit';
 import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
-import { avatarInitials, type PttrnAvatar } from '../Avatar/avatar';
+import { avatarInitials, type PtrnAvatar } from '../Avatar/avatar';
 import { define } from '../../utils/define';
 import { uniqueId } from '../../utils/id';
 import styles from './avatar-group.scss';
@@ -13,17 +13,17 @@ const OFFSET = 4;
 const ITEM_ATTRIBUTES = ['name', 'image', 'initials', 'color', 'show-icon'];
 
 /**
- * A small avatar circle for a menu item, drawn here rather than as a nested pttrn-avatar: the item's label already
- * names the person, so the circle is decorative, and in this shadow root its aria-hidden reaches all of it.
+ * A small avatar circle for a menu item, drawn here rather than as a nested ptrn-avatar: the item's label already names
+ * the person, so the circle is decorative, and in this shadow root its aria-hidden reaches all of it.
  */
-const menuAvatar = (avatar: PttrnAvatar) => {
+const menuAvatar = (avatar: PtrnAvatar) => {
     const initials = avatar.image || avatar.showIcon ? undefined : avatarInitials(avatar.name ?? '', avatar.initials);
     const content = avatar.image
         ? html`<img alt="" src=${avatar.image} />`
         : avatar.showIcon
           ? html`<span data-icon>${unsafeSVG(person)}</span>`
           : html`<span data-initials>${initials}</span>`;
-    return html`<div aria-hidden="true" data-color=${avatar.color || 'base'} data-pttrn="avatar" data-size="small">
+    return html`<div aria-hidden="true" data-color=${avatar.color || 'base'} data-ptrn="avatar" data-size="small">
         ${content}
     </div>`;
 };
@@ -32,7 +32,7 @@ const menuAvatar = (avatar: PttrnAvatar) => {
  * AvatarGroup component displays a group of avatars.
  *
  * How the React props carry over: `size`, `max` and `variant` are attributes of the same name, and the `items` array is
- * child `pttrn-avatar` elements. The group gives each the group's size and puts it in the tab order so its tooltip can
+ * child `ptrn-avatar` elements. The group gives each the group's size and puts it in the tab order so its tooltip can
  * show. Past `max`, the rest fold into a "+N" button that opens a menu of their names.
  *
  * Each menu item is named by the person's name from its text; React sets that name as aria-label, which axe flags next
@@ -42,10 +42,10 @@ const menuAvatar = (avatar: PttrnAvatar) => {
  * Space or ArrowDown open the menu with focus on its first person; ArrowUp and ArrowDown move through it, wrapping;
  * Escape closes it and returns focus to the button; a click outside or tabbing away closes it.
  *
- * @element pttrn-avatar-group
- * @slot - `pttrn-avatar` elements, one per person.
+ * @element ptrn-avatar-group
+ * @slot - `ptrn-avatar` elements, one per person.
  */
-export class PttrnAvatarGroup extends LitElement {
+export class PtrnAvatarGroup extends LitElement {
     static shadowRootOptions: ShadowRootInit = { ...LitElement.shadowRootOptions, slotAssignment: 'manual' };
 
     static properties = {
@@ -67,7 +67,7 @@ export class PttrnAvatarGroup extends LitElement {
     /** The index of the focused menu item; -1 while the menu is closed. */
     declare _active: number;
 
-    private readonly _menuId = uniqueId('pttrn-avatar-overflow-menu');
+    private readonly _menuId = uniqueId('ptrn-avatar-overflow-menu');
     private readonly _observer = new MutationObserver(() => this.requestUpdate());
 
     constructor() {
@@ -94,11 +94,11 @@ export class PttrnAvatarGroup extends LitElement {
     }
 
     private _avatars() {
-        return [...this.children].filter((child): child is PttrnAvatar => child.localName === 'pttrn-avatar');
+        return [...this.children].filter((child): child is PtrnAvatar => child.localName === 'ptrn-avatar');
     }
 
     private _button() {
-        return this.shadowRoot?.querySelector<HTMLButtonElement>('[data-pttrn-owner="avatar-overflow"]');
+        return this.shadowRoot?.querySelector<HTMLButtonElement>('[data-ptrn-owner="avatar-overflow"]');
     }
 
     private _menu() {
@@ -200,7 +200,7 @@ export class PttrnAvatarGroup extends LitElement {
 
         return html`<div
                 data-max=${max}
-                data-pttrn="avatar-group"
+                data-ptrn="avatar-group"
                 data-size=${size}
                 data-variant=${this.variant || 'stacked'}
             >
@@ -211,8 +211,8 @@ export class PttrnAvatarGroup extends LitElement {
                                   aria-controls=${this._open ? this._menuId : nothing}
                                   aria-expanded=${this._open}
                                   aria-haspopup="menu"
-                                  data-pttrn="avatar"
-                                  data-pttrn-owner="avatar-overflow"
+                                  data-ptrn="avatar"
+                                  data-ptrn-owner="avatar-overflow"
                                   data-size=${size}
                                   type="button"
                                   @click=${this._onButtonClick}
@@ -228,7 +228,7 @@ export class PttrnAvatarGroup extends LitElement {
                 count && this._open
                     ? html`<div
                           aria-label=${`${count} ${more}`}
-                          data-pttrn-utility="menu"
+                          data-ptrn-utility="menu"
                           id=${this._menuId}
                           popover="manual"
                           role="menu"
@@ -238,7 +238,7 @@ export class PttrnAvatarGroup extends LitElement {
                               (avatar, index) =>
                                   html`<div
                                       data-index=${index}
-                                      data-pttrn="list-item"
+                                      data-ptrn="list-item"
                                       role="menuitem"
                                       tabindex=${this._active === index ? 0 : -1}
                                   >
@@ -252,10 +252,10 @@ export class PttrnAvatarGroup extends LitElement {
     }
 }
 
-define('pttrn-avatar-group', PttrnAvatarGroup);
+define('ptrn-avatar-group', PtrnAvatarGroup);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-avatar-group': PttrnAvatarGroup;
+        'ptrn-avatar-group': PtrnAvatarGroup;
     }
 }

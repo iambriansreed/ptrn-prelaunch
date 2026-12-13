@@ -5,7 +5,7 @@
                 "background-color": {
                     "$value": "{uswds-theme.theme.color.ink-reverse}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--theme-body-background-color",
                             "figma": "#-theme/body/background-color"
                         }
@@ -14,7 +14,7 @@
                 "font-size": {
                     "$value": "{font-role-body.theme.font-size.body.sm}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--theme-body-font-size",
                             "figma": "#-theme/body/font-size"
                         }
@@ -23,7 +23,7 @@
                 "text-color": {
                     "$value": "{uswds-theme.theme.color.ink}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--theme-body-text-color",
                             "figma": "#-theme/body/text-color"
                         }
@@ -35,7 +35,7 @@
                     "width": {
                         "$value": "{spacing.usa.spacing.4}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-site-margins-width",
                                 "figma": "#-theme/site/margins/width"
                             }
@@ -44,7 +44,7 @@
                     "mobile-width": {
                         "$value": "{spacing.usa.spacing.2}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-site-margins-mobile-width",
                                 "figma": "#-theme/site/margins/mobile-width"
                             }
@@ -56,7 +56,7 @@
                 "sm": {
                     "$value": "{spacing-2.usa.spacing.2px}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--theme-border-radius-sm",
                             "figma": "#-theme/border-radius/sm"
                         }
@@ -65,7 +65,7 @@
                 "md": {
                     "$value": "{spacing-2.usa.spacing.05}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--theme-border-radius-md",
                             "figma": "#-theme/border-radius/md"
                         }
@@ -74,7 +74,7 @@
                 "lg": {
                     "$value": "{spacing-2.usa.spacing.1}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--theme-border-radius-lg",
                             "figma": "#-theme/border-radius/lg"
                         }
@@ -85,7 +85,7 @@
                 "ink": {
                     "$value": "{uswds-theme.theme.color.base.darkest}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--theme-color-ink",
                             "figma": "#-theme/color/ink"
                         }
@@ -94,7 +94,7 @@
                 "ink-reverse": {
                     "$value": "{general.usa.color.white}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--theme-color-ink-reverse",
                             "figma": "#-theme/color/ink-reverse"
                         }
@@ -104,7 +104,7 @@
                     "lightest": {
                         "$value": "{color.usa.color.gray.5}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-base-lightest",
                                 "figma": "#-theme/color/base/lightest"
                             }
@@ -113,7 +113,7 @@
                     "lighter": {
                         "$value": "{general.usa.color.gray.10}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-base-lighter",
                                 "figma": "#-theme/color/base/lighter"
                             }
@@ -122,7 +122,7 @@
                     "light": {
                         "$value": "{general.usa.color.gray.30}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-base-light",
                                 "figma": "#-theme/color/base/light"
                             }
@@ -131,7 +131,7 @@
                     "medium": {
                         "$value": "{general.usa.color.gray.50}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-base-medium",
                                 "figma": "#-theme/color/base/medium"
                             }
@@ -140,7 +140,7 @@
                     "dark": {
                         "$value": "{color.usa.color.gray.60}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-base-dark",
                                 "figma": "#-theme/color/base/dark"
                             }
@@ -149,7 +149,7 @@
                     "darker": {
                         "$value": "{general.usa.color.gray.80}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-base-darker",
                                 "figma": "#-theme/color/base/darker"
                             }
@@ -158,7 +158,7 @@
                     "darkest": {
                         "$value": "{color.usa.color.gray.90}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-base-darkest",
                                 "figma": "#-theme/color/base/darkest"
                             }
@@ -169,7 +169,7 @@
                     "lightest": {
                         "$value": "{general.usa.color.blue-warm.5}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-primary-lightest",
                                 "figma": "#-theme/color/primary/lightest"
                             }
@@ -178,7 +178,7 @@
                     "lighter": {
                         "$value": "{general.usa.color.blue-warm.20}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-primary-lighter",
                                 "figma": "#-theme/color/primary/lighter"
                             }
@@ -187,7 +187,7 @@
                     "light": {
                         "$value": "{color.usa.color.blue-warm.30v}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-primary-light",
                                 "figma": "#-theme/color/primary/light"
                             }
@@ -196,7 +196,7 @@
                     "medium": {
                         "$value": "{color.usa.color.blue-warm.50}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-primary-medium",
                                 "figma": "#-theme/color/primary/medium"
                             }
@@ -205,7 +205,7 @@
                     "vivid": {
                         "$value": "{general.usa.color.blue-warm.50v}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-primary-vivid",
                                 "figma": "#-theme/color/primary/vivid"
                             }
@@ -214,7 +214,7 @@
                     "dark": {
                         "$value": "{color.usa.color.blue-warm.60}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-primary-dark",
                                 "figma": "#-theme/color/primary/dark"
                             }
@@ -223,7 +223,7 @@
                     "darker": {
                         "$value": "{general.usa.color.blue-warm.70v}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-primary-darker",
                                 "figma": "#-theme/color/primary/darker"
                             }
@@ -232,7 +232,7 @@
                     "darkest": {
                         "$value": "{general.usa.color.blue-warm.80}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-primary-darkest",
                                 "figma": "#-theme/color/primary/darkest"
                             }
@@ -243,7 +243,7 @@
                     "lightest": {
                         "$value": "{color.usa.color.gold.5}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-secondary-lightest",
                                 "figma": "#-theme/color/secondary/lightest"
                             }
@@ -252,7 +252,7 @@
                     "lighter": {
                         "$value": "{general.usa.color.gold.10}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-secondary-lighter",
                                 "figma": "#-theme/color/secondary/lighter"
                             }
@@ -261,7 +261,7 @@
                     "light": {
                         "$value": "{color.usa.color.gold.30}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-secondary-light",
                                 "figma": "#-theme/color/secondary/light"
                             }
@@ -270,7 +270,7 @@
                     "medium": {
                         "$value": "{color.usa.color.gold.50}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-secondary-medium",
                                 "figma": "#-theme/color/secondary/medium"
                             }
@@ -279,7 +279,7 @@
                     "vivid": {
                         "$value": "{color.usa.color.gold.30v}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-secondary-vivid",
                                 "figma": "#-theme/color/secondary/vivid"
                             }
@@ -288,7 +288,7 @@
                     "dark": {
                         "$value": "{general.usa.color.gold.60}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-secondary-dark",
                                 "figma": "#-theme/color/secondary/dark"
                             }
@@ -297,7 +297,7 @@
                     "darker": {
                         "$value": "{general.usa.color.gold.70}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-secondary-darker",
                                 "figma": "#-theme/color/secondary/darker"
                             }
@@ -306,7 +306,7 @@
                     "darkest": {
                         "$value": "{general.usa.color.gold.80}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-secondary-darkest",
                                 "figma": "#-theme/color/secondary/darkest"
                             }
@@ -317,7 +317,7 @@
                     "lightest": {
                         "$value": "{color.usa.color.mint.5v}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-accent-cool-lightest",
                                 "figma": "#-theme/color/accent-cool/lightest"
                             }
@@ -326,7 +326,7 @@
                     "lighter": {
                         "$value": "{color.usa.color.mint.20}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-accent-cool-lighter",
                                 "figma": "#-theme/color/accent-cool/lighter"
                             }
@@ -335,7 +335,7 @@
                     "light": {
                         "$value": "{color.usa.color.mint.30}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-accent-cool-light",
                                 "figma": "#-theme/color/accent-cool/light"
                             }
@@ -344,7 +344,7 @@
                     "medium": {
                         "$value": "{color.usa.color.mint.50}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-accent-cool-medium",
                                 "figma": "#-theme/color/accent-cool/medium"
                             }
@@ -353,7 +353,7 @@
                     "vivid": {
                         "$value": "{color.usa.color.mint.30v}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-accent-cool-vivid",
                                 "figma": "#-theme/color/accent-cool/vivid"
                             }
@@ -362,7 +362,7 @@
                     "dark": {
                         "$value": "{color.usa.color.mint.60}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-accent-cool-dark",
                                 "figma": "#-theme/color/accent-cool/dark"
                             }
@@ -371,7 +371,7 @@
                     "darker": {
                         "$value": "{color.usa.color.mint.70}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-accent-cool-darker",
                                 "figma": "#-theme/color/accent-cool/darker"
                             }
@@ -380,7 +380,7 @@
                     "darkest": {
                         "$value": "{color.usa.color.mint.80}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-accent-cool-darkest",
                                 "figma": "#-theme/color/accent-cool/darkest"
                             }
@@ -391,7 +391,7 @@
                     "lightest": {
                         "$value": "{general.usa.color.indigo.5}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-accent-warm-lightest",
                                 "figma": "#-theme/color/accent-warm/lightest"
                             }
@@ -400,7 +400,7 @@
                     "lighter": {
                         "$value": "{general.usa.color.indigo.10}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-accent-warm-lighter",
                                 "figma": "#-theme/color/accent-warm/lighter"
                             }
@@ -409,7 +409,7 @@
                     "light": {
                         "$value": "{color.usa.color.indigo.40v}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-accent-warm-light",
                                 "figma": "#-theme/color/accent-warm/light"
                             }
@@ -418,7 +418,7 @@
                     "medium": {
                         "$value": "{color.usa.color.indigo.50}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-accent-warm-medium",
                                 "figma": "#-theme/color/accent-warm/medium"
                             }
@@ -427,7 +427,7 @@
                     "vivid": {
                         "$value": "{color.usa.color.indigo-warm.50v}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-accent-warm-vivid",
                                 "figma": "#-theme/color/accent-warm/vivid"
                             }
@@ -436,7 +436,7 @@
                     "dark": {
                         "$value": "{color.usa.color.indigo.60v}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-accent-warm-dark",
                                 "figma": "#-theme/color/accent-warm/dark"
                             }
@@ -445,7 +445,7 @@
                     "darker": {
                         "$value": "{color.usa.color.indigo.70v}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-accent-warm-darker",
                                 "figma": "#-theme/color/accent-warm/darker"
                             }
@@ -454,7 +454,7 @@
                     "darkest": {
                         "$value": "{general.usa.color.indigo.80}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-accent-warm-darkest",
                                 "figma": "#-theme/color/accent-warm/darkest"
                             }
@@ -465,7 +465,7 @@
                     "lightest": {
                         "$value": "{color.usa.color.cyan.5}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-info-lightest",
                                 "figma": "#-theme/color/info/lightest"
                             }
@@ -474,7 +474,7 @@
                     "lighter": {
                         "$value": "{general.usa.color.cyan.20}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-info-lighter",
                                 "figma": "#-theme/color/info/lighter"
                             }
@@ -483,7 +483,7 @@
                     "light": {
                         "$value": "{general.usa.color.cyan.30v}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-info-light",
                                 "figma": "#-theme/color/info/light"
                             }
@@ -492,7 +492,7 @@
                     "medium": {
                         "$value": "{color.usa.color.cyan.50v}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-info-medium",
                                 "figma": "#-theme/color/info/medium"
                             }
@@ -501,7 +501,7 @@
                     "dark": {
                         "$value": "{general.usa.color.cyan.60v}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-info-dark",
                                 "figma": "#-theme/color/info/dark"
                             }
@@ -510,7 +510,7 @@
                     "darker": {
                         "$value": "{general.usa.color.cyan.70}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-info-darker",
                                 "figma": "#-theme/color/info/darker"
                             }
@@ -519,7 +519,7 @@
                     "darkest": {
                         "$value": "{color.usa.color.cyan.80}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-info-darkest",
                                 "figma": "#-theme/color/info/darkest"
                             }
@@ -530,7 +530,7 @@
                     "lightest": {
                         "$value": "{general.usa.color.green-cool.5}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-success-lightest",
                                 "figma": "#-theme/color/success/lightest"
                             }
@@ -539,7 +539,7 @@
                     "lighter": {
                         "$value": "{general.usa.color.green-cool.20v}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-success-lighter",
                                 "figma": "#-theme/color/success/lighter"
                             }
@@ -548,7 +548,7 @@
                     "light": {
                         "$value": "{general.usa.color.green-cool.40v}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-success-light",
                                 "figma": "#-theme/color/success/light"
                             }
@@ -557,7 +557,7 @@
                     "medium": {
                         "$value": "{color.usa.color.green-cool.50v}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-success-medium",
                                 "figma": "#-theme/color/success/medium"
                             }
@@ -566,7 +566,7 @@
                     "dark": {
                         "$value": "{general.usa.color.green-cool.60v}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-success-dark",
                                 "figma": "#-theme/color/success/dark"
                             }
@@ -575,7 +575,7 @@
                     "darker": {
                         "$value": "{general.usa.color.green-cool.70v}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-success-darker",
                                 "figma": "#-theme/color/success/darker"
                             }
@@ -584,7 +584,7 @@
                     "darkest": {
                         "$value": "{color.usa.color.green-cool.80}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-success-darkest",
                                 "figma": "#-theme/color/success/darkest"
                             }
@@ -595,7 +595,7 @@
                     "lightest": {
                         "$value": "{color.usa.color.yellow.5}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-warning-lightest",
                                 "figma": "#-theme/color/warning/lightest"
                             }
@@ -604,7 +604,7 @@
                     "lighter": {
                         "$value": "{color.usa.color.yellow.20v}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-warning-lighter",
                                 "figma": "#-theme/color/warning/lighter"
                             }
@@ -613,7 +613,7 @@
                     "light": {
                         "$value": "{general.usa.color.yellow.30v}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-warning-light",
                                 "figma": "#-theme/color/warning/light"
                             }
@@ -622,7 +622,7 @@
                     "medium": {
                         "$value": "{general.usa.color.yellow.50v}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-warning-medium",
                                 "figma": "#-theme/color/warning/medium"
                             }
@@ -631,7 +631,7 @@
                     "dark": {
                         "$value": "{color.usa.color.yellow.60}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-warning-dark",
                                 "figma": "#-theme/color/warning/dark"
                             }
@@ -640,7 +640,7 @@
                     "darker": {
                         "$value": "{general.usa.color.yellow.70}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-warning-darker",
                                 "figma": "#-theme/color/warning/darker"
                             }
@@ -649,7 +649,7 @@
                     "darkest": {
                         "$value": "{general.usa.color.yellow.80}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-warning-darkest",
                                 "figma": "#-theme/color/warning/darkest"
                             }
@@ -660,7 +660,7 @@
                     "lightest": {
                         "$value": "{color.usa.color.red.10}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-error-lightest",
                                 "figma": "#-theme/color/error/lightest"
                             }
@@ -669,7 +669,7 @@
                     "lighter": {
                         "$value": "{general.usa.color.red.20}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-error-lighter",
                                 "figma": "#-theme/color/error/lighter"
                             }
@@ -678,7 +678,7 @@
                     "light": {
                         "$value": "{general.usa.color.red.30}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-error-light",
                                 "figma": "#-theme/color/error/light"
                             }
@@ -687,7 +687,7 @@
                     "medium": {
                         "$value": "{general.usa.color.red.50v}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-error-medium",
                                 "figma": "#-theme/color/error/medium"
                             }
@@ -696,7 +696,7 @@
                     "dark": {
                         "$value": "{color.usa.color.red.60v}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-error-dark",
                                 "figma": "#-theme/color/error/dark"
                             }
@@ -705,7 +705,7 @@
                     "darker": {
                         "$value": "{general.usa.color.red.70v}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-error-darker",
                                 "figma": "#-theme/color/error/darker"
                             }
@@ -714,7 +714,7 @@
                     "darkest": {
                         "$value": "{general.usa.color.red.80v}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-error-darkest",
                                 "figma": "#-theme/color/error/darkest"
                             }
@@ -725,7 +725,7 @@
                     "medium": {
                         "$value": "{general.usa.color.red-warm.60v}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-emergency-medium",
                                 "figma": "#-theme/color/emergency/medium"
                             }
@@ -734,7 +734,7 @@
                     "dark": {
                         "$value": "{color.usa.color.red-warm.80}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-emergency-dark",
                                 "figma": "#-theme/color/emergency/dark"
                             }
@@ -745,7 +745,7 @@
                     "lightest": {
                         "$value": "{color.usa.color.black-transparent.10}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-disabled-lightest",
                                 "figma": "#-theme/color/disabled/lightest"
                             }
@@ -754,7 +754,7 @@
                     "lighter": {
                         "$value": "{general.usa.color.black-transparent.20}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-disabled-lighter",
                                 "figma": "#-theme/color/disabled/lighter"
                             }
@@ -763,7 +763,7 @@
                     "light": {
                         "$value": "{color.usa.color.black-transparent.40}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-disabled-light",
                                 "figma": "#-theme/color/disabled/light"
                             }
@@ -772,7 +772,7 @@
                     "medium": {
                         "$value": "{general.usa.color.black-transparent.50}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-disabled-medium",
                                 "figma": "#-theme/color/disabled/medium"
                             }
@@ -781,7 +781,7 @@
                     "dark": {
                         "$value": "{color.usa.color.black-transparent.70}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-disabled-dark",
                                 "figma": "#-theme/color/disabled/dark"
                             }
@@ -790,7 +790,7 @@
                     "darker": {
                         "$value": "{color.usa.color.black-transparent.80}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-disabled-darker",
                                 "figma": "#-theme/color/disabled/darker"
                             }
@@ -799,7 +799,7 @@
                     "darkest": {
                         "$value": "{color.usa.color.black-transparent.90}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-color-disabled-darkest",
                                 "figma": "#-theme/color/disabled/darkest"
                             }
@@ -812,7 +812,7 @@
                     "3xs": {
                         "$value": "{font-type-sans.usa.font-size.sans.2}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-font-size-sans-3xs",
                                 "figma": "#-theme/font-size/sans/3xs"
                             }
@@ -821,7 +821,7 @@
                     "2xs": {
                         "$value": "{font-type-sans.usa.font-size.sans.3}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-font-size-sans-2xs",
                                 "figma": "#-theme/font-size/sans/2xs"
                             }
@@ -830,7 +830,7 @@
                     "xs": {
                         "$value": "{font-type-sans.usa.font-size.sans.4}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-font-size-sans-xs",
                                 "figma": "#-theme/font-size/sans/xs"
                             }
@@ -839,7 +839,7 @@
                     "sm": {
                         "$value": "{font-type-sans.usa.font-size.sans.5}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-font-size-sans-sm",
                                 "figma": "#-theme/font-size/sans/sm"
                             }
@@ -848,7 +848,7 @@
                     "md": {
                         "$value": "{font-type-sans.usa.font-size.sans.6}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-font-size-sans-md",
                                 "figma": "#-theme/font-size/sans/md"
                             }
@@ -857,7 +857,7 @@
                     "lg": {
                         "$value": "{font-type-sans.usa.font-size.sans.9}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-font-size-sans-lg",
                                 "figma": "#-theme/font-size/sans/lg"
                             }
@@ -866,7 +866,7 @@
                     "xl": {
                         "$value": "{font-type-sans.usa.font-size.sans.12}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-font-size-sans-xl",
                                 "figma": "#-theme/font-size/sans/xl"
                             }
@@ -875,7 +875,7 @@
                     "2xl": {
                         "$value": "{font-type-sans.usa.font-size.sans.14}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-font-size-sans-2xl",
                                 "figma": "#-theme/font-size/sans/2xl"
                             }
@@ -884,7 +884,7 @@
                     "3xl": {
                         "$value": "{font-type-sans.usa.font-size.sans.15}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-font-size-sans-3xl",
                                 "figma": "#-theme/font-size/sans/3xl"
                             }
@@ -895,7 +895,7 @@
                     "3xs": {
                         "$value": "{font-type-serif.usa.font-size.serif.2}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-font-size-serif-3xs",
                                 "figma": "#-theme/font-size/serif/3xs"
                             }
@@ -904,7 +904,7 @@
                     "2xs": {
                         "$value": "{font-type-serif.usa.font-size.serif.3}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-font-size-serif-2xs",
                                 "figma": "#-theme/font-size/serif/2xs"
                             }
@@ -913,7 +913,7 @@
                     "xs": {
                         "$value": "{font-type-serif.usa.font-size.serif.4}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-font-size-serif-xs",
                                 "figma": "#-theme/font-size/serif/xs"
                             }
@@ -922,7 +922,7 @@
                     "sm": {
                         "$value": "{font-type-serif.usa.font-size.serif.5}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-font-size-serif-sm",
                                 "figma": "#-theme/font-size/serif/sm"
                             }
@@ -931,7 +931,7 @@
                     "md": {
                         "$value": "{font-type-serif.usa.font-size.serif.6}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-font-size-serif-md",
                                 "figma": "#-theme/font-size/serif/md"
                             }
@@ -940,7 +940,7 @@
                     "lg": {
                         "$value": "{font-type-serif.usa.font-size.serif.9}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-font-size-serif-lg",
                                 "figma": "#-theme/font-size/serif/lg"
                             }
@@ -949,7 +949,7 @@
                     "xl": {
                         "$value": "{font-type-serif.usa.font-size.serif.12}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-font-size-serif-xl",
                                 "figma": "#-theme/font-size/serif/xl"
                             }
@@ -958,7 +958,7 @@
                     "2xl": {
                         "$value": "{font-type-serif.usa.font-size.serif.14}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-font-size-serif-2xl",
                                 "figma": "#-theme/font-size/serif/2xl"
                             }
@@ -967,7 +967,7 @@
                     "3xl": {
                         "$value": "{font-type-serif.usa.font-size.serif.15}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-font-size-serif-3xl",
                                 "figma": "#-theme/font-size/serif/3xl"
                             }
@@ -978,7 +978,7 @@
                     "3xs": {
                         "$value": "{font-type-mono.usa.font-size.mono.2}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-font-size-mono-3xs",
                                 "figma": "#-theme/font-size/mono/3xs"
                             }
@@ -987,7 +987,7 @@
                     "2xs": {
                         "$value": "{font-type-mono.usa.font-size.mono.3}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-font-size-mono-2xs",
                                 "figma": "#-theme/font-size/mono/2xs"
                             }
@@ -996,7 +996,7 @@
                     "xs": {
                         "$value": "{font-type-mono.usa.font-size.mono.4}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-font-size-mono-xs",
                                 "figma": "#-theme/font-size/mono/xs"
                             }
@@ -1005,7 +1005,7 @@
                     "sm": {
                         "$value": "{font-type-mono.usa.font-size.mono.5}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-font-size-mono-sm",
                                 "figma": "#-theme/font-size/mono/sm"
                             }
@@ -1014,7 +1014,7 @@
                     "md": {
                         "$value": "{font-type-mono.usa.font-size.mono.6}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-font-size-mono-md",
                                 "figma": "#-theme/font-size/mono/md"
                             }
@@ -1023,7 +1023,7 @@
                     "lg": {
                         "$value": "{font-type-mono.usa.font-size.mono.9}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-font-size-mono-lg",
                                 "figma": "#-theme/font-size/mono/lg"
                             }
@@ -1032,7 +1032,7 @@
                     "xl": {
                         "$value": "{font-type-mono.usa.font-size.mono.12}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-font-size-mono-xl",
                                 "figma": "#-theme/font-size/mono/xl"
                             }
@@ -1041,7 +1041,7 @@
                     "2xl": {
                         "$value": "{font-type-mono.usa.font-size.mono.14}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-font-size-mono-2xl",
                                 "figma": "#-theme/font-size/mono/2xl"
                             }
@@ -1050,7 +1050,7 @@
                     "3xl": {
                         "$value": "{font-type-mono.usa.font-size.mono.15}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-font-size-mono-3xl",
                                 "figma": "#-theme/font-size/mono/3xl"
                             }
@@ -1061,7 +1061,7 @@
                     "3xs": {
                         "$value": "{font-type-proto.usa.font-size.proto.2}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-font-size-proto-3xs",
                                 "figma": "#-theme/font-size/proto/3xs"
                             }
@@ -1070,7 +1070,7 @@
                     "2xs": {
                         "$value": "{font-type-proto.usa.font-size.proto.3}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-font-size-proto-2xs",
                                 "figma": "#-theme/font-size/proto/2xs"
                             }
@@ -1079,7 +1079,7 @@
                     "xs": {
                         "$value": "{font-type-proto.usa.font-size.proto.4}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-font-size-proto-xs",
                                 "figma": "#-theme/font-size/proto/xs"
                             }
@@ -1088,7 +1088,7 @@
                     "sm": {
                         "$value": "{font-type-proto.usa.font-size.proto.5}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-font-size-proto-sm",
                                 "figma": "#-theme/font-size/proto/sm"
                             }
@@ -1097,7 +1097,7 @@
                     "md": {
                         "$value": "{font-type-proto.usa.font-size.proto.6}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-font-size-proto-md",
                                 "figma": "#-theme/font-size/proto/md"
                             }
@@ -1106,7 +1106,7 @@
                     "lg": {
                         "$value": "{font-type-proto.usa.font-size.proto.7}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-font-size-proto-lg",
                                 "figma": "#-theme/font-size/proto/lg"
                             }
@@ -1115,7 +1115,7 @@
                     "xl": {
                         "$value": "{font-type-proto.usa.font-size.proto.12}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-font-size-proto-xl",
                                 "figma": "#-theme/font-size/proto/xl"
                             }
@@ -1124,7 +1124,7 @@
                     "2xl": {
                         "$value": "{font-type-proto.usa.font-size.proto.14}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-font-size-proto-2xl",
                                 "figma": "#-theme/font-size/proto/2xl"
                             }
@@ -1133,7 +1133,7 @@
                     "3xl": {
                         "$value": "{font-type-proto.usa.font-size.proto.15}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-font-size-proto-3xl",
                                 "figma": "#-theme/font-size/proto/3xl"
                             }
@@ -1146,7 +1146,7 @@
                     "$type": "fontWeight",
                     "$value": "regular",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--theme-font-weight-thin",
                             "figma": "#-theme/font-weight/thin"
                         }
@@ -1156,7 +1156,7 @@
                     "$type": "fontWeight",
                     "$value": "regular",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--theme-font-weight-light",
                             "figma": "#-theme/font-weight/light"
                         }
@@ -1166,7 +1166,7 @@
                     "$type": "fontWeight",
                     "$value": "regular",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--theme-font-weight-normal",
                             "figma": "#-theme/font-weight/normal"
                         }
@@ -1176,7 +1176,7 @@
                     "$type": "fontWeight",
                     "$value": "extra bold",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--theme-font-weight-semibold",
                             "figma": "#-theme/font-weight/semibold"
                         }
@@ -1186,7 +1186,7 @@
                     "$type": "fontWeight",
                     "$value": "extra bold",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--theme-font-weight-bold",
                             "figma": "#-theme/font-weight/bold"
                         }
@@ -1196,7 +1196,7 @@
                     "$type": "fontWeight",
                     "$value": "extra bold",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--theme-font-weight-heavy",
                             "figma": "#-theme/font-weight/heavy"
                         }
@@ -1207,7 +1207,7 @@
                 "background-color": {
                     "$value": "{uswds-theme.theme.color.ink-reverse}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--theme-page-background-color",
                             "figma": "#-theme/page/background-color"
                         }
@@ -1216,7 +1216,7 @@
                 "text-color": {
                     "$value": "{uswds-theme.theme.color.base.darkest}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--theme-page-text-color",
                             "figma": "#-theme/page/text-color"
                         }
@@ -1225,7 +1225,7 @@
                 "text-color-on-dark": {
                     "$value": "{general.usa.color.white}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--theme-page-text-color-on-dark",
                             "figma": "#-theme/page/text-color-on-dark"
                         }
@@ -1235,7 +1235,7 @@
                     "breakpoint": {
                         "$value": "{spacing-2.usa.spacing.desktop}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-page-margins-breakpoint",
                                 "figma": "#-theme/page/margins/breakpoint"
                             }
@@ -1244,7 +1244,7 @@
                     "mobile-width": {
                         "$value": "{spacing-2.usa.spacing.2}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-page-margins-mobile-width",
                                 "figma": "#-theme/page/margins/mobile-width"
                             }
@@ -1253,7 +1253,7 @@
                     "width": {
                         "$value": "{spacing-2.usa.spacing.4}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-page-margins-width",
                                 "figma": "#-theme/page/margins/width"
                             }
@@ -1265,7 +1265,7 @@
                 "focus-color": {
                     "$value": "{uswds-theme.theme.color.primary.vivid}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--theme-global-focus-color",
                             "figma": "#-theme/global/focus-color"
                         }
@@ -1274,7 +1274,7 @@
                 "focus-width": {
                     "$value": "{spacing.usa.spacing.05}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--theme-global-focus-width",
                             "figma": "#-theme/global/focus-width"
                         }
@@ -1284,7 +1284,7 @@
                     "$type": "string",
                     "$value": "solid",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--theme-global-focus-style",
                             "figma": "#-theme/global/focus-style"
                         }
@@ -1297,7 +1297,7 @@
                 "background-color": {
                     "$value": "{uswds-theme.theme.body.background-color}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-accordion-background-color",
                             "figma": "@-component/accordion/background-color"
                         }
@@ -1306,7 +1306,7 @@
                 "font-family": {
                     "$value": "{font-role-heading.usa.font-family.heading}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-accordion-font-family",
                             "figma": "@-component/accordion/font-family"
                         }
@@ -1315,7 +1315,7 @@
                 "font-size": {
                     "$value": "{font-role-heading.theme.font-size.heading.sm}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-accordion-font-size",
                             "figma": "@-component/accordion/font-size"
                         }
@@ -1325,7 +1325,7 @@
                     "color": {
                         "$value": "{uswds-theme.component.accordion.button.background-color}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--component-accordion-border-color",
                                 "figma": "@-component/accordion/border/color"
                             }
@@ -1334,7 +1334,7 @@
                     "width": {
                         "$value": "{spacing-2.usa.spacing.05}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--component-accordion-border-width",
                                 "figma": "@-component/accordion/border/width"
                             }
@@ -1345,7 +1345,7 @@
                     "background-color": {
                         "$value": "{uswds-theme.theme.color.primary.light}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--component-accordion-button-background-color",
                                 "figma": "@-component/accordion/button/background-color"
                             }
@@ -1354,7 +1354,7 @@
                     "text-color": {
                         "$value": "{uswds-theme.theme.color.ink}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--component-accordion-button-text-color",
                                 "figma": "@-component/accordion/button/text-color"
                             }
@@ -1363,7 +1363,7 @@
                     "padding-y": {
                         "$value": "{spacing-2.usa.spacing.2}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--component-accordion-button-padding-y",
                                 "figma": "@-component/accordion/button/padding-y"
                             }
@@ -1372,7 +1372,7 @@
                     "padding-y-thin": {
                         "$value": "{spacing-2.usa.spacing.1}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--component-accordion-button-padding-y-thin",
                                 "figma": "@-component/accordion/button/padding-y-thin"
                             }
@@ -1383,7 +1383,7 @@
                     "text-color": {
                         "$value": "{uswds-theme.theme.color.ink}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--component-accordion-details-text-color",
                                 "figma": "@-component/accordion/details/text-color"
                             }
@@ -1395,7 +1395,7 @@
                 "bar-width": {
                     "$value": "{spacing-2.usa.spacing.1}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-alert-bar-width",
                             "figma": "@-component/alert/bar-width"
                         }
@@ -1404,7 +1404,7 @@
                 "font-family": {
                     "$value": "{font-role-ui.usa.font-family.ui}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-alert-font-family",
                             "figma": "@-component/alert/font-family"
                         }
@@ -1413,7 +1413,7 @@
                 "icon-size": {
                     "$value": "{xx-system.local.xx.spacing.4}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-alert-icon-size",
                             "figma": "@-component/alert/icon-size"
                         }
@@ -1422,7 +1422,7 @@
                 "padding-x": {
                     "$value": "{spacing-2.usa.spacing.205}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-alert-padding-x",
                             "figma": "@-component/alert/padding-x"
                         }
@@ -1431,7 +1431,7 @@
                 "padding-y": {
                     "$value": "{spacing-2.usa.spacing.2}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-alert-padding-y",
                             "figma": "@-component/alert/padding-y"
                         }
@@ -1440,7 +1440,7 @@
                 "text-color": {
                     "$value": "{uswds-theme.theme.page.text-color}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-alert-text-color",
                             "figma": "@-component/alert/text-color"
                         }
@@ -1449,7 +1449,7 @@
                 "link-color": {
                     "$value": "{uswds-theme.component.link.color}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-alert-link-color",
                             "figma": "@-component/alert/link-color"
                         }
@@ -1460,7 +1460,7 @@
                 "background-color": {
                     "$value": "{uswds-theme.theme.color.base.lightest}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-banner-background-color",
                             "figma": "@-component/banner/background-color"
                         }
@@ -1469,7 +1469,7 @@
                 "font-family": {
                     "$value": "{font-type-sans.usa.font-family.sans}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-banner-font-family",
                             "figma": "@-component/banner/font-family"
                         }
@@ -1478,7 +1478,7 @@
                 "link-color": {
                     "$value": "{uswds-theme.component.link.color}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-banner-link-color",
                             "figma": "@-component/banner/link-color"
                         }
@@ -1487,7 +1487,7 @@
                 "max-width": {
                     "$value": "{spacing-2.usa.spacing.desktop}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-banner-max-width",
                             "figma": "@-component/banner/max-width"
                         }
@@ -1496,7 +1496,7 @@
                 "font-size": {
                     "$value": "{font-type-sans.usa.font-size.sans.1}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-banner-font-size",
                             "figma": "@-component/banner/font-size"
                         }
@@ -1505,7 +1505,7 @@
                 "details-font-size": {
                     "$value": "{font-type-sans.usa.font-size.sans.4}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-banner-details-font-size",
                             "figma": "@-component/banner/details-font-size"
                         }
@@ -1514,7 +1514,7 @@
                 "security-color": {
                     "$value": "{color.usa.color.green.40v}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-banner-security-color",
                             "figma": "@-component/banner/_security-color"
                         }
@@ -1523,7 +1523,7 @@
                 "domain-color": {
                     "$value": "{color.usa.color.blue.50}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-banner-domain-color",
                             "figma": "@-component/banner/_domain-color"
                         }
@@ -1534,7 +1534,7 @@
                 "background-color": {
                     "$value": "{color.usa.color.none}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-breadcrumb-background-color",
                             "figma": "@-component/breadcrumb/background-color"
                         }
@@ -1543,7 +1543,7 @@
                 "font-family": {
                     "$value": "{font-role-body.usa.font-family.body}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-breadcrumb-font-family",
                             "figma": "@-component/breadcrumb/font-family"
                         }
@@ -1552,7 +1552,7 @@
                 "font-size": {
                     "$value": "{font-role-body.theme.font-size.body.sm}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-breadcrumb-font-size",
                             "figma": "@-component/breadcrumb/font-size"
                         }
@@ -1561,7 +1561,7 @@
                 "link-color": {
                     "$value": "{uswds-theme.component.link.color}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-breadcrumb-link-color",
                             "figma": "@-component/breadcrumb/link-color"
                         }
@@ -1570,7 +1570,7 @@
                 "min-width": {
                     "$value": "{spacing.usa.spacing.mobile-lg}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-breadcrumb-min-width",
                             "figma": "@-component/breadcrumb/min-width"
                         }
@@ -1579,7 +1579,7 @@
                 "padding-bottom": {
                     "$value": "{spacing.usa.spacing.2}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-breadcrumb-padding-bottom",
                             "figma": "@-component/breadcrumb/padding-bottom"
                         }
@@ -1588,7 +1588,7 @@
                 "padding-top": {
                     "$value": "{spacing.usa.spacing.2}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-breadcrumb-padding-top",
                             "figma": "@-component/breadcrumb/padding-top"
                         }
@@ -1597,7 +1597,7 @@
                 "padding-x": {
                     "$value": "{spacing.usa.spacing.0}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-breadcrumb-padding-x",
                             "figma": "@-component/breadcrumb/padding-x"
                         }
@@ -1606,7 +1606,7 @@
                 "separator-color": {
                     "$value": "{uswds-theme.theme.color.base.medium}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-breadcrumb-separator-color",
                             "figma": "@-component/breadcrumb/separator-color"
                         }
@@ -1615,7 +1615,7 @@
                 "gap": {
                     "$value": "{spacing.usa.spacing.1}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-breadcrumb-gap",
                             "figma": "@-component/breadcrumb/_gap"
                         }
@@ -1624,7 +1624,7 @@
                 "separator-size": {
                     "$value": "{spacing.usa.spacing.2}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-breadcrumb-separator-size",
                             "figma": "@-component/breadcrumb/_separator-size"
                         }
@@ -1635,7 +1635,7 @@
                 "padding-x": {
                     "$value": "{spacing.usa.spacing.205}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-button-padding-x",
                             "figma": "@-component/button/padding-x"
                         }
@@ -1644,7 +1644,7 @@
                 "padding-y": {
                     "$value": "{spacing.usa.spacing.105}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-button-padding-y",
                             "figma": "@-component/button/padding-y"
                         }
@@ -1654,7 +1654,7 @@
                     "$type": "string",
                     "$value": "medium",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-button-padding",
                             "figma": "@-component/button/padding"
                         }
@@ -1664,7 +1664,7 @@
                     "$type": "string",
                     "$value": "medium",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-button-size",
                             "figma": "@-component/button/size"
                         }
@@ -1673,7 +1673,7 @@
                 "radius": {
                     "$value": "{uswds-theme.theme.border-radius.md}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-button-radius",
                             "figma": "@-component/button/radius"
                         }
@@ -1682,7 +1682,7 @@
                 "border-width": {
                     "$value": "{spacing.usa.spacing.05}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-button-border-width",
                             "figma": "@-component/button/border-width"
                         }
@@ -1691,7 +1691,7 @@
                 "icon-gap": {
                     "$value": "{spacing.usa.spacing.1}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-button-icon-gap",
                             "figma": "@-component/button/icon-gap"
                         }
@@ -1701,7 +1701,7 @@
                     "padding-x": {
                         "$value": "{spacing.usa.spacing.105}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--component-button-small-padding-x",
                                 "figma": "@-component/button/small/padding-x"
                             }
@@ -1710,7 +1710,7 @@
                     "padding-y": {
                         "$value": "{spacing.usa.spacing.05}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--component-button-small-padding-y",
                                 "figma": "@-component/button/small/padding-y"
                             }
@@ -1721,7 +1721,7 @@
                     "padding-x": {
                         "$value": "{spacing.usa.spacing.3}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--component-button-large-padding-x",
                                 "figma": "@-component/button/large/padding -x"
                             }
@@ -1730,7 +1730,7 @@
                     "padding-y": {
                         "$value": "{spacing.usa.spacing.2}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--component-button-large-padding-y",
                                 "figma": "@-component/button/large/padding-y"
                             }
@@ -1742,7 +1742,7 @@
                 "header-font-family": {
                     "$value": "{font-role-heading.usa.font-family.heading}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-card-header-font-family",
                             "figma": "@-component/card/header-font-family"
                         }
@@ -1751,7 +1751,7 @@
                 "header-font-size": {
                     "$value": "{font-role-heading.theme.font-size.heading.lg}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-card-header-font-size",
                             "figma": "@-component/card/header-font-size"
                         }
@@ -1760,7 +1760,7 @@
                 "font-family": {
                     "$value": "{font-role-body.usa.font-family.body}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-card-font-family",
                             "figma": "@-component/card/font-family"
                         }
@@ -1769,7 +1769,7 @@
                 "font-size": {
                     "$value": "{font-role-body.theme.font-size.body.sm}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-card-font-size",
                             "figma": "@-component/card/font-size"
                         }
@@ -1778,7 +1778,7 @@
                 "border-color": {
                     "$value": "{uswds-theme.theme.color.base.lighter}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-card-border-color",
                             "figma": "@-component/card/border-color"
                         }
@@ -1787,7 +1787,7 @@
                 "border-radius": {
                     "$value": "{uswds-theme.theme.border-radius.lg}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-card-border-radius",
                             "figma": "@-component/card/border-radius"
                         }
@@ -1796,7 +1796,7 @@
                 "border-width": {
                     "$value": "{spacing.usa.spacing.0}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-card-border-width",
                             "figma": "@-component/card/border-width"
                         }
@@ -1805,7 +1805,7 @@
                 "padding-perimeter": {
                     "$value": "{spacing.usa.spacing.3}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-card-padding-perimeter",
                             "figma": "@-component/card/padding-perimeter"
                         }
@@ -1814,7 +1814,7 @@
                 "padding-y": {
                     "$value": "{spacing.usa.spacing.2}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-card-padding-y",
                             "figma": "@-component/card/padding-y"
                         }
@@ -1823,7 +1823,7 @@
                 "padding-y-half": {
                     "$value": "{spacing.usa.spacing.1}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-card-padding-y-half",
                             "figma": "@-component/card/padding-y-half"
                         }
@@ -1832,7 +1832,7 @@
                 "flag-image-width": {
                     "$value": "{spacing.usa.spacing.card-lg}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-card-flag-image-width",
                             "figma": "@-component/card/flag-image-width"
                         }
@@ -1843,7 +1843,7 @@
                 "border-radius": {
                     "$value": "{uswds-theme.theme.border-radius.sm}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-checkbox-border-radius",
                             "figma": "@-component/checkbox/border-radius"
                         }
@@ -1854,7 +1854,7 @@
                 "font-family": {
                     "$value": "{font-role-ui.usa.font-family.ui}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-collection-font-family",
                             "figma": "@-component/collection/font-family"
                         }
@@ -1863,7 +1863,7 @@
                 "header-font-family": {
                     "$value": "{font-role-ui.usa.font-family.ui}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-collection-header-font-family",
                             "figma": "@-component/collection/header-font-family"
                         }
@@ -1872,7 +1872,7 @@
                 "header-font-size": {
                     "$value": "{font-role-ui.theme.font-size.ui.md}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-collection-header-font-size",
                             "figma": "@-component/collection/header-font-size"
                         }
@@ -1881,7 +1881,7 @@
                 "font-size": {
                     "$value": "{font-role-ui.theme.font-size.ui.sm}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-collection-font-size",
                             "figma": "@-component/collection/font-size"
                         }
@@ -1892,7 +1892,7 @@
                 "font-family": {
                     "$value": "{font-role-body.usa.font-family.body}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-footer-font-family",
                             "figma": "@-component/footer/font-family"
                         }
@@ -1901,7 +1901,7 @@
                 "max-width": {
                     "$value": "{spacing.usa.spacing.desktop}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-footer-max-width",
                             "figma": "@-component/footer/max-width"
                         }
@@ -1912,7 +1912,7 @@
                 "font-family": {
                     "$value": "{font-role-ui.usa.font-family.ui}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-form-font-family",
                             "figma": "@-component/form/font-family"
                         }
@@ -1921,7 +1921,7 @@
                 "font-size": {
                     "$value": "{font-role-ui.theme.font-size.ui.sm}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-form-font-size",
                             "figma": "@-component/form/font-size"
                         }
@@ -1932,7 +1932,7 @@
                 "font-family": {
                     "$value": "{font-role-ui.usa.font-family.ui}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-header-font-family",
                             "figma": "@-component/header/font-family"
                         }
@@ -1941,7 +1941,7 @@
                 "max-width": {
                     "$value": "{spacing.usa.spacing.desktop}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-header-max-width",
                             "figma": "@-component/header/max-width"
                         }
@@ -1955,7 +1955,7 @@
                             "unit": "px"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--component-header-logo-text-width",
                                 "figma": "@-component/header/logo/text-width"
                             }
@@ -1965,7 +1965,7 @@
                 "min-width": {
                     "$value": "{spacing.usa.spacing.desktop}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-header-min-width",
                             "figma": "@-component/header/min-width"
                         }
@@ -1976,7 +1976,7 @@
                 "font-family": {
                     "$value": "{font-role-body.usa.font-family.body}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-icon-list-font-family",
                             "figma": "@-component/icon-list/font-family"
                         }
@@ -1985,7 +1985,7 @@
                 "header-font-family": {
                     "$value": "{font-role-heading.usa.font-family.heading}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-icon-list-header-font-family",
                             "figma": "@-component/icon-list/header-font-family"
                         }
@@ -1996,7 +1996,7 @@
                 "background-color": {
                     "$value": "{uswds-theme.theme.color.ink}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-identifier-background-color",
                             "figma": "@-component/identifier/background-color"
                         }
@@ -2005,7 +2005,7 @@
                 "font-family": {
                     "$value": "{font-role-ui.usa.font-family.ui}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-identifier-font-family",
                             "figma": "@-component/identifier/font-family"
                         }
@@ -2014,7 +2014,7 @@
                 "font-size": {
                     "$value": "{font-role-ui.theme.font-size.ui.sm}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-identifier-font-size",
                             "figma": "@-component/identifier/font-size"
                         }
@@ -2023,7 +2023,7 @@
                 "identity-domain-color": {
                     "$value": "{uswds-theme.theme.color.base.light}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-identifier-identity-domain-color",
                             "figma": "@-component/identifier/identity-domain-color"
                         }
@@ -2032,7 +2032,7 @@
                 "max-width": {
                     "$value": "{spacing.usa.spacing.desktop}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-identifier-max-width",
                             "figma": "@-component/identifier/max-width"
                         }
@@ -2041,7 +2041,7 @@
                 "primary-link-color": {
                     "$value": "{color.usa.color.white}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-identifier-primary-link-color",
                             "figma": "@-component/identifier/primary-link-color"
                         }
@@ -2050,7 +2050,7 @@
                 "secondary-link-color": {
                     "$value": "{uswds-theme.theme.color.base.light}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-identifier-secondary-link-color",
                             "figma": "@-component/identifier/secondary-link-color"
                         }
@@ -2059,7 +2059,7 @@
                 "link-gap": {
                     "$value": "{spacing.usa.spacing.105}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-identifier-link-gap",
                             "figma": "@-component/identifier/_link-gap"
                         }
@@ -2068,7 +2068,7 @@
                 "link-gap-desktop": {
                     "$value": "{spacing.usa.spacing.1}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-identifier-link-gap-desktop",
                             "figma": "@-component/identifier/_link-gap-desktop"
                         }
@@ -2077,7 +2077,7 @@
                 "links-gap": {
                     "$value": "{spacing.usa.spacing.4}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-identifier-links-gap",
                             "figma": "@-component/identifier/_links-gap"
                         }
@@ -2086,7 +2086,7 @@
                 "logo-height": {
                     "$value": "{spacing.usa.spacing.6}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-identifier-logo-height",
                             "figma": "@-component/identifier/_logo-height"
                         }
@@ -2095,7 +2095,7 @@
                 "section-margin-y": {
                     "$value": "{spacing.usa.spacing.2}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-identifier-section-margin-y",
                             "figma": "@-component/identifier/_section-margin-y"
                         }
@@ -2104,7 +2104,7 @@
                 "section-margin-y-small": {
                     "$value": "{spacing.usa.spacing.1}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-identifier-section-margin-y-small",
                             "figma": "@-component/identifier/_section-margin-y-small"
                         }
@@ -2115,7 +2115,7 @@
                 "background-color": {
                     "$value": "{uswds-theme.theme.body.background-color}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-in-page-navigation-background-color",
                             "figma": "@-component/in-page-navigation/background-color"
                         }
@@ -2124,7 +2124,7 @@
                 "background-padding": {
                     "$value": "{spacing.usa.spacing.2}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-in-page-navigation-background-padding",
                             "figma": "@-component/in-page-navigation/background-padding"
                         }
@@ -2133,7 +2133,7 @@
                 "background-radius": {
                     "$value": "{uswds-theme.theme.border-radius.lg}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-in-page-navigation-background-radius",
                             "figma": "@-component/in-page-navigation/background-radius"
                         }
@@ -2142,7 +2142,7 @@
                 "bar-color": {
                     "$value": "{uswds-theme.theme.color.ink}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-in-page-navigation-bar-color",
                             "figma": "@-component/in-page-navigation/bar-color"
                         }
@@ -2151,7 +2151,7 @@
                 "bar-width": {
                     "$value": "{spacing.usa.spacing.05}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-in-page-navigation-bar-width",
                             "figma": "@-component/in-page-navigation/bar-width"
                         }
@@ -2160,7 +2160,7 @@
                 "font-family": {
                     "$value": "{font-role-ui.usa.font-family.ui}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-in-page-navigation-font-family",
                             "figma": "@-component/in-page-navigation/font-family"
                         }
@@ -2169,7 +2169,7 @@
                 "link-color": {
                     "$value": "{uswds-theme.component.link.color}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-in-page-navigation-link-color",
                             "figma": "@-component/in-page-navigation/link-color"
                         }
@@ -2180,7 +2180,7 @@
                 "min-height": {
                     "$value": "{spacing.usa.spacing.6}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-input-min-height",
                             "figma": "@-component/input/min-height"
                         }
@@ -2189,7 +2189,7 @@
                 "error-background-color": {
                     "$value": "{color.usa.color.white}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-input-error-background-color",
                             "figma": "@-component/input/error-background-color"
                         }
@@ -2198,7 +2198,7 @@
                 "border-radius": {
                     "$value": "{uswds-theme.theme.border-radius.lg}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-input-border-radius",
                             "figma": "@-component/input/border-radius"
                         }
@@ -2207,7 +2207,7 @@
                 "background-color": {
                     "$value": "{uswds-theme.theme.body.background-color}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-input-background-color",
                             "figma": "@-component/input/background-color"
                         }
@@ -2216,7 +2216,7 @@
                 "max-width": {
                     "$value": "{spacing.usa.spacing.mobile-lg}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-input-max-width",
                             "figma": "@-component/input/max-width"
                         }
@@ -2225,7 +2225,7 @@
                 "select-size": {
                     "$value": "{spacing.usa.spacing.205}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-input-select-size",
                             "figma": "@-component/input/select-size"
                         }
@@ -2234,7 +2234,7 @@
                 "select-border-width": {
                     "$value": "{spacing.usa.spacing.2px}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-input-select-border-width",
                             "figma": "@-component/input/select-border-width"
                         }
@@ -2243,7 +2243,7 @@
                 "state-border-width": {
                     "$value": "{spacing.usa.spacing.05}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-input-state-border-width",
                             "figma": "@-component/input/state-border-width"
                         }
@@ -2252,7 +2252,7 @@
                 "tile-border-radius": {
                     "$value": "{uswds-theme.theme.border-radius.md}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-input-tile-border-radius",
                             "figma": "@-component/input/tile-border-radius"
                         }
@@ -2261,7 +2261,7 @@
                 "tile-border-width": {
                     "$value": "{spacing.usa.spacing.2px}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-input-tile-border-width",
                             "figma": "@-component/input/tile-border-width"
                         }
@@ -2272,7 +2272,7 @@
                 "color": {
                     "$value": "{uswds-theme.theme.color.primary.dark}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-link-color",
                             "figma": "@-component/link/color"
                         }
@@ -2281,7 +2281,7 @@
                 "hover-color": {
                     "$value": "{uswds-theme.theme.color.primary.darker}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-link-hover-color",
                             "figma": "@-component/link/hover-color"
                         }
@@ -2290,7 +2290,7 @@
                 "active-color": {
                     "$value": "{color.usa.color.black}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-link-active-color",
                             "figma": "@-component/link/active-color"
                         }
@@ -2299,7 +2299,7 @@
                 "visited-color": {
                     "$value": "{color.usa.color.violet.70v}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-link-visited-color",
                             "figma": "@-component/link/visited-color"
                         }
@@ -2308,7 +2308,7 @@
                 "reverse-color": {
                     "$value": "{uswds-theme.theme.color.primary.light}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-link-reverse-color",
                             "figma": "@-component/link/reverse-color"
                         }
@@ -2317,7 +2317,7 @@
                 "reverse-hover-color": {
                     "$value": "{uswds-theme.theme.color.primary.lighter}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-link-reverse-hover-color",
                             "figma": "@-component/link/reverse-hover-color"
                         }
@@ -2326,7 +2326,7 @@
                 "reverse-active-color": {
                     "$value": "{color.usa.color.white}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-link-reverse-active-color",
                             "figma": "@-component/link/reverse-active-color"
                         }
@@ -2341,7 +2341,7 @@
                         "unit": "px"
                     },
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-megamenu-columns",
                             "figma": "@-component/megamenu/columns"
                         }
@@ -2352,7 +2352,7 @@
                 "border-radius": {
                     "$value": "{uswds-theme.theme.border-radius.lg}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-modal-border-radius",
                             "figma": "@-component/modal/border-radius"
                         }
@@ -2361,7 +2361,7 @@
                 "lg-content-max-width": {
                     "$value": "{spacing.usa.spacing.tablet}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-modal-lg-content-max-width",
                             "figma": "@-component/modal/lg-content-max-width"
                         }
@@ -2370,7 +2370,7 @@
                 "lg-max-width": {
                     "$value": "{spacing.usa.spacing.tablet-lg}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-modal-lg-max-width",
                             "figma": "@-component/modal/lg-max-width"
                         }
@@ -2381,7 +2381,7 @@
                 "font-family": {
                     "$value": "{font-role-ui.usa.font-family.ui}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-navigation-font-family",
                             "figma": "@-component/navigation/font-family"
                         }
@@ -2392,7 +2392,7 @@
                 "background-color": {
                     "$value": "{uswds-theme.theme.body.background-color}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-pagination-background-color",
                             "figma": "@-component/pagination/background-color"
                         }
@@ -2401,7 +2401,7 @@
                 "button-border-radius": {
                     "$value": "{uswds-theme.theme.border-radius.md}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-pagination-button-border-radius",
                             "figma": "@-component/pagination/button-border-radius"
                         }
@@ -2410,7 +2410,7 @@
                 "button-border-width": {
                     "$value": "{spacing.usa.spacing.1px}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-pagination-button-border-width",
                             "figma": "@-component/pagination/button-border-width"
                         }
@@ -2419,7 +2419,7 @@
                 "font-family": {
                     "$value": "{font-role-ui.usa.font-family.ui}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-pagination-font-family",
                             "figma": "@-component/pagination/font-family"
                         }
@@ -2430,7 +2430,7 @@
                 "font-family": {
                     "$value": "{font-role-ui.usa.font-family.ui}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-process-list-font-family",
                             "figma": "@-component/process-list/font-family"
                         }
@@ -2439,7 +2439,7 @@
                 "font-size": {
                     "$value": "{font-role-ui.theme.font-size.ui.sm}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-process-list-font-size",
                             "figma": "@-component/process-list/font-size"
                         }
@@ -2449,7 +2449,7 @@
                     "color": {
                         "$value": "{uswds-theme.theme.color.primary.lighter}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--component-process-list-connector-color",
                                 "figma": "@-component/process-list/connector/color"
                             }
@@ -2458,7 +2458,7 @@
                     "width": {
                         "$value": "{spacing.usa.spacing.1}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--component-process-list-connector-width",
                                 "figma": "@-component/process-list/connector/width"
                             }
@@ -2469,7 +2469,7 @@
                     "background-color": {
                         "$value": "{color.usa.color.white}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--component-process-list-counter-background-color",
                                 "figma": "@-component/process-list/counter/background-color"
                             }
@@ -2478,7 +2478,7 @@
                     "border-color": {
                         "$value": "{uswds-theme.theme.color.ink}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--component-process-list-counter-border-color",
                                 "figma": "@-component/process-list/counter/border-color"
                             }
@@ -2487,7 +2487,7 @@
                     "border-width": {
                         "$value": "{spacing.usa.spacing.05}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--component-process-list-counter-border-width",
                                 "figma": "@-component/process-list/counter/border-width"
                             }
@@ -2496,7 +2496,7 @@
                     "font-family": {
                         "$value": "{font-role-ui.usa.font-family.ui}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--component-process-list-counter-font-family",
                                 "figma": "@-component/process-list/counter/font-family"
                             }
@@ -2505,7 +2505,7 @@
                     "font-size": {
                         "$value": "{font-role-ui.theme.font-size.ui.lg}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--component-process-list-counter-font-size",
                                 "figma": "@-component/process-list/counter/font-size"
                             }
@@ -2514,7 +2514,7 @@
                     "gap-color": {
                         "$value": "{color.usa.color.white}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--component-process-list-counter-gap-color",
                                 "figma": "@-component/process-list/counter/gap-color"
                             }
@@ -2523,7 +2523,7 @@
                     "gap-width": {
                         "$value": "{spacing.usa.spacing.05}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--component-process-list-counter-gap-width",
                                 "figma": "@-component/process-list/counter/gap-width"
                             }
@@ -2532,7 +2532,7 @@
                     "size": {
                         "$value": "{spacing.usa.spacing.5}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--component-process-list-counter-size",
                                 "figma": "@-component/process-list/counter/size"
                             }
@@ -2541,7 +2541,7 @@
                     "text-color": {
                         "$value": "{uswds-theme.theme.color.ink}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--component-process-list-counter-text-color",
                                 "figma": "@-component/process-list/counter/text-color"
                             }
@@ -2552,7 +2552,7 @@
                     "color": {
                         "$value": "{uswds-theme.theme.color.ink}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--component-process-list-heading-color",
                                 "figma": "@-component/process-list/heading/color"
                             }
@@ -2561,7 +2561,7 @@
                     "font-family": {
                         "$value": "{font-role-ui.usa.font-family.ui}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--component-process-list-heading-font-family",
                                 "figma": "@-component/process-list/heading/font-family"
                             }
@@ -2570,7 +2570,7 @@
                     "font-size": {
                         "$value": "{font-role-ui.theme.font-size.ui.lg}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--component-process-list-heading-font-size",
                                 "figma": "@-component/process-list/heading/font-size"
                             }
@@ -2582,7 +2582,7 @@
                 "h1-font-size": {
                     "$value": "{font-role-heading.theme.font-size.heading.2xl}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-prose-h1-font-size",
                             "figma": "@-component/prose/h1-font-size"
                         }
@@ -2591,7 +2591,7 @@
                 "h2-font-size": {
                     "$value": "{font-role-heading.theme.font-size.heading.xl}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-prose-h2-font-size",
                             "figma": "@-component/prose/h2-font-size"
                         }
@@ -2600,7 +2600,7 @@
                 "h3-font-size": {
                     "$value": "{font-role-heading.theme.font-size.heading.lg}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-prose-h3-font-size",
                             "figma": "@-component/prose/h3-font-size"
                         }
@@ -2609,7 +2609,7 @@
                 "h4-font-size": {
                     "$value": "{font-role-heading.theme.font-size.heading.sm}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-prose-h4-font-size",
                             "figma": "@-component/prose/h4-font-size"
                         }
@@ -2618,7 +2618,7 @@
                 "h5-font-size": {
                     "$value": "{font-role-heading.theme.font-size.heading.xs}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-prose-h5-font-size",
                             "figma": "@-component/prose/h5-font-size"
                         }
@@ -2627,7 +2627,7 @@
                 "h6-font-size": {
                     "$value": "{font-role-heading.theme.font-size.heading.3xs}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-prose-h6-font-size",
                             "figma": "@-component/prose/h6-font-size"
                         }
@@ -2636,7 +2636,7 @@
                 "small-font-size": {
                     "$value": "{font-role-body.theme.font-size.body.2xs}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-prose-small-font-size",
                             "figma": "@-component/prose/small-font-size"
                         }
@@ -2645,7 +2645,7 @@
                 "display-font-size": {
                     "$value": "{font-role-heading.theme.font-size.heading.3xl}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-prose-display-font-size",
                             "figma": "@-component/prose/display-font-size"
                         }
@@ -2656,7 +2656,7 @@
                 "current-border-width": {
                     "$value": "{spacing.usa.spacing.05}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-sidenav-current-border-width",
                             "figma": "@-component/sidenav/current-border-width"
                         }
@@ -2665,7 +2665,7 @@
                 "font-family": {
                     "$value": "{font-role-ui.usa.font-family.ui}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-sidenav-font-family",
                             "figma": "@-component/sidenav/font-family"
                         }
@@ -2676,7 +2676,7 @@
                 "max-width": {
                     "$value": "{spacing.usa.spacing.desktop}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-site-alert-max-width",
                             "figma": "@-component/site-alert/max-width"
                         }
@@ -2687,7 +2687,7 @@
                 "background-color": {
                     "$value": "{color.usa.color.white}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-step-indicator-background-color",
                             "figma": "@-component/step-indicator/background-color"
                         }
@@ -2696,7 +2696,7 @@
                 "font-family": {
                     "$value": "{font-role-ui.usa.font-family.ui}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-step-indicator-font-family",
                             "figma": "@-component/step-indicator/font-family"
                         }
@@ -2705,7 +2705,7 @@
                 "min-width": {
                     "$value": "{spacing.usa.spacing.tablet}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-step-indicator-min-width",
                             "figma": "@-component/step-indicator/min-width"
                         }
@@ -2714,7 +2714,7 @@
                 "text-pending-color": {
                     "$value": "{uswds-theme.theme.color.base.dark}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-step-indicator-text-pending-color",
                             "figma": "@-component/step-indicator/text-pending-color"
                         }
@@ -2724,7 +2724,7 @@
                     "gap": {
                         "$value": "{spacing.usa.spacing.05}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--component-step-indicator-counter-gap",
                                 "figma": "@-component/step-indicator/counter/gap"
                             }
@@ -2733,7 +2733,7 @@
                     "border-width": {
                         "$value": "{spacing.usa.spacing.05}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--component-step-indicator-counter-border-width",
                                 "figma": "@-component/step-indicator/counter/border-width"
                             }
@@ -2744,7 +2744,7 @@
                     "color": {
                         "$value": "{uswds-theme.theme.color.ink}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--component-step-indicator-heading-color",
                                 "figma": "@-component/step-indicator/heading/color"
                             }
@@ -2753,7 +2753,7 @@
                     "font-family": {
                         "$value": "{font-role-ui.usa.font-family.ui}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--component-step-indicator-heading-font-family",
                                 "figma": "@-component/step-indicator/heading/font-family"
                             }
@@ -2762,7 +2762,7 @@
                     "font-size": {
                         "$value": "{font-role-ui.theme.font-size.ui.lg}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--component-step-indicator-heading-font-size",
                                 "figma": "@-component/step-indicator/heading/font-size"
                             }
@@ -2771,7 +2771,7 @@
                     "font-size-small": {
                         "$value": "{font-role-ui.theme.font-size.ui.md}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--component-step-indicator-heading-font-size-small",
                                 "figma": "@-component/step-indicator/heading/font-size-small"
                             }
@@ -2782,7 +2782,7 @@
                     "font-size": {
                         "$value": "{font-role-ui.theme.font-size.ui.sm}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--component-step-indicator-label-font-size",
                                 "figma": "@-component/step-indicator/label/font-size"
                             }
@@ -2793,7 +2793,7 @@
                     "color-pending": {
                         "$value": "{color.usa.color.gray.40}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--component-step-indicator-segment-color-pending",
                                 "figma": "@-component/step-indicator/segment/color-pending"
                             }
@@ -2802,7 +2802,7 @@
                     "color-complete": {
                         "$value": "{uswds-theme.theme.color.primary.darker}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--component-step-indicator-segment-color-complete",
                                 "figma": "@-component/step-indicator/segment/color-complete"
                             }
@@ -2811,7 +2811,7 @@
                     "color-current": {
                         "$value": "{uswds-theme.theme.color.primary.medium}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--component-step-indicator-segment-color-current",
                                 "figma": "@-component/step-indicator/segment/color-current"
                             }
@@ -2820,7 +2820,7 @@
                     "gap": {
                         "$value": "{spacing.usa.spacing.2px}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--component-step-indicator-segment-gap",
                                 "figma": "@-component/step-indicator/segment/gap"
                             }
@@ -2829,7 +2829,7 @@
                     "height": {
                         "$value": "{spacing.usa.spacing.1}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--component-step-indicator-segment-height",
                                 "figma": "@-component/step-indicator/segment/height"
                             }
@@ -2841,7 +2841,7 @@
                 "border-color": {
                     "$value": "{uswds-theme.theme.color.info.dark}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-summary-box-border-color",
                             "figma": "@-component/summary-box/border-color"
                         }
@@ -2850,7 +2850,7 @@
                 "background-color": {
                     "$value": "{uswds-theme.theme.color.info.lightest}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-summary-box-background-color",
                             "figma": "@-component/summary-box/background-color"
                         }
@@ -2859,7 +2859,7 @@
                 "border-width": {
                     "$value": "{spacing.usa.spacing.1px}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-summary-box-border-width",
                             "figma": "@-component/summary-box/border-width"
                         }
@@ -2868,7 +2868,7 @@
                 "border-radius": {
                     "$value": "{uswds-theme.theme.border-radius.md}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-summary-box-border-radius",
                             "figma": "@-component/summary-box/border-radius"
                         }
@@ -2877,7 +2877,7 @@
                 "font-family": {
                     "$value": "{font-role-ui.usa.font-family.ui}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-summary-box-font-family",
                             "figma": "@-component/summary-box/font-family"
                         }
@@ -2886,7 +2886,7 @@
                 "link-color": {
                     "$value": "{uswds-theme.component.link.color}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-summary-box-link-color",
                             "figma": "@-component/summary-box/link-color"
                         }
@@ -2895,7 +2895,7 @@
                 "text-color": {
                     "$value": "{uswds-theme.theme.body.text-color}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-summary-box-text-color",
                             "figma": "@-component/summary-box/text-color"
                         }
@@ -2906,7 +2906,7 @@
                 "background-color": {
                     "$value": "{uswds-theme.theme.color.ink}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-tooltip-background-color",
                             "figma": "@-component/tooltip/background-color"
                         }
@@ -2915,7 +2915,7 @@
                 "font-color": {
                     "$value": "{uswds-theme.theme.color.base.lightest}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-tooltip-font-color",
                             "figma": "@-component/tooltip/font-color"
                         }
@@ -2924,7 +2924,7 @@
                 "font-size": {
                     "$value": "{font-role-ui.theme.font-size.ui.xs}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-tooltip-font-size",
                             "figma": "@-component/tooltip/font-size"
                         }
@@ -2935,7 +2935,7 @@
                 "background-color": {
                     "$value": "{uswds-theme.theme.body.background-color}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-table-background-color",
                             "figma": "@-component/table/background-color"
                         }
@@ -2944,7 +2944,7 @@
                 "border-color": {
                     "$value": "{uswds-theme.theme.color.ink}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-table-border-color",
                             "figma": "@-component/table/border-color"
                         }
@@ -2953,7 +2953,7 @@
                 "header-background-color": {
                     "$value": "{uswds-theme.theme.color.base.lighter}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-table-header-background-color",
                             "figma": "@-component/table/header-background-color"
                         }
@@ -2962,7 +2962,7 @@
                 "header-text-color": {
                     "$value": "{uswds-theme.theme.color.ink}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-table-header-text-color",
                             "figma": "@-component/table/header-text-color"
                         }
@@ -2971,7 +2971,7 @@
                 "sorted-background-color": {
                     "$value": "{uswds-theme.theme.color.accent-cool.lighter}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-table-sorted-background-color",
                             "figma": "@-component/table/sorted-background-color"
                         }
@@ -2980,7 +2980,7 @@
                 "sorted-header-background-color": {
                     "$value": "{uswds-theme.theme.color.accent-cool.light}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-table-sorted-header-background-color",
                             "figma": "@-component/table/sorted-header-background-color"
                         }
@@ -2989,7 +2989,7 @@
                 "sorted-icon-color": {
                     "$value": "{uswds-theme.theme.color.ink}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-table-sorted-icon-color",
                             "figma": "@-component/table/sorted-icon-color"
                         }
@@ -2998,7 +2998,7 @@
                 "sorted-stripe-background-color": {
                     "$value": "{color.usa.color.blue-cool.10v}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-table-sorted-stripe-background-color",
                             "figma": "@-component/table/sorted-stripe-background-color"
                         }
@@ -3007,7 +3007,7 @@
                 "stripe-background-color": {
                     "$value": "{uswds-theme.theme.color.base.lightest}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-table-stripe-background-color",
                             "figma": "@-component/table/stripe-background-color"
                         }
@@ -3016,7 +3016,7 @@
                 "stripe-text-color": {
                     "$value": "{uswds-theme.theme.color.ink}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-table-stripe-text-color",
                             "figma": "@-component/table/stripe-text-color"
                         }
@@ -3025,7 +3025,7 @@
                 "text-color": {
                     "$value": "{uswds-theme.theme.color.ink}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-table-text-color",
                             "figma": "@-component/table/text-color"
                         }
@@ -3034,7 +3034,7 @@
                 "unsorted-icon-color": {
                     "$value": "{uswds-theme.theme.color.base.medium}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--component-table-unsorted-icon-color",
                             "figma": "@-component/table/unsorted-icon-color"
                         }

@@ -21,9 +21,9 @@ const insetToVariable = (insetProp: number | string) => {
  * The line is decorative: a separator hidden from assistive technology, as in React. Grouping that matters to a
  * listener comes from headings or list structure.
  *
- * @element pttrn-divider
+ * @element ptrn-divider
  */
-export class PttrnDivider extends LitElement {
+export class PtrnDivider extends LitElement {
     static properties = {
         orientation: { type: String },
         thickness: { type: String },
@@ -62,7 +62,7 @@ export class PttrnDivider extends LitElement {
             aria-orientation=${orientation}
             data-orientation=${orientation}
             ?data-hide-padding=${this.hidePadding}
-            data-pttrn="divider"
+            data-ptrn="divider"
             data-thickness=${this.thickness || 'light'}
             role="separator"
             style=${styleMap({ '--inset': insetToVariable(this.inset) })}
@@ -70,10 +70,10 @@ export class PttrnDivider extends LitElement {
     }
 }
 
-define('pttrn-divider', PttrnDivider);
+define('ptrn-divider', PtrnDivider);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-divider': PttrnDivider;
+        'ptrn-divider': PtrnDivider;
     }
 }

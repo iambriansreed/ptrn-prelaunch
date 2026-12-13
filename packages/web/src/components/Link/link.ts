@@ -18,9 +18,9 @@ const ICONS: Record<string, string> = { chevron, external, link: linkIcon };
  * An external link (`trailing-icon="external"`) opens in a new tab and says so: "(opens in a new tab)" is part of its
  * accessible name. The icon is decorative.
  *
- * @element pttrn-link
+ * @element ptrn-link
  */
-export class PttrnLink extends LitElement {
+export class PtrnLink extends LitElement {
     static properties = {
         label: { type: String },
         href: { type: String },
@@ -66,7 +66,7 @@ export class PttrnLink extends LitElement {
         const icon = this.trailingIcon ? ICONS[this.trailingIcon] : undefined;
         const isExternal = this.trailingIcon === 'external';
         return html`<a
-            data-pttrn="link"
+            data-ptrn="link"
             data-size=${this.size && this.size !== 'base' ? this.size : nothing}
             ?data-subtle=${this.variant === 'subtle'}
             ?data-subtle-inverse=${this.variant === 'subtle-inverse'}
@@ -81,10 +81,10 @@ export class PttrnLink extends LitElement {
     }
 }
 
-define('pttrn-link', PttrnLink);
+define('ptrn-link', PtrnLink);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-link': PttrnLink;
+        'ptrn-link': PtrnLink;
     }
 }

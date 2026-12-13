@@ -1,4 +1,4 @@
-// The menu surface of @ptrn/react's Menu (`[data-pttrn-utility='menu']`), for elements that render a menu or listbox
+// The menu surface of @ptrn/react's Menu (`[data-ptrn-utility='menu']`), for elements that render a menu or listbox
 // in their own shadow root (Breadcrumb's overflow, Menu, Select). Include it in the rule for that element.
 @mixin menu {
     width: 332px;

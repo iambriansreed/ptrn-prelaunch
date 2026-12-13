@@ -15,7 +15,7 @@ export type PopoverActionDetail = { action: 'primary' | 'secondary' };
 /**
  * Brief message that provides additional guidance and helps users perform an action if needed.
  *
- * Wrap the trigger: `<pttrn-popover header="Title" content="Message"><button>Open</button></pttrn-popover>`. The first
+ * Wrap the trigger: `<ptrn-popover header="Title" content="Message"><button>Open</button></ptrn-popover>`. The first
  * child element is the trigger; clicking it opens a panel next to it in a popover in the top layer, with an arrow, a
  * close button and up to two actions. Focus moves into the panel and stays there while it is open; the close button and
  * Escape close it and return focus to the trigger, and a click outside closes it.
@@ -30,17 +30,17 @@ export type PopoverActionDetail = { action: 'primary' | 'secondary' };
  * - `disabled` becomes the `disabled` attribute
  * - `refWidth` becomes the `ref-width` attribute
  * - `callToAction` and `secondaryCallToAction` become the `action-label` and `secondary-action-label` attributes and the
- *   `pttrn-action` event
+ *   `ptrn-action` event
  * - `children` (a render function given the trigger props) becomes the default slot; the element wires the trigger
  *   itself.
  *
- * @fires {CustomEvent<{ open: boolean }>} pttrn-toggle - After the user opens or closes the popover.
- * @fires {CustomEvent<{ action: 'primary' | 'secondary' }>} pttrn-action - When an action button is clicked.
- * @element pttrn-popover
+ * @fires {CustomEvent<{ open: boolean }>} ptrn-toggle - After the user opens or closes the popover.
+ * @fires {CustomEvent<{ action: 'primary' | 'secondary' }>} ptrn-action - When an action button is clicked.
+ * @element ptrn-popover
  * @slot - The trigger, one element.
  * @csspart panel - The floating panel.
  */
-export class PttrnPopover extends LitElement {
+export class PtrnPopover extends LitElement {
     static properties = {
         header: { type: String },
         content: { type: String },
@@ -71,7 +71,7 @@ export class PttrnPopover extends LitElement {
     /** Whether the panel is open. */
     declare open: boolean;
 
-    private readonly _panelId = uniqueId('pttrn-popover');
+    private readonly _panelId = uniqueId('ptrn-popover');
     /** The light-DOM node holding the panel's text, so the trigger's aria-describedby can reach it. */
     private readonly _description = Object.assign(document.createElement('span'), { hidden: true });
     private _trigger: HTMLElement | null = null;
@@ -98,7 +98,7 @@ export class PttrnPopover extends LitElement {
     }
 
     private get _panel() {
-        return this.renderRoot.querySelector<HTMLElement>('[data-pttrn="popover"]');
+        return this.renderRoot.querySelector<HTMLElement>('[data-ptrn="popover"]');
     }
 
     private readonly _onTriggerClick = () => this._setOpen(!this.open, false);
@@ -106,7 +106,7 @@ export class PttrnPopover extends LitElement {
     private _setOpen(open: boolean, returnFocus: boolean) {
         if (this.disabled || open === this.open) return;
         this.open = open;
-        emit<PopoverToggleDetail>(this, 'pttrn-toggle', { open });
+        emit<PopoverToggleDetail>(this, 'ptrn-toggle', { open });
         if (!open && returnFocus) this._trigger?.focus();
     }
 
@@ -212,7 +212,7 @@ export class PttrnPopover extends LitElement {
     }
 
     private _action(action: PopoverActionDetail['action']) {
-        emit<PopoverActionDetail>(this, 'pttrn-action', { action });
+        emit<PopoverActionDetail>(this, 'ptrn-action', { action });
     }
 
     private _renderPanel() {
@@ -222,7 +222,7 @@ export class PttrnPopover extends LitElement {
             </button>`;
         return html`<div
             data-placement=${this.placement}
-            data-pttrn="popover"
+            data-ptrn="popover"
             part="panel"
             popover="manual"
             tabindex="-1"
@@ -230,7 +230,7 @@ export class PttrnPopover extends LitElement {
         >
             <header>
                 <span data-header>${this.header}</span>
-                <pttrn-tooltip label="Close" placement="top">
+                <ptrn-tooltip label="Close" placement="top">
                     <button
                         data-close
                         data-size="medium"
@@ -241,7 +241,7 @@ export class PttrnPopover extends LitElement {
                         <span aria-hidden="true" data-button-icon>${unsafeSVG(closeIcon)}</span
                         ><span aria-hidden="true" data-touch-target></span>
                     </button>
-                </pttrn-tooltip>
+                </ptrn-tooltip>
             </header>
             <div data-content>
                 <div data-text>${this.content}</div>
@@ -260,10 +260,10 @@ export class PttrnPopover extends LitElement {
     }
 }
 
-define('pttrn-popover', PttrnPopover);
+define('ptrn-popover', PtrnPopover);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-popover': PttrnPopover;
+        'ptrn-popover': PtrnPopover;
     }
 }

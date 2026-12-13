@@ -1,4 +1,4 @@
-[data-pttrn='checkbox-group'] {
+[data-ptrn='checkbox-group'] {
     display: flex;
     flex-direction: column;
     gap: 0;
@@ -6,7 +6,7 @@
 
     --list-item-height: 'auto';
 
-    [data-pttrn='list-item'] {
+    [data-ptrn='list-item'] {
         background: transparent;
     }
 }

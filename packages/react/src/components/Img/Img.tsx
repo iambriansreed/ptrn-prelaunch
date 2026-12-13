@@ -27,5 +27,5 @@ export type ImgProps = {
  * @phase Backlog
  */
 export function Img({ alt, ...props }: ElementProps<ImgProps, 'img'>) {
-    return <img {...props} alt={alt} data-pttrn="img" />;
+    return <img {...props} alt={alt} data-ptrn="img" />;
 }

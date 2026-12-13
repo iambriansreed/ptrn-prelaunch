@@ -1,19 +1,19 @@
 import { PropertyDeclarations, html } from 'lit';
 import { define } from '../../utils/define';
 import { TooltipController, tooltipTemplate } from '../../utils/tooltip-controller';
-import { PttrnTabListItemBase } from './tab-list';
+import { PtrnTabListItemBase } from './tab-list';
 import styles from './segmented-control-item.scss';
 
 /**
- * One segment of a `pttrn-segmented-control`: the tab itself. With the control's `icons-only`, the label is hidden,
+ * One segment of a `ptrn-segmented-control`: the tab itself. With the control's `icons-only`, the label is hidden,
  * still names the segment, and shows as a tooltip while the segment is hovered or focused.
  *
- * @element pttrn-segmented-control-item
+ * @element ptrn-segmented-control-item
  * @slot icon - An icon shown before the label while the segment is not selected.
  * @slot icon-selected - An icon shown instead while the segment is selected.
  * @csspart tooltip - The tooltip of an icon-only segment.
  */
-export class PttrnSegmentedControlItem extends PttrnTabListItemBase {
+export class PtrnSegmentedControlItem extends PtrnTabListItemBase {
     static properties: PropertyDeclarations = {
         _iconsOnly: { type: Boolean, attribute: 'data-icons-only' },
     };
@@ -24,7 +24,7 @@ export class PttrnSegmentedControlItem extends PttrnTabListItemBase {
     declare _iconsOnly: boolean;
 
     private readonly _tooltip = new TooltipController(this, {
-        popover: () => this.renderRoot.querySelector<HTMLElement>('[data-pttrn="tooltip"]'),
+        popover: () => this.renderRoot.querySelector<HTMLElement>('[data-ptrn="tooltip"]'),
     });
 
     constructor() {
@@ -46,10 +46,10 @@ export class PttrnSegmentedControlItem extends PttrnTabListItemBase {
     }
 }
 
-define('pttrn-segmented-control-item', PttrnSegmentedControlItem);
+define('ptrn-segmented-control-item', PtrnSegmentedControlItem);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-segmented-control-item': PttrnSegmentedControlItem;
+        'ptrn-segmented-control-item': PtrnSegmentedControlItem;
     }
 }

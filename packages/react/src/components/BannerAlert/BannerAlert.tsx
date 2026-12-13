@@ -84,7 +84,7 @@ export function BannerAlert({
     elevated = false,
 }: ElementProps<BannerAlertProps, 'div'>) {
     return (
-        <div data-elevated={elevated || undefined} data-pttrn="banner-alert" data-variant={variant} role="alert">
+        <div data-elevated={elevated || undefined} data-ptrn="banner-alert" data-variant={variant} role="alert">
             <div aria-hidden data-icon-bar>
                 {variant === 'error' && <SvgErrorFill />}
                 {variant === 'informational' && <SvgInfoFill />}

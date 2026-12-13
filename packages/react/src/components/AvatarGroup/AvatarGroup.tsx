@@ -90,7 +90,7 @@ export function AvatarGroup({ items, size = 'small', max: maxProp = 5, variant =
     const overflowItems = items.slice(max);
 
     return !Array.isArray(items) || !items?.length ? null : (
-        <div data-max={max} data-pttrn="avatar-group" data-size={size} data-variant={variant} style={style}>
+        <div data-max={max} data-ptrn="avatar-group" data-size={size} data-variant={variant} style={style}>
             <div data-wrap>
                 {items.slice(0, max).map((item, index) => (
                     <Avatar key={index} {...item} focusable size={size} />

@@ -91,7 +91,7 @@ describe('src/stdio.integration.test.ts - ptrn-mcp over stdio', () => {
 
     test('get_guidelines returns the guide as text', async () => {
         const result = (await client.callTool({ name: 'get_guidelines', arguments: {} })) as TextResult;
-        assert.match(result.content[0].text, /Building UI with pttrn/);
+        assert.match(result.content[0].text, /Building UI with ptrn/);
     });
 
     test('build_ui embeds the request and the process', async () => {

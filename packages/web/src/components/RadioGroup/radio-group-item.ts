@@ -2,12 +2,12 @@ import { LitElement, PropertyValues, css } from 'lit';
 import { define } from '../../utils/define';
 
 /**
- * One option of a `pttrn-radio-group`. It renders nothing itself: the group draws every option as a native radio in its
+ * One option of a `ptrn-radio-group`. It renders nothing itself: the group draws every option as a native radio in its
  * own shadow root, so the radios form one keyboard group.
  *
- * @element pttrn-radio-group-item
+ * @element ptrn-radio-group-item
  */
-export class PttrnRadioGroupItem extends LitElement {
+export class PtrnRadioGroupItem extends LitElement {
     static properties = {
         value: { type: String, reflect: true },
         label: { type: String, reflect: true },
@@ -49,10 +49,10 @@ export class PttrnRadioGroupItem extends LitElement {
     }
 }
 
-define('pttrn-radio-group-item', PttrnRadioGroupItem);
+define('ptrn-radio-group-item', PtrnRadioGroupItem);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-radio-group-item': PttrnRadioGroupItem;
+        'ptrn-radio-group-item': PtrnRadioGroupItem;
     }
 }

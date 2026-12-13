@@ -7,7 +7,7 @@ import { hasNoBasicA11yIssues } from '-/rtl/hasNoBasicA11yIssues';
 import { describeBehaviors } from '-/rtl/spec';
 import { render, screen } from '-/rtl/util';
 
-const avatar = () => document.querySelector('[data-pttrn="avatar"]') as HTMLElement;
+const avatar = () => document.querySelector('[data-ptrn="avatar"]') as HTMLElement;
 
 describe('Avatar (RTL)', () => {
     it('renders', () => {

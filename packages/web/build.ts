@@ -48,7 +48,7 @@ const shared = {
 
 async function main() {
     const start = Date.now();
-    console.log('\x1b[34mBuilding pttrn web components...\x1b[0m');
+    console.log('\x1b[34mBuilding ptrn web components...\x1b[0m');
 
     fs.rmSync(dist, { recursive: true, force: true });
 
@@ -74,7 +74,7 @@ async function main() {
     await build({
         ...shared,
         entryPoints: [path.join(root, 'src/index.ts')],
-        outfile: path.join(dist, 'cdn/pttrn-web.min.js'),
+        outfile: path.join(dist, 'cdn/ptrn-web.min.js'),
         minify: true,
     });
 
@@ -83,7 +83,7 @@ async function main() {
     // 4. The Custom Elements Manifest (dist/custom-elements.json), see custom-elements-manifest.config.mjs.
     execSync('npx cem analyze', { cwd: root, stdio: 'inherit' });
 
-    console.log(`\x1b[32mpttrn web components build completed successfully (${(Date.now() - start) / 1000}s)\x1b[0m`);
+    console.log(`\x1b[32mptrn web components build completed successfully (${(Date.now() - start) / 1000}s)\x1b[0m`);
 }
 
 main().catch((error) => {

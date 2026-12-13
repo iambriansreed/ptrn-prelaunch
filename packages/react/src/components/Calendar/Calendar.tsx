@@ -100,7 +100,7 @@ export function Calendar({ id, value: valueProp, onChange, focusTrap = false }: 
     });
 
     return (
-        <div data-pttrn="calendar" id={baseId}>
+        <div data-ptrn="calendar" id={baseId}>
             <div data-header>
                 <Button
                     icon={<SvgKeyboardDoubleArrowLeft />}

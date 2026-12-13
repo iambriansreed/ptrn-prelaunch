@@ -32,8 +32,8 @@ export function AvatarGroupOverflow({ items: itemsProp, overflow, size }: Avatar
         <>
             <button
                 {...triggerProps}
-                data-pttrn="avatar"
-                data-pttrn-owner="avatar-overflow"
+                data-ptrn="avatar"
+                data-ptrn-owner="avatar-overflow"
                 data-size={size}
                 ref={setReference}
                 type="button"

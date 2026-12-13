@@ -27,7 +27,7 @@ if (updateMeta) execSync(`npm run meta`, { stdio: 'inherit' });
 /**
  * Runs the search index generation script and starts the Vite development server.
  *
- * This script generates the search index for the pttrn UI components and then starts the Vite server.
+ * This script generates the search index for the ptrn UI components and then starts the Vite server.
  */
 
 execSync([`rm -rf node_modules/.vite`, `UPDATE_META=${updateMeta} vite dev --force --open`].join(' && '), {

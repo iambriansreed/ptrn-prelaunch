@@ -2,12 +2,12 @@ import { LitElement } from 'lit';
 import { define } from '../../utils/define';
 
 /**
- * One page of a `pttrn-breadcrumb` trail. It renders nothing itself: the breadcrumb reads its `label` and `href` and
+ * One page of a `ptrn-breadcrumb` trail. It renders nothing itself: the breadcrumb reads its `label` and `href` and
  * draws the trail, so the links, the overflow menu and the button that opens it share one shadow root.
  *
- * @element pttrn-breadcrumb-item
+ * @element ptrn-breadcrumb-item
  */
-export class PttrnBreadcrumbItem extends LitElement {
+export class PtrnBreadcrumbItem extends LitElement {
     static properties = {
         label: { type: String, reflect: true },
         href: { type: String, reflect: true },
@@ -30,10 +30,10 @@ export class PttrnBreadcrumbItem extends LitElement {
     }
 }
 
-define('pttrn-breadcrumb-item', PttrnBreadcrumbItem);
+define('ptrn-breadcrumb-item', PtrnBreadcrumbItem);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-breadcrumb-item': PttrnBreadcrumbItem;
+        'ptrn-breadcrumb-item': PtrnBreadcrumbItem;
     }
 }

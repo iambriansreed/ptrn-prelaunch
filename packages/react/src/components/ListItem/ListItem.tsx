@@ -180,8 +180,8 @@ function ListItem<As extends ElementType = ElementType>({
             data-action={actionable || undefined}
             data-active={active || undefined}
             data-disabled={isDisabled || undefined}
-            data-pttrn="list-item"
-            data-pttrn-owner={owner || undefined}
+            data-ptrn="list-item"
+            data-ptrn-owner={owner || undefined}
             data-readonly={isReadOnly || undefined}
             data-width={width === 'hug' ? 'hug' : undefined}
             id={id}

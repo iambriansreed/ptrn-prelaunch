@@ -14,7 +14,7 @@ const OFFSET = 8;
  * `controller.trigger` onto the trigger's event bindings.
  */
 export class TooltipController implements ReactiveController {
-    readonly id = uniqueId('pttrn-tooltip');
+    readonly id = uniqueId('ptrn-tooltip');
     open = false;
 
     constructor(
@@ -86,7 +86,7 @@ export class TooltipController implements ReactiveController {
 
     /** The tooltip, hidden until shown. */
     render(label: string) {
-        return html`<div ?data-open=${this.open} data-pttrn="tooltip" id=${this.id} popover="manual" role="tooltip">
+        return html`<div ?data-open=${this.open} data-ptrn="tooltip" id=${this.id} popover="manual" role="tooltip">
             <span data-text>${label}</span><span aria-hidden="true" data-arrow></span>
         </div>`;
     }

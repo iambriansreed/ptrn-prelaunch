@@ -7,17 +7,17 @@ import { describeBehaviors } from './spec';
 
 /** The React suite's Subject: named "Time", submitted as "time", at 13:45 unless the attributes give a value. */
 const picker = (attributes = '') =>
-    `<pttrn-time-picker aria-label="Time" name="time" ${/\bvalue=/.test(attributes) ? '' : 'value="13:45"'} ${attributes}></pttrn-time-picker>`;
+    `<ptrn-time-picker aria-label="Time" name="time" ${/\bvalue=/.test(attributes) ? '' : 'value="13:45"'} ${attributes}></ptrn-time-picker>`;
 
 /** The Usage example in `packages/react/src/components/TimePicker/TimePickerExample.tsx`: a labelled field. */
 const USAGE = `<div style="width: 320px">
     <label for="destination-time">Time</label>
-    <pttrn-time-picker id="destination-time" name="time" aria-describedby="destination-time-help"></pttrn-time-picker>
+    <ptrn-time-picker id="destination-time" name="time" aria-describedby="destination-time-help"></ptrn-time-picker>
     <p id="destination-time-help">The time picker allows you to select a time.</p>
 </div>`;
 
-const host = (page: Page) => page.locator('pttrn-time-picker').first();
-const field = (page: Page) => host(page).locator('[data-pttrn="time-picker"]');
+const host = (page: Page) => page.locator('ptrn-time-picker').first();
+const field = (page: Page) => host(page).locator('[data-ptrn="time-picker"]');
 const segment = (page: Page, name: string) => page.getByRole('spinbutton', { name, exact: true });
 const toggle = (page: Page) => page.getByRole('combobox');
 const popup = (page: Page) => page.getByRole('dialog', { name: 'Select time' });
@@ -27,11 +27,11 @@ const option = (page: Page, list: string, name: string) =>
 const segmentsAttribute = (page: Page, attribute: string) =>
     page.getByRole('spinbutton').evaluateAll((nodes, name) => nodes.map((node) => node.getAttribute(name)), attribute);
 
-/** Records each pttrn-change value. */
+/** Records each ptrn-change value. */
 const record = (page: Page) =>
     page.evaluate(() => {
         (window as unknown as { changes: string[] }).changes = [];
-        document.addEventListener('pttrn-change', (event) =>
+        document.addEventListener('ptrn-change', (event) =>
             (window as unknown as { changes: string[] }).changes.push((event as CustomEvent).detail.value),
         );
     });
@@ -43,7 +43,7 @@ const openPopup = async (page: Page) => {
     await expect(popup(page)).toBeVisible();
 };
 
-test.describe('pttrn-time-picker', () => {
+test.describe('ptrn-time-picker', () => {
     test('submits its value with the form, and a reset restores the value attribute', async ({ page }) => {
         await mount(page, `<form>${picker()}</form>`);
         expect(await submitted(page)).toBe('13:45');
@@ -128,18 +128,18 @@ describeBehaviors(spec, {
         await expect(segment(page, 'minutes')).toHaveAttribute('aria-valuetext', 'Empty');
     },
     labelled: async ({ page }) => {
-        await mount(page, '<pttrn-time-picker name="time" value="13:45"></pttrn-time-picker>');
-        expect(await axNode(page, 'pttrn-time-picker')).toMatchObject({ role: 'group', name: 'Time picker' });
+        await mount(page, '<ptrn-time-picker name="time" value="13:45"></ptrn-time-picker>');
+        expect(await axNode(page, 'ptrn-time-picker')).toMatchObject({ role: 'group', name: 'Time picker' });
 
         await host(page).evaluate((el) => el.setAttribute('aria-label', 'Arrival'));
-        expect(await axNode(page, 'pttrn-time-picker')).toMatchObject({ role: 'group', name: 'Arrival' });
+        expect(await axNode(page, 'ptrn-time-picker')).toMatchObject({ role: 'group', name: 'Arrival' });
         await expect(page.getByRole('group', { name: 'Arrival' })).toBeVisible();
         expect(await segmentsAttribute(page, 'aria-label')).toEqual(['hours', 'minutes', 'meridiem']);
         await expect(toggle(page)).toHaveAccessibleName('Open Time Picker');
 
         await mount(
             page,
-            '<label for="arrival">Arrival time</label><pttrn-time-picker id="arrival" name="time" value="13:45"></pttrn-time-picker>',
+            '<label for="arrival">Arrival time</label><ptrn-time-picker id="arrival" name="time" value="13:45"></ptrn-time-picker>',
         );
         await page.getByText('Arrival time').click();
         await expect(segment(page, 'hours')).toBeFocused();
@@ -148,10 +148,10 @@ describeBehaviors(spec, {
         await mount(
             page,
             `<label for="depart">Departure</label>
-            <pttrn-time-picker id="depart" name="time" value="13:45" aria-describedby="depart-description"></pttrn-time-picker>
+            <ptrn-time-picker id="depart" name="time" value="13:45" aria-describedby="depart-description"></ptrn-time-picker>
             <p id="depart-description">Boarding closes ten minutes before.</p>`,
         );
-        expect(await axNode(page, 'pttrn-time-picker')).toMatchObject({
+        expect(await axNode(page, 'ptrn-time-picker')).toMatchObject({
             role: 'group',
             description: 'Boarding closes ten minutes before.',
         });
@@ -160,10 +160,10 @@ describeBehaviors(spec, {
         await mount(
             page,
             `<label for="depart">Departure</label>
-            <pttrn-time-picker id="depart" name="time" value="13:45" invalid aria-errormessage="depart-field-error"></pttrn-time-picker>
+            <ptrn-time-picker id="depart" name="time" value="13:45" invalid aria-errormessage="depart-field-error"></ptrn-time-picker>
             <p id="depart-field-error">Choose a time.</p>`,
         );
-        expect(await axNode(page, 'pttrn-time-picker')).toMatchObject({ role: 'group', description: 'Choose a time.' });
+        expect(await axNode(page, 'ptrn-time-picker')).toMatchObject({ role: 'group', description: 'Choose a time.' });
     },
     typing: async ({ page }) => {
         await mount(page, `<form>${picker('value=""')}</form>`);
@@ -372,9 +372,9 @@ describeBehaviors(spec, {
 
         await mount(page, `${picker('invalid aria-errormessage="time-error"')}<p id="time-error">Choose a time.</p>`);
         await expect(field(page)).toHaveAttribute('data-invalid');
-        expect(await axNode(page, 'pttrn-time-picker')).toMatchObject({ description: 'Choose a time.' });
+        expect(await axNode(page, 'ptrn-time-picker')).toMatchObject({ description: 'Choose a time.' });
         expect(await segmentsAttribute(page, 'aria-invalid')).toEqual(['true', 'true', 'true']);
-        const results = await new AxeBuilder({ page }).include('pttrn-time-picker').analyze();
+        const results = await new AxeBuilder({ page }).include('ptrn-time-picker').analyze();
         expect(results.violations).toEqual([]);
 
         // Disabled or read-only, an invalid field still says so.
@@ -389,12 +389,12 @@ describeBehaviors(spec, {
         // The open popup, the field on its own and the Usage example in a labelled field.
         await mount(page, picker());
         await openPopup(page);
-        let results = await new AxeBuilder({ page }).include('pttrn-time-picker').analyze();
+        let results = await new AxeBuilder({ page }).include('ptrn-time-picker').analyze();
         expect(results.violations).toEqual([]);
 
         for (const html of [picker(), USAGE]) {
             await mount(page, html);
-            results = await new AxeBuilder({ page }).include('pttrn-time-picker').analyze();
+            results = await new AxeBuilder({ page }).include('ptrn-time-picker').analyze();
             expect(results.violations).toEqual([]);
         }
     },

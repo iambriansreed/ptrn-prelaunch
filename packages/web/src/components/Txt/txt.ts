@@ -59,10 +59,10 @@ const TAGS = new Set([
  * The element renders inside the shadow root, so a heading keeps its level for assistive technology. The host itself
  * takes no box: it lays out like the element it renders.
  *
- * @element pttrn-txt
+ * @element ptrn-txt
  * @slot - The text, or elements such as a `<code>`. Without content, the skeleton shows when `skeleton-lines` is set.
  */
-export class PttrnTxt extends LitElement {
+export class PtrnTxt extends LitElement {
     static properties = {
         as: { type: String },
         variant: { type: String },
@@ -108,16 +108,16 @@ export class PttrnTxt extends LitElement {
         };
         // The element stays in place while empty (hidden, as React renders nothing), so the slot keeps watching for
         // content.
-        return html`<${tag} data-pttrn="txt" ?hidden=${!this._hasContent} style=${styleMap(style)}
+        return html`<${tag} data-ptrn="txt" ?hidden=${!this._hasContent} style=${styleMap(style)}
             ><slot @slotchange=${this._onSlotChange}></slot></${tag}
         >${!this._hasContent && this.skeletonLines > 0 ? skeletonText(this.skeletonLines, this.variant) : nothing}`;
     }
 }
 
-define('pttrn-txt', PttrnTxt);
+define('ptrn-txt', PtrnTxt);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-txt': PttrnTxt;
+        'ptrn-txt': PtrnTxt;
     }
 }

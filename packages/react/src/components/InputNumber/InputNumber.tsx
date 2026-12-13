@@ -131,7 +131,7 @@ export function InputNumber({
             data-centered={centered || undefined}
             data-disabled={disabled || undefined}
             data-invalid={invalid || undefined}
-            data-pttrn="input-number"
+            data-ptrn="input-number"
             data-readonly={readOnly || undefined}
             data-size={size}
             data-stepper-input

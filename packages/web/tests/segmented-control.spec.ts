@@ -19,14 +19,14 @@ const ICONS = {
 type Option = { value: string; label: string; disabled?: boolean; icon?: string; iconSelected?: string };
 
 const control = (options: Option[], attributes = 'label="View" value="list"') =>
-    `<pttrn-segmented-control ${attributes}>${options
+    `<ptrn-segmented-control ${attributes}>${options
         .map(
             ({ value, label, disabled, icon, iconSelected }) =>
-                `<pttrn-segmented-control-item value="${value}" label="${label}"${disabled ? ' disabled' : ''}>${
+                `<ptrn-segmented-control-item value="${value}" label="${label}"${disabled ? ' disabled' : ''}>${
                     icon ? slotted(icon, 'icon') : ''
-                }${iconSelected ? slotted(iconSelected, 'icon-selected') : ''}</pttrn-segmented-control-item>`,
+                }${iconSelected ? slotted(iconSelected, 'icon-selected') : ''}</ptrn-segmented-control-item>`,
         )
-        .join('')}</pttrn-segmented-control>`;
+        .join('')}</ptrn-segmented-control>`;
 
 const OPTIONS: Option[] = [
     { value: 'list', label: 'List' },
@@ -59,21 +59,21 @@ const PRESETS = {
 
 const tab = (page: Page, name: string) => page.getByRole('tab', { name, exact: true });
 
-/** Records `pttrn-change` values on the page. */
+/** Records `ptrn-change` values on the page. */
 const recordChanges = (page: Page) =>
     page.evaluate(() => {
         (window as unknown as { changes: string[] }).changes = [];
-        document.addEventListener('pttrn-change', (event) =>
+        document.addEventListener('ptrn-change', (event) =>
             (window as unknown as { changes: string[] }).changes.push((event as CustomEvent).detail.value),
         );
     });
 const changes = (page: Page) => page.evaluate(() => (window as unknown as { changes: string[] }).changes);
 
-test.describe('pttrn-segmented-control', () => {
+test.describe('ptrn-segmented-control', () => {
     test('shows the selected icon on the selected segment and the plain icon on the others', async ({ page }) => {
         await mount(page, PRESETS['With icons']);
         const visibleIcons = await page.evaluate(() =>
-            [...document.querySelectorAll('pttrn-segmented-control-item')].map((item) =>
+            [...document.querySelectorAll('ptrn-segmented-control-item')].map((item) =>
                 [...item.shadowRoot!.querySelectorAll('[data-icon]')].map((span) => !span.hasAttribute('hidden')),
             ),
         );
@@ -91,7 +91,7 @@ test.describe('pttrn-segmented-control', () => {
         await expect(tab(page, 'Option 1')).toHaveAttribute('aria-selected', 'true');
         await expect(tab(page, 'Disabled 2')).toHaveAttribute('aria-disabled', 'true');
         await tab(page, 'Option 3').click();
-        await expect(page.locator('pttrn-segmented-control')).toHaveAttribute('value', '3');
+        await expect(page.locator('ptrn-segmented-control')).toHaveAttribute('value', '3');
         await expect(tab(page, 'Option 3')).toHaveAttribute('aria-selected', 'true');
         expect(await changes(page)).toEqual(['3']);
     });
@@ -99,15 +99,13 @@ test.describe('pttrn-segmented-control', () => {
     test('an icon-only segment shows its label as a tooltip on hover', async ({ page }) => {
         await mount(page, PRESETS['Icons only']);
         await tab(page, 'Option 3').hover();
-        await expect(
-            page.locator('pttrn-segmented-control-item').nth(2).locator('[data-pttrn="tooltip"]'),
-        ).toBeVisible();
+        await expect(page.locator('ptrn-segmented-control-item').nth(2).locator('[data-ptrn="tooltip"]')).toBeVisible();
         await expect(page.getByText('Option 3', { exact: true }).last()).toBeVisible();
     });
 
     test('icons-only is ignored unless every segment has an icon', async ({ page }) => {
         await mount(page, control([{ ...OPTIONS[0], icon: ICONS.circle }, OPTIONS[1]], 'label="View" icons-only'));
-        await expect(page.locator('pttrn-segmented-control-item[data-icons-only]')).toHaveCount(0);
+        await expect(page.locator('ptrn-segmented-control-item[data-icons-only]')).toHaveCount(0);
         await expect(page.getByText('List')).toBeVisible();
     });
 
@@ -122,7 +120,7 @@ test.describe('pttrn-segmented-control', () => {
             .evaluateAll((tabs) => tabs.map((t) => t.getBoundingClientRect().width));
         expect(after).toEqual(before);
         // 16px padding each side, a 20px icon, an 8px gap and the label.
-        const icon = await page.locator('pttrn-segmented-control-item svg[slot="icon-selected"]').first().boundingBox();
+        const icon = await page.locator('ptrn-segmented-control-item svg[slot="icon-selected"]').first().boundingBox();
         expect(icon!.width).toBe(20);
     });
 
@@ -152,10 +150,10 @@ describeBehaviors(spec, {
     },
     'icons-only': async ({ page }) => {
         await mount(page, control(WITH_ICONS, 'label="View" value="list" icons-only'));
-        await expect(page.locator('pttrn-segmented-control-item').first().locator('[data-label]')).toHaveCount(0);
+        await expect(page.locator('ptrn-segmented-control-item').first().locator('[data-label]')).toHaveCount(0);
         await expect(tab(page, 'Grid')).toBeVisible();
         await expect(tab(page, 'Grid')).toHaveAccessibleName('Grid');
-        const iconWrapper = page.locator('pttrn-segmented-control-item').first().locator('[data-icon]').first();
+        const iconWrapper = page.locator('ptrn-segmented-control-item').first().locator('[data-icon]').first();
         await expect(iconWrapper).toHaveAttribute('aria-hidden', 'true');
     },
     'arrow-keys': async ({ page }) => {
@@ -182,7 +180,7 @@ describeBehaviors(spec, {
             control(WITH_ICONS, 'label="View" icons-only'),
         ]) {
             await mount(page, html);
-            const results = await new AxeBuilder({ page }).include('pttrn-segmented-control').analyze();
+            const results = await new AxeBuilder({ page }).include('ptrn-segmented-control').analyze();
             expect(results.violations).toEqual([]);
         }
     },

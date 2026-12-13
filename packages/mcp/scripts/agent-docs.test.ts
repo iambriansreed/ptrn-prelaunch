@@ -65,9 +65,9 @@ describe('agent docs', () => {
             catalog,
             guide: loadGuide(),
             tools: await serverTools(catalog, loadGuide()),
-            elements: [{ tag: 'pttrn-accordion', description: 'A vertical stack\nof collapsible panels.' }],
+            elements: [{ tag: 'ptrn-accordion', description: 'A vertical stack\nof collapsible panels.' }],
             site: 'https://example.test',
-            repository: 'https://github.com/iambriansreed/pttrn',
+            repository: 'https://github.com/iambriansreed/ptrn',
         };
     });
 
@@ -75,8 +75,8 @@ describe('agent docs', () => {
     test('llms.txt follows the llms.txt layout', () => {
         const text = renderLlmsTxt(input);
         const [h1, , summary] = text.split('\n');
-        assert.equal(h1, '# pttrn');
-        assert.match(summary, /^> pttrn is a design system/);
+        assert.equal(h1, '# ptrn');
+        assert.match(summary, /^> ptrn is a design system/);
         assert.equal(text.match(/^# /gm)?.length, 1, 'one H1');
         assert.ok(text.includes('\n## Docs\n'));
         assert.ok(text.includes('\n## Optional\n'), 'secondary links go under Optional');
@@ -123,7 +123,7 @@ describe('agent docs', () => {
         assert.match(text, /\| Primitive \| `--usa-\*` \| 3 \|/);
         assert.ok(text.includes('`--usa-spacing-1` is 8px'));
         assert.ok(text.includes('npx -y @ptrn/mcp'));
-        assert.ok(text.includes('- `<pttrn-accordion>`: A vertical stack of collapsible panels.'));
+        assert.ok(text.includes('- `<ptrn-accordion>`: A vertical stack of collapsible panels.'));
         assert.ok(text.includes('| [Button](https://example.test/button) | `@ptrn/react/Button` |'));
         assert.ok(!text.includes('Flag'));
     });

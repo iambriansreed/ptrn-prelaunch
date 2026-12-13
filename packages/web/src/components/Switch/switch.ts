@@ -11,7 +11,7 @@ export type SwitchChangeDetail = { checked: boolean };
 /**
  * A control element that allows users to toggle between two states, typically representing on/off and inherits
  * immediate reaction in each state. This is the base element and if used directly you must label it. This will more
- * often be used in the pttrn-switch-option element.
+ * often be used in the ptrn-switch-option element.
  *
  * How the React props carry over:
  *
@@ -19,15 +19,15 @@ export type SwitchChangeDetail = { checked: boolean };
  *   `<form>` it submits `value` under `name` while checked, resets with the form and follows a disabled fieldset.
  * - The `aria-label` prop becomes the `aria-label` attribute on the element, passed to the inner switch; a `<label for>`
  *   or a wrapping `<label>` names it too.
- * - `onChange(checked, event)` becomes the `pttrn-change` event (`detail.checked`) and a `change` event, after the user
+ * - `onChange(checked, event)` becomes the `ptrn-change` event (`detail.checked`) and a `change` event, after the user
  *   toggles it. The element keeps its own state, as a native checkbox does.
  *
- * @fires {CustomEvent<{ checked: boolean }>} pttrn-change - After the user toggles the switch. `detail.checked` is the
+ * @fires {CustomEvent<{ checked: boolean }>} ptrn-change - After the user toggles the switch. `detail.checked` is the
  *   new state.
  * @fires {Event} change - After the user toggles the switch, as a native checkbox fires it.
- * @element pttrn-switch
+ * @element ptrn-switch
  */
-export class PttrnSwitch extends LitElement {
+export class PtrnSwitch extends LitElement {
     static formAssociated = true;
 
     static shadowRootOptions = { ...LitElement.shadowRootOptions, delegatesFocus: true };
@@ -123,13 +123,13 @@ export class PttrnSwitch extends LitElement {
 
     protected _onChange(event: Event) {
         this.checked = (event.target as HTMLInputElement).checked;
-        emit<SwitchChangeDetail>(this, 'pttrn-change', { checked: this.checked });
+        emit<SwitchChangeDetail>(this, 'ptrn-change', { checked: this.checked });
         this.dispatchEvent(new Event('change', { bubbles: true }));
     }
 
     render() {
         const disabled = this._isDisabled;
-        return html`<span data-pttrn="switch">
+        return html`<span data-ptrn="switch">
             <input
                 aria-disabled=${ifDefined(disabled ? 'true' : undefined)}
                 aria-label=${ifDefined(this.accessibleLabel || this._labelsText || undefined)}
@@ -146,10 +146,10 @@ export class PttrnSwitch extends LitElement {
     }
 }
 
-define('pttrn-switch', PttrnSwitch);
+define('ptrn-switch', PtrnSwitch);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-switch': PttrnSwitch;
+        'ptrn-switch': PtrnSwitch;
     }
 }

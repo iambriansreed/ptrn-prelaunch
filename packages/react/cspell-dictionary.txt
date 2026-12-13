@@ -1,4 +1,4 @@
-pttrn
+ptrn
 ptrn
 USWDS
 uswds

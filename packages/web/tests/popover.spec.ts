@@ -5,7 +5,7 @@ import { mount } from './mount';
 import { describeBehaviors } from './spec';
 
 const popover = (attributes = '') =>
-    `<div style="padding: 200px 300px"><pttrn-popover header="Popover Header" content="This is a popover content" ${attributes}><button type="button">Toggle popover</button></pttrn-popover></div><p>Outside</p>`;
+    `<div style="padding: 200px 300px"><ptrn-popover header="Popover Header" content="This is a popover content" ${attributes}><button type="button">Toggle popover</button></ptrn-popover></div><p>Outside</p>`;
 
 /** Mirrors the presets in `packages/react/src/components/Popover/PopoverExample.tsx`. */
 const PRESETS = {
@@ -19,18 +19,18 @@ const PRESETS = {
 };
 
 const trigger = (page: Page) => page.getByRole('button', { name: 'Toggle popover' });
-const panel = (page: Page) => page.locator('pttrn-popover [data-pttrn="popover"]');
+const panel = (page: Page) => page.locator('ptrn-popover [data-ptrn="popover"]');
 
-/** Records `pttrn-action` events on the page. */
+/** Records `ptrn-action` events on the page. */
 const recordActions = (page: Page) =>
     page.evaluate(() => {
         (window as unknown as { actions: string[] }).actions = [];
-        document.addEventListener('pttrn-action', (event) =>
+        document.addEventListener('ptrn-action', (event) =>
             (window as unknown as { actions: string[] }).actions.push((event as CustomEvent).detail.action),
         );
     });
 
-test.describe('pttrn-popover', () => {
+test.describe('ptrn-popover', () => {
     test('Tab and Shift+Tab stay in the panel', async ({ page }) => {
         await mount(page, PRESETS['With both CallToActions']);
         await trigger(page).click();
@@ -68,7 +68,7 @@ test.describe('pttrn-popover', () => {
         const [box, button, arrow] = await Promise.all([
             panel(page).boundingBox(),
             trigger(page).boundingBox(),
-            page.locator('pttrn-popover [data-pttrn="popover"] > [data-arrow]').boundingBox(),
+            page.locator('ptrn-popover [data-ptrn="popover"] > [data-arrow]').boundingBox(),
         ]);
         expect(button!.y - (box!.y + box!.height)).toBeCloseTo(22, 0);
         expect(arrow!.x + arrow!.width / 2).toBeCloseTo(button!.x + button!.width / 2, 0);
@@ -80,22 +80,22 @@ test.describe('pttrn-popover', () => {
     test('is placed at its full height as it opens, not a frame later', async ({ page }) => {
         await mount(page, PRESETS.Default);
         const gap = await page.evaluate(async () => {
-            const button = document.querySelector('pttrn-popover button') as HTMLButtonElement;
+            const button = document.querySelector('ptrn-popover button') as HTMLButtonElement;
             button.click();
             // The first frame after opening runs before the resize observer could report the panel's new size.
             await new Promise(requestAnimationFrame);
-            const panel = document.querySelector('pttrn-popover')!.shadowRoot!.querySelector('[data-pttrn="popover"]')!;
+            const panel = document.querySelector('ptrn-popover')!.shadowRoot!.querySelector('[data-ptrn="popover"]')!;
             return button.getBoundingClientRect().y - panel.getBoundingClientRect().bottom;
         });
         expect(gap).toBeCloseTo(22, 0);
     });
 
-    test('fires pttrn-toggle with the new state', async ({ page }) => {
+    test('fires ptrn-toggle with the new state', async ({ page }) => {
         await mount(page, PRESETS.Default);
         const events = await page.evaluate(() => {
             const seen: boolean[] = [];
-            document.addEventListener('pttrn-toggle', (e) => seen.push((e as CustomEvent).detail.open));
-            const button = document.querySelector('pttrn-popover button') as HTMLButtonElement;
+            document.addEventListener('ptrn-toggle', (e) => seen.push((e as CustomEvent).detail.open));
+            const button = document.querySelector('ptrn-popover button') as HTMLButtonElement;
             button.click();
             button.click();
             return seen;
@@ -168,7 +168,7 @@ describeBehaviors(spec, {
             await mount(page, html);
             await trigger(page).click();
             await expect(panel(page)).toBeVisible();
-            const results = await new AxeBuilder({ page }).include('pttrn-popover').analyze();
+            const results = await new AxeBuilder({ page }).include('ptrn-popover').analyze();
             expect(results.violations).toEqual([]);
         }
     },

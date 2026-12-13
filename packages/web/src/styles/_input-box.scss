@@ -1,7 +1,7 @@
 // The Input container of @ptrn/react (input.scss): the bordered box with leading content, the native input, trailing
 // content and the clear button. Input draws it, and so do the elements built on it (Password, SearchBar, InputPhone).
 
-[data-pttrn='input'] {
+[data-ptrn='input'] {
     --border-color: var(--theme-color-base-medium);
 
     display: flex;

@@ -5,11 +5,11 @@ import { mount } from './mount';
 import { describeBehaviors } from './spec';
 
 const carousel = (count = 3, attributes = 'label="Featured"') =>
-    `<pttrn-carousel ${attributes}>${Array.from(
+    `<ptrn-carousel ${attributes}>${Array.from(
         { length: count },
         (_, i) =>
             `<div style="min-height: 120px">Slide content ${i + 1} <button type="button">Open ${i + 1}</button></div>`,
-    ).join('')}</pttrn-carousel>`;
+    ).join('')}</ptrn-carousel>`;
 
 /** Mirrors the presets in `packages/react/src/components/Carousel/CarouselExample.tsx`, seven slides each. */
 const PRESETS = {
@@ -24,14 +24,14 @@ const PRESETS = {
 const slide = (page: Page, n: number, total = 3) => page.getByRole('group', { name: `Slide ${n} of ${total}` });
 const next = (page: Page) => page.getByRole('button', { name: 'Next Slide' });
 const previous = (page: Page) => page.getByRole('button', { name: 'Previous Slide' });
-const live = (page: Page) => page.locator('pttrn-carousel [aria-live="polite"]');
+const live = (page: Page) => page.locator('ptrn-carousel [aria-live="polite"]');
 /** The text of the child shown in a slide (its slot's assigned element). */
 const slideText = (page: Page, n: number, total = 3) =>
     slide(page, n, total)
         .locator('slot')
         .evaluate((slot) => (slot as HTMLSlotElement).assignedElements()[0]?.textContent?.trim());
 
-test.describe('pttrn-carousel', () => {
+test.describe('ptrn-carousel', () => {
     test('each child is shown in its own slide', async ({ page }) => {
         await mount(page, carousel());
         for (const n of [1, 2, 3]) expect(await slideText(page, n)).toContain(`Slide content ${n}`);
@@ -40,7 +40,7 @@ test.describe('pttrn-carousel', () => {
 
     test('a slide added later joins the count', async ({ page }) => {
         await mount(page, carousel());
-        await page.locator('pttrn-carousel').evaluate((el) => {
+        await page.locator('ptrn-carousel').evaluate((el) => {
             const extra = document.createElement('div');
             extra.textContent = 'Slide content 4';
             el.append(extra);
@@ -56,7 +56,7 @@ test.describe('pttrn-carousel', () => {
             `<div style="width: 400px">${carousel(3, 'label="Featured" item-width="200" gap="10"')}</div>`,
         );
         const [first, second] = await page
-            .locator('pttrn-carousel [data-item-wrapper]')
+            .locator('ptrn-carousel [data-item-wrapper]')
             .evaluateAll((slides) => slides.map((el) => el.getBoundingClientRect()));
         expect(first.width).toBe(200);
         expect(second.left - first.right).toBe(10);
@@ -70,7 +70,7 @@ test.describe('pttrn-carousel', () => {
 
     test('the page indicator shows at most five dots', async ({ page }) => {
         await mount(page, carousel(7));
-        await expect(page.locator('pttrn-carousel [data-dot]')).toHaveCount(5);
+        await expect(page.locator('ptrn-carousel [data-dot]')).toHaveCount(5);
     });
 });
 
@@ -141,7 +141,7 @@ describeBehaviors(spec, {
     'axe-clean': async ({ page }) => {
         for (const html of [carousel(), carousel(7), ...Object.values(PRESETS)]) {
             await mount(page, html);
-            const results = await new AxeBuilder({ page }).include('pttrn-carousel').analyze();
+            const results = await new AxeBuilder({ page }).include('ptrn-carousel').analyze();
             expect(results.violations).toEqual([]);
         }
     },

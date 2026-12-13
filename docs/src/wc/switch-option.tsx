@@ -7,7 +7,7 @@ import { useChange } from 'src/wc/switch';
 import { WebComponentDemo } from 'src/wc/types';
 
 /** The element as a React component for the demo. */
-const PttrnSwitchOption = 'pttrn-switch-option' as unknown as ComponentType<any>;
+const PtrnSwitchOption = 'ptrn-switch-option' as unknown as ComponentType<any>;
 
 /** The React demo state rendered as the element. */
 function SwitchOptionWc({
@@ -22,7 +22,7 @@ function SwitchOptionWc({
 }: Partial<SwitchOptionProps>) {
     const ref = useChange(onChange);
     return (
-        <PttrnSwitchOption
+        <PtrnSwitchOption
             checked={flag(checked)}
             description={description || undefined}
             disabled={flag(disabled)}
@@ -45,25 +45,25 @@ function switchOptionToHtml(props: Partial<SwitchOptionProps>) {
         checked: !!props.checked,
         disabled: !!props.disabled,
     });
-    return `<pttrn-switch-option${attributes}></pttrn-switch-option>`;
+    return `<ptrn-switch-option${attributes}></ptrn-switch-option>`;
 }
 
-const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/pttrn-web.min.js"></script>
+const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
 <form>
-    <pttrn-switch-option
+    <ptrn-switch-option
         label="Dark mode"
         description="Easier on the eyes at night."
         name="dark-mode"
         checked
-    ></pttrn-switch-option>
+    ></ptrn-switch-option>
 </form>`;
 
 export const switchOptionWc: WebComponentDemo = {
-    tag: 'pttrn-switch-option',
+    tag: 'ptrn-switch-option',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. The whole row toggles the switch; it fires `pttrn-change` and `change`, and submits `value` under `name` in a form while on.',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. The whole row toggles the switch; it fires `ptrn-change` and `change`, and submits `value` under `name` in a form while on.',
     Wrapper: SwitchOptionWc,
     toHtml: (props) => switchOptionToHtml(props as Partial<SwitchOptionProps>),
 };

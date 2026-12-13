@@ -79,7 +79,7 @@ function formatCell(value: unknown): unknown {
     if (Array.isArray(value)) return value.map(formatCell).join(', ');
     if (value === null || value === undefined) return '';
     if (typeof value === 'object') {
-        console.warn('pttrn-table: unexpected object value', value);
+        console.warn('ptrn-table: unexpected object value', value);
         return nothing;
     }
     return `${value}`;
@@ -113,9 +113,9 @@ function formatCell(value: unknown): unknown {
  * | `column.sort`      | `data-sort` on the `th`, or the column's `sort`        | Functions only through `columns`.        |
  * | `column.formatter` | `columns` property only                                | Returns text, a node or a Lit template.  |
  *
- * @element pttrn-table
+ * @element ptrn-table
  */
-export class PttrnTable extends LitElement {
+export class PtrnTable extends LitElement {
     static properties = {
         caption: { type: String },
         size: { type: String, reflect: true },
@@ -146,7 +146,7 @@ export class PttrnTable extends LitElement {
     private _model: Model = { columns: [], rows: [], caption: '', cells: new Map() };
     private _sourceChanged = true;
     private _rowCount = -1;
-    private readonly _descriptionId = uniqueId('pttrn-table-pagination-description');
+    private readonly _descriptionId = uniqueId('ptrn-table-pagination-description');
     private readonly _observer = new MutationObserver(() => {
         this._sourceChanged = true;
         this.requestUpdate();
@@ -412,7 +412,7 @@ export class PttrnTable extends LitElement {
         const template = columns.map((column) => `minmax(min-content, ${column.width || '1fr'})`).join(' ');
 
         return html`
-            <div data-pttrn="table" ?data-has-pagination=${hasPagination} data-size=${this.size}>
+            <div data-ptrn="table" ?data-has-pagination=${hasPagination} data-size=${this.size}>
                 <div data-scroll-container>
                     <table
                         aria-colcount=${columns.length}
@@ -447,10 +447,10 @@ export class PttrnTable extends LitElement {
     }
 }
 
-define('pttrn-table', PttrnTable);
+define('ptrn-table', PtrnTable);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-table': PttrnTable;
+        'ptrn-table': PtrnTable;
     }
 }

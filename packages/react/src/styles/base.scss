@@ -28,7 +28,7 @@
     --button-border-radius: var(--theme-border-radius-md);
 }
 
-html:has(body[data-pttrn]) {
+html:has(body[data-ptrn]) {
     height: 100%;
     scrollbar-gutter: stable;
     overflow: hidden auto;
@@ -36,18 +36,18 @@ html:has(body[data-pttrn]) {
 }
 
 /* --scrollbar-width: defined inline in UIProvider */
-html:has([data-pttrn='scrim']) {
+html:has([data-ptrn='scrim']) {
     overflow: hidden;
     padding-right: var(--scrollbar-width);
 }
 
-body[data-pttrn] {
+body[data-ptrn] {
     height: 100%;
     font: 400 var(--usa-font-size-sans-5) / 24px var(--usa-font-family-body);
     background-color: var(--theme-page-background-color);
     color: var(--theme-body-text-color);
 
-    a:not([data-pttrn], [data-no-link]) {
+    a:not([data-ptrn], [data-no-link]) {
         @extend %link;
 
         font: inherit;
@@ -118,7 +118,7 @@ body[data-pttrn] {
     }
 }
 
-[data-pttrn='skeleton-text'] {
+[data-ptrn='skeleton-text'] {
     /*! 
     --text-margin: is set via inline style
     --text-height: is set via inline style
@@ -146,7 +146,7 @@ body[data-pttrn] {
     }
 }
 
-[data-pttrn='skeleton'] {
+[data-ptrn='skeleton'] {
     /*! 
     --height: is set via inline style
     --width: is set via inline style
@@ -203,7 +203,7 @@ body[data-pttrn] {
     }
 }
 
-[data-pttrn='link'] {
+[data-ptrn='link'] {
     @extend %link;
 
     font: 500 var(--usa-font-size-sans-5) / 24px var(--usa-font-family-ui);

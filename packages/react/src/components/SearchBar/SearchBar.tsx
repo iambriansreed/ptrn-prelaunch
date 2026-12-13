@@ -176,7 +176,7 @@ export function SearchBar<O extends SearchBarOption>({
 
     return (
         <>
-            <div data-pttrn="search-bar">
+            <div data-ptrn="search-bar">
                 <Input
                     aria-label={ariaLabel}
                     autoComplete="off"
@@ -262,7 +262,7 @@ export function SearchBar<O extends SearchBarOption>({
                     <div
                         aria-disabled="true"
                         aria-selected="false"
-                        data-pttrn="no-items-found"
+                        data-ptrn="no-items-found"
                         id={noResultsId}
                         role="option"
                     >

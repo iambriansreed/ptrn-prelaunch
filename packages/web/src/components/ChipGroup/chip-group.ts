@@ -8,13 +8,13 @@ import styles from './chip-group.scss';
  *
  * How the React props carry over:
  *
- * - `items` becomes child `pttrn-chip` elements, each with its own attributes and listeners.
+ * - `items` becomes child `ptrn-chip` elements, each with its own attributes and listeners.
  * - `overflow` becomes the `overflow` attribute.
  *
- * @element pttrn-chip-group
- * @slot - `pttrn-chip` elements.
+ * @element ptrn-chip-group
+ * @slot - `ptrn-chip` elements.
  */
-export class PttrnChipGroup extends LitElement {
+export class PtrnChipGroup extends LitElement {
     static properties = {
         overflow: { type: String, reflect: true },
         _empty: { state: true },
@@ -39,7 +39,7 @@ export class PttrnChipGroup extends LitElement {
     render() {
         return html`<div
             data-empty=${ifDefined(this._empty ? '' : undefined)}
-            data-pttrn="chip-group"
+            data-ptrn="chip-group"
             data-scroll=${ifDefined(this.overflow === 'scroll' ? '' : undefined)}
         >
             <slot @slotchange=${this._onSlotChange}></slot>
@@ -47,10 +47,10 @@ export class PttrnChipGroup extends LitElement {
     }
 }
 
-define('pttrn-chip-group', PttrnChipGroup);
+define('ptrn-chip-group', PtrnChipGroup);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-chip-group': PttrnChipGroup;
+        'ptrn-chip-group': PtrnChipGroup;
     }
 }

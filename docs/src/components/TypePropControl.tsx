@@ -101,7 +101,7 @@ export function TypePropControl({
     // if (!prop.required && !prop.default)
     //     options.unshift({ id: undefined as unknown as string, label: 'None', value: '', name: 'None' });
 
-    if (type === 'PttrnIcon') return <PttrnIconSelect onChange={onChange} value={controlProps.value} />;
+    if (type === 'PtrnIcon') return <PtrnIconSelect onChange={onChange} value={controlProps.value} />;
 
     if (type === 'checkboxes') {
         return (
@@ -150,7 +150,7 @@ export function TypePropControl({
 }
 
 // eslint-disable-next-line react/no-multi-comp
-function PttrnIconSelect({ onChange, value }: { onChange: (next: string) => void; value?: string }) {
+function PtrnIconSelect({ onChange, value }: { onChange: (next: string) => void; value?: string }) {
     const [searchValue, setSearchValue] = useState<string | undefined>(value);
     // Option ids are element ids: a page with two icon props (leading and trailing) would repeat them without a prefix.
     const idPrefix = useId();

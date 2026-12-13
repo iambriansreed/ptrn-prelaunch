@@ -171,7 +171,7 @@ export function InputPhone({
 
     return (
         <>
-            <div data-pttrn="input-phone">
+            <div data-ptrn="input-phone">
                 <Input
                     aria-describedby={ariaDescribedBy}
                     aria-errormessage={ariaErrorMessage}

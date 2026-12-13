@@ -84,7 +84,7 @@ export function Flex<As extends ElementType = ElementType>({
     return (
         <As
             {...props}
-            data-pttrn-utility="flex"
+            data-ptrn-utility="flex"
             style={{
                 display: 'flex',
                 flexDirection: direction,

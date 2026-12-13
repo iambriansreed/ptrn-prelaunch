@@ -81,7 +81,7 @@ function parseOffsets(css: string) {
 
 function generateStylesFile(spriteBase64: string, offsets: Record<string, number>) {
     const rules = Object.entries(offsets)
-        .map(([code, offset]) => `[data-pttrn='flag'][data-flag='${code}'] { --flag-offset: ${offset}; }`)
+        .map(([code, offset]) => `[data-ptrn='flag'][data-flag='${code}'] { --flag-offset: ${offset}; }`)
         .join('\n');
 
     return `/* stylelint-disable */
@@ -89,7 +89,7 @@ function generateStylesFile(spriteBase64: string, offsets: Record<string, number
 // Flag sprite and offsets: https://github.com/lafeber/world-flags-sprite
 
 // --flag-size is set by the component, --flag-offset is the flag's row in the sprite.
-[data-pttrn='flag'] {
+[data-ptrn='flag'] {
     --flag-size: 32;
     --flag-offset: 0;
 

@@ -22,10 +22,10 @@ const OUTLINE_WIDTHS: Record<BadgeDotSize, number> = {
  * The dot is decorative: say what it means in text next to it, for example in the label of the element it is attached
  * to.
  *
- * @element pttrn-badge-dot
+ * @element ptrn-badge-dot
  * @slot - The element the dot is attached to, such as a button or an avatar. Optional.
  */
-export class PttrnBadgeDot extends LitElement {
+export class PtrnBadgeDot extends LitElement {
     static properties = {
         color: { type: String },
         size: { type: Number },
@@ -63,17 +63,17 @@ export class PttrnBadgeDot extends LitElement {
                 ?data-attachment=${this._attached}
                 data-color=${this.color || 'primary'}
                 ?data-outline=${this.outline}
-                data-pttrn="badge-dot"
+                data-ptrn="badge-dot"
                 style=${styleMap({ '--size': `${size}px`, '--outline-width': `${OUTLINE_WIDTHS[size]}px` })}
             ></sup
         ></span>`;
     }
 }
 
-define('pttrn-badge-dot', PttrnBadgeDot);
+define('ptrn-badge-dot', PtrnBadgeDot);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-badge-dot': PttrnBadgeDot;
+        'ptrn-badge-dot': PtrnBadgeDot;
     }
 }

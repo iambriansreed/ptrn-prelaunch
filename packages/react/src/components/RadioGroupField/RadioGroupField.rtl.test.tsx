@@ -22,7 +22,7 @@ const Subject = (props: Partial<RadioGroupFieldProps>) => (
         {...props}
     />
 );
-const control = () => document.querySelector('[data-pttrn="radio-group"]') as HTMLElement;
+const control = () => document.querySelector('[data-ptrn="radio-group"]') as HTMLElement;
 const inputs = () => screen.getAllByRole('radio');
 
 describe('RadioGroupField (RTL)', () => {

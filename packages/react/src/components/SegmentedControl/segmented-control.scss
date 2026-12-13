@@ -1,4 +1,4 @@
-ul[data-pttrn='segmented-control'] {
+ul[data-ptrn='segmented-control'] {
     background: var(--theme-color-base-lighter);
     border-radius: var(--theme-border-radius-md);
     padding: var(--usa-spacing-05);
@@ -10,7 +10,7 @@ ul[data-pttrn='segmented-control'] {
     row-gap: var(--usa-spacing-05);
 
     /* The tab-list utility fixes the height; the extra attribute outranks it so a second row has room. */
-    &[data-pttrn-utility] {
+    &[data-ptrn-utility] {
         height: auto;
         min-height: var(--height);
 

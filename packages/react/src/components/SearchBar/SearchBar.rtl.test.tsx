@@ -125,7 +125,7 @@ describeBehaviors(spec, {
         expect(within(listbox).getByText('No results found')).toBeInTheDocument();
         expect(within(listbox).getByText('Try another dessert')).toBeInTheDocument();
         expect(active()).toHaveAttribute('aria-disabled', 'true');
-        const live = document.querySelector('[data-pttrn-aria-live]');
+        const live = document.querySelector('[data-ptrn-aria-live]');
         expect(live).toHaveTextContent('No results found');
         expect(live).toHaveAttribute('aria-live', 'assertive');
     },

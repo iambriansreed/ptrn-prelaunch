@@ -12,13 +12,13 @@ const BUTTON = '<button type="button" aria-label="Messages, 5 unread">Messages</
  * color and the size by count variants.
  */
 const PRESETS = {
-    Default: `<pttrn-badge count="5">${BUTTON}</pttrn-badge>`,
-    Alone: '<pttrn-badge count="5"></pttrn-badge>',
-    'Surface border, secondary': `<pttrn-badge count="5" color="secondary" surface-border>${BUTTON}</pttrn-badge>`,
-    'x-small, 999': `<pttrn-badge count="999" size="x-small">${BUTTON}</pttrn-badge>`,
+    Default: `<ptrn-badge count="5">${BUTTON}</ptrn-badge>`,
+    Alone: '<ptrn-badge count="5"></ptrn-badge>',
+    'Surface border, secondary': `<ptrn-badge count="5" color="secondary" surface-border>${BUTTON}</ptrn-badge>`,
+    'x-small, 999': `<ptrn-badge count="999" size="x-small">${BUTTON}</ptrn-badge>`,
 };
 
-const badge = (page: Page) => page.locator('pttrn-badge [data-pttrn="badge"]');
+const badge = (page: Page) => page.locator('ptrn-badge [data-ptrn="badge"]');
 
 const style = (page: Page) =>
     badge(page).evaluate((element) => {
@@ -31,21 +31,21 @@ const style = (page: Page) =>
         };
     });
 
-test.describe('pttrn-badge', () => {
+test.describe('ptrn-badge', () => {
     test('shows and hides as the count is set and removed', async ({ page }) => {
-        await mount(page, `<pttrn-badge>${BUTTON}</pttrn-badge>`);
+        await mount(page, `<ptrn-badge>${BUTTON}</ptrn-badge>`);
         await expect(badge(page)).toHaveCount(0);
-        await page.locator('pttrn-badge').evaluate((element) => element.setAttribute('count', '3'));
+        await page.locator('ptrn-badge').evaluate((element) => element.setAttribute('count', '3'));
         await expect(badge(page)).toHaveText('3');
         await expect(badge(page)).toHaveAttribute('data-attachment');
-        await page.locator('pttrn-badge').evaluate((element) => element.removeAttribute('count'));
+        await page.locator('ptrn-badge').evaluate((element) => element.removeAttribute('count'));
         await expect(badge(page)).toHaveCount(0);
         await expect(page.getByRole('button', { name: 'Messages, 5 unread' })).toBeVisible();
     });
 
     test('a removed color or size renders the default again', async ({ page }) => {
-        await mount(page, '<pttrn-badge count="5" color="secondary" size="x-small"></pttrn-badge>');
-        await page.locator('pttrn-badge').evaluate((element) => {
+        await mount(page, '<ptrn-badge count="5" color="secondary" size="x-small"></ptrn-badge>');
+        await page.locator('ptrn-badge').evaluate((element) => {
             element.removeAttribute('color');
             element.removeAttribute('size');
         });
@@ -54,7 +54,7 @@ test.describe('pttrn-badge', () => {
     });
 
     test('a count that is not a number shows no badge', async ({ page }) => {
-        await mount(page, `<pttrn-badge count="many">${BUTTON}</pttrn-badge>`);
+        await mount(page, `<ptrn-badge count="many">${BUTTON}</ptrn-badge>`);
         await expect(badge(page)).toHaveCount(0);
     });
 });
@@ -67,16 +67,16 @@ describeBehaviors(spec, {
         await expect(badge(page)).not.toHaveAttribute('data-attachment');
     },
     'no-count': async ({ page }) => {
-        await mount(page, '<pttrn-badge><span>Messages</span></pttrn-badge>');
+        await mount(page, '<ptrn-badge><span>Messages</span></ptrn-badge>');
         await expect(page.getByText('Messages')).toBeVisible();
         await expect(badge(page)).toHaveCount(0);
-        await expect(page.locator('pttrn-badge [data-attachment-wrapper]')).toHaveCount(0);
+        await expect(page.locator('ptrn-badge [data-attachment-wrapper]')).toHaveCount(0);
     },
     'caps-at-99': async ({ page }) => {
-        await mount(page, '<pttrn-badge count="99"></pttrn-badge>');
+        await mount(page, '<ptrn-badge count="99"></ptrn-badge>');
         await expect(badge(page)).toHaveText('99');
         await page
-            .locator('pttrn-badge')
+            .locator('ptrn-badge')
             .evaluate((element) => ((element as HTMLElement & { count: number }).count = 100));
         await expect(badge(page)).toHaveText('99+');
     },
@@ -84,13 +84,13 @@ describeBehaviors(spec, {
         await mount(page, PRESETS.Default);
         const button = page.getByRole('button', { name: 'Messages, 5 unread' });
         await expect(badge(page)).toHaveAttribute('data-attachment');
-        await expect(page.locator('pttrn-badge [data-attachment-wrapper]')).toHaveCount(1);
+        await expect(page.locator('ptrn-badge [data-attachment-wrapper]')).toHaveCount(1);
         // The badge comes after the child and is centered on its top right corner.
         const [buttonBox, badgeBox] = await Promise.all([button.boundingBox(), badge(page).boundingBox()]);
         expect(badgeBox!.x + badgeBox!.width / 2).toBeCloseTo(buttonBox!.x + buttonBox!.width, 0);
         expect(badgeBox!.y + badgeBox!.height / 2).toBeCloseTo(buttonBox!.y, 0);
         const order = await page
-            .locator('pttrn-badge')
+            .locator('ptrn-badge')
             .evaluate((element) =>
                 [...element.shadowRoot!.querySelector('[data-wrapper]')!.children].map((child) => child.tagName),
             );
@@ -108,7 +108,7 @@ describeBehaviors(spec, {
             color: await tokenColor(page, '--usa-color-white'),
         });
 
-        await mount(page, '<pttrn-badge count="5" color="secondary" size="x-small" surface-border></pttrn-badge>');
+        await mount(page, '<ptrn-badge count="5" color="secondary" size="x-small" surface-border></ptrn-badge>');
         await expect(badge(page)).toHaveAttribute('data-size', 'x-small');
         await expect(badge(page)).toHaveAttribute('data-color', 'secondary');
         await expect(badge(page)).toHaveAttribute('data-surface-border');
@@ -121,7 +121,7 @@ describeBehaviors(spec, {
     'axe-clean': async ({ page }) => {
         for (const html of Object.values(PRESETS)) {
             await mount(page, html);
-            const results = await new AxeBuilder({ page }).include('pttrn-badge').analyze();
+            const results = await new AxeBuilder({ page }).include('ptrn-badge').analyze();
             expect(results.violations).toEqual([]);
         }
     },

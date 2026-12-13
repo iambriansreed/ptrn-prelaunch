@@ -67,11 +67,11 @@ async function main() {
         }
 
         const hasDefaultDescription = content.includes(`Component description.`);
-        const hasFunctionName = content.includes(`.pttrnName = '${name}'`);
-        const hasDataName = content.includes(`data-pttrn="${slug}"`);
+        const hasFunctionName = content.includes(`.ptrnName = '${name}'`);
+        const hasDataName = content.includes(`data-ptrn="${slug}"`);
         const hasOwnerName = content.includes(`owner="${slug}"`);
-        const hasDataUtilityName = content.includes(`data-pttrn-utility="${slug}"`);
-        const hasDataOwnerName = content.includes(`data-pttrn-owner="${slug}"`);
+        const hasDataUtilityName = content.includes(`data-ptrn-utility="${slug}"`);
+        const hasDataOwnerName = content.includes(`data-ptrn-owner="${slug}"`);
         const isGenerated = content.includes(`@generated`);
 
         const sassNameMatch = content.match(/import '\.\/(.*)\.scss'/);
@@ -86,7 +86,7 @@ async function main() {
             !hasDataOwnerName &&
             !hasOwnerName
         ) {
-            errors.push(`${name} does not have a data-pttrn attribute. Please add it to the component.`);
+            errors.push(`${name} does not have a data-ptrn attribute. Please add it to the component.`);
         }
 
         if (sassName && sassName !== slug && sassName !== 'base') {
@@ -94,7 +94,7 @@ async function main() {
         }
 
         if (hasFunctionName) {
-            errors.push(`${name} should not have a pttrnName property`);
+            errors.push(`${name} should not have a ptrnName property`);
         }
 
         if (hasDefaultDescription) {

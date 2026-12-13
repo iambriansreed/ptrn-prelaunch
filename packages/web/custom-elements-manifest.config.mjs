@@ -6,7 +6,7 @@
  */
 /** Internal state (`_name`, declared `state: true`) is not part of an element's API, so it leaves the manifest. */
 const dropInternalState = {
-    name: 'pttrn-drop-internal-state',
+    name: 'ptrn-drop-internal-state',
     packageLinkPhase({ customElementsManifest }) {
         for (const module of customElementsManifest.modules ?? []) {
             for (const declaration of module.declarations ?? []) {

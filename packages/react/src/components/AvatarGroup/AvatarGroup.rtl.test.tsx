@@ -86,7 +86,7 @@ describeBehaviors(spec, {
     },
     variants: () => {
         const { rerender } = render(<AvatarGroup items={PEOPLE.slice(0, 2)} max={5} />);
-        const group = () => document.querySelector('[data-pttrn="avatar-group"]');
+        const group = () => document.querySelector('[data-ptrn="avatar-group"]');
         expect(group()).toHaveAttribute('data-variant', 'stacked');
         expect(group()).toHaveAttribute('data-size', 'small');
         expect(group()).toHaveAttribute('data-max', '2');

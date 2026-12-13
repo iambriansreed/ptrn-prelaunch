@@ -7,7 +7,7 @@ import styles from './tooltip.scss';
 /**
  * Brief message that provides additional guidance and helps users perform an action if needed.
  *
- * Wrap the trigger: `<pttrn-tooltip label="Explains the button"><button>Click me</button></pttrn-tooltip>`. The first
+ * Wrap the trigger: `<ptrn-tooltip label="Explains the button"><button>Click me</button></ptrn-tooltip>`. The first
  * child element is the trigger; hovering or focusing it shows the tooltip in a popover in the top layer, and leaving it
  * hides it.
  *
@@ -26,11 +26,11 @@ import styles from './tooltip.scss';
  * - `children` (a render function given the trigger props) becomes the default slot; the element wires the trigger
  *   itself.
  *
- * @element pttrn-tooltip
+ * @element ptrn-tooltip
  * @slot - The trigger, one element.
  * @csspart tooltip - The floating box.
  */
-export class PttrnTooltip extends LitElement {
+export class PtrnTooltip extends LitElement {
     static properties = {
         label: { type: String },
         placement: { type: String, reflect: true },
@@ -49,14 +49,14 @@ export class PttrnTooltip extends LitElement {
     /** Hides the arrow that points at the trigger. */
     declare hideTail: boolean;
 
-    private readonly _tooltipId = uniqueId('pttrn-tooltip');
+    private readonly _tooltipId = uniqueId('ptrn-tooltip');
     /** The light-DOM node holding the text, so the trigger's aria-labelledby can reach it. */
     private _text: HTMLSpanElement | null = null;
     private _trigger: Element | null = null;
     /** The aria attribute the element added to the trigger, so it removes only its own wiring. */
     private _wiredAttribute: 'aria-labelledby' | 'aria-describedby' | null = null;
     private readonly _tooltip = new TooltipController(this, {
-        popover: () => this.renderRoot.querySelector<HTMLElement>('[data-pttrn="tooltip"]'),
+        popover: () => this.renderRoot.querySelector<HTMLElement>('[data-ptrn="tooltip"]'),
         placement: () => this.placement,
         tail: () => !this.hideTail,
     });
@@ -147,10 +147,10 @@ export class PttrnTooltip extends LitElement {
     }
 }
 
-define('pttrn-tooltip', PttrnTooltip);
+define('ptrn-tooltip', PtrnTooltip);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-tooltip': PttrnTooltip;
+        'ptrn-tooltip': PtrnTooltip;
     }
 }

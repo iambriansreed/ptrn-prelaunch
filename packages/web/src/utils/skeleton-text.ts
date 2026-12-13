@@ -4,7 +4,7 @@ import { txtStyle } from './txt-variants';
 
 /**
  * The SkeletonText placeholder: a busy status labelled "Loading" with one bar per line, sized to the text variant.
- * Shared by `pttrn-skeleton-text` and `pttrn-txt`; its styles are `styles/_skeleton-text.scss`.
+ * Shared by `ptrn-skeleton-text` and `ptrn-txt`; its styles are `styles/_skeleton-text.scss`.
  */
 export function skeletonText(lines: number, variant: string) {
     const { size, lineHeight } = txtStyle(variant);
@@ -13,7 +13,7 @@ export function skeletonText(lines: number, variant: string) {
         aria-busy="true"
         aria-label="Loading"
         data-animated
-        data-pttrn="skeleton-text"
+        data-ptrn="skeleton-text"
         role="status"
         style=${styleMap({ '--text-height': size, '--text-margin': `calc(${lineHeight} - ${size})` })}
     >

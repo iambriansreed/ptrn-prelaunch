@@ -22,12 +22,12 @@ export type ButtonVariant = 'primary' | 'secondary' | 'tertiary';
  * - Form submission (a React `type="submit"` button) becomes `type="submit"` or `type="reset"`, which act on the button's
  *   form.
  *
- * @element pttrn-button
+ * @element ptrn-button
  * @slot - The label. Text here is the label and the accessible name; other content replaces the label text.
  * @slot icon - The icon, decorative (aria-hidden). Shown before the label, or alone with `icon-only`.
  * @csspart button - The inner `<button>` (or `<a>` with `href`).
  */
-export class PttrnButton extends LitElement {
+export class PtrnButton extends LitElement {
     static formAssociated = true;
 
     static shadowRootOptions = { ...LitElement.shadowRootOptions, delegatesFocus: true };
@@ -160,7 +160,7 @@ export class PttrnButton extends LitElement {
                   data-destructive=${ifDefined(this.destructive ? '' : undefined)}
                   data-disabled=${ifDefined(this.disabled ? '' : undefined)}
                   data-has-label=${ifDefined(iconOnly ? undefined : '')}
-                  data-pttrn="button"
+                  data-ptrn="button"
                   data-size=${this.size}
                   data-touch-target-parent
                   data-variant=${this.variant}
@@ -182,7 +182,7 @@ export class PttrnButton extends LitElement {
                   data-destructive=${ifDefined(this.destructive ? '' : undefined)}
                   data-disabled=${ifDefined(this.disabled ? '' : undefined)}
                   data-has-label=${ifDefined(iconOnly ? undefined : '')}
-                  data-pttrn="button"
+                  data-ptrn="button"
                   data-size=${this.size}
                   data-touch-target-parent
                   data-variant=${this.variant}
@@ -202,10 +202,10 @@ export class PttrnButton extends LitElement {
     }
 }
 
-define('pttrn-button', PttrnButton);
+define('ptrn-button', PtrnButton);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-button': PttrnButton;
+        'ptrn-button': PtrnButton;
     }
 }

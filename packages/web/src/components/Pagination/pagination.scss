@@ -1,7 +1,7 @@
 @use '../../styles/reset';
 @use '../../styles/internal-button';
 
-// The element is the group (role="group"), laid out as React's `[data-pttrn='pagination']` span.
+// The element is the group (role="group"), laid out as React's `[data-ptrn='pagination']` span.
 :host {
     display: flex;
     flex-direction: row;

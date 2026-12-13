@@ -85,7 +85,7 @@ export function Tooltip({ placement = 'top', label, children, disabled = false, 
                 <Portal>
                     <div
                         data-placement={middlewareData?.offset?.placement}
-                        data-pttrn="tooltip"
+                        data-ptrn="tooltip"
                         id={id}
                         ref={(node) => {
                             elements.setFloating(node);

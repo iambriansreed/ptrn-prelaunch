@@ -30,11 +30,11 @@ const valueConverter: ComplexAttributeConverter<SliderValue | undefined> = {
  * JavaScript property, formats every number shown and read. It is a form control: it submits `name` and the value
  * ("start,end" for a range) with its form, and a form reset goes back to the `value` attribute.
  *
- * @fires {CustomEvent<{ value: number | [number, number] }>} pttrn-change - As the user moves a knob. `detail.value` is
+ * @fires {CustomEvent<{ value: number | [number, number] }>} ptrn-change - As the user moves a knob. `detail.value` is
  *   the new value, two numbers for a range.
- * @element pttrn-slider
+ * @element ptrn-slider
  */
-export class PttrnSlider extends LitElement {
+export class PtrnSlider extends LitElement {
     static formAssociated = true;
 
     static properties = {
@@ -168,7 +168,7 @@ export class PttrnSlider extends LitElement {
         values[index] = next;
         const value: SliderValue = this._isRange ? [values[0], values[1]] : values[0];
         this.value = value;
-        emit<{ value: SliderValue }>(this, 'pttrn-change', { value });
+        emit<{ value: SliderValue }>(this, 'ptrn-change', { value });
     }
 
     private _valueAt(clientX: number) {
@@ -272,7 +272,7 @@ export class PttrnSlider extends LitElement {
         const p0 = this._percent(low);
         const p1 = this._percent(high);
 
-        return html`<div data-pttrn="slider" ?data-disabled=${this._isDisabled} ?data-readonly=${this.readOnly}>
+        return html`<div data-ptrn="slider" ?data-disabled=${this._isDisabled} ?data-readonly=${this.readOnly}>
             <div data-top-labels>
                 <span data-label>${this.label}</span>
                 <span data-value-label>${display}</span>
@@ -308,10 +308,10 @@ export class PttrnSlider extends LitElement {
     }
 }
 
-define('pttrn-slider', PttrnSlider);
+define('ptrn-slider', PtrnSlider);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-slider': PttrnSlider;
+        'ptrn-slider': PtrnSlider;
     }
 }

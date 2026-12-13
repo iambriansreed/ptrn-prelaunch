@@ -15,7 +15,7 @@ export type ButtonProps<As extends ElementType = ElementType> = CommonProps<'ari
     /**
      * The icon of the button.
      *
-     * @type PttrnIcon
+     * @type PtrnIcon
      */
     icon?: ReactNode;
     /**
@@ -153,8 +153,8 @@ export function Button<As extends ElementType = ElementType>(
             aria-label={ariaLabel || label}
             aria-labelledby={iconOnly && !ariaLabel ? tooltipId : undefined}
             data-destructive={destructive || undefined}
-            data-pttrn="button"
-            data-pttrn-owner={owner || undefined}
+            data-ptrn="button"
+            data-ptrn-owner={owner || undefined}
             data-size={size}
             data-touch-target-parent
             data-variant={variant}

@@ -5,15 +5,15 @@ import { mount } from './mount';
 import { describeBehaviors } from './spec';
 
 const subject = (attributes = '') =>
-    `<pttrn-checkbox aria-label="Agree" name="agree" value="yes" ${attributes}></pttrn-checkbox>`;
+    `<ptrn-checkbox aria-label="Agree" name="agree" value="yes" ${attributes}></ptrn-checkbox>`;
 
 const control = (page: Page) => page.getByRole('checkbox');
 
-/** Records the `detail.checked` of every `pttrn-change` that reaches the document. */
+/** Records the `detail.checked` of every `ptrn-change` that reaches the document. */
 async function changes(page: Page) {
     return page.evaluateHandle(() => {
         const seen: boolean[] = [];
-        document.addEventListener('pttrn-change', (event) => seen.push((event as CustomEvent).detail.checked));
+        document.addEventListener('ptrn-change', (event) => seen.push((event as CustomEvent).detail.checked));
         return seen;
     });
 }
@@ -21,7 +21,7 @@ async function changes(page: Page) {
 const formData = (page: Page) =>
     page.locator('form').evaluate((form) => [...new FormData(form as HTMLFormElement)].map(([k, v]) => `${k}=${v}`));
 
-test.describe('pttrn-checkbox', () => {
+test.describe('ptrn-checkbox', () => {
     test('takes part in a form: value while checked, required blocks submission, reset', async ({ page }) => {
         await mount(page, `<form>${subject('required')}</form>`);
         const valid = () => page.locator('form').evaluate((form) => (form as HTMLFormElement).checkValidity());
@@ -40,12 +40,12 @@ test.describe('pttrn-checkbox', () => {
     test('a user toggle clears indeterminate, as on a native checkbox', async ({ page }) => {
         await mount(page, subject('indeterminate'));
         await control(page).click();
-        await expect(page.locator('pttrn-checkbox')).not.toHaveAttribute('indeterminate');
+        await expect(page.locator('ptrn-checkbox')).not.toHaveAttribute('indeterminate');
         await expect(control(page)).toBeChecked();
     });
 
     test('a wrapping <label> names it and toggles it', async ({ page }) => {
-        await mount(page, '<label><pttrn-checkbox></pttrn-checkbox> I agree</label>');
+        await mount(page, '<label><ptrn-checkbox></ptrn-checkbox> I agree</label>');
         await expect(page.getByRole('checkbox', { name: 'I agree' })).toBeVisible();
         await page.getByText('I agree').click();
         await expect(control(page)).toBeChecked();
@@ -53,7 +53,7 @@ test.describe('pttrn-checkbox', () => {
 
     test('measures like the React checkbox', async ({ page }) => {
         await mount(page, subject());
-        const box = await page.locator('pttrn-checkbox [data-pttrn="checkbox"]').boundingBox();
+        const box = await page.locator('ptrn-checkbox [data-ptrn="checkbox"]').boundingBox();
         expect([box!.width, box!.height]).toEqual([24, 24]);
     });
 });
@@ -65,7 +65,7 @@ describeBehaviors(spec, {
 
         await mount(page, subject('checked'));
         await expect(control(page)).toBeChecked();
-        await expect(page.locator('pttrn-checkbox svg[data-checked]')).toHaveCount(1);
+        await expect(page.locator('ptrn-checkbox svg[data-checked]')).toHaveCount(1);
     },
     'toggle-on-click': async ({ page }) => {
         await mount(page, subject());
@@ -79,15 +79,15 @@ describeBehaviors(spec, {
         expect(await control(page).evaluate((input) => (input as HTMLInputElement).indeterminate)).toBe(true);
         await expect(control(page)).toHaveAttribute('data-indeterminate', '');
         await expect(control(page)).toBeChecked({ indeterminate: true });
-        await expect(page.locator('pttrn-checkbox svg[data-indeterminate]')).toHaveCount(1);
-        await expect(page.locator('pttrn-checkbox svg[data-checked]')).toHaveCount(0);
+        await expect(page.locator('ptrn-checkbox svg[data-indeterminate]')).toHaveCount(1);
+        await expect(page.locator('ptrn-checkbox svg[data-checked]')).toHaveCount(0);
     },
     disabled: async ({ page }) => {
         await mount(page, subject('disabled'));
         const events = await changes(page);
         await expect(control(page)).toBeDisabled();
         await control(page).click({ force: true });
-        await page.locator('pttrn-checkbox').evaluate((el) => (el as HTMLElement).click());
+        await page.locator('ptrn-checkbox').evaluate((el) => (el as HTMLElement).click());
         expect(await events.jsonValue()).toEqual([]);
         await expect(control(page)).not.toBeChecked();
     },
@@ -104,7 +104,7 @@ describeBehaviors(spec, {
     },
     'axe-clean': async ({ page }) => {
         await mount(page, subject('checked'));
-        const results = await new AxeBuilder({ page }).include('pttrn-checkbox').analyze();
+        const results = await new AxeBuilder({ page }).include('ptrn-checkbox').analyze();
         expect(results.violations).toEqual([]);
     },
 });

@@ -30,9 +30,9 @@ export function avatarInitials(name: string, initials?: string) {
  * avatar's accessible name, read from its tooltip while one shows. A clickable avatar showing initials is named
  * "<initials>, <name>" and described by the tooltip, so the visible initials are part of its name.
  *
- * @element pttrn-avatar
+ * @element ptrn-avatar
  */
-export class PttrnAvatar extends LitElement {
+export class PtrnAvatar extends LitElement {
     static properties = {
         name: { type: String },
         size: { type: String },
@@ -75,7 +75,7 @@ export class PttrnAvatar extends LitElement {
     declare disabled: boolean;
 
     private readonly _tooltip = new TooltipController(this, () =>
-        this.shadowRoot?.querySelector<HTMLElement>('[data-pttrn="avatar"]'),
+        this.shadowRoot?.querySelector<HTMLElement>('[data-ptrn="avatar"]'),
     );
 
     constructor() {
@@ -131,7 +131,7 @@ export class PttrnAvatar extends LitElement {
                 aria-labelledby=${tooltip && !initialsInName ? this._tooltip.id : nothing}
                 aria-roledescription="person"
                 data-color=${this.color || 'base'}
-                data-pttrn="avatar"
+                data-ptrn="avatar"
                 data-size=${this.size || 'small'}
                 role=${interactive ? 'button' : 'img'}
                 tabindex=${tabIndex ?? nothing}
@@ -148,10 +148,10 @@ export class PttrnAvatar extends LitElement {
     }
 }
 
-define('pttrn-avatar', PttrnAvatar);
+define('ptrn-avatar', PtrnAvatar);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-avatar': PttrnAvatar;
+        'ptrn-avatar': PtrnAvatar;
     }
 }

@@ -11,19 +11,19 @@ type Option = { value: string; label: string; description: string; disabled: boo
 /**
  * A group of radios that allows users to choose one or more items from a list or turn a feature on or off.
  *
- * Each option is a `pttrn-radio-group-item` child; the group draws them all as native radios sharing one name in its
- * own shadow root, so Tab enters on the chosen radio and the arrow keys move the choice, skipping disabled options.
- * Name the group with `aria-label`, or with `label`, which renders the RadioGroupField parts: a fieldset named by its
+ * Each option is a `ptrn-radio-group-item` child; the group draws them all as native radios sharing one name in its own
+ * shadow root, so Tab enters on the chosen radio and the arrow keys move the choice, skipping disabled options. Name
+ * the group with `aria-label`, or with `label`, which renders the RadioGroupField parts: a fieldset named by its
  * legend, with `helper-text` or `error-message` under the options. It is a form control: it submits `name` and the
  * chosen value with its form, `required` blocks submission until an option is chosen, and a form reset goes back to the
  * `value` attribute.
  *
- * @fires {CustomEvent<{ value: string }>} pttrn-change - After the user chooses an option. `detail.value` is its value.
- * @fires {Event} change - With `pttrn-change`, so code that listens for the native event works too.
- * @element pttrn-radio-group
- * @slot - `pttrn-radio-group-item` elements, one per option.
+ * @fires {CustomEvent<{ value: string }>} ptrn-change - After the user chooses an option. `detail.value` is its value.
+ * @fires {Event} change - With `ptrn-change`, so code that listens for the native event works too.
+ * @element ptrn-radio-group
+ * @slot - `ptrn-radio-group-item` elements, one per option.
  */
-export class PttrnRadioGroup extends FieldControl {
+export class PtrnRadioGroup extends FieldControl {
     static properties = {
         value: { type: String },
     };
@@ -34,7 +34,7 @@ export class PttrnRadioGroup extends FieldControl {
     declare value: string;
 
     /** The radios need a shared name to form a keyboard group, even when the element has none. */
-    private readonly _fallbackName = uniqueId('pttrn-radio-group');
+    private readonly _fallbackName = uniqueId('ptrn-radio-group');
 
     constructor() {
         super();
@@ -43,7 +43,7 @@ export class PttrnRadioGroup extends FieldControl {
 
     private get _options(): Option[] {
         return [...this.children]
-            .filter((child) => child.localName === 'pttrn-radio-group-item')
+            .filter((child) => child.localName === 'ptrn-radio-group-item')
             .map((item) => ({
                 value: item.getAttribute('value') ?? '',
                 label: item.getAttribute('label') ?? '',
@@ -79,13 +79,13 @@ export class PttrnRadioGroup extends FieldControl {
         const disabled = this._isDisabled || option.disabled;
         const aria = this._controlAria;
         return html`<label
-            data-pttrn="list-item"
-            data-pttrn-owner="radio-option"
+            data-ptrn="list-item"
+            data-ptrn-owner="radio-option"
             data-width="hug"
             ?data-disabled=${disabled}
         >
             <span data-leading>
-                <span data-pttrn="radio">
+                <span data-ptrn="radio">
                     <input
                         aria-describedby=${aria.describedBy}
                         aria-errormessage=${aria.errorMessage}
@@ -117,7 +117,7 @@ export class PttrnRadioGroup extends FieldControl {
             aria-errormessage=${aria.errorMessage}
             aria-invalid=${aria.invalid}
             aria-label=${aria.label}
-            data-pttrn="radio-group"
+            data-ptrn="radio-group"
             role="radiogroup"
         >
             ${this._options.map((option) => this._renderOption(option, name))}
@@ -131,10 +131,10 @@ export class PttrnRadioGroup extends FieldControl {
     }
 }
 
-define('pttrn-radio-group', PttrnRadioGroup);
+define('ptrn-radio-group', PtrnRadioGroup);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-radio-group': PttrnRadioGroup;
+        'ptrn-radio-group': PtrnRadioGroup;
     }
 }

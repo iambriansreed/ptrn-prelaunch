@@ -14,8 +14,8 @@ import {
 import { WebComponentDemo } from 'src/wc/types';
 
 /** The elements as React components for the demo. A boolean attribute is '' for on and undefined for off. */
-const PttrnCheckboxGroup = 'pttrn-checkbox-group' as unknown as ComponentType<any>;
-const PttrnCheckboxGroupItem = 'pttrn-checkbox-group-item' as unknown as ComponentType<any>;
+const PtrnCheckboxGroup = 'ptrn-checkbox-group' as unknown as ComponentType<any>;
+const PtrnCheckboxGroupItem = 'ptrn-checkbox-group-item' as unknown as ComponentType<any>;
 
 /** The Field props a CheckboxGroupField adds; the same element renders them. */
 export type CheckboxGroupDemoProps = Partial<CheckboxGroupProps> & {
@@ -48,19 +48,19 @@ const itemAttributes = (option: CheckboxGroupOption, value: unknown): Attributes
 
 /** The React demo state (the props table) rendered as the elements; toggling updates the state as onChange does. */
 export function CheckboxGroupWc(props: CheckboxGroupDemoProps) {
-    const ref = useElementEvent<CustomEvent<{ value: string[] }>>('pttrn-change', (event) =>
+    const ref = useElementEvent<CustomEvent<{ value: string[] }>>('ptrn-change', (event) =>
         props.onChange?.(event.detail.value),
     );
     const options = Array.isArray(props.options) ? props.options : [];
     return (
-        <PttrnCheckboxGroup {...defined(groupAttributes(props))} ref={ref}>
+        <PtrnCheckboxGroup {...defined(groupAttributes(props))} ref={ref}>
             {options.map((option, index) => (
-                <PttrnCheckboxGroupItem
+                <PtrnCheckboxGroupItem
                     key={`${option.value}-${index}`}
                     {...defined(itemAttributes(option, props.value))}
                 />
             ))}
-        </PttrnCheckboxGroup>
+        </PtrnCheckboxGroup>
     );
 }
 
@@ -68,29 +68,29 @@ export function CheckboxGroupWc(props: CheckboxGroupDemoProps) {
 export function checkboxGroupToHtml(props: Record<string, unknown>) {
     const { options, value } = props as CheckboxGroupDemoProps;
     const items = (Array.isArray(options) ? options : [])
-        .map((option) => elementHtml('pttrn-checkbox-group-item', itemAttributes(option, value)))
+        .map((option) => elementHtml('ptrn-checkbox-group-item', itemAttributes(option, value)))
         .join('\n');
     return elementHtml(
-        'pttrn-checkbox-group',
+        'ptrn-checkbox-group',
         groupAttributes(props as CheckboxGroupDemoProps),
         items && `\n${items}\n`,
     );
 }
 
-const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/pttrn-web.min.js"></script>
+const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
 <form>
-    <pttrn-checkbox-group aria-label="Example Checkbox Group" name="example-checkbox-group" select-all>
-        <pttrn-checkbox-group-item value="option1" label="Option 1" checked></pttrn-checkbox-group-item>
-        <pttrn-checkbox-group-item value="option2" label="Option 2"></pttrn-checkbox-group-item>
-        <pttrn-checkbox-group-item value="option3" label="Option 3"></pttrn-checkbox-group-item>
-    </pttrn-checkbox-group>
+    <ptrn-checkbox-group aria-label="Example Checkbox Group" name="example-checkbox-group" select-all>
+        <ptrn-checkbox-group-item value="option1" label="Option 1" checked></ptrn-checkbox-group-item>
+        <ptrn-checkbox-group-item value="option2" label="Option 2"></ptrn-checkbox-group-item>
+        <ptrn-checkbox-group-item value="option3" label="Option 3"></ptrn-checkbox-group-item>
+    </ptrn-checkbox-group>
 </form>`;
 
 export const checkboxGroupWc: WebComponentDemo = {
-    tag: 'pttrn-checkbox-group',
+    tag: 'ptrn-checkbox-group',
     usage: USAGE,
-    usageDescription: `${USAGE_DESCRIPTION} Each option is a \`pttrn-checkbox-group-item\` child, and its \`checked\` attribute is the starting value; the \`value\` property reads and sets the checked values as an array.`,
+    usageDescription: `${USAGE_DESCRIPTION} Each option is a \`ptrn-checkbox-group-item\` child, and its \`checked\` attribute is the starting value; the \`value\` property reads and sets the checked values as an array.`,
     Wrapper: CheckboxGroupWc,
     toHtml: checkboxGroupToHtml,
 };

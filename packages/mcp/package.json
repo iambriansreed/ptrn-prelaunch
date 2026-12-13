@@ -1,7 +1,7 @@
 {
     "name": "@ptrn/mcp",
     "version": "0.0.1",
-    "description": "MCP server for the pttrn design system: look up components, tokens and icons, and validate generated UI code.",
+    "description": "MCP server for the ptrn design system: look up components, tokens and icons, and validate generated UI code.",
     "license": "MIT",
     "publishConfig": {
         "access": "public"
@@ -17,7 +17,7 @@
     ],
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/iambriansreed/pttrn",
+        "url": "git+https://github.com/iambriansreed/ptrn",
         "directory": "packages/mcp"
     },
     "engines": {

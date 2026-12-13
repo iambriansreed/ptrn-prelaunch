@@ -6,7 +6,7 @@ import { attrs, flag } from 'src/wc/demo-html';
 import { WebComponentDemo } from 'src/wc/types';
 
 /** The element as a React component for the demo. */
-const PttrnBannerAlert = 'pttrn-banner-alert' as unknown as ComponentType<any>;
+const PtrnBannerAlert = 'ptrn-banner-alert' as unknown as ComponentType<any>;
 
 /** The call to action shows only with a label and an onClick, as in React. The demo state may hold either one alone. */
 const actionLabel = ({ callToAction }: Partial<BannerAlertProps>) =>
@@ -25,16 +25,16 @@ function BannerAlertWc(props: Partial<BannerAlertProps>) {
         if (!element) return;
         const close = () => onClose?.();
         const action = () => callToAction?.onClick?.();
-        element.addEventListener('pttrn-close', close);
-        element.addEventListener('pttrn-action', action);
+        element.addEventListener('ptrn-close', close);
+        element.addEventListener('ptrn-action', action);
         return () => {
-            element.removeEventListener('pttrn-close', close);
-            element.removeEventListener('pttrn-action', action);
+            element.removeEventListener('ptrn-close', close);
+            element.removeEventListener('ptrn-action', action);
         };
     }, [onClose, callToAction]);
 
     return (
-        <PttrnBannerAlert
+        <PtrnBannerAlert
             action-label={actionLabel(props)}
             body={body}
             closable={flag(typeof onClose === 'function')}
@@ -56,12 +56,12 @@ function bannerAlertToHtml(props: Partial<BannerAlertProps>) {
         closable: typeof props.onClose === 'function',
         'action-label': actionLabel(props),
     });
-    return `<pttrn-banner-alert${attributes}></pttrn-banner-alert>`;
+    return `<ptrn-banner-alert${attributes}></ptrn-banner-alert>`;
 }
 
-const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/pttrn-web.min.js"></script>
+const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
-<pttrn-banner-alert
+<ptrn-banner-alert
     variant="success"
     header="Success"
     elevated
@@ -69,13 +69,13 @@ const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web
     action-label="Click me"
 >
     Your request was processed successfully.
-</pttrn-banner-alert>`;
+</ptrn-banner-alert>`;
 
 export const bannerAlertWc: WebComponentDemo = {
-    tag: 'pttrn-banner-alert',
+    tag: 'ptrn-banner-alert',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. `closable` shows the Close button, which fires `pttrn-close` (remove the alert in the listener), and `action-label` shows a button that fires `pttrn-action`.',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. `closable` shows the Close button, which fires `ptrn-close` (remove the alert in the listener), and `action-label` shows a button that fires `ptrn-action`.',
     Wrapper: BannerAlertWc,
     toHtml: (props) => bannerAlertToHtml(props as Partial<BannerAlertProps>),
 };

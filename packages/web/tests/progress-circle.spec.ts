@@ -7,14 +7,14 @@ import { describeBehaviors } from './spec';
 
 /** ProgressCircle has no example file in React; these are the sizes its suite renders. */
 const circle = (attributes = '') =>
-    `<pttrn-progress-circle label="Loading results" ${attributes}></pttrn-progress-circle>`;
+    `<ptrn-progress-circle label="Loading results" ${attributes}></ptrn-progress-circle>`;
 const PRESETS = Object.fromEntries(['small', 'medium', 'large'].map((size) => [size, circle(`size="${size}"`)]));
 
 const progressbar = (page: Page) => page.getByRole('progressbar');
-const container = (page: Page) => page.locator('pttrn-progress-circle [data-pttrn="progress-circle"]');
-const ring = (page: Page) => page.locator('pttrn-progress-circle svg');
+const container = (page: Page) => page.locator('ptrn-progress-circle [data-ptrn="progress-circle"]');
+const ring = (page: Page) => page.locator('ptrn-progress-circle svg');
 
-test.describe('pttrn-progress-circle', () => {
+test.describe('ptrn-progress-circle', () => {
     test('sizes the ring and its label together, in the secondary color', async ({ page }) => {
         const label = page.getByText('Loading results');
         for (const [size, width, font] of [
@@ -65,11 +65,11 @@ describeBehaviors(spec, {
     'renders-label': async ({ page }) => {
         await mount(page, circle());
         await expect(progressbar(page)).toHaveAccessibleName('Loading results');
-        await expect(progressbar(page)).toHaveAttribute('data-pttrn', 'progress-circle');
+        await expect(progressbar(page)).toHaveAttribute('data-ptrn', 'progress-circle');
         await expect(progressbar(page).getByText('Loading results')).toBeVisible();
     },
     'default-label': async ({ page }) => {
-        await mount(page, '<pttrn-progress-circle label=""></pttrn-progress-circle>');
+        await mount(page, '<ptrn-progress-circle label=""></ptrn-progress-circle>');
         await expect(progressbar(page)).toHaveAccessibleName('Loading ...');
     },
     indeterminate: async ({ page }) => {
@@ -104,7 +104,7 @@ describeBehaviors(spec, {
     'axe-clean': async ({ page }) => {
         for (const html of Object.values(PRESETS)) {
             await mount(page, html);
-            const results = await new AxeBuilder({ page }).include('pttrn-progress-circle').analyze();
+            const results = await new AxeBuilder({ page }).include('ptrn-progress-circle').analyze();
             expect(results.violations).toEqual([]);
         }
     },

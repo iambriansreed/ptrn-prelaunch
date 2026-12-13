@@ -15,7 +15,7 @@ import {
 import { WebComponentDemo } from 'src/wc/types';
 
 /** The element as a React component for the demo. A boolean attribute is '' for on and undefined for off. */
-const PttrnInput = 'pttrn-input' as unknown as ComponentType<any>;
+const PtrnInput = 'ptrn-input' as unknown as ComponentType<any>;
 
 type DemoProps = Partial<InputProps> & { leading?: ReactNode; trailing?: ReactNode };
 
@@ -37,14 +37,14 @@ const slotText = (node: ReactNode) => (typeof node === 'string' || typeof node =
 
 /** The React demo state (the props table) rendered as the element; typing updates the state as onChange does. */
 function InputWc(props: DemoProps) {
-    const ref = useElementEvent<CustomEvent<{ value: string }>>('pttrn-change', (event) =>
+    const ref = useElementEvent<CustomEvent<{ value: string }>>('ptrn-change', (event) =>
         props.onChange?.(event.detail.value),
     );
     return (
-        <PttrnInput {...defined(inputAttributes(props))} ref={ref}>
+        <PtrnInput {...defined(inputAttributes(props))} ref={ref}>
             {props.leading ? <span slot="leading">{props.leading}</span> : null}
             {props.trailing ? <span slot="trailing">{props.trailing}</span> : null}
-        </PttrnInput>
+        </PtrnInput>
     );
 }
 
@@ -57,21 +57,21 @@ function inputToHtml(props: Record<string, unknown>) {
     ]
         .filter(Boolean)
         .join('\n');
-    return elementHtml('pttrn-input', inputAttributes(props as DemoProps), inner);
+    return elementHtml('ptrn-input', inputAttributes(props as DemoProps), inner);
 }
 
-const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/pttrn-web.min.js"></script>
+const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
 <form style="width: 320px">
-    <pttrn-input label="Example Input" helper-text="This is an example input field." name="example-name"></pttrn-input>
+    <ptrn-input label="Example Input" helper-text="This is an example input field." name="example-name"></ptrn-input>
 </form>
 
 <script type="module">
-    document.querySelector('pttrn-input').addEventListener('pttrn-change', (event) => console.log(event.detail.value));
+    document.querySelector('ptrn-input').addEventListener('ptrn-change', (event) => console.log(event.detail.value));
 </script>`;
 
 export const inputWc: WebComponentDemo = {
-    tag: 'pttrn-input',
+    tag: 'ptrn-input',
     usage: USAGE,
     usageDescription: USAGE_DESCRIPTION,
     Wrapper: InputWc,

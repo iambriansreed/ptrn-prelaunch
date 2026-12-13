@@ -33,7 +33,7 @@ export type ChipGroupProps = {
  */
 export function ChipGroup({ overflow = 'wrap', items }: ChipGroupProps) {
     return (
-        <div data-pttrn="chip-group" data-scroll={overflow === 'scroll' || undefined}>
+        <div data-ptrn="chip-group" data-scroll={overflow === 'scroll' || undefined}>
             {items?.length ? items.map((item, idx) => <Chip {...item} key={item.label ?? idx} />) : null}
         </div>
     );

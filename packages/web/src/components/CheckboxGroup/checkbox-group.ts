@@ -3,7 +3,7 @@ import { live } from 'lit/directives/live.js';
 import { checkboxBox } from '../../utils/checkbox-box';
 import { define } from '../../utils/define';
 import { FieldControl } from '../../utils/field-control';
-import { PttrnCheckboxGroupItem } from './checkbox-group-item';
+import { PtrnCheckboxGroupItem } from './checkbox-group-item';
 import styles from './checkbox-group.scss';
 
 type Option = { value: string; label: string; description: string; disabled: boolean; checked: boolean };
@@ -14,7 +14,7 @@ const ALL_LABEL = 'All';
 /**
  * A group of checkboxes that allows users to choose one or more items from a list or turn a feature on or off.
  *
- * Each option is a `pttrn-checkbox-group-item` child; the group draws them all as native checkboxes sharing one name in
+ * Each option is a `ptrn-checkbox-group-item` child; the group draws them all as native checkboxes sharing one name in
  * its own shadow root. Name the group with `aria-label`, or with `label`, which renders the CheckboxGroupField parts: a
  * fieldset named by its legend, with `helper-text` or `error-message` under the options, which reach every checkbox. It
  * is a form control: it submits each checked value under `name` with its form, `required` blocks submission until an
@@ -22,22 +22,22 @@ const ALL_LABEL = 'All';
  *
  * How the React props carry over:
  *
- * - `options` becomes `pttrn-checkbox-group-item` child elements (`value`, `label`, `description`, `disabled`).
+ * - `options` becomes `ptrn-checkbox-group-item` child elements (`value`, `label`, `description`, `disabled`).
  * - `value` becomes the `checked` attribute of the items, or the `value` property (an array) from script.
  * - `selectAll` becomes the `select-all` attribute; `selectAllProps` becomes the `select-all-label` and
  *   `select-all-description` attributes.
  * - `name`, `disabled`, `invalid`, `required` and `aria-label` become attributes of the same name.
- * - `onChange(values)` becomes the `pttrn-change` event (`detail.value` is the new array) and a `change` event.
+ * - `onChange(values)` becomes the `ptrn-change` event (`detail.value` is the new array) and a `change` event.
  * - CheckboxGroupField's `label`, `helperText`, `errorMessage` and `labelTrailing` become the `label`, `helper-text`,
  *   `error-message` and `label-trailing` attributes on this element.
  *
- * @fires {CustomEvent<{ value: string[] }>} pttrn-change - After the user toggles an option or the select-all checkbox.
+ * @fires {CustomEvent<{ value: string[] }>} ptrn-change - After the user toggles an option or the select-all checkbox.
  *   `detail.value` is the values now checked.
- * @fires {Event} change - With `pttrn-change`, so code that listens for the native event works too.
- * @element pttrn-checkbox-group
- * @slot - `pttrn-checkbox-group-item` elements, one per option.
+ * @fires {Event} change - With `ptrn-change`, so code that listens for the native event works too.
+ * @element ptrn-checkbox-group
+ * @slot - `ptrn-checkbox-group-item` elements, one per option.
  */
-export class PttrnCheckboxGroup extends FieldControl {
+export class PtrnCheckboxGroup extends FieldControl {
     static properties = {
         selectAll: { type: Boolean, reflect: true, attribute: 'select-all' },
         selectAllLabel: { type: String, attribute: 'select-all-label' },
@@ -73,7 +73,7 @@ export class PttrnCheckboxGroup extends FieldControl {
 
     private get _items() {
         return [...this.children].filter(
-            (child): child is PttrnCheckboxGroupItem => child.localName === 'pttrn-checkbox-group-item',
+            (child): child is PtrnCheckboxGroupItem => child.localName === 'ptrn-checkbox-group-item',
         );
     }
 
@@ -152,13 +152,13 @@ export class PttrnCheckboxGroup extends FieldControl {
     }) {
         const aria = this._controlAria;
         return html`<label
-            data-pttrn="list-item"
-            data-pttrn-owner="checkbox-option"
+            data-ptrn="list-item"
+            data-ptrn-owner="checkbox-option"
             data-width="hug"
             ?data-disabled=${disabled}
         >
             <span data-leading>
-                <span data-pttrn="checkbox">
+                <span data-ptrn="checkbox">
                     <input
                         aria-errormessage=${aria.errorMessage}
                         aria-invalid=${aria.invalid}
@@ -194,7 +194,7 @@ export class PttrnCheckboxGroup extends FieldControl {
         const group = html`<div
             aria-describedby=${aria.describedBy}
             aria-label=${aria.label}
-            data-pttrn="checkbox-group"
+            data-ptrn="checkbox-group"
             role="group"
         >
             ${
@@ -229,10 +229,10 @@ export class PttrnCheckboxGroup extends FieldControl {
     }
 }
 
-define('pttrn-checkbox-group', PttrnCheckboxGroup);
+define('ptrn-checkbox-group', PtrnCheckboxGroup);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-checkbox-group': PttrnCheckboxGroup;
+        'ptrn-checkbox-group': PtrnCheckboxGroup;
     }
 }

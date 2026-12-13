@@ -171,7 +171,7 @@ jobs:
               timeout-minutes: 10
             - run: npm run test:a11y --workspace ptrn-docs
               env:
-                  PTTRN_THEME: ${{ matrix.theme }}
+                  PTRN_THEME: ${{ matrix.theme }}
             - uses: actions/upload-artifact@v4
               if: failure()
               with:
@@ -204,7 +204,7 @@ jobs:
             # "Update visual baselines" workflow, never by loosening the comparison.
             - run: npm run test:visual --workspace ptrn-docs
               env:
-                  PTTRN_THEME: ${{ matrix.theme }}
+                  PTRN_THEME: ${{ matrix.theme }}
             - uses: actions/upload-artifact@v4
               if: failure()
               with:

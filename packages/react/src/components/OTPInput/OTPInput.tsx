@@ -185,7 +185,7 @@ export function OTPInput({
             aria-label={ariaLabel}
             data-disabled={disabled || undefined}
             data-invalid={invalid || undefined}
-            data-pttrn="otp-input"
+            data-ptrn="otp-input"
             data-readonly={readOnly || undefined}
             data-secure={secure || undefined}
             data-size={size || 'medium'}

@@ -13,26 +13,26 @@ export type SnackbarCloseDetail = { reason: 'dismiss' | 'timeout' };
  * With `open` the element shows its text at the bottom of the screen, in a popover in the top layer, as an alert that
  * is announced when it appears. Focus moves into it and Tab stays inside while it is open, as in React (a click outside
  * lets focus go). For a brief confirmation that needs no action, like "Saved", set `disable-focus-trap`: focus stays
- * where it was and the text is still announced. The dismiss button and the `timeout` fire a cancelable `pttrn-close`,
+ * where it was and the text is still announced. The dismiss button and the `timeout` fire a cancelable `ptrn-close`,
  * then close it unless the event is cancelled. A snackbar with no dismiss button and no timeout cannot be dismissed, so
- * give it one of the two. `sendSnackbar()` and `pttrn-snackbar-manager` show one from anywhere on the page.
+ * give it one of the two. `sendSnackbar()` and `ptrn-snackbar-manager` show one from anywhere on the page.
  *
  * How the React props carry over:
  *
  * - `open`, `text` and `timeout` become the `open`, `text` and `timeout` attributes
- * - `onClose` becomes the `pttrn-close` event
+ * - `onClose` becomes the `ptrn-close` event
  * - `closeButton` (default true) becomes the `hide-close-button` attribute (inverted)
  * - `closeButtonLabel` becomes the `close-button-label` attribute
  * - `icon` becomes the `icon` slot
  * - `disableFocusTrap` becomes the `disable-focus-trap` attribute
  *
- * @fires {CustomEvent<{ reason: 'dismiss' | 'timeout' }>} pttrn-close - When the dismiss button is clicked or the
+ * @fires {CustomEvent<{ reason: 'dismiss' | 'timeout' }>} ptrn-close - When the dismiss button is clicked or the
  *   timeout runs out. Cancel it to keep the snackbar open.
- * @element pttrn-snackbar
+ * @element ptrn-snackbar
  * @slot icon - A decorative icon before the text.
  * @csspart content - The bar with the icon, the text and the dismiss button.
  */
-export class PttrnSnackbar extends LitElement {
+export class PtrnSnackbar extends LitElement {
     static properties = {
         open: { type: Boolean, reflect: true },
         text: { type: String },
@@ -68,7 +68,7 @@ export class PttrnSnackbar extends LitElement {
     /** Tab stays inside until a click outside lets focus go, as React's focus trap does. */
     private _trapping = false;
     private readonly _tooltip = new TooltipController(this, {
-        popover: () => this.renderRoot.querySelector<HTMLElement>('[data-pttrn="tooltip"]'),
+        popover: () => this.renderRoot.querySelector<HTMLElement>('[data-ptrn="tooltip"]'),
     });
 
     constructor() {
@@ -90,7 +90,7 @@ export class PttrnSnackbar extends LitElement {
     }
 
     private get _container() {
-        return this.renderRoot.querySelector<HTMLElement>('[data-pttrn="snackbar"]');
+        return this.renderRoot.querySelector<HTMLElement>('[data-ptrn="snackbar"]');
     }
 
     private get _content() {
@@ -138,7 +138,7 @@ export class PttrnSnackbar extends LitElement {
     /** Asks to close; closes unless a listener cancels the event. */
     private _requestClose(reason: SnackbarCloseDetail['reason']) {
         clearTimeout(this._timer);
-        const event = new CustomEvent<SnackbarCloseDetail>('pttrn-close', {
+        const event = new CustomEvent<SnackbarCloseDetail>('ptrn-close', {
             bubbles: true,
             composed: true,
             cancelable: true,
@@ -163,7 +163,7 @@ export class PttrnSnackbar extends LitElement {
 
     render() {
         if (!this.open) return nothing;
-        return html`<div aria-live="off" data-pttrn="snackbar" popover="manual">
+        return html`<div aria-live="off" data-ptrn="snackbar" popover="manual">
             <div data-snackbar-content part="content" role="alert" tabindex="-1" @keydown=${this._onKeyDown}>
                 <div data-snackbar-icon-text>
                     <span aria-hidden="true" data-snackbar-icon ?hidden=${!this._hasIcon}
@@ -180,11 +180,11 @@ export class PttrnSnackbar extends LitElement {
                 ${
                     this.hideCloseButton
                         ? nothing
-                        : html`<pttrn-button
+                        : html`<ptrn-button
                               label=${this.closeButtonLabel || 'Dismiss'}
                               variant="tertiary"
                               @click=${() => this._requestClose('dismiss')}
-                          ></pttrn-button>`
+                          ></ptrn-button>`
                 }
             </div>
             ${this._truncated ? html`<span aria-hidden="true">${tooltipTemplate(this.text)}</span>` : nothing}
@@ -192,10 +192,10 @@ export class PttrnSnackbar extends LitElement {
     }
 }
 
-define('pttrn-snackbar', PttrnSnackbar);
+define('ptrn-snackbar', PtrnSnackbar);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-snackbar': PttrnSnackbar;
+        'ptrn-snackbar': PtrnSnackbar;
     }
 }

@@ -90,7 +90,7 @@ export function Field({
     ...props
 }: FieldProps) {
     return (
-        <div {...props} data-pttrn-utility="field" role="group">
+        <div {...props} data-ptrn-utility="field" role="group">
             <label data-field-label htmlFor={id} id={labelledById(id)}>
                 <span>{label}</span>
                 {required && <span data-required>{' (Required)'}</span>}

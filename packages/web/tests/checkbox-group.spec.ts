@@ -7,12 +7,12 @@ import { describeBehaviors } from './spec';
 type Item = { value: string; label: string; description?: string; disabled?: boolean; checked?: boolean };
 
 const item = ({ value, label, description, disabled, checked }: Item) =>
-    `<pttrn-checkbox-group-item value="${value}" label="${label}"${description ? ` description="${description}"` : ''}${
+    `<ptrn-checkbox-group-item value="${value}" label="${label}"${description ? ` description="${description}"` : ''}${
         disabled ? ' disabled' : ''
-    }${checked ? ' checked' : ''}></pttrn-checkbox-group-item>`;
+    }${checked ? ' checked' : ''}></ptrn-checkbox-group-item>`;
 
 const group = (items: Item[], attributes = 'aria-label="Toppings" name="toppings"') =>
-    `<pttrn-checkbox-group ${attributes}>${items.map(item).join('')}</pttrn-checkbox-group>`;
+    `<ptrn-checkbox-group ${attributes}>${items.map(item).join('')}</ptrn-checkbox-group>`;
 
 const OPTIONS: Item[] = [
     { label: 'Option 1', value: '1', checked: true },
@@ -69,11 +69,11 @@ const PRESETS = {
 
 const box = (page: Page, name: string) => page.getByRole('checkbox', { name, exact: true });
 
-/** Records the `detail.value` of every `pttrn-change` that reaches the document. */
+/** Records the `detail.value` of every `ptrn-change` that reaches the document. */
 async function changes(page: Page) {
     return page.evaluateHandle(() => {
         const seen: string[][] = [];
-        document.addEventListener('pttrn-change', (event) => seen.push((event as CustomEvent).detail.value));
+        document.addEventListener('ptrn-change', (event) => seen.push((event as CustomEvent).detail.value));
         return seen;
     });
 }
@@ -81,7 +81,7 @@ async function changes(page: Page) {
 const formData = (page: Page) =>
     page.locator('form').evaluate((form) => [...new FormData(form as HTMLFormElement)].map(([k, v]) => `${k}=${v}`));
 
-test.describe('pttrn-checkbox-group', () => {
+test.describe('ptrn-checkbox-group', () => {
     test('takes part in a form: each checked value, required, reset', async ({ page }) => {
         await mount(page, `<form>${group(OPTIONS, 'aria-label="Toppings" name="toppings" required')}</form>`);
         const valid = () => page.locator('form').evaluate((form) => (form as HTMLFormElement).checkValidity());
@@ -103,18 +103,18 @@ test.describe('pttrn-checkbox-group', () => {
 
     test('the value property reads and sets the checked options', async ({ page }) => {
         await mount(page, group(OPTIONS));
-        const element = page.locator('pttrn-checkbox-group');
+        const element = page.locator('ptrn-checkbox-group');
         expect(await element.evaluate((el) => (el as unknown as { value: string[] }).value)).toEqual(['1']);
         await element.evaluate((el) => ((el as unknown as { value: string[] }).value = ['3']));
         await expect(box(page, 'Option 1')).not.toBeChecked();
         await expect(box(page, 'Option 3')).toBeChecked();
-        await expect(page.locator('pttrn-checkbox-group-item[value="3"]')).toHaveAttribute('checked', '');
+        await expect(page.locator('ptrn-checkbox-group-item[value="3"]')).toHaveAttribute('checked', '');
     });
 
     test('draws an item added later', async ({ page }) => {
         await mount(page, group(OPTIONS));
-        await page.locator('pttrn-checkbox-group').evaluate((el) => {
-            const added = document.createElement('pttrn-checkbox-group-item');
+        await page.locator('ptrn-checkbox-group').evaluate((el) => {
+            const added = document.createElement('ptrn-checkbox-group-item');
             added.setAttribute('value', '4');
             added.setAttribute('label', 'Option 4');
             el.append(added);
@@ -172,7 +172,7 @@ describeBehaviors(spec, {
     'axe-clean': async ({ page }) => {
         for (const html of Object.values(PRESETS)) {
             await mount(page, html);
-            const results = await new AxeBuilder({ page }).include('pttrn-checkbox-group').analyze();
+            const results = await new AxeBuilder({ page }).include('ptrn-checkbox-group').analyze();
             expect(results.violations).toEqual([]);
         }
     },

@@ -135,7 +135,7 @@ export function Popover({
                     >
                         <div
                             data-placement={middlewareData?.offset?.placement}
-                            data-pttrn="popover"
+                            data-ptrn="popover"
                             id={id}
                             ref={(node) => {
                                 panelRef.current = node;

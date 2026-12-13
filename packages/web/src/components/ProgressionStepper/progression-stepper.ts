@@ -15,25 +15,25 @@ const read = (item: Element, key: keyof Step) => String((item as Partial<Step>)[
 /**
  * A progress stepper is a horizontal visual indicator that lets the user know the progression of the current process.
  *
- * The steps are `pttrn-progression-stepper-item` children. The stepper draws them as one ordered list in its shadow
+ * The steps are `ptrn-progression-stepper-item` children. The stepper draws them as one ordered list in its shadow
  * root, a list item per step with `aria-current="step"` on the current one, so the items themselves render nothing. A
  * completed step shows an `aria-hidden` check and says "completed" in visually hidden text. The stepper has no name or
  * landmark of its own: introduce it with a heading. With no steps nothing renders.
  *
  * How the React props carry over:
  *
- * | React               | Web Component                             | Note                                            |
- * | ------------------- | ----------------------------------------- | ----------------------------------------------- |
- * | `steps[]`           | child `<pttrn-progression-stepper-item>`s | One per step, in order.                         |
- * | `steps[].name`      | `name` attribute on the item              |                                                 |
- * | `steps[].subtext`   | `subtext` attribute on the item           |                                                 |
- * | `steps[].touchLink` | none                                      | The React component does not use it.            |
- * | `completedStep`     | `completed-step` attribute                | Clamped to 0 through the step count.            |
- * | `variant`           | `variant` attribute (reflected)           | `horizontal` (default), `vertical` or `widget`. |
+ * | React               | Web Component                            | Note                                            |
+ * | ------------------- | ---------------------------------------- | ----------------------------------------------- |
+ * | `steps[]`           | child `<ptrn-progression-stepper-item>`s | One per step, in order.                         |
+ * | `steps[].name`      | `name` attribute on the item             |                                                 |
+ * | `steps[].subtext`   | `subtext` attribute on the item          |                                                 |
+ * | `steps[].touchLink` | none                                     | The React component does not use it.            |
+ * | `completedStep`     | `completed-step` attribute               | Clamped to 0 through the step count.            |
+ * | `variant`           | `variant` attribute (reflected)          | `horizontal` (default), `vertical` or `widget`. |
  *
- * @element pttrn-progression-stepper
+ * @element ptrn-progression-stepper
  */
-export class PttrnProgressionStepper extends LitElement {
+export class PtrnProgressionStepper extends LitElement {
     static properties = {
         completedStep: { type: Number, attribute: 'completed-step' },
         variant: { type: String, reflect: true },
@@ -66,7 +66,7 @@ export class PttrnProgressionStepper extends LitElement {
 
     private get _steps(): Step[] {
         return [...this.children]
-            .filter((child) => child.localName === 'pttrn-progression-stepper-item')
+            .filter((child) => child.localName === 'ptrn-progression-stepper-item')
             .map((item) => ({ name: read(item, 'name'), subtext: read(item, 'subtext') }));
     }
 
@@ -80,7 +80,7 @@ export class PttrnProgressionStepper extends LitElement {
             completed >= number ? 'complete' : completed + 1 === number ? 'current' : 'incomplete';
 
         return html`
-            <div data-pttrn="progression-stepper" data-variant=${this.variant}>
+            <div data-ptrn="progression-stepper" data-variant=${this.variant}>
                 ${this.variant === 'widget' ? this._header(steps, completed) : nothing}
                 <ol>
                     ${steps.map((step, index) => this._step(step, index + 1, status(index + 1)))}
@@ -130,10 +130,10 @@ export class PttrnProgressionStepper extends LitElement {
     }
 }
 
-define('pttrn-progression-stepper', PttrnProgressionStepper);
+define('ptrn-progression-stepper', PtrnProgressionStepper);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-progression-stepper': PttrnProgressionStepper;
+        'ptrn-progression-stepper': PtrnProgressionStepper;
     }
 }

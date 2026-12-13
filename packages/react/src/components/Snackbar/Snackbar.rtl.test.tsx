@@ -25,7 +25,7 @@ describeBehaviors(spec, {
         render(<Snackbar disableFocusTrap onClose={() => {}} open text="Saved" />);
 
         expect(screen.getByRole('alert')).toHaveTextContent('Saved');
-        expect(document.querySelector('[data-pttrn="snackbar"]')?.parentElement).toBe(document.body);
+        expect(document.querySelector('[data-ptrn="snackbar"]')?.parentElement).toBe(document.body);
     },
     'dismiss-button': async () => {
         const user = userEvent.setup();

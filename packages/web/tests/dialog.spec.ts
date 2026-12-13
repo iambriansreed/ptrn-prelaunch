@@ -12,19 +12,19 @@ const CONTENT = `<div style="padding: var(--usa-spacing-2)">
 
 /** An opener button and the dialog, wired as a page would: the opener opens it, the close button closes it. */
 const page_ = (attributes = 'labelledby="title"') => `
-    <button type="button" id="opener" onclick="document.querySelector('pttrn-dialog').open = true">Open</button>
-    <pttrn-dialog ${attributes}>${CONTENT}</pttrn-dialog>
+    <button type="button" id="opener" onclick="document.querySelector('ptrn-dialog').open = true">Open</button>
+    <ptrn-dialog ${attributes}>${CONTENT}</ptrn-dialog>
     <div style="height: 3000px"></div>
     <script>
         document.addEventListener('click', (event) => {
-            if (event.target.matches('[data-close]')) document.querySelector('pttrn-dialog').open = false;
+            if (event.target.matches('[data-close]')) document.querySelector('ptrn-dialog').open = false;
         });
     </script>`;
 
 /** Waits for the box's entrance animation, which slides or fades it in. */
 const settled = (page: Page) =>
     page
-        .locator('pttrn-dialog [data-dialog-box]')
+        .locator('ptrn-dialog [data-dialog-box]')
         .evaluate((box) => Promise.all(box.getAnimations().map((animation) => animation.finished)));
 
 const open = async (page: Page) => {
@@ -40,17 +40,17 @@ const PRESETS = Object.fromEntries(
     ]),
 );
 
-/** Records `pttrn-close` reasons on the page. */
+/** Records `ptrn-close` reasons on the page. */
 const recordCloses = (page: Page) =>
     page.evaluate(() => {
         (window as unknown as { closes: string[] }).closes = [];
-        document.addEventListener('pttrn-close', (event) =>
+        document.addEventListener('ptrn-close', (event) =>
             (window as unknown as { closes: string[] }).closes.push((event as CustomEvent).detail.reason),
         );
     });
 const closes = (page: Page) => page.evaluate(() => (window as unknown as { closes: string[] }).closes);
 
-test.describe('pttrn-dialog', () => {
+test.describe('ptrn-dialog', () => {
     test('Tab and Shift+Tab stay in the dialog', async ({ page }) => {
         await mount(
             page,
@@ -71,9 +71,9 @@ test.describe('pttrn-dialog', () => {
         await expect(close).toBeFocused();
     });
 
-    test('cancelling pttrn-close keeps the dialog open', async ({ page }) => {
+    test('cancelling ptrn-close keeps the dialog open', async ({ page }) => {
         await mount(page, page_());
-        await page.evaluate(() => document.addEventListener('pttrn-close', (event) => event.preventDefault()));
+        await page.evaluate(() => document.addEventListener('ptrn-close', (event) => event.preventDefault()));
         await open(page);
         await page.keyboard.press('Escape');
         await expect(page.getByRole('dialog')).toBeVisible();
@@ -82,7 +82,7 @@ test.describe('pttrn-dialog', () => {
     test('the page behind is inert while the dialog is open', async ({ page }) => {
         await mount(page, page_());
         await open(page);
-        expect(await page.evaluate(() => document.elementFromPoint(5, 5)?.closest('pttrn-dialog') !== null)).toBe(true);
+        expect(await page.evaluate(() => document.elementFromPoint(5, 5)?.closest('ptrn-dialog') !== null)).toBe(true);
         await page.getByRole('button', { name: 'Close' }).click();
         await expect(page.getByRole('dialog')).toHaveCount(0);
         await expect(page.getByRole('button', { name: 'Open' })).toBeFocused();
@@ -92,13 +92,13 @@ test.describe('pttrn-dialog', () => {
         await mount(
             page,
             `<div id="box" style="position: relative; overflow: hidden; width: 500px; height: 300px; margin: 40px">
-                <pttrn-dialog contained open placement="right" label="Contained">${CONTENT}</pttrn-dialog>
+                <ptrn-dialog contained open placement="right" label="Contained">${CONTENT}</ptrn-dialog>
             </div><button type="button">Outside</button>`,
         );
         await settled(page);
         const [box, dialog] = await Promise.all([
             page.locator('#box').boundingBox(),
-            page.locator('pttrn-dialog [data-dialog-box]').boundingBox(),
+            page.locator('ptrn-dialog [data-dialog-box]').boundingBox(),
         ]);
         expect(dialog!.x + dialog!.width).toBeCloseTo(box!.x + box!.width, 0);
         expect(dialog!.height).toBeCloseTo(box!.height, 0);
@@ -110,7 +110,7 @@ test.describe('pttrn-dialog', () => {
         await mount(page, page_());
         await open(page);
         await settled(page);
-        expect((await page.locator('pttrn-dialog [data-dialog-box]').boundingBox())!.width).toBeCloseTo(700, 0);
+        expect((await page.locator('ptrn-dialog [data-dialog-box]').boundingBox())!.width).toBeCloseTo(700, 0);
     });
 });
 
@@ -119,7 +119,7 @@ describeBehaviors(spec, {
         await mount(page, page_());
         await expect(page.getByRole('dialog')).toHaveCount(0);
         await expect(page.getByText('This is the content of the dialog.')).toBeHidden();
-        await expect(page.locator('pttrn-dialog [data-scrim]')).toBeHidden();
+        await expect(page.locator('ptrn-dialog [data-scrim]')).toBeHidden();
     },
     opens: async ({ page }) => {
         await mount(page, page_('labelledby="title" open'));
@@ -127,7 +127,7 @@ describeBehaviors(spec, {
         await expect(dialog).toBeVisible();
         await expect(page.getByText('This is the content of the dialog.')).toBeVisible();
         // In the top layer, like React's portal: above everything else on the page.
-        expect(await page.locator('pttrn-dialog dialog').evaluate((el) => el.matches(':modal'))).toBe(true);
+        expect(await page.locator('ptrn-dialog dialog').evaluate((el) => el.matches(':modal'))).toBe(true);
     },
     'escape-closes': async ({ page }) => {
         await mount(page, page_('labelledby="title" open'));
@@ -145,7 +145,7 @@ describeBehaviors(spec, {
     },
     'hide-scrim': async ({ page }) => {
         await mount(page, page_('labelledby="title" open hide-scrim'));
-        const scrim = page.locator('pttrn-dialog [data-scrim]');
+        const scrim = page.locator('ptrn-dialog [data-scrim]');
         await expect(scrim).toHaveAttribute('data-hidden');
         await expect(scrim).toHaveAttribute('aria-hidden', 'true');
         await expect(scrim).toBeHidden();
@@ -153,24 +153,24 @@ describeBehaviors(spec, {
     labelled: async ({ page }) => {
         await mount(
             page,
-            `<pttrn-dialog open labelledby="title" describedby="desc" description="A description">${CONTENT}<p id="desc">Described</p></pttrn-dialog>`,
+            `<ptrn-dialog open labelledby="title" describedby="desc" description="A description">${CONTENT}<p id="desc">Described</p></ptrn-dialog>`,
         );
         const dialog = page.getByRole('dialog', { name: 'Dialog Title' });
         await expect(dialog).toBeVisible();
         await expect(dialog).toHaveAttribute('aria-modal', 'true');
         await expect(dialog).toHaveAccessibleDescription('Described A description');
 
-        await mount(page, `<pttrn-dialog open label="Settings">${CONTENT}</pttrn-dialog>`);
+        await mount(page, `<ptrn-dialog open label="Settings">${CONTENT}</ptrn-dialog>`);
         await expect(page.getByRole('dialog', { name: 'Settings' })).toBeVisible();
     },
     placement: async ({ page }) => {
         await mount(page, page_('labelledby="title" open'));
-        const dialog = page.locator('pttrn-dialog dialog');
+        const dialog = page.locator('ptrn-dialog dialog');
         await expect(dialog).toHaveAttribute('data-placement', 'center');
-        await page.locator('pttrn-dialog').evaluate((el) => el.setAttribute('placement', 'right'));
+        await page.locator('ptrn-dialog').evaluate((el) => el.setAttribute('placement', 'right'));
         await expect(dialog).toHaveAttribute('data-placement', 'right');
         await settled(page);
-        const box = await page.locator('pttrn-dialog [data-dialog-box]').boundingBox();
+        const box = await page.locator('ptrn-dialog [data-dialog-box]').boundingBox();
         expect(box!.x + box!.width).toBeCloseTo(page.viewportSize()!.width, 0);
         expect(box!.width).toBeCloseTo(280, 0);
     },
@@ -198,7 +198,7 @@ describeBehaviors(spec, {
         for (const html of Object.values(PRESETS)) {
             await mount(page, html);
             await open(page);
-            const results = await new AxeBuilder({ page }).include('pttrn-dialog').analyze();
+            const results = await new AxeBuilder({ page }).include('ptrn-dialog').analyze();
             expect(results.violations).toEqual([]);
         }
     },

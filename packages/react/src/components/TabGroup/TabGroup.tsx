@@ -52,7 +52,7 @@ export function TabGroup({
     if (!Array.isArray(options) || options.length < 2) return null;
     return (
         <TabList
-            data-pttrn="tab-group"
+            data-ptrn="tab-group"
             data-show-trail={showTrail || undefined}
             onChange={onTabChange}
             options={options}

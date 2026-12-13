@@ -213,7 +213,7 @@ describeBehaviors(spec, {
     ids: () => {
         render(<Subject id="cal" />);
 
-        expect(document.getElementById('cal')).toHaveAttribute('data-pttrn', 'calendar');
+        expect(document.getElementById('cal')).toHaveAttribute('data-ptrn', 'calendar');
         expect(title()).toHaveAttribute('id', 'cal-title');
         expect(screen.getByRole('grid')).toHaveAttribute('aria-labelledby', 'cal-title');
         expect(day('10 June 2024')).toHaveAttribute('id', 'cal-option-06-10-2024');

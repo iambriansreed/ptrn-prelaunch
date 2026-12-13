@@ -42,7 +42,7 @@ export function ExamplePlaceholder({
     return (
         <div
             {...props}
-            data-pttrn-utility="example-placeholder"
+            data-ptrn-utility="example-placeholder"
             style={{
                 flexDirection: 'column',
                 gap: 'var(--usa-spacing-05)',

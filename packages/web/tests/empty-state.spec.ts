@@ -5,18 +5,18 @@ import { mount } from './mount';
 import { describeBehaviors } from './spec';
 
 const subject = (attributes = '', children = '') =>
-    `<pttrn-empty-state body="Try changing your search." header="No results" ${attributes}>${children}</pttrn-empty-state>`;
+    `<ptrn-empty-state body="Try changing your search." header="No results" ${attributes}>${children}</ptrn-empty-state>`;
 
 /** Mirrors the presets in `packages/react/src/components/EmptyState/EmptyStateExample.tsx`. */
 const PRESETS = {
     'With CallToAction':
-        '<pttrn-empty-state action-label="Add payment method" body="Example body" header="Example header"></pttrn-empty-state>',
-    'With Custom Content': `<pttrn-empty-state body="No results found" header="We couldn't find any matching results. Try changing your search.">
+        '<ptrn-empty-state action-label="Add payment method" body="Example body" header="Example header"></ptrn-empty-state>',
+    'With Custom Content': `<ptrn-empty-state body="No results found" header="We couldn't find any matching results. Try changing your search.">
             <div style="height: 200px; width: 200px">Illustration slot or icon slot</div>
-        </pttrn-empty-state>`,
+        </ptrn-empty-state>`,
 };
 
-const text = (page: Page) => page.locator('pttrn-empty-state [data-text]');
+const text = (page: Page) => page.locator('ptrn-empty-state [data-text]');
 
 describeBehaviors(spec, {
     'renders-text': async ({ page }) => {
@@ -43,7 +43,7 @@ describeBehaviors(spec, {
         await mount(page, subject('action-label="Add item"'));
         const actions = await page.evaluateHandle(() => {
             const seen = { count: 0 };
-            document.addEventListener('pttrn-action', () => seen.count++);
+            document.addEventListener('ptrn-action', () => seen.count++);
             return seen;
         });
         const button = page.getByRole('button', { name: 'Add item' });
@@ -71,16 +71,16 @@ describeBehaviors(spec, {
     'axe-clean': async ({ page }) => {
         for (const html of [...Object.values(PRESETS), subject('action-label="Add item"')]) {
             await mount(page, html);
-            const results = await new AxeBuilder({ page }).include('pttrn-empty-state').analyze();
+            const results = await new AxeBuilder({ page }).include('ptrn-empty-state').analyze();
             expect(results.violations).toEqual([]);
         }
     },
 });
 
-test.describe('pttrn-empty-state', () => {
+test.describe('ptrn-empty-state', () => {
     test('leaves out an empty header or body, as Txt renders nothing for them', async ({ page }) => {
-        await mount(page, '<pttrn-empty-state body="Only a body"></pttrn-empty-state>');
-        await expect(page.locator('pttrn-empty-state [data-header]')).toHaveCount(0);
+        await mount(page, '<ptrn-empty-state body="Only a body"></ptrn-empty-state>');
+        await expect(page.locator('ptrn-empty-state [data-header]')).toHaveCount(0);
         await expect(page.getByText('Only a body')).toBeVisible();
     });
 });

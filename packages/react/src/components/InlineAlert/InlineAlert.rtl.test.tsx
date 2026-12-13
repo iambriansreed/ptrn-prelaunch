@@ -22,20 +22,20 @@ describeBehaviors(spec, {
     'renders-label': () => {
         render(<Subject />);
 
-        expect(alert()).toHaveAttribute('data-pttrn', 'inline-alert');
+        expect(alert()).toHaveAttribute('data-ptrn', 'inline-alert');
         expect(alert()).toHaveTextContent('Example informational inline alert');
     },
     variant: () => {
         const { rerender } = render(<Subject />);
         expect(alert()).toHaveAttribute('data-variant', 'informational');
-        expect(alert().querySelector('svg')).toHaveAttribute('data-pttrn-name', 'InfoFill');
+        expect(alert().querySelector('svg')).toHaveAttribute('data-ptrn-name', 'InfoFill');
 
         rerender(<Subject variant="error" />);
         expect(alert()).toHaveAttribute('data-variant', 'error');
-        expect(alert().querySelector('svg')).toHaveAttribute('data-pttrn-name', 'ErrorFill');
+        expect(alert().querySelector('svg')).toHaveAttribute('data-ptrn-name', 'ErrorFill');
 
         rerender(<Subject variant="success" />);
-        expect(alert().querySelector('svg')).toHaveAttribute('data-pttrn-name', 'CheckCircleFill');
+        expect(alert().querySelector('svg')).toHaveAttribute('data-ptrn-name', 'CheckCircleFill');
 
         rerender(<Subject variant="warning" />);
         expect(alert()).toHaveAttribute('data-variant', 'warning');
@@ -50,7 +50,7 @@ describeBehaviors(spec, {
         );
 
         expect(alert()).toHaveAttribute('id', 'hint');
-        expect(alert()).toHaveAttribute('data-pttrn-owner', 'field');
+        expect(alert()).toHaveAttribute('data-ptrn-owner', 'field');
         expect(screen.getByRole('textbox')).toHaveAccessibleDescription('Example informational inline alert');
     },
     'icon-decorative': () => {

@@ -1,6 +1,6 @@
 # @ptrn/styles
 
-The pttrn design tokens and the reset that `@ptrn/react` and `@ptrn/web` share.
+The ptrn design tokens and the reset that `@ptrn/react` and `@ptrn/web` share.
 
 The tokens come from the U.S. Web Design System Design Kit in Figma. The source of truth in this package is `tokens/`,
 a set of token files in the [standard design token format](https://www.designtokens.org/) that the Figma plugin
@@ -62,15 +62,15 @@ collection is one file, `<collection>.tokens.json`; a multi-mode collection has 
 `tokens.css`.
 
 Each file is a design token document whose top-level group is the collection slug, so a reference is unambiguous across
-collections: `{color.usa.color.red.50}`. Every token carries `$extensions.pttrn.css`, its custom property name exactly
-as the stylesheets declare it, and `$extensions.pttrn.figma`, its name in Figma. Colors are `srgb` objects with a hex
+collections: `{color.usa.color.red.50}`. Every token carries `$extensions.ptrn.css`, its custom property name exactly
+as the stylesheets declare it, and `$extensions.ptrn.figma`, its name in Figma. Colors are `srgb` objects with a hex
 fallback, sizes are `dimension` objects, and a few Figma string variables that no standard type fits (a size name, a
-focus style) use `string`, which is pttrn's extension of the type list.
+focus style) use `string`, which is ptrn's extension of the type list.
 
 ## Update the tokens
 
 1. Build the Figma plugin: `npm run build --workspace ptrn-figma-plugin`.
-2. In the U.S. Web Design System Design Kit file in Figma, run **Plugins > Development > pttrn Export Tokens** and
+2. In the U.S. Web Design System Design Kit file in Figma, run **Plugins > Development > ptrn Export Tokens** and
    click **Download ZIP**.
 3. Replace this package's `tokens/` folder with the `tokens/` folder from the ZIP.
 4. Run `npm run build --workspace @ptrn/styles`. It rebuilds `tokens.css`, `themes/` and `tokens.js` from the token

@@ -73,7 +73,7 @@ export function Password({
             aria-label={ariaLabel || undefined}
             autoComplete="off"
             containerRef={containerRef}
-            data-pttrn-owner="password"
+            data-ptrn-owner="password"
             id={id}
             inputProps={inputProps}
             inputRef={inputRef}

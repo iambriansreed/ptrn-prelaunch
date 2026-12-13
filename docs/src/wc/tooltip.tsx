@@ -6,7 +6,7 @@ import { version as webVersion } from '../../../packages/web/package.json';
 import { WebComponentDemo } from 'src/wc/types';
 
 /** The element as a React component for the demo. A boolean attribute is '' for on and undefined for off. */
-const PttrnTooltip = 'pttrn-tooltip' as unknown as ComponentType<any>;
+const PtrnTooltip = 'ptrn-tooltip' as unknown as ComponentType<any>;
 
 const escapeAttr = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
@@ -20,14 +20,14 @@ const trigger = (children: TooltipProps['children'] | undefined): ReactElement =
 /** The React demo state (the props table) rendered as the element. */
 function TooltipWc({ children, label, placement, disabled, showTail = true }: Partial<TooltipProps>) {
     return (
-        <PttrnTooltip
+        <PtrnTooltip
             disabled={disabled ? '' : undefined}
             hide-tail={showTail ? undefined : ''}
             label={label}
             placement={placement}
         >
             {trigger(children)}
-        </PttrnTooltip>
+        </PtrnTooltip>
     );
 }
 
@@ -39,17 +39,17 @@ function tooltipToHtml({ children, label, placement, disabled, showTail = true }
         disabled && 'disabled',
         !showTail && 'hide-tail',
     ].filter(Boolean);
-    return `<pttrn-tooltip ${attrs.join(' ')}>\n${renderToStaticMarkup(trigger(children))}\n</pttrn-tooltip>`;
+    return `<ptrn-tooltip ${attrs.join(' ')}>\n${renderToStaticMarkup(trigger(children))}\n</ptrn-tooltip>`;
 }
 
-const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/pttrn-web.min.js"></script>
+const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
-<pttrn-tooltip label="I explain what this button does" placement="top">
+<ptrn-tooltip label="I explain what this button does" placement="top">
     <button type="button">Click me</button>
-</pttrn-tooltip>`;
+</ptrn-tooltip>`;
 
 export const tooltipWc: WebComponentDemo = {
-    tag: 'pttrn-tooltip',
+    tag: 'ptrn-tooltip',
     usage: USAGE,
     usageDescription:
         'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. The first child element is the trigger: the tooltip shows while it is hovered or focused.',

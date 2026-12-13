@@ -117,7 +117,7 @@ export function NavContents() {
                                 !!link && (
                                     <Link
                                         data-level={link.level}
-                                        data-pttrn="link"
+                                        data-ptrn="link"
                                         data-selected={location.hash === link.hash || undefined}
                                         data-subtle
                                         key={`${link.hash}-${index}`}

@@ -26,7 +26,7 @@ function rules(code: string) {
 }
 
 describe('validateCode: clean code', () => {
-    test('accepts valid pttrn code', () => {
+    test('accepts valid ptrn code', () => {
         const result = validateCode(
             catalog,
             `import { Button } from '@ptrn/react/Button';
@@ -41,7 +41,7 @@ export function Save() {
         assert.equal(result.version, '1.2.3');
     });
 
-    test('accepts a bare snippet with no imports for non-pttrn elements', () => {
+    test('accepts a bare snippet with no imports for non-ptrn elements', () => {
         assert.deepEqual(rules('<div><span>hi</span></div>'), []);
     });
 });
@@ -100,7 +100,7 @@ describe('validateCode: imports', () => {
         assert.match(issue.fix ?? '', /SvgPerson/);
     });
 
-    test('flags a pttrn component used without importing it', () => {
+    test('flags a ptrn component used without importing it', () => {
         const [issue] = validateCode(catalog, `const a = <Button label="x" />;`).issues;
         assert.equal(issue.rule, 'missing-import');
         assert.match(issue.fix ?? '', /import \{ Button \} from '@ptrn\/react\/Button'/);
@@ -195,7 +195,7 @@ describe('validateCode: tokens', () => {
 });
 
 describe('validateCode: raw HTML', () => {
-    test('flags a raw element that has a pttrn component', () => {
+    test('flags a raw element that has a ptrn component', () => {
         const [issue] = validateCode(catalog, `const a = <button>Save</button>;`).issues;
         assert.equal(issue.rule, 'raw-html');
         assert.match(issue.fix ?? '', /Button/);
@@ -206,7 +206,7 @@ describe('validateCode: raw HTML', () => {
         assert.match(issue.fix ?? '', /Link/);
     });
 
-    test('does not flag an element with no pttrn equivalent in the catalog', () => {
+    test('does not flag an element with no ptrn equivalent in the catalog', () => {
         assert.deepEqual(rules(`const a = <hr />;`), []);
     });
 });

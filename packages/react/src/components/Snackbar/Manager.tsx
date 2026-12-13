@@ -2,7 +2,7 @@ import { ReactElement, useState } from 'react';
 import { SnackbarProps, Snackbar } from './Snackbar';
 import { createCustomEvent } from '-/utils/createCustomEvent';
 
-const CLEAR_EVENT = 'pttrn-snackbar-clear' as const;
+const CLEAR_EVENT = 'ptrn-snackbar-clear' as const;
 
 /**
  * The props `sendSnackbar` takes: a Snackbar without the ref, `onClose` optional, and the icon as a rendered element
@@ -22,7 +22,7 @@ export type SnackbarManagerProps = {
     defaultTimeout?: number;
 };
 
-const SnackbarEvent = createCustomEvent<SendSnackbarProps | string | typeof CLEAR_EVENT>('pttrn-snackbar-event');
+const SnackbarEvent = createCustomEvent<SendSnackbarProps | string | typeof CLEAR_EVENT>('ptrn-snackbar-event');
 
 /**
  * SnackbarManager is a single use component that listens for snackbar events and displays them to the user.

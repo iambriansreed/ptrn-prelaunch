@@ -47,7 +47,7 @@ export function ProgressionStepperBar({
 
     return (
         <div
-            data-pttrn="progression-stepper-bar"
+            data-ptrn="progression-stepper-bar"
             data-size={size}
             style={cssWithVars({ '--steps': stepCount })}
             {...containerProps}

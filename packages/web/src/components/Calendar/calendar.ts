@@ -59,22 +59,22 @@ const sameDate = (a: Date | undefined, b: Date | undefined) => (a && b ? isSameD
  * week, PageUp and PageDown by a month, and Enter or Space choose it. The navigation buttons move the view and the
  * active day without choosing a date.
  *
- * Choosing a day sets `value` and fires `pttrn-change`.
+ * Choosing a day sets `value` and fires `ptrn-change`.
  *
  * How the React props carry over:
  *
  * | React       | Web Component          | Note                                                             |
  * | ----------- | ---------------------- | ---------------------------------------------------------------- |
  * | `value`     | `value` attribute      | `yyyy-mm-dd`, as on a date input; `valueAsDate` takes a `Date`.  |
- * | `onChange`  | `pttrn-change` event   | `detail.value` and `detail.date`. The element also sets `value`. |
+ * | `onChange`  | `ptrn-change` event    | `detail.value` and `detail.date`. The element also sets `value`. |
  * | `focusTrap` | `focus-trap` attribute | Focuses the active day on load; Tab cycles inside.               |
  * | `id`        | `id` attribute         | Day ids end in their date as `MM-dd-yyyy`.                       |
  *
- * @fires {CustomEvent<{ value: string; date: Date }>} pttrn-change - When the user chooses a day, with the day as
+ * @fires {CustomEvent<{ value: string; date: Date }>} ptrn-change - When the user chooses a day, with the day as
  *   `yyyy-mm-dd` and as a `Date`.
- * @element pttrn-calendar
+ * @element ptrn-calendar
  */
-export class PttrnCalendar extends LitElement {
+export class PtrnCalendar extends LitElement {
     static properties = {
         value: { type: String, reflect: true },
         focusTrap: { type: Boolean, attribute: 'focus-trap' },
@@ -91,7 +91,7 @@ export class PttrnCalendar extends LitElement {
 
     private _shown: Date | undefined;
     private _focusActive = false;
-    private readonly _generatedId = uniqueId('pttrn-calendar');
+    private readonly _generatedId = uniqueId('ptrn-calendar');
 
     constructor() {
         super();
@@ -145,7 +145,7 @@ export class PttrnCalendar extends LitElement {
 
     private _choose(date: Date) {
         this.value = formatIsoDate(date);
-        emit<CalendarChangeDetail>(this, 'pttrn-change', { value: this.value, date });
+        emit<CalendarChangeDetail>(this, 'ptrn-change', { value: this.value, date });
     }
 
     private _onGridKeyDown = {
@@ -263,7 +263,7 @@ export class PttrnCalendar extends LitElement {
         const titleId = `${baseId}-title`;
 
         return html`
-            <div data-pttrn="calendar" id=${baseId}>
+            <div data-ptrn="calendar" id=${baseId}>
                 <div data-header>
                     ${this._navButton('previousYear')} ${this._navButton('previousMonth')}
                     <span data-title id=${titleId}>${formatMonthYear(this._active)}</span>
@@ -289,10 +289,10 @@ export class PttrnCalendar extends LitElement {
     }
 }
 
-define('pttrn-calendar', PttrnCalendar);
+define('ptrn-calendar', PtrnCalendar);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-calendar': PttrnCalendar;
+        'ptrn-calendar': PtrnCalendar;
     }
 }

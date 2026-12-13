@@ -7,8 +7,8 @@ import { describeBehaviors } from './spec';
 const ICON = '<svg slot="icon" viewBox="0 0 16 16" data-testid="icon"><circle cx="8" cy="8" r="6" /></svg>';
 
 const snackbar = (attributes = 'open', content = '') =>
-    `<button type="button" id="opener" onclick="document.querySelector('pttrn-snackbar').open = true">Open</button>
-    <pttrn-snackbar text="Saved" ${attributes}>${content}</pttrn-snackbar>`;
+    `<button type="button" id="opener" onclick="document.querySelector('ptrn-snackbar').open = true">Open</button>
+    <ptrn-snackbar text="Saved" ${attributes}>${content}</ptrn-snackbar>`;
 
 /** The React example has no presets; these are the states its suite checks with axe. */
 const PRESETS = {
@@ -18,20 +18,20 @@ const PRESETS = {
 
 const alert = (page: Page) => page.getByRole('alert');
 
-/** Records `pttrn-close` reasons on the page. */
+/** Records `ptrn-close` reasons on the page. */
 const recordCloses = (page: Page) =>
     page.evaluate(() => {
         (window as unknown as { closes: string[] }).closes = [];
-        document.addEventListener('pttrn-close', (event) =>
+        document.addEventListener('ptrn-close', (event) =>
             (window as unknown as { closes: string[] }).closes.push((event as CustomEvent).detail.reason),
         );
     });
 const closes = (page: Page) => page.evaluate(() => (window as unknown as { closes: string[] }).closes);
 
-test.describe('pttrn-snackbar', () => {
+test.describe('ptrn-snackbar', () => {
     test('sits at the bottom center of the screen, 600px wide and 56px tall', async ({ page }) => {
         await mount(page, snackbar());
-        const box = await page.locator('pttrn-snackbar [data-snackbar-content]').boundingBox();
+        const box = await page.locator('ptrn-snackbar [data-snackbar-content]').boundingBox();
         const viewport = page.viewportSize()!;
         expect([box!.width, box!.height]).toEqual([600, 56]);
         expect(box!.x + box!.width / 2).toBeCloseTo(viewport.width / 2, 0);
@@ -55,10 +55,10 @@ test.describe('pttrn-snackbar', () => {
     test('a cut-short text shows whole in a tooltip on hover', async ({ page }) => {
         await mount(
             page,
-            `<pttrn-snackbar open text="${'A very long message that does not fit. '.repeat(4)}"></pttrn-snackbar>`,
+            `<ptrn-snackbar open text="${'A very long message that does not fit. '.repeat(4)}"></ptrn-snackbar>`,
         );
-        await page.locator('pttrn-snackbar [data-label]').hover();
-        await expect(page.locator('pttrn-snackbar [data-pttrn="tooltip"]')).toBeVisible();
+        await page.locator('ptrn-snackbar [data-label]').hover();
+        await expect(page.locator('ptrn-snackbar [data-ptrn="tooltip"]')).toBeVisible();
     });
 });
 
@@ -72,7 +72,7 @@ describeBehaviors(spec, {
         await expect(alert(page)).toHaveText(/Saved/);
         // In the top layer, like React's portal at the end of the document.
         expect(
-            await page.locator('pttrn-snackbar [data-pttrn="snackbar"]').evaluate((el) => el.matches(':popover-open')),
+            await page.locator('ptrn-snackbar [data-ptrn="snackbar"]').evaluate((el) => el.matches(':popover-open')),
         ).toBe(true);
     },
     'dismiss-button': async ({ page }) => {
@@ -106,7 +106,7 @@ describeBehaviors(spec, {
     'icon-decorative': async ({ page }) => {
         await mount(page, snackbar('open', ICON));
         await expect(page.getByTestId('icon')).toBeVisible();
-        await expect(page.locator('pttrn-snackbar [data-snackbar-icon]')).toHaveAttribute('aria-hidden', 'true');
+        await expect(page.locator('ptrn-snackbar [data-snackbar-icon]')).toHaveAttribute('aria-hidden', 'true');
     },
     'focus-moves-in': async ({ page }) => {
         // Without a dismiss button there is nothing tabbable, so focus falls back to the content itself.
@@ -125,23 +125,23 @@ describeBehaviors(spec, {
         await expect(page.locator('#opener')).toBeFocused();
     },
     managed: async ({ page }) => {
-        await mount(page, '<pttrn-snackbar-manager></pttrn-snackbar-manager>');
+        await mount(page, '<ptrn-snackbar-manager></ptrn-snackbar-manager>');
         const send = (options: unknown) =>
             page.evaluate(async (detail) => {
-                document.dispatchEvent(new CustomEvent('pttrn-snackbar-send', { detail }));
+                document.dispatchEvent(new CustomEvent('ptrn-snackbar-send', { detail }));
             }, options);
         await send({ text: 'Managed message', disableFocusTrap: true });
         await expect(alert(page)).toHaveText(/Managed message/);
         await send('Just text');
         await expect(alert(page)).toHaveText(/Just text/);
-        await page.evaluate(() => document.dispatchEvent(new CustomEvent('pttrn-snackbar-clear')));
+        await page.evaluate(() => document.dispatchEvent(new CustomEvent('ptrn-snackbar-clear')));
         await expect(alert(page)).toHaveCount(0);
     },
     'axe-clean': async ({ page }) => {
         for (const html of Object.values(PRESETS)) {
             await mount(page, html);
             await expect(alert(page)).toBeVisible();
-            const results = await new AxeBuilder({ page }).include('pttrn-snackbar').analyze();
+            const results = await new AxeBuilder({ page }).include('ptrn-snackbar').analyze();
             expect(results.violations).toEqual([]);
         }
     },

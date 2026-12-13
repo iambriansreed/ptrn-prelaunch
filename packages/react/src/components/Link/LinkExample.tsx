@@ -72,7 +72,7 @@ export function LinkDemo(params: { props?: LinkProps }) {
                         return (
                             <div data-kind={kind} key={`${kind}-${state}`}>
                                 {!params.props ? (
-                                    <a href={`https://pttrn.iambrian.com/fake-link/${id}+${kind}+${state}`} {...attr}>
+                                    <a href={`https://ptrn.iambrian.com/fake-link/${id}+${kind}+${state}`} {...attr}>
                                         Link Text
                                     </a>
                                 ) : (

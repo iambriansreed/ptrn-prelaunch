@@ -2,12 +2,12 @@ import { LitElement, PropertyValues, css } from 'lit';
 import { define } from '../../utils/define';
 
 /**
- * One result a `pttrn-search-bar` can offer. It renders nothing itself: the search bar draws the results that match the
+ * One result a `ptrn-search-bar` can offer. It renders nothing itself: the search bar draws the results that match the
  * query in its own list.
  *
- * @element pttrn-search-bar-item
+ * @element ptrn-search-bar-item
  */
-export class PttrnSearchBarItem extends LitElement {
+export class PtrnSearchBarItem extends LitElement {
     static properties = {
         label: { type: String, reflect: true },
     };
@@ -37,10 +37,10 @@ export class PttrnSearchBarItem extends LitElement {
     }
 }
 
-define('pttrn-search-bar-item', PttrnSearchBarItem);
+define('ptrn-search-bar-item', PtrnSearchBarItem);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-search-bar-item': PttrnSearchBarItem;
+        'ptrn-search-bar-item': PtrnSearchBarItem;
     }
 }

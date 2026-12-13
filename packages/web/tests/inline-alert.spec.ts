@@ -9,17 +9,17 @@ const LABEL = 'Example informational inline alert';
 
 const alert = (page: import('@playwright/test').Page) => page.getByRole('alert');
 
-test.describe('pttrn-inline-alert', () => {
+test.describe('ptrn-inline-alert', () => {
     test('text in the default slot takes the place of label', async ({ page }) => {
-        await mount(page, '<pttrn-inline-alert label="Ignored">From the slot</pttrn-inline-alert>');
+        await mount(page, '<ptrn-inline-alert label="Ignored">From the slot</ptrn-inline-alert>');
         await expect(page.getByText('From the slot')).toBeVisible();
         await expect(page.getByText('Ignored')).toHaveCount(0);
     });
 
     test('draws the warning icon in two tones', async ({ page }) => {
-        await mount(page, `<pttrn-inline-alert label="${LABEL}" variant="warning"></pttrn-inline-alert>`);
+        await mount(page, `<ptrn-inline-alert label="${LABEL}" variant="warning"></ptrn-inline-alert>`);
         const tones = await page
-            .locator('pttrn-inline-alert svg path')
+            .locator('ptrn-inline-alert svg path')
             .evaluateAll((paths) => paths.map((path) => getComputedStyle(path).fill));
         expect(new Set(tones).size).toBe(2);
     });
@@ -27,16 +27,16 @@ test.describe('pttrn-inline-alert', () => {
 
 describeBehaviors(spec, {
     'renders-label': async ({ page }) => {
-        await mount(page, `<pttrn-inline-alert label="${LABEL}"></pttrn-inline-alert>`);
-        await expect(alert(page)).toHaveAttribute('data-pttrn', 'inline-alert');
+        await mount(page, `<ptrn-inline-alert label="${LABEL}"></ptrn-inline-alert>`);
+        await expect(alert(page)).toHaveAttribute('data-ptrn', 'inline-alert');
         await expect(alert(page)).toHaveText(LABEL);
     },
     variant: async ({ page }) => {
-        await mount(page, `<pttrn-inline-alert label="${LABEL}"></pttrn-inline-alert>`);
-        const element = page.locator('pttrn-inline-alert');
+        await mount(page, `<ptrn-inline-alert label="${LABEL}"></ptrn-inline-alert>`);
+        const element = page.locator('ptrn-inline-alert');
         await expect(element).toHaveAttribute('variant', 'informational');
         await expect(alert(page)).toHaveAttribute('data-variant', 'informational');
-        await expect(alert(page).locator('svg')).toHaveAttribute('data-pttrn-name', 'InfoFill');
+        await expect(alert(page).locator('svg')).toHaveAttribute('data-ptrn-name', 'InfoFill');
 
         for (const [variant, icon] of [
             ['error', 'ErrorFill'],
@@ -45,29 +45,29 @@ describeBehaviors(spec, {
         ]) {
             await element.evaluate((el, value) => el.setAttribute('variant', value), variant);
             await expect(alert(page)).toHaveAttribute('data-variant', variant);
-            await expect(alert(page).locator('svg')).toHaveAttribute('data-pttrn-name', icon);
+            await expect(alert(page).locator('svg')).toHaveAttribute('data-ptrn-name', icon);
         }
     },
     identifiable: async ({ page }) => {
         await mount(
             page,
             `<input aria-describedby="hint" aria-label="Email" />
-            <pttrn-inline-alert id="hint" label="${LABEL}" owner="field"></pttrn-inline-alert>`,
+            <ptrn-inline-alert id="hint" label="${LABEL}" owner="field"></ptrn-inline-alert>`,
         );
-        await expect(page.locator('pttrn-inline-alert')).toHaveAttribute('id', 'hint');
-        await expect(alert(page)).toHaveAttribute('data-pttrn-owner', 'field');
+        await expect(page.locator('ptrn-inline-alert')).toHaveAttribute('id', 'hint');
+        await expect(alert(page)).toHaveAttribute('data-ptrn-owner', 'field');
         await expect(page.getByRole('textbox')).toHaveAccessibleDescription(LABEL);
     },
     'icon-decorative': async ({ page }) => {
         for (const variant of VARIANTS) {
-            await mount(page, `<pttrn-inline-alert label="${LABEL}" variant="${variant}"></pttrn-inline-alert>`);
+            await mount(page, `<ptrn-inline-alert label="${LABEL}" variant="${variant}"></ptrn-inline-alert>`);
             await expect(alert(page).locator('svg')).toHaveAttribute('aria-hidden', 'true');
         }
     },
     'axe-clean': async ({ page }) => {
         for (const variant of VARIANTS) {
-            await mount(page, `<pttrn-inline-alert label="${LABEL}" variant="${variant}"></pttrn-inline-alert>`);
-            const results = await new AxeBuilder({ page }).include('pttrn-inline-alert').analyze();
+            await mount(page, `<ptrn-inline-alert label="${LABEL}" variant="${variant}"></ptrn-inline-alert>`);
+            const results = await new AxeBuilder({ page }).include('ptrn-inline-alert').analyze();
             expect(results.violations).toEqual([]);
         }
     },

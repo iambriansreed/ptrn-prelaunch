@@ -7,7 +7,7 @@
     max-width: 100%;
 }
 
-[data-pttrn='avatar-group'] {
+[data-ptrn='avatar-group'] {
     width: fit-content;
     max-width: 100%;
     display: flex;
@@ -24,24 +24,24 @@
     }
 
     // The slotted avatars are display: contents on their own; in the row they are boxes that overlap or spread.
-    ::slotted(pttrn-avatar) {
+    ::slotted(ptrn-avatar) {
         display: flex;
         position: relative;
         z-index: 1;
     }
 
-    ::slotted(pttrn-avatar:hover) {
+    ::slotted(ptrn-avatar:hover) {
         z-index: 2;
     }
 
-    [data-pttrn='avatar'] {
+    [data-ptrn='avatar'] {
         z-index: 1;
 
         &:hover {
             z-index: 2;
         }
 
-        &[data-pttrn-owner='avatar-overflow'] {
+        &[data-ptrn-owner='avatar-overflow'] {
             --avatar-border: solid 1px var(--theme-color-base-lighter);
 
             background-color: var(--theme-body-background-color);
@@ -51,12 +51,12 @@
     &[data-variant='spread'] {
         --avatar-border: none;
 
-        [data-pttrn-owner='avatar-overflow'] {
+        [data-ptrn-owner='avatar-overflow'] {
             margin-left: var(--usa-spacing-1);
         }
 
         // Important, because a page-level reset (`* { margin: 0 }`) outranks a normal ::slotted rule.
-        ::slotted(pttrn-avatar:not(:first-of-type)) {
+        ::slotted(ptrn-avatar:not(:first-of-type)) {
             margin-left: var(--usa-spacing-1) !important;
         }
     }
@@ -64,11 +64,11 @@
     &[data-variant='stacked'] {
         --avatar-border: solid 1px var(--theme-color-base-lighter);
 
-        [data-pttrn-owner='avatar-overflow'] {
+        [data-ptrn-owner='avatar-overflow'] {
             margin-left: calc(var(--usa-spacing-1) * -1);
         }
 
-        ::slotted(pttrn-avatar:not(:first-of-type)) {
+        ::slotted(ptrn-avatar:not(:first-of-type)) {
             margin-left: calc(var(--usa-spacing-1) * -1) !important;
         }
     }
@@ -83,7 +83,7 @@
 }
 
 // The overflow menu: React's Menu and ListItem, in the top layer (the Popover API), so nothing on the page clips it.
-[data-pttrn-utility='menu'] {
+[data-ptrn-utility='menu'] {
     --list-item-height: var(--usa-spacing-6);
 
     position: fixed;
@@ -104,7 +104,7 @@
     height: fit-content;
 }
 
-[data-pttrn='list-item'] {
+[data-ptrn='list-item'] {
     display: flex;
     flex-shrink: 0;
     user-select: none;

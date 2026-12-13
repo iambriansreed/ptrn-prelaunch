@@ -5,7 +5,7 @@ import { hasNoBasicA11yIssues } from '-/rtl/hasNoBasicA11yIssues';
 import { describeBehaviors } from '-/rtl/spec';
 import { render, screen } from '-/rtl/util';
 
-const dots = () => Array.from(document.querySelectorAll<HTMLElement>('[data-pttrn="page-control"] [data-dot]'));
+const dots = () => Array.from(document.querySelectorAll<HTMLElement>('[data-ptrn="page-control"] [data-dot]'));
 
 describe('PageControl (RTL)', () => {
     it('renders', () => {
@@ -18,7 +18,7 @@ describe('PageControl (RTL)', () => {
 describeBehaviors(spec, {
     'image-label': () => {
         const { rerender } = render(<PageControl currentPage={2} numPages={4} />);
-        expect(screen.getByRole('img', { name: 'Page 2 of 4' })).toHaveAttribute('data-pttrn', 'page-control');
+        expect(screen.getByRole('img', { name: 'Page 2 of 4' })).toHaveAttribute('data-ptrn', 'page-control');
 
         rerender(<PageControl currentPage={3} numPages={4} />);
         expect(screen.getByRole('img', { name: 'Page 3 of 4' })).toBeInTheDocument();

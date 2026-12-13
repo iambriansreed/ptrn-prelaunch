@@ -180,7 +180,7 @@ export function Typography() {
             <div data-prose>
                 <h1>Typography</h1>
                 <p>
-                    pttrn styles long-form content the way the U.S. Web Design System does with <code>usa-prose</code>.
+                    ptrn styles long-form content the way the U.S. Web Design System does with <code>usa-prose</code>.
                     Load <code>@ptrn/styles/prose.css</code> after the tokens and a theme, then put{' '}
                     <code>data-prose</code> on the element that holds your content. The headings, paragraphs, lists,
                     quotes, rules and tables directly inside it get the system&apos;s type scale, spacing and reading

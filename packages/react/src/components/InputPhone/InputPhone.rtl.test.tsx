@@ -47,7 +47,7 @@ function Typed({ onChange, ...props }: Partial<InputPhoneProps>) {
 const input = () => screen.getByRole('textbox');
 const countryButton = () => screen.getByRole('combobox');
 const inputContainer = () =>
-    document.querySelector('[data-pttrn-owner="input-phone"][data-pttrn="input"]') as HTMLElement;
+    document.querySelector('[data-ptrn-owner="input-phone"][data-ptrn="input"]') as HTMLElement;
 const isOpen = () => countryButton().getAttribute('aria-expanded') === 'true';
 // Role queries skip the floating list until it is positioned and are slow over 200+ options: plain DOM queries instead.
 const listbox = () => document.querySelector('[role="listbox"]') as HTMLElement | null;
@@ -55,7 +55,7 @@ const listOptions = () => Array.from(document.querySelectorAll<HTMLElement>('[ro
 const optionFor = (country: string) =>
     listOptions().find((item) => item.querySelector('[data-text]')?.textContent === country) as HTMLElement;
 const activeOption = () => document.getElementById(countryButton().getAttribute('aria-activedescendant') || '');
-const liveRegion = () => document.querySelector('[data-pttrn-aria-live]');
+const liveRegion = () => document.querySelector('[data-ptrn-aria-live]');
 // The list is positioned a tick after it opens and refuses pointer events until then.
 const openList = async (user: ReturnType<typeof userEvent.setup>) => {
     await user.click(countryButton());
@@ -115,7 +115,7 @@ describeBehaviors(spec, {
         expect(input()).toHaveAttribute('name', 'phone');
         expect(input()).toBeRequired();
         expect(input()).toHaveAttribute('autocomplete', 'off');
-        expect(document.querySelector('[data-pttrn="input-phone"]')).toContainElement(input());
+        expect(document.querySelector('[data-ptrn="input-phone"]')).toContainElement(input());
     },
     'country-button': () => {
         const { unmount } = render(<Subject />);

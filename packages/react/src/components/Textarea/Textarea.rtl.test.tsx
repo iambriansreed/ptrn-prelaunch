@@ -18,7 +18,7 @@ const Stateful = (props: Partial<TextareaProps>) => {
     return <Subject {...props} onChange={(next) => setValue(next || '')} value={value} />;
 };
 const field = () => screen.getByRole('textbox');
-const container = () => document.querySelector('[data-pttrn="textarea"]') as HTMLElement;
+const container = () => document.querySelector('[data-ptrn="textarea"]') as HTMLElement;
 
 describe('Textarea (RTL)', () => {
     it('renders', () => {

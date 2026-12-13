@@ -2,16 +2,16 @@ import { LitElement, PropertyValues, css } from 'lit';
 import { define } from '../../utils/define';
 
 /**
- * One option of a `pttrn-select`. It renders nothing itself: the select reads its attributes and draws the option in
- * its own list, so the combobox, the list and the options share one shadow root (`aria-activedescendant` and
+ * One option of a `ptrn-select`. It renders nothing itself: the select reads its attributes and draws the option in its
+ * own list, so the combobox, the list and the options share one shadow root (`aria-activedescendant` and
  * `aria-controls` cannot cross a shadow boundary). Content in the `leading` and `trailing` slots is copied into the
  * option, and into the control while the option is selected.
  *
- * @element pttrn-select-item
+ * @element ptrn-select-item
  * @slot leading - An icon, image or avatar before the label.
  * @slot trailing - An icon, tag or text after the label.
  */
-export class PttrnSelectItem extends LitElement {
+export class PtrnSelectItem extends LitElement {
     static properties = {
         value: { type: String, reflect: true },
         label: { type: String, reflect: true },
@@ -53,10 +53,10 @@ export class PttrnSelectItem extends LitElement {
     }
 }
 
-define('pttrn-select-item', PttrnSelectItem);
+define('ptrn-select-item', PtrnSelectItem);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-select-item': PttrnSelectItem;
+        'ptrn-select-item': PtrnSelectItem;
     }
 }

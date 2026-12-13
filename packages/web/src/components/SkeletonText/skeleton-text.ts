@@ -14,10 +14,10 @@ import styles from './skeleton-text.scss';
  * The placeholder is a busy status labelled "Loading", one bar per line in the variant's size and line height, the last
  * one shorter. Its pulse stops under reduced motion.
  *
- * @element pttrn-skeleton-text
+ * @element ptrn-skeleton-text
  * @slot - The loaded text. While it is empty, the placeholder shows.
  */
-export class PttrnSkeletonText extends LitElement {
+export class PtrnSkeletonText extends LitElement {
     static properties = {
         variant: { type: String },
         lines: { type: Number },
@@ -50,10 +50,10 @@ export class PttrnSkeletonText extends LitElement {
     }
 }
 
-define('pttrn-skeleton-text', PttrnSkeletonText);
+define('ptrn-skeleton-text', PtrnSkeletonText);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-skeleton-text': PttrnSkeletonText;
+        'ptrn-skeleton-text': PtrnSkeletonText;
     }
 }

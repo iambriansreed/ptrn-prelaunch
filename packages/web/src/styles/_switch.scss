@@ -1,6 +1,6 @@
 // The drawn switch of packages/react/src/components/Switch/switch.scss: a transparent checkbox over the track and the
-// thumb. Shared by pttrn-switch and pttrn-switch-option.
-[data-pttrn='switch'] {
+// thumb. Shared by ptrn-switch and ptrn-switch-option.
+[data-ptrn='switch'] {
     --track-width: calc(var(--usa-spacing-4) + var(--usa-spacing-05));
     --toggle-width: var(--usa-spacing-2);
     --track-bg: var(--theme-color-base-medium);

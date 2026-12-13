@@ -36,9 +36,9 @@ function getDots(currentIndex: number, totalPages: number) {
  * - `numPages` becomes the `num-pages` attribute
  * - `variant` becomes the `variant` attribute
  *
- * @element pttrn-page-control
+ * @element ptrn-page-control
  */
-export class PttrnPageControl extends LitElement {
+export class PtrnPageControl extends LitElement {
     static properties = {
         currentPage: { type: Number, attribute: 'current-page' },
         numPages: { type: Number, attribute: 'num-pages' },
@@ -68,7 +68,7 @@ export class PttrnPageControl extends LitElement {
 
         return html`<span
             aria-label=${`Page ${current} of ${numPages}`}
-            data-pttrn="page-control"
+            data-ptrn="page-control"
             data-variant=${this.variant || 'flat'}
             role="img"
         >
@@ -86,10 +86,10 @@ export class PttrnPageControl extends LitElement {
     }
 }
 
-define('pttrn-page-control', PttrnPageControl);
+define('ptrn-page-control', PtrnPageControl);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-page-control': PttrnPageControl;
+        'ptrn-page-control': PtrnPageControl;
     }
 }

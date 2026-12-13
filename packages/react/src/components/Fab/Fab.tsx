@@ -88,7 +88,7 @@ export function Fab<As extends ElementType = ElementType>(props: AriaAttributes 
             data-container={container}
             data-placement={placement}
             data-position={container === 'page' ? 'fixed' : 'absolute'}
-            data-pttrn="fab"
+            data-ptrn="fab"
             data-round={iconOnly || undefined}
             data-size={size}
             data-variant={variant}

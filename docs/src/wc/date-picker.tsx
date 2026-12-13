@@ -5,7 +5,7 @@ import { version as webVersion } from '../../../packages/web/package.json';
 import { WebComponentDemo } from 'src/wc/types';
 
 /** The element as a React component for the demo. */
-const PttrnDatePicker = 'pttrn-date-picker' as unknown as ComponentType<any>;
+const PtrnDatePicker = 'ptrn-date-picker' as unknown as ComponentType<any>;
 
 type Props = Partial<DatePickerProps>;
 
@@ -47,11 +47,11 @@ function DatePickerWc({ onChange, ...props }: Props) {
         const element = ref.current;
         if (!element || !onChange) return;
         const listener = (event: Event) => onChange((event as CustomEvent<{ value: string }>).detail.value);
-        element.addEventListener('pttrn-change', listener);
-        return () => element.removeEventListener('pttrn-change', listener);
+        element.addEventListener('ptrn-change', listener);
+        return () => element.removeEventListener('ptrn-change', listener);
     }, [onChange]);
 
-    return <PttrnDatePicker {...attributes(props)} ref={ref} />;
+    return <PtrnDatePicker {...attributes(props)} ref={ref} />;
 }
 
 const escape = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
@@ -61,22 +61,22 @@ function datePickerToHtml(props: Props) {
     const attrs = Object.entries({ ...attributes(props), id: undefined })
         .filter(([name, value]) => value !== undefined && (value !== '' || FLAGS.includes(name)))
         .map(([name, value]) => (FLAGS.includes(name) ? name : `${name}="${escape(String(value))}"`));
-    return `<pttrn-date-picker ${attrs.join(' ')}></pttrn-date-picker>`;
+    return `<ptrn-date-picker ${attrs.join(' ')}></ptrn-date-picker>`;
 }
 
-const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/pttrn-web.min.js"></script>
+const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
 <form style="width: 320px">
-    <pttrn-date-picker
+    <ptrn-date-picker
         name="date1"
         required
         label="Date"
         helper-text="The date picker allows you to select a date."
-    ></pttrn-date-picker>
+    ></ptrn-date-picker>
 </form>`;
 
 export const datePickerWc: WebComponentDemo = {
-    tag: 'pttrn-date-picker',
+    tag: 'ptrn-date-picker',
     usage: USAGE,
     usageDescription:
         'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. It is a form control: in a form it submits the mm/dd/yyyy text under its `name`.',

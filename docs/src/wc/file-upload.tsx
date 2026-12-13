@@ -6,7 +6,7 @@ import { version as webVersion } from '../../../packages/web/package.json';
 import { WebComponentDemo } from 'src/wc/types';
 
 /** The element as a React component for the demo. */
-const PttrnFileUploadElement = 'pttrn-file-upload' as unknown as ComponentType<any>;
+const PtrnFileUploadElement = 'ptrn-file-upload' as unknown as ComponentType<any>;
 
 type Props = Partial<FileUploadProps>;
 
@@ -53,15 +53,15 @@ function FileUploadWc({ dragAndDrop, multipleFiles }: Props) {
                 );
             });
         };
-        element.addEventListener('pttrn-upload', onUpload);
+        element.addEventListener('ptrn-upload', onUpload);
         return () => {
-            element.removeEventListener('pttrn-upload', onUpload);
+            element.removeEventListener('ptrn-upload', onUpload);
             timers.forEach((timer) => window.clearTimeout(timer));
         };
     }, []);
 
     return (
-        <PttrnFileUploadElement
+        <PtrnFileUploadElement
             {...EXAMPLE}
             drag-and-drop={flag(dragAndDrop)}
             multiple={flag(multipleFiles)}
@@ -79,33 +79,33 @@ function fileUploadToHtml({ dragAndDrop, multipleFiles }: Props) {
         multipleFiles && 'multiple',
         ...Object.entries(EXAMPLE).map(([name, value]) => `${name}="${value}"`),
     ].filter(Boolean);
-    return `<pttrn-file-upload ${attrs.join(' ')}></pttrn-file-upload>`;
+    return `<ptrn-file-upload ${attrs.join(' ')}></ptrn-file-upload>`;
 }
 
-const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/pttrn-web.min.js"></script>
+const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
 <form>
-    <pttrn-file-upload
+    <ptrn-file-upload
         name="attachments"
         drag-and-drop
         multiple
         accept="image/png, image/gif, image/svg+xml"
         max-file-size="5"
         upload-subtitle="SVG, PNG, JPG or GIF (max. 5MB)"
-    ></pttrn-file-upload>
+    ></ptrn-file-upload>
 </form>
 
 <script>
-    const upload = document.querySelector('pttrn-file-upload');
+    const upload = document.querySelector('ptrn-file-upload');
     // Send the accepted files, then report progress through the files property.
-    upload.addEventListener('pttrn-upload', (event) => {
+    upload.addEventListener('ptrn-upload', (event) => {
         upload.files = event.detail.files.map((entry) => ({ ...entry, status: 'uploading', progress: 50 }));
     });
-    upload.addEventListener('pttrn-error', (event) => console.log('Rejected', event.detail.files));
+    upload.addEventListener('ptrn-error', (event) => console.log('Rejected', event.detail.files));
 </script>`;
 
 export const fileUploadWc: WebComponentDemo = {
-    tag: 'pttrn-file-upload',
+    tag: 'ptrn-file-upload',
     usage: USAGE,
     usageDescription:
         'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. It is a form control: in a form it submits the accepted files under its `name`.',

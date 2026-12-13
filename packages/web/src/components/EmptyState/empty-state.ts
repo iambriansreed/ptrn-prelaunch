@@ -12,15 +12,15 @@ import styles from './empty-state.scss';
  *
  * - `children` (the illustration) becomes the default slot.
  * - `header` and `body` become attributes of the same name; `bodyAlign` becomes the `body-align` attribute.
- * - `callToAction` becomes the `action-label` and `action-size` attributes, which show a primary pttrn-button, and the
- *   `pttrn-action` event it fires.
+ * - `callToAction` becomes the `action-label` and `action-size` attributes, which show a primary ptrn-button, and the
+ *   `ptrn-action` event it fires.
  *
- * @fires {CustomEvent<null>} pttrn-action - The call-to-action button was activated.
- * @element pttrn-empty-state
+ * @fires {CustomEvent<null>} ptrn-action - The call-to-action button was activated.
+ * @element ptrn-empty-state
  * @slot - The illustration or icon above the text. Decorative: give an image an empty alt.
  * @csspart text - The header and body.
  */
-export class PttrnEmptyState extends LitElement {
+export class PtrnEmptyState extends LitElement {
     static properties = {
         header: { type: String },
         body: { type: String },
@@ -37,7 +37,7 @@ export class PttrnEmptyState extends LitElement {
     declare body: string;
     /** The text alignment of the header and body. */
     declare bodyAlign: 'center' | 'left';
-    /** The label of the call-to-action button, which fires `pttrn-action`. Without it there is no button. */
+    /** The label of the call-to-action button, which fires `ptrn-action`. Without it there is no button. */
     declare actionLabel: string;
     /** The size of the call-to-action button. */
     declare actionSize: ButtonSize;
@@ -52,7 +52,7 @@ export class PttrnEmptyState extends LitElement {
     }
 
     render() {
-        return html`<div data-pttrn="empty-state">
+        return html`<div data-ptrn="empty-state">
             <slot></slot>
             <div data-body-align=${this.bodyAlign === 'left' ? 'left' : 'center'} data-text part="text">
                 ${this.header ? html`<span data-header>${this.header}</span>` : nothing}
@@ -60,22 +60,22 @@ export class PttrnEmptyState extends LitElement {
             </div>
             ${
                 this.actionLabel
-                    ? html`<pttrn-button
+                    ? html`<ptrn-button
                           label=${this.actionLabel}
                           size=${this.actionSize || 'medium'}
                           variant="primary"
-                          @click=${() => emit(this, 'pttrn-action', null)}
-                      ></pttrn-button>`
+                          @click=${() => emit(this, 'ptrn-action', null)}
+                      ></ptrn-button>`
                     : nothing
             }
         </div>`;
     }
 }
 
-define('pttrn-empty-state', PttrnEmptyState);
+define('ptrn-empty-state', PtrnEmptyState);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-empty-state': PttrnEmptyState;
+        'ptrn-empty-state': PtrnEmptyState;
     }
 }

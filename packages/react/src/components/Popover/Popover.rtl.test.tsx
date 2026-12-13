@@ -14,7 +14,7 @@ const base: PopoverProps = {
 };
 
 const trigger = () => screen.getByRole('button', { name: 'Toggle popover' });
-const panel = () => document.querySelector('[data-pttrn="popover"]');
+const panel = () => document.querySelector('[data-ptrn="popover"]');
 // The panel is positioned a tick after it mounts: role queries skip it and it refuses pointer events until then.
 const open = async (user: ReturnType<typeof userEvent.setup>) => {
     await user.click(trigger());

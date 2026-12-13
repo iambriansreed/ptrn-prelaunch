@@ -96,7 +96,7 @@ export function Textarea({
         <div
             data-disabled={disabled || undefined}
             data-invalid={invalid || undefined}
-            data-pttrn="textarea"
+            data-ptrn="textarea"
             data-read-only={readOnly || undefined}
             data-size={size}
             style={cssWithVars({

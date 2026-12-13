@@ -11,7 +11,7 @@ const Content = () => (
         <p>This is some content inside the card.</p>
     </>
 );
-const card = () => document.querySelector('[data-pttrn="card"]') as HTMLElement;
+const card = () => document.querySelector('[data-ptrn="card"]') as HTMLElement;
 
 describe('Card', () => {
     it('renders', () => {

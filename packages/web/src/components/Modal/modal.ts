@@ -16,27 +16,27 @@ const MOBILE = '(width < 640px)';
 /**
  * A Dialog with a standard header, close button and footer, for information the user has to acknowledge.
  *
- * Built on `pttrn-dialog`: in the top layer, the page inert, focus held inside and returned on close. The header names
+ * Built on `ptrn-dialog`: in the top layer, the page inert, focus held inside and returned on close. The header names
  * the dialog and the description describes it. The close button, the cancel button, Escape and the scrim fire a
- * cancelable `pttrn-close`, then close the modal unless it is cancelled; the call to action fires `pttrn-action`.
+ * cancelable `ptrn-close`, then close the modal unless it is cancelled; the call to action fires `ptrn-action`.
  *
  * How the React props carry over:
  *
- * - `open` becomes the `open` attribute; `onClose` becomes the `pttrn-close` event
+ * - `open` becomes the `open` attribute; `onClose` becomes the `ptrn-close` event
  * - `header` and `description` become the `header` and `description` attributes
- * - `callToAction` becomes the `action-label` attribute (and `action-destructive`) and the `pttrn-action` event
+ * - `callToAction` becomes the `action-label` attribute (and `action-destructive`) and the `ptrn-action` event
  * - `cancelButton` becomes the `cancel-button` attribute: present for "Cancel", or its value as the label
  * - `buttonFormat` becomes the `button-format` attribute
  * - `disableFocusTrap` becomes the `disable-focus-trap` attribute; `container` becomes the `contained` attribute
  * - `children` becomes the default slot
  *
- * @fires {CustomEvent<{ reason: 'escape' | 'scrim' | 'close' | 'cancel' }>} pttrn-close - When the user asks to close.
+ * @fires {CustomEvent<{ reason: 'escape' | 'scrim' | 'close' | 'cancel' }>} ptrn-close - When the user asks to close.
  *   Cancel it to keep the modal open.
- * @fires {CustomEvent<Record<string, never>>} pttrn-action - When the call to action is clicked.
- * @element pttrn-modal
+ * @fires {CustomEvent<Record<string, never>>} ptrn-action - When the call to action is clicked.
+ * @element ptrn-modal
  * @slot - The content.
  */
-export class PttrnModal extends LitElement {
+export class PtrnModal extends LitElement {
     static properties = {
         open: { type: Boolean, reflect: true },
         header: { type: String },
@@ -102,7 +102,7 @@ export class PttrnModal extends LitElement {
 
     /** Asks to close; closes unless a listener cancels the event. */
     private _requestClose(reason: ModalCloseDetail['reason']) {
-        const event = new CustomEvent<ModalCloseDetail>('pttrn-close', {
+        const event = new CustomEvent<ModalCloseDetail>('ptrn-close', {
             bubbles: true,
             composed: true,
             cancelable: true,
@@ -124,61 +124,61 @@ export class PttrnModal extends LitElement {
         const width = this.buttonFormat === 'vertical' && this._mobile ? 'fill' : 'hug';
         const cancel = this.cancelButton === null ? '' : this.cancelButton || 'Cancel';
         return html`<div data-button-format=${this.buttonFormat || 'horizontal'} data-modal-footer>
-            <pttrn-button
+            <ptrn-button
                 label=${this.actionLabel}
                 size=${size}
                 variant="primary"
                 width=${width}
                 ?destructive=${this.actionDestructive}
-                @click=${() => emit(this, 'pttrn-action', {})}
-            ></pttrn-button>
+                @click=${() => emit(this, 'ptrn-action', {})}
+            ></ptrn-button>
             ${
                 cancel
-                    ? html`<pttrn-button
+                    ? html`<ptrn-button
                           label=${cancel}
                           size=${size}
                           variant="tertiary"
                           width=${width}
                           @click=${() => this._requestClose('cancel')}
-                      ></pttrn-button>`
+                      ></ptrn-button>`
                     : nothing
             }
         </div>`;
     }
 
     render() {
-        return html`<pttrn-dialog
+        return html`<ptrn-dialog
             description=${this.description}
             label=${this.header}
             placement="center"
             ?contained=${this.contained}
             ?disable-focus-trap=${this.disableFocusTrap}
             .open=${this.open}
-            @pttrn-close=${this._onDialogClose}
+            @ptrn-close=${this._onDialogClose}
         >
-            <div data-pttrn="modal">
+            <div data-ptrn="modal">
                 <div data-modal-header>
                     <div data-modal-title>${this.header}</div>
-                    <pttrn-button
+                    <ptrn-button
                         icon-only
                         label="close"
                         size=${this._mobile ? 'medium' : 'small'}
                         variant="tertiary"
                         @click=${() => this._requestClose('close')}
-                        >${unsafeSVG(closeIcon.replace('<svg', '<svg slot="icon"'))}</pttrn-button
+                        >${unsafeSVG(closeIcon.replace('<svg', '<svg slot="icon"'))}</ptrn-button
                     >
                 </div>
                 <div data-modal-main><slot></slot></div>
                 ${this._footer()}
             </div>
-        </pttrn-dialog>`;
+        </ptrn-dialog>`;
     }
 }
 
-define('pttrn-modal', PttrnModal);
+define('ptrn-modal', PtrnModal);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-modal': PttrnModal;
+        'ptrn-modal': PtrnModal;
     }
 }

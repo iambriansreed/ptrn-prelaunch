@@ -1,7 +1,7 @@
 // The option row of SwitchOption, CheckboxOption and CheckboxGroup: in @ptrn/react a ListItem rendered as a `<label>`
 // (width hug) with the control leading, from packages/react/src/components/ListItem/list-item.scss, and the truncated
 // label of the base stylesheet. The rules a label row never uses (links, buttons, trailing content) are left out.
-[data-pttrn='list-item'] {
+[data-ptrn='list-item'] {
     // `--list-item-height` in the @ptrn/react base stylesheet; CheckboxGroup sets it to nothing.
     --option-min-height: calc(var(--usa-spacing-6) + var(--usa-spacing-05));
 

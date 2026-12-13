@@ -48,7 +48,7 @@ createRoot(document.getElementById('root')!).render(
 
             <h3>Custom Properties Plugin</h3>
             <p>
-                For pttrn interface work we use the{' '}
+                For ptrn interface work we use the{' '}
                 <a
                     href="https://marketplace.visualstudio.com/items?itemName=vunguyentuan.vscode-css-variables"
                     {...EXTERNAL_LINK_PROPS}

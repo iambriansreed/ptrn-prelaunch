@@ -6,7 +6,7 @@ import { Attributes, defined, elementHtml, flag } from 'src/wc/field-demo';
 import { WebComponentDemo } from 'src/wc/types';
 
 /** The element as a React component for the demo. A boolean attribute is '' for on and undefined for off. */
-const PttrnSlider = 'pttrn-slider' as unknown as ComponentType<any>;
+const PtrnSlider = 'ptrn-slider' as unknown as ComponentType<any>;
 
 type DemoProps = Partial<SliderProps<SliderValue>>;
 type SliderElement = HTMLElement & { formatNumber?: SliderProps<SliderValue>['formatNumber'] };
@@ -36,32 +36,32 @@ function SliderWc(props: DemoProps) {
         },
         [formatNumber],
     );
-    return <PttrnSlider {...defined(sliderAttributes(props))} ref={ref} />;
+    return <PtrnSlider {...defined(sliderAttributes(props))} ref={ref} />;
 }
 
 /** The markup a Web Component user writes for the current demo state, with the script that sets `formatNumber`. */
 function sliderToHtml(props: Record<string, unknown>) {
     const { formatNumber } = props as DemoProps;
-    const element = elementHtml('pttrn-slider', sliderAttributes(props as DemoProps));
+    const element = elementHtml('ptrn-slider', sliderAttributes(props as DemoProps));
     if (typeof formatNumber !== 'function') return element;
-    return `${element}\n<script type="module">\n    document.querySelector('pttrn-slider').formatNumber = ${formatNumber.toString()};\n</script>`;
+    return `${element}\n<script type="module">\n    document.querySelector('ptrn-slider').formatNumber = ${formatNumber.toString()};\n</script>`;
 }
 
-const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/pttrn-web.min.js"></script>
+const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
 <form style="width: 100%">
-    <pttrn-slider label="Slider Example" max="100" min="0" name="slider-example" value="50"></pttrn-slider>
-    <pttrn-slider label="Price range" max="100" min="0" name="price" value="20,60"></pttrn-slider>
+    <ptrn-slider label="Slider Example" max="100" min="0" name="slider-example" value="50"></ptrn-slider>
+    <ptrn-slider label="Price range" max="100" min="0" name="price" value="20,60"></ptrn-slider>
 </form>
 
 <script type="module">
-    const [volume, price] = document.querySelectorAll('pttrn-slider');
-    volume.addEventListener('pttrn-change', (event) => console.log(event.detail.value));
+    const [volume, price] = document.querySelectorAll('ptrn-slider');
+    volume.addEventListener('ptrn-change', (event) => console.log(event.detail.value));
     price.formatNumber = (value) => \`$\${value}\`;
 </script>`;
 
 export const sliderWc: WebComponentDemo = {
-    tag: 'pttrn-slider',
+    tag: 'ptrn-slider',
     usage: USAGE,
     usageDescription:
         'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. Two numbers in `value` make a range. `formatNumber` is a JavaScript property; inside a `<form>` the slider submits its `name` and value ("start,end" for a range).',

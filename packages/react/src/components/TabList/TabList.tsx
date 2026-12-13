@@ -39,13 +39,13 @@ export type TabOption = {
     /**
      * The icon to display on the left side of the tab.
      *
-     * @type PttrnIcon
+     * @type PtrnIcon
      */
     icon?: ReactNode;
     /**
      * The icon to display on the left side of the tab when the tab is currently selected.
      *
-     * @type PttrnIcon
+     * @type PtrnIcon
      */
     iconSelected?: ReactNode;
     /** The badge count to display on the tab */
@@ -192,7 +192,7 @@ export function TabList({
             {...containerProps}
             aria-label={label}
             data-hug={width === 'hug' || undefined}
-            data-pttrn-utility="tab-list"
+            data-ptrn-utility="tab-list"
             data-size={size}
             data-width={width}
             id={id}

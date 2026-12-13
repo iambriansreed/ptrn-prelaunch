@@ -7,7 +7,7 @@ import { useComponentContext } from 'src/components/ComponentProvider';
 import { WebComponentDemo } from 'src/wc/types';
 
 /** The element as a React component for the demo. */
-const PttrnSkeleton = 'pttrn-skeleton' as unknown as ComponentType<any>;
+const PtrnSkeleton = 'ptrn-skeleton' as unknown as ComponentType<any>;
 
 /** The demo state as attributes, in the order the markup shows them; defaults are left out. */
 const attributes = ({ variant, width, height }: Partial<SkeletonProps>) => ({
@@ -18,7 +18,7 @@ const attributes = ({ variant, width, height }: Partial<SkeletonProps>) => ({
 
 /** The element in place of the React Skeleton; what the example passes as children is slotted in. */
 function SkeletonElement({ children, ...props }: SkeletonProps) {
-    return <PttrnSkeleton {...attributes(props)}>{children as ReactNode}</PttrnSkeleton>;
+    return <PtrnSkeleton {...attributes(props)}>{children as ReactNode}</PtrnSkeleton>;
 }
 
 /**
@@ -41,21 +41,21 @@ function skeletonToHtml(props: Partial<SkeletonProps>) {
     const attrs = Object.entries(attributes(props))
         .filter(([, value]) => value !== undefined)
         .map(([key, value]) => `${key}="${String(value).replace(/"/g, '&quot;')}"`);
-    return `<pttrn-skeleton${attrs.map((attr) => ` ${attr}`).join('')}></pttrn-skeleton>`;
+    return `<ptrn-skeleton${attrs.map((attr) => ` ${attr}`).join('')}></ptrn-skeleton>`;
 }
 
-const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/pttrn-web.min.js"></script>
+const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
 <!-- While the content loads, the placeholder shows. -->
-<pttrn-skeleton variant="photo" width="118" height="118"></pttrn-skeleton>
+<ptrn-skeleton variant="photo" width="118" height="118"></ptrn-skeleton>
 
 <!-- Once the content is put inside the element, it shows instead. -->
-<pttrn-skeleton variant="photo" width="118" height="118">
+<ptrn-skeleton variant="photo" width="118" height="118">
     <img alt="Andre Giant" src="/avatar-01.png" width="118" height="118" />
-</pttrn-skeleton>`;
+</ptrn-skeleton>`;
 
 export const skeletonWc: WebComponentDemo = {
-    tag: 'pttrn-skeleton',
+    tag: 'ptrn-skeleton',
     usage: USAGE,
     usageDescription:
         'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens.',

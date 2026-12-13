@@ -74,7 +74,7 @@ export function ProgressBar({
     return (
         <div
             data-align={align}
-            data-pttrn="progress-bar"
+            data-ptrn="progress-bar"
             data-size={size}
             data-success={successColor && completion === 100 ? 'color' : undefined}
         >

@@ -2,7 +2,7 @@
 @use '../../styles/touch-target';
 
 // The rules of packages/react/src/components/Chip/chip.scss, and of Badge for the trailing count, which is a private part
-// of the chip here rather than a pttrn-badge.
+// of the chip here rather than a ptrn-badge.
 
 :host {
     display: block;
@@ -13,7 +13,7 @@
     display: none;
 }
 
-[data-pttrn='chip'] {
+[data-ptrn='chip'] {
     flex-direction: row;
     gap: var(--usa-spacing-1);
     height: var(--usa-spacing-4);

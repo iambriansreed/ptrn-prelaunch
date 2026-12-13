@@ -1,10 +1,10 @@
-[data-pttrn='search-bar'] {
+[data-ptrn='search-bar'] {
     display: flex;
     width: 100%;
     min-width: 100px;
 }
 
-[data-pttrn='no-items-found'] {
+[data-ptrn='no-items-found'] {
     display: flex;
     flex-direction: column;
     padding: var(--usa-spacing-4) var(--usa-spacing-2);

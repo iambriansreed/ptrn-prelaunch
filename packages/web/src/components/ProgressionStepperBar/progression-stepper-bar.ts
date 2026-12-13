@@ -19,9 +19,9 @@ const whole = (value: number) => (Number.isFinite(value) ? Math.floor(value) : 0
  * | `stepCompleted` | `step-completed` attribute   | Clamped to 0 through `step-count`. |
  * | `size`          | `size` attribute (reflected) | `large` (default) or `small`.      |
  *
- * @element pttrn-progression-stepper-bar
+ * @element ptrn-progression-stepper-bar
  */
-export class PttrnProgressionStepperBar extends LitElement {
+export class PtrnProgressionStepperBar extends LitElement {
     static properties = {
         stepCount: { type: Number, attribute: 'step-count' },
         stepCompleted: { type: Number, attribute: 'step-completed' },
@@ -48,7 +48,7 @@ export class PttrnProgressionStepperBar extends LitElement {
         const count = Math.max(0, whole(this.stepCount));
         const completed = Math.max(0, Math.min(whole(this.stepCompleted), count));
         return html`
-            <div data-pttrn="progression-stepper-bar" data-size=${this.size} style="--steps: ${count}">
+            <div data-ptrn="progression-stepper-bar" data-size=${this.size} style="--steps: ${count}">
                 <div aria-hidden="true" data-steps>
                     ${Array.from(
                         { length: count },
@@ -61,10 +61,10 @@ export class PttrnProgressionStepperBar extends LitElement {
     }
 }
 
-define('pttrn-progression-stepper-bar', PttrnProgressionStepperBar);
+define('ptrn-progression-stepper-bar', PtrnProgressionStepperBar);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-progression-stepper-bar': PttrnProgressionStepperBar;
+        'ptrn-progression-stepper-bar': PtrnProgressionStepperBar;
     }
 }

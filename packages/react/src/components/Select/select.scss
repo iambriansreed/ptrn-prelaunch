@@ -1,4 +1,4 @@
-[data-pttrn='select'] {
+[data-ptrn='select'] {
     /* default: size medium, not disabled or readonly */
 
     --select-background: var(--theme-body-background-color);
@@ -37,11 +37,11 @@
         cursor: pointer;
     }
 
-    [data-pttrn='list-item'] {
+    [data-ptrn='list-item'] {
         background: transparent;
     }
 
-    [data-pttrn='list-item'] [data-item-label] [data-text] {
+    [data-ptrn='list-item'] [data-item-label] [data-text] {
         font: var(--select-font);
         color: var(--select-text-color);
     }

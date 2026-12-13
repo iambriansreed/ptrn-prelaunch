@@ -26,20 +26,20 @@ describeBehaviors(spec, {
     'renders-content': () => {
         render(<Subject />);
 
-        expect(alert()).toHaveAttribute('data-pttrn', 'banner-alert');
+        expect(alert()).toHaveAttribute('data-ptrn', 'banner-alert');
         expect(alert()).toContainElement(screen.getByText('Error'));
         expect(alert()).toContainElement(screen.getByText('There was an error processing your request.'));
     },
     variant: () => {
         const { rerender } = render(<Subject />);
         expect(alert()).toHaveAttribute('data-variant', 'informational');
-        expect(alert().querySelector('[data-icon-bar] svg')).toHaveAttribute('data-pttrn-name', 'InfoFill');
+        expect(alert().querySelector('[data-icon-bar] svg')).toHaveAttribute('data-ptrn-name', 'InfoFill');
 
         const icons = { error: 'ErrorFill', success: 'CheckCircleFill', warning: 'WarningFill' } as const;
         for (const [variant, icon] of Object.entries(icons)) {
             rerender(<Subject variant={variant as keyof typeof icons} />);
             expect(alert()).toHaveAttribute('data-variant', variant);
-            expect(alert().querySelector('[data-icon-bar] svg')).toHaveAttribute('data-pttrn-name', icon);
+            expect(alert().querySelector('[data-icon-bar] svg')).toHaveAttribute('data-ptrn-name', icon);
         }
     },
     'close-button': async () => {

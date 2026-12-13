@@ -50,9 +50,9 @@ function ring(id: string, strokeWidth = 10) {
  * is given: say what is loading). Mark the region it stands in for as aria-busy while it shows. The ring spins once
  * every 1.5s, and stops under reduced motion.
  *
- * @element pttrn-progress-circle
+ * @element ptrn-progress-circle
  */
-export class PttrnProgressCircle extends LitElement {
+export class PtrnProgressCircle extends LitElement {
     static properties = {
         label: { type: String },
         size: { type: String },
@@ -68,7 +68,7 @@ export class PttrnProgressCircle extends LitElement {
     /** Where the label sits, relative to the ring. Below it by default. */
     declare labelPosition: 'bottom' | 'left' | 'right' | 'top' | undefined;
 
-    private readonly _id = uniqueId('pttrn-progress-circle');
+    private readonly _id = uniqueId('ptrn-progress-circle');
 
     constructor() {
         super();
@@ -83,22 +83,22 @@ export class PttrnProgressCircle extends LitElement {
         return html`<div
             aria-labelledby="${this._id}-label"
             data-label-position=${this.labelPosition || nothing}
-            data-pttrn="progress-circle"
+            data-ptrn="progress-circle"
             data-size=${size}
             role="progressbar"
         >
             ${ring(this._id)}
-            <span data-pttrn="txt" id="${this._id}-label" style=${styleMap({ 'overflow-wrap': 'break-word', font })}
+            <span data-ptrn="txt" id="${this._id}-label" style=${styleMap({ 'overflow-wrap': 'break-word', font })}
                 >${this.label || 'Loading ...'}</span
             >
         </div>`;
     }
 }
 
-define('pttrn-progress-circle', PttrnProgressCircle);
+define('ptrn-progress-circle', PtrnProgressCircle);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-progress-circle': PttrnProgressCircle;
+        'ptrn-progress-circle': PtrnProgressCircle;
     }
 }

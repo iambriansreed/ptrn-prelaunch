@@ -34,12 +34,12 @@ const LONG_PRESS = { delay: 750, decrementPercent: 15, minimum: 100 };
  * without either. It is a form control: it submits `name` and the number with its form, mirrors the native input's
  * validity (`required`, `min`, `max`, `step`), and goes back to its `value` attribute on form reset.
  *
- * @fires {CustomEvent<{ value: number | undefined }>} pttrn-change - After the user types or presses a button.
+ * @fires {CustomEvent<{ value: number | undefined }>} ptrn-change - After the user types or presses a button.
  *   `detail.value` is the new number, or undefined when the field holds none.
- * @fires {Event} change - With `pttrn-change`, so code that listens for the native event works too.
- * @element pttrn-input-number
+ * @fires {Event} change - With `ptrn-change`, so code that listens for the native event works too.
+ * @element ptrn-input-number
  */
-export class PttrnInputNumber extends FieldControl {
+export class PtrnInputNumber extends FieldControl {
     static properties = {
         value: { converter: optionalNumber },
         min: { converter: optionalNumber },
@@ -183,7 +183,7 @@ export class PttrnInputNumber extends FieldControl {
 
         return this._renderField(html`
             <div
-                data-pttrn="input-number"
+                data-ptrn="input-number"
                 data-size=${this.size}
                 data-stepper-input
                 ?data-centered=${this.align !== 'left'}
@@ -219,10 +219,10 @@ export class PttrnInputNumber extends FieldControl {
     }
 }
 
-define('pttrn-input-number', PttrnInputNumber);
+define('ptrn-input-number', PtrnInputNumber);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-input-number': PttrnInputNumber;
+        'ptrn-input-number': PtrnInputNumber;
     }
 }

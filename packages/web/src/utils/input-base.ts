@@ -24,17 +24,17 @@ export type InputBoxOptions = {
     fallbackLabel?: string;
     /** Combobox semantics for an input that controls a list (SearchBar). */
     combobox?: { controls?: string; expanded: boolean; activeDescendant?: string };
-    /** `data-pttrn-owner` on the box, as the React Input's `owner`. */
+    /** `data-ptrn-owner` on the box, as the React Input's `owner`. */
     owner?: string;
     onKeyDown?: (event: KeyboardEvent) => void;
     onFocus?: (event: FocusEvent) => void;
 };
 
 /**
- * The React Input box (`[data-pttrn='input']`: leading content, the native input, trailing content and the clear
- * button) for the elements that are an Input in React: Input itself, and Password, SearchBar and InputPhone, which wrap
- * one. It keeps the string `value`, reports typing with `pttrn-change`, and is a form control through `FieldControl`.
- * Pair it with `src/styles/_input-box.scss`.
+ * The React Input box (`[data-ptrn='input']`: leading content, the native input, trailing content and the clear button)
+ * for the elements that are an Input in React: Input itself, and Password, SearchBar and InputPhone, which wrap one. It
+ * keeps the string `value`, reports typing with `ptrn-change`, and is a form control through `FieldControl`. Pair it
+ * with `src/styles/_input-box.scss`.
  */
 export class InputBase extends FieldControl {
     static properties: PropertyDeclarations = {
@@ -104,8 +104,8 @@ export class InputBase extends FieldControl {
 
         return html`
             <div
-                data-pttrn="input"
-                data-pttrn-owner=${options.owner ?? nothing}
+                data-ptrn="input"
+                data-ptrn-owner=${options.owner ?? nothing}
                 data-size=${this.size}
                 ?data-disabled=${disabled}
                 ?data-empty=${!value.length}

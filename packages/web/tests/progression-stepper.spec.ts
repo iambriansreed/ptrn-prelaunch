@@ -9,12 +9,12 @@ type Step = { name: string; subtext?: string };
 const escape = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
 const stepper = (steps: Step[], attributes = '') =>
-    `<pttrn-progression-stepper ${attributes}>${steps
+    `<ptrn-progression-stepper ${attributes}>${steps
         .map(
             ({ name, subtext }) =>
-                `<pttrn-progression-stepper-item name="${escape(name)}"${subtext ? ` subtext="${escape(subtext)}"` : ''}></pttrn-progression-stepper-item>`,
+                `<ptrn-progression-stepper-item name="${escape(name)}"${subtext ? ` subtext="${escape(subtext)}"` : ''}></ptrn-progression-stepper-item>`,
         )
-        .join('')}</pttrn-progression-stepper>`;
+        .join('')}</ptrn-progression-stepper>`;
 
 const STEPS: Step[] = [{ name: 'Account' }, { name: 'Address', subtext: 'Where we ship' }, { name: 'Review' }];
 
@@ -45,7 +45,7 @@ const PRESETS = {
 };
 
 /** The stepper's container inside its shadow root. */
-const container = (page: Page) => page.locator('pttrn-progression-stepper [data-pttrn="progression-stepper"]');
+const container = (page: Page) => page.locator('ptrn-progression-stepper [data-ptrn="progression-stepper"]');
 const item = (page: Page, step: number) => container(page).locator(`li[data-step="${step}"]`);
 const circle = (page: Page, step: number) => item(page, step).locator('[data-circle]');
 const statuses = (page: Page) =>
@@ -54,9 +54,9 @@ const statuses = (page: Page) =>
         .evaluateAll((items) => items.map((li) => li.getAttribute('data-status')));
 const header = (page: Page, part: 'subtitle' | 'title') => container(page).locator(`[data-header] [data-${part}]`);
 const setAttribute = (page: Page, name: string, value: string) =>
-    page.locator('pttrn-progression-stepper').evaluate((el, [n, v]) => el.setAttribute(n, v), [name, value]);
+    page.locator('ptrn-progression-stepper').evaluate((el, [n, v]) => el.setAttribute(n, v), [name, value]);
 
-test.describe('pttrn-progression-stepper', () => {
+test.describe('ptrn-progression-stepper', () => {
     test('renders the steps of every preset', async ({ page }) => {
         await mount(page, PRESETS.Horizontal);
         await expect(page.getByText('Name of step 1')).toBeVisible();
@@ -65,8 +65,8 @@ test.describe('pttrn-progression-stepper', () => {
 
     test('redraws when a step is added, removed or renamed', async ({ page }) => {
         await mount(page, stepper(STEPS));
-        await page.locator('pttrn-progression-stepper').evaluate((el) => {
-            const extra = document.createElement('pttrn-progression-stepper-item');
+        await page.locator('ptrn-progression-stepper').evaluate((el) => {
+            const extra = document.createElement('ptrn-progression-stepper-item');
             extra.setAttribute('name', 'Pay');
             el.append(extra);
         });
@@ -74,7 +74,7 @@ test.describe('pttrn-progression-stepper', () => {
         await expect(item(page, 4).locator('[data-name]')).toHaveText('Pay');
 
         await page
-            .locator('pttrn-progression-stepper-item')
+            .locator('ptrn-progression-stepper-item')
             .first()
             .evaluate((el) => el.remove());
         await expect(page.getByRole('listitem')).toHaveCount(3);
@@ -82,7 +82,7 @@ test.describe('pttrn-progression-stepper', () => {
 
         // A property set from code redraws too, not only an attribute.
         await page
-            .locator('pttrn-progression-stepper-item')
+            .locator('ptrn-progression-stepper-item')
             .first()
             .evaluate((el) => ((el as HTMLElement & { name: string }).name = 'Shipping'));
         await expect(item(page, 1).locator('[data-name]')).toHaveText('Shipping');
@@ -90,7 +90,7 @@ test.describe('pttrn-progression-stepper', () => {
 
     test('items render nothing of their own', async ({ page }) => {
         await mount(page, stepper(STEPS));
-        const box = await page.locator('pttrn-progression-stepper-item').first().boundingBox();
+        const box = await page.locator('ptrn-progression-stepper-item').first().boundingBox();
         expect(box).toBeNull();
     });
 
@@ -148,7 +148,7 @@ describeBehaviors(spec, {
 
         const check = circle(page, 1).locator('svg');
         await expect(check).toHaveAttribute('aria-hidden', 'true');
-        await expect(check).toHaveAttribute('data-pttrn-name', 'Check');
+        await expect(check).toHaveAttribute('data-ptrn-name', 'Check');
         await expect(circle(page, 1)).toHaveText('');
         await expect(item(page, 1).locator('[data-sr-only]')).toHaveText(', completed');
         // The step reads as its name followed by "completed".
@@ -200,7 +200,7 @@ describeBehaviors(spec, {
     variants: async ({ page }) => {
         await mount(page, stepper(STEPS));
         await expect(container(page)).toHaveAttribute('data-variant', 'horizontal');
-        await expect(page.locator('pttrn-progression-stepper')).toHaveAttribute('variant', 'horizontal');
+        await expect(page.locator('ptrn-progression-stepper')).toHaveAttribute('variant', 'horizontal');
 
         for (const variant of ['vertical', 'widget']) {
             await setAttribute(page, 'variant', variant);
@@ -208,9 +208,9 @@ describeBehaviors(spec, {
         }
     },
     empty: async ({ page }) => {
-        await mount(page, '<pttrn-progression-stepper></pttrn-progression-stepper>');
+        await mount(page, '<ptrn-progression-stepper></ptrn-progression-stepper>');
         const rendered = await page
-            .locator('pttrn-progression-stepper')
+            .locator('ptrn-progression-stepper')
             .evaluate(
                 (el) => el.shadowRoot!.querySelectorAll('*').length - el.shadowRoot!.querySelectorAll('style').length,
             );
@@ -220,7 +220,7 @@ describeBehaviors(spec, {
     'axe-clean': async ({ page }) => {
         for (const html of Object.values(PRESETS)) {
             await mount(page, html);
-            const results = await new AxeBuilder({ page }).include('pttrn-progression-stepper').analyze();
+            const results = await new AxeBuilder({ page }).include('ptrn-progression-stepper').analyze();
             expect(results.violations).toEqual([]);
         }
     },

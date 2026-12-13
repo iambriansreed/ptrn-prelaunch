@@ -7,7 +7,7 @@ import { hasNoBasicA11yIssues } from '-/rtl/hasNoBasicA11yIssues';
 import { describeBehaviors } from '-/rtl/spec';
 import { cleanup, render, screen } from '-/rtl/util';
 
-const stars = () => Array.from(document.querySelectorAll<HTMLElement>('[data-pttrn="rating"] > [data-star]'));
+const stars = () => Array.from(document.querySelectorAll<HTMLElement>('[data-ptrn="rating"] > [data-star]'));
 const radio = (n: number) => screen.getByRole('radio', { name: `Rate ${n}` });
 
 describe('Rating (RTL)', () => {
@@ -21,7 +21,7 @@ describe('Rating (RTL)', () => {
 describeBehaviors(spec, {
     'read-only-image': () => {
         render(<Rating value={4.5} />);
-        expect(screen.getByRole('img', { name: '4.5 out of 5 stars' })).toHaveAttribute('data-pttrn', 'rating');
+        expect(screen.getByRole('img', { name: '4.5 out of 5 stars' })).toHaveAttribute('data-ptrn', 'rating');
         expect(screen.queryByRole('radio')).not.toBeInTheDocument();
 
         cleanup();

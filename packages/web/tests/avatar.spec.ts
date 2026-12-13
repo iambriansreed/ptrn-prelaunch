@@ -10,27 +10,27 @@ const IMAGE = 'data:image/gif;base64,R0lGODlhAQABAAAAACw=';
 
 /** Mirrors the presets in `packages/react/src/components/Avatar/AvatarExample.tsx`. */
 const PRESETS = {
-    'Name Only': '<pttrn-avatar name="Andre Giant"></pttrn-avatar>',
-    'One Word Name': '<pttrn-avatar name="Andre"></pttrn-avatar>',
-    'With Initials': '<pttrn-avatar name="Andre The Giant" initials="AG"></pttrn-avatar>',
-    'With Icon': '<pttrn-avatar name="Andre Giant" show-icon></pttrn-avatar>',
-    'With Image': `<pttrn-avatar name="Andre Giant" image="${IMAGE}"></pttrn-avatar>`,
+    'Name Only': '<ptrn-avatar name="Andre Giant"></ptrn-avatar>',
+    'One Word Name': '<ptrn-avatar name="Andre"></ptrn-avatar>',
+    'With Initials': '<ptrn-avatar name="Andre The Giant" initials="AG"></ptrn-avatar>',
+    'With Icon': '<ptrn-avatar name="Andre Giant" show-icon></ptrn-avatar>',
+    'With Image': `<ptrn-avatar name="Andre Giant" image="${IMAGE}"></ptrn-avatar>`,
 };
 
-const avatar = (page: Page) => page.locator('pttrn-avatar [data-pttrn="avatar"]');
+const avatar = (page: Page) => page.locator('ptrn-avatar [data-ptrn="avatar"]');
 
 /** Counts the clicks that reach the element, as a consumer's listener would see them. */
 const countClicks = (page: Page) =>
     page.evaluate(() => {
-        const host = document.querySelector('pttrn-avatar')!;
+        const host = document.querySelector('ptrn-avatar')!;
         (window as unknown as { clicks: number }).clicks = 0;
         host.addEventListener('click', () => (window as unknown as { clicks: number }).clicks++);
     });
 const clicks = (page: Page) => page.evaluate(() => (window as unknown as { clicks: number }).clicks);
 
-test.describe('pttrn-avatar', () => {
+test.describe('ptrn-avatar', () => {
     test('takes its size and colors from the tokens', async ({ page }) => {
-        await mount(page, '<pttrn-avatar name="Andre Giant" size="large" color="info"></pttrn-avatar>');
+        await mount(page, '<ptrn-avatar name="Andre Giant" size="large" color="info"></ptrn-avatar>');
         const size = await tokenLength(page, '--usa-spacing-6');
         await expect(avatar(page)).toHaveCSS('width', size);
         await expect(avatar(page)).toHaveCSS('height', size);
@@ -39,12 +39,12 @@ test.describe('pttrn-avatar', () => {
     });
 
     test('renders nothing without a name, initials, icon or image', async ({ page }) => {
-        await mount(page, '<pttrn-avatar></pttrn-avatar>');
+        await mount(page, '<ptrn-avatar></ptrn-avatar>');
         await expect(avatar(page)).toHaveCount(0);
     });
 
     test('Enter and Space click a clickable avatar', async ({ page }) => {
-        await mount(page, '<pttrn-avatar name="Andre Giant" clickable show-icon></pttrn-avatar>');
+        await mount(page, '<ptrn-avatar name="Andre Giant" clickable show-icon></ptrn-avatar>');
         await countClicks(page);
         await page.keyboard.press('Tab');
         await expect(page.getByRole('button', { name: 'Andre Giant' })).toBeFocused();
@@ -58,22 +58,22 @@ describeBehaviors(spec, {
     named: async ({ page }) => {
         await mount(page, PRESETS['Name Only']);
         const image = page.getByRole('img', { name: 'Andre Giant' });
-        await expect(image).toHaveAttribute('data-pttrn', 'avatar');
+        await expect(image).toHaveAttribute('data-ptrn', 'avatar');
         await expect(image).toHaveAttribute('aria-roledescription', 'person');
     },
     initials: async ({ page }) => {
-        const initials = page.locator('pttrn-avatar [data-initials]');
-        await mount(page, '<pttrn-avatar name="Andre The Giant"></pttrn-avatar>');
+        const initials = page.locator('ptrn-avatar [data-initials]');
+        await mount(page, '<ptrn-avatar name="Andre The Giant"></ptrn-avatar>');
         await expect(initials).toHaveText('AT');
 
         await mount(page, PRESETS['One Word Name']);
         await expect(initials).toHaveText('A');
 
-        await mount(page, '<pttrn-avatar name="Andre Giant" initials="xyz"></pttrn-avatar>');
+        await mount(page, '<ptrn-avatar name="Andre Giant" initials="xyz"></ptrn-avatar>');
         await expect(initials).toHaveText('xy');
     },
     'image-and-icon': async ({ page }) => {
-        await mount(page, `<pttrn-avatar name="Andre Giant" image="${IMAGE}" show-icon></pttrn-avatar>`);
+        await mount(page, `<ptrn-avatar name="Andre Giant" image="${IMAGE}" show-icon></ptrn-avatar>`);
         await expect(avatar(page).locator('img')).toHaveAttribute('src', IMAGE);
         await expect(avatar(page).locator('img')).toHaveAttribute('aria-hidden', 'true');
         await expect(avatar(page).locator('[data-icon]')).toHaveCount(0);
@@ -87,7 +87,7 @@ describeBehaviors(spec, {
         await expect(avatar(page).locator('[data-initials]')).toHaveAttribute('aria-hidden', 'true');
     },
     clickable: async ({ page }) => {
-        await mount(page, '<pttrn-avatar name="Andre Giant" clickable show-icon></pttrn-avatar>');
+        await mount(page, '<ptrn-avatar name="Andre Giant" clickable show-icon></ptrn-avatar>');
         await countClicks(page);
         const button = page.getByRole('button', { name: 'Andre Giant' });
         await expect(button).toHaveAttribute('tabindex', '0');
@@ -95,7 +95,7 @@ describeBehaviors(spec, {
         expect(await clicks(page)).toBe(1);
     },
     disabled: async ({ page }) => {
-        await mount(page, '<pttrn-avatar name="Andre Giant" clickable disabled show-icon></pttrn-avatar>');
+        await mount(page, '<ptrn-avatar name="Andre Giant" clickable disabled show-icon></ptrn-avatar>');
         await countClicks(page);
         const button = page.getByRole('button', { name: 'Andre Giant' });
         await expect(button).toHaveAttribute('aria-disabled', 'true');
@@ -118,12 +118,12 @@ describeBehaviors(spec, {
         await page.mouse.move(0, 0);
         await expect(tooltip).toBeHidden();
 
-        await mount(page, '<pttrn-avatar name="Andre Giant" hide-tooltip></pttrn-avatar>');
+        await mount(page, '<ptrn-avatar name="Andre Giant" hide-tooltip></ptrn-avatar>');
         await expect(page.getByRole('tooltip', { includeHidden: true })).toHaveCount(0);
         await expect(page.getByRole('img', { name: 'Andre Giant' })).toBeVisible();
     },
     'label-in-name': async ({ page }) => {
-        await mount(page, '<pttrn-avatar name="Andre Giant" clickable></pttrn-avatar>');
+        await mount(page, '<ptrn-avatar name="Andre Giant" clickable></ptrn-avatar>');
         const button = page.getByRole('button', { name: 'AG, Andre Giant' });
         const tooltip = page.getByRole('tooltip', { includeHidden: true });
         await expect(button).toHaveAttribute('aria-describedby', (await tooltip.getAttribute('id'))!);
@@ -131,7 +131,7 @@ describeBehaviors(spec, {
         await expect(button).toHaveAccessibleDescription('Andre Giant');
     },
     focusable: async ({ page }) => {
-        await mount(page, '<pttrn-avatar name="Andre Giant" focusable></pttrn-avatar>');
+        await mount(page, '<ptrn-avatar name="Andre Giant" focusable></ptrn-avatar>');
         const image = page.getByRole('img', { name: 'Andre Giant' });
         await expect(image).toHaveAttribute('tabindex', '0');
         await expect(page.getByRole('button')).toHaveCount(0);
@@ -141,9 +141,9 @@ describeBehaviors(spec, {
         await expect(page.getByRole('tooltip')).toBeVisible();
     },
     'axe-clean': async ({ page }) => {
-        for (const html of [...Object.values(PRESETS), '<pttrn-avatar name="Andre Giant" clickable></pttrn-avatar>']) {
+        for (const html of [...Object.values(PRESETS), '<ptrn-avatar name="Andre Giant" clickable></ptrn-avatar>']) {
             await mount(page, html);
-            const results = await new AxeBuilder({ page }).include('pttrn-avatar').analyze();
+            const results = await new AxeBuilder({ page }).include('ptrn-avatar').analyze();
             expect(results.violations).toEqual([]);
         }
     },

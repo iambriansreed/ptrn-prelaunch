@@ -1,6 +1,6 @@
-# pttrn Demo Site
+# ptrn Demo Site
 
-Demonstration application for the pttrn design system built with React and Vite. The app is itself built with pttrn components and provides an example of the components and documentation of their interfaces.
+Demonstration application for the ptrn design system built with React and Vite. The app is itself built with ptrn components and provides an example of the components and documentation of their interfaces.
 
 The packages this app relies on live in the same monorepo:
 
@@ -20,7 +20,7 @@ To run the app locally:
 3. Run `npm run build` from the root once: the site imports `@ptrn/icons` and `@ptrn/web` from their build output.
 4. Run `npm run dev` to start the site at http://localhost:8055.
 
-If you serve the dev server through a local secure proxy (for example `https://pttrn.local`), set `VITE_DEV_HOST=pttrn.local` in `docs/.env.local` so hot reloading connects through that origin.
+If you serve the dev server through a local secure proxy (for example `https://ptrn.local`), set `VITE_DEV_HOST=ptrn.local` in `docs/.env.local` so hot reloading connects through that origin.
 
 Because this is an npm workspace, `@ptrn/react`, `@ptrn/icons`, and `@ptrn/styles` are linked from `packages/` automatically. Changes to them show up in the demo app directly.
 

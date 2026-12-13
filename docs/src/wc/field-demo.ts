@@ -2,7 +2,7 @@ import { useCallback, useRef } from 'react';
 
 /**
  * Helpers shared by the demos of the `@ptrn/web` form controls (Input, Textarea, Password and the rest): the props
- * table state as attributes, the markup for it, and the `pttrn-change` event fed back to the demo state.
+ * table state as attributes, the markup for it, and the `ptrn-change` event fed back to the demo state.
  */
 
 export type Attributes = Record<string, number | string | undefined>;

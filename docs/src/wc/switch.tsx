@@ -6,17 +6,17 @@ import { attrs, flag } from 'src/wc/demo-html';
 import { WebComponentDemo } from 'src/wc/types';
 
 /** The element as a React component for the demo. */
-const PttrnSwitch = 'pttrn-switch' as unknown as ComponentType<any>;
+const PtrnSwitch = 'ptrn-switch' as unknown as ComponentType<any>;
 
-/** Calls the demo's `onChange(checked, event)` for each `pttrn-change` of the element behind `ref`. */
+/** Calls the demo's `onChange(checked, event)` for each `ptrn-change` of the element behind `ref`. */
 export function useChange(onChange?: (checked: boolean, event: any) => void) {
     const ref = useRef<HTMLElement>(null);
     useEffect(() => {
         const element = ref.current;
         const listener = (event: Event) =>
             onChange?.((event as CustomEvent<{ checked: boolean }>).detail.checked, event);
-        element?.addEventListener('pttrn-change', listener);
-        return () => element?.removeEventListener('pttrn-change', listener);
+        element?.addEventListener('ptrn-change', listener);
+        return () => element?.removeEventListener('ptrn-change', listener);
     }, [onChange]);
     return ref;
 }
@@ -25,7 +25,7 @@ export function useChange(onChange?: (checked: boolean, event: any) => void) {
 function SwitchWc({ 'aria-label': ariaLabel, checked, disabled, id, name, onChange, value }: Partial<SwitchProps>) {
     const ref = useChange(onChange);
     return (
-        <PttrnSwitch
+        <PtrnSwitch
             aria-label={ariaLabel || undefined}
             checked={flag(checked)}
             disabled={flag(disabled)}
@@ -46,23 +46,23 @@ function switchToHtml(props: Partial<SwitchProps>) {
         checked: !!props.checked,
         disabled: !!props.disabled,
     });
-    return `<pttrn-switch${attributes}></pttrn-switch>`;
+    return `<ptrn-switch${attributes}></ptrn-switch>`;
 }
 
-const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/pttrn-web.min.js"></script>
+const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
 <form>
     <label style="display: flex; gap: var(--usa-spacing-1); align-items: center">
-        <pttrn-switch name="dark-mode" checked></pttrn-switch>
+        <ptrn-switch name="dark-mode" checked></ptrn-switch>
         Dark mode
     </label>
 </form>`;
 
 export const switchWc: WebComponentDemo = {
-    tag: 'pttrn-switch',
+    tag: 'ptrn-switch',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. Label the switch with a `<label>` or aria-label. It keeps its own state, fires `pttrn-change` and `change`, and submits `value` under `name` in a form while on.',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. Label the switch with a `<label>` or aria-label. It keeps its own state, fires `ptrn-change` and `change`, and submits `value` under `name` in a form while on.',
     Wrapper: SwitchWc,
     toHtml: (props) => switchToHtml(props as Partial<SwitchProps>),
 };

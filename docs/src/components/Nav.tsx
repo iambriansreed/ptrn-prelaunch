@@ -72,7 +72,7 @@ export function Nav() {
                     )}
                     <div data-identity>
                         <h1 data-brand>
-                            <Link data-name href="/" label="pttrn" variant="subtle" />
+                            <Link data-name href="/" label="ptrn" variant="subtle" />
                         </h1>
                         <span data-version>
                             <span data-version-prefix>Documents </span>

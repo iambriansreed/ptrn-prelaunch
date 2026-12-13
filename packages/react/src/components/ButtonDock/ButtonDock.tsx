@@ -53,7 +53,7 @@ export function ButtonDock({ primaryButton, secondaryButton, arrangement = 'fill
     const finalArrangement = secondaryButton ? arrangement : 'fill';
 
     return (
-        <div data-arrangement={finalArrangement} data-mode={mode} data-pttrn="button-dock">
+        <div data-arrangement={finalArrangement} data-mode={mode} data-ptrn="button-dock">
             {secondaryButton && <Button {...{ size: 'medium', variant: 'secondary', ...secondaryButton }} />}
 
             <Button {...{ size: 'medium', variant: 'primary', ...primaryButton }} />

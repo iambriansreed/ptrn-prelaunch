@@ -54,7 +54,7 @@ export function PageControl({ currentPage: currentProp, numPages: numPagesProp, 
     return (
         <span
             aria-label={`Page ${current} of ${numPages}`}
-            data-pttrn="page-control"
+            data-ptrn="page-control"
             data-variant={variant || undefined}
             role="img"
         >

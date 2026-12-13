@@ -111,7 +111,7 @@ p {
     padding-left: calc(var(--left-nav-width));
 }
 
-[data-pttrn='fab'][data-placement][data-nav-button] {
+[data-ptrn='fab'][data-placement][data-nav-button] {
     top: calc(var(--navbar-height) + var(--usa-spacing-105));
 
     // On a phone the top-right corner holds the page title's tags, so the contents button moves to the thumb.
@@ -303,7 +303,7 @@ pre {
     position: relative;
     background-color: var(--theme-body-background-color);
 
-    [data-pttrn='tab-group'] {
+    [data-ptrn='tab-group'] {
         background: var(--theme-body-background-color);
         border-top-left-radius: var(--theme-border-radius-lg);
         border-top-right-radius: var(--theme-border-radius-lg);
@@ -380,7 +380,7 @@ pre {
         flex-direction: column-reverse;
         gap: var(--usa-spacing-05);
 
-        [data-pttrn='inline-alert'] {
+        [data-ptrn='inline-alert'] {
             justify-content: unset;
             width: fit-content;
             padding: var(--usa-spacing-1);
@@ -500,7 +500,7 @@ pre {
 }
 
 section[data-variants] {
-    [data-pttrn='card'] {
+    [data-ptrn='card'] {
         display: flex;
         flex-direction: column;
         gap: var(--usa-spacing-5);
@@ -729,7 +729,7 @@ section[data-variants] {
         align-items: center;
         justify-content: flex-end;
 
-        [data-pttrn='select'] {
+        [data-ptrn='select'] {
             min-width: 200px;
         }
     }
@@ -869,7 +869,7 @@ section[data-variants] {
     }
 }
 
-body[data-pttrn-code-demo] {
+body[data-ptrn-code-demo] {
     background-color: var(--theme-color-base-lighter) !important;
 
     ul {

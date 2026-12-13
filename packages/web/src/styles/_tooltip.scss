@@ -1,6 +1,6 @@
 // The private tooltip of `internal/tooltip.ts`, with the look of React's Tooltip (tooltip.scss in @ptrn/react). It
 // opens in the top layer, so the popover defaults (inset, margin, border, padding, colors) are reset here.
-[data-pttrn='tooltip'] {
+[data-ptrn='tooltip'] {
     --arrow-size: var(--usa-spacing-05);
     --arrow-offset: calc(var(--arrow-size) * -2);
     --arrow-color: var(--theme-color-ink);

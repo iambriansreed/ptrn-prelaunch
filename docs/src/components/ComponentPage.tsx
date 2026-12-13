@@ -49,7 +49,7 @@ export function ComponentPage({ componentName }: { componentName: MetaComponentN
                 <Flex align="center" gap="8">
                     <Button
                         as="a"
-                        href={`https://github.com/iambriansreed/pttrn/blob/main/packages/react/src/components/${component.name}/${component.name}.tsx`}
+                        href={`https://github.com/iambriansreed/ptrn/blob/main/packages/react/src/components/${component.name}/${component.name}.tsx`}
                         iconOnly
                         label="View Source on GitHub"
                         rel="noopener noreferrer"

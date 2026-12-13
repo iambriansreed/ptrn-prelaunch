@@ -6,7 +6,7 @@
     display: contents;
 }
 
-[data-pttrn='popover'] {
+[data-ptrn='popover'] {
     --arrow-size: var(--usa-spacing-1);
     --arrow-offset: calc(var(--arrow-size) * -2);
     --arrow-background-color: var(--theme-body-background-color);

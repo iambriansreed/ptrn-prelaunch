@@ -39,7 +39,7 @@ export type CardProps = {
  */
 export function Card({ children, variant = 'elevated', innerRef, ...props }: ElementProps<CardProps, 'div'>) {
     return (
-        <div {...props} data-pttrn="card" data-variant={variant} ref={innerRef}>
+        <div {...props} data-ptrn="card" data-variant={variant} ref={innerRef}>
             {children}
         </div>
     );

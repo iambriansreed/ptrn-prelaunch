@@ -10,7 +10,7 @@ const slider = (attributes = '') => {
     const own = Object.entries(defaults)
         .filter(([key]) => !new RegExp(`(^|\\s)${key}=`).test(attributes))
         .map(([key, value]) => `${key}="${value}"`);
-    return `<div style="width: 320px"><pttrn-slider ${[...own, attributes].join(' ')}></pttrn-slider></div>`;
+    return `<div style="width: 320px"><ptrn-slider ${[...own, attributes].join(' ')}></ptrn-slider></div>`;
 };
 
 /**
@@ -27,7 +27,7 @@ const PRESETS = {
 
 async function mountPreset(page: Page, { html, format }: { html: string; format: string }) {
     await mount(page, html);
-    await page.locator('pttrn-slider').evaluate((el, unit) => {
+    await page.locator('ptrn-slider').evaluate((el, unit) => {
         const element = el as HTMLElement & { formatNumber?: (n: number) => string };
         if (unit === '$') element.formatNumber = (n) => `$${n}`;
         if (unit === '%') element.formatNumber = (n) => `${n}%`;
@@ -35,24 +35,24 @@ async function mountPreset(page: Page, { html, format }: { html: string; format:
 }
 
 const knob = (page: Page, name: string) => page.getByRole('slider', { name, exact: true });
-const text = (page: Page, part: string) => page.locator(`pttrn-slider [${part}]`);
+const text = (page: Page, part: string) => page.locator(`ptrn-slider [${part}]`);
 const formValue = (page: Page) => page.evaluate(() => [...new FormData(document.querySelector('form')!).entries()]);
 
-/** Collects `detail.value` of every `pttrn-change`. */
+/** Collects `detail.value` of every `ptrn-change`. */
 async function recordChanges(page: Page) {
     await page.evaluate(() => {
         const seen: unknown[] = [];
         (window as unknown as { seen: unknown[] }).seen = seen;
-        document.addEventListener('pttrn-change', (event) => seen.push((event as CustomEvent).detail.value));
+        document.addEventListener('ptrn-change', (event) => seen.push((event as CustomEvent).detail.value));
     });
     return () => page.evaluate(() => (window as unknown as { seen: unknown[] }).seen);
 }
 
-test.describe('pttrn-slider', () => {
+test.describe('ptrn-slider', () => {
     test('a click on the track moves the nearest knob there, and a knob can be dragged', async ({ page }) => {
         await mount(page, slider('value="20,60"'));
         const log = await recordChanges(page);
-        const track = (await page.locator('pttrn-slider [data-slider-body]').boundingBox())!;
+        const track = (await page.locator('ptrn-slider [data-slider-body]').boundingBox())!;
         await page.mouse.click(track.x + track.width * 0.9, track.y + track.height / 2);
         expect((await log()).at(-1)).toEqual([20, 90]);
 
@@ -76,7 +76,7 @@ test.describe('pttrn-slider', () => {
 
     test('marks are a dot at every step, white inside the filled part', async ({ page }) => {
         await mount(page, slider('step="10" value="40" marks'));
-        const dots = page.locator('pttrn-slider [data-interval-dot]');
+        const dots = page.locator('ptrn-slider [data-interval-dot]');
         await expect(dots).toHaveCount(9);
         expect(await dots.evaluateAll((all) => all.map((dot) => dot.hasAttribute('data-filled-section')))).toEqual([
             true,
@@ -95,7 +95,7 @@ test.describe('pttrn-slider', () => {
 describeBehaviors(spec, {
     'renders-values': async ({ page }) => {
         await mount(page, slider('value="40"'));
-        await page.locator('pttrn-slider').evaluate((el) => {
+        await page.locator('ptrn-slider').evaluate((el) => {
             (el as HTMLElement & { formatNumber: (n: number) => string }).formatNumber = (n) => `${n}%`;
         });
         await expect(page.getByText('Volume')).toBeVisible();
@@ -115,10 +115,10 @@ describeBehaviors(spec, {
     controlled: async ({ page }) => {
         await mount(page, `<form>${slider('value="40"')}</form>`);
         await expect(knob(page, 'Volume')).toHaveAttribute('aria-valuenow', '40');
-        await page.locator('pttrn-slider').evaluate((el) => el.setAttribute('value', '70'));
+        await page.locator('ptrn-slider').evaluate((el) => el.setAttribute('value', '70'));
         await expect(knob(page, 'Volume')).toHaveAttribute('aria-valuenow', '70');
         expect(await formValue(page)).toEqual([['volume', '70']]);
-        await page.locator('pttrn-slider').evaluate((el) => ((el as HTMLElement & { value: number }).value = 25));
+        await page.locator('ptrn-slider').evaluate((el) => ((el as HTMLElement & { value: number }).value = 25));
         await expect(knob(page, 'Volume')).toHaveAttribute('aria-valuenow', '25');
     },
     'arrow-keys': async ({ page }) => {
@@ -138,7 +138,7 @@ describeBehaviors(spec, {
     range: async ({ page }) => {
         await mount(
             page,
-            '<form><pttrn-slider label="Price" max="100" min="0" name="price" value="20,60"></pttrn-slider></form>',
+            '<form><ptrn-slider label="Price" max="100" min="0" name="price" value="20,60"></ptrn-slider></form>',
         );
         const log = await recordChanges(page);
         expect(await formValue(page)).toEqual([['price', '20,60']]);
@@ -178,7 +178,7 @@ describeBehaviors(spec, {
     'axe-clean': async ({ page }) => {
         for (const preset of Object.values(PRESETS)) {
             await mountPreset(page, preset);
-            const results = await new AxeBuilder({ page }).include('pttrn-slider').analyze();
+            const results = await new AxeBuilder({ page }).include('ptrn-slider').analyze();
             expect(results.violations).toEqual([]);
         }
     },

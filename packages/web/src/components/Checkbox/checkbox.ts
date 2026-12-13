@@ -11,8 +11,8 @@ export type CheckboxChangeDetail = { checked: boolean };
 
 /**
  * A control that allows users to choose one or more items from a list or turn a feature on or off. This is the base
- * element and if used directly you must label it. This will more often be used in the pttrn-checkbox-option or
- * pttrn-checkbox-group element.
+ * element and if used directly you must label it. This will more often be used in the ptrn-checkbox-option or
+ * ptrn-checkbox-group element.
  *
  * How the React props carry over:
  *
@@ -21,15 +21,15 @@ export type CheckboxChangeDetail = { checked: boolean };
  *   while required and unchecked, resets with the form and follows a disabled fieldset.
  * - The `aria-label` prop becomes the element's `aria-label` attribute, passed to the inner checkbox; a `<label for>` or
  *   a wrapping `<label>` names it too.
- * - `onChange(checked, event)` becomes the `pttrn-change` event (`detail.checked`) and a `change` event, after the user
+ * - `onChange(checked, event)` becomes the `ptrn-change` event (`detail.checked`) and a `change` event, after the user
  *   toggles it. The element keeps its own state, as a native checkbox does, and a user toggle clears `indeterminate`.
  *
- * @fires {CustomEvent<{ checked: boolean }>} pttrn-change - After the user toggles the checkbox. `detail.checked` is
- *   the new state.
+ * @fires {CustomEvent<{ checked: boolean }>} ptrn-change - After the user toggles the checkbox. `detail.checked` is the
+ *   new state.
  * @fires {Event} change - After the user toggles the checkbox, as a native checkbox fires it.
- * @element pttrn-checkbox
+ * @element ptrn-checkbox
  */
-export class PttrnCheckbox extends LitElement {
+export class PtrnCheckbox extends LitElement {
     static formAssociated = true;
 
     static shadowRootOptions = { ...LitElement.shadowRootOptions, delegatesFocus: true };
@@ -150,7 +150,7 @@ export class PttrnCheckbox extends LitElement {
         const input = event.target as HTMLInputElement;
         this.checked = input.checked;
         this.indeterminate = input.indeterminate;
-        emit<CheckboxChangeDetail>(this, 'pttrn-change', { checked: this.checked });
+        emit<CheckboxChangeDetail>(this, 'ptrn-change', { checked: this.checked });
         this.dispatchEvent(new Event('change', { bubbles: true }));
     }
 
@@ -172,17 +172,17 @@ export class PttrnCheckbox extends LitElement {
     }
 
     render() {
-        return html`<span data-pttrn="checkbox">
+        return html`<span data-ptrn="checkbox">
             ${this._renderInput(this.accessibleLabel || this._labelsText)}
             ${checkboxBox(this.checked, this.indeterminate)}
         </span>`;
     }
 }
 
-define('pttrn-checkbox', PttrnCheckbox);
+define('ptrn-checkbox', PtrnCheckbox);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-checkbox': PttrnCheckbox;
+        'ptrn-checkbox': PtrnCheckbox;
     }
 }

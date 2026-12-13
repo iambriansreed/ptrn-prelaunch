@@ -49,7 +49,7 @@ export function Tag({
     ...props
 }: ElementProps<TagProps, 'span'>) {
     return (
-        <span {...props} data-color={color} data-pttrn="tag" data-size={size} data-variant={variant}>
+        <span {...props} data-color={color} data-ptrn="tag" data-size={size} data-variant={variant}>
             {label && <Truncated>{label}</Truncated>}
             {variant === 'corner-wrap' && <div data-triangle />}
         </span>

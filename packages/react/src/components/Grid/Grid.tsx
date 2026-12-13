@@ -65,7 +65,7 @@ export function Grid({ columns = 1, children, gap, style, minColumnWidth = 'auto
 
     return (
         <div
-            data-pttrn-utility="grid"
+            data-ptrn-utility="grid"
             style={{
                 width: '100%',
                 display: 'grid',

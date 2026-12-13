@@ -4,9 +4,9 @@
  * region is visually hidden with inline styles because the page may not load the React base styles.
  */
 export function announce(message: string, live: 'assertive' | 'polite' = 'polite') {
-    document.querySelectorAll('[data-pttrn-aria-live]').forEach((element) => element.remove());
+    document.querySelectorAll('[data-ptrn-aria-live]').forEach((element) => element.remove());
     const region = document.createElement('div');
-    region.dataset.pttrnAriaLive = '';
+    region.dataset.ptrnAriaLive = '';
     region.setAttribute('aria-live', live);
     region.setAttribute('role', 'alert');
     region.style.cssText =

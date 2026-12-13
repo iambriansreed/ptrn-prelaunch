@@ -16,10 +16,10 @@ import styles from './card.scss';
  * - Other props (`style`, `role`, `aria-labelledby`, `data-*`) and `innerRef` apply to the element itself, which is the
  *   card: set attributes on it and hold a reference to it.
  *
- * @element pttrn-card
+ * @element ptrn-card
  * @slot - The content of the card.
  */
-export class PttrnCard extends LitElement {
+export class PtrnCard extends LitElement {
     static properties = {
         variant: { type: String, reflect: true },
     };
@@ -39,10 +39,10 @@ export class PttrnCard extends LitElement {
     }
 }
 
-define('pttrn-card', PttrnCard);
+define('ptrn-card', PtrnCard);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-card': PttrnCard;
+        'ptrn-card': PtrnCard;
     }
 }

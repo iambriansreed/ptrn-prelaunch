@@ -29,6 +29,6 @@ export function Portal({ children, container }: PortalProps) {
 
     if (!portalContainer) return null;
 
-    // data-pttrn="portal" can't be used here
+    // data-ptrn="portal" can't be used here
     return <>{createPortal(children, portalContainer)}</>;
 }

@@ -53,7 +53,7 @@ describeBehaviors(spec, {
         render(<Subject disabled onChange={onChange} />);
 
         expect(screen.getByRole('checkbox')).toBeDisabled();
-        expect(document.querySelector('[data-pttrn="list-item"]')).toHaveAttribute('data-disabled');
+        expect(document.querySelector('[data-ptrn="list-item"]')).toHaveAttribute('data-disabled');
         await user.click(screen.getByText('Example Checkbox'));
         expect(onChange).not.toHaveBeenCalled();
     },
