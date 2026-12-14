@@ -1,7 +1,7 @@
 import './inline-alert.scss';
-import { SvgCheckCircleFill } from '@ptrn/icons/CheckCircleFill';
-import { SvgErrorFill } from '@ptrn/icons/ErrorFill';
-import { SvgInfoFill } from '@ptrn/icons/InfoFill';
+import { SvgCheckCircle } from '@ptrn/icons/CheckCircle';
+import { SvgError } from '@ptrn/icons/Error';
+import { SvgInfo } from '@ptrn/icons/Info';
 import { ReactNode } from 'react';
 import { SvgWarningTwoTone } from './SvgWarningTwoTone';
 import { Txt } from '-/components/Txt';
@@ -46,8 +46,8 @@ export function InlineAlert({ label, variant = 'informational', id, owner }: Inl
 }
 
 const VARIANT_ICON: Record<AlertVariant, ReactNode> = {
-    error: <SvgErrorFill aria-hidden />,
-    informational: <SvgInfoFill aria-hidden />,
-    success: <SvgCheckCircleFill aria-hidden />,
+    error: <SvgError aria-hidden />,
+    informational: <SvgInfo aria-hidden />,
+    success: <SvgCheckCircle aria-hidden />,
     warning: <SvgWarningTwoTone aria-hidden />,
 };

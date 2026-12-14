@@ -5,7 +5,7 @@ import { icon } from './icons';
 import { mount } from './mount';
 import { describeBehaviors } from './spec';
 
-const BOLT = icon('Bolt');
+const ADD = icon('Add');
 
 /** A positioned box for the Fab to sit in, as the docs demo gives it. */
 const box = (html: string) => `<div style="position: relative; height: 200px; width: 400px">${html}</div>`;
@@ -47,7 +47,7 @@ describeBehaviors(spec, {
         await expect(page.getByRole('button', { name: 'Write a message' })).toHaveText('Compose');
     },
     icon: async ({ page }) => {
-        await mount(page, box(`<ptrn-fab label="Compose">${BOLT}</ptrn-fab>`));
+        await mount(page, box(`<ptrn-fab label="Compose">${ADD}</ptrn-fab>`));
         const fab = page.locator('ptrn-fab');
         await expect(fab.locator('[data-fab-icon]')).toHaveAttribute('aria-hidden', 'true');
         await expect(fab.locator('svg')).toBeVisible();
@@ -76,7 +76,7 @@ describeBehaviors(spec, {
         await compose.hover();
         await expect(page.getByRole('tooltip')).toHaveText('Write a message');
 
-        await mount(page, box(`<ptrn-fab icon-only label="Compose">${BOLT}</ptrn-fab>`));
+        await mount(page, box(`<ptrn-fab icon-only label="Compose">${ADD}</ptrn-fab>`));
         const round = page.getByRole('button', { name: 'Compose' });
         await expect(round).toHaveAttribute('aria-labelledby');
         await expect(round).not.toHaveAttribute('aria-describedby');
@@ -128,7 +128,7 @@ describeBehaviors(spec, {
         expect((await inner(page).boundingBox())!.height).toBe(56);
     },
     'axe-clean': async ({ page }) => {
-        for (const html of [...Object.values(PRESETS), box(`<ptrn-fab icon-only label="Compose">${BOLT}</ptrn-fab>`)]) {
+        for (const html of [...Object.values(PRESETS), box(`<ptrn-fab icon-only label="Compose">${ADD}</ptrn-fab>`)]) {
             await mount(page, html);
             const results = await new AxeBuilder({ page }).include('ptrn-fab').analyze();
             expect(results.violations).toEqual([]);

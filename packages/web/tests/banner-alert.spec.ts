@@ -57,12 +57,12 @@ describeBehaviors(spec, {
         await expect(page.locator('ptrn-banner-alert')).toHaveAttribute('variant', 'informational');
         await expect(alert(page)).toHaveAttribute('data-variant', 'informational');
         const icon = alert(page).locator('[data-icon-bar] svg');
-        await expect(icon).toHaveAttribute('data-ptrn-name', 'InfoFill');
+        await expect(icon).toHaveAttribute('data-ptrn-name', 'Info');
 
         for (const [variant, name] of [
-            ['error', 'ErrorFill'],
-            ['success', 'CheckCircleFill'],
-            ['warning', 'WarningFill'],
+            ['error', 'Error'],
+            ['success', 'CheckCircle'],
+            ['warning', 'Warning'],
         ]) {
             await page.locator('ptrn-banner-alert').evaluate((el, value) => el.setAttribute('variant', value), variant);
             await expect(alert(page)).toHaveAttribute('data-variant', variant);

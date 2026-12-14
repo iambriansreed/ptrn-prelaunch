@@ -17,7 +17,7 @@ const PRESETS = {
     'Trailing badge': `<ptrn-chip badge-count="2" badge-size="x-small" label="Chip 1">${lead('Add')}</ptrn-chip>`,
     'Trailing badge icon': `<ptrn-chip badge-count="2" badge-size="x-small" label="Chip 1">${trail('Cloud')}</ptrn-chip>`,
     'Assist chip': `<ptrn-chip label="Assist chip">${lead('Cloud')}</ptrn-chip>`,
-    'Filter chip': `<ptrn-chip label="Filter chip">${lead('Cloud')}${trail('KeyboardArrowDown')}</ptrn-chip>`,
+    'Filter chip': `<ptrn-chip label="Filter chip">${lead('Cloud')}${trail('ExpandMore')}</ptrn-chip>`,
     'Input chip': `<ptrn-chip label="Input chip">${lead('Cloud')}${trail('Close')}</ptrn-chip>`,
     'Suggest chip': '<ptrn-chip label="Suggest chip"></ptrn-chip>',
 };

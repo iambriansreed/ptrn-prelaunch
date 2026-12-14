@@ -1,5 +1,5 @@
 import '@ptrn/web/Fab';
-import boltIcon from '@ptrn/icons/Bolt.svg?raw';
+import boltIcon from '@ptrn/icons/Add.svg?raw';
 import { FabProps } from '@ptrn/react/Fab';
 import { ComponentType } from 'react';
 import { version as webVersion } from '../../../packages/web/package.json';

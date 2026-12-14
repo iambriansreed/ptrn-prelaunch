@@ -1,12 +1,10 @@
 import { SvgAccountCircle } from '@ptrn/icons/AccountCircle';
-import { SvgDarkMode } from '@ptrn/icons/DarkMode';
-import { SvgDarkModeFill } from '@ptrn/icons/DarkModeFill';
 import { SvgHelp } from '@ptrn/icons/Help';
-import { SvgInfo } from '@ptrn/icons/Info';
-import { SvgLicense } from '@ptrn/icons/License';
+import { SvgInfoOutline } from '@ptrn/icons/InfoOutline';
+import { SvgLocalLibrary } from '@ptrn/icons/LocalLibrary';
 import { SvgLogout } from '@ptrn/icons/Logout';
-import { SvgMenuBook } from '@ptrn/icons/MenuBook';
 import { SvgSettings } from '@ptrn/icons/Settings';
+import { SvgVerified } from '@ptrn/icons/Verified';
 import { Avatar } from '@ptrn/react/Avatar/Avatar';
 import { AvatarGroup } from '@ptrn/react/AvatarGroup/AvatarGroup';
 import { Button } from '@ptrn/react/Button/Button';
@@ -35,6 +33,7 @@ import { Txt } from '@ptrn/react/Txt/Txt';
 import { isDarkTheme, withDarkMode } from '@ptrn/react/utils/uiContext';
 import { useEffect, useRef, useState } from 'react';
 import { Page } from 'src/components/Page';
+import { ThemeModeIcon } from 'src/components/ThemeModeIcon';
 import { action } from 'src/utils/actions';
 import { useGlobalState } from 'src/utils/globalState';
 
@@ -273,7 +272,7 @@ export function Welcome() {
                                 leading="https://"
                                 trailing={
                                     <Tooltip label="The address of your website">
-                                        {(triggerProps) => <SvgInfo {...triggerProps} />}
+                                        {(triggerProps) => <SvgInfoOutline {...triggerProps} />}
                                     </Tooltip>
                                 }
                             />
@@ -353,7 +352,7 @@ export function Welcome() {
                             <ListItem
                                 as="label"
                                 label="Dark mode"
-                                leading={isDarkTheme(theme) ? <SvgDarkModeFill /> : <SvgDarkMode />}
+                                leading={<ThemeModeIcon dark={isDarkTheme(theme)} />}
                                 trailing={
                                     <Switch
                                         aria-label="Toggle dark mode"
@@ -367,10 +366,14 @@ export function Welcome() {
                                 }
                             />
                             <Divider inset={2} padding={false} thickness="light" />
-                            <ListItem href="#/guide-tutorial" label="Guide and tutorial" leading={<SvgMenuBook />} />
+                            <ListItem
+                                href="#/guide-tutorial"
+                                label="Guide and tutorial"
+                                leading={<SvgLocalLibrary />}
+                            />
                             <ListItem href="#/help-center" label="Help center" leading={<SvgHelp />} />
                             <Divider inset={2} padding />
-                            <ListItem href="#/go-premium" label="Go premium" leading={<SvgLicense />} />
+                            <ListItem href="#/go-premium" label="Go premium" leading={<SvgVerified />} />
                             <ListItem
                                 label="Log out"
                                 leading={<SvgLogout />}

@@ -23,8 +23,8 @@ export type ChipGroupProps = {
  *         overflow="scroll"
  *         items={[
  *             { label: 'Chip 1', leadingIcon: <SvgLightbulb />, onClick: () => {}, trailingIcon: <SvgChevronRight /> },
- *             { label: 'Chip 2', leadingIcon: <SvgIcecream />, onClick: () => {}, trailingIcon: <SvgChevronRight /> },
- *             { label: 'Chip 3', leadingIcon: <SvgSignLanguage />, onClick: () => {}, trailingIcon: <SvgClose /> },
+ *             { label: 'Chip 2', leadingIcon: <SvgLocalCafe />, onClick: () => {}, trailingIcon: <SvgChevronRight /> },
+ *             { label: 'Chip 3', leadingIcon: <SvgHearing />, onClick: () => {}, trailingIcon: <SvgClose /> },
  *         ]}
  *     />;
  *

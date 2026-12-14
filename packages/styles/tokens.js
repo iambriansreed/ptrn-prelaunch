@@ -12340,19 +12340,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-color-ink)",
         "modes": {
-            "default-dark": "var(--theme-color-ink)",
+            "default-dark": "var(--usa-color-gray-cool-50)",
             "project-theme": "var(--theme-color-ink)",
-            "project-theme-dark": "var(--theme-color-ink)",
+            "project-theme-dark": "var(--usa-color-gray-50)",
             "forest": "var(--theme-color-ink)",
-            "forest-dark": "var(--theme-color-ink)",
+            "forest-dark": "var(--usa-color-gray-warm-50)",
             "lagoon": "var(--theme-color-ink)",
-            "lagoon-dark": "var(--theme-color-ink)",
+            "lagoon-dark": "var(--usa-color-gray-50)",
             "plum": "var(--theme-color-ink)",
-            "plum-dark": "var(--theme-color-ink)",
+            "plum-dark": "var(--usa-color-gray-cool-50)",
             "berry": "var(--theme-color-ink)",
-            "berry-dark": "var(--theme-color-ink)",
+            "berry-dark": "var(--usa-color-gray-warm-50)",
             "clay": "var(--theme-color-ink)",
-            "clay-dark": "var(--theme-color-ink)"
+            "clay-dark": "var(--usa-color-gray-warm-50)"
         }
     },
     "--component-table-header-background-color": {

@@ -1,4 +1,4 @@
-import arrowDown from '@ptrn/icons/KeyboardArrowDown.svg';
+import arrowDown from '@ptrn/icons/ExpandMore.svg';
 import { PropertyValues, html, nothing } from 'lit';
 import { styleMap } from 'lit/directives/style-map.js';
 import { unsafeSVG } from 'lit/directives/unsafe-svg.js';

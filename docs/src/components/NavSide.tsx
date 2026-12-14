@@ -1,4 +1,4 @@
-import { SvgDeleteForever } from '@ptrn/icons/DeleteForever';
+import { SvgDelete } from '@ptrn/icons/Delete';
 import { Button } from '@ptrn/react/Button';
 import { Divider } from '@ptrn/react/Divider';
 import { Fragment } from 'react';
@@ -44,7 +44,7 @@ export const NavSide = () => {
             </div>
             <Button
                 destructive
-                icon={<SvgDeleteForever />}
+                icon={<SvgDelete />}
                 label="Reset all state"
                 onClick={() => {
                     resetGlobalState();

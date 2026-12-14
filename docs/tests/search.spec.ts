@@ -64,7 +64,7 @@ test('an icon is found by its search terms, and Enter opens it on the icons page
     const field = await search(page, 'wheelchair');
 
     const icons = page.getByRole('group', { name: /^Icons/ });
-    const target = icons.getByRole('option', { name: /^Accessible material\b/ });
+    const target = icons.getByRole('option', { name: /^AccessibleForward\b/ });
     await expect(target).toHaveCount(1);
 
     // Move the highlight to that icon, then open it.
@@ -77,8 +77,10 @@ test('an icon is found by its search terms, and Enter opens it on the icons page
 
     await field.press('Enter');
 
-    await expect(page).toHaveURL(/\/icons\?icon=Accessible$/);
-    await expect(page.getByRole('dialog').locator('[data-selected-icon] [data-title]')).toHaveText('Accessible');
+    await expect(page).toHaveURL(/\/icons\?icon=AccessibleForward$/);
+    await expect(page.getByRole('dialog').locator('[data-selected-icon] [data-title]')).toHaveText(
+        'Accessible Forward',
+    );
 });
 
 test('Up and Down move the highlight and Enter opens the highlighted result', async ({ page }) => {

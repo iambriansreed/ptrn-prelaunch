@@ -1,6 +1,6 @@
 import deleteIcon from '@ptrn/icons/Delete.svg';
-import draft from '@ptrn/icons/Draft.svg';
-import errorFill from '@ptrn/icons/ErrorFill.svg';
+import draft from '@ptrn/icons/FilePresent.svg';
+import errorFill from '@ptrn/icons/Error.svg';
 import { LitElement, html, nothing, type PropertyValues } from 'lit';
 import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import { define } from '../../utils/define';

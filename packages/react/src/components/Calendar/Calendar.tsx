@@ -1,8 +1,8 @@
 import './calendar.scss';
 import { SvgChevronLeft } from '@ptrn/icons/ChevronLeft';
 import { SvgChevronRight } from '@ptrn/icons/ChevronRight';
-import { SvgKeyboardDoubleArrowLeft } from '@ptrn/icons/KeyboardDoubleArrowLeft';
-import { SvgKeyboardDoubleArrowRight } from '@ptrn/icons/KeyboardDoubleArrowRight';
+import { SvgNavigateFarBefore } from '@ptrn/icons/NavigateFarBefore';
+import { SvgNavigateFarNext } from '@ptrn/icons/NavigateFarNext';
 import {
     addMonths,
     addYears,
@@ -103,7 +103,7 @@ export function Calendar({ id, value: valueProp, onChange, focusTrap = false }: 
         <div data-ptrn="calendar" id={baseId}>
             <div data-header>
                 <Button
-                    icon={<SvgKeyboardDoubleArrowLeft />}
+                    icon={<SvgNavigateFarBefore />}
                     iconOnly={true}
                     innerRef={(node) => (firstButtonRef.current = node)}
                     label="Previous year"
@@ -138,7 +138,7 @@ export function Calendar({ id, value: valueProp, onChange, focusTrap = false }: 
                     variant="tertiary"
                 />
                 <Button
-                    icon={<SvgKeyboardDoubleArrowRight />}
+                    icon={<SvgNavigateFarNext />}
                     iconOnly={true}
                     innerRef={(node) => (lastButtonRef.current = node)}
                     label="Next year"

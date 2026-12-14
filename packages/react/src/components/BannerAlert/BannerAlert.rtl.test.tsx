@@ -33,9 +33,9 @@ describeBehaviors(spec, {
     variant: () => {
         const { rerender } = render(<Subject />);
         expect(alert()).toHaveAttribute('data-variant', 'informational');
-        expect(alert().querySelector('[data-icon-bar] svg')).toHaveAttribute('data-ptrn-name', 'InfoFill');
+        expect(alert().querySelector('[data-icon-bar] svg')).toHaveAttribute('data-ptrn-name', 'Info');
 
-        const icons = { error: 'ErrorFill', success: 'CheckCircleFill', warning: 'WarningFill' } as const;
+        const icons = { error: 'Error', success: 'CheckCircle', warning: 'Warning' } as const;
         for (const [variant, icon] of Object.entries(icons)) {
             rerender(<Subject variant={variant as keyof typeof icons} />);
             expect(alert()).toHaveAttribute('data-variant', variant);

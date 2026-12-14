@@ -1,5 +1,5 @@
 import './menu-button.scss';
-import { SvgKeyboardArrowDown } from '@ptrn/icons/KeyboardArrowDown';
+import { SvgExpandMore } from '@ptrn/icons/ExpandMore';
 import { isValidElement, ReactNode, useMemo } from 'react';
 import { Button, ButtonProps } from '-/components/Button';
 import { ListItem, ListItemProps } from '-/components/ListItem';
@@ -132,7 +132,7 @@ export function MenuButton({
             )}
             <span data-button-label>{label}</span>
             <span aria-hidden data-button-icon data-menu-button-arrow>
-                <SvgKeyboardArrowDown />
+                <SvgExpandMore />
             </span>
         </>
     );

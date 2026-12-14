@@ -85,6 +85,24 @@ test.describe('ptrn-time-picker', () => {
         expect(popupBox.y).toBeCloseTo(fieldBox.y + fieldBox.height + 4, 0);
     });
 
+    // A segment selects its text a moment after a key press. That used to happen even after focus had moved on, and
+    // selecting the text sent the next key press back to the segment just left.
+    test('a key press goes to the segment with focus, even straight after another segment was typed in', async ({
+        page,
+    }) => {
+        await page.clock.install({ time: new Date('2030-01-01T00:00:00Z') });
+        await page.clock.pauseAt(new Date('2030-01-01T00:00:01Z'));
+        await mount(page, `<form>${picker('value=""')}</form>`);
+        await record(page);
+
+        await segment(page, 'meridiem').focus();
+        await page.keyboard.press('p');
+        await segment(page, 'hours').focus();
+        await page.clock.runFor(50);
+        await page.keyboard.press('5');
+        await expect.poll(() => lastChange(page)).toBe('17:00');
+    });
+
     test('Tab stays among the listboxes while the popup is open', async ({ page }) => {
         await mount(page, picker());
         await openPopup(page);

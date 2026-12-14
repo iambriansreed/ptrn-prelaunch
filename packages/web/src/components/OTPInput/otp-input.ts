@@ -1,9 +1,7 @@
-import circleFill from '@ptrn/icons/CircleFill.svg';
 import { PropertyValues, html, nothing } from 'lit';
 import { live } from 'lit/directives/live.js';
 import { define } from '../../utils/define';
 import { FIELD_IDS, FieldControl } from '../../utils/field-control';
-import { icon } from '../../utils/icon';
 import styles from './otp-input.scss';
 
 const MAX_LENGTH = 10;
@@ -270,7 +268,7 @@ export class PtrnOTPInput extends FieldControl {
                           ${indexes.map(
                               (index) =>
                                   html`<span data-dot
-                                      >${this._values[index]?.trim() ? icon(circleFill) : nothing}</span
+                                      >${this._values[index]?.trim() ? html`<span data-dot-fill></span>` : nothing}</span
                                   >`,
                           )}
                       </span>`

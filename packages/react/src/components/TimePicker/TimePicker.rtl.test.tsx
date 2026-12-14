@@ -51,6 +51,23 @@ describe('TimePicker (RTL)', () => {
 
         expect(screen.getByLabelText('Example label')).toBeInTheDocument();
     });
+
+    // A segment selects its text a moment after a key press. That used to happen even after focus had moved on, and
+    // selecting the text sent the next key press back to the segment just left.
+    it('leaves the selection alone in a segment that lost focus before its text was selected', () => {
+        jest.useFakeTimers();
+        try {
+            render(<Subject value="" />);
+            act(() => segment('meridiem').focus());
+            fireEvent.keyDown(segment('meridiem'), { key: 'p', code: 'KeyP' });
+            act(() => segment('hours').focus());
+            act(() => jest.advanceTimersByTime(50));
+
+            expect(segment('meridiem').contains(window.getSelection()?.anchorNode ?? null)).toBe(false);
+        } finally {
+            jest.useRealTimers();
+        }
+    });
 });
 
 describeBehaviors(spec, {

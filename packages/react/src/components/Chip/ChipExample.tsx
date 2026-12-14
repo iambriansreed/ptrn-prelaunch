@@ -80,7 +80,7 @@ export const presets: Preset<ChipProps>[] = [
         propState: {
             label: 'Filter chip',
             leadingIcon: 'Cloud',
-            trailingIcon: 'KeyboardArrowDown',
+            trailingIcon: 'ExpandMore',
             trailingBadge: undefined,
         },
         designPattern: 'Short descriptive words that filter content or show an active filter setting.',

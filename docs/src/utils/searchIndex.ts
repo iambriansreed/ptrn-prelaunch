@@ -144,14 +144,12 @@ function hookEntries(): SearchEntry[] {
 }
 
 function iconEntries(): SearchEntry[] {
-    // A filled variant is shown with its outlined icon, as on the icons page, so it is found through it.
-    return ICONS.filter((icon) => !icon.variantUnfilled).map((icon) => ({
+    return ICONS.map((icon) => ({
         id: '',
         kind: 'icon',
         name: icon.name,
-        detail: icon.type,
         text: icon.alias ? `Also: ${icon.alias}` : icon.title,
-        keywords: [icon.title, icon.variantFill].filter(Boolean).join(' '),
+        keywords: icon.title,
         url: `/icons?icon=${encodeURIComponent(icon.name)}`,
         icon: icon.name,
     }));

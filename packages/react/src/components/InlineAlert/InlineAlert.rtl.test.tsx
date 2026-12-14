@@ -28,14 +28,14 @@ describeBehaviors(spec, {
     variant: () => {
         const { rerender } = render(<Subject />);
         expect(alert()).toHaveAttribute('data-variant', 'informational');
-        expect(alert().querySelector('svg')).toHaveAttribute('data-ptrn-name', 'InfoFill');
+        expect(alert().querySelector('svg')).toHaveAttribute('data-ptrn-name', 'Info');
 
         rerender(<Subject variant="error" />);
         expect(alert()).toHaveAttribute('data-variant', 'error');
-        expect(alert().querySelector('svg')).toHaveAttribute('data-ptrn-name', 'ErrorFill');
+        expect(alert().querySelector('svg')).toHaveAttribute('data-ptrn-name', 'Error');
 
         rerender(<Subject variant="success" />);
-        expect(alert().querySelector('svg')).toHaveAttribute('data-ptrn-name', 'CheckCircleFill');
+        expect(alert().querySelector('svg')).toHaveAttribute('data-ptrn-name', 'CheckCircle');
 
         rerender(<Subject variant="warning" />);
         expect(alert()).toHaveAttribute('data-variant', 'warning');

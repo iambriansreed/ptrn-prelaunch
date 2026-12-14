@@ -45,7 +45,7 @@ export type LinkProps = Pick<CommonPropsLibrary, 'disabled'> & {
  * (React Router 7 wraps every navigation in one) retries forever and never shows.
  */
 const TRAILING_ICONS: Record<NonNullable<LinkProps['trailingIcon']>, LazyExoticComponent<ComponentType<unknown>>> = {
-    external: lazy(() => import('@ptrn/icons/OpenInNew').then((module) => ({ default: module.SvgOpenInNew }))),
+    external: lazy(() => import('@ptrn/icons/Launch').then((module) => ({ default: module.SvgLaunch }))),
     chevron: lazy(() => import('@ptrn/icons/ChevronRight').then((module) => ({ default: module.SvgChevronRight }))),
     link: lazy(() => import('@ptrn/icons/Link').then((module) => ({ default: module.SvgLink }))),
 };

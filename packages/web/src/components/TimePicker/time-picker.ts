@@ -33,10 +33,16 @@ const POPUP_OFFSET = 4;
 const keyCode = (event: KeyboardEvent) =>
     event.shiftKey && !event.code.startsWith('Shift') ? `Shift+${event.code}` : event.code;
 
-/** Selects a segment's text a tick later, so the next digit replaces it. */
+/**
+ * Selects a segment's text a tick later, so the next digit replaces it. Only while the segment still has focus:
+ * selecting text also sends key presses there, so a late selection would pull typing back from the next segment.
+ */
 const selectAll = (element: Element | null | undefined) => {
     if (!element) return;
-    setTimeout(() => window.getSelection()?.selectAllChildren(element), 10);
+    setTimeout(() => {
+        const root = element.getRootNode() as Document | ShadowRoot;
+        if (root.activeElement === element) window.getSelection()?.selectAllChildren(element);
+    }, 10);
 };
 
 type Internals = ElementInternals & { ariaDescribedByElements?: Element[] | null };

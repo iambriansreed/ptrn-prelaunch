@@ -1,4 +1,4 @@
-import { SvgBolt } from '@ptrn/icons/Bolt';
+import { SvgAdd } from '@ptrn/icons/Add';
 import { Fab, FabProps } from './Fab';
 import { ButtonExample } from '-/components/Button/ButtonExample';
 import { ComponentExample } from '-/utils/demo';
@@ -23,8 +23,8 @@ export const FabExample: ComponentExample<FabProps> = {
         container: false,
         placement: false,
         iconOnly: {
-            icon: 'MenuBook',
-            label: 'Menu book',
+            icon: 'LocalLibrary',
+            label: 'Library',
         },
     },
 };
@@ -32,7 +32,7 @@ export const FabExample: ComponentExample<FabProps> = {
 export const Usage = () => {
     return (
         <div style={{ width: '100%', height: 100 }}>
-            <Fab icon={<SvgBolt />} label="Quick action" placement="bottom-right" variant="neutral" />
+            <Fab icon={<SvgAdd />} label="Quick action" placement="bottom-right" variant="neutral" />
         </div>
     );
 };

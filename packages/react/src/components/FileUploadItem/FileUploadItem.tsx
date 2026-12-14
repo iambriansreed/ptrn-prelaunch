@@ -1,6 +1,6 @@
 import './file-upload-item.scss';
 import { SvgDelete } from '@ptrn/icons/Delete';
-import { SvgDraft } from '@ptrn/icons/Draft';
+import { SvgFilePresent } from '@ptrn/icons/FilePresent';
 import { Button } from '-/components/Button';
 import { InlineAlert } from '-/components/InlineAlert';
 import { ProgressBar } from '-/components/ProgressBar';
@@ -57,7 +57,7 @@ export function FileUploadItem({
         <div data-ptrn="file-upload-item">
             <div data-row>
                 <div data-icon>
-                    <SvgDraft aria-hidden />
+                    <SvgFilePresent aria-hidden />
                 </div>
                 <div data-info>
                     <Truncated data-file-name>{fileName}</Truncated>

@@ -116,6 +116,10 @@
     [data-secure-dots] {
         position: absolute;
         inset: 0;
+
+        // The row spans the field, as the boxes do, so each dot sits over its box. Left at the fit-content width of
+        // [data-digits], it shrank to its dots and bunched them at the start.
+        width: auto;
         display: flex;
         align-items: center;
         pointer-events: none;
@@ -126,8 +130,13 @@
             display: flex;
             justify-content: center;
 
-            svg {
-                width: var(--dot);
+            // A filled circle for each digit typed, drawn in CSS since the icon set has no plain dot. It spans five
+            // sixths of the dot's width, as the icon it replaces did.
+            [data-dot-fill] {
+                width: calc(var(--dot) * 5 / 6);
+                aspect-ratio: 1;
+                border-radius: 50%;
+                background: currentcolor;
             }
         }
     }

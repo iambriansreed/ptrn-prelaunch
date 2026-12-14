@@ -1,5 +1,5 @@
 import './input-phone.scss';
-import { SvgKeyboardArrowDown } from '@ptrn/icons/KeyboardArrowDown';
+import { SvgExpandMore } from '@ptrn/icons/ExpandMore';
 import { AsYouType, getCountryCallingCode } from 'libphonenumber-js';
 import { ReactNode, useMemo, useRef, useState } from 'react';
 import { Button } from '-/components/Button';
@@ -233,7 +233,7 @@ export function InputPhone({
                         >
                             {renderFlag && <span aria-hidden>{renderFlag(countryCode)}</span>}
                             <span aria-hidden>{`+${callingCode}`}</span>
-                            <SvgKeyboardArrowDown />
+                            <SvgExpandMore />
                         </Button>
                     }
                     name={name}

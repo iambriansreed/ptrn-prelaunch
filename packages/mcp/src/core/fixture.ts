@@ -47,7 +47,6 @@ export const fixture: Catalog = {
         {
             name: 'Person',
             title: 'Person',
-            kind: 'material',
             alias: 'user, profile, account',
             import: '@ptrn/icons/Person',
             export: 'SvgPerson',
@@ -55,7 +54,6 @@ export const fixture: Catalog = {
         {
             name: 'Home',
             title: 'Home',
-            kind: 'material',
             alias: 'house, main',
             import: '@ptrn/icons/Home',
             export: 'SvgHome',

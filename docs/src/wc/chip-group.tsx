@@ -1,7 +1,7 @@
 import '@ptrn/web/ChipGroup';
 import closeIcon from '@ptrn/icons/Close.svg?raw';
 import lightbulbIcon from '@ptrn/icons/Lightbulb.svg?raw';
-import starIcon from '@ptrn/icons/Star.svg?raw';
+import starIcon from '@ptrn/icons/StarOutline.svg?raw';
 import { ChipGroupProps } from '@ptrn/react/ChipGroup';
 import { ComponentType } from 'react';
 import { version as webVersion } from '../../../packages/web/package.json';

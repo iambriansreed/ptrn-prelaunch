@@ -1,6 +1,6 @@
 import './accordion.scss';
-import { SvgKeyboardArrowDown } from '@ptrn/icons/KeyboardArrowDown';
-import { SvgKeyboardArrowUp } from '@ptrn/icons/KeyboardArrowUp';
+import { SvgExpandLess } from '@ptrn/icons/ExpandLess';
+import { SvgExpandMore } from '@ptrn/icons/ExpandMore';
 import { ReactNode, useEffect, useMemo, useState } from 'react';
 import { randomString } from '-/utils/random';
 
@@ -143,7 +143,7 @@ export function Accordion({ items: itemsProp, singleOpen = true }: AccordionProp
                                 {subtitle && <span data-subtitle>{subtitle}</span>}
                             </span>
                             {trailing && <span data-trailing>{trailing}</span>}
-                            <span data-arrow>{isOpen ? <SvgKeyboardArrowUp /> : <SvgKeyboardArrowDown />}</span>
+                            <span data-arrow>{isOpen ? <SvgExpandLess /> : <SvgExpandMore />}</span>
                         </button>
                         {isOpen && (
                             <div data-content id={`${id}-content`}>

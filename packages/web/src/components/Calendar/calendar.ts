@@ -1,7 +1,7 @@
 import chevronLeft from '@ptrn/icons/ChevronLeft.svg';
 import chevronRight from '@ptrn/icons/ChevronRight.svg';
-import doubleLeft from '@ptrn/icons/KeyboardDoubleArrowLeft.svg';
-import doubleRight from '@ptrn/icons/KeyboardDoubleArrowRight.svg';
+import doubleLeft from '@ptrn/icons/NavigateFarBefore.svg';
+import doubleRight from '@ptrn/icons/NavigateFarNext.svg';
 import { LitElement, html, nothing, type PropertyValues } from 'lit';
 import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import { define } from '../../utils/define';

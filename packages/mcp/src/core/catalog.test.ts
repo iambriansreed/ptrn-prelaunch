@@ -10,7 +10,7 @@ describe('src/core/catalog.test.ts - built catalog stays in sync', () => {
 
     test('has the components, icons and tokens the design system ships', () => {
         assert.ok(catalog.components.length >= 80, `components: ${catalog.components.length}`);
-        assert.ok(catalog.icons.length >= 900, `icons: ${catalog.icons.length}`);
+        assert.ok(catalog.icons.length >= 240, `icons: ${catalog.icons.length}`);
         assert.ok(catalog.tokens.length >= 600, `tokens: ${catalog.tokens.length}`);
     });
 

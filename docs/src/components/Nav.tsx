@@ -1,5 +1,3 @@
-import { SvgDarkMode } from '@ptrn/icons/DarkMode';
-import { SvgDarkModeFill } from '@ptrn/icons/DarkModeFill';
 import { SvgMenu } from '@ptrn/icons/Menu';
 import { SvgSearch } from '@ptrn/icons/Search';
 import { Button } from '@ptrn/react/Button';
@@ -12,6 +10,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { NavSide } from 'components/NavSide';
 import { SearchModal } from 'components/SearchModal';
+import { ThemeModeIcon } from 'components/ThemeModeIcon';
 import { MODE, UI_HASH, BUILD } from 'src/meta';
 import { useGlobalState } from 'src/utils/globalState';
 import useHotkeys from 'src/utils/useHotkeys';
@@ -100,7 +99,7 @@ export function Nav() {
                         value={lightThemeOf(theme)}
                     />
                     <Button
-                        icon={isDarkTheme(theme) ? <SvgDarkModeFill /> : <SvgDarkMode />}
+                        icon={<ThemeModeIcon dark={isDarkTheme(theme)} />}
                         iconOnly
                         label={`Switch to ${isDarkTheme(theme) ? 'light' : 'dark'} mode`}
                         onClick={() => setTheme(withDarkMode(theme, !isDarkTheme(theme)))}

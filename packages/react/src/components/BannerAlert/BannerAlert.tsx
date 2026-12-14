@@ -1,9 +1,9 @@
 import './banner-alert.scss';
-import { SvgCheckCircleFill } from '@ptrn/icons/CheckCircleFill';
+import { SvgCheckCircle } from '@ptrn/icons/CheckCircle';
 import { SvgClose } from '@ptrn/icons/Close';
-import { SvgErrorFill } from '@ptrn/icons/ErrorFill';
-import { SvgInfoFill } from '@ptrn/icons/InfoFill';
-import { SvgWarningFill } from '@ptrn/icons/WarningFill';
+import { SvgError } from '@ptrn/icons/Error';
+import { SvgInfo } from '@ptrn/icons/Info';
+import { SvgWarning } from '@ptrn/icons/Warning';
 import { Button } from '-/components/Button';
 import { ElementProps, AlertVariant, CallToActionButton } from '-/types/common';
 
@@ -92,10 +92,10 @@ export function BannerAlert({
     return (
         <div data-elevated={elevated || undefined} data-ptrn="banner-alert" data-variant={variant} role="alert">
             <div aria-hidden data-icon-bar>
-                {variant === 'error' && <SvgErrorFill />}
-                {variant === 'informational' && <SvgInfoFill />}
-                {variant === 'success' && <SvgCheckCircleFill />}
-                {variant === 'warning' && <SvgWarningFill />}
+                {variant === 'error' && <SvgError />}
+                {variant === 'informational' && <SvgInfo />}
+                {variant === 'success' && <SvgCheckCircle />}
+                {variant === 'warning' && <SvgWarning />}
             </div>
             <div data-content>
                 {(header || onClose) && (

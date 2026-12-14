@@ -1,6 +1,6 @@
-import checkCircleFill from '@ptrn/icons/CheckCircleFill.svg';
-import errorFill from '@ptrn/icons/ErrorFill.svg';
-import infoFill from '@ptrn/icons/InfoFill.svg';
+import checkCircleFill from '@ptrn/icons/CheckCircle.svg';
+import errorFill from '@ptrn/icons/Error.svg';
+import infoFill from '@ptrn/icons/Info.svg';
 import { LitElement, html, nothing } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { unsafeSVG } from 'lit/directives/unsafe-svg.js';

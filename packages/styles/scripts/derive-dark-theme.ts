@@ -19,6 +19,7 @@
  * - Ink is white, ink-reverse is the page gray, and the page text colors follow.
  * - Component tokens that name white or black take ink-reverse or ink; a hue of grade 60 and up mirrors to its light
  *   counterpart; the reverse link tones, meant for dark surfaces that stay dark, keep the light theme's values.
+ * - The table's cell borders are a mid gray rather than ink, which is white here (TABLE_BORDER_GRADE).
  *
  * Contrast follows USWDS's magic numbers: text and background grades at least 50 apart meet 4.5:1, so a "dark" tone
  * (grade 30) on the page (grade 90) or on the lightest surface (grade 80) passes by construction.
@@ -60,6 +61,11 @@ const BASE_GRADES: Record<string, string> = {
     darkest: '5',
 };
 const PAGE_GRADE = '90';
+/**
+ * The table's cell borders. The light theme draws them in ink, as USWDS does, but white lines around every cell glare
+ * on the dark page, so they take a mid gray: 40 grades from the page, which USWDS's magic numbers put at 3:1.
+ */
+const TABLE_BORDER_GRADE = '50';
 const WHITE = '{general.usa.color.white}';
 
 const isLeaf = (node: Group | Leaf): node is Leaf => '$value' in node;
@@ -156,6 +162,10 @@ function deriveDarkMode(tokensDir: string, lightMode: string): { changed: number
             const tone = alias(leaf.$value)?.match(/^uswds-theme\.theme\.color\.([a-z-]+)\.(?:medium|vivid)$/);
             if (segments[0] === 'link' && tone) {
                 leaf.$value = `{uswds-theme.theme.color.${tone[1]}.dark}`;
+                continue;
+            }
+            if (segments.join('.') === 'table.border-color') {
+                leaf.$value = gray(TABLE_BORDER_GRADE);
                 continue;
             }
             const ref = primitive(alias(leaf.$value));

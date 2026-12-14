@@ -1,4 +1,4 @@
-import arrowDown from '@ptrn/icons/KeyboardArrowDown.svg';
+import arrowDown from '@ptrn/icons/ExpandMore.svg';
 import { AsYouType, getCountryCallingCode } from 'libphonenumber-js';
 import { PropertyValues, TemplateResult, html, nothing } from 'lit';
 import { keyed } from 'lit/directives/keyed.js';

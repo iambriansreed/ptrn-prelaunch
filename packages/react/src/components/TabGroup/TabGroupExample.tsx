@@ -28,17 +28,17 @@ const PRESET_OPTIONS: TabGroupProps['options'] = [
 
 const OPTION_ICONS = [
     {
-        icon: 'Diamond',
-        iconSelected: 'DiamondFill',
+        icon: 'StarOutline',
+        iconSelected: 'Star',
     },
 
     {
-        icon: 'Circle',
+        icon: 'CheckCircleOutline',
         iconSelected: undefined,
     },
     {
-        icon: 'Square',
-        iconSelected: 'SquareFill',
+        icon: 'FavoriteBorder',
+        iconSelected: 'Favorite',
     },
 ];
 

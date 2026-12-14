@@ -23,7 +23,7 @@ type RawData = {
     typesMeta: { name: string; properties?: RawProperty[] }[];
 };
 
-type RawIcon = { name: string; title: string; type: string; alias?: string };
+type RawIcon = { name: string; title?: string; alias?: string };
 
 function toProp(raw: RawProperty): Prop {
     const prop: Prop = {
@@ -59,8 +59,7 @@ export function extractComponents(data: RawData): Component[] {
 export function extractIcons(aliases: RawIcon[]): Icon[] {
     return aliases.map((icon) => ({
         name: icon.name,
-        title: icon.title,
-        kind: icon.type,
+        title: icon.title ?? icon.name,
         alias: icon.alias ?? '',
         import: `@ptrn/icons/${icon.name}`,
         export: `Svg${icon.name}`,

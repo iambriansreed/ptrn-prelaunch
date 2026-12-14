@@ -1,5 +1,5 @@
-import arrowDown from '@ptrn/icons/KeyboardArrowDown.svg';
-import arrowUp from '@ptrn/icons/KeyboardArrowUp.svg';
+import arrowDown from '@ptrn/icons/ExpandMore.svg';
+import arrowUp from '@ptrn/icons/ExpandLess.svg';
 import { LitElement, html, nothing } from 'lit';
 import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import { define } from '../../utils/define';

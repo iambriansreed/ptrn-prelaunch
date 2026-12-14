@@ -1,5 +1,5 @@
 import './select.scss';
-import { SvgKeyboardArrowDown } from '@ptrn/icons/KeyboardArrowDown';
+import { SvgExpandMore } from '@ptrn/icons/ExpandMore';
 import { useMemo, KeyboardEvent, MouseEvent } from 'react';
 import { ListItem, ListItemProps } from '-/components/ListItem';
 import { Menu, MenuProps } from '-/components/Menu';
@@ -231,7 +231,7 @@ export function Select({
                     owner="select"
                     trailing={selectedItem?.trailing}
                 />
-                <SvgKeyboardArrowDown />
+                <SvgExpandMore />
             </button>
             <Menu
                 aria-autocomplete={undefined}

@@ -1,7 +1,7 @@
 {
     "name": "@ptrn/icons",
     "version": "0.0.1",
-    "license": "MIT AND Apache-2.0",
+    "license": "MIT AND Apache-2.0 AND CC0-1.0",
     "files": [
         "*.js",
         "*.d.ts",
@@ -11,6 +11,7 @@
         "README.md",
         "LICENSE",
         "LICENSE-APACHE-2.0.txt",
+        "LICENSE-USWDS.md",
         "NOTICE.md"
     ],
     "publishConfig": {
@@ -21,9 +22,7 @@
     "scripts": {
         "clean": "rm -rf ./*.js ./*.d.ts ./*svg ./src ./meta ./SvgIcon && mkdir -p src && touch ./src/index.ts",
         "build": "tsx .scripts/build.ts",
-        "build:material": "tsx .scripts/build-material.ts",
         "pack": "npm run build && npm pack && npm run clean && mkdir -p src && touch ./src/index.ts && tar -xvf *.tgz",
-        "build:nowhere": "tsx .scripts/build-nowhere.ts",
         "prepack": "node ../../scripts/copy-license.mjs",
         "postpack": "node ../../scripts/copy-license.mjs --clean"
     },

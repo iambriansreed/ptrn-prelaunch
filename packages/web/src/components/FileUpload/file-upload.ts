@@ -1,5 +1,5 @@
-import cloudUpload from '@ptrn/icons/CloudUpload.svg';
-import errorFill from '@ptrn/icons/ErrorFill.svg';
+import cloudUpload from '@ptrn/icons/UploadFile.svg';
+import errorFill from '@ptrn/icons/Error.svg';
 import { LitElement, html, nothing, type PropertyValues } from 'lit';
 import { classMap } from 'lit/directives/class-map.js';
 import { repeat } from 'lit/directives/repeat.js';

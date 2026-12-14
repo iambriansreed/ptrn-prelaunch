@@ -10,18 +10,18 @@ const trail = (name: string) => icon(name, 'trailing-icon');
 
 const CHIPS = [
     ['Lightbulb', 'ChevronRight'],
-    ['Icecream', 'ChevronRight'],
-    ['SignLanguage', 'Close'],
+    ['LocalCafe', 'ChevronRight'],
+    ['Hearing', 'Close'],
     ['Star', 'Close'],
-    ['Cloud', 'KeyboardArrowDown'],
+    ['Cloud', 'ExpandMore'],
 ]
     .map(([leading, trailing], i) => `<ptrn-chip label="Chip ${i + 1}">${lead(leading)}${trail(trailing)}</ptrn-chip>`)
     .join('');
 
 const FLAT = [
     ['Lightbulb', 9],
-    ['Icecream', 2],
-    ['SignLanguage', 0],
+    ['LocalCafe', 2],
+    ['Hearing', 0],
     ['Star', 5],
     ['Cloud', 3],
 ]

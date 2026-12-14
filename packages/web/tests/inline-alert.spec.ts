@@ -36,11 +36,11 @@ describeBehaviors(spec, {
         const element = page.locator('ptrn-inline-alert');
         await expect(element).toHaveAttribute('variant', 'informational');
         await expect(alert(page)).toHaveAttribute('data-variant', 'informational');
-        await expect(alert(page).locator('svg')).toHaveAttribute('data-ptrn-name', 'InfoFill');
+        await expect(alert(page).locator('svg')).toHaveAttribute('data-ptrn-name', 'Info');
 
         for (const [variant, icon] of [
-            ['error', 'ErrorFill'],
-            ['success', 'CheckCircleFill'],
+            ['error', 'Error'],
+            ['success', 'CheckCircle'],
             ['warning', 'WarningTwoTone'],
         ]) {
             await element.evaluate((el, value) => el.setAttribute('variant', value), variant);

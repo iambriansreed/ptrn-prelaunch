@@ -112,11 +112,11 @@ describe('extractComponents', () => {
 });
 
 describe('extractIcons', () => {
-    test('derives the import path and export name from the icon name', () => {
-        const [icon] = extractIcons([{ name: 'Person', title: 'Person', type: 'material', alias: 'user' }]);
+    test('derives the import path, the export name and a missing title from the icon name', () => {
+        const [icon] = extractIcons([{ name: 'Person', alias: 'user' }]);
         assert.equal(icon.import, '@ptrn/icons/Person');
         assert.equal(icon.export, 'SvgPerson');
-        assert.equal(icon.kind, 'material');
+        assert.equal(icon.title, 'Person');
     });
 });
 

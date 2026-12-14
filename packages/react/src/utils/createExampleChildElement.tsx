@@ -1,5 +1,5 @@
 import { SvgContentCopy } from '@ptrn/icons/ContentCopy';
-import { SvgDiamond } from '@ptrn/icons/Diamond';
+import { SvgStarOutline } from '@ptrn/icons/StarOutline';
 import { ReactElement } from 'react';
 import { DemoAction, DemoSetState } from './demo';
 import { Avatar } from '-/components/Avatar';
@@ -73,7 +73,7 @@ export function createExampleChildElement({ exampleState, name, setState, action
 
     if (componentName === 'Txt') return { element: <Txt>Text</Txt> };
 
-    if (componentName === 'Icon') return { element: <SvgDiamond /> };
+    if (componentName === 'Icon') return { element: <SvgStarOutline /> };
 
     return { element: null };
 }

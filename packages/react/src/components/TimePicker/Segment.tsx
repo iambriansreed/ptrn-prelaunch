@@ -42,10 +42,13 @@ export function TimePickerSegment<T extends string>({
 }: TimePickerSegmentProps<T>) {
     const ref = useRef<HTMLElement | null>(null);
 
+    // Selects the text a tick later, so the next digit replaces it. Only while the segment still has focus: selecting
+    // text also sends key presses there, so a late selection would pull typing back from the next segment.
     const selectAll = (element: HTMLElement | null = ref.current) => {
         if (!element) return;
         setTimeout(() => {
-            window.getSelection()?.selectAllChildren(element);
+            const root = element.getRootNode() as Document | ShadowRoot;
+            if (root.activeElement === element) window.getSelection()?.selectAllChildren(element);
         }, 10);
     };
 

@@ -5,7 +5,7 @@ import { ComponentExampleFn, DemoAction, Preset } from '-/utils/demo';
 const ROW_ACTIONS: MenuButtonItem[] = [
     { label: 'Edit', leading: 'Edit' },
     { label: 'Duplicate', leading: 'ContentCopy' },
-    { label: 'Archive', leading: 'Archive' },
+    { label: 'Archive', leading: 'Folder' },
     { label: 'Delete', leading: 'Delete' },
 ];
 
@@ -29,7 +29,7 @@ export const presets: Preset<MenuButtonProps>[] = [
             items: [
                 { label: 'Share', leading: 'Share' },
                 { label: 'Duplicate', leading: 'ContentCopy' },
-                { label: 'Archive', leading: 'Archive' },
+                { label: 'Archive', leading: 'Folder' },
             ],
             label: 'More actions',
         },

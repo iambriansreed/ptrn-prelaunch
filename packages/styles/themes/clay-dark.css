@@ -630,7 +630,7 @@
     /* @-component/table/background-color */
     --component-table-background-color: var(--theme-body-background-color);
     /* @-component/table/border-color */
-    --component-table-border-color: var(--theme-color-ink);
+    --component-table-border-color: var(--usa-color-gray-warm-50);
     /* @-component/table/header-background-color */
     --component-table-header-background-color: var(--theme-color-base-lighter);
     /* @-component/table/header-text-color */

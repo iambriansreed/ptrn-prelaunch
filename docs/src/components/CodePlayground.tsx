@@ -1,5 +1,5 @@
+import { SvgAutorenew } from '@ptrn/icons/Autorenew';
 import { SvgContentCopy } from '@ptrn/icons/ContentCopy';
-import { SvgRefresh } from '@ptrn/icons/Refresh';
 import { SvgIcon } from '@ptrn/icons/SvgIcon';
 import { Button } from '@ptrn/react/Button/Button';
 import { Card } from '@ptrn/react/Card';
@@ -95,7 +95,7 @@ export function CodePlayground({ defaultCode, defaultShowCode }: CodePlaygroundP
                         variant="tertiary"
                     />
                     <Button
-                        icon={<SvgRefresh />}
+                        icon={<SvgAutorenew />}
                         iconOnly
                         label="Reset"
                         onClick={() => {

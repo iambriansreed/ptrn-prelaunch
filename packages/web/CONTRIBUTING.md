@@ -25,7 +25,7 @@ Copy this list into the pull request and check each box as it is verified.
 - **Arrays of objects become child elements.** `items=[{...}]` becomes repeated `ptrn-<name>-item` children.
 - **Events.** `emit(this, 'ptrn-<name>', detail)` from `src/utils/emit.ts` (bubbles and composed). Fire only for user-driven changes, not when a property is set from code.
 - **Accessibility.** Keep the button and the panel it controls in the same shadow root, because `aria-controls` and `aria-labelledby` cannot cross a shadow boundary.
-- **Icons.** Import the raw file from `@ptrn/icons` (`import arrow from '@ptrn/icons/KeyboardArrowDown.svg'`) and render it with `unsafeSVG`. The build inlines it.
+- **Icons.** Import the raw file from `@ptrn/icons` (`import arrow from '@ptrn/icons/ExpandMore.svg'`) and render it with `unsafeSVG`. The build inlines it.
 - **Styles.** Tokens are custom properties, so they inherit into the shadow root. Never hard-code a value that the React styles read from a token.
 - **Form controls (later).** Use `ElementInternals` for form participation. Nothing in the base helpers should get in the way of `static formAssociated`.
 

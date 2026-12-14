@@ -111,7 +111,7 @@ export type ListItemProps<As extends ElementType = ElementType> = CommonProps<'a
  *
  * @example
  *     import { SvgChevronRight } from '@ptrn/icons/ChevronRight';
- *     import { SvgDescription } from '@ptrn/icons/Description';
+ *     import { SvgFilePresent } from '@ptrn/icons/FilePresent';
  *     import { SvgFolder } from '@ptrn/icons/Folder';
  *     import { ListItem } from '@ptrn/react/ListItem';
  *
@@ -124,7 +124,7 @@ export type ListItemProps<As extends ElementType = ElementType> = CommonProps<'a
  *             onClick={() => sendSnackbar('Opening Project files')}
  *         />
  *         <ListItem
- *             leading={<SvgDescription />}
+ *             leading={<SvgFilePresent />}
  *             label="project-report.pdf"
  *             subText="Last modified: Jan 14, 2026"
  *             trailing={<SvgChevronRight />}

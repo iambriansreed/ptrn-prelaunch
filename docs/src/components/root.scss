@@ -160,8 +160,17 @@ p {
     // 100%, not 100vw: the viewport width includes a desktop scrollbar and made every page scroll sideways.
     width: 100%;
     height: fit-content;
-    margin: calc(var(--usa-spacing-10) + var(--usa-spacing-2)) 0 0;
-    padding: 0;
+    margin: 0;
+
+    // The space for the fixed top bar is padding, not margin: a top margin passed through to the body and made even a
+    // short page scroll by that much.
+    padding: calc(var(--usa-spacing-10) + var(--usa-spacing-2)) 0 0;
+
+    // At least the height of the window, as a column, so on a short page the footer's top margin ([data-footer])
+    // takes up the slack and the footer sits at the bottom of the window.
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
 }
 
 [data-navigation] + [data-main] {
@@ -215,6 +224,9 @@ p {
 }
 
 [data-page] {
+    // The full width up to the maximum, as a block would be. In the [data-main] column, auto side margins would
+    // otherwise shrink a short page to its content.
+    width: 100%;
     max-width: 1080px;
     margin: 0 auto;
     padding: 0 calc(var(--usa-spacing-10) + var(--usa-spacing-2)) calc(var(--usa-spacing-10) + var(--usa-spacing-2));
@@ -1024,8 +1036,10 @@ body[data-ptrn-code-demo] {
 
 // The site footer (Footer.tsx), lined up with the page column above it.
 [data-footer] {
+    // The top margin pushes the footer to the bottom of a short page ([data-main]); the width is as for [data-page].
+    width: 100%;
     max-width: 1080px;
-    margin: 0 auto;
+    margin: auto auto 0;
     padding: var(--usa-spacing-4) calc(var(--usa-spacing-10) + var(--usa-spacing-2)) var(--usa-spacing-6);
     border-top: 1px solid var(--theme-color-base-lighter);
     color: var(--theme-color-base-dark);

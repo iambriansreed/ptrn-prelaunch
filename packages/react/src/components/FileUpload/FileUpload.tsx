@@ -1,5 +1,5 @@
 import './file-upload.scss';
-import { SvgCloudUpload } from '@ptrn/icons/CloudUpload';
+import { SvgUploadFile } from '@ptrn/icons/UploadFile';
 import { useRef, ChangeEvent, useState, useEffect } from 'react';
 import { Button } from '-/components/Button';
 import { FileUploadItem, FileUploadItemProps } from '-/components/FileUploadItem';
@@ -194,7 +194,7 @@ export function FileUpload({
                 onDragOver={dragAndDrop ? handleDrag('over') : undefined}
                 onDrop={dragAndDrop ? handleDrop : undefined}
             >
-                <SvgCloudUpload aria-hidden />
+                <SvgUploadFile aria-hidden />
                 <Txt variant="body-large">{title}</Txt>
                 <Txt variant="body-small">{uploadSubtitle}</Txt>
                 <input

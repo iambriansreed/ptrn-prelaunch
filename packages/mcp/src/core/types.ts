@@ -51,7 +51,6 @@ export type ComponentSpec = {
 export type Icon = {
     name: string;
     title: string;
-    kind: string;
     /** Search synonyms. */
     alias: string;
     /** Import path, for example `@ptrn/icons/Person`. */

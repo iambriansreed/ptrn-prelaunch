@@ -238,12 +238,22 @@ describeBehaviors(spec, {
         }
         const dots = page.locator('ptrn-otp-input [data-dot]');
         await expect(dots).toHaveCount(4);
-        expect(await dots.evaluateAll((all) => all.map((dot) => !!dot.querySelector('svg')))).toEqual([
+        expect(await dots.evaluateAll((all) => all.map((dot) => !!dot.querySelector('[data-dot-fill]')))).toEqual([
             true,
             true,
             false,
             false,
         ]);
+        // Each dot sits over the middle of its box.
+        const middles = (boxes: ({ x: number; width: number } | null)[]) =>
+            boxes.map((box) => Math.round(box!.x + box!.width / 2));
+        const cellBoxes = await Promise.all([1, 2].map((position) => cellAt(page, position).boundingBox()));
+        const fillBoxes = await page
+            .locator('ptrn-otp-input [data-dot-fill]')
+            .evaluateAll((all) =>
+                all.map((fill) => fill.getBoundingClientRect().toJSON() as { x: number; width: number }),
+            );
+        expect(middles(fillBoxes)).toEqual(middles(cellBoxes));
     },
     states: async ({ page }) => {
         await mount(page, otp('disabled'));

@@ -1,5 +1,4 @@
 import './otp-input.scss';
-import { SvgCircleFill } from '@ptrn/icons/CircleFill';
 import { useState } from 'react';
 import { useId } from '-/hooks/useId';
 import { CommonProps, FieldControlProps } from '-/types/common';
@@ -304,7 +303,7 @@ export function OTPInput({
                 <span data-digits data-secure-dots>
                     {Array.from({ length: requiredLength }, (_, index) => (
                         <span data-dot key={index}>
-                            {!!values[index]?.trim() && <SvgCircleFill />}
+                            {!!values[index]?.trim() && <span data-dot-fill />}
                         </span>
                     ))}
                 </span>

@@ -1,6 +1,6 @@
 import chevron from '@ptrn/icons/ChevronRight.svg';
 import linkIcon from '@ptrn/icons/Link.svg';
-import external from '@ptrn/icons/OpenInNew.svg';
+import external from '@ptrn/icons/Launch.svg';
 import { LitElement, html, nothing } from 'lit';
 import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import { define } from '../../utils/define';

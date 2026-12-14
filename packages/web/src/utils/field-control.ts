@@ -1,4 +1,4 @@
-import errorIcon from '@ptrn/icons/ErrorFill.svg';
+import errorIcon from '@ptrn/icons/Error.svg';
 import { LitElement, PropertyDeclarations, PropertyValues, TemplateResult, html, nothing } from 'lit';
 import { emit } from './emit';
 import { icon } from './icon';

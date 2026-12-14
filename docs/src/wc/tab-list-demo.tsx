@@ -1,8 +1,8 @@
-import circle from '@ptrn/icons/Circle.svg?raw';
-import diamond from '@ptrn/icons/Diamond.svg?raw';
-import diamondFill from '@ptrn/icons/DiamondFill.svg?raw';
-import square from '@ptrn/icons/Square.svg?raw';
-import squareFill from '@ptrn/icons/SquareFill.svg?raw';
+import checkCircleOutline from '@ptrn/icons/CheckCircleOutline.svg?raw';
+import favorite from '@ptrn/icons/Favorite.svg?raw';
+import favoriteBorder from '@ptrn/icons/FavoriteBorder.svg?raw';
+import star from '@ptrn/icons/Star.svg?raw';
+import starOutline from '@ptrn/icons/StarOutline.svg?raw';
 import { cloneElement, isValidElement, ReactNode } from 'react';
 
 /**
@@ -11,11 +11,11 @@ import { cloneElement, isValidElement, ReactNode } from 'react';
  * writes out the raw markup of the icons the presets use and points at the file for any other.
  */
 const RAW: Record<string, string> = {
-    Circle: circle,
-    Diamond: diamond,
-    DiamondFill: diamondFill,
-    Square: square,
-    SquareFill: squareFill,
+    CheckCircleOutline: checkCircleOutline,
+    Favorite: favorite,
+    FavoriteBorder: favoriteBorder,
+    Star: star,
+    StarOutline: starOutline,
 };
 
 /** A React icon from the demo state with `slot` set, so the icon itself lands in the item's slot and takes its size. */

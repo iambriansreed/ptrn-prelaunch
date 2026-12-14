@@ -1,4 +1,4 @@
-import starFill from '@ptrn/icons/StarFill.svg';
+import starFill from '@ptrn/icons/Star.svg';
 import { LitElement, PropertyValues, html, nothing } from 'lit';
 import { define } from '../../utils/define';
 import { emit } from '../../utils/emit';

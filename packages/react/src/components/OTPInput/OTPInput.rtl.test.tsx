@@ -215,7 +215,7 @@ describeBehaviors(spec, {
         cells().forEach((input) => expect(input).toHaveAttribute('type', 'password'));
         const dots = Array.from(document.querySelectorAll('[data-dot]'));
         expect(dots).toHaveLength(4);
-        expect(dots.map((dot) => dot.querySelector('svg') !== null)).toEqual([true, true, false, false]);
+        expect(dots.map((dot) => dot.querySelector('[data-dot-fill]') !== null)).toEqual([true, true, false, false]);
     },
     states: () => {
         const { rerender } = render(<Subject disabled />);

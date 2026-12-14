@@ -1,5 +1,5 @@
+import { SvgAutorenew } from '@ptrn/icons/Autorenew';
 import { SvgContentCopy } from '@ptrn/icons/ContentCopy';
-import { SvgRefresh } from '@ptrn/icons/Refresh';
 import { Button } from '@ptrn/react/Button/Button';
 import { Card } from '@ptrn/react/Card';
 import { sendSnackbar } from '@ptrn/react/Snackbar';
@@ -81,7 +81,7 @@ export function HtmlPlayground({ defaultCode, defaultShowCode }: { defaultCode: 
                     variant="tertiary"
                 />
                 <Button
-                    icon={<SvgRefresh />}
+                    icon={<SvgAutorenew />}
                     iconOnly
                     label="Reset"
                     onClick={() => pretty(defaultCode, { parser: 'html' }).then(setCode)}

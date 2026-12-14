@@ -2942,7 +2942,7 @@
                     }
                 },
                 "border-color": {
-                    "$value": "{uswds-theme.theme.color.ink}",
+                    "$value": "{color.usa.color.gray-cool.50}",
                     "$extensions": {
                         "ptrn": {
                             "css": "--component-table-border-color",

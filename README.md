@@ -8,7 +8,7 @@ A monorepo for the Pattern Design System: React components, Web Components, icon
 | ------------------------------------ | ------------------- | ----------------------------------------------------------------------------------------------- |
 | [`packages/react`](packages/react)   | `@ptrn/react`       | The React component library.                                                                    |
 | [`packages/web`](packages/web)       | `@ptrn/web`         | Framework-free Web Components (Lit). Element list in [README](packages/web/).                   |
-| [`packages/icons`](packages/icons)   | `@ptrn/icons`       | The icon set (material and custom `nowhere` icons).                                             |
+| [`packages/icons`](packages/icons)   | `@ptrn/icons`       | The icon set: the U.S. Web Design System icons.                                                 |
 | [`packages/styles`](packages/styles) | `@ptrn/styles`      | The U.S. Web Design System design tokens and themes, plus the shared reset.                     |
 | [`packages/mcp`](packages/mcp)       | `@ptrn/mcp`         | Model Context Protocol server for coding assistants: components, tokens, icons and a validator. |
 | [`docs`](docs)                       | `ptrn-docs`         | The documentation and demo site, built with the packages above.                                 |
