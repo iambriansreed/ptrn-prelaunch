@@ -31,7 +31,7 @@ const slide = (number: number) => {
             }}
         >
             Slide {number}
-            <Button label="Click me" onClick={() => {}} variant="tertiary" />
+            <Button label="View details" onClick={() => {}} variant="tertiary" />
         </div>
     );
 };

@@ -7,8 +7,8 @@ import { render, screen } from '-/rtl/util';
 
 const Content = () => (
     <>
-        <h3 id="card-title">Card Title</h3>
-        <p>This is some content inside the card.</p>
+        <h3 id="card-title">Project report</h3>
+        <p>The latest numbers are ready for your review.</p>
     </>
 );
 const card = () => document.querySelector('[data-ptrn="card"]') as HTMLElement;
@@ -21,7 +21,7 @@ describe('Card', () => {
             </Card>,
         );
 
-        expect(screen.getByText('Card Title')).toBeInTheDocument();
+        expect(screen.getByText('Project report')).toBeInTheDocument();
     });
 });
 
@@ -33,8 +33,8 @@ describeBehaviors(spec, {
             </Card>,
         );
 
-        expect(card()).toContainElement(screen.getByText('Card Title'));
-        expect(card()).toContainElement(screen.getByText('This is some content inside the card.'));
+        expect(card()).toContainElement(screen.getByText('Project report'));
+        expect(card()).toContainElement(screen.getByText('The latest numbers are ready for your review.'));
     },
     variants: () => {
         const { rerender } = render(<Card>Content</Card>);
@@ -50,7 +50,7 @@ describeBehaviors(spec, {
             </Card>,
         );
 
-        expect(screen.getByRole('region', { name: 'Card Title' })).toBe(card());
+        expect(screen.getByRole('region', { name: 'Project report' })).toBe(card());
         expect(card()).toHaveAttribute('data-testid', 'card');
         expect(card()).toHaveStyle({ width: '400px' });
     },

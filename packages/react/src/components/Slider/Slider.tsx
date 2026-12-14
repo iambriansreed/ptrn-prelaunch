@@ -78,17 +78,10 @@ export type SliderProps<Value> = Pick<CommonPropsLibrary, 'disabled' | 'readOnly
  *
  *         return (
  *             <div style={{ width: '100%' }}>
- *                 <Slider
- *                     label="Slider Example"
- *                     max={100}
- *                     min={0}
- *                     name="slider-example"
- *                     onChange={setValue}
- *                     value={value}
- *                 />
+ *                 <Slider label="Volume" max={100} min={0} name="volume" onChange={setValue} value={value} />
  *                 <p>
  *                     <br />
- *                     Current Value: {value}
+ *                     Current value: {value}
  *                 </p>
  *             </div>
  *         );

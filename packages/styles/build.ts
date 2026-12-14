@@ -25,7 +25,8 @@ import path from 'node:path';
 import StyleDictionary from 'style-dictionary';
 
 import { Collection, Manifest, valueToCss } from './scripts/dtcg.js';
-import { deriveDarkTheme } from './scripts/derive-dark-theme.js';
+import { deriveColorThemes } from './scripts/derive-color-themes.js';
+import { deriveDarkThemes } from './scripts/derive-dark-theme.js';
 
 const args = process.argv.slice(2);
 const option = (name: string, fallback: string) => {
@@ -35,10 +36,14 @@ const option = (name: string, fallback: string) => {
 const root = import.meta.dirname;
 const tokensDir = path.resolve(root, option('--tokens', 'tokens'));
 const outDir = path.resolve(root, option('--out', '.'));
-// The package build derives the dark theme from the light one first (see scripts/derive-dark-theme.ts). A plain
-// `tsx build.ts` leaves every mode as exported, which is what the Figma plugin's round-trip test checks.
-if (args.includes('--derive-dark') && !deriveDarkTheme(tokensDir)) {
-    throw new Error(`--derive-dark needs the project-theme and project-theme-dark files under ${tokensDir}`);
+// The package build derives ptrn's own themes first: the color themes from `default` (scripts/derive-color-themes.ts),
+// then a dark version of every light theme (scripts/derive-dark-theme.ts). A plain `tsx build.ts` leaves every mode as
+// exported, which is what the Figma plugin's round-trip test checks.
+if (args.includes('--derive-themes')) {
+    if (!deriveColorThemes(tokensDir)?.length)
+        throw new Error(`--derive-themes found no default theme under ${tokensDir}`);
+    if (!deriveDarkThemes(tokensDir)?.length)
+        throw new Error(`--derive-themes found no light theme under ${tokensDir}`);
 }
 const manifest: Manifest = JSON.parse(fs.readFileSync(path.join(tokensDir, 'manifest.json'), 'utf8'));
 

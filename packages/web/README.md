@@ -75,11 +75,11 @@ No build step. Load the `@ptrn/styles` tokens and a theme so the elements pick u
 <script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web/dist/cdn/ptrn-web.min.js"></script>
 
 <ptrn-accordion>
-    <ptrn-accordion-item heading="Lawrence Welk" subtitle="The Champagne Music Maker">
-        Lawrence Welk was an American accordionist and bandleader.
+    <ptrn-accordion-item heading="How do I reset my password?" subtitle="Account">
+        Select Forgot password on the sign-in page. We will email you a link to choose a new password.
     </ptrn-accordion-item>
-    <ptrn-accordion-item heading="Myron Floren" subtitle="The Happy Norwegian">
-        Myron Floren was an American accordionist.
+    <ptrn-accordion-item heading="Can I change my plan later?" subtitle="Billing">
+        Yes. Go to Settings, then Billing, and choose a new plan. The change starts on your next billing date.
     </ptrn-accordion-item>
 </ptrn-accordion>
 ```

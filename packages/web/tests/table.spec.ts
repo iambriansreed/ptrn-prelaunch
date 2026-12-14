@@ -52,7 +52,7 @@ const PRESETS = {
         columns: [
             { key: 'state', label: 'State', sort: 'string' },
             { key: 'capital', label: 'Capital', sort: 'string' },
-            { key: 'abbreviation', label: 'Abbrev', align: 'center' },
+            { key: 'abbreviation', label: 'Abbreviation', align: 'center' },
             { key: 'population', label: 'Population', align: 'right', sort: 'number' },
         ],
         rows: Array.from({ length: 50 }, (_, i) => ({
@@ -68,7 +68,7 @@ const PRESETS = {
         columns: [
             { key: 'name', label: 'Name', sort: 'string' },
             { key: 'phase', label: 'Phase', align: 'center', sort: 'string' },
-            { key: 'cssLines', label: 'CSS Lines', sort: 'number', align: 'right' },
+            { key: 'cssLines', label: 'Stylesheet lines', sort: 'number', align: 'right' },
             { key: 'dependencies', label: 'Dependencies' },
             { key: 'description', label: 'Description', width: 'auto' },
         ],

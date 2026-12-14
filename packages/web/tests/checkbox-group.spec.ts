@@ -41,7 +41,7 @@ const PRESETS = {
         ],
         'aria-label="Checkbox group" name="group" select-all',
     ),
-    'With Descriptions': group(
+    'With descriptions': group(
         [
             described(1),
             described(2, { description: 'Description for option 2 (disabled)', disabled: true, checked: true }),

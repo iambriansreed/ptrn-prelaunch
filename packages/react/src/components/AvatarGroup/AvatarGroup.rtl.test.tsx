@@ -6,10 +6,12 @@ import { hasNoBasicA11yIssues } from '-/rtl/hasNoBasicA11yIssues';
 import { describeBehaviors } from '-/rtl/spec';
 import { cleanup, fireEvent, render, screen, waitFor } from '-/rtl/util';
 
-const PEOPLE = ['Fezzik', 'Inigo Montoya', 'Miracle Max', 'Princess Buttercup', 'Westley', 'Valerie'].map((name) => ({
-    name,
-    showIcon: false,
-}));
+const PEOPLE = ['Maya Patel', 'Marcus Bell', 'Sofia Martinez', 'Daniel Okafor', 'Elena Rossi', 'Kwame Mensah'].map(
+    (name) => ({
+        name,
+        showIcon: false,
+    }),
+);
 
 const overflow = () => screen.getByRole('button', { name: /more avatars/ });
 
@@ -17,7 +19,7 @@ describe('AvatarGroup (RTL)', () => {
     it('renders', () => {
         render(<AvatarGroup {...presets[0].propState} />);
 
-        expect(screen.getByText('IM')).toBeInTheDocument();
+        expect(screen.getByText('MB')).toBeInTheDocument();
     });
 });
 
@@ -38,7 +40,7 @@ describeBehaviors(spec, {
         expect(overflow()).toHaveAccessibleName('+2 more avatars');
         expect(overflow()).toHaveAttribute('aria-haspopup', 'menu');
         expect(overflow()).toHaveAttribute('aria-expanded', 'false');
-        expect(screen.queryByRole('img', { name: 'Westley' })).not.toBeInTheDocument();
+        expect(screen.queryByRole('img', { name: 'Elena Rossi' })).not.toBeInTheDocument();
     },
     'opens-menu': async () => {
         const user = userEvent.setup();
@@ -49,7 +51,7 @@ describeBehaviors(spec, {
         expect(overflow()).toHaveAttribute('aria-expanded', 'true');
         expect(overflow()).toHaveAttribute('aria-controls', menu.id);
         const names = screen.getAllByRole('menuitem').map((item) => item.getAttribute('aria-label'));
-        expect(names).toEqual(['Westley', 'Valerie']);
+        expect(names).toEqual(['Elena Rossi', 'Kwame Mensah']);
     },
     'menu-keyboard': async () => {
         const user = userEvent.setup();

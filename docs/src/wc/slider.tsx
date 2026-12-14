@@ -50,7 +50,7 @@ function sliderToHtml(props: Record<string, unknown>) {
 const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
 <form style="width: 100%">
-    <ptrn-slider label="Slider Example" max="100" min="0" name="slider-example" value="50"></ptrn-slider>
+    <ptrn-slider label="Volume" max="100" min="0" name="volume" value="50"></ptrn-slider>
     <ptrn-slider label="Price range" max="100" min="0" name="price" value="20,60"></ptrn-slider>
 </form>
 

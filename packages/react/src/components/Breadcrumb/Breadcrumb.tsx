@@ -48,7 +48,7 @@ export type BreadcrumbProps = CommonProps<'id'> &
  *             scrollLimit={5}
  *             items={[
  *                 { label: 'Brioche', href: '#brioche' },
- *                 { label: 'Whole Wheat', href: '#whole-wheat' },
+ *                 { label: 'Whole wheat', href: '#whole-wheat' },
  *                 { label: 'Sourdough', href: '#sourdough' },
  *                 { label: 'Rye', href: '#rye' },
  *                 { label: 'Multigrain', href: '#multigrain' },

@@ -7,7 +7,21 @@ import { mount } from './mount';
 import { describeBehaviors } from './spec';
 
 const IMAGE = 'data:image/gif;base64,R0lGODlhAQABAAAAACw=';
-const PEOPLE = ['Fezzik', 'Inigo Montoya', 'Miracle Max', 'Princess Buttercup', 'Westley', 'Valerie'];
+/** The demo cast, in order, as many as the overflow preset shows. */
+const CAST = [
+    'Maya Patel',
+    'Marcus Bell',
+    'Sofia Martinez',
+    'Daniel Okafor',
+    'Elena Rossi',
+    'Kwame Mensah',
+    'Aiko Tanaka',
+    'Omar Haddad',
+    'Fatima Rahman',
+    'Liam Murphy',
+    'Amara Johnson',
+];
+const PEOPLE = CAST.slice(0, 6);
 
 const group = (people: string[], attributes = '') =>
     `<ptrn-avatar-group ${attributes}>${people.map((name) => `<ptrn-avatar name="${name}"></ptrn-avatar>`).join('')}</ptrn-avatar-group>`;
@@ -15,15 +29,12 @@ const group = (people: string[], attributes = '') =>
 /** Mirrors the presets in `packages/react/src/components/AvatarGroup/AvatarGroupExample.tsx`. */
 const PRESETS = {
     Stacked: `<ptrn-avatar-group max="10" variant="stacked">
-        <ptrn-avatar name="Fezzik" image="${IMAGE}"></ptrn-avatar>
-        <ptrn-avatar name="Inigo Montoya" initials="IM" color="info"></ptrn-avatar>
-        <ptrn-avatar name="Miracle Max" initials="MM" color="success"></ptrn-avatar>
-        <ptrn-avatar name="Princess Buttercup" show-icon color="accent-cool"></ptrn-avatar>
+        <ptrn-avatar name="Maya Patel" image="${IMAGE}"></ptrn-avatar>
+        <ptrn-avatar name="Marcus Bell" initials="MB" color="info"></ptrn-avatar>
+        <ptrn-avatar name="Sofia Martinez" initials="SM" color="success"></ptrn-avatar>
+        <ptrn-avatar name="Daniel Okafor" show-icon color="accent-cool"></ptrn-avatar>
     </ptrn-avatar-group>`,
-    'Stacked With Overflow': group(
-        Array.from({ length: 11 }, (_, index) => `Person ${index + 1}`),
-        'max="5" variant="stacked"',
-    ),
+    'Stacked with overflow': group(CAST, 'max="5" variant="stacked"'),
 };
 
 const overflow = (page: Page) => page.getByRole('button', { name: /more avatars?$/ });
@@ -54,7 +65,7 @@ test.describe('ptrn-avatar-group', () => {
         await page
             .locator('ptrn-avatar-group')
             .evaluate((element) =>
-                element.insertAdjacentHTML('beforeend', '<ptrn-avatar name="Valerie"></ptrn-avatar>'),
+                element.insertAdjacentHTML('beforeend', '<ptrn-avatar name="Kwame Mensah"></ptrn-avatar>'),
             );
         await expect(overflow(page)).toHaveAccessibleName('+2 more avatars');
     });
@@ -83,7 +94,7 @@ describeBehaviors(spec, {
         await expect(overflow(page)).toHaveAccessibleName('+2 more avatars');
         await expect(overflow(page)).toHaveAttribute('aria-haspopup', 'menu');
         await expect(overflow(page)).toHaveAttribute('aria-expanded', 'false');
-        await expect(page.getByRole('img', { name: 'Westley' })).toHaveCount(0);
+        await expect(page.getByRole('img', { name: 'Elena Rossi' })).toHaveCount(0);
     },
     'opens-menu': async ({ page }) => {
         await mount(page, group(PEOPLE, 'max="4"'));
@@ -94,8 +105,8 @@ describeBehaviors(spec, {
         await expect(overflow(page)).toHaveAttribute('aria-controls', (await menu.getAttribute('id'))!);
         // Named from their text, with the decorative avatar hidden.
         await expect(page.getByRole('menuitem')).toHaveCount(2);
-        await expect(page.getByRole('menuitem').nth(0)).toHaveAccessibleName('Westley');
-        await expect(page.getByRole('menuitem').nth(1)).toHaveAccessibleName('Valerie');
+        await expect(page.getByRole('menuitem').nth(0)).toHaveAccessibleName('Elena Rossi');
+        await expect(page.getByRole('menuitem').nth(1)).toHaveAccessibleName('Kwame Mensah');
         // Below the button, as React's menu opens.
         expect((await menu.boundingBox())!.y).toBeGreaterThan((await overflow(page).boundingBox())!.y);
     },

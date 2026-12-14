@@ -121,7 +121,7 @@ const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web
 <div style="width: 320px">
     <ptrn-select
         label="Select an option"
-        helper-text="The select allows you to choose one option from a list of options."
+        helper-text="You can change this later."
         name="example-select"
         placeholder="Select an option"
         scroll-limit="5"

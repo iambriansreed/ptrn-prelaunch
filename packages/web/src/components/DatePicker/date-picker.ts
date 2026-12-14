@@ -40,7 +40,7 @@ export function parseUsDate(text: string | null | undefined) {
  * It is a form control built on the same Input box as `ptrn-input`: it submits the text under its `name`, mirrors the
  * native input's validity (so `required` works), goes back to its `value` attribute on reset and follows a disabled
  * `<fieldset>`. The text field is named by `aria-label` ("Enter or choose date" without one or a `label`), and `label`,
- * `helper-text` and `error-message` render the Field parts. The toggle ("Toggle calendar") opens a modal "Choose Date"
+ * `helper-text` and `error-message` render the Field parts. The toggle ("Toggle calendar") opens a modal "Choose date"
  * dialog holding a `ptrn-calendar` on the month of the value, which takes focus; choosing a day closes it unless
  * `keep-open` is set. A click outside or Escape closes it too. Disabled or read-only, there is no toggle.
  *
@@ -164,7 +164,7 @@ export class PtrnDatePicker extends InputBase {
     private _popupTemplate() {
         const selected = parseUsDate(this.value);
         return html`<div
-            aria-label="Choose Date"
+            aria-label="Choose date"
             aria-modal="true"
             data-ptrn="calendar-popup"
             popover="manual"

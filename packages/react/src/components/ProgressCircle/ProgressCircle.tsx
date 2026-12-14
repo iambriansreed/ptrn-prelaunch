@@ -27,7 +27,7 @@ export type ProgressCircleProps = {
  * @example
  *     import { ProgressCircle } from '@ptrn/react/ProgressCircle';
  *
- *     <ProgressCircle label="Example label" />;
+ *     <ProgressCircle label="Loading results" />;
  *
  * @name ProgressCircle
  * @phase Stable

@@ -6,7 +6,7 @@ import { describeBehaviors } from './spec';
 
 /** Txt has no example file in React; these are its usage and the cases its suite renders. */
 const PRESETS = {
-    Default: '<ptrn-txt>Example Txt</ptrn-txt>',
+    Default: '<ptrn-txt>Example text</ptrn-txt>',
     Paragraph: '<ptrn-txt as="p">Example content</ptrn-txt>',
     Heading: '<ptrn-txt as="h2" variant="heading-h2">Section</ptrn-txt>',
     Skeleton: '<ptrn-txt skeleton-lines="3"></ptrn-txt>',

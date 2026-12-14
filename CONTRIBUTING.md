@@ -96,12 +96,17 @@ export type CheckboxOptionProps = Pick<
 | Navbar            | 700     |
 | Footer            | 600     |
 
+### Copy
+
+- Sentence case for every label, heading, title, button and option, visible or read only by assistive technology: "Next month", "Upload files", "Get started". Capitalize the first word and names only: people, places, products and standards keep their capitals ("Figma plugin", "WCAG passed", "Web Component").
+- A component's built-in labels are part of its API. Assistive technology reads them as written and people's tests find controls by them, so changing one after a release breaks those tests and needs a changeset that says so.
+
 ## Tests
 
 - `@ptrn/react`: Jest, Testing Library (with user-event) and jest-axe. Every preset in the example file gets an axe check, and every behavior in the component's `spec.ts` gets a test (keyboard, focus, state, accessibility relationships).
 - `@ptrn/web`: Playwright against the built package, with axe. The suite registers the same spec behaviors as the React suite, which is what holds the two implementations at parity.
 - `@ptrn/mcp`: `node:test`, including an integration test that drives the server through the real Model Context Protocol client over standard input and output.
-- Docs: Playwright. Console errors on every page, axe on every component in every theme (`npm run test:a11y`), and a screenshot of every component's main example in every theme against the baselines in `docs/tests/visual/__screenshots__` (`npm run test:visual`). A visual difference is a review, not a flake: when the change is intended, run the "Update visual baselines" workflow (or `npm run test:visual:update` on Linux), look at the diff and commit the new baselines. The comparison tolerance is not a knob to turn.
+- Docs: Playwright. Console errors on every page, axe on every component in every theme (`npm run test:a11y`; `npm run accessibility:report` then turns its records into the results each page's "WCAG passed" tag opens), and a screenshot of every component's main example in every theme against the baselines in `docs/tests/visual/__screenshots__` (`npm run test:visual`). A visual difference is a review, not a flake: when the change is intended, run the "Update visual baselines" workflow (or `npm run test:visual:update` on Linux), look at the diff and commit the new baselines. The comparison tolerance is not a knob to turn.
 - Figma plugin: `node:test` runs the compiled plugin against a fake Figma file and builds its token files with `@ptrn/styles`.
 
 Accessibility checks are required status checks. Never skip, disable or quarantine a test to get a green build; fix the cause or ask for help in the pull request.

@@ -14,7 +14,7 @@ describe('Chip (RTL)', () => {
     it('renders', () => {
         render(<Chip {...presets[0].propState} />);
 
-        expect(screen.getByText('chip')).toBeInTheDocument();
+        expect(screen.getByText('Chip 1')).toBeInTheDocument();
     });
 });
 

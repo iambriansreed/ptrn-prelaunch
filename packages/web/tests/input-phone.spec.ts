@@ -10,8 +10,8 @@ const phone = (attributes = '') =>
 
 /** Mirrors `packages/react/src/components/InputPhone/InputPhoneExample.tsx` and its usage example. */
 const PRESETS = {
-    Default: phone('aria-label="input phone aria-label"'),
-    Field: `<div style="width: 320px"><ptrn-input-phone label="Example Input Phone" helper-text="The phone input allows you to enter a phone number with country code." country-code="US" name="example-name" value="(937) 555-1060"></ptrn-input-phone></div>`,
+    Default: phone('aria-label="Phone number"'),
+    Field: `<div style="width: 320px"><ptrn-input-phone label="Phone number" helper-text="Include the area code." country-code="US" name="example-name" value="(202) 555-0142"></ptrn-input-phone></div>`,
     Small: phone('size="small" value="07700 900123"'),
     Disabled: phone('disabled value="07700 900123"'),
 };
@@ -59,10 +59,8 @@ test.describe('ptrn-input-phone', () => {
 
     test('a label names the input and the helper text describes it', async ({ page }) => {
         await mount(page, PRESETS.Field);
-        await expect(input(page)).toHaveAccessibleName('Example Input Phone');
-        await expect(input(page)).toHaveAccessibleDescription(
-            'The phone input allows you to enter a phone number with country code.',
-        );
+        await expect(input(page)).toHaveAccessibleName('Phone number');
+        await expect(input(page)).toHaveAccessibleDescription('Include the area code.');
     });
 
     test('without a country it guesses from the locale, and US by default', async ({ page }) => {
@@ -82,8 +80,8 @@ test.describe('ptrn-input-phone', () => {
 
 describeBehaviors(spec, {
     'renders-input': async ({ page }) => {
-        await mount(page, phone('required value="(937) 555-1060"'));
-        await expect(input(page)).toHaveValue('(937) 555-1060');
+        await mount(page, phone('required value="(202) 555-0142"'));
+        await expect(input(page)).toHaveValue('(202) 555-0142');
         await expect(input(page)).toHaveAttribute('name', 'phone');
         await expect(input(page)).toHaveAttribute('required', '');
         await expect(input(page)).toHaveAttribute('autocomplete', 'off');
@@ -180,21 +178,21 @@ describeBehaviors(spec, {
     'formats-as-typed': async ({ page }) => {
         await mount(page, phone('country-code="US"').replace('country-code="GB" ', ''));
         let log = await recordChanges(page);
-        await input(page).pressSequentially('9375551060');
-        await expect(input(page)).toHaveValue('(937) 555-1060');
+        await input(page).pressSequentially('2025550142');
+        await expect(input(page)).toHaveValue('(202) 555-0142');
         expect((await log()).slice(0, 4)).toEqual([
-            { value: '9', countryCode: 'US' },
-            { value: '93', countryCode: 'US' },
-            { value: '(937)', countryCode: 'US' },
-            { value: '(937) 5', countryCode: 'US' },
+            { value: '2', countryCode: 'US' },
+            { value: '20', countryCode: 'US' },
+            { value: '(202)', countryCode: 'US' },
+            { value: '(202) 5', countryCode: 'US' },
         ]);
-        expect((await log()).at(-1)).toEqual({ value: '(937) 555-1060', countryCode: 'US' });
+        expect((await log()).at(-1)).toEqual({ value: '(202) 555-0142', countryCode: 'US' });
 
         await mount(page, phone('country-code="US" disable-formatting').replace('country-code="GB" ', ''));
         log = await recordChanges(page);
-        await input(page).pressSequentially('9375551060');
-        await expect(input(page)).toHaveValue('9375551060');
-        expect((await log()).at(-1)).toEqual({ value: '9375551060', countryCode: 'US' });
+        await input(page).pressSequentially('2025550142');
+        await expect(input(page)).toHaveValue('2025550142');
+        expect((await log()).at(-1)).toEqual({ value: '2025550142', countryCode: 'US' });
     },
     'digits-only': async ({ page }) => {
         await mount(page, phone());

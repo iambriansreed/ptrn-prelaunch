@@ -16,14 +16,14 @@ ptrn separates the design language (what things look like and what they mean: co
 
 ### The design language
 
-| Layer                              | Owner                                                                                                  | Source of truth                                                    | How it is held                                                                                                                                               |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Primitive tokens (`--usa-*`)       | U.S. Web Design System                                                                                 | Variables in the Design Kit, exported with the ptrn plugin         | `npm run tokens:check-uswds` and a weekly workflow compare them with the U.S. Web Design System Core release recorded in `packages/styles/tokens/uswds.json` |
-| Theme tokens (`--theme-*`)         | U.S. Web Design System, except `project-theme-dark`, which `@ptrn/styles` derives from `project-theme` | The kit's `USWDS Theme` collection; `scripts/derive-dark-theme.ts` | The automated checks rebuild the stylesheets and the token module from `packages/styles/tokens/` and fail if they differ from the committed files            |
-| Component tokens (`--component-*`) | The component spec in the Figma kit                                                                    | The same theme collection                                          | The same build check, plus `check:css-vars`, which fails a build that uses a custom property the catalog does not have                                       |
-| Prose styles (`prose.css`)         | U.S. Web Design System (`usa-prose`)                                                                   | `packages/styles/prose.css`                                        | Docs Playwright suite                                                                                                                                        |
+| Layer                              | Owner                                                                                                 | Source of truth                                                                                         | How it is held                                                                                                                                               |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Primitive tokens (`--usa-*`)       | U.S. Web Design System                                                                                | Variables in the Design Kit, exported with the ptrn plugin                                              | `npm run tokens:check-uswds` and a weekly workflow compare them with the U.S. Web Design System Core release recorded in `packages/styles/tokens/uswds.json` |
+| Theme tokens (`--theme-*`)         | U.S. Web Design System, except the color and dark themes, which `@ptrn/styles` derives from the kit's | The kit's `USWDS Theme` collection; `scripts/derive-color-themes.ts` and `scripts/derive-dark-theme.ts` | The automated checks rebuild the stylesheets and the token module from `packages/styles/tokens/` and fail if they differ from the committed files            |
+| Component tokens (`--component-*`) | The component spec in the Figma kit                                                                   | The same theme collection                                                                               | The same build check, plus `check:css-vars`, which fails a build that uses a custom property the catalog does not have                                       |
+| Prose styles (`prose.css`)         | U.S. Web Design System (`usa-prose`)                                                                  | `packages/styles/prose.css`                                                                             | Docs Playwright suite                                                                                                                                        |
 
-A token changes in Figma first, then reaches code through the plugin export and the `@ptrn/styles` build (see Design Tokens). A pull request that edits the generated stylesheets by hand fails the automated checks.
+A token changes in Figma first, then reaches code through the plugin export and the `@ptrn/styles` build (see the design tokens page on the docs site). A pull request that edits the generated stylesheets by hand fails the automated checks.
 
 ### The implementation
 
@@ -65,8 +65,8 @@ Every pull request carries the template's checklist and waits for a review from 
 - Unit tests for `@ptrn/react`, `@ptrn/mcp` and the Figma plugin.
 - A consumer smoke test that installs the packed tarballs next to React 18 and React 19, type-checks them and server-renders a component.
 - Playwright for `@ptrn/web` and for the docs site.
-- The accessibility matrix: axe on every component's main example in `default`, `project-theme` and `project-theme-dark`.
-- Visual regression against the committed baselines, in the same three themes.
+- The accessibility matrix: axe on every component's main example in every theme. The docs deploy publishes what each component passed behind the "WCAG passed" tag on its page.
+- Visual regression against the committed baselines, in `default`, `default-dark`, `project-theme` and `project-theme-dark`. The color themes have no baselines: they are `default` in other colors at the same grades.
 - Package contents: what each publishable package would ship.
 
 A failing accessibility or visual check is a review, not a flake. Fix the component or the token; never skip, quarantine or loosen a check to get a green build. Intended visual changes go through the "Update visual baselines" workflow and a reviewed diff of the new screenshots.
@@ -137,7 +137,7 @@ What exists today:
 - **React** 18 and 19. `@ptrn/react` and `@ptrn/icons` declare `^18.3.1 || ^19.0.0` as peer dependencies, and the automated checks install the packed tarballs next to each major, type-checks them and server-renders a component.
 - **Node.js** 22 and later for every published package (`engines`). Working on the repository needs the version in `.nvmrc` (24).
 - **Lit** 3 for the Web Components (`@ptrn/web` depends on `lit` `^3.3.0`).
-- **Themes** `default`, `project-theme` and `project-theme-dark`, each covered by the accessibility matrix and the visual baselines.
+- **Themes** `default` and `project-theme` from the kit and the color themes `forest`, `lagoon`, `plum`, `berry` and `clay`, each with a `-dark` version. Every theme is covered by the accessibility matrix; the kit's two and their dark versions also by the visual baselines.
 - **Security fixes** for the latest published minor of each package (`SECURITY.md`).
 
 > **Decision to make.** No browser support policy is written down (there is no `browserslist`). Decide which browsers the packages target and test against.

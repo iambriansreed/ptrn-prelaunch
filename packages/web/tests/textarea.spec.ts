@@ -15,8 +15,8 @@ const textarea = (attributes = '') => {
 
 /** Mirrors `packages/react/src/components/Textarea/TextareaExample.tsx` and its usage example. */
 const PRESETS = {
-    Default: textarea('aria-label="textarea aria-label" value=""'),
-    Field: `<div style="width: 320px"><ptrn-textarea label="Textarea" helper-text="This is an example textarea field." name="example-name"></ptrn-textarea></div>`,
+    Default: textarea('aria-label="Message" value=""'),
+    Field: `<div style="width: 320px"><ptrn-textarea label="Message" helper-text="Include as much detail as you can." name="example-name"></ptrn-textarea></div>`,
     Error: `<div style="width: 320px"><ptrn-textarea label="Notes" error-message="Add a note" name="notes" required></ptrn-textarea></div>`,
 };
 
@@ -51,8 +51,8 @@ test.describe('ptrn-textarea', () => {
 
     test('helper text describes it; an error message replaces it and marks it invalid', async ({ page }) => {
         await mount(page, PRESETS.Field);
-        await expect(page.getByRole('textbox', { name: 'Textarea' })).toHaveAccessibleDescription(
-            'This is an example textarea field.',
+        await expect(page.getByRole('textbox', { name: 'Message' })).toHaveAccessibleDescription(
+            'Include as much detail as you can.',
         );
         await mount(page, PRESETS.Error);
         await expect(page.getByRole('alert')).toHaveText('Add a note');

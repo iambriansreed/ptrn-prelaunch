@@ -4,17 +4,21 @@ import { spec } from '../../react/src/components/Popover/spec';
 import { mount } from './mount';
 import { describeBehaviors } from './spec';
 
-const popover = (attributes = '') =>
-    `<div style="padding: 200px 300px"><ptrn-popover header="Popover Header" content="This is a popover content" ${attributes}><button type="button">Toggle popover</button></ptrn-popover></div><p>Outside</p>`;
+const popover = (
+    attributes = '',
+    header = 'Saved searches',
+    content = 'Save a search to run it again later from the sidebar.',
+) =>
+    `<div style="padding: 200px 300px"><ptrn-popover header="${header}" content="${content}" ${attributes}><button type="button">Toggle popover</button></ptrn-popover></div><p>Outside</p>`;
 
 /** Mirrors the presets in `packages/react/src/components/Popover/PopoverExample.tsx`. */
 const PRESETS = {
     Default: popover(),
-    'With CallToAction': popover(
-        'header="With CallToAction" content="With CallToAction body" action-label="Call to action"',
-    ),
-    'With both CallToActions': popover(
-        'header="With both CallToActions" content="With both CallToActions body" action-label="Primary" secondary-action-label="Secondary"',
+    'With call to action': popover('action-label="Got it"'),
+    'With both calls to action': popover(
+        'action-label="Turn on" secondary-action-label="Not now"',
+        'Turn on notifications',
+        'Get an email when someone replies to your comments.',
     ),
 };
 
@@ -32,20 +36,20 @@ const recordActions = (page: Page) =>
 
 test.describe('ptrn-popover', () => {
     test('Tab and Shift+Tab stay in the panel', async ({ page }) => {
-        await mount(page, PRESETS['With both CallToActions']);
+        await mount(page, PRESETS['With both calls to action']);
         await trigger(page).click();
         const close = page.getByRole('button', { name: 'Close' });
         await expect(panel(page)).toBeFocused();
         await page.keyboard.press('Tab');
         await expect(close).toBeFocused();
         await page.keyboard.press('Tab');
-        await expect(page.getByRole('button', { name: 'Secondary' })).toBeFocused();
+        await expect(page.getByRole('button', { name: 'Not now' })).toBeFocused();
         await page.keyboard.press('Tab');
-        await expect(page.getByRole('button', { name: 'Primary' })).toBeFocused();
+        await expect(page.getByRole('button', { name: 'Turn on' })).toBeFocused();
         await page.keyboard.press('Tab');
         await expect(close).toBeFocused();
         await page.keyboard.press('Shift+Tab');
-        await expect(page.getByRole('button', { name: 'Primary' })).toBeFocused();
+        await expect(page.getByRole('button', { name: 'Turn on' })).toBeFocused();
     });
 
     test('Escape and the close button return focus to the trigger', async ({ page }) => {
@@ -109,13 +113,15 @@ describeBehaviors(spec, {
         await mount(page, PRESETS.Default);
         await expect(trigger(page)).toBeVisible();
         await expect(panel(page)).toHaveCount(0);
-        await expect(page.getByText('This is a popover content')).toBeHidden();
+        await expect(page.getByText('Save a search to run it again later from the sidebar.')).toBeHidden();
     },
     'toggle-on-click': async ({ page }) => {
         await mount(page, PRESETS.Default);
         await trigger(page).click();
-        await expect(page.getByText('Popover Header', { exact: true })).toBeVisible();
-        await expect(page.getByText('This is a popover content', { exact: true })).toBeVisible();
+        await expect(page.getByText('Saved searches', { exact: true })).toBeVisible();
+        await expect(
+            page.getByText('Save a search to run it again later from the sidebar.', { exact: true }),
+        ).toBeVisible();
         await trigger(page).click();
         await expect(panel(page)).toHaveCount(0);
     },
@@ -137,15 +143,17 @@ describeBehaviors(spec, {
         const id = await trigger(page).getAttribute('aria-describedby');
         expect(id).toBeTruthy();
         await trigger(page).click();
-        await expect(page.locator(`#${id}`)).toHaveText('Popover Header This is a popover content');
-        await expect(trigger(page)).toHaveAccessibleDescription(/Popover Header/);
+        await expect(page.locator(`#${id}`)).toHaveText(
+            'Saved searches Save a search to run it again later from the sidebar.',
+        );
+        await expect(trigger(page)).toHaveAccessibleDescription(/Saved searches/);
     },
     'calls-to-action': async ({ page }) => {
-        await mount(page, PRESETS['With both CallToActions']);
+        await mount(page, PRESETS['With both calls to action']);
         await recordActions(page);
         await trigger(page).click();
-        await page.getByRole('button', { name: 'Primary' }).click();
-        await page.getByRole('button', { name: 'Secondary' }).click();
+        await page.getByRole('button', { name: 'Turn on' }).click();
+        await page.getByRole('button', { name: 'Not now' }).click();
         expect(await page.evaluate(() => (window as unknown as { actions: string[] }).actions)).toEqual([
             'primary',
             'secondary',

@@ -18,7 +18,7 @@ export const presets: Preset<MenuButtonProps>[] = [
             icon: 'MoreVert',
             iconOnly: true,
             items: ROW_ACTIONS,
-            label: 'Actions for Jane Doe',
+            label: 'Actions for Maya Patel',
             placement: 'bottom-end',
             variant: 'tertiary',
         },

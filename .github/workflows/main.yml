@@ -46,6 +46,14 @@ jobs:
                   cache: npm
             - run: npm ci
             - run: npm run build
+            # The accessibility matrix's records from this run's CI, merged into the evidence each component page shows
+            # behind its "WCAG passed" tag.
+            - uses: actions/download-artifact@v4
+              with:
+                  pattern: accessibility-results-*
+                  path: docs/accessibility-results
+                  merge-multiple: true
+            - run: npm run accessibility:report --workspace ptrn-docs
             - run: npm run build:docs
             - uses: actions/configure-pages@v5
             - uses: actions/upload-pages-artifact@v3

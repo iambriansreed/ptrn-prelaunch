@@ -55,8 +55,8 @@ export type SkeletonProps = {
  *                 width: 210,
  *                 height: 118,
  *             }}
- *             alt={'A cool photo'}
- *             src={'https://example.com/cool-photo.jpg'}
+ *             alt={'Team photo'}
+ *             src={'https://example.com/team-photo.jpg'}
  *         />
  *     </Skeleton>;
  *

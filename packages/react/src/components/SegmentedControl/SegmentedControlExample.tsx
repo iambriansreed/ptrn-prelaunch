@@ -10,7 +10,7 @@ const PRESET_OPTIONS: SegmentedControlOption[] = [
     },
     {
         value: '2',
-        label: 'Disabled 2',
+        label: 'Option 2',
         disabled: true,
         icon: 'Circle',
     },

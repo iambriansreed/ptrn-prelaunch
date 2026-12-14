@@ -98,7 +98,7 @@ export type SnackbarProps = CommonProps<'id'> & {
  *             <>
  *                 // -- inline snackbar
  *                 <Button label="Show snackbar" onClick={() => setSnackbarOpen(true)} size="medium" title="Snackbar" />
- *                 <Snackbar text="I am an example." open={snackbarOpen} onClose={() => setSnackbarOpen(false)} />
+ *                 <Snackbar text="Your changes are saved" open={snackbarOpen} onClose={() => setSnackbarOpen(false)} />
  *                 // -- managed snackbar
  *                 <Button
  *                     label="Show managed snackbar"

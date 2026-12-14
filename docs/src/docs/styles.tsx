@@ -4,12 +4,15 @@ import { EXTERNAL_LINK_PROPS } from 'utils/externalLink';
 
 export function Stylesheets() {
     return (
-        <Page>
+        <Page flow>
             <h3>Style</h3>
             <p>
                 The styles use the U.S. Web Design System design tokens, exported from its Design Kit in Figma as custom
-                properties. There are three themes: <code>default</code>, <code>project-theme</code> and{' '}
-                <code>project-theme-dark</code>. The page uses <code>default</code> until a{' '}
+                properties. There are seven themes: <code>default</code> and <code>project-theme</code> from the kit,
+                and five color themes ptrn derives from <code>default</code> (<code>forest</code>, <code>lagoon</code>,{' '}
+                <code>plum</code>, <code>berry</code> and <code>clay</code>), each with its own palette and corner
+                shape. Every theme also has a dark version, named with <code>-dark</code> (<code>default-dark</code>,{' '}
+                <code>forest-dark</code> and so on). The page uses <code>default</code> until a{' '}
                 <code>data-uswds-theme</code> attribute picks another one, on the <code>html</code> element or on any
                 other element.
             </p>
@@ -17,7 +20,7 @@ export function Stylesheets() {
                 <Syntax code='<html data-uswds-theme="project-theme-dark">' language="html" />
             </div>
 
-            <h3 title="Style Providers">Providers</h3>
+            <h3 title="Style providers">Providers</h3>
             <p>
                 If you are using <strong>@ptrn/react</strong> React components, render the style provider once. It adds
                 the tokens, every theme and the base styles to the page. <code>UIProvider</code> sets{' '}
@@ -46,7 +49,7 @@ createRoot(document.getElementById('root')!).render(
                 language="typescript"
             />
 
-            <h3>Custom Properties Plugin</h3>
+            <h3>Custom properties plugin</h3>
             <p>
                 For ptrn interface work we use the{' '}
                 <a

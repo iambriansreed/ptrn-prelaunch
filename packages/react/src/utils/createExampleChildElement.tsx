@@ -58,14 +58,14 @@ export function createExampleChildElement({ exampleState, name, setState, action
     if (componentName === 'Button')
         return {
             element: (
-                <Button icon={<SvgContentCopy />} label="LI Button" onClick={() => action('ListItem button clicked')} />
+                <Button icon={<SvgContentCopy />} label="Copy" onClick={() => action('ListItem button clicked')} />
             ),
             componentName,
         };
 
     if (componentName === 'Img') return { element: <Img alt="placeholder" src="/placeholder.svg" /> };
 
-    if (componentName === 'Avatar') return { element: <Avatar hideTooltip={false} name="List Item" /> };
+    if (componentName === 'Avatar') return { element: <Avatar hideTooltip={false} name="Maya Patel" /> };
 
     if (componentName === 'Tag') {
         return { element: <Tag label="Tag" /> };

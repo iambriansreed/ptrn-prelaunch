@@ -41,7 +41,7 @@ npm run test       # test every workspace that defines a test script
 
 ## Theme
 
-The styles use the U.S. Web Design System design tokens, exported from its Design Kit in Figma. There are three themes: `default`, `project-theme` and `project-theme-dark`. Load the tokens, then one theme:
+The styles use the U.S. Web Design System design tokens, exported from its Design Kit in Figma. There are seven themes: `default` and `project-theme` from the kit, and five color themes ptrn derives from `default` (`forest`, `lagoon`, `plum`, `berry` and `clay`), each with its own palette and corner shape. Every theme also has a dark version, named with `-dark` (`default-dark`, `forest-dark` and so on). Load the tokens, then one theme:
 
 ```css
 @import '@ptrn/styles/tokens.css';

@@ -45,8 +45,8 @@ export type CheckboxGroupProps = Omit<FieldControlProps<string[]>, 'readOnly'> &
  *
  *         return (
  *             <CheckboxGroup
- *                 aria-label="Example Checkbox Group"
- *                 name="example-checkbox-group"
+ *                 aria-label="Options"
+ *                 name="options"
  *                 options={[
  *                     { label: 'Option 1', value: 'option1' },
  *                     { label: 'Option 2', value: 'option2' },

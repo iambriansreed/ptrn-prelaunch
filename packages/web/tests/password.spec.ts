@@ -15,8 +15,8 @@ const password = (attributes = '') => {
 
 /** Mirrors `packages/react/src/components/Password/PasswordExample.tsx` and its usage example. */
 const PRESETS = {
-    Default: password('aria-label="password aria-label" value=""'),
-    Field: `<div style="width: 320px"><ptrn-password label="Password" helper-text="The password field allows you to enter a secure password." name="password"></ptrn-password></div>`,
+    Default: password('aria-label="Password" value=""'),
+    Field: `<div style="width: 320px"><ptrn-password label="Password" helper-text="Use at least 12 characters." name="password"></ptrn-password></div>`,
     Error: `<div style="width: 320px"><ptrn-password label="Password" error-message="Enter your password" name="password" required></ptrn-password></div>`,
 };
 
@@ -49,9 +49,7 @@ test.describe('ptrn-password', () => {
 
     test('the label, helper text and error message reach the input', async ({ page }) => {
         await mount(page, PRESETS.Field);
-        await expect(field(page)).toHaveAccessibleDescription(
-            'The password field allows you to enter a secure password.',
-        );
+        await expect(field(page)).toHaveAccessibleDescription('Use at least 12 characters.');
         await mount(page, PRESETS.Error);
         await expect(field(page)).toHaveAccessibleName('Password (Required)');
         await expect(field(page)).toHaveAttribute('aria-invalid', 'true');

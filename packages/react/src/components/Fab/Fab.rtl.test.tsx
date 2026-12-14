@@ -13,9 +13,9 @@ const tooltip = () => document.querySelector('[role="tooltip"]') as HTMLElement 
 
 describe('Fab (RTL)', () => {
     it('renders', () => {
-        render(<Fab label="Example label" placement="bottom-right" variant="neutral" />);
+        render(<Fab label="Quick action" placement="bottom-right" variant="neutral" />);
 
-        expect(screen.getByLabelText('Example label')).toBeInTheDocument();
+        expect(screen.getByLabelText('Quick action')).toBeInTheDocument();
     });
 });
 

@@ -7,7 +7,7 @@ import { hasNoBasicA11yIssues } from '-/rtl/hasNoBasicA11yIssues';
 import { describeBehaviors } from '-/rtl/spec';
 import { render, screen, waitFor, within } from '-/rtl/util';
 
-const ITEMS = [{ label: 'Apple Pie' }, { label: 'Apple Tart' }, { label: 'Banana Split' }, { label: 'Cherry Tart' }];
+const ITEMS = [{ label: 'Apple pie' }, { label: 'Apple tart' }, { label: 'Banana split' }, { label: 'Cherry tart' }];
 
 /** A SearchBar that keeps what is typed, as an app would. */
 function Stateful({ onChange, ...props }: Partial<SearchBarProps>) {
@@ -59,28 +59,28 @@ describeBehaviors(spec, {
         await waitFor(() => expect(isOpen()).toBe(true));
         const listbox = screen.getByRole('listbox', { name: 'Search results', hidden: true });
         expect(field()).toHaveAttribute('aria-controls', listbox.id);
-        expect(visibleOptions().map((option) => option.textContent)).toEqual(['Apple Tart', 'Cherry Tart']);
-        expect(active()).toHaveTextContent('Apple Tart');
+        expect(visibleOptions().map((option) => option.textContent)).toEqual(['Apple tart', 'Cherry tart']);
+        expect(active()).toHaveTextContent('Apple tart');
     },
     'text-editing': async () => {
         const user = userEvent.setup();
         render(<Stateful />);
 
-        await user.type(field(), 'Apple Pie');
-        expect(field()).toHaveValue('Apple Pie');
-        await user.keyboard('{ArrowLeft}{ArrowLeft}{ArrowLeft}X');
-        expect(field()).toHaveValue('Apple XPie');
+        await user.type(field(), 'Cherry tart');
+        expect(field()).toHaveValue('Cherry tart');
+        await user.keyboard('{ArrowLeft}{ArrowLeft}{ArrowLeft}{ArrowLeft}s');
+        expect(field()).toHaveValue('Cherry start');
     },
     'arrow-keys': async () => {
         const user = userEvent.setup();
         render(<Stateful />);
 
         await user.type(field(), 'a');
-        await waitFor(() => expect(active()).toHaveTextContent('Apple Pie'));
+        await waitFor(() => expect(active()).toHaveTextContent('Apple pie'));
         await user.keyboard('{ArrowDown}');
-        expect(active()).toHaveTextContent('Apple Tart');
+        expect(active()).toHaveTextContent('Apple tart');
         await user.keyboard('{ArrowUp}');
-        expect(active()).toHaveTextContent('Apple Pie');
+        expect(active()).toHaveTextContent('Apple pie');
     },
     choose: async () => {
         const user = userEvent.setup();
@@ -88,18 +88,18 @@ describeBehaviors(spec, {
         render(<Stateful onChange={onChange} />);
 
         await user.type(field(), 'cher');
-        await waitFor(() => expect(active()).toHaveTextContent('Cherry Tart'));
+        await waitFor(() => expect(active()).toHaveTextContent('Cherry tart'));
         await user.keyboard('{Enter}');
-        expect(onChange).toHaveBeenLastCalledWith('Cherry Tart', expect.objectContaining({ label: 'Cherry Tart' }));
-        expect(field()).toHaveValue('Cherry Tart');
+        expect(onChange).toHaveBeenLastCalledWith('Cherry tart', expect.objectContaining({ label: 'Cherry tart' }));
+        expect(field()).toHaveValue('Cherry tart');
         expect(isOpen()).toBe(false);
 
         await user.type(field(), 'x');
         await user.clear(field());
         await user.type(field(), 'ban');
         await waitFor(() => expect(isOpen()).toBe(true));
-        await user.click(screen.getByRole('option', { name: 'Banana Split', hidden: true }));
-        expect(onChange).toHaveBeenLastCalledWith('Banana Split', expect.objectContaining({ label: 'Banana Split' }));
+        await user.click(screen.getByRole('option', { name: 'Banana split', hidden: true }));
+        expect(onChange).toHaveBeenLastCalledWith('Banana split', expect.objectContaining({ label: 'Banana split' }));
         expect(isOpen()).toBe(false);
     },
     'escape-closes': async () => {

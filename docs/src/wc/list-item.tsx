@@ -96,13 +96,13 @@ function listItemToHtml(props: Record<string, unknown>) {
 const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
 <div style="width: 300px">
-    <ptrn-list-item label="File 13" sub-text="Last modified: Jan 21, 2024" clickable></ptrn-list-item>
-    <ptrn-list-item label="Death Star Plans" sub-text="Last modified: May 25, 1977" href="#plans"></ptrn-list-item>
+    <ptrn-list-item label="Project files" sub-text="Last modified: Jan 21, 2026" clickable></ptrn-list-item>
+    <ptrn-list-item label="project-report.pdf" sub-text="Last modified: Jan 14, 2026" href="#project-report"></ptrn-list-item>
 </div>
 
 <script>
     document.querySelector('ptrn-list-item[clickable]').addEventListener('click', () => {
-        console.log('Opening File 13');
+        console.log('Opening Project files');
     });
 </script>`;
 

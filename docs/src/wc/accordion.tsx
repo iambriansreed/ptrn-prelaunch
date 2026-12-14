@@ -1,4 +1,3 @@
-/* eslint-disable @cspell/spellchecker */
 import '@ptrn/web/Accordion';
 import { AccordionProps } from '@ptrn/react/Accordion';
 import { ComponentType, ReactElement, ReactNode } from 'react';
@@ -73,11 +72,11 @@ const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web
 
 <div style="width: 400px">
     <ptrn-accordion>
-        <ptrn-accordion-item heading="Lawrence Welk" subtitle="The Champagne Music Maker">
-            Lawrence Welk was an American accordionist, bandleader, and television impresario, who hosted The Lawrence Welk Show from 1951 to 1982.
+        <ptrn-accordion-item heading="How do I reset my password?" subtitle="Account">
+            Select Forgot password on the sign-in page. We will email you a link to choose a new password.
         </ptrn-accordion-item>
-        <ptrn-accordion-item heading="Myron Floren" subtitle="The Happy Norwegian">
-            Myron Floren was an American accordionist best known as the featured accordionist on The Lawrence Welk Show.
+        <ptrn-accordion-item heading="Can I change my plan later?" subtitle="Billing">
+            Yes. Go to Settings, then Billing, and choose a new plan. The change starts on your next billing date.
         </ptrn-accordion-item>
     </ptrn-accordion>
 </div>`;

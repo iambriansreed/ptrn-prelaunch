@@ -53,11 +53,11 @@ export type InputNumberProps = CommonProps<'size'> &
  *             <div style={{ width: 320 }}>
  *                 <Field
  *                     controlId="example-input-number"
- *                     helperText="The input number allows you to increment or decrement a value."
- *                     label="Example Input Number"
+ *                     helperText="Count everyone who needs access."
+ *                     label="Team size"
  *                 >
  *                     <InputNumber
- *                         aria-label="Example aria-label"
+ *                         aria-label="Team size"
  *                         id="example-input-number"
  *                         name="example-name"
  *                         onChange={(nextValue) => setValue(nextValue)}

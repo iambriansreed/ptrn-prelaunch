@@ -32,7 +32,7 @@ const dialogAttributes = ({ open, placement, showScrim = true, widthFull, disabl
 });
 
 /**
- * The React example (an "Open Dialog" button and a dialog with a heading, a close button and a line of text) rendered
+ * The React example (an "Open dialog" button and a dialog with a heading, a close button and a line of text) rendered
  * with the elements. The buttons and `ptrn-close` drive the demo's `open`, as `onClose` does in React.
  */
 function DialogWc(props: DemoProps) {
@@ -46,7 +46,7 @@ function DialogWc(props: DemoProps) {
         const onClick = (event: Event) => {
             const button = (event.target as Element).closest?.('ptrn-button');
             if (button?.hasAttribute('data-open')) updateComponentContext({ open: true });
-            if (button?.hasAttribute('data-close')) close();
+            if (button?.hasAttribute('data-dialog-close')) close();
         };
         const onClose = (event: Event) => {
             event.preventDefault();
@@ -62,7 +62,7 @@ function DialogWc(props: DemoProps) {
 
     return (
         <div ref={ref} style={{ display: 'contents' }}>
-            <PtrnButton data-open label="Open Dialog" />
+            <PtrnButton data-open label="Open dialog" />
             <PtrnDialog
                 disable-focus-trap={flag(attributes['disable-focus-trap'])}
                 hide-scrim={flag(attributes['hide-scrim'])}
@@ -84,13 +84,13 @@ function DialogWc(props: DemoProps) {
                         <h4 id={TITLE_ID}>Dialog</h4>
                         <PtrnButton
                             dangerouslySetInnerHTML={{ __html: CLOSE_ICON }}
-                            data-close
+                            data-dialog-close
                             icon-only
                             label="Close dialog"
                             variant="tertiary"
                         />
                     </div>
-                    <p>Hello, I am a ({props.placement}) dialog!</p>
+                    <p>This dialog uses the {props.placement} placement.</p>
                 </div>
             </PtrnDialog>
         </div>
@@ -100,24 +100,24 @@ function DialogWc(props: DemoProps) {
 /** The markup a Web Component user writes for the current demo state; the buttons open and close it. */
 function dialogToHtml(props: Record<string, unknown>) {
     const demo = props as DemoProps;
-    return `<ptrn-button label="Open Dialog" onclick="document.getElementById('example-dialog').open = true"></ptrn-button>
+    return `<ptrn-button label="Open dialog" onclick="document.getElementById('example-dialog').open = true"></ptrn-button>
 <ptrn-dialog id="example-dialog"${attrs(dialogAttributes(demo))}>
     <div style="padding: var(--usa-spacing-2)">
         <div style="${HEADER_STYLE}">
             <h4 id="${TITLE_ID}">Dialog</h4>
-            <ptrn-button icon-only label="Close dialog" variant="tertiary" onclick="this.closest('ptrn-dialog').open = false">${CLOSE_ICON}</ptrn-button>
+            <ptrn-button data-dialog-close icon-only label="Close dialog" variant="tertiary" onclick="this.closest('ptrn-dialog').open = false">${CLOSE_ICON}</ptrn-button>
         </div>
-        <p>Hello, I am a (${demo.placement ?? 'center'}) dialog!</p>
+        <p>This dialog uses the ${demo.placement ?? 'center'} placement.</p>
     </div>
 </ptrn-dialog>`;
 }
 
 const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
-<ptrn-button label="Open Dialog" onclick="document.getElementById('usage-dialog').open = true"></ptrn-button>
+<ptrn-button label="Open dialog" onclick="document.getElementById('usage-dialog').open = true"></ptrn-button>
 <ptrn-dialog id="usage-dialog" labelledby="usage-dialog-title">
     <div style="padding: var(--usa-spacing-2)">
-        <h1 id="usage-dialog-title">Dialog Title</h1>
+        <h1 id="usage-dialog-title">Dialog title</h1>
         <p>This is the content of the dialog.</p>
         <ptrn-button label="Cancel" variant="secondary" onclick="this.closest('ptrn-dialog').open = false"></ptrn-button>
     </div>

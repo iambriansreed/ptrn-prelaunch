@@ -10,8 +10,8 @@ const otp = (attributes = '') => `<ptrn-otp-input name="code" ${attributes}></pt
 /** Mirrors the presets in `packages/react/src/components/OTPInput/OTPInputExample.tsx`, and the field case. */
 const PRESETS = {
     Default: otp('length="6"'),
-    '4 Characters': otp('length="4"'),
-    '6 Characters': otp('length="6" value="1234"'),
+    '4 characters': otp('length="4"'),
+    '6 characters': otp('length="6" value="1234"'),
     Secure: otp('length="4" value="12" secure'),
     Field: `<div style="width: 320px">${otp('label="Verification code" helper-text="The six digits we sent you." required')}</div>`,
     Error: `<div style="width: 320px">${otp('label="Verification code" error-message="That code is wrong."')}</div>`,

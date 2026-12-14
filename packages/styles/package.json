@@ -28,7 +28,8 @@
         "node": ">=22"
     },
     "scripts": {
-        "build": "tsx build.ts --derive-dark",
+        "build": "tsx build.ts --derive-themes",
+        "tokens:derive-colors": "tsx scripts/derive-color-themes.ts",
         "tokens:derive-dark": "tsx scripts/derive-dark-theme.ts",
         "tokens:import": "tsx scripts/css-to-dtcg.ts",
         "lint": "tsc --noEmit -p tsconfig.json",

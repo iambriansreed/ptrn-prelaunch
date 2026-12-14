@@ -12,6 +12,9 @@ export type CarouselProps = {
     /**
      * A label for the carousel for screen readers.
      *
+     * @example
+     *     Featured stories
+     *
      * @required
      */
     label: string;
@@ -51,7 +54,7 @@ export type CarouselProps = {
  * @example
  *     import { Carousel } from '@ptrn/react/Carousel';
  *
- *     <Carousel label="Example Carousel" itemWidth="50%">
+ *     <Carousel label="Featured stories" itemWidth="50%">
  *         <ExamplePlaceholder>Slide 1</ExamplePlaceholder>
  *         <ExamplePlaceholder>Slide 2</ExamplePlaceholder>
  *         <ExamplePlaceholder>Slide 3</ExamplePlaceholder>
@@ -144,7 +147,7 @@ export function Carousel({
             </div>
             <div data-controls>
                 <Button
-                    aria-label="Previous Slide"
+                    aria-label="Previous slide"
                     disabled={currentIndex === 0}
                     icon={<SvgChevronLeft aria-hidden />}
                     iconOnly
@@ -154,7 +157,7 @@ export function Carousel({
                 />
                 <PageControl currentPage={currentIndex + 1} numPages={total} />
                 <Button
-                    aria-label="Next Slide"
+                    aria-label="Next slide"
                     disabled={currentIndex === total - 1}
                     icon={<SvgChevronRight aria-hidden />}
                     iconOnly

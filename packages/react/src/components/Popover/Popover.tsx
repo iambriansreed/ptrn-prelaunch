@@ -61,11 +61,11 @@ export type PopoverProps = CommonProps<'disabled'> &
  *
  *     <Popover
  *         placement="bottom"
- *         content="This is a popover content"
- *         header="Popover Header"
+ *         content="Save a search to run it again later from the sidebar."
+ *         header="Saved searches"
  *         callToAction={{
- *             label: 'Action',
- *             onClick: () => action('Action clicked'),
+ *             label: 'Got it',
+ *             onClick: () => action('Got it clicked'),
  *         }}
  *     >
  *         {(triggerProps) => <Button {...triggerProps} label="Toggle popover" />}

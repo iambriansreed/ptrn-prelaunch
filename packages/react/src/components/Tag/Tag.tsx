@@ -36,7 +36,7 @@ export type TagProps = {
  * @example
  *     import { Tag } from '@ptrn/react/Tag';
  *
- *     <Tag label="Example Tag" variant="flat" color="primary" />;
+ *     <Tag label="Draft" variant="flat" color="primary" />;
  *
  * @name Tag
  * @phase Stable

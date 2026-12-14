@@ -41,7 +41,7 @@ export type EmptyStateProps = {
  * @example
  *     import { EmptyState } from '@ptrn/react/EmptyState';
  *
- *     <EmptyState body="Example body" header="Example header">
+ *     <EmptyState body="Try changing your search." header="No results found">
  *         <ExamplePlaceholder height="200px" width="200px" label="Illustration slot or icon slot" />
  *     </EmptyState>;
  *

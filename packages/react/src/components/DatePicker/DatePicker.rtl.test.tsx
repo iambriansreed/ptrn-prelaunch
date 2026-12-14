@@ -7,15 +7,15 @@ import { describeBehaviors } from '-/rtl/spec';
 import { fireEvent, render, screen, waitFor } from '-/rtl/util';
 
 const Subject = (props: Partial<DatePickerProps>) => (
-    <DatePicker id="date" name="date" onChange={() => {}} value="06/03/1985" {...props} />
+    <DatePicker id="date" name="date" onChange={() => {}} value="01/21/2026" {...props} />
 );
 
 const input = () => screen.getByRole('textbox', { name: 'Enter or choose date' });
 const toggle = () => screen.getByRole('button', { name: 'Toggle calendar' });
-const calendar = () => screen.queryByRole('dialog', { name: 'Choose Date' });
+const calendar = () => screen.queryByRole('dialog', { name: 'Choose date' });
 // The popup is positioned a tick after it mounts: role queries skip it and it refuses pointer events until then.
 const openCalendar = async () => {
-    const dialog = await screen.findByRole('dialog', { name: 'Choose Date' });
+    const dialog = await screen.findByRole('dialog', { name: 'Choose date' });
     await waitFor(() => expect(dialog).toHaveStyle({ pointerEvents: 'auto' }));
     return dialog;
 };
@@ -24,9 +24,9 @@ const day = (label: string) => screen.findByLabelText(label);
 
 describe('DatePicker (RTL)', () => {
     it('renders', () => {
-        render(<Subject placeholder="Select Date" />);
+        render(<Subject placeholder="Select date" />);
 
-        expect(screen.getByPlaceholderText('Select Date')).toBeInTheDocument();
+        expect(screen.getByPlaceholderText('Select date')).toBeInTheDocument();
     });
 });
 
@@ -34,7 +34,7 @@ describeBehaviors(spec, {
     'renders-input': () => {
         render(<Subject />);
 
-        expect(input()).toHaveValue('06/03/1985');
+        expect(input()).toHaveValue('01/21/2026');
         expect(input()).toHaveAttribute('placeholder', 'mm/dd/yyyy');
     },
     typing: async () => {
@@ -64,8 +64,8 @@ describeBehaviors(spec, {
 
         await user.click(toggle());
         await openCalendar();
-        await user.click(await day('15 June 1985'));
-        expect(onChange).toHaveBeenCalledWith('06/15/1985');
+        await user.click(await day('15 January 2026'));
+        expect(onChange).toHaveBeenCalledWith('01/15/2026');
         await waitFor(() => expect(calendar()).not.toBeInTheDocument());
     },
     'stays-open': async () => {
@@ -75,8 +75,8 @@ describeBehaviors(spec, {
 
         await user.click(toggle());
         await openCalendar();
-        await user.click(await day('15 June 1985'));
-        expect(onChange).toHaveBeenCalledWith('06/15/1985');
+        await user.click(await day('15 January 2026'));
+        expect(onChange).toHaveBeenCalledWith('01/15/2026');
         expect(calendar()).toBeInTheDocument();
     },
     'calendar-shows-value': async () => {
@@ -85,8 +85,8 @@ describeBehaviors(spec, {
         const { unmount } = render(<Subject />);
 
         await user.click(toggle());
-        expect(await openCalendar()).toHaveTextContent('June 1985');
-        expect(selected()).toEqual([await day('3 June 1985')]);
+        expect(await openCalendar()).toHaveTextContent('January 2026');
+        expect(selected()).toEqual([await day('21 January 2026')]);
         unmount();
 
         // Today is only where the calendar opens: with nothing typed, nothing is chosen.

@@ -3,14 +3,14 @@ import { ComponentExampleFn, Preset } from '-/utils/demo';
 
 export const presets: Preset<RatingProps>[] = [
     {
-        label: 'Read Only, No Value',
+        label: 'Read only, no value',
         propState: {
             onChange: undefined,
             value: undefined,
         },
     },
     {
-        label: 'Read Only',
+        label: 'Read only',
         propState: {
             onChange: undefined,
             value: 4.5,

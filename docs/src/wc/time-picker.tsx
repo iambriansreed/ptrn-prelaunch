@@ -59,7 +59,7 @@ const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web
         name="time"
         aria-describedby="destination-time-help"
     ></ptrn-time-picker>
-    <p id="destination-time-help">The time picker allows you to select a time.</p>
+    <p id="destination-time-help">Times are in your local time zone.</p>
 </form>`;
 
 export const timePickerWc: WebComponentDemo = {

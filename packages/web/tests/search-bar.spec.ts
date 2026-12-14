@@ -4,7 +4,7 @@ import { spec } from '../../react/src/components/SearchBar/spec';
 import { mount } from './mount';
 import { describeBehaviors } from './spec';
 
-const ITEMS = ['Apple Pie', 'Apple Tart', 'Banana Split', 'Cherry Tart'];
+const ITEMS = ['Apple pie', 'Apple tart', 'Banana split', 'Cherry tart'];
 
 /** A search bar named "Desserts" with the four items, plus `attributes`. */
 const searchBar = (attributes = '', items = ITEMS) =>
@@ -13,21 +13,21 @@ const searchBar = (attributes = '', items = ITEMS) =>
         .join('')}</ptrn-search-bar></div>`;
 
 const DESSERTS = [
-    'Apple Pie',
-    'Banana Split',
-    'Cherry Tart',
-    'Dragonfruit Sorbet',
-    'Elderberry Jam',
-    'Fig Newton',
-    'Grape Soda',
-    'Honeydew Smoothie',
-    'Ice Cream Sandwich',
-    'Jackfruit Pudding',
+    'Apple pie',
+    'Banana split',
+    'Cherry tart',
+    'Dragonfruit sorbet',
+    'Elderberry jam',
+    'Fig crumble',
+    'Grape soda',
+    'Honeydew smoothie',
+    'Ice cream sandwich',
+    'Jackfruit pudding',
 ];
 
 /** Mirrors `packages/react/src/components/SearchBar/SearchBarExample.tsx` (its default items) and the field case. */
 const PRESETS = {
-    Default: searchBar('aria-label="search bar aria-label"', DESSERTS),
+    Default: searchBar('aria-label="Search desserts"', DESSERTS),
     Field: `<div style="width: 320px"><ptrn-search-bar label="Dessert" helper-text="Search the menu" name="dessert">${DESSERTS.map(
         (label) => `<ptrn-search-bar-item label="${label}"></ptrn-search-bar-item>`,
     ).join('')}</ptrn-search-bar></div>`,
@@ -92,7 +92,7 @@ test.describe('ptrn-search-bar', () => {
         await page.keyboard.press('ArrowDown');
         await expect(field(page)).toHaveAttribute('aria-expanded', 'true');
         await expect(options(page)).toHaveCount(4);
-        expect(await active(page)).toBe('Apple Pie');
+        expect(await active(page)).toBe('Apple pie');
     });
 
     test('scroll-limit caps the list height', async ({ page }) => {
@@ -120,49 +120,50 @@ describeBehaviors(spec, {
         await expect(field(page)).toHaveAttribute('aria-expanded', 'true');
         await expect(listbox(page)).toBeVisible();
         await expect(field(page)).toHaveAttribute('aria-controls', (await listbox(page).getAttribute('id'))!);
-        await expect(options(page)).toHaveText(['Apple Tart', 'Cherry Tart']);
-        expect(await active(page)).toBe('Apple Tart');
+        await expect(options(page)).toHaveText(['Apple tart', 'Cherry tart']);
+        expect(await active(page)).toBe('Apple tart');
     },
     'text-editing': async ({ page }) => {
         await mount(page, searchBar());
-        await field(page).pressSequentially('Apple Pie');
+        await field(page).pressSequentially('Cherry tart');
         await page.keyboard.press('ArrowLeft');
         await page.keyboard.press('ArrowLeft');
         await page.keyboard.press('ArrowLeft');
-        await page.keyboard.type('X');
-        await expect(field(page)).toHaveValue('Apple XPie');
+        await page.keyboard.press('ArrowLeft');
+        await page.keyboard.type('s');
+        await expect(field(page)).toHaveValue('Cherry start');
         await page.keyboard.press('Space');
-        await expect(field(page)).toHaveValue('Apple X Pie');
+        await expect(field(page)).toHaveValue('Cherry s tart');
     },
     'arrow-keys': async ({ page }) => {
         await mount(page, searchBar());
         await field(page).pressSequentially('a');
-        expect(await active(page)).toBe('Apple Pie');
+        expect(await active(page)).toBe('Apple pie');
         await page.keyboard.press('ArrowDown');
-        expect(await active(page)).toBe('Apple Tart');
+        expect(await active(page)).toBe('Apple tart');
         await page.keyboard.press('ArrowUp');
-        expect(await active(page)).toBe('Apple Pie');
+        expect(await active(page)).toBe('Apple pie');
         await page.keyboard.press('ArrowUp');
-        expect(await active(page)).toBe('Cherry Tart');
+        expect(await active(page)).toBe('Cherry tart');
     },
     choose: async ({ page }) => {
         await mount(page, searchBar());
         const log = await recordChanges(page);
         await field(page).pressSequentially('cher');
-        expect(await active(page)).toBe('Cherry Tart');
+        expect(await active(page)).toBe('Cherry tart');
         await page.keyboard.press('Enter');
-        await expect(field(page)).toHaveValue('Cherry Tart');
+        await expect(field(page)).toHaveValue('Cherry tart');
         await expect(field(page)).toHaveAttribute('aria-expanded', 'false');
-        expect((await log()).at(-1)).toEqual({ value: 'Cherry Tart', item: { label: 'Cherry Tart' } });
+        expect((await log()).at(-1)).toEqual({ value: 'Cherry tart', item: { label: 'Cherry tart' } });
 
         await field(page).fill('');
         await field(page).pressSequentially('ban');
         await expect(field(page)).toHaveAttribute('aria-expanded', 'true');
-        await page.getByRole('option', { name: 'Banana Split' }).click();
-        await expect(field(page)).toHaveValue('Banana Split');
+        await page.getByRole('option', { name: 'Banana split' }).click();
+        await expect(field(page)).toHaveValue('Banana split');
         await expect(field(page)).toBeFocused();
         await expect(field(page)).toHaveAttribute('aria-expanded', 'false');
-        expect((await log()).at(-1)).toEqual({ value: 'Banana Split', item: { label: 'Banana Split' } });
+        expect((await log()).at(-1)).toEqual({ value: 'Banana split', item: { label: 'Banana split' } });
     },
     'escape-closes': async ({ page }) => {
         await mount(page, searchBar());

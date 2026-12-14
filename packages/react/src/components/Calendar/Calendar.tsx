@@ -106,7 +106,7 @@ export function Calendar({ id, value: valueProp, onChange, focusTrap = false }: 
                     icon={<SvgKeyboardDoubleArrowLeft />}
                     iconOnly={true}
                     innerRef={(node) => (firstButtonRef.current = node)}
-                    label="Previous Year"
+                    label="Previous year"
                     onClick={() => setActiveDate(addYears(activeDate, -1))}
                     onKeyDown={(event: React.KeyboardEvent) => {
                         if (focusTrap && getEventCode(event) === 'Shift+Tab') {
@@ -121,7 +121,7 @@ export function Calendar({ id, value: valueProp, onChange, focusTrap = false }: 
                 <Button
                     icon={<SvgChevronLeft />}
                     iconOnly={true}
-                    label="Previous Month"
+                    label="Previous month"
                     onClick={() => setActiveDate(addMonths(activeDate, -1))}
                     size="large"
                     variant="tertiary"
@@ -132,7 +132,7 @@ export function Calendar({ id, value: valueProp, onChange, focusTrap = false }: 
                 <Button
                     icon={<SvgChevronRight />}
                     iconOnly={true}
-                    label="Next Month"
+                    label="Next month"
                     onClick={() => setActiveDate(addMonths(activeDate, 1))}
                     size="large"
                     variant="tertiary"
@@ -141,7 +141,7 @@ export function Calendar({ id, value: valueProp, onChange, focusTrap = false }: 
                     icon={<SvgKeyboardDoubleArrowRight />}
                     iconOnly={true}
                     innerRef={(node) => (lastButtonRef.current = node)}
-                    label="Next Year"
+                    label="Next year"
                     onClick={() => setActiveDate(addYears(activeDate, 1))}
                     size="large"
                     variant="tertiary"

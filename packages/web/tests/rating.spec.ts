@@ -6,8 +6,8 @@ import { describeBehaviors } from './spec';
 
 /** Mirrors the presets in `packages/react/src/components/Rating/RatingExample.tsx`. */
 const PRESETS = {
-    'Read Only, No Value': '<ptrn-rating></ptrn-rating>',
-    'Read Only': '<ptrn-rating value="4.5"></ptrn-rating>',
+    'Read only, no value': '<ptrn-rating></ptrn-rating>',
+    'Read only': '<ptrn-rating value="4.5"></ptrn-rating>',
     Interactive: '<ptrn-rating interactive></ptrn-rating>',
     'Interactive with a value': '<ptrn-rating interactive value="3" size="large"></ptrn-rating>',
 };
@@ -61,16 +61,16 @@ test.describe('ptrn-rating', () => {
 
 describeBehaviors(spec, {
     'read-only-image': async ({ page }) => {
-        await mount(page, PRESETS['Read Only']);
+        await mount(page, PRESETS['Read only']);
         const image = page.getByRole('img', { name: '4.5 out of 5 stars' });
         await expect(image).toHaveAttribute('data-ptrn', 'rating');
         await expect(page.getByRole('radio')).toHaveCount(0);
 
-        await mount(page, PRESETS['Read Only, No Value']);
+        await mount(page, PRESETS['Read only, no value']);
         await expect(page.getByRole('img', { name: 'Rating' })).toBeVisible();
     },
     fills: async ({ page }) => {
-        await mount(page, PRESETS['Read Only']);
+        await mount(page, PRESETS['Read only']);
         expect(await attributeOf(page, 'data-fill')).toEqual(['full', 'full', 'full', 'full', 'half']);
         const half = (await stars(page).nth(4).locator('[data-fill-half]').boundingBox())!;
         const star = (await stars(page).nth(4).boundingBox())!;

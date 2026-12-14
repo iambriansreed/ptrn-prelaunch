@@ -287,7 +287,8 @@ export function renderDesignMd({ catalog, guide, tools, elements, site, reposito
             '',
             'Without React, load `@ptrn/styles/reset.css`, `@ptrn/styles/tokens.css` and one theme from ' +
                 '`@ptrn/styles/themes/`. The theme is `default` until a `data-uswds-theme` attribute ' +
-                '(`project-theme`, `project-theme-dark`) on `<html>` or any element picks another.',
+                '(`project-theme`, `forest`, `lagoon`, `plum`, `berry`, `clay`, or any of them with `-dark`) on `<html>` or any ' +
+                'element picks another.',
         ].join('\n'),
         [
             '## Set up Web Components',

@@ -21,7 +21,7 @@ export type ImgProps = {
  * @example
  *     import { Img } from '@ptrn/react/Img';
  *
- *     <Img alt="Example alt" src="Example src" />;
+ *     <Img alt="Maya Patel" src="/avatar-01.png" />;
  *
  * @name Img
  * @phase Backlog

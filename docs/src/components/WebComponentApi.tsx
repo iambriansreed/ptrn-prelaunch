@@ -54,14 +54,14 @@ export function WebComponentApi({ tag }: { tag: string }) {
     if (own.length === 0) return null;
 
     return (
-        <section data-wc-api>
+        <section data-flow data-wc-api>
             <h3 id="elements">Elements</h3>
             <p>
                 From the package&apos;s Custom Elements Manifest, <code>@ptrn/web/custom-elements.json</code>. Code
                 editors and the Model Context Protocol server read the same file.
             </p>
             {own.map((element) => (
-                <section data-wc-element key={element.tagName}>
+                <section data-flow data-wc-element key={element.tagName}>
                     <h4 id={element.tagName}>
                         <code>{`<${element.tagName}>`}</code>
                     </h4>

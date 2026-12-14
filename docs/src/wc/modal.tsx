@@ -26,7 +26,7 @@ const nodeToHtml = (node: ReactNode) =>
           : renderToStaticMarkup(node as ReactElement);
 
 /**
- * The React example (an "Open Modal" button and the modal) rendered with the elements. The button and `ptrn-close`
+ * The React example (an "Open modal" button and the modal) rendered with the elements. The button and `ptrn-close`
  * drive the demo's `open`, as `onClose` does in React, and `ptrn-action` calls the call to action's `onClick`.
  */
 function ModalWc({
@@ -66,7 +66,7 @@ function ModalWc({
 
     return (
         <div ref={ref} style={{ display: 'contents' }}>
-            <PtrnButton data-open label="Open Modal" />
+            <PtrnButton data-open label="Open modal" />
             <PtrnModal
                 action-destructive={flag(callToAction?.destructive)}
                 action-label={callToAction?.label || undefined}
@@ -98,7 +98,7 @@ function modalToHtml(props: Record<string, unknown>) {
         'disable-focus-trap': !!demo.disableFocusTrap,
     });
     const content = nodeToHtml(demo.children);
-    return `<ptrn-button label="Open Modal" onclick="document.getElementById('example-modal').open = true"></ptrn-button>
+    return `<ptrn-button label="Open modal" onclick="document.getElementById('example-modal').open = true"></ptrn-button>
 <ptrn-modal${attributes}>${content ? `\n${content}\n` : ''}</ptrn-modal>`;
 }
 

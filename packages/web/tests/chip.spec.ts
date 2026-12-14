@@ -10,16 +10,16 @@ const trail = (name: string) => icon(name, 'trailing-icon');
 
 /** Mirrors the presets in `packages/react/src/components/Chip/ChipExample.tsx`. */
 const PRESETS = {
-    Basic: '<ptrn-chip label="chip"></ptrn-chip>',
-    'Leading Icon': `<ptrn-chip label="chip">${lead('Add')}</ptrn-chip>`,
-    'Trailing Icon': `<ptrn-chip label="chip">${trail('Add')}</ptrn-chip>`,
-    'Both Icons': `<ptrn-chip label="chip">${lead('Add')}${trail('Add')}</ptrn-chip>`,
-    'Trailing Badge': `<ptrn-chip badge-count="2" badge-size="x-small" label="chip">${lead('Add')}</ptrn-chip>`,
-    'Trailing Badge Icon': `<ptrn-chip badge-count="2" badge-size="x-small" label="chip">${trail('Cloud')}</ptrn-chip>`,
-    'Assist Chip': `<ptrn-chip label="Assist Chip">${lead('Cloud')}</ptrn-chip>`,
-    'Filter Chip': `<ptrn-chip label="Filter Chip">${lead('Cloud')}${trail('KeyboardArrowDown')}</ptrn-chip>`,
-    'Input Chip': `<ptrn-chip label="Input Chip">${lead('Cloud')}${trail('Close')}</ptrn-chip>`,
-    'Suggest Chip': '<ptrn-chip label="Suggest Chip"></ptrn-chip>',
+    Basic: '<ptrn-chip label="Chip 1"></ptrn-chip>',
+    'Leading icon': `<ptrn-chip label="Chip 1">${lead('Add')}</ptrn-chip>`,
+    'Trailing icon': `<ptrn-chip label="Chip 1">${trail('Add')}</ptrn-chip>`,
+    'Both icons': `<ptrn-chip label="Chip 1">${lead('Add')}${trail('Add')}</ptrn-chip>`,
+    'Trailing badge': `<ptrn-chip badge-count="2" badge-size="x-small" label="Chip 1">${lead('Add')}</ptrn-chip>`,
+    'Trailing badge icon': `<ptrn-chip badge-count="2" badge-size="x-small" label="Chip 1">${trail('Cloud')}</ptrn-chip>`,
+    'Assist chip': `<ptrn-chip label="Assist chip">${lead('Cloud')}</ptrn-chip>`,
+    'Filter chip': `<ptrn-chip label="Filter chip">${lead('Cloud')}${trail('KeyboardArrowDown')}</ptrn-chip>`,
+    'Input chip': `<ptrn-chip label="Input chip">${lead('Cloud')}${trail('Close')}</ptrn-chip>`,
+    'Suggest chip': '<ptrn-chip label="Suggest chip"></ptrn-chip>',
 };
 
 /** Counts the `click` events that reach the document. */
@@ -33,8 +33,8 @@ async function clickCounter(page: Page) {
 
 test.describe('ptrn-chip', () => {
     test('measures like the React chip', async ({ page }) => {
-        await mount(page, PRESETS['Both Icons']);
-        const box = await page.getByRole('button', { name: 'chip' }).boundingBox();
+        await mount(page, PRESETS['Both icons']);
+        const box = await page.getByRole('button', { name: 'Chip 1' }).boundingBox();
         expect(box!.height).toBe(32);
     });
 
@@ -91,12 +91,12 @@ describeBehaviors(spec, {
         await expect(page.getByRole('button', { name: 'Action' })).not.toHaveAttribute('aria-pressed');
     },
     'icons-decorative': async ({ page }) => {
-        await mount(page, PRESETS['Both Icons']);
+        await mount(page, PRESETS['Both icons']);
         const wrappers = page.locator('ptrn-chip [data-chip-icon]');
         await expect(wrappers).toHaveCount(2);
         for (const wrapper of await wrappers.all()) await expect(wrapper).toHaveAttribute('aria-hidden', 'true');
         await expect(page.locator('ptrn-chip svg')).toHaveCount(2);
-        await expect(page.getByRole('button', { name: 'chip' })).toBeVisible();
+        await expect(page.getByRole('button', { name: 'Chip 1' })).toBeVisible();
     },
     'trailing-badge': async ({ page }) => {
         await mount(page, '<ptrn-chip badge-count="7" label="Inbox"></ptrn-chip>');

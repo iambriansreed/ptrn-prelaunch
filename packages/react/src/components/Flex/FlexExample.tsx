@@ -7,9 +7,9 @@ export const FlexExample: ComponentExample<FlexProps> = {
     render: ({ props, Component }) => {
         return (
             <Component {...props}>
-                <div>Alpha</div>
-                <div>Beta</div>
-                <div>Gamma</div>
+                <div>Item 1</div>
+                <div>Item 2</div>
+                <div>Item 3</div>
             </Component>
         );
     },
@@ -21,9 +21,9 @@ export const FlexExample: ComponentExample<FlexProps> = {
 export const Usage = () => {
     return (
         <Flex gap="24" justify="center" style={{ width: '100%' }}>
-            <div>Alpha</div>
-            <div>Beta</div>
-            <div>Gamma</div>
+            <div>Item 1</div>
+            <div>Item 2</div>
+            <div>Item 3</div>
         </Flex>
     );
 };

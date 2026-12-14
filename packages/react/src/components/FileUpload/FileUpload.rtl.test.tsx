@@ -45,7 +45,7 @@ describeBehaviors(spec, {
     'renders-zone': () => {
         const { rerender } = render(<Subject uploadSubtitle="PNG or GIF (max. 2MB)" />);
 
-        expect(zone()).toHaveTextContent('Upload a File');
+        expect(zone()).toHaveTextContent('Upload a file');
         expect(screen.getByText('PNG or GIF (max. 2MB)')).toBeInTheDocument();
         expect(browse()).toBeInTheDocument();
         expect(zone().querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
@@ -154,7 +154,7 @@ describeBehaviors(spec, {
         const onUpload = jest.fn();
         render(<Subject multipleFiles onUpload={onUpload} />);
 
-        expect(zone()).toHaveTextContent('Upload Files');
+        expect(zone()).toHaveTextContent('Upload files');
         expect(fileInput()).toHaveAttribute('multiple');
 
         await user.upload(fileInput(), [png('a.png'), png('b.png')]);
@@ -170,7 +170,7 @@ describeBehaviors(spec, {
         const { rerender } = render(<Subject dragAndDrop onUpload={onUpload} />);
         const file = png('dropped.png');
 
-        expect(zone()).toHaveTextContent('Drag and Drop');
+        expect(zone()).toHaveTextContent('Drag and drop');
         fireEvent.dragOver(zone());
         expect(zone()).toHaveClass('drag-over');
         fireEvent.dragLeave(zone());

@@ -1,3 +1,10 @@
+// The ptrn wordmark: the name in lowercase, extra bold and tightly set. The navigation bar uses it, and the home page
+// title takes the same setting a weight lighter.
+@mixin wordmark($size, $weight: 800) {
+    font: $weight $size / 1 var(--usa-font-family-heading);
+    letter-spacing: -0.045em;
+}
+
 // Surfaces the docs paint themselves. Examples sit on the page background so components are scanned and screenshot in
 // the context they ship into; secondary surfaces (code, quotes, backdrops, the header) use base-lightest, one step toward
 // ink from the page. The derived dark theme mirrors the base ladder, so the same token is the dark surface there.
@@ -6,7 +13,7 @@
     color-scheme: light;
 }
 
-[data-uswds-theme='project-theme-dark'] {
+[data-uswds-theme$='-dark'] {
     color-scheme: dark;
 }
 
@@ -70,12 +77,56 @@ p {
     max-width: 90ch;
 }
 
-[data-axe-node] pre {
-    margin: 0;
+// Docs text, not the demos inside it: headings break into lines of even length, and paragraphs keep to prose.css's
+// reading measure and avoid a last line of one word.
+:is([data-page][data-flow], [data-page] [data-flow], [data-page] [data-prose]) {
+    > :where(h1, h2, h3, h4, h5, h6) {
+        text-wrap: balance;
+    }
+
+    > :where(p) {
+        max-width: 68ex;
+        text-wrap: pretty;
+    }
 }
 
-[data-axe-pass] {
-    margin: 0 0 1.5rem;
+// Vertical rhythm for docs content. In a data-flow container each block sits one step below the one before it. A
+// heading has more space above it than below, so it reads with what it introduces, and a new section (a heading, or a
+// section that opens with one) takes the largest step. prose.css spaces the inside of each prose block the same way.
+// The child selectors sit in :where() so every rule here has the same weight and the last one that matches wins.
+:is([data-page][data-flow], [data-page] [data-flow]) {
+    > :where(*) {
+        margin-block: 0;
+    }
+
+    > :where(* + *) {
+        margin-top: var(--docs-space-block);
+    }
+
+    > :where(* + :is(h4, h5, h6, [data-flow]:has(> :is(h4, h5, h6):first-child))) {
+        margin-top: var(--docs-space-subsection);
+    }
+
+    > :where(* + :is(h2, h3, [data-heading-row], [data-flow]:has(> :is(h2, h3):first-child))) {
+        margin-top: var(--docs-space-section);
+    }
+
+    > :where(:is(h1, h2, h3, h4, h5, h6, [data-heading-row]) + *) {
+        margin-top: var(--docs-space-heading);
+    }
+}
+
+// A heading with controls beside it (the Demo switch, the Props preset menu), on one line while there is room.
+[data-heading-row] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--usa-spacing-1);
+
+    > :is(h2, h3, h4) {
+        margin: 0;
+    }
 }
 
 #root {
@@ -97,6 +148,12 @@ p {
     --left-nav-width: 260px;
     --nav-contents-width: 200px;
     --navbar-height: var(--usa-spacing-7);
+
+    // The vertical rhythm steps (data-flow, above).
+    --docs-space-heading: var(--usa-spacing-2);
+    --docs-space-block: var(--usa-spacing-3);
+    --docs-space-subsection: var(--usa-spacing-4);
+    --docs-space-section: var(--usa-spacing-6);
 }
 
 [data-main] {
@@ -216,25 +273,46 @@ pre {
     }
 }
 
-[data-axe-results] {
-    display: flex;
-    flex-direction: column;
-    padding: var(--usa-spacing-205);
+// The "WCAG passed" tag is a button that opens the test results; it keeps the tag's look and the site's focus ring.
+[data-accessibility-tested] {
+    padding: 0;
+    border: none;
+    border-radius: var(--theme-border-radius-sm);
+    background: none;
+    font: inherit;
+    cursor: pointer;
 
-    [data-axe-violations] {
-        color: var(--theme-color-error-medium);
-
-        [data-item-label] [data-text] {
-            color: var(--theme-color-error-medium);
-        }
+    &:hover [data-ptrn='tag'] {
+        text-decoration: underline;
     }
 
-    [data-axe-pass] {
-        color: var(--theme-color-success-medium);
+    &:focus-visible {
+        outline: solid var(--usa-spacing-2px) var(--theme-global-focus-color);
+        outline-offset: var(--usa-spacing-2px);
+    }
+}
 
-        [data-item-label] [data-text] {
-            color: var(--theme-color-success-medium);
-        }
+// The dialog renders outside the page, so the page's vertical rhythm does not reach it: each block sits one step below
+// the last, a heading two steps, and a table close under its heading.
+[data-accessibility-evidence] {
+    > * {
+        margin: 0;
+    }
+
+    > * + * {
+        margin-top: var(--usa-spacing-2);
+    }
+
+    > h4 {
+        margin-top: var(--usa-spacing-4);
+    }
+
+    > h4 + * {
+        margin-top: var(--usa-spacing-1);
+    }
+
+    [data-nowrap] {
+        white-space: nowrap;
     }
 }
 
@@ -356,14 +434,10 @@ pre {
         }
     }
 
-    [data-example]:has(+ * + [data-actions-errors]),
-    [data-code]:has(+ [data-actions-errors]) {
+    // The action and error log sits along the bottom of whichever tab is open.
+    :is([data-example], [data-code]):has(~ [data-actions-errors]) {
         border-bottom-left-radius: 0;
         border-bottom-right-radius: 0;
-    }
-
-    [data-accessibility] {
-        background: var(--theme-body-background-color);
     }
 
     [data-actions-errors] {
@@ -641,7 +715,7 @@ section[data-variants] {
         margin: 0;
     }
 
-    // The site name and the version it documents. On phones they stack, the version under the name.
+    // The site name. The footer says which version the site documents.
     [data-identity] {
         display: flex;
         align-items: center;
@@ -658,24 +732,19 @@ section[data-variants] {
         color: var(--theme-body-text-color);
         white-space: nowrap;
 
+        // The largest thing in the bar.
         [data-name] {
-            font: 600 var(--usa-font-size-sans-8) / 28px var(--usa-font-family-heading);
-            font-weight: 600;
+            @include wordmark(var(--usa-font-size-sans-12));
         }
     }
 
-    // "Documents @ptrn/react 0.0.1" and the build label, each after a rule.
-    [data-version],
+    // The build label (a local or preview build's branch), after a rule. A branch name can be long, so it gives way.
     [data-build] {
         padding-left: var(--usa-spacing-105);
         border-left: solid var(--usa-spacing-1px) var(--theme-color-base-lighter);
         font: 400 var(--usa-font-size-sans-4) / 24px var(--usa-font-family-body);
         color: var(--theme-body-text-color);
         white-space: nowrap;
-    }
-
-    // A branch name can be long; it gives way before the version does.
-    [data-build] {
         min-width: 0;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -687,8 +756,7 @@ section[data-variants] {
         }
     }
 
-    // On phones the version moves under the name and drops "Documents", and the search button keeps its icon and its
-    // accessible name, not its text.
+    // On phones the search button keeps its icon and its accessible name, not its text.
     @media (width < 640px) {
         padding: 0 var(--usa-spacing-1);
 
@@ -697,25 +765,9 @@ section[data-variants] {
             gap: var(--usa-spacing-05);
         }
 
-        [data-identity] {
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 0;
-        }
-
         [data-brand] [data-name] {
+            font-size: var(--usa-font-size-sans-10);
             line-height: 24px;
-        }
-
-        [data-version] {
-            padding-left: 0;
-            border-left: none;
-            font-size: var(--usa-font-size-sans-2);
-            line-height: 16px;
-        }
-
-        [data-version-prefix] {
-            display: none;
         }
 
         [data-search-text] {
@@ -729,8 +781,31 @@ section[data-variants] {
         align-items: center;
         justify-content: flex-end;
 
-        [data-ptrn='select'] {
-            min-width: 200px;
+        // The theme menu, the dark mode button and search read as one set: each sits on the bar with no fill of its
+        // own, as a secondary button does, and takes the text color.
+        [data-ptrn='button'] {
+            color: var(--theme-body-text-color);
+        }
+
+        // The theme menu: wide enough for the longest theme name, so the search button keeps its room. A Select fills
+        // with the page color, a darker box on the bar's surface, so it takes the buttons' clear fill and hover shades.
+        // A phone header has no room for it next to the name and version, so there only the dark mode button shows.
+        [data-theme-menu] {
+            --select-background: transparent;
+
+            width: 9.5rem;
+
+            &:hover {
+                --select-background: var(--usa-color-black-transparent-10);
+            }
+
+            &:active {
+                --select-background: var(--usa-color-black-transparent-20);
+            }
+
+            @media (width < 640px) {
+                display: none;
+            }
         }
     }
 
@@ -740,9 +815,7 @@ section[data-variants] {
         align-items: center;
         padding: 0 var(--usa-spacing-105);
         font: 400 var(--usa-font-size-sans-5) / 24px var(--usa-font-family-body);
-        border: 1px solid var(--theme-color-primary-medium);
         box-shadow: none;
-        color: var(--theme-body-text-color);
 
         svg {
             width: var(--usa-spacing-205);
@@ -926,22 +999,9 @@ body[data-ptrn-code-demo] {
     }
 }
 
-// The Web Component reference: one block per element, its tables spaced apart.
-[data-wc-api] {
-    display: flex;
-    flex-direction: column;
-    gap: var(--usa-spacing-2);
-
-    [data-wc-element] {
-        display: flex;
-        flex-direction: column;
-        gap: var(--usa-spacing-2);
-        margin-top: var(--usa-spacing-2);
-    }
-
-    h4 code {
-        font-size: inherit;
-    }
+// The Web Component reference: one section per element, spaced by data-flow.
+[data-wc-api] h4 code {
+    font-size: inherit;
 }
 
 // Typography examples read like a page: full width and left aligned, not centered like a component demo.
@@ -949,11 +1009,16 @@ body[data-ptrn-code-demo] {
     align-self: stretch;
 }
 
-[data-typography-section] {
-    margin-top: var(--usa-spacing-5);
+// The home page title, set like the wordmark but a weight lighter.
+[data-hero-title] {
+    @include wordmark(var(--usa-font-size-sans-15), 700);
 
-    > [data-prose] {
-        margin-bottom: var(--usa-spacing-2);
+    text-align: center;
+    text-wrap: balance;
+
+    @media (width < 640px) {
+        font-size: var(--usa-font-size-sans-12);
+        line-height: 1.1;
     }
 }
 

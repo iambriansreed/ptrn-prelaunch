@@ -30,8 +30,8 @@ const COMPLETE: Entry = { id: 'c1', fileName: 'done.pdf', fileSize: 0.5, status:
 const EXAMPLE =
     'accept="image/png, image/gif, image/svg+xml, image/jpeg" max-file-size="1" upload-subtitle="SVG, PNG, JPG or GIF (up to 1MB)"';
 const PRESETS = {
-    'multiple files': `<ptrn-file-upload multiple ${EXAMPLE}></ptrn-file-upload>`,
-    'Drag and Drop Multiple Files': `<ptrn-file-upload drag-and-drop multiple ${EXAMPLE}></ptrn-file-upload>`,
+    'Multiple files': `<ptrn-file-upload multiple ${EXAMPLE}></ptrn-file-upload>`,
+    'Drag and drop multiple files': `<ptrn-file-upload drag-and-drop multiple ${EXAMPLE}></ptrn-file-upload>`,
 };
 
 const host = (page: Page) => page.locator('ptrn-file-upload').first();
@@ -146,7 +146,7 @@ describeBehaviors(spec, {
     'renders-zone': async ({ page }) => {
         await mount(page, '<ptrn-file-upload upload-subtitle="PNG or GIF (max. 2MB)"></ptrn-file-upload>');
 
-        await expect(zone(page)).toContainText('Upload a File');
+        await expect(zone(page)).toContainText('Upload a file');
         await expect(page.getByText('PNG or GIF (max. 2MB)')).toBeVisible();
         await expect(browse(page)).toBeVisible();
         await expect(zone(page).locator('svg').first()).toHaveAttribute('aria-hidden', 'true');
@@ -268,7 +268,7 @@ describeBehaviors(spec, {
         await mount(page, '<ptrn-file-upload multiple></ptrn-file-upload>');
         await record(page);
 
-        await expect(zone(page)).toContainText('Upload Files');
+        await expect(zone(page)).toContainText('Upload files');
         await expect(fileInput(page)).toHaveAttribute('multiple');
 
         await fileInput(page).setInputFiles([png('b.png'), png('a.png')]);
@@ -281,7 +281,7 @@ describeBehaviors(spec, {
         await mount(page, '<ptrn-file-upload drag-and-drop></ptrn-file-upload>');
         await record(page);
 
-        await expect(zone(page)).toContainText('Drag and Drop');
+        await expect(zone(page)).toContainText('Drag and drop');
         await zone(page).dispatchEvent('dragover');
         await expect(zone(page)).toHaveClass('drag-over');
         await zone(page).dispatchEvent('dragleave');

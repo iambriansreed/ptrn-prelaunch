@@ -13,18 +13,18 @@ const hooks = utilitiesMeta
 
 export function Hooks() {
     return (
-        <Page>
+        <Page flow>
             <h1>Hooks</h1>
             <p>
                 <code>@ptrn/react</code> comes with a few hooks to help you build your components and keep them
                 consistent.
             </p>
             {hooks.map((hook, index) => (
-                <div key={index} style={{ marginTop: 'var(--usa-spacing-5)' }}>
+                <section data-flow key={index}>
                     <h2>{hook.name}</h2>
                     <Markup>{hook.description}</Markup>
                     {hook.example && <Syntax code={hook.example} />}
-                </div>
+                </section>
             ))}
         </Page>
     );

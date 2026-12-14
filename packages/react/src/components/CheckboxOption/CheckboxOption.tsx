@@ -7,11 +7,17 @@ export type CheckboxOptionProps = CheckboxProps &
         /**
          * The label of the option. Also used as the aria-label of the control.
          *
+         * @example
+         *     Subscribe to the newsletter
+         *
          * @required
          */
         label: string;
         /**
          * The description of the option.
+         *
+         * @example
+         *     One email a week. You can unsubscribe at any time.
          *
          * @type multiline
          */
@@ -32,13 +38,13 @@ export type CheckboxOptionProps = CheckboxProps &
  *         return (
  *             <CheckboxOption
  *                 checked={checked}
- *                 description="This is an example checkbox option."
- *                 label="Example Checkbox"
- *                 name="example-checkbox-name"
+ *                 description="One email a week. You can unsubscribe at any time."
+ *                 label="Subscribe to the newsletter"
+ *                 name="newsletter"
  *                 onChange={(nextChecked, event) => {
  *                     setChecked(nextChecked);
  *                 }}
- *                 value="example-checkbox-value"
+ *                 value="subscribed"
  *             />
  *         );
  *     };

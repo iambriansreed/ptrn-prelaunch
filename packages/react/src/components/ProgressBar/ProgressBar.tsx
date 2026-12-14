@@ -53,7 +53,7 @@ export type ProgressBarProps = {
  * @example
  *     import { ProgressBar } from '@ptrn/react/ProgressBar';
  *
- *     <ProgressBar label="Example label" completion={50} />;
+ *     <ProgressBar label="Uploading 3 of 6 files" completion={50} />;
  *
  * @name ProgressBar
  * @phase Stable

@@ -21,9 +21,9 @@ export const MenuExample: ComponentExampleFn<MenuProps & { style?: unknown; 'dat
         return (
             <Component {...props} style={{ padding: 'var(--usa-spacing-1) var(--usa-spacing-1)' }}>
                 <ListItem
-                    label="Michael Scott"
-                    leading={<Avatar image="/avatar-01.png" name="Michael Scott" />}
-                    subText="michael.scott@email.com"
+                    label="Maya Patel"
+                    leading={<Avatar image="/avatar-01.png" name="Maya Patel" />}
+                    subText="maya.patel@example.com"
                 />
                 <Divider inset={2} padding />
                 <ListItem href="#/my-profile" label="My profile" leading={<SvgAccountCircle />} />

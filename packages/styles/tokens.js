@@ -4,7 +4,7 @@ export const source = {
     "exportedAt": "October 4, 2026 at 11:17 PM (UTC-04:00)",
     "exporter": "ptrn Export Tokens",
     "importedBy": "scripts/css-to-dtcg.ts from tokens.css and themes/*.css",
-    "derived": "uswds-theme/project-theme-dark.tokens.json by scripts/derive-dark-theme.ts from uswds-theme/project-theme.tokens.json"
+    "derived": "uswds-theme/forest.tokens.json by scripts/derive-color-themes.ts from uswds-theme/default.tokens.json; uswds-theme/lagoon.tokens.json by scripts/derive-color-themes.ts from uswds-theme/default.tokens.json; uswds-theme/plum.tokens.json by scripts/derive-color-themes.ts from uswds-theme/default.tokens.json; uswds-theme/berry.tokens.json by scripts/derive-color-themes.ts from uswds-theme/default.tokens.json; uswds-theme/clay.tokens.json by scripts/derive-color-themes.ts from uswds-theme/default.tokens.json; uswds-theme/default-dark.tokens.json by scripts/derive-dark-theme.ts from uswds-theme/default.tokens.json; uswds-theme/project-theme-dark.tokens.json by scripts/derive-dark-theme.ts from uswds-theme/project-theme.tokens.json; uswds-theme/forest-dark.tokens.json by scripts/derive-dark-theme.ts from uswds-theme/forest.tokens.json; uswds-theme/lagoon-dark.tokens.json by scripts/derive-dark-theme.ts from uswds-theme/lagoon.tokens.json; uswds-theme/plum-dark.tokens.json by scripts/derive-dark-theme.ts from uswds-theme/plum.tokens.json; uswds-theme/berry-dark.tokens.json by scripts/derive-dark-theme.ts from uswds-theme/berry.tokens.json; uswds-theme/clay-dark.tokens.json by scripts/derive-dark-theme.ts from uswds-theme/clay.tokens.json"
 };
 
 export const collections = [
@@ -60,8 +60,19 @@ export const collections = [
         "attribute": "data-uswds-theme",
         "modes": [
             "default",
+            "default-dark",
             "project-theme",
-            "project-theme-dark"
+            "project-theme-dark",
+            "forest",
+            "forest-dark",
+            "lagoon",
+            "lagoon-dark",
+            "plum",
+            "plum-dark",
+            "berry",
+            "berry-dark",
+            "clay",
+            "clay-dark"
         ],
         "defaultMode": "default",
         "theme": true
@@ -5199,8 +5210,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-color-ink-reverse)",
         "modes": {
+            "default-dark": "var(--theme-color-ink-reverse)",
             "project-theme": "var(--theme-color-ink-reverse)",
-            "project-theme-dark": "var(--theme-color-ink-reverse)"
+            "project-theme-dark": "var(--theme-color-ink-reverse)",
+            "forest": "var(--theme-color-ink-reverse)",
+            "forest-dark": "var(--theme-color-ink-reverse)",
+            "lagoon": "var(--theme-color-ink-reverse)",
+            "lagoon-dark": "var(--theme-color-ink-reverse)",
+            "plum": "var(--theme-color-ink-reverse)",
+            "plum-dark": "var(--theme-color-ink-reverse)",
+            "berry": "var(--theme-color-ink-reverse)",
+            "berry-dark": "var(--theme-color-ink-reverse)",
+            "clay": "var(--theme-color-ink-reverse)",
+            "clay-dark": "var(--theme-color-ink-reverse)"
         }
     },
     "--theme-body-font-size": {
@@ -5211,8 +5233,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--theme-font-size-body-sm)",
         "modes": {
+            "default-dark": "var(--theme-font-size-body-sm)",
             "project-theme": "var(--theme-font-size-body-sm)",
-            "project-theme-dark": "var(--theme-font-size-body-sm)"
+            "project-theme-dark": "var(--theme-font-size-body-sm)",
+            "forest": "var(--theme-font-size-body-sm)",
+            "forest-dark": "var(--theme-font-size-body-sm)",
+            "lagoon": "var(--theme-font-size-body-sm)",
+            "lagoon-dark": "var(--theme-font-size-body-sm)",
+            "plum": "var(--theme-font-size-body-sm)",
+            "plum-dark": "var(--theme-font-size-body-sm)",
+            "berry": "var(--theme-font-size-body-sm)",
+            "berry-dark": "var(--theme-font-size-body-sm)",
+            "clay": "var(--theme-font-size-body-sm)",
+            "clay-dark": "var(--theme-font-size-body-sm)"
         }
     },
     "--theme-body-text-color": {
@@ -5223,8 +5256,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-color-ink)",
         "modes": {
+            "default-dark": "var(--theme-color-ink)",
             "project-theme": "var(--theme-color-ink)",
-            "project-theme-dark": "var(--theme-color-ink)"
+            "project-theme-dark": "var(--theme-color-ink)",
+            "forest": "var(--theme-color-ink)",
+            "forest-dark": "var(--theme-color-ink)",
+            "lagoon": "var(--theme-color-ink)",
+            "lagoon-dark": "var(--theme-color-ink)",
+            "plum": "var(--theme-color-ink)",
+            "plum-dark": "var(--theme-color-ink)",
+            "berry": "var(--theme-color-ink)",
+            "berry-dark": "var(--theme-color-ink)",
+            "clay": "var(--theme-color-ink)",
+            "clay-dark": "var(--theme-color-ink)"
         }
     },
     "--theme-site-margins-width": {
@@ -5235,8 +5279,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-4)",
         "modes": {
+            "default-dark": "var(--usa-spacing-4)",
             "project-theme": "var(--usa-spacing-4)",
-            "project-theme-dark": "var(--usa-spacing-4)"
+            "project-theme-dark": "var(--usa-spacing-4)",
+            "forest": "var(--usa-spacing-4)",
+            "forest-dark": "var(--usa-spacing-4)",
+            "lagoon": "var(--usa-spacing-4)",
+            "lagoon-dark": "var(--usa-spacing-4)",
+            "plum": "var(--usa-spacing-4)",
+            "plum-dark": "var(--usa-spacing-4)",
+            "berry": "var(--usa-spacing-4)",
+            "berry-dark": "var(--usa-spacing-4)",
+            "clay": "var(--usa-spacing-4)",
+            "clay-dark": "var(--usa-spacing-4)"
         }
     },
     "--theme-site-margins-mobile-width": {
@@ -5247,8 +5302,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-2)",
         "modes": {
+            "default-dark": "var(--usa-spacing-2)",
             "project-theme": "var(--usa-spacing-2)",
-            "project-theme-dark": "var(--usa-spacing-2)"
+            "project-theme-dark": "var(--usa-spacing-2)",
+            "forest": "var(--usa-spacing-2)",
+            "forest-dark": "var(--usa-spacing-2)",
+            "lagoon": "var(--usa-spacing-2)",
+            "lagoon-dark": "var(--usa-spacing-2)",
+            "plum": "var(--usa-spacing-2)",
+            "plum-dark": "var(--usa-spacing-2)",
+            "berry": "var(--usa-spacing-2)",
+            "berry-dark": "var(--usa-spacing-2)",
+            "clay": "var(--usa-spacing-2)",
+            "clay-dark": "var(--usa-spacing-2)"
         }
     },
     "--theme-border-radius-sm": {
@@ -5259,8 +5325,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--spacing-usa-spacing-2px)",
         "modes": {
+            "default-dark": "var(--spacing-usa-spacing-2px)",
             "project-theme": "var(--spacing-usa-spacing-2px)",
-            "project-theme-dark": "var(--spacing-usa-spacing-2px)"
+            "project-theme-dark": "var(--spacing-usa-spacing-2px)",
+            "forest": "var(--usa-spacing-05)",
+            "forest-dark": "var(--usa-spacing-05)",
+            "lagoon": "var(--usa-spacing-05)",
+            "lagoon-dark": "var(--usa-spacing-05)",
+            "plum": "var(--spacing-usa-spacing-2px)",
+            "plum-dark": "var(--spacing-usa-spacing-2px)",
+            "berry": "var(--usa-spacing-05)",
+            "berry-dark": "var(--usa-spacing-05)",
+            "clay": "var(--usa-spacing-0)",
+            "clay-dark": "var(--usa-spacing-0)"
         }
     },
     "--theme-border-radius-md": {
@@ -5271,8 +5348,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--spacing-usa-spacing-05)",
         "modes": {
+            "default-dark": "var(--spacing-usa-spacing-05)",
             "project-theme": "var(--spacing-usa-spacing-05)",
-            "project-theme-dark": "var(--spacing-usa-spacing-05)"
+            "project-theme-dark": "var(--spacing-usa-spacing-05)",
+            "forest": "var(--usa-spacing-1)",
+            "forest-dark": "var(--usa-spacing-1)",
+            "lagoon": "var(--usa-spacing-1)",
+            "lagoon-dark": "var(--usa-spacing-1)",
+            "plum": "var(--spacing-usa-spacing-05)",
+            "plum-dark": "var(--spacing-usa-spacing-05)",
+            "berry": "var(--usa-spacing-1)",
+            "berry-dark": "var(--usa-spacing-1)",
+            "clay": "var(--usa-spacing-2px)",
+            "clay-dark": "var(--usa-spacing-2px)"
         }
     },
     "--theme-border-radius-lg": {
@@ -5283,8 +5371,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--spacing-usa-spacing-1)",
         "modes": {
+            "default-dark": "var(--spacing-usa-spacing-1)",
             "project-theme": "var(--spacing-usa-spacing-1)",
-            "project-theme-dark": "var(--spacing-usa-spacing-1)"
+            "project-theme-dark": "var(--spacing-usa-spacing-1)",
+            "forest": "var(--usa-spacing-2)",
+            "forest-dark": "var(--usa-spacing-2)",
+            "lagoon": "var(--usa-spacing-2)",
+            "lagoon-dark": "var(--usa-spacing-2)",
+            "plum": "var(--spacing-usa-spacing-1)",
+            "plum-dark": "var(--spacing-usa-spacing-1)",
+            "berry": "var(--usa-spacing-2)",
+            "berry-dark": "var(--usa-spacing-2)",
+            "clay": "var(--usa-spacing-05)",
+            "clay-dark": "var(--usa-spacing-05)"
         }
     },
     "--theme-color-ink": {
@@ -5295,8 +5394,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-color-base-darkest)",
         "modes": {
+            "default-dark": "var(--general-usa-color-white)",
             "project-theme": "var(--theme-color-base-darkest)",
-            "project-theme-dark": "var(--general-usa-color-white)"
+            "project-theme-dark": "var(--general-usa-color-white)",
+            "forest": "var(--theme-color-base-darkest)",
+            "forest-dark": "var(--general-usa-color-white)",
+            "lagoon": "var(--theme-color-base-darkest)",
+            "lagoon-dark": "var(--general-usa-color-white)",
+            "plum": "var(--theme-color-base-darkest)",
+            "plum-dark": "var(--general-usa-color-white)",
+            "berry": "var(--theme-color-base-darkest)",
+            "berry-dark": "var(--general-usa-color-white)",
+            "clay": "var(--theme-color-base-darkest)",
+            "clay-dark": "var(--general-usa-color-white)"
         }
     },
     "--theme-color-ink-reverse": {
@@ -5307,8 +5417,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--general-usa-color-white)",
         "modes": {
+            "default-dark": "var(--usa-color-gray-cool-90)",
             "project-theme": "var(--general-usa-color-white)",
-            "project-theme-dark": "var(--usa-color-gray-90)"
+            "project-theme-dark": "var(--usa-color-gray-90)",
+            "forest": "var(--general-usa-color-white)",
+            "forest-dark": "var(--usa-color-gray-warm-90)",
+            "lagoon": "var(--general-usa-color-white)",
+            "lagoon-dark": "var(--usa-color-gray-90)",
+            "plum": "var(--general-usa-color-white)",
+            "plum-dark": "var(--usa-color-gray-cool-90)",
+            "berry": "var(--general-usa-color-white)",
+            "berry-dark": "var(--usa-color-gray-warm-90)",
+            "clay": "var(--general-usa-color-white)",
+            "clay-dark": "var(--usa-color-gray-warm-90)"
         }
     },
     "--theme-color-base-lightest": {
@@ -5319,8 +5440,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-gray-5)",
         "modes": {
+            "default-dark": "var(--usa-color-gray-cool-80)",
             "project-theme": "var(--usa-color-gray-5)",
-            "project-theme-dark": "var(--usa-color-gray-80)"
+            "project-theme-dark": "var(--usa-color-gray-80)",
+            "forest": "var(--usa-color-gray-warm-5)",
+            "forest-dark": "var(--usa-color-gray-warm-80)",
+            "lagoon": "var(--usa-color-gray-5)",
+            "lagoon-dark": "var(--usa-color-gray-80)",
+            "plum": "var(--usa-color-gray-cool-5)",
+            "plum-dark": "var(--usa-color-gray-cool-80)",
+            "berry": "var(--usa-color-gray-warm-5)",
+            "berry-dark": "var(--usa-color-gray-warm-80)",
+            "clay": "var(--usa-color-gray-warm-5)",
+            "clay-dark": "var(--usa-color-gray-warm-80)"
         }
     },
     "--theme-color-base-lighter": {
@@ -5331,8 +5463,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-gray-cool-10)",
         "modes": {
+            "default-dark": "var(--usa-color-gray-cool-70)",
             "project-theme": "var(--general-usa-color-gray-10)",
-            "project-theme-dark": "var(--usa-color-gray-70)"
+            "project-theme-dark": "var(--usa-color-gray-70)",
+            "forest": "var(--usa-color-gray-warm-10)",
+            "forest-dark": "var(--usa-color-gray-warm-70)",
+            "lagoon": "var(--usa-color-gray-10)",
+            "lagoon-dark": "var(--usa-color-gray-70)",
+            "plum": "var(--usa-color-gray-cool-10)",
+            "plum-dark": "var(--usa-color-gray-cool-70)",
+            "berry": "var(--usa-color-gray-warm-10)",
+            "berry-dark": "var(--usa-color-gray-warm-70)",
+            "clay": "var(--usa-color-gray-warm-10)",
+            "clay-dark": "var(--usa-color-gray-warm-70)"
         }
     },
     "--theme-color-base-light": {
@@ -5343,8 +5486,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-gray-cool-30)",
         "modes": {
+            "default-dark": "var(--usa-color-gray-cool-60)",
             "project-theme": "var(--general-usa-color-gray-30)",
-            "project-theme-dark": "var(--usa-color-gray-60)"
+            "project-theme-dark": "var(--usa-color-gray-60)",
+            "forest": "var(--usa-color-gray-warm-30)",
+            "forest-dark": "var(--usa-color-gray-warm-60)",
+            "lagoon": "var(--usa-color-gray-30)",
+            "lagoon-dark": "var(--usa-color-gray-60)",
+            "plum": "var(--usa-color-gray-cool-30)",
+            "plum-dark": "var(--usa-color-gray-cool-60)",
+            "berry": "var(--usa-color-gray-warm-30)",
+            "berry-dark": "var(--usa-color-gray-warm-60)",
+            "clay": "var(--usa-color-gray-warm-30)",
+            "clay-dark": "var(--usa-color-gray-warm-60)"
         }
     },
     "--theme-color-base-medium": {
@@ -5355,8 +5509,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-gray-cool-50)",
         "modes": {
+            "default-dark": "var(--usa-color-gray-cool-40)",
             "project-theme": "var(--general-usa-color-gray-50)",
-            "project-theme-dark": "var(--usa-color-gray-40)"
+            "project-theme-dark": "var(--usa-color-gray-40)",
+            "forest": "var(--usa-color-gray-warm-50)",
+            "forest-dark": "var(--usa-color-gray-warm-40)",
+            "lagoon": "var(--usa-color-gray-50)",
+            "lagoon-dark": "var(--usa-color-gray-40)",
+            "plum": "var(--usa-color-gray-cool-50)",
+            "plum-dark": "var(--usa-color-gray-cool-40)",
+            "berry": "var(--usa-color-gray-warm-50)",
+            "berry-dark": "var(--usa-color-gray-warm-40)",
+            "clay": "var(--usa-color-gray-warm-50)",
+            "clay-dark": "var(--usa-color-gray-warm-40)"
         }
     },
     "--theme-color-base-dark": {
@@ -5367,8 +5532,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-gray-cool-60)",
         "modes": {
+            "default-dark": "var(--usa-color-gray-cool-30)",
             "project-theme": "var(--usa-color-gray-60)",
-            "project-theme-dark": "var(--usa-color-gray-30)"
+            "project-theme-dark": "var(--usa-color-gray-30)",
+            "forest": "var(--usa-color-gray-warm-60)",
+            "forest-dark": "var(--usa-color-gray-warm-30)",
+            "lagoon": "var(--usa-color-gray-60)",
+            "lagoon-dark": "var(--usa-color-gray-30)",
+            "plum": "var(--usa-color-gray-cool-60)",
+            "plum-dark": "var(--usa-color-gray-cool-30)",
+            "berry": "var(--usa-color-gray-warm-60)",
+            "berry-dark": "var(--usa-color-gray-warm-30)",
+            "clay": "var(--usa-color-gray-warm-60)",
+            "clay-dark": "var(--usa-color-gray-warm-30)"
         }
     },
     "--theme-color-base-darker": {
@@ -5379,8 +5555,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-gray-cool-70)",
         "modes": {
+            "default-dark": "var(--usa-color-gray-cool-20)",
             "project-theme": "var(--general-usa-color-gray-80)",
-            "project-theme-dark": "var(--usa-color-gray-20)"
+            "project-theme-dark": "var(--usa-color-gray-20)",
+            "forest": "var(--usa-color-gray-warm-70)",
+            "forest-dark": "var(--usa-color-gray-warm-20)",
+            "lagoon": "var(--usa-color-gray-70)",
+            "lagoon-dark": "var(--usa-color-gray-20)",
+            "plum": "var(--usa-color-gray-cool-70)",
+            "plum-dark": "var(--usa-color-gray-cool-20)",
+            "berry": "var(--usa-color-gray-warm-70)",
+            "berry-dark": "var(--usa-color-gray-warm-20)",
+            "clay": "var(--usa-color-gray-warm-70)",
+            "clay-dark": "var(--usa-color-gray-warm-20)"
         }
     },
     "--theme-color-base-darkest": {
@@ -5391,8 +5578,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-gray-90)",
         "modes": {
+            "default-dark": "var(--usa-color-gray-cool-5)",
             "project-theme": "var(--usa-color-gray-90)",
-            "project-theme-dark": "var(--usa-color-gray-5)"
+            "project-theme-dark": "var(--usa-color-gray-5)",
+            "forest": "var(--usa-color-gray-warm-90)",
+            "forest-dark": "var(--usa-color-gray-warm-5)",
+            "lagoon": "var(--usa-color-gray-90)",
+            "lagoon-dark": "var(--usa-color-gray-5)",
+            "plum": "var(--usa-color-gray-cool-90)",
+            "plum-dark": "var(--usa-color-gray-cool-5)",
+            "berry": "var(--usa-color-gray-warm-90)",
+            "berry-dark": "var(--usa-color-gray-warm-5)",
+            "clay": "var(--usa-color-gray-warm-90)",
+            "clay-dark": "var(--usa-color-gray-warm-5)"
         }
     },
     "--theme-color-primary-lightest": {
@@ -5403,8 +5601,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--general-usa-color-none)",
         "modes": {
+            "default-dark": "var(--general-usa-color-none)",
             "project-theme": "var(--general-usa-color-blue-warm-5)",
-            "project-theme-dark": "var(--general-usa-color-blue-warm-80)"
+            "project-theme-dark": "var(--general-usa-color-blue-warm-80)",
+            "forest": "var(--general-usa-color-none)",
+            "forest-dark": "var(--general-usa-color-none)",
+            "lagoon": "var(--general-usa-color-none)",
+            "lagoon-dark": "var(--general-usa-color-none)",
+            "plum": "var(--general-usa-color-none)",
+            "plum-dark": "var(--general-usa-color-none)",
+            "berry": "var(--general-usa-color-none)",
+            "berry-dark": "var(--general-usa-color-none)",
+            "clay": "var(--general-usa-color-none)",
+            "clay-dark": "var(--general-usa-color-none)"
         }
     },
     "--theme-color-primary-lighter": {
@@ -5415,8 +5624,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--general-usa-color-blue-10)",
         "modes": {
+            "default-dark": "var(--general-usa-color-blue-warm-80v)",
             "project-theme": "var(--general-usa-color-blue-warm-20)",
-            "project-theme-dark": "var(--general-usa-color-blue-warm-70v)"
+            "project-theme-dark": "var(--general-usa-color-blue-warm-70v)",
+            "forest": "var(--usa-color-green-cool-10)",
+            "forest-dark": "var(--usa-color-green-cool-80v)",
+            "lagoon": "var(--usa-color-mint-cool-10)",
+            "lagoon-dark": "var(--usa-color-mint-cool-80v)",
+            "plum": "var(--usa-color-violet-10)",
+            "plum-dark": "var(--usa-color-violet-80v)",
+            "berry": "var(--usa-color-magenta-10)",
+            "berry-dark": "var(--usa-color-magenta-80v)",
+            "clay": "var(--usa-color-orange-10)",
+            "clay-dark": "var(--usa-color-orange-80v)"
         }
     },
     "--theme-color-primary-light": {
@@ -5427,8 +5647,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--general-usa-color-blue-30)",
         "modes": {
+            "default-dark": "var(--general-usa-color-blue-warm-70v)",
             "project-theme": "var(--usa-color-blue-warm-30v)",
-            "project-theme-dark": "var(--usa-color-blue-warm-60)"
+            "project-theme-dark": "var(--usa-color-blue-warm-60)",
+            "forest": "var(--usa-color-green-cool-30)",
+            "forest-dark": "var(--usa-color-green-cool-70v)",
+            "lagoon": "var(--usa-color-mint-cool-30)",
+            "lagoon-dark": "var(--usa-color-mint-cool-70v)",
+            "plum": "var(--usa-color-violet-30)",
+            "plum-dark": "var(--usa-color-violet-70v)",
+            "berry": "var(--usa-color-magenta-30)",
+            "berry-dark": "var(--usa-color-magenta-70v)",
+            "clay": "var(--usa-color-orange-30)",
+            "clay-dark": "var(--usa-color-orange-70v)"
         }
     },
     "--theme-color-primary-medium": {
@@ -5439,8 +5670,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--general-usa-color-blue-60v)",
         "modes": {
+            "default-dark": "var(--general-usa-color-blue-60v)",
             "project-theme": "var(--usa-color-blue-warm-50)",
-            "project-theme-dark": "var(--usa-color-blue-warm-50)"
+            "project-theme-dark": "var(--usa-color-blue-warm-50)",
+            "forest": "var(--usa-color-green-cool-60v)",
+            "forest-dark": "var(--usa-color-green-cool-60v)",
+            "lagoon": "var(--usa-color-mint-cool-60v)",
+            "lagoon-dark": "var(--usa-color-mint-cool-60v)",
+            "plum": "var(--usa-color-violet-60v)",
+            "plum-dark": "var(--usa-color-violet-60v)",
+            "berry": "var(--usa-color-magenta-60v)",
+            "berry-dark": "var(--usa-color-magenta-60v)",
+            "clay": "var(--usa-color-orange-60v)",
+            "clay-dark": "var(--usa-color-orange-60v)"
         }
     },
     "--theme-color-primary-vivid": {
@@ -5451,8 +5693,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--general-usa-color-blue-warm-60v)",
         "modes": {
+            "default-dark": "var(--general-usa-color-blue-warm-60v)",
             "project-theme": "var(--general-usa-color-blue-warm-50v)",
-            "project-theme-dark": "var(--general-usa-color-blue-warm-50v)"
+            "project-theme-dark": "var(--general-usa-color-blue-warm-50v)",
+            "forest": "var(--usa-color-green-cool-60v)",
+            "forest-dark": "var(--usa-color-green-cool-60v)",
+            "lagoon": "var(--usa-color-mint-cool-60v)",
+            "lagoon-dark": "var(--usa-color-mint-cool-60v)",
+            "plum": "var(--usa-color-violet-60v)",
+            "plum-dark": "var(--usa-color-violet-60v)",
+            "berry": "var(--usa-color-magenta-60v)",
+            "berry-dark": "var(--usa-color-magenta-60v)",
+            "clay": "var(--usa-color-orange-60v)",
+            "clay-dark": "var(--usa-color-orange-60v)"
         }
     },
     "--theme-color-primary-dark": {
@@ -5463,8 +5716,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--general-usa-color-blue-warm-70v)",
         "modes": {
+            "default-dark": "var(--general-usa-color-blue-30)",
             "project-theme": "var(--usa-color-blue-warm-60)",
-            "project-theme-dark": "var(--usa-color-blue-warm-30v)"
+            "project-theme-dark": "var(--usa-color-blue-warm-30v)",
+            "forest": "var(--usa-color-green-cool-70v)",
+            "forest-dark": "var(--usa-color-green-cool-30)",
+            "lagoon": "var(--usa-color-mint-cool-70v)",
+            "lagoon-dark": "var(--usa-color-mint-cool-30)",
+            "plum": "var(--usa-color-violet-70v)",
+            "plum-dark": "var(--usa-color-violet-30)",
+            "berry": "var(--usa-color-magenta-70v)",
+            "berry-dark": "var(--usa-color-magenta-30)",
+            "clay": "var(--usa-color-orange-70v)",
+            "clay-dark": "var(--usa-color-orange-30)"
         }
     },
     "--theme-color-primary-darker": {
@@ -5475,8 +5739,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--general-usa-color-blue-warm-80v)",
         "modes": {
+            "default-dark": "var(--general-usa-color-blue-10)",
             "project-theme": "var(--general-usa-color-blue-warm-70v)",
-            "project-theme-dark": "var(--general-usa-color-blue-warm-20)"
+            "project-theme-dark": "var(--general-usa-color-blue-warm-20)",
+            "forest": "var(--usa-color-green-cool-80v)",
+            "forest-dark": "var(--usa-color-green-cool-10)",
+            "lagoon": "var(--usa-color-mint-cool-80v)",
+            "lagoon-dark": "var(--usa-color-mint-cool-10)",
+            "plum": "var(--usa-color-violet-80v)",
+            "plum-dark": "var(--usa-color-violet-10)",
+            "berry": "var(--usa-color-magenta-80v)",
+            "berry-dark": "var(--usa-color-magenta-10)",
+            "clay": "var(--usa-color-orange-80v)",
+            "clay-dark": "var(--usa-color-orange-10)"
         }
     },
     "--theme-color-primary-darkest": {
@@ -5487,8 +5762,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--general-usa-color-none)",
         "modes": {
+            "default-dark": "var(--general-usa-color-none)",
             "project-theme": "var(--general-usa-color-blue-warm-80)",
-            "project-theme-dark": "var(--general-usa-color-blue-warm-5)"
+            "project-theme-dark": "var(--general-usa-color-blue-warm-5)",
+            "forest": "var(--general-usa-color-none)",
+            "forest-dark": "var(--general-usa-color-none)",
+            "lagoon": "var(--general-usa-color-none)",
+            "lagoon-dark": "var(--general-usa-color-none)",
+            "plum": "var(--general-usa-color-none)",
+            "plum-dark": "var(--general-usa-color-none)",
+            "berry": "var(--general-usa-color-none)",
+            "berry-dark": "var(--general-usa-color-none)",
+            "clay": "var(--general-usa-color-none)",
+            "clay-dark": "var(--general-usa-color-none)"
         }
     },
     "--theme-color-secondary-lightest": {
@@ -5499,8 +5785,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--general-usa-color-none)",
         "modes": {
+            "default-dark": "var(--general-usa-color-none)",
             "project-theme": "var(--usa-color-gold-5)",
-            "project-theme-dark": "var(--general-usa-color-gold-80)"
+            "project-theme-dark": "var(--general-usa-color-gold-80)",
+            "forest": "var(--general-usa-color-none)",
+            "forest-dark": "var(--general-usa-color-none)",
+            "lagoon": "var(--general-usa-color-none)",
+            "lagoon-dark": "var(--general-usa-color-none)",
+            "plum": "var(--general-usa-color-none)",
+            "plum-dark": "var(--general-usa-color-none)",
+            "berry": "var(--general-usa-color-none)",
+            "berry-dark": "var(--general-usa-color-none)",
+            "clay": "var(--general-usa-color-none)",
+            "clay-dark": "var(--general-usa-color-none)"
         }
     },
     "--theme-color-secondary-lighter": {
@@ -5511,8 +5808,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--general-usa-color-red-cool-10v)",
         "modes": {
+            "default-dark": "var(--usa-color-red-70v)",
             "project-theme": "var(--general-usa-color-gold-10)",
-            "project-theme-dark": "var(--general-usa-color-gold-70)"
+            "project-theme-dark": "var(--general-usa-color-gold-70)",
+            "forest": "var(--usa-color-gold-10v)",
+            "forest-dark": "var(--usa-color-gold-70v)",
+            "lagoon": "var(--usa-color-orange-warm-10v)",
+            "lagoon-dark": "var(--usa-color-orange-warm-70v)",
+            "plum": "var(--usa-color-magenta-10v)",
+            "plum-dark": "var(--usa-color-magenta-70v)",
+            "berry": "var(--usa-color-violet-warm-10v)",
+            "berry-dark": "var(--usa-color-violet-warm-70v)",
+            "clay": "var(--usa-color-gold-10v)",
+            "clay-dark": "var(--usa-color-gold-70v)"
         }
     },
     "--theme-color-secondary-light": {
@@ -5523,8 +5831,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--general-usa-color-red-30)",
         "modes": {
+            "default-dark": "var(--general-usa-color-red-60)",
             "project-theme": "var(--usa-color-gold-30)",
-            "project-theme-dark": "var(--general-usa-color-gold-60)"
+            "project-theme-dark": "var(--general-usa-color-gold-60)",
+            "forest": "var(--usa-color-gold-30)",
+            "forest-dark": "var(--usa-color-gold-60)",
+            "lagoon": "var(--usa-color-orange-warm-30)",
+            "lagoon-dark": "var(--usa-color-orange-warm-60)",
+            "plum": "var(--usa-color-magenta-30)",
+            "plum-dark": "var(--usa-color-magenta-60)",
+            "berry": "var(--usa-color-violet-warm-30)",
+            "berry-dark": "var(--usa-color-violet-warm-60)",
+            "clay": "var(--usa-color-gold-30)",
+            "clay-dark": "var(--usa-color-gold-60)"
         }
     },
     "--theme-color-secondary-medium": {
@@ -5535,8 +5854,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--general-usa-color-red-50)",
         "modes": {
+            "default-dark": "var(--general-usa-color-red-50)",
             "project-theme": "var(--usa-color-gold-50)",
-            "project-theme-dark": "var(--usa-color-gold-50)"
+            "project-theme-dark": "var(--usa-color-gold-50)",
+            "forest": "var(--usa-color-gold-50)",
+            "forest-dark": "var(--usa-color-gold-50)",
+            "lagoon": "var(--usa-color-orange-warm-50)",
+            "lagoon-dark": "var(--usa-color-orange-warm-50)",
+            "plum": "var(--usa-color-magenta-50)",
+            "plum-dark": "var(--usa-color-magenta-50)",
+            "berry": "var(--usa-color-violet-warm-50)",
+            "berry-dark": "var(--usa-color-violet-warm-50)",
+            "clay": "var(--usa-color-gold-50)",
+            "clay-dark": "var(--usa-color-gold-50)"
         }
     },
     "--theme-color-secondary-vivid": {
@@ -5547,8 +5877,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--general-usa-color-red-cool-50v)",
         "modes": {
+            "default-dark": "var(--general-usa-color-red-cool-50v)",
             "project-theme": "var(--usa-color-gold-30v)",
-            "project-theme-dark": "var(--usa-color-gold-30v)"
+            "project-theme-dark": "var(--usa-color-gold-30v)",
+            "forest": "var(--usa-color-gold-50v)",
+            "forest-dark": "var(--usa-color-gold-50v)",
+            "lagoon": "var(--usa-color-orange-warm-50v)",
+            "lagoon-dark": "var(--usa-color-orange-warm-50v)",
+            "plum": "var(--usa-color-magenta-50v)",
+            "plum-dark": "var(--usa-color-magenta-50v)",
+            "berry": "var(--usa-color-violet-warm-50v)",
+            "berry-dark": "var(--usa-color-violet-warm-50v)",
+            "clay": "var(--usa-color-gold-50v)",
+            "clay-dark": "var(--usa-color-gold-50v)"
         }
     },
     "--theme-color-secondary-dark": {
@@ -5559,8 +5900,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--general-usa-color-red-60)",
         "modes": {
+            "default-dark": "var(--general-usa-color-red-30)",
             "project-theme": "var(--general-usa-color-gold-60)",
-            "project-theme-dark": "var(--usa-color-gold-30)"
+            "project-theme-dark": "var(--usa-color-gold-30)",
+            "forest": "var(--usa-color-gold-60)",
+            "forest-dark": "var(--usa-color-gold-30)",
+            "lagoon": "var(--usa-color-orange-warm-60)",
+            "lagoon-dark": "var(--usa-color-orange-warm-30)",
+            "plum": "var(--usa-color-magenta-60)",
+            "plum-dark": "var(--usa-color-magenta-30)",
+            "berry": "var(--usa-color-violet-warm-60)",
+            "berry-dark": "var(--usa-color-violet-warm-30)",
+            "clay": "var(--usa-color-gold-60)",
+            "clay-dark": "var(--usa-color-gold-30)"
         }
     },
     "--theme-color-secondary-darker": {
@@ -5571,8 +5923,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-red-70v)",
         "modes": {
+            "default-dark": "var(--general-usa-color-red-cool-10v)",
             "project-theme": "var(--general-usa-color-gold-70)",
-            "project-theme-dark": "var(--general-usa-color-gold-10)"
+            "project-theme-dark": "var(--general-usa-color-gold-10)",
+            "forest": "var(--usa-color-gold-70v)",
+            "forest-dark": "var(--usa-color-gold-10v)",
+            "lagoon": "var(--usa-color-orange-warm-70v)",
+            "lagoon-dark": "var(--usa-color-orange-warm-10v)",
+            "plum": "var(--usa-color-magenta-70v)",
+            "plum-dark": "var(--usa-color-magenta-10v)",
+            "berry": "var(--usa-color-violet-warm-70v)",
+            "berry-dark": "var(--usa-color-violet-warm-10v)",
+            "clay": "var(--usa-color-gold-70v)",
+            "clay-dark": "var(--usa-color-gold-10v)"
         }
     },
     "--theme-color-secondary-darkest": {
@@ -5583,8 +5946,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--general-usa-color-none)",
         "modes": {
+            "default-dark": "var(--general-usa-color-none)",
             "project-theme": "var(--general-usa-color-gold-80)",
-            "project-theme-dark": "var(--usa-color-gold-5)"
+            "project-theme-dark": "var(--usa-color-gold-5)",
+            "forest": "var(--general-usa-color-none)",
+            "forest-dark": "var(--general-usa-color-none)",
+            "lagoon": "var(--general-usa-color-none)",
+            "lagoon-dark": "var(--general-usa-color-none)",
+            "plum": "var(--general-usa-color-none)",
+            "plum-dark": "var(--general-usa-color-none)",
+            "berry": "var(--general-usa-color-none)",
+            "berry-dark": "var(--general-usa-color-none)",
+            "clay": "var(--general-usa-color-none)",
+            "clay-dark": "var(--general-usa-color-none)"
         }
     },
     "--theme-color-accent-cool-lightest": {
@@ -5595,8 +5969,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--general-usa-color-none)",
         "modes": {
+            "default-dark": "var(--general-usa-color-none)",
             "project-theme": "var(--usa-color-mint-5v)",
-            "project-theme-dark": "var(--usa-color-mint-80)"
+            "project-theme-dark": "var(--usa-color-mint-80)",
+            "forest": "var(--general-usa-color-none)",
+            "forest-dark": "var(--general-usa-color-none)",
+            "lagoon": "var(--general-usa-color-none)",
+            "lagoon-dark": "var(--general-usa-color-none)",
+            "plum": "var(--general-usa-color-none)",
+            "plum-dark": "var(--general-usa-color-none)",
+            "berry": "var(--general-usa-color-none)",
+            "berry-dark": "var(--general-usa-color-none)",
+            "clay": "var(--general-usa-color-none)",
+            "clay-dark": "var(--general-usa-color-none)"
         }
     },
     "--theme-color-accent-cool-lighter": {
@@ -5607,8 +5992,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--general-usa-color-blue-cool-5v)",
         "modes": {
+            "default-dark": "var(--usa-color-blue-cool-60v)",
             "project-theme": "var(--usa-color-mint-20)",
-            "project-theme-dark": "var(--usa-color-mint-70)"
+            "project-theme-dark": "var(--usa-color-mint-70)",
+            "forest": "var(--usa-color-mint-cool-5v)",
+            "forest-dark": "var(--usa-color-mint-cool-60v)",
+            "lagoon": "var(--usa-color-cyan-5v)",
+            "lagoon-dark": "var(--usa-color-cyan-60v)",
+            "plum": "var(--usa-color-indigo-cool-5v)",
+            "plum-dark": "var(--usa-color-indigo-cool-60v)",
+            "berry": "var(--usa-color-mint-cool-5v)",
+            "berry-dark": "var(--usa-color-mint-cool-60v)",
+            "clay": "var(--usa-color-cyan-5v)",
+            "clay-dark": "var(--usa-color-cyan-60v)"
         }
     },
     "--theme-color-accent-cool-light": {
@@ -5619,8 +6015,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-blue-cool-20v)",
         "modes": {
+            "default-dark": "var(--usa-color-blue-cool-40v)",
             "project-theme": "var(--usa-color-mint-30)",
-            "project-theme-dark": "var(--usa-color-mint-60)"
+            "project-theme-dark": "var(--usa-color-mint-60)",
+            "forest": "var(--usa-color-mint-cool-20v)",
+            "forest-dark": "var(--usa-color-mint-cool-40v)",
+            "lagoon": "var(--usa-color-cyan-20v)",
+            "lagoon-dark": "var(--usa-color-cyan-40v)",
+            "plum": "var(--usa-color-indigo-cool-20v)",
+            "plum-dark": "var(--usa-color-indigo-cool-40v)",
+            "berry": "var(--usa-color-mint-cool-20v)",
+            "berry-dark": "var(--usa-color-mint-cool-40v)",
+            "clay": "var(--usa-color-cyan-20v)",
+            "clay-dark": "var(--usa-color-cyan-40v)"
         }
     },
     "--theme-color-accent-cool-medium": {
@@ -5631,8 +6038,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-cyan-30v)",
         "modes": {
+            "default-dark": "var(--usa-color-cyan-30v)",
             "project-theme": "var(--usa-color-mint-50)",
-            "project-theme-dark": "var(--usa-color-mint-50)"
+            "project-theme-dark": "var(--usa-color-mint-50)",
+            "forest": "var(--usa-color-mint-cool-30v)",
+            "forest-dark": "var(--usa-color-mint-cool-30v)",
+            "lagoon": "var(--usa-color-cyan-30v)",
+            "lagoon-dark": "var(--usa-color-cyan-30v)",
+            "plum": "var(--usa-color-indigo-cool-30v)",
+            "plum-dark": "var(--usa-color-indigo-cool-30v)",
+            "berry": "var(--usa-color-mint-cool-30v)",
+            "berry-dark": "var(--usa-color-mint-cool-30v)",
+            "clay": "var(--usa-color-cyan-30v)",
+            "clay-dark": "var(--usa-color-cyan-30v)"
         }
     },
     "--theme-color-accent-cool-vivid": {
@@ -5643,8 +6061,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--general-usa-color-none)",
         "modes": {
+            "default-dark": "var(--general-usa-color-none)",
             "project-theme": "var(--usa-color-mint-30v)",
-            "project-theme-dark": "var(--usa-color-mint-30v)"
+            "project-theme-dark": "var(--usa-color-mint-30v)",
+            "forest": "var(--general-usa-color-none)",
+            "forest-dark": "var(--general-usa-color-none)",
+            "lagoon": "var(--general-usa-color-none)",
+            "lagoon-dark": "var(--general-usa-color-none)",
+            "plum": "var(--general-usa-color-none)",
+            "plum-dark": "var(--general-usa-color-none)",
+            "berry": "var(--general-usa-color-none)",
+            "berry-dark": "var(--general-usa-color-none)",
+            "clay": "var(--general-usa-color-none)",
+            "clay-dark": "var(--general-usa-color-none)"
         }
     },
     "--theme-color-accent-cool-dark": {
@@ -5655,8 +6084,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-blue-cool-40v)",
         "modes": {
+            "default-dark": "var(--usa-color-blue-cool-20v)",
             "project-theme": "var(--usa-color-mint-60)",
-            "project-theme-dark": "var(--usa-color-mint-30)"
+            "project-theme-dark": "var(--usa-color-mint-30)",
+            "forest": "var(--usa-color-mint-cool-40v)",
+            "forest-dark": "var(--usa-color-mint-cool-20v)",
+            "lagoon": "var(--usa-color-cyan-40v)",
+            "lagoon-dark": "var(--usa-color-cyan-20v)",
+            "plum": "var(--usa-color-indigo-cool-40v)",
+            "plum-dark": "var(--usa-color-indigo-cool-20v)",
+            "berry": "var(--usa-color-mint-cool-40v)",
+            "berry-dark": "var(--usa-color-mint-cool-20v)",
+            "clay": "var(--usa-color-cyan-40v)",
+            "clay-dark": "var(--usa-color-cyan-20v)"
         }
     },
     "--theme-color-accent-cool-darker": {
@@ -5667,8 +6107,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-blue-cool-60v)",
         "modes": {
+            "default-dark": "var(--general-usa-color-blue-cool-5v)",
             "project-theme": "var(--usa-color-mint-70)",
-            "project-theme-dark": "var(--usa-color-mint-20)"
+            "project-theme-dark": "var(--usa-color-mint-20)",
+            "forest": "var(--usa-color-mint-cool-60v)",
+            "forest-dark": "var(--usa-color-mint-cool-5v)",
+            "lagoon": "var(--usa-color-cyan-60v)",
+            "lagoon-dark": "var(--usa-color-cyan-5v)",
+            "plum": "var(--usa-color-indigo-cool-60v)",
+            "plum-dark": "var(--usa-color-indigo-cool-5v)",
+            "berry": "var(--usa-color-mint-cool-60v)",
+            "berry-dark": "var(--usa-color-mint-cool-5v)",
+            "clay": "var(--usa-color-cyan-60v)",
+            "clay-dark": "var(--usa-color-cyan-5v)"
         }
     },
     "--theme-color-accent-cool-darkest": {
@@ -5679,8 +6130,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--general-usa-color-none)",
         "modes": {
+            "default-dark": "var(--general-usa-color-none)",
             "project-theme": "var(--usa-color-mint-80)",
-            "project-theme-dark": "var(--usa-color-mint-5v)"
+            "project-theme-dark": "var(--usa-color-mint-5v)",
+            "forest": "var(--general-usa-color-none)",
+            "forest-dark": "var(--general-usa-color-none)",
+            "lagoon": "var(--general-usa-color-none)",
+            "lagoon-dark": "var(--general-usa-color-none)",
+            "plum": "var(--general-usa-color-none)",
+            "plum-dark": "var(--general-usa-color-none)",
+            "berry": "var(--general-usa-color-none)",
+            "berry-dark": "var(--general-usa-color-none)",
+            "clay": "var(--general-usa-color-none)",
+            "clay-dark": "var(--general-usa-color-none)"
         }
     },
     "--theme-color-accent-warm-lightest": {
@@ -5691,8 +6153,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--general-usa-color-none)",
         "modes": {
+            "default-dark": "var(--general-usa-color-none)",
             "project-theme": "var(--general-usa-color-indigo-5)",
-            "project-theme-dark": "var(--general-usa-color-indigo-80)"
+            "project-theme-dark": "var(--general-usa-color-indigo-80)",
+            "forest": "var(--general-usa-color-none)",
+            "forest-dark": "var(--general-usa-color-none)",
+            "lagoon": "var(--general-usa-color-none)",
+            "lagoon-dark": "var(--general-usa-color-none)",
+            "plum": "var(--general-usa-color-none)",
+            "plum-dark": "var(--general-usa-color-none)",
+            "berry": "var(--general-usa-color-none)",
+            "berry-dark": "var(--general-usa-color-none)",
+            "clay": "var(--general-usa-color-none)",
+            "clay-dark": "var(--general-usa-color-none)"
         }
     },
     "--theme-color-accent-warm-lighter": {
@@ -5703,8 +6176,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--general-usa-color-orange-10)",
         "modes": {
+            "default-dark": "var(--general-usa-color-orange-60)",
             "project-theme": "var(--general-usa-color-indigo-10)",
-            "project-theme-dark": "var(--usa-color-indigo-70v)"
+            "project-theme-dark": "var(--usa-color-indigo-70v)",
+            "forest": "var(--usa-color-orange-10)",
+            "forest-dark": "var(--usa-color-orange-60)",
+            "lagoon": "var(--usa-color-gold-10)",
+            "lagoon-dark": "var(--usa-color-gold-60)",
+            "plum": "var(--usa-color-orange-10)",
+            "plum-dark": "var(--usa-color-orange-60)",
+            "berry": "var(--usa-color-orange-warm-10)",
+            "berry-dark": "var(--usa-color-orange-warm-60)",
+            "clay": "var(--usa-color-red-warm-10)",
+            "clay-dark": "var(--usa-color-red-warm-60)"
         }
     },
     "--theme-color-accent-warm-light": {
@@ -5715,8 +6199,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--general-usa-color-orange-20v)",
         "modes": {
+            "default-dark": "var(--general-usa-color-orange-50v)",
             "project-theme": "var(--usa-color-indigo-40v)",
-            "project-theme-dark": "var(--usa-color-indigo-60v)"
+            "project-theme-dark": "var(--usa-color-indigo-60v)",
+            "forest": "var(--usa-color-orange-20v)",
+            "forest-dark": "var(--usa-color-orange-50v)",
+            "lagoon": "var(--usa-color-gold-20v)",
+            "lagoon-dark": "var(--usa-color-gold-50v)",
+            "plum": "var(--usa-color-orange-20v)",
+            "plum-dark": "var(--usa-color-orange-50v)",
+            "berry": "var(--usa-color-orange-warm-20v)",
+            "berry-dark": "var(--usa-color-orange-warm-50v)",
+            "clay": "var(--usa-color-red-warm-20v)",
+            "clay-dark": "var(--usa-color-red-warm-50v)"
         }
     },
     "--theme-color-accent-warm-medium": {
@@ -5727,8 +6222,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--general-usa-color-orange-30v)",
         "modes": {
+            "default-dark": "var(--general-usa-color-orange-30v)",
             "project-theme": "var(--usa-color-indigo-50)",
-            "project-theme-dark": "var(--usa-color-indigo-50)"
+            "project-theme-dark": "var(--usa-color-indigo-50)",
+            "forest": "var(--usa-color-orange-30v)",
+            "forest-dark": "var(--usa-color-orange-30v)",
+            "lagoon": "var(--usa-color-gold-30v)",
+            "lagoon-dark": "var(--usa-color-gold-30v)",
+            "plum": "var(--usa-color-orange-30v)",
+            "plum-dark": "var(--usa-color-orange-30v)",
+            "berry": "var(--usa-color-orange-warm-30v)",
+            "berry-dark": "var(--usa-color-orange-warm-30v)",
+            "clay": "var(--usa-color-red-warm-30v)",
+            "clay-dark": "var(--usa-color-red-warm-30v)"
         }
     },
     "--theme-color-accent-warm-vivid": {
@@ -5739,8 +6245,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--general-usa-color-none)",
         "modes": {
+            "default-dark": "var(--general-usa-color-none)",
             "project-theme": "var(--usa-color-indigo-warm-50v)",
-            "project-theme-dark": "var(--usa-color-indigo-warm-50v)"
+            "project-theme-dark": "var(--usa-color-indigo-warm-50v)",
+            "forest": "var(--general-usa-color-none)",
+            "forest-dark": "var(--general-usa-color-none)",
+            "lagoon": "var(--general-usa-color-none)",
+            "lagoon-dark": "var(--general-usa-color-none)",
+            "plum": "var(--general-usa-color-none)",
+            "plum-dark": "var(--general-usa-color-none)",
+            "berry": "var(--general-usa-color-none)",
+            "berry-dark": "var(--general-usa-color-none)",
+            "clay": "var(--general-usa-color-none)",
+            "clay-dark": "var(--general-usa-color-none)"
         }
     },
     "--theme-color-accent-warm-dark": {
@@ -5751,8 +6268,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--general-usa-color-orange-50v)",
         "modes": {
+            "default-dark": "var(--general-usa-color-orange-20v)",
             "project-theme": "var(--usa-color-indigo-60v)",
-            "project-theme-dark": "var(--usa-color-indigo-40v)"
+            "project-theme-dark": "var(--usa-color-indigo-40v)",
+            "forest": "var(--usa-color-orange-50v)",
+            "forest-dark": "var(--usa-color-orange-20v)",
+            "lagoon": "var(--usa-color-gold-50v)",
+            "lagoon-dark": "var(--usa-color-gold-20v)",
+            "plum": "var(--usa-color-orange-50v)",
+            "plum-dark": "var(--usa-color-orange-20v)",
+            "berry": "var(--usa-color-orange-warm-50v)",
+            "berry-dark": "var(--usa-color-orange-warm-20v)",
+            "clay": "var(--usa-color-red-warm-50v)",
+            "clay-dark": "var(--usa-color-red-warm-20v)"
         }
     },
     "--theme-color-accent-warm-darker": {
@@ -5763,8 +6291,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--general-usa-color-orange-60)",
         "modes": {
+            "default-dark": "var(--general-usa-color-orange-10)",
             "project-theme": "var(--usa-color-indigo-70v)",
-            "project-theme-dark": "var(--general-usa-color-indigo-10)"
+            "project-theme-dark": "var(--general-usa-color-indigo-10)",
+            "forest": "var(--usa-color-orange-60)",
+            "forest-dark": "var(--usa-color-orange-10)",
+            "lagoon": "var(--usa-color-gold-60)",
+            "lagoon-dark": "var(--usa-color-gold-10)",
+            "plum": "var(--usa-color-orange-60)",
+            "plum-dark": "var(--usa-color-orange-10)",
+            "berry": "var(--usa-color-orange-warm-60)",
+            "berry-dark": "var(--usa-color-orange-warm-10)",
+            "clay": "var(--usa-color-red-warm-60)",
+            "clay-dark": "var(--usa-color-red-warm-10)"
         }
     },
     "--theme-color-accent-warm-darkest": {
@@ -5775,8 +6314,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--general-usa-color-none)",
         "modes": {
+            "default-dark": "var(--general-usa-color-none)",
             "project-theme": "var(--general-usa-color-indigo-80)",
-            "project-theme-dark": "var(--general-usa-color-indigo-5)"
+            "project-theme-dark": "var(--general-usa-color-indigo-5)",
+            "forest": "var(--general-usa-color-none)",
+            "forest-dark": "var(--general-usa-color-none)",
+            "lagoon": "var(--general-usa-color-none)",
+            "lagoon-dark": "var(--general-usa-color-none)",
+            "plum": "var(--general-usa-color-none)",
+            "plum-dark": "var(--general-usa-color-none)",
+            "berry": "var(--general-usa-color-none)",
+            "berry-dark": "var(--general-usa-color-none)",
+            "clay": "var(--general-usa-color-none)",
+            "clay-dark": "var(--general-usa-color-none)"
         }
     },
     "--theme-color-info-lightest": {
@@ -5787,8 +6337,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-none)",
         "modes": {
+            "default-dark": "var(--usa-color-none)",
             "project-theme": "var(--usa-color-cyan-5)",
-            "project-theme-dark": "var(--usa-color-cyan-80)"
+            "project-theme-dark": "var(--usa-color-cyan-80)",
+            "forest": "var(--usa-color-none)",
+            "forest-dark": "var(--usa-color-none)",
+            "lagoon": "var(--usa-color-none)",
+            "lagoon-dark": "var(--usa-color-none)",
+            "plum": "var(--usa-color-none)",
+            "plum-dark": "var(--usa-color-none)",
+            "berry": "var(--usa-color-none)",
+            "berry-dark": "var(--usa-color-none)",
+            "clay": "var(--usa-color-none)",
+            "clay-dark": "var(--usa-color-none)"
         }
     },
     "--theme-color-info-lighter": {
@@ -5799,8 +6360,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-cyan-5)",
         "modes": {
+            "default-dark": "var(--usa-color-cyan-60)",
             "project-theme": "var(--general-usa-color-cyan-20)",
-            "project-theme-dark": "var(--general-usa-color-cyan-70)"
+            "project-theme-dark": "var(--general-usa-color-cyan-70)",
+            "forest": "var(--usa-color-cyan-5)",
+            "forest-dark": "var(--usa-color-cyan-60)",
+            "lagoon": "var(--usa-color-cyan-5)",
+            "lagoon-dark": "var(--usa-color-cyan-60)",
+            "plum": "var(--usa-color-cyan-5)",
+            "plum-dark": "var(--usa-color-cyan-60)",
+            "berry": "var(--usa-color-cyan-5)",
+            "berry-dark": "var(--usa-color-cyan-60)",
+            "clay": "var(--usa-color-cyan-5)",
+            "clay-dark": "var(--usa-color-cyan-60)"
         }
     },
     "--theme-color-info-light": {
@@ -5811,8 +6383,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-cyan-20)",
         "modes": {
+            "default-dark": "var(--usa-color-cyan-40v)",
             "project-theme": "var(--general-usa-color-cyan-30v)",
-            "project-theme-dark": "var(--general-usa-color-cyan-60v)"
+            "project-theme-dark": "var(--general-usa-color-cyan-60v)",
+            "forest": "var(--usa-color-cyan-20)",
+            "forest-dark": "var(--usa-color-cyan-40v)",
+            "lagoon": "var(--usa-color-cyan-20)",
+            "lagoon-dark": "var(--usa-color-cyan-40v)",
+            "plum": "var(--usa-color-cyan-20)",
+            "plum-dark": "var(--usa-color-cyan-40v)",
+            "berry": "var(--usa-color-cyan-20)",
+            "berry-dark": "var(--usa-color-cyan-40v)",
+            "clay": "var(--usa-color-cyan-20)",
+            "clay-dark": "var(--usa-color-cyan-40v)"
         }
     },
     "--theme-color-info-medium": {
@@ -5823,8 +6406,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-cyan-30)",
         "modes": {
+            "default-dark": "var(--usa-color-cyan-30)",
             "project-theme": "var(--usa-color-cyan-50v)",
-            "project-theme-dark": "var(--usa-color-cyan-50v)"
+            "project-theme-dark": "var(--usa-color-cyan-50v)",
+            "forest": "var(--usa-color-cyan-30)",
+            "forest-dark": "var(--usa-color-cyan-30)",
+            "lagoon": "var(--usa-color-cyan-30)",
+            "lagoon-dark": "var(--usa-color-cyan-30)",
+            "plum": "var(--usa-color-cyan-30)",
+            "plum-dark": "var(--usa-color-cyan-30)",
+            "berry": "var(--usa-color-cyan-30)",
+            "berry-dark": "var(--usa-color-cyan-30)",
+            "clay": "var(--usa-color-cyan-30)",
+            "clay-dark": "var(--usa-color-cyan-30)"
         }
     },
     "--theme-color-info-dark": {
@@ -5835,8 +6429,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-cyan-40v)",
         "modes": {
+            "default-dark": "var(--usa-color-cyan-20)",
             "project-theme": "var(--general-usa-color-cyan-60v)",
-            "project-theme-dark": "var(--general-usa-color-cyan-30v)"
+            "project-theme-dark": "var(--general-usa-color-cyan-30v)",
+            "forest": "var(--usa-color-cyan-40v)",
+            "forest-dark": "var(--usa-color-cyan-20)",
+            "lagoon": "var(--usa-color-cyan-40v)",
+            "lagoon-dark": "var(--usa-color-cyan-20)",
+            "plum": "var(--usa-color-cyan-40v)",
+            "plum-dark": "var(--usa-color-cyan-20)",
+            "berry": "var(--usa-color-cyan-40v)",
+            "berry-dark": "var(--usa-color-cyan-20)",
+            "clay": "var(--usa-color-cyan-40v)",
+            "clay-dark": "var(--usa-color-cyan-20)"
         }
     },
     "--theme-color-info-darker": {
@@ -5847,8 +6452,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-cyan-60)",
         "modes": {
+            "default-dark": "var(--usa-color-cyan-5)",
             "project-theme": "var(--general-usa-color-cyan-70)",
-            "project-theme-dark": "var(--general-usa-color-cyan-20)"
+            "project-theme-dark": "var(--general-usa-color-cyan-20)",
+            "forest": "var(--usa-color-cyan-60)",
+            "forest-dark": "var(--usa-color-cyan-5)",
+            "lagoon": "var(--usa-color-cyan-60)",
+            "lagoon-dark": "var(--usa-color-cyan-5)",
+            "plum": "var(--usa-color-cyan-60)",
+            "plum-dark": "var(--usa-color-cyan-5)",
+            "berry": "var(--usa-color-cyan-60)",
+            "berry-dark": "var(--usa-color-cyan-5)",
+            "clay": "var(--usa-color-cyan-60)",
+            "clay-dark": "var(--usa-color-cyan-5)"
         }
     },
     "--theme-color-info-darkest": {
@@ -5859,8 +6475,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-none)",
         "modes": {
+            "default-dark": "var(--usa-color-none)",
             "project-theme": "var(--usa-color-cyan-80)",
-            "project-theme-dark": "var(--usa-color-cyan-5)"
+            "project-theme-dark": "var(--usa-color-cyan-5)",
+            "forest": "var(--usa-color-none)",
+            "forest-dark": "var(--usa-color-none)",
+            "lagoon": "var(--usa-color-none)",
+            "lagoon-dark": "var(--usa-color-none)",
+            "plum": "var(--usa-color-none)",
+            "plum-dark": "var(--usa-color-none)",
+            "berry": "var(--usa-color-none)",
+            "berry-dark": "var(--usa-color-none)",
+            "clay": "var(--usa-color-none)",
+            "clay-dark": "var(--usa-color-none)"
         }
     },
     "--theme-color-success-lightest": {
@@ -5871,8 +6498,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--general-usa-color-none)",
         "modes": {
+            "default-dark": "var(--general-usa-color-none)",
             "project-theme": "var(--general-usa-color-green-cool-5)",
-            "project-theme-dark": "var(--usa-color-green-cool-80)"
+            "project-theme-dark": "var(--usa-color-green-cool-80)",
+            "forest": "var(--general-usa-color-none)",
+            "forest-dark": "var(--general-usa-color-none)",
+            "lagoon": "var(--general-usa-color-none)",
+            "lagoon-dark": "var(--general-usa-color-none)",
+            "plum": "var(--general-usa-color-none)",
+            "plum-dark": "var(--general-usa-color-none)",
+            "berry": "var(--general-usa-color-none)",
+            "berry-dark": "var(--general-usa-color-none)",
+            "clay": "var(--general-usa-color-none)",
+            "clay-dark": "var(--general-usa-color-none)"
         }
     },
     "--theme-color-success-lighter": {
@@ -5883,8 +6521,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--general-usa-color-green-cool-5)",
         "modes": {
+            "default-dark": "var(--usa-color-green-cool-60v)",
             "project-theme": "var(--general-usa-color-green-cool-20v)",
-            "project-theme-dark": "var(--general-usa-color-green-cool-70v)"
+            "project-theme-dark": "var(--general-usa-color-green-cool-70v)",
+            "forest": "var(--general-usa-color-green-cool-5)",
+            "forest-dark": "var(--usa-color-green-cool-60v)",
+            "lagoon": "var(--general-usa-color-green-cool-5)",
+            "lagoon-dark": "var(--usa-color-green-cool-60v)",
+            "plum": "var(--general-usa-color-green-cool-5)",
+            "plum-dark": "var(--usa-color-green-cool-60v)",
+            "berry": "var(--general-usa-color-green-cool-5)",
+            "berry-dark": "var(--usa-color-green-cool-60v)",
+            "clay": "var(--general-usa-color-green-cool-5)",
+            "clay-dark": "var(--usa-color-green-cool-60v)"
         }
     },
     "--theme-color-success-light": {
@@ -5895,8 +6544,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--general-usa-color-green-cool-20v)",
         "modes": {
+            "default-dark": "var(--usa-color-green-cool-50v)",
             "project-theme": "var(--general-usa-color-green-cool-40v)",
-            "project-theme-dark": "var(--general-usa-color-green-cool-60v)"
+            "project-theme-dark": "var(--general-usa-color-green-cool-60v)",
+            "forest": "var(--general-usa-color-green-cool-20v)",
+            "forest-dark": "var(--usa-color-green-cool-50v)",
+            "lagoon": "var(--general-usa-color-green-cool-20v)",
+            "lagoon-dark": "var(--usa-color-green-cool-50v)",
+            "plum": "var(--general-usa-color-green-cool-20v)",
+            "plum-dark": "var(--usa-color-green-cool-50v)",
+            "berry": "var(--general-usa-color-green-cool-20v)",
+            "berry-dark": "var(--usa-color-green-cool-50v)",
+            "clay": "var(--general-usa-color-green-cool-20v)",
+            "clay-dark": "var(--usa-color-green-cool-50v)"
         }
     },
     "--theme-color-success-medium": {
@@ -5907,8 +6567,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-green-cool-40v)",
         "modes": {
+            "default-dark": "var(--usa-color-green-cool-40v)",
             "project-theme": "var(--usa-color-green-cool-50v)",
-            "project-theme-dark": "var(--usa-color-green-cool-50v)"
+            "project-theme-dark": "var(--usa-color-green-cool-50v)",
+            "forest": "var(--usa-color-green-cool-40v)",
+            "forest-dark": "var(--usa-color-green-cool-40v)",
+            "lagoon": "var(--usa-color-green-cool-40v)",
+            "lagoon-dark": "var(--usa-color-green-cool-40v)",
+            "plum": "var(--usa-color-green-cool-40v)",
+            "plum-dark": "var(--usa-color-green-cool-40v)",
+            "berry": "var(--usa-color-green-cool-40v)",
+            "berry-dark": "var(--usa-color-green-cool-40v)",
+            "clay": "var(--usa-color-green-cool-40v)",
+            "clay-dark": "var(--usa-color-green-cool-40v)"
         }
     },
     "--theme-color-success-dark": {
@@ -5919,8 +6590,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-green-cool-50v)",
         "modes": {
+            "default-dark": "var(--general-usa-color-green-cool-20v)",
             "project-theme": "var(--general-usa-color-green-cool-60v)",
-            "project-theme-dark": "var(--general-usa-color-green-cool-40v)"
+            "project-theme-dark": "var(--general-usa-color-green-cool-40v)",
+            "forest": "var(--usa-color-green-cool-50v)",
+            "forest-dark": "var(--general-usa-color-green-cool-20v)",
+            "lagoon": "var(--usa-color-green-cool-50v)",
+            "lagoon-dark": "var(--general-usa-color-green-cool-20v)",
+            "plum": "var(--usa-color-green-cool-50v)",
+            "plum-dark": "var(--general-usa-color-green-cool-20v)",
+            "berry": "var(--usa-color-green-cool-50v)",
+            "berry-dark": "var(--general-usa-color-green-cool-20v)",
+            "clay": "var(--usa-color-green-cool-50v)",
+            "clay-dark": "var(--general-usa-color-green-cool-20v)"
         }
     },
     "--theme-color-success-darker": {
@@ -5931,8 +6613,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-green-cool-60v)",
         "modes": {
+            "default-dark": "var(--general-usa-color-green-cool-5)",
             "project-theme": "var(--general-usa-color-green-cool-70v)",
-            "project-theme-dark": "var(--general-usa-color-green-cool-20v)"
+            "project-theme-dark": "var(--general-usa-color-green-cool-20v)",
+            "forest": "var(--usa-color-green-cool-60v)",
+            "forest-dark": "var(--general-usa-color-green-cool-5)",
+            "lagoon": "var(--usa-color-green-cool-60v)",
+            "lagoon-dark": "var(--general-usa-color-green-cool-5)",
+            "plum": "var(--usa-color-green-cool-60v)",
+            "plum-dark": "var(--general-usa-color-green-cool-5)",
+            "berry": "var(--usa-color-green-cool-60v)",
+            "berry-dark": "var(--general-usa-color-green-cool-5)",
+            "clay": "var(--usa-color-green-cool-60v)",
+            "clay-dark": "var(--general-usa-color-green-cool-5)"
         }
     },
     "--theme-color-success-darkest": {
@@ -5943,8 +6636,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--general-usa-color-none)",
         "modes": {
+            "default-dark": "var(--general-usa-color-none)",
             "project-theme": "var(--usa-color-green-cool-80)",
-            "project-theme-dark": "var(--general-usa-color-green-cool-5)"
+            "project-theme-dark": "var(--general-usa-color-green-cool-5)",
+            "forest": "var(--general-usa-color-none)",
+            "forest-dark": "var(--general-usa-color-none)",
+            "lagoon": "var(--general-usa-color-none)",
+            "lagoon-dark": "var(--general-usa-color-none)",
+            "plum": "var(--general-usa-color-none)",
+            "plum-dark": "var(--general-usa-color-none)",
+            "berry": "var(--general-usa-color-none)",
+            "berry-dark": "var(--general-usa-color-none)",
+            "clay": "var(--general-usa-color-none)",
+            "clay-dark": "var(--general-usa-color-none)"
         }
     },
     "--theme-color-warning-lightest": {
@@ -5955,8 +6659,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--general-usa-color-none)",
         "modes": {
+            "default-dark": "var(--general-usa-color-none)",
             "project-theme": "var(--usa-color-yellow-5)",
-            "project-theme-dark": "var(--general-usa-color-yellow-80)"
+            "project-theme-dark": "var(--general-usa-color-yellow-80)",
+            "forest": "var(--general-usa-color-none)",
+            "forest-dark": "var(--general-usa-color-none)",
+            "lagoon": "var(--general-usa-color-none)",
+            "lagoon-dark": "var(--general-usa-color-none)",
+            "plum": "var(--general-usa-color-none)",
+            "plum-dark": "var(--general-usa-color-none)",
+            "berry": "var(--general-usa-color-none)",
+            "berry-dark": "var(--general-usa-color-none)",
+            "clay": "var(--general-usa-color-none)",
+            "clay-dark": "var(--general-usa-color-none)"
         }
     },
     "--theme-color-warning-lighter": {
@@ -5967,8 +6682,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--general-usa-color-yellow-5)",
         "modes": {
+            "default-dark": "var(--general-usa-color-gold-50v)",
             "project-theme": "var(--usa-color-yellow-20v)",
-            "project-theme-dark": "var(--general-usa-color-yellow-70)"
+            "project-theme-dark": "var(--general-usa-color-yellow-70)",
+            "forest": "var(--general-usa-color-yellow-5)",
+            "forest-dark": "var(--general-usa-color-gold-50v)",
+            "lagoon": "var(--general-usa-color-yellow-5)",
+            "lagoon-dark": "var(--general-usa-color-gold-50v)",
+            "plum": "var(--general-usa-color-yellow-5)",
+            "plum-dark": "var(--general-usa-color-gold-50v)",
+            "berry": "var(--general-usa-color-yellow-5)",
+            "berry-dark": "var(--general-usa-color-gold-50v)",
+            "clay": "var(--general-usa-color-yellow-5)",
+            "clay-dark": "var(--general-usa-color-gold-50v)"
         }
     },
     "--theme-color-warning-light": {
@@ -5979,8 +6705,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--general-usa-color-yellow-10v)",
         "modes": {
+            "default-dark": "var(--usa-color-gold-30v)",
             "project-theme": "var(--general-usa-color-yellow-30v)",
-            "project-theme-dark": "var(--usa-color-yellow-60)"
+            "project-theme-dark": "var(--usa-color-yellow-60)",
+            "forest": "var(--general-usa-color-yellow-10v)",
+            "forest-dark": "var(--usa-color-gold-30v)",
+            "lagoon": "var(--general-usa-color-yellow-10v)",
+            "lagoon-dark": "var(--usa-color-gold-30v)",
+            "plum": "var(--general-usa-color-yellow-10v)",
+            "plum-dark": "var(--usa-color-gold-30v)",
+            "berry": "var(--general-usa-color-yellow-10v)",
+            "berry-dark": "var(--usa-color-gold-30v)",
+            "clay": "var(--general-usa-color-yellow-10v)",
+            "clay-dark": "var(--usa-color-gold-30v)"
         }
     },
     "--theme-color-warning-medium": {
@@ -5991,8 +6728,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--general-usa-color-gold-20v)",
         "modes": {
+            "default-dark": "var(--general-usa-color-gold-20v)",
             "project-theme": "var(--general-usa-color-yellow-50v)",
-            "project-theme-dark": "var(--general-usa-color-yellow-50v)"
+            "project-theme-dark": "var(--general-usa-color-yellow-50v)",
+            "forest": "var(--general-usa-color-gold-20v)",
+            "forest-dark": "var(--general-usa-color-gold-20v)",
+            "lagoon": "var(--general-usa-color-gold-20v)",
+            "lagoon-dark": "var(--general-usa-color-gold-20v)",
+            "plum": "var(--general-usa-color-gold-20v)",
+            "plum-dark": "var(--general-usa-color-gold-20v)",
+            "berry": "var(--general-usa-color-gold-20v)",
+            "berry-dark": "var(--general-usa-color-gold-20v)",
+            "clay": "var(--general-usa-color-gold-20v)",
+            "clay-dark": "var(--general-usa-color-gold-20v)"
         }
     },
     "--theme-color-warning-dark": {
@@ -6003,8 +6751,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-gold-30v)",
         "modes": {
+            "default-dark": "var(--general-usa-color-yellow-10v)",
             "project-theme": "var(--usa-color-yellow-60)",
-            "project-theme-dark": "var(--general-usa-color-yellow-30v)"
+            "project-theme-dark": "var(--general-usa-color-yellow-30v)",
+            "forest": "var(--usa-color-gold-30v)",
+            "forest-dark": "var(--general-usa-color-yellow-10v)",
+            "lagoon": "var(--usa-color-gold-30v)",
+            "lagoon-dark": "var(--general-usa-color-yellow-10v)",
+            "plum": "var(--usa-color-gold-30v)",
+            "plum-dark": "var(--general-usa-color-yellow-10v)",
+            "berry": "var(--usa-color-gold-30v)",
+            "berry-dark": "var(--general-usa-color-yellow-10v)",
+            "clay": "var(--usa-color-gold-30v)",
+            "clay-dark": "var(--general-usa-color-yellow-10v)"
         }
     },
     "--theme-color-warning-darker": {
@@ -6015,8 +6774,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--general-usa-color-gold-50v)",
         "modes": {
+            "default-dark": "var(--general-usa-color-yellow-5)",
             "project-theme": "var(--general-usa-color-yellow-70)",
-            "project-theme-dark": "var(--usa-color-yellow-20v)"
+            "project-theme-dark": "var(--usa-color-yellow-20v)",
+            "forest": "var(--general-usa-color-gold-50v)",
+            "forest-dark": "var(--general-usa-color-yellow-5)",
+            "lagoon": "var(--general-usa-color-gold-50v)",
+            "lagoon-dark": "var(--general-usa-color-yellow-5)",
+            "plum": "var(--general-usa-color-gold-50v)",
+            "plum-dark": "var(--general-usa-color-yellow-5)",
+            "berry": "var(--general-usa-color-gold-50v)",
+            "berry-dark": "var(--general-usa-color-yellow-5)",
+            "clay": "var(--general-usa-color-gold-50v)",
+            "clay-dark": "var(--general-usa-color-yellow-5)"
         }
     },
     "--theme-color-warning-darkest": {
@@ -6027,8 +6797,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--general-usa-color-none)",
         "modes": {
+            "default-dark": "var(--general-usa-color-none)",
             "project-theme": "var(--general-usa-color-yellow-80)",
-            "project-theme-dark": "var(--usa-color-yellow-5)"
+            "project-theme-dark": "var(--usa-color-yellow-5)",
+            "forest": "var(--general-usa-color-none)",
+            "forest-dark": "var(--general-usa-color-none)",
+            "lagoon": "var(--general-usa-color-none)",
+            "lagoon-dark": "var(--general-usa-color-none)",
+            "plum": "var(--general-usa-color-none)",
+            "plum-dark": "var(--general-usa-color-none)",
+            "berry": "var(--general-usa-color-none)",
+            "berry-dark": "var(--general-usa-color-none)",
+            "clay": "var(--general-usa-color-none)",
+            "clay-dark": "var(--general-usa-color-none)"
         }
     },
     "--theme-color-error-lightest": {
@@ -6039,8 +6820,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--general-usa-color-none)",
         "modes": {
+            "default-dark": "var(--general-usa-color-none)",
             "project-theme": "var(--usa-color-red-10)",
-            "project-theme-dark": "var(--general-usa-color-red-80v)"
+            "project-theme-dark": "var(--general-usa-color-red-80v)",
+            "forest": "var(--general-usa-color-none)",
+            "forest-dark": "var(--general-usa-color-none)",
+            "lagoon": "var(--general-usa-color-none)",
+            "lagoon-dark": "var(--general-usa-color-none)",
+            "plum": "var(--general-usa-color-none)",
+            "plum-dark": "var(--general-usa-color-none)",
+            "berry": "var(--general-usa-color-none)",
+            "berry-dark": "var(--general-usa-color-none)",
+            "clay": "var(--general-usa-color-none)",
+            "clay-dark": "var(--general-usa-color-none)"
         }
     },
     "--theme-color-error-lighter": {
@@ -6051,8 +6843,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-red-warm-10)",
         "modes": {
+            "default-dark": "var(--general-usa-color-red-70)",
             "project-theme": "var(--general-usa-color-red-20)",
-            "project-theme-dark": "var(--general-usa-color-red-70v)"
+            "project-theme-dark": "var(--general-usa-color-red-70v)",
+            "forest": "var(--usa-color-red-warm-10)",
+            "forest-dark": "var(--general-usa-color-red-70)",
+            "lagoon": "var(--usa-color-red-warm-10)",
+            "lagoon-dark": "var(--general-usa-color-red-70)",
+            "plum": "var(--usa-color-red-warm-10)",
+            "plum-dark": "var(--general-usa-color-red-70)",
+            "berry": "var(--usa-color-red-warm-10)",
+            "berry-dark": "var(--general-usa-color-red-70)",
+            "clay": "var(--usa-color-red-warm-10)",
+            "clay-dark": "var(--general-usa-color-red-70)"
         }
     },
     "--theme-color-error-light": {
@@ -6063,8 +6866,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-red-warm-30v)",
         "modes": {
+            "default-dark": "var(--usa-color-red-60v)",
             "project-theme": "var(--general-usa-color-red-30)",
-            "project-theme-dark": "var(--usa-color-red-60v)"
+            "project-theme-dark": "var(--usa-color-red-60v)",
+            "forest": "var(--usa-color-red-warm-30v)",
+            "forest-dark": "var(--usa-color-red-60v)",
+            "lagoon": "var(--usa-color-red-warm-30v)",
+            "lagoon-dark": "var(--usa-color-red-60v)",
+            "plum": "var(--usa-color-red-warm-30v)",
+            "plum-dark": "var(--usa-color-red-60v)",
+            "berry": "var(--usa-color-red-warm-30v)",
+            "berry-dark": "var(--usa-color-red-60v)",
+            "clay": "var(--usa-color-red-warm-30v)",
+            "clay-dark": "var(--usa-color-red-60v)"
         }
     },
     "--theme-color-error-medium": {
@@ -6075,8 +6889,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-red-warm-50v)",
         "modes": {
+            "default-dark": "var(--usa-color-red-warm-50v)",
             "project-theme": "var(--general-usa-color-red-50v)",
-            "project-theme-dark": "var(--general-usa-color-red-50v)"
+            "project-theme-dark": "var(--general-usa-color-red-50v)",
+            "forest": "var(--usa-color-red-warm-50v)",
+            "forest-dark": "var(--usa-color-red-warm-50v)",
+            "lagoon": "var(--usa-color-red-warm-50v)",
+            "lagoon-dark": "var(--usa-color-red-warm-50v)",
+            "plum": "var(--usa-color-red-warm-50v)",
+            "plum-dark": "var(--usa-color-red-warm-50v)",
+            "berry": "var(--usa-color-red-warm-50v)",
+            "berry-dark": "var(--usa-color-red-warm-50v)",
+            "clay": "var(--usa-color-red-warm-50v)",
+            "clay-dark": "var(--usa-color-red-warm-50v)"
         }
     },
     "--theme-color-error-dark": {
@@ -6087,8 +6912,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-red-60v)",
         "modes": {
+            "default-dark": "var(--usa-color-red-warm-30v)",
             "project-theme": "var(--usa-color-red-60v)",
-            "project-theme-dark": "var(--general-usa-color-red-30)"
+            "project-theme-dark": "var(--general-usa-color-red-30)",
+            "forest": "var(--usa-color-red-60v)",
+            "forest-dark": "var(--usa-color-red-warm-30v)",
+            "lagoon": "var(--usa-color-red-60v)",
+            "lagoon-dark": "var(--usa-color-red-warm-30v)",
+            "plum": "var(--usa-color-red-60v)",
+            "plum-dark": "var(--usa-color-red-warm-30v)",
+            "berry": "var(--usa-color-red-60v)",
+            "berry-dark": "var(--usa-color-red-warm-30v)",
+            "clay": "var(--usa-color-red-60v)",
+            "clay-dark": "var(--usa-color-red-warm-30v)"
         }
     },
     "--theme-color-error-darker": {
@@ -6099,8 +6935,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--general-usa-color-red-70)",
         "modes": {
+            "default-dark": "var(--usa-color-red-warm-10)",
             "project-theme": "var(--general-usa-color-red-70v)",
-            "project-theme-dark": "var(--general-usa-color-red-20)"
+            "project-theme-dark": "var(--general-usa-color-red-20)",
+            "forest": "var(--general-usa-color-red-70)",
+            "forest-dark": "var(--usa-color-red-warm-10)",
+            "lagoon": "var(--general-usa-color-red-70)",
+            "lagoon-dark": "var(--usa-color-red-warm-10)",
+            "plum": "var(--general-usa-color-red-70)",
+            "plum-dark": "var(--usa-color-red-warm-10)",
+            "berry": "var(--general-usa-color-red-70)",
+            "berry-dark": "var(--usa-color-red-warm-10)",
+            "clay": "var(--general-usa-color-red-70)",
+            "clay-dark": "var(--usa-color-red-warm-10)"
         }
     },
     "--theme-color-error-darkest": {
@@ -6111,8 +6958,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--general-usa-color-none)",
         "modes": {
+            "default-dark": "var(--general-usa-color-none)",
             "project-theme": "var(--general-usa-color-red-80v)",
-            "project-theme-dark": "var(--usa-color-red-10)"
+            "project-theme-dark": "var(--usa-color-red-10)",
+            "forest": "var(--general-usa-color-none)",
+            "forest-dark": "var(--general-usa-color-none)",
+            "lagoon": "var(--general-usa-color-none)",
+            "lagoon-dark": "var(--general-usa-color-none)",
+            "plum": "var(--general-usa-color-none)",
+            "plum-dark": "var(--general-usa-color-none)",
+            "berry": "var(--general-usa-color-none)",
+            "berry-dark": "var(--general-usa-color-none)",
+            "clay": "var(--general-usa-color-none)",
+            "clay-dark": "var(--general-usa-color-none)"
         }
     },
     "--theme-color-emergency-medium": {
@@ -6123,8 +6981,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--general-usa-color-red-warm-60v)",
         "modes": {
+            "default-dark": "var(--general-usa-color-red-warm-60v)",
             "project-theme": "var(--general-usa-color-red-warm-60v)",
-            "project-theme-dark": "var(--general-usa-color-red-warm-60v)"
+            "project-theme-dark": "var(--general-usa-color-red-warm-60v)",
+            "forest": "var(--general-usa-color-red-warm-60v)",
+            "forest-dark": "var(--general-usa-color-red-warm-60v)",
+            "lagoon": "var(--general-usa-color-red-warm-60v)",
+            "lagoon-dark": "var(--general-usa-color-red-warm-60v)",
+            "plum": "var(--general-usa-color-red-warm-60v)",
+            "plum-dark": "var(--general-usa-color-red-warm-60v)",
+            "berry": "var(--general-usa-color-red-warm-60v)",
+            "berry-dark": "var(--general-usa-color-red-warm-60v)",
+            "clay": "var(--general-usa-color-red-warm-60v)",
+            "clay-dark": "var(--general-usa-color-red-warm-60v)"
         }
     },
     "--theme-color-emergency-dark": {
@@ -6135,8 +7004,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-red-warm-80)",
         "modes": {
+            "default-dark": "var(--usa-color-red-warm-80)",
             "project-theme": "var(--usa-color-red-warm-80)",
-            "project-theme-dark": "var(--usa-color-red-warm-80)"
+            "project-theme-dark": "var(--usa-color-red-warm-80)",
+            "forest": "var(--usa-color-red-warm-80)",
+            "forest-dark": "var(--usa-color-red-warm-80)",
+            "lagoon": "var(--usa-color-red-warm-80)",
+            "lagoon-dark": "var(--usa-color-red-warm-80)",
+            "plum": "var(--usa-color-red-warm-80)",
+            "plum-dark": "var(--usa-color-red-warm-80)",
+            "berry": "var(--usa-color-red-warm-80)",
+            "berry-dark": "var(--usa-color-red-warm-80)",
+            "clay": "var(--usa-color-red-warm-80)",
+            "clay-dark": "var(--usa-color-red-warm-80)"
         }
     },
     "--theme-color-disabled-lightest": {
@@ -6147,8 +7027,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--general-usa-color-none)",
         "modes": {
+            "default-dark": "var(--general-usa-color-none)",
             "project-theme": "var(--usa-color-black-transparent-10)",
-            "project-theme-dark": "var(--usa-color-white-transparent-10)"
+            "project-theme-dark": "var(--usa-color-white-transparent-10)",
+            "forest": "var(--general-usa-color-none)",
+            "forest-dark": "var(--general-usa-color-none)",
+            "lagoon": "var(--general-usa-color-none)",
+            "lagoon-dark": "var(--general-usa-color-none)",
+            "plum": "var(--general-usa-color-none)",
+            "plum-dark": "var(--general-usa-color-none)",
+            "berry": "var(--general-usa-color-none)",
+            "berry-dark": "var(--general-usa-color-none)",
+            "clay": "var(--general-usa-color-none)",
+            "clay-dark": "var(--general-usa-color-none)"
         }
     },
     "--theme-color-disabled-lighter": {
@@ -6159,8 +7050,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-gray-20)",
         "modes": {
+            "default-dark": "var(--usa-color-gray-80)",
             "project-theme": "var(--general-usa-color-black-transparent-20)",
-            "project-theme-dark": "var(--usa-color-white-transparent-20)"
+            "project-theme-dark": "var(--usa-color-white-transparent-20)",
+            "forest": "var(--usa-color-gray-20)",
+            "forest-dark": "var(--usa-color-gray-80)",
+            "lagoon": "var(--usa-color-gray-20)",
+            "lagoon-dark": "var(--usa-color-gray-80)",
+            "plum": "var(--usa-color-gray-20)",
+            "plum-dark": "var(--usa-color-gray-80)",
+            "berry": "var(--usa-color-gray-20)",
+            "berry-dark": "var(--usa-color-gray-80)",
+            "clay": "var(--usa-color-gray-20)",
+            "clay-dark": "var(--usa-color-gray-80)"
         }
     },
     "--theme-color-disabled-light": {
@@ -6171,8 +7073,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-gray-40)",
         "modes": {
+            "default-dark": "var(--usa-color-gray-60)",
             "project-theme": "var(--usa-color-black-transparent-40)",
-            "project-theme-dark": "var(--usa-color-white-transparent-40)"
+            "project-theme-dark": "var(--usa-color-white-transparent-40)",
+            "forest": "var(--usa-color-gray-40)",
+            "forest-dark": "var(--usa-color-gray-60)",
+            "lagoon": "var(--usa-color-gray-40)",
+            "lagoon-dark": "var(--usa-color-gray-60)",
+            "plum": "var(--usa-color-gray-40)",
+            "plum-dark": "var(--usa-color-gray-60)",
+            "berry": "var(--usa-color-gray-40)",
+            "berry-dark": "var(--usa-color-gray-60)",
+            "clay": "var(--usa-color-gray-40)",
+            "clay-dark": "var(--usa-color-gray-60)"
         }
     },
     "--theme-color-disabled-medium": {
@@ -6183,8 +7096,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-gray-50)",
         "modes": {
+            "default-dark": "var(--usa-color-gray-50)",
             "project-theme": "var(--general-usa-color-black-transparent-50)",
-            "project-theme-dark": "var(--usa-color-white-transparent-50)"
+            "project-theme-dark": "var(--usa-color-white-transparent-50)",
+            "forest": "var(--usa-color-gray-50)",
+            "forest-dark": "var(--usa-color-gray-50)",
+            "lagoon": "var(--usa-color-gray-50)",
+            "lagoon-dark": "var(--usa-color-gray-50)",
+            "plum": "var(--usa-color-gray-50)",
+            "plum-dark": "var(--usa-color-gray-50)",
+            "berry": "var(--usa-color-gray-50)",
+            "berry-dark": "var(--usa-color-gray-50)",
+            "clay": "var(--usa-color-gray-50)",
+            "clay-dark": "var(--usa-color-gray-50)"
         }
     },
     "--theme-color-disabled-dark": {
@@ -6195,8 +7119,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-gray-70)",
         "modes": {
+            "default-dark": "var(--usa-color-gray-30)",
             "project-theme": "var(--usa-color-black-transparent-70)",
-            "project-theme-dark": "var(--usa-color-white-transparent-70)"
+            "project-theme-dark": "var(--usa-color-white-transparent-70)",
+            "forest": "var(--usa-color-gray-70)",
+            "forest-dark": "var(--usa-color-gray-30)",
+            "lagoon": "var(--usa-color-gray-70)",
+            "lagoon-dark": "var(--usa-color-gray-30)",
+            "plum": "var(--usa-color-gray-70)",
+            "plum-dark": "var(--usa-color-gray-30)",
+            "berry": "var(--usa-color-gray-70)",
+            "berry-dark": "var(--usa-color-gray-30)",
+            "clay": "var(--usa-color-gray-70)",
+            "clay-dark": "var(--usa-color-gray-30)"
         }
     },
     "--theme-color-disabled-darker": {
@@ -6207,8 +7142,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-gray-90)",
         "modes": {
+            "default-dark": "var(--usa-color-gray-10)",
             "project-theme": "var(--usa-color-black-transparent-80)",
-            "project-theme-dark": "var(--usa-color-white-transparent-80)"
+            "project-theme-dark": "var(--usa-color-white-transparent-80)",
+            "forest": "var(--usa-color-gray-90)",
+            "forest-dark": "var(--usa-color-gray-10)",
+            "lagoon": "var(--usa-color-gray-90)",
+            "lagoon-dark": "var(--usa-color-gray-10)",
+            "plum": "var(--usa-color-gray-90)",
+            "plum-dark": "var(--usa-color-gray-10)",
+            "berry": "var(--usa-color-gray-90)",
+            "berry-dark": "var(--usa-color-gray-10)",
+            "clay": "var(--usa-color-gray-90)",
+            "clay-dark": "var(--usa-color-gray-10)"
         }
     },
     "--theme-color-disabled-darkest": {
@@ -6219,8 +7165,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--general-usa-color-none)",
         "modes": {
+            "default-dark": "var(--general-usa-color-none)",
             "project-theme": "var(--usa-color-black-transparent-90)",
-            "project-theme-dark": "var(--usa-color-white-transparent-90)"
+            "project-theme-dark": "var(--usa-color-white-transparent-90)",
+            "forest": "var(--general-usa-color-none)",
+            "forest-dark": "var(--general-usa-color-none)",
+            "lagoon": "var(--general-usa-color-none)",
+            "lagoon-dark": "var(--general-usa-color-none)",
+            "plum": "var(--general-usa-color-none)",
+            "plum-dark": "var(--general-usa-color-none)",
+            "berry": "var(--general-usa-color-none)",
+            "berry-dark": "var(--general-usa-color-none)",
+            "clay": "var(--general-usa-color-none)",
+            "clay-dark": "var(--general-usa-color-none)"
         }
     },
     "--theme-font-size-sans-3xs": {
@@ -6231,8 +7188,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-font-size-sans-2)",
         "modes": {
+            "default-dark": "var(--usa-font-size-sans-2)",
             "project-theme": "var(--usa-font-size-sans-2)",
-            "project-theme-dark": "var(--usa-font-size-sans-2)"
+            "project-theme-dark": "var(--usa-font-size-sans-2)",
+            "forest": "var(--usa-font-size-sans-2)",
+            "forest-dark": "var(--usa-font-size-sans-2)",
+            "lagoon": "var(--usa-font-size-sans-2)",
+            "lagoon-dark": "var(--usa-font-size-sans-2)",
+            "plum": "var(--usa-font-size-sans-2)",
+            "plum-dark": "var(--usa-font-size-sans-2)",
+            "berry": "var(--usa-font-size-sans-2)",
+            "berry-dark": "var(--usa-font-size-sans-2)",
+            "clay": "var(--usa-font-size-sans-2)",
+            "clay-dark": "var(--usa-font-size-sans-2)"
         }
     },
     "--theme-font-size-sans-2xs": {
@@ -6243,8 +7211,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-font-size-sans-3)",
         "modes": {
+            "default-dark": "var(--usa-font-size-sans-3)",
             "project-theme": "var(--usa-font-size-sans-3)",
-            "project-theme-dark": "var(--usa-font-size-sans-3)"
+            "project-theme-dark": "var(--usa-font-size-sans-3)",
+            "forest": "var(--usa-font-size-sans-3)",
+            "forest-dark": "var(--usa-font-size-sans-3)",
+            "lagoon": "var(--usa-font-size-sans-3)",
+            "lagoon-dark": "var(--usa-font-size-sans-3)",
+            "plum": "var(--usa-font-size-sans-3)",
+            "plum-dark": "var(--usa-font-size-sans-3)",
+            "berry": "var(--usa-font-size-sans-3)",
+            "berry-dark": "var(--usa-font-size-sans-3)",
+            "clay": "var(--usa-font-size-sans-3)",
+            "clay-dark": "var(--usa-font-size-sans-3)"
         }
     },
     "--theme-font-size-sans-xs": {
@@ -6255,8 +7234,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-font-size-sans-4)",
         "modes": {
+            "default-dark": "var(--usa-font-size-sans-4)",
             "project-theme": "var(--usa-font-size-sans-4)",
-            "project-theme-dark": "var(--usa-font-size-sans-4)"
+            "project-theme-dark": "var(--usa-font-size-sans-4)",
+            "forest": "var(--usa-font-size-sans-4)",
+            "forest-dark": "var(--usa-font-size-sans-4)",
+            "lagoon": "var(--usa-font-size-sans-4)",
+            "lagoon-dark": "var(--usa-font-size-sans-4)",
+            "plum": "var(--usa-font-size-sans-4)",
+            "plum-dark": "var(--usa-font-size-sans-4)",
+            "berry": "var(--usa-font-size-sans-4)",
+            "berry-dark": "var(--usa-font-size-sans-4)",
+            "clay": "var(--usa-font-size-sans-4)",
+            "clay-dark": "var(--usa-font-size-sans-4)"
         }
     },
     "--theme-font-size-sans-sm": {
@@ -6267,8 +7257,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-font-size-sans-5)",
         "modes": {
+            "default-dark": "var(--usa-font-size-sans-5)",
             "project-theme": "var(--usa-font-size-sans-5)",
-            "project-theme-dark": "var(--usa-font-size-sans-5)"
+            "project-theme-dark": "var(--usa-font-size-sans-5)",
+            "forest": "var(--usa-font-size-sans-5)",
+            "forest-dark": "var(--usa-font-size-sans-5)",
+            "lagoon": "var(--usa-font-size-sans-5)",
+            "lagoon-dark": "var(--usa-font-size-sans-5)",
+            "plum": "var(--usa-font-size-sans-5)",
+            "plum-dark": "var(--usa-font-size-sans-5)",
+            "berry": "var(--usa-font-size-sans-5)",
+            "berry-dark": "var(--usa-font-size-sans-5)",
+            "clay": "var(--usa-font-size-sans-5)",
+            "clay-dark": "var(--usa-font-size-sans-5)"
         }
     },
     "--theme-font-size-sans-md": {
@@ -6279,8 +7280,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-font-size-sans-6)",
         "modes": {
+            "default-dark": "var(--usa-font-size-sans-6)",
             "project-theme": "var(--usa-font-size-sans-6)",
-            "project-theme-dark": "var(--usa-font-size-sans-6)"
+            "project-theme-dark": "var(--usa-font-size-sans-6)",
+            "forest": "var(--usa-font-size-sans-6)",
+            "forest-dark": "var(--usa-font-size-sans-6)",
+            "lagoon": "var(--usa-font-size-sans-6)",
+            "lagoon-dark": "var(--usa-font-size-sans-6)",
+            "plum": "var(--usa-font-size-sans-6)",
+            "plum-dark": "var(--usa-font-size-sans-6)",
+            "berry": "var(--usa-font-size-sans-6)",
+            "berry-dark": "var(--usa-font-size-sans-6)",
+            "clay": "var(--usa-font-size-sans-6)",
+            "clay-dark": "var(--usa-font-size-sans-6)"
         }
     },
     "--theme-font-size-sans-lg": {
@@ -6291,8 +7303,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-font-size-sans-9)",
         "modes": {
+            "default-dark": "var(--usa-font-size-sans-9)",
             "project-theme": "var(--usa-font-size-sans-9)",
-            "project-theme-dark": "var(--usa-font-size-sans-9)"
+            "project-theme-dark": "var(--usa-font-size-sans-9)",
+            "forest": "var(--usa-font-size-sans-9)",
+            "forest-dark": "var(--usa-font-size-sans-9)",
+            "lagoon": "var(--usa-font-size-sans-9)",
+            "lagoon-dark": "var(--usa-font-size-sans-9)",
+            "plum": "var(--usa-font-size-sans-9)",
+            "plum-dark": "var(--usa-font-size-sans-9)",
+            "berry": "var(--usa-font-size-sans-9)",
+            "berry-dark": "var(--usa-font-size-sans-9)",
+            "clay": "var(--usa-font-size-sans-9)",
+            "clay-dark": "var(--usa-font-size-sans-9)"
         }
     },
     "--theme-font-size-sans-xl": {
@@ -6303,8 +7326,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-font-size-sans-12)",
         "modes": {
+            "default-dark": "var(--usa-font-size-sans-12)",
             "project-theme": "var(--usa-font-size-sans-12)",
-            "project-theme-dark": "var(--usa-font-size-sans-12)"
+            "project-theme-dark": "var(--usa-font-size-sans-12)",
+            "forest": "var(--usa-font-size-sans-12)",
+            "forest-dark": "var(--usa-font-size-sans-12)",
+            "lagoon": "var(--usa-font-size-sans-12)",
+            "lagoon-dark": "var(--usa-font-size-sans-12)",
+            "plum": "var(--usa-font-size-sans-12)",
+            "plum-dark": "var(--usa-font-size-sans-12)",
+            "berry": "var(--usa-font-size-sans-12)",
+            "berry-dark": "var(--usa-font-size-sans-12)",
+            "clay": "var(--usa-font-size-sans-12)",
+            "clay-dark": "var(--usa-font-size-sans-12)"
         }
     },
     "--theme-font-size-sans-2xl": {
@@ -6315,8 +7349,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-font-size-sans-14)",
         "modes": {
+            "default-dark": "var(--usa-font-size-sans-14)",
             "project-theme": "var(--usa-font-size-sans-14)",
-            "project-theme-dark": "var(--usa-font-size-sans-14)"
+            "project-theme-dark": "var(--usa-font-size-sans-14)",
+            "forest": "var(--usa-font-size-sans-14)",
+            "forest-dark": "var(--usa-font-size-sans-14)",
+            "lagoon": "var(--usa-font-size-sans-14)",
+            "lagoon-dark": "var(--usa-font-size-sans-14)",
+            "plum": "var(--usa-font-size-sans-14)",
+            "plum-dark": "var(--usa-font-size-sans-14)",
+            "berry": "var(--usa-font-size-sans-14)",
+            "berry-dark": "var(--usa-font-size-sans-14)",
+            "clay": "var(--usa-font-size-sans-14)",
+            "clay-dark": "var(--usa-font-size-sans-14)"
         }
     },
     "--theme-font-size-sans-3xl": {
@@ -6327,8 +7372,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-font-size-sans-15)",
         "modes": {
+            "default-dark": "var(--usa-font-size-sans-15)",
             "project-theme": "var(--usa-font-size-sans-15)",
-            "project-theme-dark": "var(--usa-font-size-sans-15)"
+            "project-theme-dark": "var(--usa-font-size-sans-15)",
+            "forest": "var(--usa-font-size-sans-15)",
+            "forest-dark": "var(--usa-font-size-sans-15)",
+            "lagoon": "var(--usa-font-size-sans-15)",
+            "lagoon-dark": "var(--usa-font-size-sans-15)",
+            "plum": "var(--usa-font-size-sans-15)",
+            "plum-dark": "var(--usa-font-size-sans-15)",
+            "berry": "var(--usa-font-size-sans-15)",
+            "berry-dark": "var(--usa-font-size-sans-15)",
+            "clay": "var(--usa-font-size-sans-15)",
+            "clay-dark": "var(--usa-font-size-sans-15)"
         }
     },
     "--theme-font-size-serif-3xs": {
@@ -6339,8 +7395,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-font-size-serif-2)",
         "modes": {
+            "default-dark": "var(--usa-font-size-serif-2)",
             "project-theme": "var(--usa-font-size-serif-2)",
-            "project-theme-dark": "var(--usa-font-size-serif-2)"
+            "project-theme-dark": "var(--usa-font-size-serif-2)",
+            "forest": "var(--usa-font-size-serif-2)",
+            "forest-dark": "var(--usa-font-size-serif-2)",
+            "lagoon": "var(--usa-font-size-serif-2)",
+            "lagoon-dark": "var(--usa-font-size-serif-2)",
+            "plum": "var(--usa-font-size-serif-2)",
+            "plum-dark": "var(--usa-font-size-serif-2)",
+            "berry": "var(--usa-font-size-serif-2)",
+            "berry-dark": "var(--usa-font-size-serif-2)",
+            "clay": "var(--usa-font-size-serif-2)",
+            "clay-dark": "var(--usa-font-size-serif-2)"
         }
     },
     "--theme-font-size-serif-2xs": {
@@ -6351,8 +7418,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-font-size-serif-3)",
         "modes": {
+            "default-dark": "var(--usa-font-size-serif-3)",
             "project-theme": "var(--usa-font-size-serif-3)",
-            "project-theme-dark": "var(--usa-font-size-serif-3)"
+            "project-theme-dark": "var(--usa-font-size-serif-3)",
+            "forest": "var(--usa-font-size-serif-3)",
+            "forest-dark": "var(--usa-font-size-serif-3)",
+            "lagoon": "var(--usa-font-size-serif-3)",
+            "lagoon-dark": "var(--usa-font-size-serif-3)",
+            "plum": "var(--usa-font-size-serif-3)",
+            "plum-dark": "var(--usa-font-size-serif-3)",
+            "berry": "var(--usa-font-size-serif-3)",
+            "berry-dark": "var(--usa-font-size-serif-3)",
+            "clay": "var(--usa-font-size-serif-3)",
+            "clay-dark": "var(--usa-font-size-serif-3)"
         }
     },
     "--theme-font-size-serif-xs": {
@@ -6363,8 +7441,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-font-size-serif-4)",
         "modes": {
+            "default-dark": "var(--usa-font-size-serif-4)",
             "project-theme": "var(--usa-font-size-serif-4)",
-            "project-theme-dark": "var(--usa-font-size-serif-4)"
+            "project-theme-dark": "var(--usa-font-size-serif-4)",
+            "forest": "var(--usa-font-size-serif-4)",
+            "forest-dark": "var(--usa-font-size-serif-4)",
+            "lagoon": "var(--usa-font-size-serif-4)",
+            "lagoon-dark": "var(--usa-font-size-serif-4)",
+            "plum": "var(--usa-font-size-serif-4)",
+            "plum-dark": "var(--usa-font-size-serif-4)",
+            "berry": "var(--usa-font-size-serif-4)",
+            "berry-dark": "var(--usa-font-size-serif-4)",
+            "clay": "var(--usa-font-size-serif-4)",
+            "clay-dark": "var(--usa-font-size-serif-4)"
         }
     },
     "--theme-font-size-serif-sm": {
@@ -6375,8 +7464,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-font-size-serif-5)",
         "modes": {
+            "default-dark": "var(--usa-font-size-serif-5)",
             "project-theme": "var(--usa-font-size-serif-5)",
-            "project-theme-dark": "var(--usa-font-size-serif-5)"
+            "project-theme-dark": "var(--usa-font-size-serif-5)",
+            "forest": "var(--usa-font-size-serif-5)",
+            "forest-dark": "var(--usa-font-size-serif-5)",
+            "lagoon": "var(--usa-font-size-serif-5)",
+            "lagoon-dark": "var(--usa-font-size-serif-5)",
+            "plum": "var(--usa-font-size-serif-5)",
+            "plum-dark": "var(--usa-font-size-serif-5)",
+            "berry": "var(--usa-font-size-serif-5)",
+            "berry-dark": "var(--usa-font-size-serif-5)",
+            "clay": "var(--usa-font-size-serif-5)",
+            "clay-dark": "var(--usa-font-size-serif-5)"
         }
     },
     "--theme-font-size-serif-md": {
@@ -6387,8 +7487,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-font-size-serif-6)",
         "modes": {
+            "default-dark": "var(--usa-font-size-serif-6)",
             "project-theme": "var(--usa-font-size-serif-6)",
-            "project-theme-dark": "var(--usa-font-size-serif-6)"
+            "project-theme-dark": "var(--usa-font-size-serif-6)",
+            "forest": "var(--usa-font-size-serif-6)",
+            "forest-dark": "var(--usa-font-size-serif-6)",
+            "lagoon": "var(--usa-font-size-serif-6)",
+            "lagoon-dark": "var(--usa-font-size-serif-6)",
+            "plum": "var(--usa-font-size-serif-6)",
+            "plum-dark": "var(--usa-font-size-serif-6)",
+            "berry": "var(--usa-font-size-serif-6)",
+            "berry-dark": "var(--usa-font-size-serif-6)",
+            "clay": "var(--usa-font-size-serif-6)",
+            "clay-dark": "var(--usa-font-size-serif-6)"
         }
     },
     "--theme-font-size-serif-lg": {
@@ -6399,8 +7510,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-font-size-serif-9)",
         "modes": {
+            "default-dark": "var(--usa-font-size-serif-9)",
             "project-theme": "var(--usa-font-size-serif-9)",
-            "project-theme-dark": "var(--usa-font-size-serif-9)"
+            "project-theme-dark": "var(--usa-font-size-serif-9)",
+            "forest": "var(--usa-font-size-serif-9)",
+            "forest-dark": "var(--usa-font-size-serif-9)",
+            "lagoon": "var(--usa-font-size-serif-9)",
+            "lagoon-dark": "var(--usa-font-size-serif-9)",
+            "plum": "var(--usa-font-size-serif-9)",
+            "plum-dark": "var(--usa-font-size-serif-9)",
+            "berry": "var(--usa-font-size-serif-9)",
+            "berry-dark": "var(--usa-font-size-serif-9)",
+            "clay": "var(--usa-font-size-serif-9)",
+            "clay-dark": "var(--usa-font-size-serif-9)"
         }
     },
     "--theme-font-size-serif-xl": {
@@ -6411,8 +7533,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-font-size-serif-12)",
         "modes": {
+            "default-dark": "var(--usa-font-size-serif-12)",
             "project-theme": "var(--usa-font-size-serif-12)",
-            "project-theme-dark": "var(--usa-font-size-serif-12)"
+            "project-theme-dark": "var(--usa-font-size-serif-12)",
+            "forest": "var(--usa-font-size-serif-12)",
+            "forest-dark": "var(--usa-font-size-serif-12)",
+            "lagoon": "var(--usa-font-size-serif-12)",
+            "lagoon-dark": "var(--usa-font-size-serif-12)",
+            "plum": "var(--usa-font-size-serif-12)",
+            "plum-dark": "var(--usa-font-size-serif-12)",
+            "berry": "var(--usa-font-size-serif-12)",
+            "berry-dark": "var(--usa-font-size-serif-12)",
+            "clay": "var(--usa-font-size-serif-12)",
+            "clay-dark": "var(--usa-font-size-serif-12)"
         }
     },
     "--theme-font-size-serif-2xl": {
@@ -6423,8 +7556,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-font-size-serif-14)",
         "modes": {
+            "default-dark": "var(--usa-font-size-serif-14)",
             "project-theme": "var(--usa-font-size-serif-14)",
-            "project-theme-dark": "var(--usa-font-size-serif-14)"
+            "project-theme-dark": "var(--usa-font-size-serif-14)",
+            "forest": "var(--usa-font-size-serif-14)",
+            "forest-dark": "var(--usa-font-size-serif-14)",
+            "lagoon": "var(--usa-font-size-serif-14)",
+            "lagoon-dark": "var(--usa-font-size-serif-14)",
+            "plum": "var(--usa-font-size-serif-14)",
+            "plum-dark": "var(--usa-font-size-serif-14)",
+            "berry": "var(--usa-font-size-serif-14)",
+            "berry-dark": "var(--usa-font-size-serif-14)",
+            "clay": "var(--usa-font-size-serif-14)",
+            "clay-dark": "var(--usa-font-size-serif-14)"
         }
     },
     "--theme-font-size-serif-3xl": {
@@ -6435,8 +7579,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-font-size-serif-15)",
         "modes": {
+            "default-dark": "var(--usa-font-size-serif-15)",
             "project-theme": "var(--usa-font-size-serif-15)",
-            "project-theme-dark": "var(--usa-font-size-serif-15)"
+            "project-theme-dark": "var(--usa-font-size-serif-15)",
+            "forest": "var(--usa-font-size-serif-15)",
+            "forest-dark": "var(--usa-font-size-serif-15)",
+            "lagoon": "var(--usa-font-size-serif-15)",
+            "lagoon-dark": "var(--usa-font-size-serif-15)",
+            "plum": "var(--usa-font-size-serif-15)",
+            "plum-dark": "var(--usa-font-size-serif-15)",
+            "berry": "var(--usa-font-size-serif-15)",
+            "berry-dark": "var(--usa-font-size-serif-15)",
+            "clay": "var(--usa-font-size-serif-15)",
+            "clay-dark": "var(--usa-font-size-serif-15)"
         }
     },
     "--theme-font-size-mono-3xs": {
@@ -6447,8 +7602,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-font-size-mono-2)",
         "modes": {
+            "default-dark": "var(--usa-font-size-mono-2)",
             "project-theme": "var(--usa-font-size-mono-2)",
-            "project-theme-dark": "var(--usa-font-size-mono-2)"
+            "project-theme-dark": "var(--usa-font-size-mono-2)",
+            "forest": "var(--usa-font-size-mono-2)",
+            "forest-dark": "var(--usa-font-size-mono-2)",
+            "lagoon": "var(--usa-font-size-mono-2)",
+            "lagoon-dark": "var(--usa-font-size-mono-2)",
+            "plum": "var(--usa-font-size-mono-2)",
+            "plum-dark": "var(--usa-font-size-mono-2)",
+            "berry": "var(--usa-font-size-mono-2)",
+            "berry-dark": "var(--usa-font-size-mono-2)",
+            "clay": "var(--usa-font-size-mono-2)",
+            "clay-dark": "var(--usa-font-size-mono-2)"
         }
     },
     "--theme-font-size-mono-2xs": {
@@ -6459,8 +7625,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-font-size-mono-3)",
         "modes": {
+            "default-dark": "var(--usa-font-size-mono-3)",
             "project-theme": "var(--usa-font-size-mono-3)",
-            "project-theme-dark": "var(--usa-font-size-mono-3)"
+            "project-theme-dark": "var(--usa-font-size-mono-3)",
+            "forest": "var(--usa-font-size-mono-3)",
+            "forest-dark": "var(--usa-font-size-mono-3)",
+            "lagoon": "var(--usa-font-size-mono-3)",
+            "lagoon-dark": "var(--usa-font-size-mono-3)",
+            "plum": "var(--usa-font-size-mono-3)",
+            "plum-dark": "var(--usa-font-size-mono-3)",
+            "berry": "var(--usa-font-size-mono-3)",
+            "berry-dark": "var(--usa-font-size-mono-3)",
+            "clay": "var(--usa-font-size-mono-3)",
+            "clay-dark": "var(--usa-font-size-mono-3)"
         }
     },
     "--theme-font-size-mono-xs": {
@@ -6471,8 +7648,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-font-size-mono-4)",
         "modes": {
+            "default-dark": "var(--usa-font-size-mono-4)",
             "project-theme": "var(--usa-font-size-mono-4)",
-            "project-theme-dark": "var(--usa-font-size-mono-4)"
+            "project-theme-dark": "var(--usa-font-size-mono-4)",
+            "forest": "var(--usa-font-size-mono-4)",
+            "forest-dark": "var(--usa-font-size-mono-4)",
+            "lagoon": "var(--usa-font-size-mono-4)",
+            "lagoon-dark": "var(--usa-font-size-mono-4)",
+            "plum": "var(--usa-font-size-mono-4)",
+            "plum-dark": "var(--usa-font-size-mono-4)",
+            "berry": "var(--usa-font-size-mono-4)",
+            "berry-dark": "var(--usa-font-size-mono-4)",
+            "clay": "var(--usa-font-size-mono-4)",
+            "clay-dark": "var(--usa-font-size-mono-4)"
         }
     },
     "--theme-font-size-mono-sm": {
@@ -6483,8 +7671,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-font-size-mono-5)",
         "modes": {
+            "default-dark": "var(--usa-font-size-mono-5)",
             "project-theme": "var(--usa-font-size-mono-5)",
-            "project-theme-dark": "var(--usa-font-size-mono-5)"
+            "project-theme-dark": "var(--usa-font-size-mono-5)",
+            "forest": "var(--usa-font-size-mono-5)",
+            "forest-dark": "var(--usa-font-size-mono-5)",
+            "lagoon": "var(--usa-font-size-mono-5)",
+            "lagoon-dark": "var(--usa-font-size-mono-5)",
+            "plum": "var(--usa-font-size-mono-5)",
+            "plum-dark": "var(--usa-font-size-mono-5)",
+            "berry": "var(--usa-font-size-mono-5)",
+            "berry-dark": "var(--usa-font-size-mono-5)",
+            "clay": "var(--usa-font-size-mono-5)",
+            "clay-dark": "var(--usa-font-size-mono-5)"
         }
     },
     "--theme-font-size-mono-md": {
@@ -6495,8 +7694,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-font-size-mono-6)",
         "modes": {
+            "default-dark": "var(--usa-font-size-mono-6)",
             "project-theme": "var(--usa-font-size-mono-6)",
-            "project-theme-dark": "var(--usa-font-size-mono-6)"
+            "project-theme-dark": "var(--usa-font-size-mono-6)",
+            "forest": "var(--usa-font-size-mono-6)",
+            "forest-dark": "var(--usa-font-size-mono-6)",
+            "lagoon": "var(--usa-font-size-mono-6)",
+            "lagoon-dark": "var(--usa-font-size-mono-6)",
+            "plum": "var(--usa-font-size-mono-6)",
+            "plum-dark": "var(--usa-font-size-mono-6)",
+            "berry": "var(--usa-font-size-mono-6)",
+            "berry-dark": "var(--usa-font-size-mono-6)",
+            "clay": "var(--usa-font-size-mono-6)",
+            "clay-dark": "var(--usa-font-size-mono-6)"
         }
     },
     "--theme-font-size-mono-lg": {
@@ -6507,8 +7717,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-font-size-mono-9)",
         "modes": {
+            "default-dark": "var(--usa-font-size-mono-9)",
             "project-theme": "var(--usa-font-size-mono-9)",
-            "project-theme-dark": "var(--usa-font-size-mono-9)"
+            "project-theme-dark": "var(--usa-font-size-mono-9)",
+            "forest": "var(--usa-font-size-mono-9)",
+            "forest-dark": "var(--usa-font-size-mono-9)",
+            "lagoon": "var(--usa-font-size-mono-9)",
+            "lagoon-dark": "var(--usa-font-size-mono-9)",
+            "plum": "var(--usa-font-size-mono-9)",
+            "plum-dark": "var(--usa-font-size-mono-9)",
+            "berry": "var(--usa-font-size-mono-9)",
+            "berry-dark": "var(--usa-font-size-mono-9)",
+            "clay": "var(--usa-font-size-mono-9)",
+            "clay-dark": "var(--usa-font-size-mono-9)"
         }
     },
     "--theme-font-size-mono-xl": {
@@ -6519,8 +7740,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-font-size-mono-12)",
         "modes": {
+            "default-dark": "var(--usa-font-size-mono-12)",
             "project-theme": "var(--usa-font-size-mono-12)",
-            "project-theme-dark": "var(--usa-font-size-mono-12)"
+            "project-theme-dark": "var(--usa-font-size-mono-12)",
+            "forest": "var(--usa-font-size-mono-12)",
+            "forest-dark": "var(--usa-font-size-mono-12)",
+            "lagoon": "var(--usa-font-size-mono-12)",
+            "lagoon-dark": "var(--usa-font-size-mono-12)",
+            "plum": "var(--usa-font-size-mono-12)",
+            "plum-dark": "var(--usa-font-size-mono-12)",
+            "berry": "var(--usa-font-size-mono-12)",
+            "berry-dark": "var(--usa-font-size-mono-12)",
+            "clay": "var(--usa-font-size-mono-12)",
+            "clay-dark": "var(--usa-font-size-mono-12)"
         }
     },
     "--theme-font-size-mono-2xl": {
@@ -6531,8 +7763,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-font-size-mono-14)",
         "modes": {
+            "default-dark": "var(--usa-font-size-mono-14)",
             "project-theme": "var(--usa-font-size-mono-14)",
-            "project-theme-dark": "var(--usa-font-size-mono-14)"
+            "project-theme-dark": "var(--usa-font-size-mono-14)",
+            "forest": "var(--usa-font-size-mono-14)",
+            "forest-dark": "var(--usa-font-size-mono-14)",
+            "lagoon": "var(--usa-font-size-mono-14)",
+            "lagoon-dark": "var(--usa-font-size-mono-14)",
+            "plum": "var(--usa-font-size-mono-14)",
+            "plum-dark": "var(--usa-font-size-mono-14)",
+            "berry": "var(--usa-font-size-mono-14)",
+            "berry-dark": "var(--usa-font-size-mono-14)",
+            "clay": "var(--usa-font-size-mono-14)",
+            "clay-dark": "var(--usa-font-size-mono-14)"
         }
     },
     "--theme-font-size-mono-3xl": {
@@ -6543,8 +7786,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-font-size-mono-15)",
         "modes": {
+            "default-dark": "var(--usa-font-size-mono-15)",
             "project-theme": "var(--usa-font-size-mono-15)",
-            "project-theme-dark": "var(--usa-font-size-mono-15)"
+            "project-theme-dark": "var(--usa-font-size-mono-15)",
+            "forest": "var(--usa-font-size-mono-15)",
+            "forest-dark": "var(--usa-font-size-mono-15)",
+            "lagoon": "var(--usa-font-size-mono-15)",
+            "lagoon-dark": "var(--usa-font-size-mono-15)",
+            "plum": "var(--usa-font-size-mono-15)",
+            "plum-dark": "var(--usa-font-size-mono-15)",
+            "berry": "var(--usa-font-size-mono-15)",
+            "berry-dark": "var(--usa-font-size-mono-15)",
+            "clay": "var(--usa-font-size-mono-15)",
+            "clay-dark": "var(--usa-font-size-mono-15)"
         }
     },
     "--theme-font-size-proto-3xs": {
@@ -6555,8 +7809,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-font-size-proto-2)",
         "modes": {
+            "default-dark": "var(--usa-font-size-proto-2)",
             "project-theme": "var(--usa-font-size-proto-2)",
-            "project-theme-dark": "var(--usa-font-size-proto-2)"
+            "project-theme-dark": "var(--usa-font-size-proto-2)",
+            "forest": "var(--usa-font-size-proto-2)",
+            "forest-dark": "var(--usa-font-size-proto-2)",
+            "lagoon": "var(--usa-font-size-proto-2)",
+            "lagoon-dark": "var(--usa-font-size-proto-2)",
+            "plum": "var(--usa-font-size-proto-2)",
+            "plum-dark": "var(--usa-font-size-proto-2)",
+            "berry": "var(--usa-font-size-proto-2)",
+            "berry-dark": "var(--usa-font-size-proto-2)",
+            "clay": "var(--usa-font-size-proto-2)",
+            "clay-dark": "var(--usa-font-size-proto-2)"
         }
     },
     "--theme-font-size-proto-2xs": {
@@ -6567,8 +7832,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-font-size-proto-3)",
         "modes": {
+            "default-dark": "var(--usa-font-size-proto-3)",
             "project-theme": "var(--usa-font-size-proto-3)",
-            "project-theme-dark": "var(--usa-font-size-proto-3)"
+            "project-theme-dark": "var(--usa-font-size-proto-3)",
+            "forest": "var(--usa-font-size-proto-3)",
+            "forest-dark": "var(--usa-font-size-proto-3)",
+            "lagoon": "var(--usa-font-size-proto-3)",
+            "lagoon-dark": "var(--usa-font-size-proto-3)",
+            "plum": "var(--usa-font-size-proto-3)",
+            "plum-dark": "var(--usa-font-size-proto-3)",
+            "berry": "var(--usa-font-size-proto-3)",
+            "berry-dark": "var(--usa-font-size-proto-3)",
+            "clay": "var(--usa-font-size-proto-3)",
+            "clay-dark": "var(--usa-font-size-proto-3)"
         }
     },
     "--theme-font-size-proto-xs": {
@@ -6579,8 +7855,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-font-size-proto-4)",
         "modes": {
+            "default-dark": "var(--usa-font-size-proto-4)",
             "project-theme": "var(--usa-font-size-proto-4)",
-            "project-theme-dark": "var(--usa-font-size-proto-4)"
+            "project-theme-dark": "var(--usa-font-size-proto-4)",
+            "forest": "var(--usa-font-size-proto-4)",
+            "forest-dark": "var(--usa-font-size-proto-4)",
+            "lagoon": "var(--usa-font-size-proto-4)",
+            "lagoon-dark": "var(--usa-font-size-proto-4)",
+            "plum": "var(--usa-font-size-proto-4)",
+            "plum-dark": "var(--usa-font-size-proto-4)",
+            "berry": "var(--usa-font-size-proto-4)",
+            "berry-dark": "var(--usa-font-size-proto-4)",
+            "clay": "var(--usa-font-size-proto-4)",
+            "clay-dark": "var(--usa-font-size-proto-4)"
         }
     },
     "--theme-font-size-proto-sm": {
@@ -6591,8 +7878,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-font-size-proto-5)",
         "modes": {
+            "default-dark": "var(--usa-font-size-proto-5)",
             "project-theme": "var(--usa-font-size-proto-5)",
-            "project-theme-dark": "var(--usa-font-size-proto-5)"
+            "project-theme-dark": "var(--usa-font-size-proto-5)",
+            "forest": "var(--usa-font-size-proto-5)",
+            "forest-dark": "var(--usa-font-size-proto-5)",
+            "lagoon": "var(--usa-font-size-proto-5)",
+            "lagoon-dark": "var(--usa-font-size-proto-5)",
+            "plum": "var(--usa-font-size-proto-5)",
+            "plum-dark": "var(--usa-font-size-proto-5)",
+            "berry": "var(--usa-font-size-proto-5)",
+            "berry-dark": "var(--usa-font-size-proto-5)",
+            "clay": "var(--usa-font-size-proto-5)",
+            "clay-dark": "var(--usa-font-size-proto-5)"
         }
     },
     "--theme-font-size-proto-md": {
@@ -6603,8 +7901,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-font-size-proto-6)",
         "modes": {
+            "default-dark": "var(--usa-font-size-proto-6)",
             "project-theme": "var(--usa-font-size-proto-6)",
-            "project-theme-dark": "var(--usa-font-size-proto-6)"
+            "project-theme-dark": "var(--usa-font-size-proto-6)",
+            "forest": "var(--usa-font-size-proto-6)",
+            "forest-dark": "var(--usa-font-size-proto-6)",
+            "lagoon": "var(--usa-font-size-proto-6)",
+            "lagoon-dark": "var(--usa-font-size-proto-6)",
+            "plum": "var(--usa-font-size-proto-6)",
+            "plum-dark": "var(--usa-font-size-proto-6)",
+            "berry": "var(--usa-font-size-proto-6)",
+            "berry-dark": "var(--usa-font-size-proto-6)",
+            "clay": "var(--usa-font-size-proto-6)",
+            "clay-dark": "var(--usa-font-size-proto-6)"
         }
     },
     "--theme-font-size-proto-lg": {
@@ -6615,8 +7924,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-font-size-proto-9)",
         "modes": {
+            "default-dark": "var(--usa-font-size-proto-9)",
             "project-theme": "var(--usa-font-size-proto-7)",
-            "project-theme-dark": "var(--usa-font-size-proto-7)"
+            "project-theme-dark": "var(--usa-font-size-proto-7)",
+            "forest": "var(--usa-font-size-proto-9)",
+            "forest-dark": "var(--usa-font-size-proto-9)",
+            "lagoon": "var(--usa-font-size-proto-9)",
+            "lagoon-dark": "var(--usa-font-size-proto-9)",
+            "plum": "var(--usa-font-size-proto-9)",
+            "plum-dark": "var(--usa-font-size-proto-9)",
+            "berry": "var(--usa-font-size-proto-9)",
+            "berry-dark": "var(--usa-font-size-proto-9)",
+            "clay": "var(--usa-font-size-proto-9)",
+            "clay-dark": "var(--usa-font-size-proto-9)"
         }
     },
     "--theme-font-size-proto-xl": {
@@ -6627,8 +7947,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-font-size-proto-12)",
         "modes": {
+            "default-dark": "var(--usa-font-size-proto-12)",
             "project-theme": "var(--usa-font-size-proto-12)",
-            "project-theme-dark": "var(--usa-font-size-proto-12)"
+            "project-theme-dark": "var(--usa-font-size-proto-12)",
+            "forest": "var(--usa-font-size-proto-12)",
+            "forest-dark": "var(--usa-font-size-proto-12)",
+            "lagoon": "var(--usa-font-size-proto-12)",
+            "lagoon-dark": "var(--usa-font-size-proto-12)",
+            "plum": "var(--usa-font-size-proto-12)",
+            "plum-dark": "var(--usa-font-size-proto-12)",
+            "berry": "var(--usa-font-size-proto-12)",
+            "berry-dark": "var(--usa-font-size-proto-12)",
+            "clay": "var(--usa-font-size-proto-12)",
+            "clay-dark": "var(--usa-font-size-proto-12)"
         }
     },
     "--theme-font-size-proto-2xl": {
@@ -6639,8 +7970,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-font-size-proto-14)",
         "modes": {
+            "default-dark": "var(--usa-font-size-proto-14)",
             "project-theme": "var(--usa-font-size-proto-14)",
-            "project-theme-dark": "var(--usa-font-size-proto-14)"
+            "project-theme-dark": "var(--usa-font-size-proto-14)",
+            "forest": "var(--usa-font-size-proto-14)",
+            "forest-dark": "var(--usa-font-size-proto-14)",
+            "lagoon": "var(--usa-font-size-proto-14)",
+            "lagoon-dark": "var(--usa-font-size-proto-14)",
+            "plum": "var(--usa-font-size-proto-14)",
+            "plum-dark": "var(--usa-font-size-proto-14)",
+            "berry": "var(--usa-font-size-proto-14)",
+            "berry-dark": "var(--usa-font-size-proto-14)",
+            "clay": "var(--usa-font-size-proto-14)",
+            "clay-dark": "var(--usa-font-size-proto-14)"
         }
     },
     "--theme-font-size-proto-3xl": {
@@ -6651,8 +7993,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-font-size-proto-15)",
         "modes": {
+            "default-dark": "var(--usa-font-size-proto-15)",
             "project-theme": "var(--usa-font-size-proto-15)",
-            "project-theme-dark": "var(--usa-font-size-proto-15)"
+            "project-theme-dark": "var(--usa-font-size-proto-15)",
+            "forest": "var(--usa-font-size-proto-15)",
+            "forest-dark": "var(--usa-font-size-proto-15)",
+            "lagoon": "var(--usa-font-size-proto-15)",
+            "lagoon-dark": "var(--usa-font-size-proto-15)",
+            "plum": "var(--usa-font-size-proto-15)",
+            "plum-dark": "var(--usa-font-size-proto-15)",
+            "berry": "var(--usa-font-size-proto-15)",
+            "berry-dark": "var(--usa-font-size-proto-15)",
+            "clay": "var(--usa-font-size-proto-15)",
+            "clay-dark": "var(--usa-font-size-proto-15)"
         }
     },
     "--theme-font-weight-thin": {
@@ -6663,8 +8016,19 @@ export const tokens = {
         "type": "fontWeight",
         "value": "\"light\"",
         "modes": {
+            "default-dark": "\"light\"",
             "project-theme": "\"regular\"",
-            "project-theme-dark": "\"regular\""
+            "project-theme-dark": "\"regular\"",
+            "forest": "\"light\"",
+            "forest-dark": "\"light\"",
+            "lagoon": "\"light\"",
+            "lagoon-dark": "\"light\"",
+            "plum": "\"light\"",
+            "plum-dark": "\"light\"",
+            "berry": "\"light\"",
+            "berry-dark": "\"light\"",
+            "clay": "\"light\"",
+            "clay-dark": "\"light\""
         }
     },
     "--theme-font-weight-light": {
@@ -6675,8 +8039,19 @@ export const tokens = {
         "type": "fontWeight",
         "value": "\"light\"",
         "modes": {
+            "default-dark": "\"light\"",
             "project-theme": "\"regular\"",
-            "project-theme-dark": "\"regular\""
+            "project-theme-dark": "\"regular\"",
+            "forest": "\"light\"",
+            "forest-dark": "\"light\"",
+            "lagoon": "\"light\"",
+            "lagoon-dark": "\"light\"",
+            "plum": "\"light\"",
+            "plum-dark": "\"light\"",
+            "berry": "\"light\"",
+            "berry-dark": "\"light\"",
+            "clay": "\"light\"",
+            "clay-dark": "\"light\""
         }
     },
     "--theme-font-weight-normal": {
@@ -6687,8 +8062,19 @@ export const tokens = {
         "type": "fontWeight",
         "value": "\"regular\"",
         "modes": {
+            "default-dark": "\"regular\"",
             "project-theme": "\"regular\"",
-            "project-theme-dark": "\"regular\""
+            "project-theme-dark": "\"regular\"",
+            "forest": "\"regular\"",
+            "forest-dark": "\"regular\"",
+            "lagoon": "\"regular\"",
+            "lagoon-dark": "\"regular\"",
+            "plum": "\"regular\"",
+            "plum-dark": "\"regular\"",
+            "berry": "\"regular\"",
+            "berry-dark": "\"regular\"",
+            "clay": "\"regular\"",
+            "clay-dark": "\"regular\""
         }
     },
     "--theme-font-weight-semibold": {
@@ -6699,8 +8085,19 @@ export const tokens = {
         "type": "fontWeight",
         "value": "\"bold\"",
         "modes": {
+            "default-dark": "\"bold\"",
             "project-theme": "\"extra bold\"",
-            "project-theme-dark": "\"extra bold\""
+            "project-theme-dark": "\"extra bold\"",
+            "forest": "\"bold\"",
+            "forest-dark": "\"bold\"",
+            "lagoon": "\"bold\"",
+            "lagoon-dark": "\"bold\"",
+            "plum": "\"bold\"",
+            "plum-dark": "\"bold\"",
+            "berry": "\"bold\"",
+            "berry-dark": "\"bold\"",
+            "clay": "\"bold\"",
+            "clay-dark": "\"bold\""
         }
     },
     "--theme-font-weight-bold": {
@@ -6711,8 +8108,19 @@ export const tokens = {
         "type": "fontWeight",
         "value": "\"bold\"",
         "modes": {
+            "default-dark": "\"bold\"",
             "project-theme": "\"extra bold\"",
-            "project-theme-dark": "\"extra bold\""
+            "project-theme-dark": "\"extra bold\"",
+            "forest": "\"bold\"",
+            "forest-dark": "\"bold\"",
+            "lagoon": "\"bold\"",
+            "lagoon-dark": "\"bold\"",
+            "plum": "\"bold\"",
+            "plum-dark": "\"bold\"",
+            "berry": "\"bold\"",
+            "berry-dark": "\"bold\"",
+            "clay": "\"bold\"",
+            "clay-dark": "\"bold\""
         }
     },
     "--theme-font-weight-heavy": {
@@ -6723,8 +8131,19 @@ export const tokens = {
         "type": "fontWeight",
         "value": "\"bold\"",
         "modes": {
+            "default-dark": "\"bold\"",
             "project-theme": "\"extra bold\"",
-            "project-theme-dark": "\"extra bold\""
+            "project-theme-dark": "\"extra bold\"",
+            "forest": "\"bold\"",
+            "forest-dark": "\"bold\"",
+            "lagoon": "\"bold\"",
+            "lagoon-dark": "\"bold\"",
+            "plum": "\"bold\"",
+            "plum-dark": "\"bold\"",
+            "berry": "\"bold\"",
+            "berry-dark": "\"bold\"",
+            "clay": "\"bold\"",
+            "clay-dark": "\"bold\""
         }
     },
     "--theme-page-background-color": {
@@ -6735,8 +8154,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-color-ink-reverse)",
         "modes": {
+            "default-dark": "var(--theme-color-ink-reverse)",
             "project-theme": "var(--theme-color-ink-reverse)",
-            "project-theme-dark": "var(--theme-color-ink-reverse)"
+            "project-theme-dark": "var(--theme-color-ink-reverse)",
+            "forest": "var(--theme-color-ink-reverse)",
+            "forest-dark": "var(--theme-color-ink-reverse)",
+            "lagoon": "var(--theme-color-ink-reverse)",
+            "lagoon-dark": "var(--theme-color-ink-reverse)",
+            "plum": "var(--theme-color-ink-reverse)",
+            "plum-dark": "var(--theme-color-ink-reverse)",
+            "berry": "var(--theme-color-ink-reverse)",
+            "berry-dark": "var(--theme-color-ink-reverse)",
+            "clay": "var(--theme-color-ink-reverse)",
+            "clay-dark": "var(--theme-color-ink-reverse)"
         }
     },
     "--theme-page-text-color": {
@@ -6747,8 +8177,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-color-base-darkest)",
         "modes": {
+            "default-dark": "var(--general-usa-color-white)",
             "project-theme": "var(--theme-color-base-darkest)",
-            "project-theme-dark": "var(--general-usa-color-white)"
+            "project-theme-dark": "var(--general-usa-color-white)",
+            "forest": "var(--theme-color-base-darkest)",
+            "forest-dark": "var(--general-usa-color-white)",
+            "lagoon": "var(--theme-color-base-darkest)",
+            "lagoon-dark": "var(--general-usa-color-white)",
+            "plum": "var(--theme-color-base-darkest)",
+            "plum-dark": "var(--general-usa-color-white)",
+            "berry": "var(--theme-color-base-darkest)",
+            "berry-dark": "var(--general-usa-color-white)",
+            "clay": "var(--theme-color-base-darkest)",
+            "clay-dark": "var(--general-usa-color-white)"
         }
     },
     "--theme-page-text-color-on-dark": {
@@ -6759,8 +8200,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--general-usa-color-white)",
         "modes": {
+            "default-dark": "var(--general-usa-color-white)",
             "project-theme": "var(--general-usa-color-white)",
-            "project-theme-dark": "var(--general-usa-color-white)"
+            "project-theme-dark": "var(--general-usa-color-white)",
+            "forest": "var(--general-usa-color-white)",
+            "forest-dark": "var(--general-usa-color-white)",
+            "lagoon": "var(--general-usa-color-white)",
+            "lagoon-dark": "var(--general-usa-color-white)",
+            "plum": "var(--general-usa-color-white)",
+            "plum-dark": "var(--general-usa-color-white)",
+            "berry": "var(--general-usa-color-white)",
+            "berry-dark": "var(--general-usa-color-white)",
+            "clay": "var(--general-usa-color-white)",
+            "clay-dark": "var(--general-usa-color-white)"
         }
     },
     "--theme-page-margins-breakpoint": {
@@ -6771,8 +8223,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--spacing-usa-spacing-desktop)",
         "modes": {
+            "default-dark": "var(--spacing-usa-spacing-desktop)",
             "project-theme": "var(--spacing-usa-spacing-desktop)",
-            "project-theme-dark": "var(--spacing-usa-spacing-desktop)"
+            "project-theme-dark": "var(--spacing-usa-spacing-desktop)",
+            "forest": "var(--spacing-usa-spacing-desktop)",
+            "forest-dark": "var(--spacing-usa-spacing-desktop)",
+            "lagoon": "var(--spacing-usa-spacing-desktop)",
+            "lagoon-dark": "var(--spacing-usa-spacing-desktop)",
+            "plum": "var(--spacing-usa-spacing-desktop)",
+            "plum-dark": "var(--spacing-usa-spacing-desktop)",
+            "berry": "var(--spacing-usa-spacing-desktop)",
+            "berry-dark": "var(--spacing-usa-spacing-desktop)",
+            "clay": "var(--spacing-usa-spacing-desktop)",
+            "clay-dark": "var(--spacing-usa-spacing-desktop)"
         }
     },
     "--theme-page-margins-mobile-width": {
@@ -6783,8 +8246,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--spacing-usa-spacing-2)",
         "modes": {
+            "default-dark": "var(--spacing-usa-spacing-2)",
             "project-theme": "var(--spacing-usa-spacing-2)",
-            "project-theme-dark": "var(--spacing-usa-spacing-2)"
+            "project-theme-dark": "var(--spacing-usa-spacing-2)",
+            "forest": "var(--spacing-usa-spacing-2)",
+            "forest-dark": "var(--spacing-usa-spacing-2)",
+            "lagoon": "var(--spacing-usa-spacing-2)",
+            "lagoon-dark": "var(--spacing-usa-spacing-2)",
+            "plum": "var(--spacing-usa-spacing-2)",
+            "plum-dark": "var(--spacing-usa-spacing-2)",
+            "berry": "var(--spacing-usa-spacing-2)",
+            "berry-dark": "var(--spacing-usa-spacing-2)",
+            "clay": "var(--spacing-usa-spacing-2)",
+            "clay-dark": "var(--spacing-usa-spacing-2)"
         }
     },
     "--theme-page-margins-width": {
@@ -6795,8 +8269,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--spacing-usa-spacing-4)",
         "modes": {
+            "default-dark": "var(--spacing-usa-spacing-4)",
             "project-theme": "var(--spacing-usa-spacing-4)",
-            "project-theme-dark": "var(--spacing-usa-spacing-4)"
+            "project-theme-dark": "var(--spacing-usa-spacing-4)",
+            "forest": "var(--spacing-usa-spacing-4)",
+            "forest-dark": "var(--spacing-usa-spacing-4)",
+            "lagoon": "var(--spacing-usa-spacing-4)",
+            "lagoon-dark": "var(--spacing-usa-spacing-4)",
+            "plum": "var(--spacing-usa-spacing-4)",
+            "plum-dark": "var(--spacing-usa-spacing-4)",
+            "berry": "var(--spacing-usa-spacing-4)",
+            "berry-dark": "var(--spacing-usa-spacing-4)",
+            "clay": "var(--spacing-usa-spacing-4)",
+            "clay-dark": "var(--spacing-usa-spacing-4)"
         }
     },
     "--theme-global-focus-color": {
@@ -6807,8 +8292,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-blue-40v)",
         "modes": {
+            "default-dark": "var(--usa-color-blue-40v)",
             "project-theme": "var(--theme-color-primary-vivid)",
-            "project-theme-dark": "var(--theme-color-primary-vivid)"
+            "project-theme-dark": "var(--theme-color-primary-vivid)",
+            "forest": "var(--usa-color-green-cool-40v)",
+            "forest-dark": "var(--usa-color-green-cool-40v)",
+            "lagoon": "var(--usa-color-mint-cool-40v)",
+            "lagoon-dark": "var(--usa-color-mint-cool-40v)",
+            "plum": "var(--usa-color-violet-40v)",
+            "plum-dark": "var(--usa-color-violet-40v)",
+            "berry": "var(--usa-color-magenta-40v)",
+            "berry-dark": "var(--usa-color-magenta-40v)",
+            "clay": "var(--usa-color-orange-40v)",
+            "clay-dark": "var(--usa-color-orange-40v)"
         }
     },
     "--theme-global-focus-width": {
@@ -6819,8 +8315,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-05)",
         "modes": {
+            "default-dark": "var(--usa-spacing-05)",
             "project-theme": "var(--usa-spacing-05)",
-            "project-theme-dark": "var(--usa-spacing-05)"
+            "project-theme-dark": "var(--usa-spacing-05)",
+            "forest": "var(--usa-spacing-05)",
+            "forest-dark": "var(--usa-spacing-05)",
+            "lagoon": "var(--usa-spacing-05)",
+            "lagoon-dark": "var(--usa-spacing-05)",
+            "plum": "var(--usa-spacing-05)",
+            "plum-dark": "var(--usa-spacing-05)",
+            "berry": "var(--usa-spacing-05)",
+            "berry-dark": "var(--usa-spacing-05)",
+            "clay": "var(--usa-spacing-05)",
+            "clay-dark": "var(--usa-spacing-05)"
         }
     },
     "--theme-global-focus-style": {
@@ -6831,8 +8338,19 @@ export const tokens = {
         "type": "string",
         "value": "\"solid\"",
         "modes": {
+            "default-dark": "\"solid\"",
             "project-theme": "\"solid\"",
-            "project-theme-dark": "\"solid\""
+            "project-theme-dark": "\"solid\"",
+            "forest": "\"solid\"",
+            "forest-dark": "\"solid\"",
+            "lagoon": "\"solid\"",
+            "lagoon-dark": "\"solid\"",
+            "plum": "\"solid\"",
+            "plum-dark": "\"solid\"",
+            "berry": "\"solid\"",
+            "berry-dark": "\"solid\"",
+            "clay": "\"solid\"",
+            "clay-dark": "\"solid\""
         }
     },
     "--component-accordion-background-color": {
@@ -6843,8 +8361,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-body-background-color)",
         "modes": {
+            "default-dark": "var(--theme-body-background-color)",
             "project-theme": "var(--theme-body-background-color)",
-            "project-theme-dark": "var(--theme-body-background-color)"
+            "project-theme-dark": "var(--theme-body-background-color)",
+            "forest": "var(--theme-body-background-color)",
+            "forest-dark": "var(--theme-body-background-color)",
+            "lagoon": "var(--theme-body-background-color)",
+            "lagoon-dark": "var(--theme-body-background-color)",
+            "plum": "var(--theme-body-background-color)",
+            "plum-dark": "var(--theme-body-background-color)",
+            "berry": "var(--theme-body-background-color)",
+            "berry-dark": "var(--theme-body-background-color)",
+            "clay": "var(--theme-body-background-color)",
+            "clay-dark": "var(--theme-body-background-color)"
         }
     },
     "--component-accordion-font-family": {
@@ -6855,8 +8384,19 @@ export const tokens = {
         "type": "fontFamily",
         "value": "var(--usa-font-family-body)",
         "modes": {
+            "default-dark": "var(--usa-font-family-body)",
             "project-theme": "var(--usa-font-family-heading)",
-            "project-theme-dark": "var(--usa-font-family-heading)"
+            "project-theme-dark": "var(--usa-font-family-heading)",
+            "forest": "var(--usa-font-family-body)",
+            "forest-dark": "var(--usa-font-family-body)",
+            "lagoon": "var(--usa-font-family-body)",
+            "lagoon-dark": "var(--usa-font-family-body)",
+            "plum": "var(--usa-font-family-body)",
+            "plum-dark": "var(--usa-font-family-body)",
+            "berry": "var(--usa-font-family-body)",
+            "berry-dark": "var(--usa-font-family-body)",
+            "clay": "var(--usa-font-family-body)",
+            "clay-dark": "var(--usa-font-family-body)"
         }
     },
     "--component-accordion-font-size": {
@@ -6867,8 +8407,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--theme-font-size-body-sm)",
         "modes": {
+            "default-dark": "var(--theme-font-size-body-sm)",
             "project-theme": "var(--theme-font-size-heading-sm)",
-            "project-theme-dark": "var(--theme-font-size-heading-sm)"
+            "project-theme-dark": "var(--theme-font-size-heading-sm)",
+            "forest": "var(--theme-font-size-body-sm)",
+            "forest-dark": "var(--theme-font-size-body-sm)",
+            "lagoon": "var(--theme-font-size-body-sm)",
+            "lagoon-dark": "var(--theme-font-size-body-sm)",
+            "plum": "var(--theme-font-size-body-sm)",
+            "plum-dark": "var(--theme-font-size-body-sm)",
+            "berry": "var(--theme-font-size-body-sm)",
+            "berry-dark": "var(--theme-font-size-body-sm)",
+            "clay": "var(--theme-font-size-body-sm)",
+            "clay-dark": "var(--theme-font-size-body-sm)"
         }
     },
     "--component-accordion-border-color": {
@@ -6879,8 +8430,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--component-accordion-button-background-color)",
         "modes": {
+            "default-dark": "var(--component-accordion-button-background-color)",
             "project-theme": "var(--component-accordion-button-background-color)",
-            "project-theme-dark": "var(--component-accordion-button-background-color)"
+            "project-theme-dark": "var(--component-accordion-button-background-color)",
+            "forest": "var(--component-accordion-button-background-color)",
+            "forest-dark": "var(--component-accordion-button-background-color)",
+            "lagoon": "var(--component-accordion-button-background-color)",
+            "lagoon-dark": "var(--component-accordion-button-background-color)",
+            "plum": "var(--component-accordion-button-background-color)",
+            "plum-dark": "var(--component-accordion-button-background-color)",
+            "berry": "var(--component-accordion-button-background-color)",
+            "berry-dark": "var(--component-accordion-button-background-color)",
+            "clay": "var(--component-accordion-button-background-color)",
+            "clay-dark": "var(--component-accordion-button-background-color)"
         }
     },
     "--component-accordion-border-width": {
@@ -6891,8 +8453,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--spacing-usa-spacing-05)",
         "modes": {
+            "default-dark": "var(--spacing-usa-spacing-05)",
             "project-theme": "var(--spacing-usa-spacing-05)",
-            "project-theme-dark": "var(--spacing-usa-spacing-05)"
+            "project-theme-dark": "var(--spacing-usa-spacing-05)",
+            "forest": "var(--spacing-usa-spacing-05)",
+            "forest-dark": "var(--spacing-usa-spacing-05)",
+            "lagoon": "var(--spacing-usa-spacing-05)",
+            "lagoon-dark": "var(--spacing-usa-spacing-05)",
+            "plum": "var(--spacing-usa-spacing-05)",
+            "plum-dark": "var(--spacing-usa-spacing-05)",
+            "berry": "var(--spacing-usa-spacing-05)",
+            "berry-dark": "var(--spacing-usa-spacing-05)",
+            "clay": "var(--spacing-usa-spacing-05)",
+            "clay-dark": "var(--spacing-usa-spacing-05)"
         }
     },
     "--component-accordion-button-background-color": {
@@ -6903,8 +8476,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-color-base-lightest)",
         "modes": {
+            "default-dark": "var(--theme-color-base-lightest)",
             "project-theme": "var(--theme-color-primary-light)",
-            "project-theme-dark": "var(--theme-color-primary-light)"
+            "project-theme-dark": "var(--theme-color-primary-light)",
+            "forest": "var(--theme-color-base-lightest)",
+            "forest-dark": "var(--theme-color-base-lightest)",
+            "lagoon": "var(--theme-color-base-lightest)",
+            "lagoon-dark": "var(--theme-color-base-lightest)",
+            "plum": "var(--theme-color-base-lightest)",
+            "plum-dark": "var(--theme-color-base-lightest)",
+            "berry": "var(--theme-color-base-lightest)",
+            "berry-dark": "var(--theme-color-base-lightest)",
+            "clay": "var(--theme-color-base-lightest)",
+            "clay-dark": "var(--theme-color-base-lightest)"
         }
     },
     "--component-accordion-button-text-color": {
@@ -6915,8 +8499,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-color-ink)",
         "modes": {
+            "default-dark": "var(--theme-color-ink)",
             "project-theme": "var(--theme-color-ink)",
-            "project-theme-dark": "var(--theme-color-ink)"
+            "project-theme-dark": "var(--theme-color-ink)",
+            "forest": "var(--theme-color-ink)",
+            "forest-dark": "var(--theme-color-ink)",
+            "lagoon": "var(--theme-color-ink)",
+            "lagoon-dark": "var(--theme-color-ink)",
+            "plum": "var(--theme-color-ink)",
+            "plum-dark": "var(--theme-color-ink)",
+            "berry": "var(--theme-color-ink)",
+            "berry-dark": "var(--theme-color-ink)",
+            "clay": "var(--theme-color-ink)",
+            "clay-dark": "var(--theme-color-ink)"
         }
     },
     "--component-accordion-button-padding-y": {
@@ -6927,8 +8522,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--spacing-usa-spacing-2)",
         "modes": {
+            "default-dark": "var(--spacing-usa-spacing-2)",
             "project-theme": "var(--spacing-usa-spacing-2)",
-            "project-theme-dark": "var(--spacing-usa-spacing-2)"
+            "project-theme-dark": "var(--spacing-usa-spacing-2)",
+            "forest": "var(--spacing-usa-spacing-2)",
+            "forest-dark": "var(--spacing-usa-spacing-2)",
+            "lagoon": "var(--spacing-usa-spacing-2)",
+            "lagoon-dark": "var(--spacing-usa-spacing-2)",
+            "plum": "var(--spacing-usa-spacing-2)",
+            "plum-dark": "var(--spacing-usa-spacing-2)",
+            "berry": "var(--spacing-usa-spacing-2)",
+            "berry-dark": "var(--spacing-usa-spacing-2)",
+            "clay": "var(--spacing-usa-spacing-2)",
+            "clay-dark": "var(--spacing-usa-spacing-2)"
         }
     },
     "--component-accordion-button-padding-y-thin": {
@@ -6939,8 +8545,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--spacing-usa-spacing-1)",
         "modes": {
+            "default-dark": "var(--spacing-usa-spacing-1)",
             "project-theme": "var(--spacing-usa-spacing-1)",
-            "project-theme-dark": "var(--spacing-usa-spacing-1)"
+            "project-theme-dark": "var(--spacing-usa-spacing-1)",
+            "forest": "var(--spacing-usa-spacing-1)",
+            "forest-dark": "var(--spacing-usa-spacing-1)",
+            "lagoon": "var(--spacing-usa-spacing-1)",
+            "lagoon-dark": "var(--spacing-usa-spacing-1)",
+            "plum": "var(--spacing-usa-spacing-1)",
+            "plum-dark": "var(--spacing-usa-spacing-1)",
+            "berry": "var(--spacing-usa-spacing-1)",
+            "berry-dark": "var(--spacing-usa-spacing-1)",
+            "clay": "var(--spacing-usa-spacing-1)",
+            "clay-dark": "var(--spacing-usa-spacing-1)"
         }
     },
     "--component-accordion-details-text-color": {
@@ -6951,8 +8568,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-color-ink)",
         "modes": {
+            "default-dark": "var(--theme-color-ink)",
             "project-theme": "var(--theme-color-ink)",
-            "project-theme-dark": "var(--theme-color-ink)"
+            "project-theme-dark": "var(--theme-color-ink)",
+            "forest": "var(--theme-color-ink)",
+            "forest-dark": "var(--theme-color-ink)",
+            "lagoon": "var(--theme-color-ink)",
+            "lagoon-dark": "var(--theme-color-ink)",
+            "plum": "var(--theme-color-ink)",
+            "plum-dark": "var(--theme-color-ink)",
+            "berry": "var(--theme-color-ink)",
+            "berry-dark": "var(--theme-color-ink)",
+            "clay": "var(--theme-color-ink)",
+            "clay-dark": "var(--theme-color-ink)"
         }
     },
     "--component-alert-bar-width": {
@@ -6963,8 +8591,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--spacing-usa-spacing-1)",
         "modes": {
+            "default-dark": "var(--spacing-usa-spacing-1)",
             "project-theme": "var(--spacing-usa-spacing-1)",
-            "project-theme-dark": "var(--spacing-usa-spacing-1)"
+            "project-theme-dark": "var(--spacing-usa-spacing-1)",
+            "forest": "var(--spacing-usa-spacing-1)",
+            "forest-dark": "var(--spacing-usa-spacing-1)",
+            "lagoon": "var(--spacing-usa-spacing-1)",
+            "lagoon-dark": "var(--spacing-usa-spacing-1)",
+            "plum": "var(--spacing-usa-spacing-1)",
+            "plum-dark": "var(--spacing-usa-spacing-1)",
+            "berry": "var(--spacing-usa-spacing-1)",
+            "berry-dark": "var(--spacing-usa-spacing-1)",
+            "clay": "var(--spacing-usa-spacing-1)",
+            "clay-dark": "var(--spacing-usa-spacing-1)"
         }
     },
     "--component-alert-font-family": {
@@ -6975,8 +8614,19 @@ export const tokens = {
         "type": "fontFamily",
         "value": "var(--usa-font-family-ui)",
         "modes": {
+            "default-dark": "var(--usa-font-family-ui)",
             "project-theme": "var(--usa-font-family-ui)",
-            "project-theme-dark": "var(--usa-font-family-ui)"
+            "project-theme-dark": "var(--usa-font-family-ui)",
+            "forest": "var(--usa-font-family-ui)",
+            "forest-dark": "var(--usa-font-family-ui)",
+            "lagoon": "var(--usa-font-family-ui)",
+            "lagoon-dark": "var(--usa-font-family-ui)",
+            "plum": "var(--usa-font-family-ui)",
+            "plum-dark": "var(--usa-font-family-ui)",
+            "berry": "var(--usa-font-family-ui)",
+            "berry-dark": "var(--usa-font-family-ui)",
+            "clay": "var(--usa-font-family-ui)",
+            "clay-dark": "var(--usa-font-family-ui)"
         }
     },
     "--component-alert-icon-size": {
@@ -6987,8 +8637,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--spacing-usa-spacing-4)",
         "modes": {
+            "default-dark": "var(--spacing-usa-spacing-4)",
             "project-theme": "var(--local-xx-spacing-4)",
-            "project-theme-dark": "var(--local-xx-spacing-4)"
+            "project-theme-dark": "var(--local-xx-spacing-4)",
+            "forest": "var(--spacing-usa-spacing-4)",
+            "forest-dark": "var(--spacing-usa-spacing-4)",
+            "lagoon": "var(--spacing-usa-spacing-4)",
+            "lagoon-dark": "var(--spacing-usa-spacing-4)",
+            "plum": "var(--spacing-usa-spacing-4)",
+            "plum-dark": "var(--spacing-usa-spacing-4)",
+            "berry": "var(--spacing-usa-spacing-4)",
+            "berry-dark": "var(--spacing-usa-spacing-4)",
+            "clay": "var(--spacing-usa-spacing-4)",
+            "clay-dark": "var(--spacing-usa-spacing-4)"
         }
     },
     "--component-alert-padding-x": {
@@ -6999,8 +8660,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-205)",
         "modes": {
+            "default-dark": "var(--usa-spacing-205)",
             "project-theme": "var(--spacing-usa-spacing-205)",
-            "project-theme-dark": "var(--spacing-usa-spacing-205)"
+            "project-theme-dark": "var(--spacing-usa-spacing-205)",
+            "forest": "var(--usa-spacing-205)",
+            "forest-dark": "var(--usa-spacing-205)",
+            "lagoon": "var(--usa-spacing-205)",
+            "lagoon-dark": "var(--usa-spacing-205)",
+            "plum": "var(--usa-spacing-205)",
+            "plum-dark": "var(--usa-spacing-205)",
+            "berry": "var(--usa-spacing-205)",
+            "berry-dark": "var(--usa-spacing-205)",
+            "clay": "var(--usa-spacing-205)",
+            "clay-dark": "var(--usa-spacing-205)"
         }
     },
     "--component-alert-padding-y": {
@@ -7011,8 +8683,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--spacing-usa-spacing-2)",
         "modes": {
+            "default-dark": "var(--spacing-usa-spacing-2)",
             "project-theme": "var(--spacing-usa-spacing-2)",
-            "project-theme-dark": "var(--spacing-usa-spacing-2)"
+            "project-theme-dark": "var(--spacing-usa-spacing-2)",
+            "forest": "var(--spacing-usa-spacing-2)",
+            "forest-dark": "var(--spacing-usa-spacing-2)",
+            "lagoon": "var(--spacing-usa-spacing-2)",
+            "lagoon-dark": "var(--spacing-usa-spacing-2)",
+            "plum": "var(--spacing-usa-spacing-2)",
+            "plum-dark": "var(--spacing-usa-spacing-2)",
+            "berry": "var(--spacing-usa-spacing-2)",
+            "berry-dark": "var(--spacing-usa-spacing-2)",
+            "clay": "var(--spacing-usa-spacing-2)",
+            "clay-dark": "var(--spacing-usa-spacing-2)"
         }
     },
     "--component-alert-text-color": {
@@ -7023,8 +8706,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-page-text-color)",
         "modes": {
+            "default-dark": "var(--theme-page-text-color)",
             "project-theme": "var(--theme-page-text-color)",
-            "project-theme-dark": "var(--theme-page-text-color)"
+            "project-theme-dark": "var(--theme-page-text-color)",
+            "forest": "var(--theme-page-text-color)",
+            "forest-dark": "var(--theme-page-text-color)",
+            "lagoon": "var(--theme-page-text-color)",
+            "lagoon-dark": "var(--theme-page-text-color)",
+            "plum": "var(--theme-page-text-color)",
+            "plum-dark": "var(--theme-page-text-color)",
+            "berry": "var(--theme-page-text-color)",
+            "berry-dark": "var(--theme-page-text-color)",
+            "clay": "var(--theme-page-text-color)",
+            "clay-dark": "var(--theme-page-text-color)"
         }
     },
     "--component-alert-link-color": {
@@ -7035,8 +8729,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--component-link-color)",
         "modes": {
+            "default-dark": "var(--component-link-color)",
             "project-theme": "var(--component-link-color)",
-            "project-theme-dark": "var(--component-link-color)"
+            "project-theme-dark": "var(--component-link-color)",
+            "forest": "var(--component-link-color)",
+            "forest-dark": "var(--component-link-color)",
+            "lagoon": "var(--component-link-color)",
+            "lagoon-dark": "var(--component-link-color)",
+            "plum": "var(--component-link-color)",
+            "plum-dark": "var(--component-link-color)",
+            "berry": "var(--component-link-color)",
+            "berry-dark": "var(--component-link-color)",
+            "clay": "var(--component-link-color)",
+            "clay-dark": "var(--component-link-color)"
         }
     },
     "--component-banner-background-color": {
@@ -7047,8 +8752,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-color-base-lightest)",
         "modes": {
+            "default-dark": "var(--theme-color-base-lightest)",
             "project-theme": "var(--theme-color-base-lightest)",
-            "project-theme-dark": "var(--theme-color-base-lightest)"
+            "project-theme-dark": "var(--theme-color-base-lightest)",
+            "forest": "var(--theme-color-base-lightest)",
+            "forest-dark": "var(--theme-color-base-lightest)",
+            "lagoon": "var(--theme-color-base-lightest)",
+            "lagoon-dark": "var(--theme-color-base-lightest)",
+            "plum": "var(--theme-color-base-lightest)",
+            "plum-dark": "var(--theme-color-base-lightest)",
+            "berry": "var(--theme-color-base-lightest)",
+            "berry-dark": "var(--theme-color-base-lightest)",
+            "clay": "var(--theme-color-base-lightest)",
+            "clay-dark": "var(--theme-color-base-lightest)"
         }
     },
     "--component-banner-font-family": {
@@ -7059,8 +8775,19 @@ export const tokens = {
         "type": "fontFamily",
         "value": "var(--usa-font-family-sans)",
         "modes": {
+            "default-dark": "var(--usa-font-family-sans)",
             "project-theme": "var(--usa-font-family-sans)",
-            "project-theme-dark": "var(--usa-font-family-sans)"
+            "project-theme-dark": "var(--usa-font-family-sans)",
+            "forest": "var(--usa-font-family-sans)",
+            "forest-dark": "var(--usa-font-family-sans)",
+            "lagoon": "var(--usa-font-family-sans)",
+            "lagoon-dark": "var(--usa-font-family-sans)",
+            "plum": "var(--usa-font-family-sans)",
+            "plum-dark": "var(--usa-font-family-sans)",
+            "berry": "var(--usa-font-family-sans)",
+            "berry-dark": "var(--usa-font-family-sans)",
+            "clay": "var(--usa-font-family-sans)",
+            "clay-dark": "var(--usa-font-family-sans)"
         }
     },
     "--component-banner-link-color": {
@@ -7071,8 +8798,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--component-link-color)",
         "modes": {
+            "default-dark": "var(--component-link-color)",
             "project-theme": "var(--component-link-color)",
-            "project-theme-dark": "var(--component-link-color)"
+            "project-theme-dark": "var(--component-link-color)",
+            "forest": "var(--component-link-color)",
+            "forest-dark": "var(--component-link-color)",
+            "lagoon": "var(--component-link-color)",
+            "lagoon-dark": "var(--component-link-color)",
+            "plum": "var(--component-link-color)",
+            "plum-dark": "var(--component-link-color)",
+            "berry": "var(--component-link-color)",
+            "berry-dark": "var(--component-link-color)",
+            "clay": "var(--component-link-color)",
+            "clay-dark": "var(--component-link-color)"
         }
     },
     "--component-banner-max-width": {
@@ -7083,8 +8821,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--spacing-usa-spacing-desktop)",
         "modes": {
+            "default-dark": "var(--spacing-usa-spacing-desktop)",
             "project-theme": "var(--spacing-usa-spacing-desktop)",
-            "project-theme-dark": "var(--spacing-usa-spacing-desktop)"
+            "project-theme-dark": "var(--spacing-usa-spacing-desktop)",
+            "forest": "var(--spacing-usa-spacing-desktop)",
+            "forest-dark": "var(--spacing-usa-spacing-desktop)",
+            "lagoon": "var(--spacing-usa-spacing-desktop)",
+            "lagoon-dark": "var(--spacing-usa-spacing-desktop)",
+            "plum": "var(--spacing-usa-spacing-desktop)",
+            "plum-dark": "var(--spacing-usa-spacing-desktop)",
+            "berry": "var(--spacing-usa-spacing-desktop)",
+            "berry-dark": "var(--spacing-usa-spacing-desktop)",
+            "clay": "var(--spacing-usa-spacing-desktop)",
+            "clay-dark": "var(--spacing-usa-spacing-desktop)"
         }
     },
     "--component-banner-font-size": {
@@ -7095,8 +8844,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-font-size-sans-1)",
         "modes": {
+            "default-dark": "var(--usa-font-size-sans-1)",
             "project-theme": "var(--usa-font-size-sans-1)",
-            "project-theme-dark": "var(--usa-font-size-sans-1)"
+            "project-theme-dark": "var(--usa-font-size-sans-1)",
+            "forest": "var(--usa-font-size-sans-1)",
+            "forest-dark": "var(--usa-font-size-sans-1)",
+            "lagoon": "var(--usa-font-size-sans-1)",
+            "lagoon-dark": "var(--usa-font-size-sans-1)",
+            "plum": "var(--usa-font-size-sans-1)",
+            "plum-dark": "var(--usa-font-size-sans-1)",
+            "berry": "var(--usa-font-size-sans-1)",
+            "berry-dark": "var(--usa-font-size-sans-1)",
+            "clay": "var(--usa-font-size-sans-1)",
+            "clay-dark": "var(--usa-font-size-sans-1)"
         }
     },
     "--component-banner-details-font-size": {
@@ -7107,8 +8867,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-font-size-sans-4)",
         "modes": {
+            "default-dark": "var(--usa-font-size-sans-4)",
             "project-theme": "var(--usa-font-size-sans-4)",
-            "project-theme-dark": "var(--usa-font-size-sans-4)"
+            "project-theme-dark": "var(--usa-font-size-sans-4)",
+            "forest": "var(--usa-font-size-sans-4)",
+            "forest-dark": "var(--usa-font-size-sans-4)",
+            "lagoon": "var(--usa-font-size-sans-4)",
+            "lagoon-dark": "var(--usa-font-size-sans-4)",
+            "plum": "var(--usa-font-size-sans-4)",
+            "plum-dark": "var(--usa-font-size-sans-4)",
+            "berry": "var(--usa-font-size-sans-4)",
+            "berry-dark": "var(--usa-font-size-sans-4)",
+            "clay": "var(--usa-font-size-sans-4)",
+            "clay-dark": "var(--usa-font-size-sans-4)"
         }
     },
     "--component-banner-security-color": {
@@ -7119,8 +8890,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-green-40v)",
         "modes": {
+            "default-dark": "var(--usa-color-green-40v)",
             "project-theme": "var(--usa-color-green-40v)",
-            "project-theme-dark": "var(--usa-color-green-40v)"
+            "project-theme-dark": "var(--usa-color-green-40v)",
+            "forest": "var(--usa-color-green-40v)",
+            "forest-dark": "var(--usa-color-green-40v)",
+            "lagoon": "var(--usa-color-green-40v)",
+            "lagoon-dark": "var(--usa-color-green-40v)",
+            "plum": "var(--usa-color-green-40v)",
+            "plum-dark": "var(--usa-color-green-40v)",
+            "berry": "var(--usa-color-green-40v)",
+            "berry-dark": "var(--usa-color-green-40v)",
+            "clay": "var(--usa-color-green-40v)",
+            "clay-dark": "var(--usa-color-green-40v)"
         }
     },
     "--component-banner-domain-color": {
@@ -7131,8 +8913,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-blue-50)",
         "modes": {
+            "default-dark": "var(--usa-color-blue-50)",
             "project-theme": "var(--usa-color-blue-50)",
-            "project-theme-dark": "var(--usa-color-blue-50)"
+            "project-theme-dark": "var(--usa-color-blue-50)",
+            "forest": "var(--usa-color-blue-50)",
+            "forest-dark": "var(--usa-color-blue-50)",
+            "lagoon": "var(--usa-color-blue-50)",
+            "lagoon-dark": "var(--usa-color-blue-50)",
+            "plum": "var(--usa-color-blue-50)",
+            "plum-dark": "var(--usa-color-blue-50)",
+            "berry": "var(--usa-color-blue-50)",
+            "berry-dark": "var(--usa-color-blue-50)",
+            "clay": "var(--usa-color-blue-50)",
+            "clay-dark": "var(--usa-color-blue-50)"
         }
     },
     "--component-breadcrumb-background-color": {
@@ -7143,8 +8936,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-none)",
         "modes": {
+            "default-dark": "var(--usa-color-none)",
             "project-theme": "var(--usa-color-none)",
-            "project-theme-dark": "var(--usa-color-none)"
+            "project-theme-dark": "var(--usa-color-none)",
+            "forest": "var(--usa-color-none)",
+            "forest-dark": "var(--usa-color-none)",
+            "lagoon": "var(--usa-color-none)",
+            "lagoon-dark": "var(--usa-color-none)",
+            "plum": "var(--usa-color-none)",
+            "plum-dark": "var(--usa-color-none)",
+            "berry": "var(--usa-color-none)",
+            "berry-dark": "var(--usa-color-none)",
+            "clay": "var(--usa-color-none)",
+            "clay-dark": "var(--usa-color-none)"
         }
     },
     "--component-breadcrumb-font-family": {
@@ -7155,8 +8959,19 @@ export const tokens = {
         "type": "fontFamily",
         "value": "var(--usa-font-family-body)",
         "modes": {
+            "default-dark": "var(--usa-font-family-body)",
             "project-theme": "var(--usa-font-family-body)",
-            "project-theme-dark": "var(--usa-font-family-body)"
+            "project-theme-dark": "var(--usa-font-family-body)",
+            "forest": "var(--usa-font-family-body)",
+            "forest-dark": "var(--usa-font-family-body)",
+            "lagoon": "var(--usa-font-family-body)",
+            "lagoon-dark": "var(--usa-font-family-body)",
+            "plum": "var(--usa-font-family-body)",
+            "plum-dark": "var(--usa-font-family-body)",
+            "berry": "var(--usa-font-family-body)",
+            "berry-dark": "var(--usa-font-family-body)",
+            "clay": "var(--usa-font-family-body)",
+            "clay-dark": "var(--usa-font-family-body)"
         }
     },
     "--component-breadcrumb-font-size": {
@@ -7167,8 +8982,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--theme-font-size-body-sm)",
         "modes": {
+            "default-dark": "var(--theme-font-size-body-sm)",
             "project-theme": "var(--theme-font-size-body-sm)",
-            "project-theme-dark": "var(--theme-font-size-body-sm)"
+            "project-theme-dark": "var(--theme-font-size-body-sm)",
+            "forest": "var(--theme-font-size-body-sm)",
+            "forest-dark": "var(--theme-font-size-body-sm)",
+            "lagoon": "var(--theme-font-size-body-sm)",
+            "lagoon-dark": "var(--theme-font-size-body-sm)",
+            "plum": "var(--theme-font-size-body-sm)",
+            "plum-dark": "var(--theme-font-size-body-sm)",
+            "berry": "var(--theme-font-size-body-sm)",
+            "berry-dark": "var(--theme-font-size-body-sm)",
+            "clay": "var(--theme-font-size-body-sm)",
+            "clay-dark": "var(--theme-font-size-body-sm)"
         }
     },
     "--component-breadcrumb-link-color": {
@@ -7179,8 +9005,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--component-link-color)",
         "modes": {
+            "default-dark": "var(--component-link-color)",
             "project-theme": "var(--component-link-color)",
-            "project-theme-dark": "var(--component-link-color)"
+            "project-theme-dark": "var(--component-link-color)",
+            "forest": "var(--component-link-color)",
+            "forest-dark": "var(--component-link-color)",
+            "lagoon": "var(--component-link-color)",
+            "lagoon-dark": "var(--component-link-color)",
+            "plum": "var(--component-link-color)",
+            "plum-dark": "var(--component-link-color)",
+            "berry": "var(--component-link-color)",
+            "berry-dark": "var(--component-link-color)",
+            "clay": "var(--component-link-color)",
+            "clay-dark": "var(--component-link-color)"
         }
     },
     "--component-breadcrumb-min-width": {
@@ -7191,8 +9028,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-mobile-lg)",
         "modes": {
+            "default-dark": "var(--usa-spacing-mobile-lg)",
             "project-theme": "var(--usa-spacing-mobile-lg)",
-            "project-theme-dark": "var(--usa-spacing-mobile-lg)"
+            "project-theme-dark": "var(--usa-spacing-mobile-lg)",
+            "forest": "var(--usa-spacing-mobile-lg)",
+            "forest-dark": "var(--usa-spacing-mobile-lg)",
+            "lagoon": "var(--usa-spacing-mobile-lg)",
+            "lagoon-dark": "var(--usa-spacing-mobile-lg)",
+            "plum": "var(--usa-spacing-mobile-lg)",
+            "plum-dark": "var(--usa-spacing-mobile-lg)",
+            "berry": "var(--usa-spacing-mobile-lg)",
+            "berry-dark": "var(--usa-spacing-mobile-lg)",
+            "clay": "var(--usa-spacing-mobile-lg)",
+            "clay-dark": "var(--usa-spacing-mobile-lg)"
         }
     },
     "--component-breadcrumb-padding-bottom": {
@@ -7203,8 +9051,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-2)",
         "modes": {
+            "default-dark": "var(--usa-spacing-2)",
             "project-theme": "var(--usa-spacing-2)",
-            "project-theme-dark": "var(--usa-spacing-2)"
+            "project-theme-dark": "var(--usa-spacing-2)",
+            "forest": "var(--usa-spacing-2)",
+            "forest-dark": "var(--usa-spacing-2)",
+            "lagoon": "var(--usa-spacing-2)",
+            "lagoon-dark": "var(--usa-spacing-2)",
+            "plum": "var(--usa-spacing-2)",
+            "plum-dark": "var(--usa-spacing-2)",
+            "berry": "var(--usa-spacing-2)",
+            "berry-dark": "var(--usa-spacing-2)",
+            "clay": "var(--usa-spacing-2)",
+            "clay-dark": "var(--usa-spacing-2)"
         }
     },
     "--component-breadcrumb-padding-top": {
@@ -7215,8 +9074,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-2)",
         "modes": {
+            "default-dark": "var(--usa-spacing-2)",
             "project-theme": "var(--usa-spacing-2)",
-            "project-theme-dark": "var(--usa-spacing-2)"
+            "project-theme-dark": "var(--usa-spacing-2)",
+            "forest": "var(--usa-spacing-2)",
+            "forest-dark": "var(--usa-spacing-2)",
+            "lagoon": "var(--usa-spacing-2)",
+            "lagoon-dark": "var(--usa-spacing-2)",
+            "plum": "var(--usa-spacing-2)",
+            "plum-dark": "var(--usa-spacing-2)",
+            "berry": "var(--usa-spacing-2)",
+            "berry-dark": "var(--usa-spacing-2)",
+            "clay": "var(--usa-spacing-2)",
+            "clay-dark": "var(--usa-spacing-2)"
         }
     },
     "--component-breadcrumb-padding-x": {
@@ -7227,8 +9097,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-0)",
         "modes": {
+            "default-dark": "var(--usa-spacing-0)",
             "project-theme": "var(--usa-spacing-0)",
-            "project-theme-dark": "var(--usa-spacing-0)"
+            "project-theme-dark": "var(--usa-spacing-0)",
+            "forest": "var(--usa-spacing-0)",
+            "forest-dark": "var(--usa-spacing-0)",
+            "lagoon": "var(--usa-spacing-0)",
+            "lagoon-dark": "var(--usa-spacing-0)",
+            "plum": "var(--usa-spacing-0)",
+            "plum-dark": "var(--usa-spacing-0)",
+            "berry": "var(--usa-spacing-0)",
+            "berry-dark": "var(--usa-spacing-0)",
+            "clay": "var(--usa-spacing-0)",
+            "clay-dark": "var(--usa-spacing-0)"
         }
     },
     "--component-breadcrumb-separator-color": {
@@ -7239,8 +9120,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-color-base-medium)",
         "modes": {
+            "default-dark": "var(--theme-color-base-medium)",
             "project-theme": "var(--theme-color-base-medium)",
-            "project-theme-dark": "var(--theme-color-base-medium)"
+            "project-theme-dark": "var(--theme-color-base-medium)",
+            "forest": "var(--theme-color-base-medium)",
+            "forest-dark": "var(--theme-color-base-medium)",
+            "lagoon": "var(--theme-color-base-medium)",
+            "lagoon-dark": "var(--theme-color-base-medium)",
+            "plum": "var(--theme-color-base-medium)",
+            "plum-dark": "var(--theme-color-base-medium)",
+            "berry": "var(--theme-color-base-medium)",
+            "berry-dark": "var(--theme-color-base-medium)",
+            "clay": "var(--theme-color-base-medium)",
+            "clay-dark": "var(--theme-color-base-medium)"
         }
     },
     "--component-breadcrumb-gap": {
@@ -7251,8 +9143,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-1)",
         "modes": {
+            "default-dark": "var(--usa-spacing-1)",
             "project-theme": "var(--usa-spacing-1)",
-            "project-theme-dark": "var(--usa-spacing-1)"
+            "project-theme-dark": "var(--usa-spacing-1)",
+            "forest": "var(--usa-spacing-1)",
+            "forest-dark": "var(--usa-spacing-1)",
+            "lagoon": "var(--usa-spacing-1)",
+            "lagoon-dark": "var(--usa-spacing-1)",
+            "plum": "var(--usa-spacing-1)",
+            "plum-dark": "var(--usa-spacing-1)",
+            "berry": "var(--usa-spacing-1)",
+            "berry-dark": "var(--usa-spacing-1)",
+            "clay": "var(--usa-spacing-1)",
+            "clay-dark": "var(--usa-spacing-1)"
         }
     },
     "--component-breadcrumb-separator-size": {
@@ -7263,8 +9166,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-2)",
         "modes": {
+            "default-dark": "var(--usa-spacing-2)",
             "project-theme": "var(--usa-spacing-2)",
-            "project-theme-dark": "var(--usa-spacing-2)"
+            "project-theme-dark": "var(--usa-spacing-2)",
+            "forest": "var(--usa-spacing-2)",
+            "forest-dark": "var(--usa-spacing-2)",
+            "lagoon": "var(--usa-spacing-2)",
+            "lagoon-dark": "var(--usa-spacing-2)",
+            "plum": "var(--usa-spacing-2)",
+            "plum-dark": "var(--usa-spacing-2)",
+            "berry": "var(--usa-spacing-2)",
+            "berry-dark": "var(--usa-spacing-2)",
+            "clay": "var(--usa-spacing-2)",
+            "clay-dark": "var(--usa-spacing-2)"
         }
     },
     "--component-button-padding-x": {
@@ -7275,8 +9189,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-205)",
         "modes": {
+            "default-dark": "var(--usa-spacing-205)",
             "project-theme": "var(--usa-spacing-205)",
-            "project-theme-dark": "var(--usa-spacing-205)"
+            "project-theme-dark": "var(--usa-spacing-205)",
+            "forest": "var(--usa-spacing-205)",
+            "forest-dark": "var(--usa-spacing-205)",
+            "lagoon": "var(--usa-spacing-205)",
+            "lagoon-dark": "var(--usa-spacing-205)",
+            "plum": "var(--usa-spacing-205)",
+            "plum-dark": "var(--usa-spacing-205)",
+            "berry": "var(--usa-spacing-205)",
+            "berry-dark": "var(--usa-spacing-205)",
+            "clay": "var(--usa-spacing-205)",
+            "clay-dark": "var(--usa-spacing-205)"
         }
     },
     "--component-button-padding-y": {
@@ -7287,8 +9212,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-105)",
         "modes": {
+            "default-dark": "var(--usa-spacing-105)",
             "project-theme": "var(--usa-spacing-105)",
-            "project-theme-dark": "var(--usa-spacing-105)"
+            "project-theme-dark": "var(--usa-spacing-105)",
+            "forest": "var(--usa-spacing-105)",
+            "forest-dark": "var(--usa-spacing-105)",
+            "lagoon": "var(--usa-spacing-105)",
+            "lagoon-dark": "var(--usa-spacing-105)",
+            "plum": "var(--usa-spacing-105)",
+            "plum-dark": "var(--usa-spacing-105)",
+            "berry": "var(--usa-spacing-105)",
+            "berry-dark": "var(--usa-spacing-105)",
+            "clay": "var(--usa-spacing-105)",
+            "clay-dark": "var(--usa-spacing-105)"
         }
     },
     "--component-button-padding": {
@@ -7299,8 +9235,19 @@ export const tokens = {
         "type": "string",
         "value": "\"medium\"",
         "modes": {
+            "default-dark": "\"medium\"",
             "project-theme": "\"medium\"",
-            "project-theme-dark": "\"medium\""
+            "project-theme-dark": "\"medium\"",
+            "forest": "\"medium\"",
+            "forest-dark": "\"medium\"",
+            "lagoon": "\"medium\"",
+            "lagoon-dark": "\"medium\"",
+            "plum": "\"medium\"",
+            "plum-dark": "\"medium\"",
+            "berry": "\"medium\"",
+            "berry-dark": "\"medium\"",
+            "clay": "\"medium\"",
+            "clay-dark": "\"medium\""
         }
     },
     "--component-button-size": {
@@ -7311,8 +9258,19 @@ export const tokens = {
         "type": "string",
         "value": "\"medium\"",
         "modes": {
+            "default-dark": "\"medium\"",
             "project-theme": "\"medium\"",
-            "project-theme-dark": "\"medium\""
+            "project-theme-dark": "\"medium\"",
+            "forest": "\"medium\"",
+            "forest-dark": "\"medium\"",
+            "lagoon": "\"medium\"",
+            "lagoon-dark": "\"medium\"",
+            "plum": "\"medium\"",
+            "plum-dark": "\"medium\"",
+            "berry": "\"medium\"",
+            "berry-dark": "\"medium\"",
+            "clay": "\"medium\"",
+            "clay-dark": "\"medium\""
         }
     },
     "--component-button-radius": {
@@ -7323,8 +9281,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--theme-border-radius-md)",
         "modes": {
+            "default-dark": "var(--theme-border-radius-md)",
             "project-theme": "var(--theme-border-radius-md)",
-            "project-theme-dark": "var(--theme-border-radius-md)"
+            "project-theme-dark": "var(--theme-border-radius-md)",
+            "forest": "var(--theme-border-radius-md)",
+            "forest-dark": "var(--theme-border-radius-md)",
+            "lagoon": "var(--theme-border-radius-md)",
+            "lagoon-dark": "var(--theme-border-radius-md)",
+            "plum": "var(--theme-border-radius-md)",
+            "plum-dark": "var(--theme-border-radius-md)",
+            "berry": "var(--theme-border-radius-md)",
+            "berry-dark": "var(--theme-border-radius-md)",
+            "clay": "var(--theme-border-radius-md)",
+            "clay-dark": "var(--theme-border-radius-md)"
         }
     },
     "--component-button-border-width": {
@@ -7335,8 +9304,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-2px)",
         "modes": {
+            "default-dark": "var(--usa-spacing-2px)",
             "project-theme": "var(--usa-spacing-05)",
-            "project-theme-dark": "var(--usa-spacing-05)"
+            "project-theme-dark": "var(--usa-spacing-05)",
+            "forest": "var(--usa-spacing-2px)",
+            "forest-dark": "var(--usa-spacing-2px)",
+            "lagoon": "var(--usa-spacing-2px)",
+            "lagoon-dark": "var(--usa-spacing-2px)",
+            "plum": "var(--usa-spacing-2px)",
+            "plum-dark": "var(--usa-spacing-2px)",
+            "berry": "var(--usa-spacing-2px)",
+            "berry-dark": "var(--usa-spacing-2px)",
+            "clay": "var(--usa-spacing-2px)",
+            "clay-dark": "var(--usa-spacing-2px)"
         }
     },
     "--component-button-icon-gap": {
@@ -7347,8 +9327,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-1)",
         "modes": {
+            "default-dark": "var(--usa-spacing-1)",
             "project-theme": "var(--usa-spacing-1)",
-            "project-theme-dark": "var(--usa-spacing-1)"
+            "project-theme-dark": "var(--usa-spacing-1)",
+            "forest": "var(--usa-spacing-1)",
+            "forest-dark": "var(--usa-spacing-1)",
+            "lagoon": "var(--usa-spacing-1)",
+            "lagoon-dark": "var(--usa-spacing-1)",
+            "plum": "var(--usa-spacing-1)",
+            "plum-dark": "var(--usa-spacing-1)",
+            "berry": "var(--usa-spacing-1)",
+            "berry-dark": "var(--usa-spacing-1)",
+            "clay": "var(--usa-spacing-1)",
+            "clay-dark": "var(--usa-spacing-1)"
         }
     },
     "--component-button-small-padding-x": {
@@ -7359,8 +9350,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-105)",
         "modes": {
+            "default-dark": "var(--usa-spacing-105)",
             "project-theme": "var(--usa-spacing-105)",
-            "project-theme-dark": "var(--usa-spacing-105)"
+            "project-theme-dark": "var(--usa-spacing-105)",
+            "forest": "var(--usa-spacing-105)",
+            "forest-dark": "var(--usa-spacing-105)",
+            "lagoon": "var(--usa-spacing-105)",
+            "lagoon-dark": "var(--usa-spacing-105)",
+            "plum": "var(--usa-spacing-105)",
+            "plum-dark": "var(--usa-spacing-105)",
+            "berry": "var(--usa-spacing-105)",
+            "berry-dark": "var(--usa-spacing-105)",
+            "clay": "var(--usa-spacing-105)",
+            "clay-dark": "var(--usa-spacing-105)"
         }
     },
     "--component-button-small-padding-y": {
@@ -7371,8 +9373,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-05)",
         "modes": {
+            "default-dark": "var(--usa-spacing-05)",
             "project-theme": "var(--usa-spacing-05)",
-            "project-theme-dark": "var(--usa-spacing-05)"
+            "project-theme-dark": "var(--usa-spacing-05)",
+            "forest": "var(--usa-spacing-05)",
+            "forest-dark": "var(--usa-spacing-05)",
+            "lagoon": "var(--usa-spacing-05)",
+            "lagoon-dark": "var(--usa-spacing-05)",
+            "plum": "var(--usa-spacing-05)",
+            "plum-dark": "var(--usa-spacing-05)",
+            "berry": "var(--usa-spacing-05)",
+            "berry-dark": "var(--usa-spacing-05)",
+            "clay": "var(--usa-spacing-05)",
+            "clay-dark": "var(--usa-spacing-05)"
         }
     },
     "--component-button-large-padding-x": {
@@ -7383,8 +9396,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-3)",
         "modes": {
+            "default-dark": "var(--usa-spacing-3)",
             "project-theme": "var(--usa-spacing-3)",
-            "project-theme-dark": "var(--usa-spacing-3)"
+            "project-theme-dark": "var(--usa-spacing-3)",
+            "forest": "var(--usa-spacing-3)",
+            "forest-dark": "var(--usa-spacing-3)",
+            "lagoon": "var(--usa-spacing-3)",
+            "lagoon-dark": "var(--usa-spacing-3)",
+            "plum": "var(--usa-spacing-3)",
+            "plum-dark": "var(--usa-spacing-3)",
+            "berry": "var(--usa-spacing-3)",
+            "berry-dark": "var(--usa-spacing-3)",
+            "clay": "var(--usa-spacing-3)",
+            "clay-dark": "var(--usa-spacing-3)"
         }
     },
     "--component-button-large-padding-y": {
@@ -7395,8 +9419,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-2)",
         "modes": {
+            "default-dark": "var(--usa-spacing-2)",
             "project-theme": "var(--usa-spacing-2)",
-            "project-theme-dark": "var(--usa-spacing-2)"
+            "project-theme-dark": "var(--usa-spacing-2)",
+            "forest": "var(--usa-spacing-2)",
+            "forest-dark": "var(--usa-spacing-2)",
+            "lagoon": "var(--usa-spacing-2)",
+            "lagoon-dark": "var(--usa-spacing-2)",
+            "plum": "var(--usa-spacing-2)",
+            "plum-dark": "var(--usa-spacing-2)",
+            "berry": "var(--usa-spacing-2)",
+            "berry-dark": "var(--usa-spacing-2)",
+            "clay": "var(--usa-spacing-2)",
+            "clay-dark": "var(--usa-spacing-2)"
         }
     },
     "--component-card-header-font-family": {
@@ -7407,8 +9442,19 @@ export const tokens = {
         "type": "fontFamily",
         "value": "var(--usa-font-family-heading)",
         "modes": {
+            "default-dark": "var(--usa-font-family-heading)",
             "project-theme": "var(--usa-font-family-heading)",
-            "project-theme-dark": "var(--usa-font-family-heading)"
+            "project-theme-dark": "var(--usa-font-family-heading)",
+            "forest": "var(--usa-font-family-heading)",
+            "forest-dark": "var(--usa-font-family-heading)",
+            "lagoon": "var(--usa-font-family-heading)",
+            "lagoon-dark": "var(--usa-font-family-heading)",
+            "plum": "var(--usa-font-family-heading)",
+            "plum-dark": "var(--usa-font-family-heading)",
+            "berry": "var(--usa-font-family-heading)",
+            "berry-dark": "var(--usa-font-family-heading)",
+            "clay": "var(--usa-font-family-heading)",
+            "clay-dark": "var(--usa-font-family-heading)"
         }
     },
     "--component-card-header-font-size": {
@@ -7419,8 +9465,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--theme-font-size-heading-lg)",
         "modes": {
+            "default-dark": "var(--theme-font-size-heading-lg)",
             "project-theme": "var(--theme-font-size-heading-lg)",
-            "project-theme-dark": "var(--theme-font-size-heading-lg)"
+            "project-theme-dark": "var(--theme-font-size-heading-lg)",
+            "forest": "var(--theme-font-size-heading-lg)",
+            "forest-dark": "var(--theme-font-size-heading-lg)",
+            "lagoon": "var(--theme-font-size-heading-lg)",
+            "lagoon-dark": "var(--theme-font-size-heading-lg)",
+            "plum": "var(--theme-font-size-heading-lg)",
+            "plum-dark": "var(--theme-font-size-heading-lg)",
+            "berry": "var(--theme-font-size-heading-lg)",
+            "berry-dark": "var(--theme-font-size-heading-lg)",
+            "clay": "var(--theme-font-size-heading-lg)",
+            "clay-dark": "var(--theme-font-size-heading-lg)"
         }
     },
     "--component-card-font-family": {
@@ -7431,8 +9488,19 @@ export const tokens = {
         "type": "fontFamily",
         "value": "var(--usa-font-family-body)",
         "modes": {
+            "default-dark": "var(--usa-font-family-body)",
             "project-theme": "var(--usa-font-family-body)",
-            "project-theme-dark": "var(--usa-font-family-body)"
+            "project-theme-dark": "var(--usa-font-family-body)",
+            "forest": "var(--usa-font-family-body)",
+            "forest-dark": "var(--usa-font-family-body)",
+            "lagoon": "var(--usa-font-family-body)",
+            "lagoon-dark": "var(--usa-font-family-body)",
+            "plum": "var(--usa-font-family-body)",
+            "plum-dark": "var(--usa-font-family-body)",
+            "berry": "var(--usa-font-family-body)",
+            "berry-dark": "var(--usa-font-family-body)",
+            "clay": "var(--usa-font-family-body)",
+            "clay-dark": "var(--usa-font-family-body)"
         }
     },
     "--component-card-font-size": {
@@ -7443,8 +9511,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--theme-font-size-body-sm)",
         "modes": {
+            "default-dark": "var(--theme-font-size-body-sm)",
             "project-theme": "var(--theme-font-size-body-sm)",
-            "project-theme-dark": "var(--theme-font-size-body-sm)"
+            "project-theme-dark": "var(--theme-font-size-body-sm)",
+            "forest": "var(--theme-font-size-body-sm)",
+            "forest-dark": "var(--theme-font-size-body-sm)",
+            "lagoon": "var(--theme-font-size-body-sm)",
+            "lagoon-dark": "var(--theme-font-size-body-sm)",
+            "plum": "var(--theme-font-size-body-sm)",
+            "plum-dark": "var(--theme-font-size-body-sm)",
+            "berry": "var(--theme-font-size-body-sm)",
+            "berry-dark": "var(--theme-font-size-body-sm)",
+            "clay": "var(--theme-font-size-body-sm)",
+            "clay-dark": "var(--theme-font-size-body-sm)"
         }
     },
     "--component-card-border-color": {
@@ -7455,8 +9534,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-color-base-lighter)",
         "modes": {
+            "default-dark": "var(--theme-color-base-lighter)",
             "project-theme": "var(--theme-color-base-lighter)",
-            "project-theme-dark": "var(--theme-color-base-lighter)"
+            "project-theme-dark": "var(--theme-color-base-lighter)",
+            "forest": "var(--theme-color-base-lighter)",
+            "forest-dark": "var(--theme-color-base-lighter)",
+            "lagoon": "var(--theme-color-base-lighter)",
+            "lagoon-dark": "var(--theme-color-base-lighter)",
+            "plum": "var(--theme-color-base-lighter)",
+            "plum-dark": "var(--theme-color-base-lighter)",
+            "berry": "var(--theme-color-base-lighter)",
+            "berry-dark": "var(--theme-color-base-lighter)",
+            "clay": "var(--theme-color-base-lighter)",
+            "clay-dark": "var(--theme-color-base-lighter)"
         }
     },
     "--component-card-border-radius": {
@@ -7467,8 +9557,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--theme-border-radius-lg)",
         "modes": {
+            "default-dark": "var(--theme-border-radius-lg)",
             "project-theme": "var(--theme-border-radius-lg)",
-            "project-theme-dark": "var(--theme-border-radius-lg)"
+            "project-theme-dark": "var(--theme-border-radius-lg)",
+            "forest": "var(--theme-border-radius-lg)",
+            "forest-dark": "var(--theme-border-radius-lg)",
+            "lagoon": "var(--theme-border-radius-lg)",
+            "lagoon-dark": "var(--theme-border-radius-lg)",
+            "plum": "var(--theme-border-radius-lg)",
+            "plum-dark": "var(--theme-border-radius-lg)",
+            "berry": "var(--theme-border-radius-lg)",
+            "berry-dark": "var(--theme-border-radius-lg)",
+            "clay": "var(--theme-border-radius-lg)",
+            "clay-dark": "var(--theme-border-radius-lg)"
         }
     },
     "--component-card-border-width": {
@@ -7479,8 +9580,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-2px)",
         "modes": {
+            "default-dark": "var(--usa-spacing-2px)",
             "project-theme": "var(--usa-spacing-0)",
-            "project-theme-dark": "var(--usa-spacing-0)"
+            "project-theme-dark": "var(--usa-spacing-0)",
+            "forest": "var(--usa-spacing-2px)",
+            "forest-dark": "var(--usa-spacing-2px)",
+            "lagoon": "var(--usa-spacing-2px)",
+            "lagoon-dark": "var(--usa-spacing-2px)",
+            "plum": "var(--usa-spacing-2px)",
+            "plum-dark": "var(--usa-spacing-2px)",
+            "berry": "var(--usa-spacing-2px)",
+            "berry-dark": "var(--usa-spacing-2px)",
+            "clay": "var(--usa-spacing-2px)",
+            "clay-dark": "var(--usa-spacing-2px)"
         }
     },
     "--component-card-padding-perimeter": {
@@ -7491,8 +9603,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-3)",
         "modes": {
+            "default-dark": "var(--usa-spacing-3)",
             "project-theme": "var(--usa-spacing-3)",
-            "project-theme-dark": "var(--usa-spacing-3)"
+            "project-theme-dark": "var(--usa-spacing-3)",
+            "forest": "var(--usa-spacing-3)",
+            "forest-dark": "var(--usa-spacing-3)",
+            "lagoon": "var(--usa-spacing-3)",
+            "lagoon-dark": "var(--usa-spacing-3)",
+            "plum": "var(--usa-spacing-3)",
+            "plum-dark": "var(--usa-spacing-3)",
+            "berry": "var(--usa-spacing-3)",
+            "berry-dark": "var(--usa-spacing-3)",
+            "clay": "var(--usa-spacing-3)",
+            "clay-dark": "var(--usa-spacing-3)"
         }
     },
     "--component-card-padding-y": {
@@ -7503,8 +9626,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-2)",
         "modes": {
+            "default-dark": "var(--usa-spacing-2)",
             "project-theme": "var(--usa-spacing-2)",
-            "project-theme-dark": "var(--usa-spacing-2)"
+            "project-theme-dark": "var(--usa-spacing-2)",
+            "forest": "var(--usa-spacing-2)",
+            "forest-dark": "var(--usa-spacing-2)",
+            "lagoon": "var(--usa-spacing-2)",
+            "lagoon-dark": "var(--usa-spacing-2)",
+            "plum": "var(--usa-spacing-2)",
+            "plum-dark": "var(--usa-spacing-2)",
+            "berry": "var(--usa-spacing-2)",
+            "berry-dark": "var(--usa-spacing-2)",
+            "clay": "var(--usa-spacing-2)",
+            "clay-dark": "var(--usa-spacing-2)"
         }
     },
     "--component-card-padding-y-half": {
@@ -7515,8 +9649,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-1)",
         "modes": {
+            "default-dark": "var(--usa-spacing-1)",
             "project-theme": "var(--usa-spacing-1)",
-            "project-theme-dark": "var(--usa-spacing-1)"
+            "project-theme-dark": "var(--usa-spacing-1)",
+            "forest": "var(--usa-spacing-1)",
+            "forest-dark": "var(--usa-spacing-1)",
+            "lagoon": "var(--usa-spacing-1)",
+            "lagoon-dark": "var(--usa-spacing-1)",
+            "plum": "var(--usa-spacing-1)",
+            "plum-dark": "var(--usa-spacing-1)",
+            "berry": "var(--usa-spacing-1)",
+            "berry-dark": "var(--usa-spacing-1)",
+            "clay": "var(--usa-spacing-1)",
+            "clay-dark": "var(--usa-spacing-1)"
         }
     },
     "--component-card-flag-image-width": {
@@ -7527,8 +9672,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-card-lg)",
         "modes": {
+            "default-dark": "var(--usa-spacing-card-lg)",
             "project-theme": "var(--usa-spacing-card-lg)",
-            "project-theme-dark": "var(--usa-spacing-card-lg)"
+            "project-theme-dark": "var(--usa-spacing-card-lg)",
+            "forest": "var(--usa-spacing-card-lg)",
+            "forest-dark": "var(--usa-spacing-card-lg)",
+            "lagoon": "var(--usa-spacing-card-lg)",
+            "lagoon-dark": "var(--usa-spacing-card-lg)",
+            "plum": "var(--usa-spacing-card-lg)",
+            "plum-dark": "var(--usa-spacing-card-lg)",
+            "berry": "var(--usa-spacing-card-lg)",
+            "berry-dark": "var(--usa-spacing-card-lg)",
+            "clay": "var(--usa-spacing-card-lg)",
+            "clay-dark": "var(--usa-spacing-card-lg)"
         }
     },
     "--component-checkbox-border-radius": {
@@ -7539,8 +9695,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--theme-border-radius-sm)",
         "modes": {
+            "default-dark": "var(--theme-border-radius-sm)",
             "project-theme": "var(--theme-border-radius-sm)",
-            "project-theme-dark": "var(--theme-border-radius-sm)"
+            "project-theme-dark": "var(--theme-border-radius-sm)",
+            "forest": "var(--theme-border-radius-sm)",
+            "forest-dark": "var(--theme-border-radius-sm)",
+            "lagoon": "var(--theme-border-radius-sm)",
+            "lagoon-dark": "var(--theme-border-radius-sm)",
+            "plum": "var(--theme-border-radius-sm)",
+            "plum-dark": "var(--theme-border-radius-sm)",
+            "berry": "var(--theme-border-radius-sm)",
+            "berry-dark": "var(--theme-border-radius-sm)",
+            "clay": "var(--theme-border-radius-sm)",
+            "clay-dark": "var(--theme-border-radius-sm)"
         }
     },
     "--component-collection-font-family": {
@@ -7551,8 +9718,19 @@ export const tokens = {
         "type": "fontFamily",
         "value": "var(--usa-font-family-ui)",
         "modes": {
+            "default-dark": "var(--usa-font-family-ui)",
             "project-theme": "var(--usa-font-family-ui)",
-            "project-theme-dark": "var(--usa-font-family-ui)"
+            "project-theme-dark": "var(--usa-font-family-ui)",
+            "forest": "var(--usa-font-family-ui)",
+            "forest-dark": "var(--usa-font-family-ui)",
+            "lagoon": "var(--usa-font-family-ui)",
+            "lagoon-dark": "var(--usa-font-family-ui)",
+            "plum": "var(--usa-font-family-ui)",
+            "plum-dark": "var(--usa-font-family-ui)",
+            "berry": "var(--usa-font-family-ui)",
+            "berry-dark": "var(--usa-font-family-ui)",
+            "clay": "var(--usa-font-family-ui)",
+            "clay-dark": "var(--usa-font-family-ui)"
         }
     },
     "--component-collection-header-font-family": {
@@ -7563,8 +9741,19 @@ export const tokens = {
         "type": "fontFamily",
         "value": "var(--usa-font-family-ui)",
         "modes": {
+            "default-dark": "var(--usa-font-family-ui)",
             "project-theme": "var(--usa-font-family-ui)",
-            "project-theme-dark": "var(--usa-font-family-ui)"
+            "project-theme-dark": "var(--usa-font-family-ui)",
+            "forest": "var(--usa-font-family-ui)",
+            "forest-dark": "var(--usa-font-family-ui)",
+            "lagoon": "var(--usa-font-family-ui)",
+            "lagoon-dark": "var(--usa-font-family-ui)",
+            "plum": "var(--usa-font-family-ui)",
+            "plum-dark": "var(--usa-font-family-ui)",
+            "berry": "var(--usa-font-family-ui)",
+            "berry-dark": "var(--usa-font-family-ui)",
+            "clay": "var(--usa-font-family-ui)",
+            "clay-dark": "var(--usa-font-family-ui)"
         }
     },
     "--component-collection-header-font-size": {
@@ -7575,8 +9764,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--theme-font-size-ui-md)",
         "modes": {
+            "default-dark": "var(--theme-font-size-ui-md)",
             "project-theme": "var(--theme-font-size-ui-md)",
-            "project-theme-dark": "var(--theme-font-size-ui-md)"
+            "project-theme-dark": "var(--theme-font-size-ui-md)",
+            "forest": "var(--theme-font-size-ui-md)",
+            "forest-dark": "var(--theme-font-size-ui-md)",
+            "lagoon": "var(--theme-font-size-ui-md)",
+            "lagoon-dark": "var(--theme-font-size-ui-md)",
+            "plum": "var(--theme-font-size-ui-md)",
+            "plum-dark": "var(--theme-font-size-ui-md)",
+            "berry": "var(--theme-font-size-ui-md)",
+            "berry-dark": "var(--theme-font-size-ui-md)",
+            "clay": "var(--theme-font-size-ui-md)",
+            "clay-dark": "var(--theme-font-size-ui-md)"
         }
     },
     "--component-collection-font-size": {
@@ -7587,8 +9787,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--theme-font-size-ui-sm)",
         "modes": {
+            "default-dark": "var(--theme-font-size-ui-sm)",
             "project-theme": "var(--theme-font-size-ui-sm)",
-            "project-theme-dark": "var(--theme-font-size-ui-sm)"
+            "project-theme-dark": "var(--theme-font-size-ui-sm)",
+            "forest": "var(--theme-font-size-ui-sm)",
+            "forest-dark": "var(--theme-font-size-ui-sm)",
+            "lagoon": "var(--theme-font-size-ui-sm)",
+            "lagoon-dark": "var(--theme-font-size-ui-sm)",
+            "plum": "var(--theme-font-size-ui-sm)",
+            "plum-dark": "var(--theme-font-size-ui-sm)",
+            "berry": "var(--theme-font-size-ui-sm)",
+            "berry-dark": "var(--theme-font-size-ui-sm)",
+            "clay": "var(--theme-font-size-ui-sm)",
+            "clay-dark": "var(--theme-font-size-ui-sm)"
         }
     },
     "--component-footer-font-family": {
@@ -7599,8 +9810,19 @@ export const tokens = {
         "type": "fontFamily",
         "value": "var(--usa-font-family-body)",
         "modes": {
+            "default-dark": "var(--usa-font-family-body)",
             "project-theme": "var(--usa-font-family-body)",
-            "project-theme-dark": "var(--usa-font-family-body)"
+            "project-theme-dark": "var(--usa-font-family-body)",
+            "forest": "var(--usa-font-family-body)",
+            "forest-dark": "var(--usa-font-family-body)",
+            "lagoon": "var(--usa-font-family-body)",
+            "lagoon-dark": "var(--usa-font-family-body)",
+            "plum": "var(--usa-font-family-body)",
+            "plum-dark": "var(--usa-font-family-body)",
+            "berry": "var(--usa-font-family-body)",
+            "berry-dark": "var(--usa-font-family-body)",
+            "clay": "var(--usa-font-family-body)",
+            "clay-dark": "var(--usa-font-family-body)"
         }
     },
     "--component-footer-max-width": {
@@ -7611,8 +9833,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-desktop)",
         "modes": {
+            "default-dark": "var(--usa-spacing-desktop)",
             "project-theme": "var(--usa-spacing-desktop)",
-            "project-theme-dark": "var(--usa-spacing-desktop)"
+            "project-theme-dark": "var(--usa-spacing-desktop)",
+            "forest": "var(--usa-spacing-desktop)",
+            "forest-dark": "var(--usa-spacing-desktop)",
+            "lagoon": "var(--usa-spacing-desktop)",
+            "lagoon-dark": "var(--usa-spacing-desktop)",
+            "plum": "var(--usa-spacing-desktop)",
+            "plum-dark": "var(--usa-spacing-desktop)",
+            "berry": "var(--usa-spacing-desktop)",
+            "berry-dark": "var(--usa-spacing-desktop)",
+            "clay": "var(--usa-spacing-desktop)",
+            "clay-dark": "var(--usa-spacing-desktop)"
         }
     },
     "--component-form-font-family": {
@@ -7623,8 +9856,19 @@ export const tokens = {
         "type": "fontFamily",
         "value": "var(--usa-font-family-ui)",
         "modes": {
+            "default-dark": "var(--usa-font-family-ui)",
             "project-theme": "var(--usa-font-family-ui)",
-            "project-theme-dark": "var(--usa-font-family-ui)"
+            "project-theme-dark": "var(--usa-font-family-ui)",
+            "forest": "var(--usa-font-family-ui)",
+            "forest-dark": "var(--usa-font-family-ui)",
+            "lagoon": "var(--usa-font-family-ui)",
+            "lagoon-dark": "var(--usa-font-family-ui)",
+            "plum": "var(--usa-font-family-ui)",
+            "plum-dark": "var(--usa-font-family-ui)",
+            "berry": "var(--usa-font-family-ui)",
+            "berry-dark": "var(--usa-font-family-ui)",
+            "clay": "var(--usa-font-family-ui)",
+            "clay-dark": "var(--usa-font-family-ui)"
         }
     },
     "--component-form-font-size": {
@@ -7635,8 +9879,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--theme-font-size-ui-sm)",
         "modes": {
+            "default-dark": "var(--theme-font-size-ui-sm)",
             "project-theme": "var(--theme-font-size-ui-sm)",
-            "project-theme-dark": "var(--theme-font-size-ui-sm)"
+            "project-theme-dark": "var(--theme-font-size-ui-sm)",
+            "forest": "var(--theme-font-size-ui-sm)",
+            "forest-dark": "var(--theme-font-size-ui-sm)",
+            "lagoon": "var(--theme-font-size-ui-sm)",
+            "lagoon-dark": "var(--theme-font-size-ui-sm)",
+            "plum": "var(--theme-font-size-ui-sm)",
+            "plum-dark": "var(--theme-font-size-ui-sm)",
+            "berry": "var(--theme-font-size-ui-sm)",
+            "berry-dark": "var(--theme-font-size-ui-sm)",
+            "clay": "var(--theme-font-size-ui-sm)",
+            "clay-dark": "var(--theme-font-size-ui-sm)"
         }
     },
     "--component-header-font-family": {
@@ -7647,8 +9902,19 @@ export const tokens = {
         "type": "fontFamily",
         "value": "var(--usa-font-family-ui)",
         "modes": {
+            "default-dark": "var(--usa-font-family-ui)",
             "project-theme": "var(--usa-font-family-ui)",
-            "project-theme-dark": "var(--usa-font-family-ui)"
+            "project-theme-dark": "var(--usa-font-family-ui)",
+            "forest": "var(--usa-font-family-ui)",
+            "forest-dark": "var(--usa-font-family-ui)",
+            "lagoon": "var(--usa-font-family-ui)",
+            "lagoon-dark": "var(--usa-font-family-ui)",
+            "plum": "var(--usa-font-family-ui)",
+            "plum-dark": "var(--usa-font-family-ui)",
+            "berry": "var(--usa-font-family-ui)",
+            "berry-dark": "var(--usa-font-family-ui)",
+            "clay": "var(--usa-font-family-ui)",
+            "clay-dark": "var(--usa-font-family-ui)"
         }
     },
     "--component-header-max-width": {
@@ -7659,8 +9925,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-desktop)",
         "modes": {
+            "default-dark": "var(--usa-spacing-desktop)",
             "project-theme": "var(--usa-spacing-desktop)",
-            "project-theme-dark": "var(--usa-spacing-desktop)"
+            "project-theme-dark": "var(--usa-spacing-desktop)",
+            "forest": "var(--usa-spacing-desktop)",
+            "forest-dark": "var(--usa-spacing-desktop)",
+            "lagoon": "var(--usa-spacing-desktop)",
+            "lagoon-dark": "var(--usa-spacing-desktop)",
+            "plum": "var(--usa-spacing-desktop)",
+            "plum-dark": "var(--usa-spacing-desktop)",
+            "berry": "var(--usa-spacing-desktop)",
+            "berry-dark": "var(--usa-spacing-desktop)",
+            "clay": "var(--usa-spacing-desktop)",
+            "clay-dark": "var(--usa-spacing-desktop)"
         }
     },
     "--component-header-logo-text-width": {
@@ -7671,8 +9948,19 @@ export const tokens = {
         "type": "dimension",
         "value": "33px",
         "modes": {
+            "default-dark": "33px",
             "project-theme": "33px",
-            "project-theme-dark": "33px"
+            "project-theme-dark": "33px",
+            "forest": "33px",
+            "forest-dark": "33px",
+            "lagoon": "33px",
+            "lagoon-dark": "33px",
+            "plum": "33px",
+            "plum-dark": "33px",
+            "berry": "33px",
+            "berry-dark": "33px",
+            "clay": "33px",
+            "clay-dark": "33px"
         }
     },
     "--component-header-min-width": {
@@ -7683,8 +9971,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-desktop)",
         "modes": {
+            "default-dark": "var(--usa-spacing-desktop)",
             "project-theme": "var(--usa-spacing-desktop)",
-            "project-theme-dark": "var(--usa-spacing-desktop)"
+            "project-theme-dark": "var(--usa-spacing-desktop)",
+            "forest": "var(--usa-spacing-desktop)",
+            "forest-dark": "var(--usa-spacing-desktop)",
+            "lagoon": "var(--usa-spacing-desktop)",
+            "lagoon-dark": "var(--usa-spacing-desktop)",
+            "plum": "var(--usa-spacing-desktop)",
+            "plum-dark": "var(--usa-spacing-desktop)",
+            "berry": "var(--usa-spacing-desktop)",
+            "berry-dark": "var(--usa-spacing-desktop)",
+            "clay": "var(--usa-spacing-desktop)",
+            "clay-dark": "var(--usa-spacing-desktop)"
         }
     },
     "--component-icon-list-font-family": {
@@ -7695,8 +9994,19 @@ export const tokens = {
         "type": "fontFamily",
         "value": "var(--usa-font-family-body)",
         "modes": {
+            "default-dark": "var(--usa-font-family-body)",
             "project-theme": "var(--usa-font-family-body)",
-            "project-theme-dark": "var(--usa-font-family-body)"
+            "project-theme-dark": "var(--usa-font-family-body)",
+            "forest": "var(--usa-font-family-body)",
+            "forest-dark": "var(--usa-font-family-body)",
+            "lagoon": "var(--usa-font-family-body)",
+            "lagoon-dark": "var(--usa-font-family-body)",
+            "plum": "var(--usa-font-family-body)",
+            "plum-dark": "var(--usa-font-family-body)",
+            "berry": "var(--usa-font-family-body)",
+            "berry-dark": "var(--usa-font-family-body)",
+            "clay": "var(--usa-font-family-body)",
+            "clay-dark": "var(--usa-font-family-body)"
         }
     },
     "--component-icon-list-header-font-family": {
@@ -7707,8 +10017,19 @@ export const tokens = {
         "type": "fontFamily",
         "value": "var(--usa-font-family-heading)",
         "modes": {
+            "default-dark": "var(--usa-font-family-heading)",
             "project-theme": "var(--usa-font-family-heading)",
-            "project-theme-dark": "var(--usa-font-family-heading)"
+            "project-theme-dark": "var(--usa-font-family-heading)",
+            "forest": "var(--usa-font-family-heading)",
+            "forest-dark": "var(--usa-font-family-heading)",
+            "lagoon": "var(--usa-font-family-heading)",
+            "lagoon-dark": "var(--usa-font-family-heading)",
+            "plum": "var(--usa-font-family-heading)",
+            "plum-dark": "var(--usa-font-family-heading)",
+            "berry": "var(--usa-font-family-heading)",
+            "berry-dark": "var(--usa-font-family-heading)",
+            "clay": "var(--usa-font-family-heading)",
+            "clay-dark": "var(--usa-font-family-heading)"
         }
     },
     "--component-identifier-background-color": {
@@ -7719,8 +10040,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-color-ink)",
         "modes": {
+            "default-dark": "var(--theme-color-ink)",
             "project-theme": "var(--theme-color-ink)",
-            "project-theme-dark": "var(--theme-color-ink)"
+            "project-theme-dark": "var(--theme-color-ink)",
+            "forest": "var(--theme-color-ink)",
+            "forest-dark": "var(--theme-color-ink)",
+            "lagoon": "var(--theme-color-ink)",
+            "lagoon-dark": "var(--theme-color-ink)",
+            "plum": "var(--theme-color-ink)",
+            "plum-dark": "var(--theme-color-ink)",
+            "berry": "var(--theme-color-ink)",
+            "berry-dark": "var(--theme-color-ink)",
+            "clay": "var(--theme-color-ink)",
+            "clay-dark": "var(--theme-color-ink)"
         }
     },
     "--component-identifier-font-family": {
@@ -7731,8 +10063,19 @@ export const tokens = {
         "type": "fontFamily",
         "value": "var(--usa-font-family-ui)",
         "modes": {
+            "default-dark": "var(--usa-font-family-ui)",
             "project-theme": "var(--usa-font-family-ui)",
-            "project-theme-dark": "var(--usa-font-family-ui)"
+            "project-theme-dark": "var(--usa-font-family-ui)",
+            "forest": "var(--usa-font-family-ui)",
+            "forest-dark": "var(--usa-font-family-ui)",
+            "lagoon": "var(--usa-font-family-ui)",
+            "lagoon-dark": "var(--usa-font-family-ui)",
+            "plum": "var(--usa-font-family-ui)",
+            "plum-dark": "var(--usa-font-family-ui)",
+            "berry": "var(--usa-font-family-ui)",
+            "berry-dark": "var(--usa-font-family-ui)",
+            "clay": "var(--usa-font-family-ui)",
+            "clay-dark": "var(--usa-font-family-ui)"
         }
     },
     "--component-identifier-font-size": {
@@ -7743,8 +10086,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--theme-font-size-ui-sm)",
         "modes": {
+            "default-dark": "var(--theme-font-size-ui-sm)",
             "project-theme": "var(--theme-font-size-ui-sm)",
-            "project-theme-dark": "var(--theme-font-size-ui-sm)"
+            "project-theme-dark": "var(--theme-font-size-ui-sm)",
+            "forest": "var(--theme-font-size-ui-sm)",
+            "forest-dark": "var(--theme-font-size-ui-sm)",
+            "lagoon": "var(--theme-font-size-ui-sm)",
+            "lagoon-dark": "var(--theme-font-size-ui-sm)",
+            "plum": "var(--theme-font-size-ui-sm)",
+            "plum-dark": "var(--theme-font-size-ui-sm)",
+            "berry": "var(--theme-font-size-ui-sm)",
+            "berry-dark": "var(--theme-font-size-ui-sm)",
+            "clay": "var(--theme-font-size-ui-sm)",
+            "clay-dark": "var(--theme-font-size-ui-sm)"
         }
     },
     "--component-identifier-identity-domain-color": {
@@ -7755,8 +10109,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-color-base-light)",
         "modes": {
+            "default-dark": "var(--theme-color-base-light)",
             "project-theme": "var(--theme-color-base-light)",
-            "project-theme-dark": "var(--theme-color-base-light)"
+            "project-theme-dark": "var(--theme-color-base-light)",
+            "forest": "var(--theme-color-base-light)",
+            "forest-dark": "var(--theme-color-base-light)",
+            "lagoon": "var(--theme-color-base-light)",
+            "lagoon-dark": "var(--theme-color-base-light)",
+            "plum": "var(--theme-color-base-light)",
+            "plum-dark": "var(--theme-color-base-light)",
+            "berry": "var(--theme-color-base-light)",
+            "berry-dark": "var(--theme-color-base-light)",
+            "clay": "var(--theme-color-base-light)",
+            "clay-dark": "var(--theme-color-base-light)"
         }
     },
     "--component-identifier-max-width": {
@@ -7767,8 +10132,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-desktop)",
         "modes": {
+            "default-dark": "var(--usa-spacing-desktop)",
             "project-theme": "var(--usa-spacing-desktop)",
-            "project-theme-dark": "var(--usa-spacing-desktop)"
+            "project-theme-dark": "var(--usa-spacing-desktop)",
+            "forest": "var(--usa-spacing-desktop)",
+            "forest-dark": "var(--usa-spacing-desktop)",
+            "lagoon": "var(--usa-spacing-desktop)",
+            "lagoon-dark": "var(--usa-spacing-desktop)",
+            "plum": "var(--usa-spacing-desktop)",
+            "plum-dark": "var(--usa-spacing-desktop)",
+            "berry": "var(--usa-spacing-desktop)",
+            "berry-dark": "var(--usa-spacing-desktop)",
+            "clay": "var(--usa-spacing-desktop)",
+            "clay-dark": "var(--usa-spacing-desktop)"
         }
     },
     "--component-identifier-primary-link-color": {
@@ -7779,8 +10155,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-white)",
         "modes": {
+            "default-dark": "var(--theme-color-ink-reverse)",
             "project-theme": "var(--usa-color-white)",
-            "project-theme-dark": "var(--theme-color-ink-reverse)"
+            "project-theme-dark": "var(--theme-color-ink-reverse)",
+            "forest": "var(--usa-color-white)",
+            "forest-dark": "var(--theme-color-ink-reverse)",
+            "lagoon": "var(--usa-color-white)",
+            "lagoon-dark": "var(--theme-color-ink-reverse)",
+            "plum": "var(--usa-color-white)",
+            "plum-dark": "var(--theme-color-ink-reverse)",
+            "berry": "var(--usa-color-white)",
+            "berry-dark": "var(--theme-color-ink-reverse)",
+            "clay": "var(--usa-color-white)",
+            "clay-dark": "var(--theme-color-ink-reverse)"
         }
     },
     "--component-identifier-secondary-link-color": {
@@ -7791,8 +10178,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-color-base-light)",
         "modes": {
+            "default-dark": "var(--theme-color-base-light)",
             "project-theme": "var(--theme-color-base-light)",
-            "project-theme-dark": "var(--theme-color-base-light)"
+            "project-theme-dark": "var(--theme-color-base-light)",
+            "forest": "var(--theme-color-base-light)",
+            "forest-dark": "var(--theme-color-base-light)",
+            "lagoon": "var(--theme-color-base-light)",
+            "lagoon-dark": "var(--theme-color-base-light)",
+            "plum": "var(--theme-color-base-light)",
+            "plum-dark": "var(--theme-color-base-light)",
+            "berry": "var(--theme-color-base-light)",
+            "berry-dark": "var(--theme-color-base-light)",
+            "clay": "var(--theme-color-base-light)",
+            "clay-dark": "var(--theme-color-base-light)"
         }
     },
     "--component-identifier-link-gap": {
@@ -7803,8 +10201,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-105)",
         "modes": {
+            "default-dark": "var(--usa-spacing-105)",
             "project-theme": "var(--usa-spacing-105)",
-            "project-theme-dark": "var(--usa-spacing-105)"
+            "project-theme-dark": "var(--usa-spacing-105)",
+            "forest": "var(--usa-spacing-105)",
+            "forest-dark": "var(--usa-spacing-105)",
+            "lagoon": "var(--usa-spacing-105)",
+            "lagoon-dark": "var(--usa-spacing-105)",
+            "plum": "var(--usa-spacing-105)",
+            "plum-dark": "var(--usa-spacing-105)",
+            "berry": "var(--usa-spacing-105)",
+            "berry-dark": "var(--usa-spacing-105)",
+            "clay": "var(--usa-spacing-105)",
+            "clay-dark": "var(--usa-spacing-105)"
         }
     },
     "--component-identifier-link-gap-desktop": {
@@ -7815,8 +10224,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-1)",
         "modes": {
+            "default-dark": "var(--usa-spacing-1)",
             "project-theme": "var(--usa-spacing-1)",
-            "project-theme-dark": "var(--usa-spacing-1)"
+            "project-theme-dark": "var(--usa-spacing-1)",
+            "forest": "var(--usa-spacing-1)",
+            "forest-dark": "var(--usa-spacing-1)",
+            "lagoon": "var(--usa-spacing-1)",
+            "lagoon-dark": "var(--usa-spacing-1)",
+            "plum": "var(--usa-spacing-1)",
+            "plum-dark": "var(--usa-spacing-1)",
+            "berry": "var(--usa-spacing-1)",
+            "berry-dark": "var(--usa-spacing-1)",
+            "clay": "var(--usa-spacing-1)",
+            "clay-dark": "var(--usa-spacing-1)"
         }
     },
     "--component-identifier-links-gap": {
@@ -7827,8 +10247,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--spacing-usa-spacing-4)",
         "modes": {
+            "default-dark": "var(--spacing-usa-spacing-4)",
             "project-theme": "var(--usa-spacing-4)",
-            "project-theme-dark": "var(--usa-spacing-4)"
+            "project-theme-dark": "var(--usa-spacing-4)",
+            "forest": "var(--spacing-usa-spacing-4)",
+            "forest-dark": "var(--spacing-usa-spacing-4)",
+            "lagoon": "var(--spacing-usa-spacing-4)",
+            "lagoon-dark": "var(--spacing-usa-spacing-4)",
+            "plum": "var(--spacing-usa-spacing-4)",
+            "plum-dark": "var(--spacing-usa-spacing-4)",
+            "berry": "var(--spacing-usa-spacing-4)",
+            "berry-dark": "var(--spacing-usa-spacing-4)",
+            "clay": "var(--spacing-usa-spacing-4)",
+            "clay-dark": "var(--spacing-usa-spacing-4)"
         }
     },
     "--component-identifier-logo-height": {
@@ -7839,8 +10270,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-6)",
         "modes": {
+            "default-dark": "var(--usa-spacing-6)",
             "project-theme": "var(--usa-spacing-6)",
-            "project-theme-dark": "var(--usa-spacing-6)"
+            "project-theme-dark": "var(--usa-spacing-6)",
+            "forest": "var(--usa-spacing-6)",
+            "forest-dark": "var(--usa-spacing-6)",
+            "lagoon": "var(--usa-spacing-6)",
+            "lagoon-dark": "var(--usa-spacing-6)",
+            "plum": "var(--usa-spacing-6)",
+            "plum-dark": "var(--usa-spacing-6)",
+            "berry": "var(--usa-spacing-6)",
+            "berry-dark": "var(--usa-spacing-6)",
+            "clay": "var(--usa-spacing-6)",
+            "clay-dark": "var(--usa-spacing-6)"
         }
     },
     "--component-identifier-section-margin-y": {
@@ -7851,8 +10293,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-2)",
         "modes": {
+            "default-dark": "var(--usa-spacing-2)",
             "project-theme": "var(--usa-spacing-2)",
-            "project-theme-dark": "var(--usa-spacing-2)"
+            "project-theme-dark": "var(--usa-spacing-2)",
+            "forest": "var(--usa-spacing-2)",
+            "forest-dark": "var(--usa-spacing-2)",
+            "lagoon": "var(--usa-spacing-2)",
+            "lagoon-dark": "var(--usa-spacing-2)",
+            "plum": "var(--usa-spacing-2)",
+            "plum-dark": "var(--usa-spacing-2)",
+            "berry": "var(--usa-spacing-2)",
+            "berry-dark": "var(--usa-spacing-2)",
+            "clay": "var(--usa-spacing-2)",
+            "clay-dark": "var(--usa-spacing-2)"
         }
     },
     "--component-identifier-section-margin-y-small": {
@@ -7863,8 +10316,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-1)",
         "modes": {
+            "default-dark": "var(--usa-spacing-1)",
             "project-theme": "var(--usa-spacing-1)",
-            "project-theme-dark": "var(--usa-spacing-1)"
+            "project-theme-dark": "var(--usa-spacing-1)",
+            "forest": "var(--usa-spacing-1)",
+            "forest-dark": "var(--usa-spacing-1)",
+            "lagoon": "var(--usa-spacing-1)",
+            "lagoon-dark": "var(--usa-spacing-1)",
+            "plum": "var(--usa-spacing-1)",
+            "plum-dark": "var(--usa-spacing-1)",
+            "berry": "var(--usa-spacing-1)",
+            "berry-dark": "var(--usa-spacing-1)",
+            "clay": "var(--usa-spacing-1)",
+            "clay-dark": "var(--usa-spacing-1)"
         }
     },
     "--component-in-page-navigation-background-color": {
@@ -7875,8 +10339,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-body-background-color)",
         "modes": {
+            "default-dark": "var(--theme-body-background-color)",
             "project-theme": "var(--theme-body-background-color)",
-            "project-theme-dark": "var(--theme-body-background-color)"
+            "project-theme-dark": "var(--theme-body-background-color)",
+            "forest": "var(--theme-body-background-color)",
+            "forest-dark": "var(--theme-body-background-color)",
+            "lagoon": "var(--theme-body-background-color)",
+            "lagoon-dark": "var(--theme-body-background-color)",
+            "plum": "var(--theme-body-background-color)",
+            "plum-dark": "var(--theme-body-background-color)",
+            "berry": "var(--theme-body-background-color)",
+            "berry-dark": "var(--theme-body-background-color)",
+            "clay": "var(--theme-body-background-color)",
+            "clay-dark": "var(--theme-body-background-color)"
         }
     },
     "--component-in-page-navigation-background-padding": {
@@ -7887,8 +10362,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-2)",
         "modes": {
+            "default-dark": "var(--usa-spacing-2)",
             "project-theme": "var(--usa-spacing-2)",
-            "project-theme-dark": "var(--usa-spacing-2)"
+            "project-theme-dark": "var(--usa-spacing-2)",
+            "forest": "var(--usa-spacing-2)",
+            "forest-dark": "var(--usa-spacing-2)",
+            "lagoon": "var(--usa-spacing-2)",
+            "lagoon-dark": "var(--usa-spacing-2)",
+            "plum": "var(--usa-spacing-2)",
+            "plum-dark": "var(--usa-spacing-2)",
+            "berry": "var(--usa-spacing-2)",
+            "berry-dark": "var(--usa-spacing-2)",
+            "clay": "var(--usa-spacing-2)",
+            "clay-dark": "var(--usa-spacing-2)"
         }
     },
     "--component-in-page-navigation-background-radius": {
@@ -7899,8 +10385,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--theme-border-radius-lg)",
         "modes": {
+            "default-dark": "var(--theme-border-radius-lg)",
             "project-theme": "var(--theme-border-radius-lg)",
-            "project-theme-dark": "var(--theme-border-radius-lg)"
+            "project-theme-dark": "var(--theme-border-radius-lg)",
+            "forest": "var(--theme-border-radius-lg)",
+            "forest-dark": "var(--theme-border-radius-lg)",
+            "lagoon": "var(--theme-border-radius-lg)",
+            "lagoon-dark": "var(--theme-border-radius-lg)",
+            "plum": "var(--theme-border-radius-lg)",
+            "plum-dark": "var(--theme-border-radius-lg)",
+            "berry": "var(--theme-border-radius-lg)",
+            "berry-dark": "var(--theme-border-radius-lg)",
+            "clay": "var(--theme-border-radius-lg)",
+            "clay-dark": "var(--theme-border-radius-lg)"
         }
     },
     "--component-in-page-navigation-bar-color": {
@@ -7911,8 +10408,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-color-ink)",
         "modes": {
+            "default-dark": "var(--theme-color-ink)",
             "project-theme": "var(--theme-color-ink)",
-            "project-theme-dark": "var(--theme-color-ink)"
+            "project-theme-dark": "var(--theme-color-ink)",
+            "forest": "var(--theme-color-ink)",
+            "forest-dark": "var(--theme-color-ink)",
+            "lagoon": "var(--theme-color-ink)",
+            "lagoon-dark": "var(--theme-color-ink)",
+            "plum": "var(--theme-color-ink)",
+            "plum-dark": "var(--theme-color-ink)",
+            "berry": "var(--theme-color-ink)",
+            "berry-dark": "var(--theme-color-ink)",
+            "clay": "var(--theme-color-ink)",
+            "clay-dark": "var(--theme-color-ink)"
         }
     },
     "--component-in-page-navigation-bar-width": {
@@ -7923,8 +10431,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-05)",
         "modes": {
+            "default-dark": "var(--usa-spacing-05)",
             "project-theme": "var(--usa-spacing-05)",
-            "project-theme-dark": "var(--usa-spacing-05)"
+            "project-theme-dark": "var(--usa-spacing-05)",
+            "forest": "var(--usa-spacing-05)",
+            "forest-dark": "var(--usa-spacing-05)",
+            "lagoon": "var(--usa-spacing-05)",
+            "lagoon-dark": "var(--usa-spacing-05)",
+            "plum": "var(--usa-spacing-05)",
+            "plum-dark": "var(--usa-spacing-05)",
+            "berry": "var(--usa-spacing-05)",
+            "berry-dark": "var(--usa-spacing-05)",
+            "clay": "var(--usa-spacing-05)",
+            "clay-dark": "var(--usa-spacing-05)"
         }
     },
     "--component-in-page-navigation-font-family": {
@@ -7935,8 +10454,19 @@ export const tokens = {
         "type": "fontFamily",
         "value": "var(--usa-font-family-ui)",
         "modes": {
+            "default-dark": "var(--usa-font-family-ui)",
             "project-theme": "var(--usa-font-family-ui)",
-            "project-theme-dark": "var(--usa-font-family-ui)"
+            "project-theme-dark": "var(--usa-font-family-ui)",
+            "forest": "var(--usa-font-family-ui)",
+            "forest-dark": "var(--usa-font-family-ui)",
+            "lagoon": "var(--usa-font-family-ui)",
+            "lagoon-dark": "var(--usa-font-family-ui)",
+            "plum": "var(--usa-font-family-ui)",
+            "plum-dark": "var(--usa-font-family-ui)",
+            "berry": "var(--usa-font-family-ui)",
+            "berry-dark": "var(--usa-font-family-ui)",
+            "clay": "var(--usa-font-family-ui)",
+            "clay-dark": "var(--usa-font-family-ui)"
         }
     },
     "--component-in-page-navigation-link-color": {
@@ -7947,8 +10477,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--component-link-color)",
         "modes": {
+            "default-dark": "var(--component-link-color)",
             "project-theme": "var(--component-link-color)",
-            "project-theme-dark": "var(--component-link-color)"
+            "project-theme-dark": "var(--component-link-color)",
+            "forest": "var(--component-link-color)",
+            "forest-dark": "var(--component-link-color)",
+            "lagoon": "var(--component-link-color)",
+            "lagoon-dark": "var(--component-link-color)",
+            "plum": "var(--component-link-color)",
+            "plum-dark": "var(--component-link-color)",
+            "berry": "var(--component-link-color)",
+            "berry-dark": "var(--component-link-color)",
+            "clay": "var(--component-link-color)",
+            "clay-dark": "var(--component-link-color)"
         }
     },
     "--component-input-min-height": {
@@ -7959,8 +10500,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-5)",
         "modes": {
+            "default-dark": "var(--usa-spacing-5)",
             "project-theme": "var(--usa-spacing-6)",
-            "project-theme-dark": "var(--usa-spacing-6)"
+            "project-theme-dark": "var(--usa-spacing-6)",
+            "forest": "var(--usa-spacing-5)",
+            "forest-dark": "var(--usa-spacing-5)",
+            "lagoon": "var(--usa-spacing-5)",
+            "lagoon-dark": "var(--usa-spacing-5)",
+            "plum": "var(--usa-spacing-5)",
+            "plum-dark": "var(--usa-spacing-5)",
+            "berry": "var(--usa-spacing-5)",
+            "berry-dark": "var(--usa-spacing-5)",
+            "clay": "var(--usa-spacing-5)",
+            "clay-dark": "var(--usa-spacing-5)"
         }
     },
     "--component-input-error-background-color": {
@@ -7971,8 +10523,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-white)",
         "modes": {
+            "default-dark": "var(--theme-color-ink-reverse)",
             "project-theme": "var(--usa-color-white)",
-            "project-theme-dark": "var(--theme-color-ink-reverse)"
+            "project-theme-dark": "var(--theme-color-ink-reverse)",
+            "forest": "var(--usa-color-white)",
+            "forest-dark": "var(--theme-color-ink-reverse)",
+            "lagoon": "var(--usa-color-white)",
+            "lagoon-dark": "var(--theme-color-ink-reverse)",
+            "plum": "var(--usa-color-white)",
+            "plum-dark": "var(--theme-color-ink-reverse)",
+            "berry": "var(--usa-color-white)",
+            "berry-dark": "var(--theme-color-ink-reverse)",
+            "clay": "var(--usa-color-white)",
+            "clay-dark": "var(--theme-color-ink-reverse)"
         }
     },
     "--component-input-border-radius": {
@@ -7983,8 +10546,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-radius-none)",
         "modes": {
+            "default-dark": "var(--usa-radius-none)",
             "project-theme": "var(--theme-border-radius-lg)",
-            "project-theme-dark": "var(--theme-border-radius-lg)"
+            "project-theme-dark": "var(--theme-border-radius-lg)",
+            "forest": "var(--usa-radius-none)",
+            "forest-dark": "var(--usa-radius-none)",
+            "lagoon": "var(--usa-radius-none)",
+            "lagoon-dark": "var(--usa-radius-none)",
+            "plum": "var(--usa-radius-none)",
+            "plum-dark": "var(--usa-radius-none)",
+            "berry": "var(--usa-radius-none)",
+            "berry-dark": "var(--usa-radius-none)",
+            "clay": "var(--usa-radius-none)",
+            "clay-dark": "var(--usa-radius-none)"
         }
     },
     "--component-input-background-color": {
@@ -7995,8 +10569,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-body-background-color)",
         "modes": {
+            "default-dark": "var(--theme-body-background-color)",
             "project-theme": "var(--theme-body-background-color)",
-            "project-theme-dark": "var(--theme-body-background-color)"
+            "project-theme-dark": "var(--theme-body-background-color)",
+            "forest": "var(--theme-body-background-color)",
+            "forest-dark": "var(--theme-body-background-color)",
+            "lagoon": "var(--theme-body-background-color)",
+            "lagoon-dark": "var(--theme-body-background-color)",
+            "plum": "var(--theme-body-background-color)",
+            "plum-dark": "var(--theme-body-background-color)",
+            "berry": "var(--theme-body-background-color)",
+            "berry-dark": "var(--theme-body-background-color)",
+            "clay": "var(--theme-body-background-color)",
+            "clay-dark": "var(--theme-body-background-color)"
         }
     },
     "--component-input-max-width": {
@@ -8007,8 +10592,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-mobile-lg)",
         "modes": {
+            "default-dark": "var(--usa-spacing-mobile-lg)",
             "project-theme": "var(--usa-spacing-mobile-lg)",
-            "project-theme-dark": "var(--usa-spacing-mobile-lg)"
+            "project-theme-dark": "var(--usa-spacing-mobile-lg)",
+            "forest": "var(--usa-spacing-mobile-lg)",
+            "forest-dark": "var(--usa-spacing-mobile-lg)",
+            "lagoon": "var(--usa-spacing-mobile-lg)",
+            "lagoon-dark": "var(--usa-spacing-mobile-lg)",
+            "plum": "var(--usa-spacing-mobile-lg)",
+            "plum-dark": "var(--usa-spacing-mobile-lg)",
+            "berry": "var(--usa-spacing-mobile-lg)",
+            "berry-dark": "var(--usa-spacing-mobile-lg)",
+            "clay": "var(--usa-spacing-mobile-lg)",
+            "clay-dark": "var(--usa-spacing-mobile-lg)"
         }
     },
     "--component-input-select-size": {
@@ -8019,8 +10615,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-205)",
         "modes": {
+            "default-dark": "var(--usa-spacing-205)",
             "project-theme": "var(--usa-spacing-205)",
-            "project-theme-dark": "var(--usa-spacing-205)"
+            "project-theme-dark": "var(--usa-spacing-205)",
+            "forest": "var(--usa-spacing-205)",
+            "forest-dark": "var(--usa-spacing-205)",
+            "lagoon": "var(--usa-spacing-205)",
+            "lagoon-dark": "var(--usa-spacing-205)",
+            "plum": "var(--usa-spacing-205)",
+            "plum-dark": "var(--usa-spacing-205)",
+            "berry": "var(--usa-spacing-205)",
+            "berry-dark": "var(--usa-spacing-205)",
+            "clay": "var(--usa-spacing-205)",
+            "clay-dark": "var(--usa-spacing-205)"
         }
     },
     "--component-input-select-border-width": {
@@ -8031,8 +10638,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-2px)",
         "modes": {
+            "default-dark": "var(--usa-spacing-2px)",
             "project-theme": "var(--usa-spacing-2px)",
-            "project-theme-dark": "var(--usa-spacing-2px)"
+            "project-theme-dark": "var(--usa-spacing-2px)",
+            "forest": "var(--usa-spacing-2px)",
+            "forest-dark": "var(--usa-spacing-2px)",
+            "lagoon": "var(--usa-spacing-2px)",
+            "lagoon-dark": "var(--usa-spacing-2px)",
+            "plum": "var(--usa-spacing-2px)",
+            "plum-dark": "var(--usa-spacing-2px)",
+            "berry": "var(--usa-spacing-2px)",
+            "berry-dark": "var(--usa-spacing-2px)",
+            "clay": "var(--usa-spacing-2px)",
+            "clay-dark": "var(--usa-spacing-2px)"
         }
     },
     "--component-input-state-border-width": {
@@ -8043,8 +10661,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-05)",
         "modes": {
+            "default-dark": "var(--usa-spacing-05)",
             "project-theme": "var(--usa-spacing-05)",
-            "project-theme-dark": "var(--usa-spacing-05)"
+            "project-theme-dark": "var(--usa-spacing-05)",
+            "forest": "var(--usa-spacing-05)",
+            "forest-dark": "var(--usa-spacing-05)",
+            "lagoon": "var(--usa-spacing-05)",
+            "lagoon-dark": "var(--usa-spacing-05)",
+            "plum": "var(--usa-spacing-05)",
+            "plum-dark": "var(--usa-spacing-05)",
+            "berry": "var(--usa-spacing-05)",
+            "berry-dark": "var(--usa-spacing-05)",
+            "clay": "var(--usa-spacing-05)",
+            "clay-dark": "var(--usa-spacing-05)"
         }
     },
     "--component-input-tile-border-radius": {
@@ -8055,8 +10684,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--theme-border-radius-md)",
         "modes": {
+            "default-dark": "var(--theme-border-radius-md)",
             "project-theme": "var(--theme-border-radius-md)",
-            "project-theme-dark": "var(--theme-border-radius-md)"
+            "project-theme-dark": "var(--theme-border-radius-md)",
+            "forest": "var(--theme-border-radius-md)",
+            "forest-dark": "var(--theme-border-radius-md)",
+            "lagoon": "var(--theme-border-radius-md)",
+            "lagoon-dark": "var(--theme-border-radius-md)",
+            "plum": "var(--theme-border-radius-md)",
+            "plum-dark": "var(--theme-border-radius-md)",
+            "berry": "var(--theme-border-radius-md)",
+            "berry-dark": "var(--theme-border-radius-md)",
+            "clay": "var(--theme-border-radius-md)",
+            "clay-dark": "var(--theme-border-radius-md)"
         }
     },
     "--component-input-tile-border-width": {
@@ -8067,8 +10707,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-2px)",
         "modes": {
+            "default-dark": "var(--usa-spacing-2px)",
             "project-theme": "var(--usa-spacing-2px)",
-            "project-theme-dark": "var(--usa-spacing-2px)"
+            "project-theme-dark": "var(--usa-spacing-2px)",
+            "forest": "var(--usa-spacing-2px)",
+            "forest-dark": "var(--usa-spacing-2px)",
+            "lagoon": "var(--usa-spacing-2px)",
+            "lagoon-dark": "var(--usa-spacing-2px)",
+            "plum": "var(--usa-spacing-2px)",
+            "plum-dark": "var(--usa-spacing-2px)",
+            "berry": "var(--usa-spacing-2px)",
+            "berry-dark": "var(--usa-spacing-2px)",
+            "clay": "var(--usa-spacing-2px)",
+            "clay-dark": "var(--usa-spacing-2px)"
         }
     },
     "--component-link-color": {
@@ -8079,8 +10730,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-color-primary-medium)",
         "modes": {
+            "default-dark": "var(--theme-color-primary-dark)",
             "project-theme": "var(--theme-color-primary-dark)",
-            "project-theme-dark": "var(--theme-color-primary-dark)"
+            "project-theme-dark": "var(--theme-color-primary-dark)",
+            "forest": "var(--theme-color-primary-medium)",
+            "forest-dark": "var(--theme-color-primary-dark)",
+            "lagoon": "var(--theme-color-primary-medium)",
+            "lagoon-dark": "var(--theme-color-primary-dark)",
+            "plum": "var(--theme-color-primary-medium)",
+            "plum-dark": "var(--theme-color-primary-dark)",
+            "berry": "var(--theme-color-primary-medium)",
+            "berry-dark": "var(--theme-color-primary-dark)",
+            "clay": "var(--theme-color-primary-medium)",
+            "clay-dark": "var(--theme-color-primary-dark)"
         }
     },
     "--component-link-hover-color": {
@@ -8091,8 +10753,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-color-primary-dark)",
         "modes": {
+            "default-dark": "var(--theme-color-primary-dark)",
             "project-theme": "var(--theme-color-primary-darker)",
-            "project-theme-dark": "var(--theme-color-primary-darker)"
+            "project-theme-dark": "var(--theme-color-primary-darker)",
+            "forest": "var(--theme-color-primary-dark)",
+            "forest-dark": "var(--theme-color-primary-dark)",
+            "lagoon": "var(--theme-color-primary-dark)",
+            "lagoon-dark": "var(--theme-color-primary-dark)",
+            "plum": "var(--theme-color-primary-dark)",
+            "plum-dark": "var(--theme-color-primary-dark)",
+            "berry": "var(--theme-color-primary-dark)",
+            "berry-dark": "var(--theme-color-primary-dark)",
+            "clay": "var(--theme-color-primary-dark)",
+            "clay-dark": "var(--theme-color-primary-dark)"
         }
     },
     "--component-link-active-color": {
@@ -8103,8 +10776,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-color-primary-darker)",
         "modes": {
+            "default-dark": "var(--theme-color-primary-darker)",
             "project-theme": "var(--usa-color-black)",
-            "project-theme-dark": "var(--theme-color-ink)"
+            "project-theme-dark": "var(--theme-color-ink)",
+            "forest": "var(--theme-color-primary-darker)",
+            "forest-dark": "var(--theme-color-primary-darker)",
+            "lagoon": "var(--theme-color-primary-darker)",
+            "lagoon-dark": "var(--theme-color-primary-darker)",
+            "plum": "var(--theme-color-primary-darker)",
+            "plum-dark": "var(--theme-color-primary-darker)",
+            "berry": "var(--theme-color-primary-darker)",
+            "berry-dark": "var(--theme-color-primary-darker)",
+            "clay": "var(--theme-color-primary-darker)",
+            "clay-dark": "var(--theme-color-primary-darker)"
         }
     },
     "--component-link-visited-color": {
@@ -8115,8 +10799,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-violet-70v)",
         "modes": {
+            "default-dark": "var(--usa-color-violet-30v)",
             "project-theme": "var(--usa-color-violet-70v)",
-            "project-theme-dark": "var(--usa-color-violet-30v)"
+            "project-theme-dark": "var(--usa-color-violet-30v)",
+            "forest": "var(--usa-color-violet-70v)",
+            "forest-dark": "var(--usa-color-violet-30v)",
+            "lagoon": "var(--usa-color-violet-70v)",
+            "lagoon-dark": "var(--usa-color-violet-30v)",
+            "plum": "var(--usa-color-violet-70v)",
+            "plum-dark": "var(--usa-color-violet-30v)",
+            "berry": "var(--usa-color-violet-70v)",
+            "berry-dark": "var(--usa-color-violet-30v)",
+            "clay": "var(--usa-color-violet-70v)",
+            "clay-dark": "var(--usa-color-violet-30v)"
         }
     },
     "--component-link-reverse-color": {
@@ -8127,8 +10822,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-color-base-light)",
         "modes": {
+            "default-dark": "var(--usa-color-gray-cool-30)",
             "project-theme": "var(--theme-color-primary-light)",
-            "project-theme-dark": "var(--usa-color-blue-warm-30v)"
+            "project-theme-dark": "var(--usa-color-blue-warm-30v)",
+            "forest": "var(--theme-color-base-light)",
+            "forest-dark": "var(--usa-color-gray-warm-30)",
+            "lagoon": "var(--theme-color-base-light)",
+            "lagoon-dark": "var(--usa-color-gray-30)",
+            "plum": "var(--theme-color-base-light)",
+            "plum-dark": "var(--usa-color-gray-cool-30)",
+            "berry": "var(--theme-color-base-light)",
+            "berry-dark": "var(--usa-color-gray-warm-30)",
+            "clay": "var(--theme-color-base-light)",
+            "clay-dark": "var(--usa-color-gray-warm-30)"
         }
     },
     "--component-link-reverse-hover-color": {
@@ -8139,8 +10845,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-color-base-lightest)",
         "modes": {
+            "default-dark": "var(--usa-color-gray-5)",
             "project-theme": "var(--theme-color-primary-lighter)",
-            "project-theme-dark": "var(--general-usa-color-blue-warm-20)"
+            "project-theme-dark": "var(--general-usa-color-blue-warm-20)",
+            "forest": "var(--theme-color-base-lightest)",
+            "forest-dark": "var(--usa-color-gray-warm-5)",
+            "lagoon": "var(--theme-color-base-lightest)",
+            "lagoon-dark": "var(--usa-color-gray-5)",
+            "plum": "var(--theme-color-base-lightest)",
+            "plum-dark": "var(--usa-color-gray-cool-5)",
+            "berry": "var(--theme-color-base-lightest)",
+            "berry-dark": "var(--usa-color-gray-warm-5)",
+            "clay": "var(--theme-color-base-lightest)",
+            "clay-dark": "var(--usa-color-gray-warm-5)"
         }
     },
     "--component-link-reverse-active-color": {
@@ -8151,8 +10868,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-white)",
         "modes": {
+            "default-dark": "var(--usa-color-white)",
             "project-theme": "var(--usa-color-white)",
-            "project-theme-dark": "var(--usa-color-white)"
+            "project-theme-dark": "var(--usa-color-white)",
+            "forest": "var(--usa-color-white)",
+            "forest-dark": "var(--usa-color-white)",
+            "lagoon": "var(--usa-color-white)",
+            "lagoon-dark": "var(--usa-color-white)",
+            "plum": "var(--usa-color-white)",
+            "plum-dark": "var(--usa-color-white)",
+            "berry": "var(--usa-color-white)",
+            "berry-dark": "var(--usa-color-white)",
+            "clay": "var(--usa-color-white)",
+            "clay-dark": "var(--usa-color-white)"
         }
     },
     "--component-megamenu-columns": {
@@ -8163,8 +10891,19 @@ export const tokens = {
         "type": "dimension",
         "value": "3px",
         "modes": {
+            "default-dark": "3px",
             "project-theme": "3px",
-            "project-theme-dark": "3px"
+            "project-theme-dark": "3px",
+            "forest": "3px",
+            "forest-dark": "3px",
+            "lagoon": "3px",
+            "lagoon-dark": "3px",
+            "plum": "3px",
+            "plum-dark": "3px",
+            "berry": "3px",
+            "berry-dark": "3px",
+            "clay": "3px",
+            "clay-dark": "3px"
         }
     },
     "--component-modal-border-radius": {
@@ -8175,8 +10914,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--theme-border-radius-lg)",
         "modes": {
+            "default-dark": "var(--theme-border-radius-lg)",
             "project-theme": "var(--theme-border-radius-lg)",
-            "project-theme-dark": "var(--theme-border-radius-lg)"
+            "project-theme-dark": "var(--theme-border-radius-lg)",
+            "forest": "var(--theme-border-radius-lg)",
+            "forest-dark": "var(--theme-border-radius-lg)",
+            "lagoon": "var(--theme-border-radius-lg)",
+            "lagoon-dark": "var(--theme-border-radius-lg)",
+            "plum": "var(--theme-border-radius-lg)",
+            "plum-dark": "var(--theme-border-radius-lg)",
+            "berry": "var(--theme-border-radius-lg)",
+            "berry-dark": "var(--theme-border-radius-lg)",
+            "clay": "var(--theme-border-radius-lg)",
+            "clay-dark": "var(--theme-border-radius-lg)"
         }
     },
     "--component-modal-lg-content-max-width": {
@@ -8187,8 +10937,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-tablet)",
         "modes": {
+            "default-dark": "var(--usa-spacing-tablet)",
             "project-theme": "var(--usa-spacing-tablet)",
-            "project-theme-dark": "var(--usa-spacing-tablet)"
+            "project-theme-dark": "var(--usa-spacing-tablet)",
+            "forest": "var(--usa-spacing-tablet)",
+            "forest-dark": "var(--usa-spacing-tablet)",
+            "lagoon": "var(--usa-spacing-tablet)",
+            "lagoon-dark": "var(--usa-spacing-tablet)",
+            "plum": "var(--usa-spacing-tablet)",
+            "plum-dark": "var(--usa-spacing-tablet)",
+            "berry": "var(--usa-spacing-tablet)",
+            "berry-dark": "var(--usa-spacing-tablet)",
+            "clay": "var(--usa-spacing-tablet)",
+            "clay-dark": "var(--usa-spacing-tablet)"
         }
     },
     "--component-modal-lg-max-width": {
@@ -8199,8 +10960,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-tablet-lg)",
         "modes": {
+            "default-dark": "var(--usa-spacing-tablet-lg)",
             "project-theme": "var(--usa-spacing-tablet-lg)",
-            "project-theme-dark": "var(--usa-spacing-tablet-lg)"
+            "project-theme-dark": "var(--usa-spacing-tablet-lg)",
+            "forest": "var(--usa-spacing-tablet-lg)",
+            "forest-dark": "var(--usa-spacing-tablet-lg)",
+            "lagoon": "var(--usa-spacing-tablet-lg)",
+            "lagoon-dark": "var(--usa-spacing-tablet-lg)",
+            "plum": "var(--usa-spacing-tablet-lg)",
+            "plum-dark": "var(--usa-spacing-tablet-lg)",
+            "berry": "var(--usa-spacing-tablet-lg)",
+            "berry-dark": "var(--usa-spacing-tablet-lg)",
+            "clay": "var(--usa-spacing-tablet-lg)",
+            "clay-dark": "var(--usa-spacing-tablet-lg)"
         }
     },
     "--component-navigation-font-family": {
@@ -8211,8 +10983,19 @@ export const tokens = {
         "type": "fontFamily",
         "value": "var(--usa-font-family-ui)",
         "modes": {
+            "default-dark": "var(--usa-font-family-ui)",
             "project-theme": "var(--usa-font-family-ui)",
-            "project-theme-dark": "var(--usa-font-family-ui)"
+            "project-theme-dark": "var(--usa-font-family-ui)",
+            "forest": "var(--usa-font-family-ui)",
+            "forest-dark": "var(--usa-font-family-ui)",
+            "lagoon": "var(--usa-font-family-ui)",
+            "lagoon-dark": "var(--usa-font-family-ui)",
+            "plum": "var(--usa-font-family-ui)",
+            "plum-dark": "var(--usa-font-family-ui)",
+            "berry": "var(--usa-font-family-ui)",
+            "berry-dark": "var(--usa-font-family-ui)",
+            "clay": "var(--usa-font-family-ui)",
+            "clay-dark": "var(--usa-font-family-ui)"
         }
     },
     "--component-pagination-background-color": {
@@ -8223,8 +11006,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-body-background-color)",
         "modes": {
+            "default-dark": "var(--theme-body-background-color)",
             "project-theme": "var(--theme-body-background-color)",
-            "project-theme-dark": "var(--theme-body-background-color)"
+            "project-theme-dark": "var(--theme-body-background-color)",
+            "forest": "var(--theme-body-background-color)",
+            "forest-dark": "var(--theme-body-background-color)",
+            "lagoon": "var(--theme-body-background-color)",
+            "lagoon-dark": "var(--theme-body-background-color)",
+            "plum": "var(--theme-body-background-color)",
+            "plum-dark": "var(--theme-body-background-color)",
+            "berry": "var(--theme-body-background-color)",
+            "berry-dark": "var(--theme-body-background-color)",
+            "clay": "var(--theme-body-background-color)",
+            "clay-dark": "var(--theme-body-background-color)"
         }
     },
     "--component-pagination-button-border-radius": {
@@ -8235,8 +11029,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--theme-border-radius-md)",
         "modes": {
+            "default-dark": "var(--theme-border-radius-md)",
             "project-theme": "var(--theme-border-radius-md)",
-            "project-theme-dark": "var(--theme-border-radius-md)"
+            "project-theme-dark": "var(--theme-border-radius-md)",
+            "forest": "var(--theme-border-radius-md)",
+            "forest-dark": "var(--theme-border-radius-md)",
+            "lagoon": "var(--theme-border-radius-md)",
+            "lagoon-dark": "var(--theme-border-radius-md)",
+            "plum": "var(--theme-border-radius-md)",
+            "plum-dark": "var(--theme-border-radius-md)",
+            "berry": "var(--theme-border-radius-md)",
+            "berry-dark": "var(--theme-border-radius-md)",
+            "clay": "var(--theme-border-radius-md)",
+            "clay-dark": "var(--theme-border-radius-md)"
         }
     },
     "--component-pagination-button-border-width": {
@@ -8247,8 +11052,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-1px)",
         "modes": {
+            "default-dark": "var(--usa-spacing-1px)",
             "project-theme": "var(--usa-spacing-1px)",
-            "project-theme-dark": "var(--usa-spacing-1px)"
+            "project-theme-dark": "var(--usa-spacing-1px)",
+            "forest": "var(--usa-spacing-1px)",
+            "forest-dark": "var(--usa-spacing-1px)",
+            "lagoon": "var(--usa-spacing-1px)",
+            "lagoon-dark": "var(--usa-spacing-1px)",
+            "plum": "var(--usa-spacing-1px)",
+            "plum-dark": "var(--usa-spacing-1px)",
+            "berry": "var(--usa-spacing-1px)",
+            "berry-dark": "var(--usa-spacing-1px)",
+            "clay": "var(--usa-spacing-1px)",
+            "clay-dark": "var(--usa-spacing-1px)"
         }
     },
     "--component-pagination-font-family": {
@@ -8259,8 +11075,19 @@ export const tokens = {
         "type": "fontFamily",
         "value": "var(--usa-font-family-ui)",
         "modes": {
+            "default-dark": "var(--usa-font-family-ui)",
             "project-theme": "var(--usa-font-family-ui)",
-            "project-theme-dark": "var(--usa-font-family-ui)"
+            "project-theme-dark": "var(--usa-font-family-ui)",
+            "forest": "var(--usa-font-family-ui)",
+            "forest-dark": "var(--usa-font-family-ui)",
+            "lagoon": "var(--usa-font-family-ui)",
+            "lagoon-dark": "var(--usa-font-family-ui)",
+            "plum": "var(--usa-font-family-ui)",
+            "plum-dark": "var(--usa-font-family-ui)",
+            "berry": "var(--usa-font-family-ui)",
+            "berry-dark": "var(--usa-font-family-ui)",
+            "clay": "var(--usa-font-family-ui)",
+            "clay-dark": "var(--usa-font-family-ui)"
         }
     },
     "--component-process-list-font-family": {
@@ -8271,8 +11098,19 @@ export const tokens = {
         "type": "fontFamily",
         "value": "var(--usa-font-family-ui)",
         "modes": {
+            "default-dark": "var(--usa-font-family-ui)",
             "project-theme": "var(--usa-font-family-ui)",
-            "project-theme-dark": "var(--usa-font-family-ui)"
+            "project-theme-dark": "var(--usa-font-family-ui)",
+            "forest": "var(--usa-font-family-ui)",
+            "forest-dark": "var(--usa-font-family-ui)",
+            "lagoon": "var(--usa-font-family-ui)",
+            "lagoon-dark": "var(--usa-font-family-ui)",
+            "plum": "var(--usa-font-family-ui)",
+            "plum-dark": "var(--usa-font-family-ui)",
+            "berry": "var(--usa-font-family-ui)",
+            "berry-dark": "var(--usa-font-family-ui)",
+            "clay": "var(--usa-font-family-ui)",
+            "clay-dark": "var(--usa-font-family-ui)"
         }
     },
     "--component-process-list-font-size": {
@@ -8283,8 +11121,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--theme-font-size-ui-sm)",
         "modes": {
+            "default-dark": "var(--theme-font-size-ui-sm)",
             "project-theme": "var(--theme-font-size-ui-sm)",
-            "project-theme-dark": "var(--theme-font-size-ui-sm)"
+            "project-theme-dark": "var(--theme-font-size-ui-sm)",
+            "forest": "var(--theme-font-size-ui-sm)",
+            "forest-dark": "var(--theme-font-size-ui-sm)",
+            "lagoon": "var(--theme-font-size-ui-sm)",
+            "lagoon-dark": "var(--theme-font-size-ui-sm)",
+            "plum": "var(--theme-font-size-ui-sm)",
+            "plum-dark": "var(--theme-font-size-ui-sm)",
+            "berry": "var(--theme-font-size-ui-sm)",
+            "berry-dark": "var(--theme-font-size-ui-sm)",
+            "clay": "var(--theme-font-size-ui-sm)",
+            "clay-dark": "var(--theme-font-size-ui-sm)"
         }
     },
     "--component-process-list-connector-color": {
@@ -8295,8 +11144,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-color-primary-lighter)",
         "modes": {
+            "default-dark": "var(--theme-color-primary-lighter)",
             "project-theme": "var(--theme-color-primary-lighter)",
-            "project-theme-dark": "var(--theme-color-primary-lighter)"
+            "project-theme-dark": "var(--theme-color-primary-lighter)",
+            "forest": "var(--theme-color-primary-lighter)",
+            "forest-dark": "var(--theme-color-primary-lighter)",
+            "lagoon": "var(--theme-color-primary-lighter)",
+            "lagoon-dark": "var(--theme-color-primary-lighter)",
+            "plum": "var(--theme-color-primary-lighter)",
+            "plum-dark": "var(--theme-color-primary-lighter)",
+            "berry": "var(--theme-color-primary-lighter)",
+            "berry-dark": "var(--theme-color-primary-lighter)",
+            "clay": "var(--theme-color-primary-lighter)",
+            "clay-dark": "var(--theme-color-primary-lighter)"
         }
     },
     "--component-process-list-connector-width": {
@@ -8307,8 +11167,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-1)",
         "modes": {
+            "default-dark": "var(--usa-spacing-1)",
             "project-theme": "var(--usa-spacing-1)",
-            "project-theme-dark": "var(--usa-spacing-1)"
+            "project-theme-dark": "var(--usa-spacing-1)",
+            "forest": "var(--usa-spacing-1)",
+            "forest-dark": "var(--usa-spacing-1)",
+            "lagoon": "var(--usa-spacing-1)",
+            "lagoon-dark": "var(--usa-spacing-1)",
+            "plum": "var(--usa-spacing-1)",
+            "plum-dark": "var(--usa-spacing-1)",
+            "berry": "var(--usa-spacing-1)",
+            "berry-dark": "var(--usa-spacing-1)",
+            "clay": "var(--usa-spacing-1)",
+            "clay-dark": "var(--usa-spacing-1)"
         }
     },
     "--component-process-list-counter-background-color": {
@@ -8319,8 +11190,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-white)",
         "modes": {
+            "default-dark": "var(--theme-color-ink-reverse)",
             "project-theme": "var(--usa-color-white)",
-            "project-theme-dark": "var(--theme-color-ink-reverse)"
+            "project-theme-dark": "var(--theme-color-ink-reverse)",
+            "forest": "var(--usa-color-white)",
+            "forest-dark": "var(--theme-color-ink-reverse)",
+            "lagoon": "var(--usa-color-white)",
+            "lagoon-dark": "var(--theme-color-ink-reverse)",
+            "plum": "var(--usa-color-white)",
+            "plum-dark": "var(--theme-color-ink-reverse)",
+            "berry": "var(--usa-color-white)",
+            "berry-dark": "var(--theme-color-ink-reverse)",
+            "clay": "var(--usa-color-white)",
+            "clay-dark": "var(--theme-color-ink-reverse)"
         }
     },
     "--component-process-list-counter-border-color": {
@@ -8331,8 +11213,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-color-ink)",
         "modes": {
+            "default-dark": "var(--theme-color-ink)",
             "project-theme": "var(--theme-color-ink)",
-            "project-theme-dark": "var(--theme-color-ink)"
+            "project-theme-dark": "var(--theme-color-ink)",
+            "forest": "var(--theme-color-ink)",
+            "forest-dark": "var(--theme-color-ink)",
+            "lagoon": "var(--theme-color-ink)",
+            "lagoon-dark": "var(--theme-color-ink)",
+            "plum": "var(--theme-color-ink)",
+            "plum-dark": "var(--theme-color-ink)",
+            "berry": "var(--theme-color-ink)",
+            "berry-dark": "var(--theme-color-ink)",
+            "clay": "var(--theme-color-ink)",
+            "clay-dark": "var(--theme-color-ink)"
         }
     },
     "--component-process-list-counter-border-width": {
@@ -8343,8 +11236,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-05)",
         "modes": {
+            "default-dark": "var(--usa-spacing-05)",
             "project-theme": "var(--usa-spacing-05)",
-            "project-theme-dark": "var(--usa-spacing-05)"
+            "project-theme-dark": "var(--usa-spacing-05)",
+            "forest": "var(--usa-spacing-05)",
+            "forest-dark": "var(--usa-spacing-05)",
+            "lagoon": "var(--usa-spacing-05)",
+            "lagoon-dark": "var(--usa-spacing-05)",
+            "plum": "var(--usa-spacing-05)",
+            "plum-dark": "var(--usa-spacing-05)",
+            "berry": "var(--usa-spacing-05)",
+            "berry-dark": "var(--usa-spacing-05)",
+            "clay": "var(--usa-spacing-05)",
+            "clay-dark": "var(--usa-spacing-05)"
         }
     },
     "--component-process-list-counter-font-family": {
@@ -8355,8 +11259,19 @@ export const tokens = {
         "type": "fontFamily",
         "value": "var(--usa-font-family-ui)",
         "modes": {
+            "default-dark": "var(--usa-font-family-ui)",
             "project-theme": "var(--usa-font-family-ui)",
-            "project-theme-dark": "var(--usa-font-family-ui)"
+            "project-theme-dark": "var(--usa-font-family-ui)",
+            "forest": "var(--usa-font-family-ui)",
+            "forest-dark": "var(--usa-font-family-ui)",
+            "lagoon": "var(--usa-font-family-ui)",
+            "lagoon-dark": "var(--usa-font-family-ui)",
+            "plum": "var(--usa-font-family-ui)",
+            "plum-dark": "var(--usa-font-family-ui)",
+            "berry": "var(--usa-font-family-ui)",
+            "berry-dark": "var(--usa-font-family-ui)",
+            "clay": "var(--usa-font-family-ui)",
+            "clay-dark": "var(--usa-font-family-ui)"
         }
     },
     "--component-process-list-counter-font-size": {
@@ -8367,8 +11282,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--theme-font-size-ui-lg)",
         "modes": {
+            "default-dark": "var(--theme-font-size-ui-lg)",
             "project-theme": "var(--theme-font-size-ui-lg)",
-            "project-theme-dark": "var(--theme-font-size-ui-lg)"
+            "project-theme-dark": "var(--theme-font-size-ui-lg)",
+            "forest": "var(--theme-font-size-ui-lg)",
+            "forest-dark": "var(--theme-font-size-ui-lg)",
+            "lagoon": "var(--theme-font-size-ui-lg)",
+            "lagoon-dark": "var(--theme-font-size-ui-lg)",
+            "plum": "var(--theme-font-size-ui-lg)",
+            "plum-dark": "var(--theme-font-size-ui-lg)",
+            "berry": "var(--theme-font-size-ui-lg)",
+            "berry-dark": "var(--theme-font-size-ui-lg)",
+            "clay": "var(--theme-font-size-ui-lg)",
+            "clay-dark": "var(--theme-font-size-ui-lg)"
         }
     },
     "--component-process-list-counter-gap-color": {
@@ -8379,8 +11305,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-white)",
         "modes": {
+            "default-dark": "var(--theme-color-ink-reverse)",
             "project-theme": "var(--usa-color-white)",
-            "project-theme-dark": "var(--theme-color-ink-reverse)"
+            "project-theme-dark": "var(--theme-color-ink-reverse)",
+            "forest": "var(--usa-color-white)",
+            "forest-dark": "var(--theme-color-ink-reverse)",
+            "lagoon": "var(--usa-color-white)",
+            "lagoon-dark": "var(--theme-color-ink-reverse)",
+            "plum": "var(--usa-color-white)",
+            "plum-dark": "var(--theme-color-ink-reverse)",
+            "berry": "var(--usa-color-white)",
+            "berry-dark": "var(--theme-color-ink-reverse)",
+            "clay": "var(--usa-color-white)",
+            "clay-dark": "var(--theme-color-ink-reverse)"
         }
     },
     "--component-process-list-counter-gap-width": {
@@ -8391,8 +11328,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-05)",
         "modes": {
+            "default-dark": "var(--usa-spacing-05)",
             "project-theme": "var(--usa-spacing-05)",
-            "project-theme-dark": "var(--usa-spacing-05)"
+            "project-theme-dark": "var(--usa-spacing-05)",
+            "forest": "var(--usa-spacing-05)",
+            "forest-dark": "var(--usa-spacing-05)",
+            "lagoon": "var(--usa-spacing-05)",
+            "lagoon-dark": "var(--usa-spacing-05)",
+            "plum": "var(--usa-spacing-05)",
+            "plum-dark": "var(--usa-spacing-05)",
+            "berry": "var(--usa-spacing-05)",
+            "berry-dark": "var(--usa-spacing-05)",
+            "clay": "var(--usa-spacing-05)",
+            "clay-dark": "var(--usa-spacing-05)"
         }
     },
     "--component-process-list-counter-size": {
@@ -8403,8 +11351,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-5)",
         "modes": {
+            "default-dark": "var(--usa-spacing-5)",
             "project-theme": "var(--usa-spacing-5)",
-            "project-theme-dark": "var(--usa-spacing-5)"
+            "project-theme-dark": "var(--usa-spacing-5)",
+            "forest": "var(--usa-spacing-5)",
+            "forest-dark": "var(--usa-spacing-5)",
+            "lagoon": "var(--usa-spacing-5)",
+            "lagoon-dark": "var(--usa-spacing-5)",
+            "plum": "var(--usa-spacing-5)",
+            "plum-dark": "var(--usa-spacing-5)",
+            "berry": "var(--usa-spacing-5)",
+            "berry-dark": "var(--usa-spacing-5)",
+            "clay": "var(--usa-spacing-5)",
+            "clay-dark": "var(--usa-spacing-5)"
         }
     },
     "--component-process-list-counter-text-color": {
@@ -8415,8 +11374,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-color-ink)",
         "modes": {
+            "default-dark": "var(--theme-color-ink)",
             "project-theme": "var(--theme-color-ink)",
-            "project-theme-dark": "var(--theme-color-ink)"
+            "project-theme-dark": "var(--theme-color-ink)",
+            "forest": "var(--theme-color-ink)",
+            "forest-dark": "var(--theme-color-ink)",
+            "lagoon": "var(--theme-color-ink)",
+            "lagoon-dark": "var(--theme-color-ink)",
+            "plum": "var(--theme-color-ink)",
+            "plum-dark": "var(--theme-color-ink)",
+            "berry": "var(--theme-color-ink)",
+            "berry-dark": "var(--theme-color-ink)",
+            "clay": "var(--theme-color-ink)",
+            "clay-dark": "var(--theme-color-ink)"
         }
     },
     "--component-process-list-heading-color": {
@@ -8427,8 +11397,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-color-ink)",
         "modes": {
+            "default-dark": "var(--theme-color-ink)",
             "project-theme": "var(--theme-color-ink)",
-            "project-theme-dark": "var(--theme-color-ink)"
+            "project-theme-dark": "var(--theme-color-ink)",
+            "forest": "var(--theme-color-ink)",
+            "forest-dark": "var(--theme-color-ink)",
+            "lagoon": "var(--theme-color-ink)",
+            "lagoon-dark": "var(--theme-color-ink)",
+            "plum": "var(--theme-color-ink)",
+            "plum-dark": "var(--theme-color-ink)",
+            "berry": "var(--theme-color-ink)",
+            "berry-dark": "var(--theme-color-ink)",
+            "clay": "var(--theme-color-ink)",
+            "clay-dark": "var(--theme-color-ink)"
         }
     },
     "--component-process-list-heading-font-family": {
@@ -8439,8 +11420,19 @@ export const tokens = {
         "type": "fontFamily",
         "value": "var(--usa-font-family-ui)",
         "modes": {
+            "default-dark": "var(--usa-font-family-ui)",
             "project-theme": "var(--usa-font-family-ui)",
-            "project-theme-dark": "var(--usa-font-family-ui)"
+            "project-theme-dark": "var(--usa-font-family-ui)",
+            "forest": "var(--usa-font-family-ui)",
+            "forest-dark": "var(--usa-font-family-ui)",
+            "lagoon": "var(--usa-font-family-ui)",
+            "lagoon-dark": "var(--usa-font-family-ui)",
+            "plum": "var(--usa-font-family-ui)",
+            "plum-dark": "var(--usa-font-family-ui)",
+            "berry": "var(--usa-font-family-ui)",
+            "berry-dark": "var(--usa-font-family-ui)",
+            "clay": "var(--usa-font-family-ui)",
+            "clay-dark": "var(--usa-font-family-ui)"
         }
     },
     "--component-process-list-heading-font-size": {
@@ -8451,8 +11443,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--theme-font-size-ui-lg)",
         "modes": {
+            "default-dark": "var(--theme-font-size-ui-lg)",
             "project-theme": "var(--theme-font-size-ui-lg)",
-            "project-theme-dark": "var(--theme-font-size-ui-lg)"
+            "project-theme-dark": "var(--theme-font-size-ui-lg)",
+            "forest": "var(--theme-font-size-ui-lg)",
+            "forest-dark": "var(--theme-font-size-ui-lg)",
+            "lagoon": "var(--theme-font-size-ui-lg)",
+            "lagoon-dark": "var(--theme-font-size-ui-lg)",
+            "plum": "var(--theme-font-size-ui-lg)",
+            "plum-dark": "var(--theme-font-size-ui-lg)",
+            "berry": "var(--theme-font-size-ui-lg)",
+            "berry-dark": "var(--theme-font-size-ui-lg)",
+            "clay": "var(--theme-font-size-ui-lg)",
+            "clay-dark": "var(--theme-font-size-ui-lg)"
         }
     },
     "--component-prose-h1-font-size": {
@@ -8463,8 +11466,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--theme-font-size-heading-2xl)",
         "modes": {
+            "default-dark": "var(--theme-font-size-heading-2xl)",
             "project-theme": "var(--theme-font-size-heading-2xl)",
-            "project-theme-dark": "var(--theme-font-size-heading-2xl)"
+            "project-theme-dark": "var(--theme-font-size-heading-2xl)",
+            "forest": "var(--theme-font-size-heading-2xl)",
+            "forest-dark": "var(--theme-font-size-heading-2xl)",
+            "lagoon": "var(--theme-font-size-heading-2xl)",
+            "lagoon-dark": "var(--theme-font-size-heading-2xl)",
+            "plum": "var(--theme-font-size-heading-2xl)",
+            "plum-dark": "var(--theme-font-size-heading-2xl)",
+            "berry": "var(--theme-font-size-heading-2xl)",
+            "berry-dark": "var(--theme-font-size-heading-2xl)",
+            "clay": "var(--theme-font-size-heading-2xl)",
+            "clay-dark": "var(--theme-font-size-heading-2xl)"
         }
     },
     "--component-prose-h2-font-size": {
@@ -8475,8 +11489,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--theme-font-size-heading-xl)",
         "modes": {
+            "default-dark": "var(--theme-font-size-heading-xl)",
             "project-theme": "var(--theme-font-size-heading-xl)",
-            "project-theme-dark": "var(--theme-font-size-heading-xl)"
+            "project-theme-dark": "var(--theme-font-size-heading-xl)",
+            "forest": "var(--theme-font-size-heading-xl)",
+            "forest-dark": "var(--theme-font-size-heading-xl)",
+            "lagoon": "var(--theme-font-size-heading-xl)",
+            "lagoon-dark": "var(--theme-font-size-heading-xl)",
+            "plum": "var(--theme-font-size-heading-xl)",
+            "plum-dark": "var(--theme-font-size-heading-xl)",
+            "berry": "var(--theme-font-size-heading-xl)",
+            "berry-dark": "var(--theme-font-size-heading-xl)",
+            "clay": "var(--theme-font-size-heading-xl)",
+            "clay-dark": "var(--theme-font-size-heading-xl)"
         }
     },
     "--component-prose-h3-font-size": {
@@ -8487,8 +11512,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--theme-font-size-heading-lg)",
         "modes": {
+            "default-dark": "var(--theme-font-size-heading-lg)",
             "project-theme": "var(--theme-font-size-heading-lg)",
-            "project-theme-dark": "var(--theme-font-size-heading-lg)"
+            "project-theme-dark": "var(--theme-font-size-heading-lg)",
+            "forest": "var(--theme-font-size-heading-lg)",
+            "forest-dark": "var(--theme-font-size-heading-lg)",
+            "lagoon": "var(--theme-font-size-heading-lg)",
+            "lagoon-dark": "var(--theme-font-size-heading-lg)",
+            "plum": "var(--theme-font-size-heading-lg)",
+            "plum-dark": "var(--theme-font-size-heading-lg)",
+            "berry": "var(--theme-font-size-heading-lg)",
+            "berry-dark": "var(--theme-font-size-heading-lg)",
+            "clay": "var(--theme-font-size-heading-lg)",
+            "clay-dark": "var(--theme-font-size-heading-lg)"
         }
     },
     "--component-prose-h4-font-size": {
@@ -8499,8 +11535,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--theme-font-size-heading-sm)",
         "modes": {
+            "default-dark": "var(--theme-font-size-heading-sm)",
             "project-theme": "var(--theme-font-size-heading-sm)",
-            "project-theme-dark": "var(--theme-font-size-heading-sm)"
+            "project-theme-dark": "var(--theme-font-size-heading-sm)",
+            "forest": "var(--theme-font-size-heading-sm)",
+            "forest-dark": "var(--theme-font-size-heading-sm)",
+            "lagoon": "var(--theme-font-size-heading-sm)",
+            "lagoon-dark": "var(--theme-font-size-heading-sm)",
+            "plum": "var(--theme-font-size-heading-sm)",
+            "plum-dark": "var(--theme-font-size-heading-sm)",
+            "berry": "var(--theme-font-size-heading-sm)",
+            "berry-dark": "var(--theme-font-size-heading-sm)",
+            "clay": "var(--theme-font-size-heading-sm)",
+            "clay-dark": "var(--theme-font-size-heading-sm)"
         }
     },
     "--component-prose-h5-font-size": {
@@ -8511,8 +11558,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--theme-font-size-heading-xs)",
         "modes": {
+            "default-dark": "var(--theme-font-size-heading-xs)",
             "project-theme": "var(--theme-font-size-heading-xs)",
-            "project-theme-dark": "var(--theme-font-size-heading-xs)"
+            "project-theme-dark": "var(--theme-font-size-heading-xs)",
+            "forest": "var(--theme-font-size-heading-xs)",
+            "forest-dark": "var(--theme-font-size-heading-xs)",
+            "lagoon": "var(--theme-font-size-heading-xs)",
+            "lagoon-dark": "var(--theme-font-size-heading-xs)",
+            "plum": "var(--theme-font-size-heading-xs)",
+            "plum-dark": "var(--theme-font-size-heading-xs)",
+            "berry": "var(--theme-font-size-heading-xs)",
+            "berry-dark": "var(--theme-font-size-heading-xs)",
+            "clay": "var(--theme-font-size-heading-xs)",
+            "clay-dark": "var(--theme-font-size-heading-xs)"
         }
     },
     "--component-prose-h6-font-size": {
@@ -8523,8 +11581,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--theme-font-size-heading-3xs)",
         "modes": {
+            "default-dark": "var(--theme-font-size-heading-3xs)",
             "project-theme": "var(--theme-font-size-heading-3xs)",
-            "project-theme-dark": "var(--theme-font-size-heading-3xs)"
+            "project-theme-dark": "var(--theme-font-size-heading-3xs)",
+            "forest": "var(--theme-font-size-heading-3xs)",
+            "forest-dark": "var(--theme-font-size-heading-3xs)",
+            "lagoon": "var(--theme-font-size-heading-3xs)",
+            "lagoon-dark": "var(--theme-font-size-heading-3xs)",
+            "plum": "var(--theme-font-size-heading-3xs)",
+            "plum-dark": "var(--theme-font-size-heading-3xs)",
+            "berry": "var(--theme-font-size-heading-3xs)",
+            "berry-dark": "var(--theme-font-size-heading-3xs)",
+            "clay": "var(--theme-font-size-heading-3xs)",
+            "clay-dark": "var(--theme-font-size-heading-3xs)"
         }
     },
     "--component-prose-small-font-size": {
@@ -8535,8 +11604,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--theme-font-size-body-2xs)",
         "modes": {
+            "default-dark": "var(--theme-font-size-body-2xs)",
             "project-theme": "var(--theme-font-size-body-2xs)",
-            "project-theme-dark": "var(--theme-font-size-body-2xs)"
+            "project-theme-dark": "var(--theme-font-size-body-2xs)",
+            "forest": "var(--theme-font-size-body-2xs)",
+            "forest-dark": "var(--theme-font-size-body-2xs)",
+            "lagoon": "var(--theme-font-size-body-2xs)",
+            "lagoon-dark": "var(--theme-font-size-body-2xs)",
+            "plum": "var(--theme-font-size-body-2xs)",
+            "plum-dark": "var(--theme-font-size-body-2xs)",
+            "berry": "var(--theme-font-size-body-2xs)",
+            "berry-dark": "var(--theme-font-size-body-2xs)",
+            "clay": "var(--theme-font-size-body-2xs)",
+            "clay-dark": "var(--theme-font-size-body-2xs)"
         }
     },
     "--component-prose-display-font-size": {
@@ -8547,8 +11627,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--theme-font-size-heading-3xl)",
         "modes": {
+            "default-dark": "var(--theme-font-size-heading-3xl)",
             "project-theme": "var(--theme-font-size-heading-3xl)",
-            "project-theme-dark": "var(--theme-font-size-heading-3xl)"
+            "project-theme-dark": "var(--theme-font-size-heading-3xl)",
+            "forest": "var(--theme-font-size-heading-3xl)",
+            "forest-dark": "var(--theme-font-size-heading-3xl)",
+            "lagoon": "var(--theme-font-size-heading-3xl)",
+            "lagoon-dark": "var(--theme-font-size-heading-3xl)",
+            "plum": "var(--theme-font-size-heading-3xl)",
+            "plum-dark": "var(--theme-font-size-heading-3xl)",
+            "berry": "var(--theme-font-size-heading-3xl)",
+            "berry-dark": "var(--theme-font-size-heading-3xl)",
+            "clay": "var(--theme-font-size-heading-3xl)",
+            "clay-dark": "var(--theme-font-size-heading-3xl)"
         }
     },
     "--component-sidenav-current-border-width": {
@@ -8559,8 +11650,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-05)",
         "modes": {
+            "default-dark": "var(--usa-spacing-05)",
             "project-theme": "var(--usa-spacing-05)",
-            "project-theme-dark": "var(--usa-spacing-05)"
+            "project-theme-dark": "var(--usa-spacing-05)",
+            "forest": "var(--usa-spacing-05)",
+            "forest-dark": "var(--usa-spacing-05)",
+            "lagoon": "var(--usa-spacing-05)",
+            "lagoon-dark": "var(--usa-spacing-05)",
+            "plum": "var(--usa-spacing-05)",
+            "plum-dark": "var(--usa-spacing-05)",
+            "berry": "var(--usa-spacing-05)",
+            "berry-dark": "var(--usa-spacing-05)",
+            "clay": "var(--usa-spacing-05)",
+            "clay-dark": "var(--usa-spacing-05)"
         }
     },
     "--component-sidenav-font-family": {
@@ -8571,8 +11673,19 @@ export const tokens = {
         "type": "fontFamily",
         "value": "var(--usa-font-family-ui)",
         "modes": {
+            "default-dark": "var(--usa-font-family-ui)",
             "project-theme": "var(--usa-font-family-ui)",
-            "project-theme-dark": "var(--usa-font-family-ui)"
+            "project-theme-dark": "var(--usa-font-family-ui)",
+            "forest": "var(--usa-font-family-ui)",
+            "forest-dark": "var(--usa-font-family-ui)",
+            "lagoon": "var(--usa-font-family-ui)",
+            "lagoon-dark": "var(--usa-font-family-ui)",
+            "plum": "var(--usa-font-family-ui)",
+            "plum-dark": "var(--usa-font-family-ui)",
+            "berry": "var(--usa-font-family-ui)",
+            "berry-dark": "var(--usa-font-family-ui)",
+            "clay": "var(--usa-font-family-ui)",
+            "clay-dark": "var(--usa-font-family-ui)"
         }
     },
     "--component-site-alert-max-width": {
@@ -8583,8 +11696,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-desktop)",
         "modes": {
+            "default-dark": "var(--usa-spacing-desktop)",
             "project-theme": "var(--usa-spacing-desktop)",
-            "project-theme-dark": "var(--usa-spacing-desktop)"
+            "project-theme-dark": "var(--usa-spacing-desktop)",
+            "forest": "var(--usa-spacing-desktop)",
+            "forest-dark": "var(--usa-spacing-desktop)",
+            "lagoon": "var(--usa-spacing-desktop)",
+            "lagoon-dark": "var(--usa-spacing-desktop)",
+            "plum": "var(--usa-spacing-desktop)",
+            "plum-dark": "var(--usa-spacing-desktop)",
+            "berry": "var(--usa-spacing-desktop)",
+            "berry-dark": "var(--usa-spacing-desktop)",
+            "clay": "var(--usa-spacing-desktop)",
+            "clay-dark": "var(--usa-spacing-desktop)"
         }
     },
     "--component-step-indicator-background-color": {
@@ -8595,8 +11719,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-white)",
         "modes": {
+            "default-dark": "var(--theme-color-ink-reverse)",
             "project-theme": "var(--usa-color-white)",
-            "project-theme-dark": "var(--theme-color-ink-reverse)"
+            "project-theme-dark": "var(--theme-color-ink-reverse)",
+            "forest": "var(--usa-color-white)",
+            "forest-dark": "var(--theme-color-ink-reverse)",
+            "lagoon": "var(--usa-color-white)",
+            "lagoon-dark": "var(--theme-color-ink-reverse)",
+            "plum": "var(--usa-color-white)",
+            "plum-dark": "var(--theme-color-ink-reverse)",
+            "berry": "var(--usa-color-white)",
+            "berry-dark": "var(--theme-color-ink-reverse)",
+            "clay": "var(--usa-color-white)",
+            "clay-dark": "var(--theme-color-ink-reverse)"
         }
     },
     "--component-step-indicator-font-family": {
@@ -8607,8 +11742,19 @@ export const tokens = {
         "type": "fontFamily",
         "value": "var(--usa-font-family-ui)",
         "modes": {
+            "default-dark": "var(--usa-font-family-ui)",
             "project-theme": "var(--usa-font-family-ui)",
-            "project-theme-dark": "var(--usa-font-family-ui)"
+            "project-theme-dark": "var(--usa-font-family-ui)",
+            "forest": "var(--usa-font-family-ui)",
+            "forest-dark": "var(--usa-font-family-ui)",
+            "lagoon": "var(--usa-font-family-ui)",
+            "lagoon-dark": "var(--usa-font-family-ui)",
+            "plum": "var(--usa-font-family-ui)",
+            "plum-dark": "var(--usa-font-family-ui)",
+            "berry": "var(--usa-font-family-ui)",
+            "berry-dark": "var(--usa-font-family-ui)",
+            "clay": "var(--usa-font-family-ui)",
+            "clay-dark": "var(--usa-font-family-ui)"
         }
     },
     "--component-step-indicator-min-width": {
@@ -8619,8 +11765,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-tablet)",
         "modes": {
+            "default-dark": "var(--usa-spacing-tablet)",
             "project-theme": "var(--usa-spacing-tablet)",
-            "project-theme-dark": "var(--usa-spacing-tablet)"
+            "project-theme-dark": "var(--usa-spacing-tablet)",
+            "forest": "var(--usa-spacing-tablet)",
+            "forest-dark": "var(--usa-spacing-tablet)",
+            "lagoon": "var(--usa-spacing-tablet)",
+            "lagoon-dark": "var(--usa-spacing-tablet)",
+            "plum": "var(--usa-spacing-tablet)",
+            "plum-dark": "var(--usa-spacing-tablet)",
+            "berry": "var(--usa-spacing-tablet)",
+            "berry-dark": "var(--usa-spacing-tablet)",
+            "clay": "var(--usa-spacing-tablet)",
+            "clay-dark": "var(--usa-spacing-tablet)"
         }
     },
     "--component-step-indicator-text-pending-color": {
@@ -8631,8 +11788,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-color-base-dark)",
         "modes": {
+            "default-dark": "var(--theme-color-base-dark)",
             "project-theme": "var(--theme-color-base-dark)",
-            "project-theme-dark": "var(--theme-color-base-dark)"
+            "project-theme-dark": "var(--theme-color-base-dark)",
+            "forest": "var(--theme-color-base-dark)",
+            "forest-dark": "var(--theme-color-base-dark)",
+            "lagoon": "var(--theme-color-base-dark)",
+            "lagoon-dark": "var(--theme-color-base-dark)",
+            "plum": "var(--theme-color-base-dark)",
+            "plum-dark": "var(--theme-color-base-dark)",
+            "berry": "var(--theme-color-base-dark)",
+            "berry-dark": "var(--theme-color-base-dark)",
+            "clay": "var(--theme-color-base-dark)",
+            "clay-dark": "var(--theme-color-base-dark)"
         }
     },
     "--component-step-indicator-counter-gap": {
@@ -8643,8 +11811,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-05)",
         "modes": {
+            "default-dark": "var(--usa-spacing-05)",
             "project-theme": "var(--usa-spacing-05)",
-            "project-theme-dark": "var(--usa-spacing-05)"
+            "project-theme-dark": "var(--usa-spacing-05)",
+            "forest": "var(--usa-spacing-05)",
+            "forest-dark": "var(--usa-spacing-05)",
+            "lagoon": "var(--usa-spacing-05)",
+            "lagoon-dark": "var(--usa-spacing-05)",
+            "plum": "var(--usa-spacing-05)",
+            "plum-dark": "var(--usa-spacing-05)",
+            "berry": "var(--usa-spacing-05)",
+            "berry-dark": "var(--usa-spacing-05)",
+            "clay": "var(--usa-spacing-05)",
+            "clay-dark": "var(--usa-spacing-05)"
         }
     },
     "--component-step-indicator-counter-border-width": {
@@ -8655,8 +11834,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-05)",
         "modes": {
+            "default-dark": "var(--usa-spacing-05)",
             "project-theme": "var(--usa-spacing-05)",
-            "project-theme-dark": "var(--usa-spacing-05)"
+            "project-theme-dark": "var(--usa-spacing-05)",
+            "forest": "var(--usa-spacing-05)",
+            "forest-dark": "var(--usa-spacing-05)",
+            "lagoon": "var(--usa-spacing-05)",
+            "lagoon-dark": "var(--usa-spacing-05)",
+            "plum": "var(--usa-spacing-05)",
+            "plum-dark": "var(--usa-spacing-05)",
+            "berry": "var(--usa-spacing-05)",
+            "berry-dark": "var(--usa-spacing-05)",
+            "clay": "var(--usa-spacing-05)",
+            "clay-dark": "var(--usa-spacing-05)"
         }
     },
     "--component-step-indicator-heading-color": {
@@ -8667,8 +11857,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-color-ink)",
         "modes": {
+            "default-dark": "var(--theme-color-ink)",
             "project-theme": "var(--theme-color-ink)",
-            "project-theme-dark": "var(--theme-color-ink)"
+            "project-theme-dark": "var(--theme-color-ink)",
+            "forest": "var(--theme-color-ink)",
+            "forest-dark": "var(--theme-color-ink)",
+            "lagoon": "var(--theme-color-ink)",
+            "lagoon-dark": "var(--theme-color-ink)",
+            "plum": "var(--theme-color-ink)",
+            "plum-dark": "var(--theme-color-ink)",
+            "berry": "var(--theme-color-ink)",
+            "berry-dark": "var(--theme-color-ink)",
+            "clay": "var(--theme-color-ink)",
+            "clay-dark": "var(--theme-color-ink)"
         }
     },
     "--component-step-indicator-heading-font-family": {
@@ -8679,8 +11880,19 @@ export const tokens = {
         "type": "fontFamily",
         "value": "var(--usa-font-family-ui)",
         "modes": {
+            "default-dark": "var(--usa-font-family-ui)",
             "project-theme": "var(--usa-font-family-ui)",
-            "project-theme-dark": "var(--usa-font-family-ui)"
+            "project-theme-dark": "var(--usa-font-family-ui)",
+            "forest": "var(--usa-font-family-ui)",
+            "forest-dark": "var(--usa-font-family-ui)",
+            "lagoon": "var(--usa-font-family-ui)",
+            "lagoon-dark": "var(--usa-font-family-ui)",
+            "plum": "var(--usa-font-family-ui)",
+            "plum-dark": "var(--usa-font-family-ui)",
+            "berry": "var(--usa-font-family-ui)",
+            "berry-dark": "var(--usa-font-family-ui)",
+            "clay": "var(--usa-font-family-ui)",
+            "clay-dark": "var(--usa-font-family-ui)"
         }
     },
     "--component-step-indicator-heading-font-size": {
@@ -8691,8 +11903,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--theme-font-size-ui-lg)",
         "modes": {
+            "default-dark": "var(--theme-font-size-ui-lg)",
             "project-theme": "var(--theme-font-size-ui-lg)",
-            "project-theme-dark": "var(--theme-font-size-ui-lg)"
+            "project-theme-dark": "var(--theme-font-size-ui-lg)",
+            "forest": "var(--theme-font-size-ui-lg)",
+            "forest-dark": "var(--theme-font-size-ui-lg)",
+            "lagoon": "var(--theme-font-size-ui-lg)",
+            "lagoon-dark": "var(--theme-font-size-ui-lg)",
+            "plum": "var(--theme-font-size-ui-lg)",
+            "plum-dark": "var(--theme-font-size-ui-lg)",
+            "berry": "var(--theme-font-size-ui-lg)",
+            "berry-dark": "var(--theme-font-size-ui-lg)",
+            "clay": "var(--theme-font-size-ui-lg)",
+            "clay-dark": "var(--theme-font-size-ui-lg)"
         }
     },
     "--component-step-indicator-heading-font-size-small": {
@@ -8703,8 +11926,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--theme-font-size-ui-md)",
         "modes": {
+            "default-dark": "var(--theme-font-size-ui-md)",
             "project-theme": "var(--theme-font-size-ui-md)",
-            "project-theme-dark": "var(--theme-font-size-ui-md)"
+            "project-theme-dark": "var(--theme-font-size-ui-md)",
+            "forest": "var(--theme-font-size-ui-md)",
+            "forest-dark": "var(--theme-font-size-ui-md)",
+            "lagoon": "var(--theme-font-size-ui-md)",
+            "lagoon-dark": "var(--theme-font-size-ui-md)",
+            "plum": "var(--theme-font-size-ui-md)",
+            "plum-dark": "var(--theme-font-size-ui-md)",
+            "berry": "var(--theme-font-size-ui-md)",
+            "berry-dark": "var(--theme-font-size-ui-md)",
+            "clay": "var(--theme-font-size-ui-md)",
+            "clay-dark": "var(--theme-font-size-ui-md)"
         }
     },
     "--component-step-indicator-label-font-size": {
@@ -8715,8 +11949,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--theme-font-size-ui-sm)",
         "modes": {
+            "default-dark": "var(--theme-font-size-ui-sm)",
             "project-theme": "var(--theme-font-size-ui-sm)",
-            "project-theme-dark": "var(--theme-font-size-ui-sm)"
+            "project-theme-dark": "var(--theme-font-size-ui-sm)",
+            "forest": "var(--theme-font-size-ui-sm)",
+            "forest-dark": "var(--theme-font-size-ui-sm)",
+            "lagoon": "var(--theme-font-size-ui-sm)",
+            "lagoon-dark": "var(--theme-font-size-ui-sm)",
+            "plum": "var(--theme-font-size-ui-sm)",
+            "plum-dark": "var(--theme-font-size-ui-sm)",
+            "berry": "var(--theme-font-size-ui-sm)",
+            "berry-dark": "var(--theme-font-size-ui-sm)",
+            "clay": "var(--theme-font-size-ui-sm)",
+            "clay-dark": "var(--theme-font-size-ui-sm)"
         }
     },
     "--component-step-indicator-segment-color-pending": {
@@ -8727,8 +11972,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-gray-40)",
         "modes": {
+            "default-dark": "var(--usa-color-gray-40)",
             "project-theme": "var(--usa-color-gray-40)",
-            "project-theme-dark": "var(--usa-color-gray-40)"
+            "project-theme-dark": "var(--usa-color-gray-40)",
+            "forest": "var(--usa-color-gray-40)",
+            "forest-dark": "var(--usa-color-gray-40)",
+            "lagoon": "var(--usa-color-gray-40)",
+            "lagoon-dark": "var(--usa-color-gray-40)",
+            "plum": "var(--usa-color-gray-40)",
+            "plum-dark": "var(--usa-color-gray-40)",
+            "berry": "var(--usa-color-gray-40)",
+            "berry-dark": "var(--usa-color-gray-40)",
+            "clay": "var(--usa-color-gray-40)",
+            "clay-dark": "var(--usa-color-gray-40)"
         }
     },
     "--component-step-indicator-segment-color-complete": {
@@ -8739,8 +11995,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-color-primary-darker)",
         "modes": {
+            "default-dark": "var(--theme-color-primary-darker)",
             "project-theme": "var(--theme-color-primary-darker)",
-            "project-theme-dark": "var(--theme-color-primary-darker)"
+            "project-theme-dark": "var(--theme-color-primary-darker)",
+            "forest": "var(--theme-color-primary-darker)",
+            "forest-dark": "var(--theme-color-primary-darker)",
+            "lagoon": "var(--theme-color-primary-darker)",
+            "lagoon-dark": "var(--theme-color-primary-darker)",
+            "plum": "var(--theme-color-primary-darker)",
+            "plum-dark": "var(--theme-color-primary-darker)",
+            "berry": "var(--theme-color-primary-darker)",
+            "berry-dark": "var(--theme-color-primary-darker)",
+            "clay": "var(--theme-color-primary-darker)",
+            "clay-dark": "var(--theme-color-primary-darker)"
         }
     },
     "--component-step-indicator-segment-color-current": {
@@ -8751,8 +12018,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-color-primary-medium)",
         "modes": {
+            "default-dark": "var(--theme-color-primary-medium)",
             "project-theme": "var(--theme-color-primary-medium)",
-            "project-theme-dark": "var(--theme-color-primary-medium)"
+            "project-theme-dark": "var(--theme-color-primary-medium)",
+            "forest": "var(--theme-color-primary-medium)",
+            "forest-dark": "var(--theme-color-primary-medium)",
+            "lagoon": "var(--theme-color-primary-medium)",
+            "lagoon-dark": "var(--theme-color-primary-medium)",
+            "plum": "var(--theme-color-primary-medium)",
+            "plum-dark": "var(--theme-color-primary-medium)",
+            "berry": "var(--theme-color-primary-medium)",
+            "berry-dark": "var(--theme-color-primary-medium)",
+            "clay": "var(--theme-color-primary-medium)",
+            "clay-dark": "var(--theme-color-primary-medium)"
         }
     },
     "--component-step-indicator-segment-gap": {
@@ -8763,8 +12041,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-2px)",
         "modes": {
+            "default-dark": "var(--usa-spacing-2px)",
             "project-theme": "var(--usa-spacing-2px)",
-            "project-theme-dark": "var(--usa-spacing-2px)"
+            "project-theme-dark": "var(--usa-spacing-2px)",
+            "forest": "var(--usa-spacing-2px)",
+            "forest-dark": "var(--usa-spacing-2px)",
+            "lagoon": "var(--usa-spacing-2px)",
+            "lagoon-dark": "var(--usa-spacing-2px)",
+            "plum": "var(--usa-spacing-2px)",
+            "plum-dark": "var(--usa-spacing-2px)",
+            "berry": "var(--usa-spacing-2px)",
+            "berry-dark": "var(--usa-spacing-2px)",
+            "clay": "var(--usa-spacing-2px)",
+            "clay-dark": "var(--usa-spacing-2px)"
         }
     },
     "--component-step-indicator-segment-height": {
@@ -8775,8 +12064,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-1)",
         "modes": {
+            "default-dark": "var(--usa-spacing-1)",
             "project-theme": "var(--usa-spacing-1)",
-            "project-theme-dark": "var(--usa-spacing-1)"
+            "project-theme-dark": "var(--usa-spacing-1)",
+            "forest": "var(--usa-spacing-1)",
+            "forest-dark": "var(--usa-spacing-1)",
+            "lagoon": "var(--usa-spacing-1)",
+            "lagoon-dark": "var(--usa-spacing-1)",
+            "plum": "var(--usa-spacing-1)",
+            "plum-dark": "var(--usa-spacing-1)",
+            "berry": "var(--usa-spacing-1)",
+            "berry-dark": "var(--usa-spacing-1)",
+            "clay": "var(--usa-spacing-1)",
+            "clay-dark": "var(--usa-spacing-1)"
         }
     },
     "--component-summary-box-border-color": {
@@ -8787,8 +12087,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-color-info-medium)",
         "modes": {
+            "default-dark": "var(--theme-color-info-medium)",
             "project-theme": "var(--theme-color-info-dark)",
-            "project-theme-dark": "var(--theme-color-info-dark)"
+            "project-theme-dark": "var(--theme-color-info-dark)",
+            "forest": "var(--theme-color-info-medium)",
+            "forest-dark": "var(--theme-color-info-medium)",
+            "lagoon": "var(--theme-color-info-medium)",
+            "lagoon-dark": "var(--theme-color-info-medium)",
+            "plum": "var(--theme-color-info-medium)",
+            "plum-dark": "var(--theme-color-info-medium)",
+            "berry": "var(--theme-color-info-medium)",
+            "berry-dark": "var(--theme-color-info-medium)",
+            "clay": "var(--theme-color-info-medium)",
+            "clay-dark": "var(--theme-color-info-medium)"
         }
     },
     "--component-summary-box-background-color": {
@@ -8799,8 +12110,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-color-info-lighter)",
         "modes": {
+            "default-dark": "var(--theme-color-info-lighter)",
             "project-theme": "var(--theme-color-info-lightest)",
-            "project-theme-dark": "var(--theme-color-info-lightest)"
+            "project-theme-dark": "var(--theme-color-info-lightest)",
+            "forest": "var(--theme-color-info-lighter)",
+            "forest-dark": "var(--theme-color-info-lighter)",
+            "lagoon": "var(--theme-color-info-lighter)",
+            "lagoon-dark": "var(--theme-color-info-lighter)",
+            "plum": "var(--theme-color-info-lighter)",
+            "plum-dark": "var(--theme-color-info-lighter)",
+            "berry": "var(--theme-color-info-lighter)",
+            "berry-dark": "var(--theme-color-info-lighter)",
+            "clay": "var(--theme-color-info-lighter)",
+            "clay-dark": "var(--theme-color-info-lighter)"
         }
     },
     "--component-summary-box-border-width": {
@@ -8811,8 +12133,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--usa-spacing-1px)",
         "modes": {
+            "default-dark": "var(--usa-spacing-1px)",
             "project-theme": "var(--usa-spacing-1px)",
-            "project-theme-dark": "var(--usa-spacing-1px)"
+            "project-theme-dark": "var(--usa-spacing-1px)",
+            "forest": "var(--usa-spacing-1px)",
+            "forest-dark": "var(--usa-spacing-1px)",
+            "lagoon": "var(--usa-spacing-1px)",
+            "lagoon-dark": "var(--usa-spacing-1px)",
+            "plum": "var(--usa-spacing-1px)",
+            "plum-dark": "var(--usa-spacing-1px)",
+            "berry": "var(--usa-spacing-1px)",
+            "berry-dark": "var(--usa-spacing-1px)",
+            "clay": "var(--usa-spacing-1px)",
+            "clay-dark": "var(--usa-spacing-1px)"
         }
     },
     "--component-summary-box-border-radius": {
@@ -8823,8 +12156,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--theme-border-radius-md)",
         "modes": {
+            "default-dark": "var(--theme-border-radius-md)",
             "project-theme": "var(--theme-border-radius-md)",
-            "project-theme-dark": "var(--theme-border-radius-md)"
+            "project-theme-dark": "var(--theme-border-radius-md)",
+            "forest": "var(--theme-border-radius-md)",
+            "forest-dark": "var(--theme-border-radius-md)",
+            "lagoon": "var(--theme-border-radius-md)",
+            "lagoon-dark": "var(--theme-border-radius-md)",
+            "plum": "var(--theme-border-radius-md)",
+            "plum-dark": "var(--theme-border-radius-md)",
+            "berry": "var(--theme-border-radius-md)",
+            "berry-dark": "var(--theme-border-radius-md)",
+            "clay": "var(--theme-border-radius-md)",
+            "clay-dark": "var(--theme-border-radius-md)"
         }
     },
     "--component-summary-box-font-family": {
@@ -8835,8 +12179,19 @@ export const tokens = {
         "type": "fontFamily",
         "value": "var(--usa-font-family-ui)",
         "modes": {
+            "default-dark": "var(--usa-font-family-ui)",
             "project-theme": "var(--usa-font-family-ui)",
-            "project-theme-dark": "var(--usa-font-family-ui)"
+            "project-theme-dark": "var(--usa-font-family-ui)",
+            "forest": "var(--usa-font-family-ui)",
+            "forest-dark": "var(--usa-font-family-ui)",
+            "lagoon": "var(--usa-font-family-ui)",
+            "lagoon-dark": "var(--usa-font-family-ui)",
+            "plum": "var(--usa-font-family-ui)",
+            "plum-dark": "var(--usa-font-family-ui)",
+            "berry": "var(--usa-font-family-ui)",
+            "berry-dark": "var(--usa-font-family-ui)",
+            "clay": "var(--usa-font-family-ui)",
+            "clay-dark": "var(--usa-font-family-ui)"
         }
     },
     "--component-summary-box-link-color": {
@@ -8847,8 +12202,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--component-link-color)",
         "modes": {
+            "default-dark": "var(--component-link-color)",
             "project-theme": "var(--component-link-color)",
-            "project-theme-dark": "var(--component-link-color)"
+            "project-theme-dark": "var(--component-link-color)",
+            "forest": "var(--component-link-color)",
+            "forest-dark": "var(--component-link-color)",
+            "lagoon": "var(--component-link-color)",
+            "lagoon-dark": "var(--component-link-color)",
+            "plum": "var(--component-link-color)",
+            "plum-dark": "var(--component-link-color)",
+            "berry": "var(--component-link-color)",
+            "berry-dark": "var(--component-link-color)",
+            "clay": "var(--component-link-color)",
+            "clay-dark": "var(--component-link-color)"
         }
     },
     "--component-summary-box-text-color": {
@@ -8859,8 +12225,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-body-text-color)",
         "modes": {
+            "default-dark": "var(--theme-body-text-color)",
             "project-theme": "var(--theme-body-text-color)",
-            "project-theme-dark": "var(--theme-body-text-color)"
+            "project-theme-dark": "var(--theme-body-text-color)",
+            "forest": "var(--theme-body-text-color)",
+            "forest-dark": "var(--theme-body-text-color)",
+            "lagoon": "var(--theme-body-text-color)",
+            "lagoon-dark": "var(--theme-body-text-color)",
+            "plum": "var(--theme-body-text-color)",
+            "plum-dark": "var(--theme-body-text-color)",
+            "berry": "var(--theme-body-text-color)",
+            "berry-dark": "var(--theme-body-text-color)",
+            "clay": "var(--theme-body-text-color)",
+            "clay-dark": "var(--theme-body-text-color)"
         }
     },
     "--component-tooltip-background-color": {
@@ -8871,8 +12248,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-color-ink)",
         "modes": {
+            "default-dark": "var(--theme-color-ink)",
             "project-theme": "var(--theme-color-ink)",
-            "project-theme-dark": "var(--theme-color-ink)"
+            "project-theme-dark": "var(--theme-color-ink)",
+            "forest": "var(--theme-color-ink)",
+            "forest-dark": "var(--theme-color-ink)",
+            "lagoon": "var(--theme-color-ink)",
+            "lagoon-dark": "var(--theme-color-ink)",
+            "plum": "var(--theme-color-ink)",
+            "plum-dark": "var(--theme-color-ink)",
+            "berry": "var(--theme-color-ink)",
+            "berry-dark": "var(--theme-color-ink)",
+            "clay": "var(--theme-color-ink)",
+            "clay-dark": "var(--theme-color-ink)"
         }
     },
     "--component-tooltip-font-color": {
@@ -8883,8 +12271,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-color-base-lightest)",
         "modes": {
+            "default-dark": "var(--theme-color-base-lightest)",
             "project-theme": "var(--theme-color-base-lightest)",
-            "project-theme-dark": "var(--theme-color-base-lightest)"
+            "project-theme-dark": "var(--theme-color-base-lightest)",
+            "forest": "var(--theme-color-base-lightest)",
+            "forest-dark": "var(--theme-color-base-lightest)",
+            "lagoon": "var(--theme-color-base-lightest)",
+            "lagoon-dark": "var(--theme-color-base-lightest)",
+            "plum": "var(--theme-color-base-lightest)",
+            "plum-dark": "var(--theme-color-base-lightest)",
+            "berry": "var(--theme-color-base-lightest)",
+            "berry-dark": "var(--theme-color-base-lightest)",
+            "clay": "var(--theme-color-base-lightest)",
+            "clay-dark": "var(--theme-color-base-lightest)"
         }
     },
     "--component-tooltip-font-size": {
@@ -8895,8 +12294,19 @@ export const tokens = {
         "type": "dimension",
         "value": "var(--theme-font-size-ui-xs)",
         "modes": {
+            "default-dark": "var(--theme-font-size-ui-xs)",
             "project-theme": "var(--theme-font-size-ui-xs)",
-            "project-theme-dark": "var(--theme-font-size-ui-xs)"
+            "project-theme-dark": "var(--theme-font-size-ui-xs)",
+            "forest": "var(--theme-font-size-ui-xs)",
+            "forest-dark": "var(--theme-font-size-ui-xs)",
+            "lagoon": "var(--theme-font-size-ui-xs)",
+            "lagoon-dark": "var(--theme-font-size-ui-xs)",
+            "plum": "var(--theme-font-size-ui-xs)",
+            "plum-dark": "var(--theme-font-size-ui-xs)",
+            "berry": "var(--theme-font-size-ui-xs)",
+            "berry-dark": "var(--theme-font-size-ui-xs)",
+            "clay": "var(--theme-font-size-ui-xs)",
+            "clay-dark": "var(--theme-font-size-ui-xs)"
         }
     },
     "--component-table-background-color": {
@@ -8907,8 +12317,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-body-background-color)",
         "modes": {
+            "default-dark": "var(--theme-body-background-color)",
             "project-theme": "var(--theme-body-background-color)",
-            "project-theme-dark": "var(--theme-body-background-color)"
+            "project-theme-dark": "var(--theme-body-background-color)",
+            "forest": "var(--theme-body-background-color)",
+            "forest-dark": "var(--theme-body-background-color)",
+            "lagoon": "var(--theme-body-background-color)",
+            "lagoon-dark": "var(--theme-body-background-color)",
+            "plum": "var(--theme-body-background-color)",
+            "plum-dark": "var(--theme-body-background-color)",
+            "berry": "var(--theme-body-background-color)",
+            "berry-dark": "var(--theme-body-background-color)",
+            "clay": "var(--theme-body-background-color)",
+            "clay-dark": "var(--theme-body-background-color)"
         }
     },
     "--component-table-border-color": {
@@ -8919,8 +12340,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-color-ink)",
         "modes": {
+            "default-dark": "var(--theme-color-ink)",
             "project-theme": "var(--theme-color-ink)",
-            "project-theme-dark": "var(--theme-color-ink)"
+            "project-theme-dark": "var(--theme-color-ink)",
+            "forest": "var(--theme-color-ink)",
+            "forest-dark": "var(--theme-color-ink)",
+            "lagoon": "var(--theme-color-ink)",
+            "lagoon-dark": "var(--theme-color-ink)",
+            "plum": "var(--theme-color-ink)",
+            "plum-dark": "var(--theme-color-ink)",
+            "berry": "var(--theme-color-ink)",
+            "berry-dark": "var(--theme-color-ink)",
+            "clay": "var(--theme-color-ink)",
+            "clay-dark": "var(--theme-color-ink)"
         }
     },
     "--component-table-header-background-color": {
@@ -8931,8 +12363,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-color-base-lighter)",
         "modes": {
+            "default-dark": "var(--theme-color-base-lighter)",
             "project-theme": "var(--theme-color-base-lighter)",
-            "project-theme-dark": "var(--theme-color-base-lighter)"
+            "project-theme-dark": "var(--theme-color-base-lighter)",
+            "forest": "var(--theme-color-base-lighter)",
+            "forest-dark": "var(--theme-color-base-lighter)",
+            "lagoon": "var(--theme-color-base-lighter)",
+            "lagoon-dark": "var(--theme-color-base-lighter)",
+            "plum": "var(--theme-color-base-lighter)",
+            "plum-dark": "var(--theme-color-base-lighter)",
+            "berry": "var(--theme-color-base-lighter)",
+            "berry-dark": "var(--theme-color-base-lighter)",
+            "clay": "var(--theme-color-base-lighter)",
+            "clay-dark": "var(--theme-color-base-lighter)"
         }
     },
     "--component-table-header-text-color": {
@@ -8943,8 +12386,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-color-ink)",
         "modes": {
+            "default-dark": "var(--theme-color-ink)",
             "project-theme": "var(--theme-color-ink)",
-            "project-theme-dark": "var(--theme-color-ink)"
+            "project-theme-dark": "var(--theme-color-ink)",
+            "forest": "var(--theme-color-ink)",
+            "forest-dark": "var(--theme-color-ink)",
+            "lagoon": "var(--theme-color-ink)",
+            "lagoon-dark": "var(--theme-color-ink)",
+            "plum": "var(--theme-color-ink)",
+            "plum-dark": "var(--theme-color-ink)",
+            "berry": "var(--theme-color-ink)",
+            "berry-dark": "var(--theme-color-ink)",
+            "clay": "var(--theme-color-ink)",
+            "clay-dark": "var(--theme-color-ink)"
         }
     },
     "--component-table-sorted-background-color": {
@@ -8955,8 +12409,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-color-accent-cool-lighter)",
         "modes": {
+            "default-dark": "var(--theme-color-accent-cool-lighter)",
             "project-theme": "var(--theme-color-accent-cool-lighter)",
-            "project-theme-dark": "var(--theme-color-accent-cool-lighter)"
+            "project-theme-dark": "var(--theme-color-accent-cool-lighter)",
+            "forest": "var(--theme-color-accent-cool-lighter)",
+            "forest-dark": "var(--theme-color-accent-cool-lighter)",
+            "lagoon": "var(--theme-color-accent-cool-lighter)",
+            "lagoon-dark": "var(--theme-color-accent-cool-lighter)",
+            "plum": "var(--theme-color-accent-cool-lighter)",
+            "plum-dark": "var(--theme-color-accent-cool-lighter)",
+            "berry": "var(--theme-color-accent-cool-lighter)",
+            "berry-dark": "var(--theme-color-accent-cool-lighter)",
+            "clay": "var(--theme-color-accent-cool-lighter)",
+            "clay-dark": "var(--theme-color-accent-cool-lighter)"
         }
     },
     "--component-table-sorted-header-background-color": {
@@ -8967,8 +12432,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-color-accent-cool-light)",
         "modes": {
+            "default-dark": "var(--theme-color-accent-cool-light)",
             "project-theme": "var(--theme-color-accent-cool-light)",
-            "project-theme-dark": "var(--theme-color-accent-cool-light)"
+            "project-theme-dark": "var(--theme-color-accent-cool-light)",
+            "forest": "var(--theme-color-accent-cool-light)",
+            "forest-dark": "var(--theme-color-accent-cool-light)",
+            "lagoon": "var(--theme-color-accent-cool-light)",
+            "lagoon-dark": "var(--theme-color-accent-cool-light)",
+            "plum": "var(--theme-color-accent-cool-light)",
+            "plum-dark": "var(--theme-color-accent-cool-light)",
+            "berry": "var(--theme-color-accent-cool-light)",
+            "berry-dark": "var(--theme-color-accent-cool-light)",
+            "clay": "var(--theme-color-accent-cool-light)",
+            "clay-dark": "var(--theme-color-accent-cool-light)"
         }
     },
     "--component-table-sorted-icon-color": {
@@ -8979,8 +12455,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-color-ink)",
         "modes": {
+            "default-dark": "var(--theme-color-ink)",
             "project-theme": "var(--theme-color-ink)",
-            "project-theme-dark": "var(--theme-color-ink)"
+            "project-theme-dark": "var(--theme-color-ink)",
+            "forest": "var(--theme-color-ink)",
+            "forest-dark": "var(--theme-color-ink)",
+            "lagoon": "var(--theme-color-ink)",
+            "lagoon-dark": "var(--theme-color-ink)",
+            "plum": "var(--theme-color-ink)",
+            "plum-dark": "var(--theme-color-ink)",
+            "berry": "var(--theme-color-ink)",
+            "berry-dark": "var(--theme-color-ink)",
+            "clay": "var(--theme-color-ink)",
+            "clay-dark": "var(--theme-color-ink)"
         }
     },
     "--component-table-sorted-stripe-background-color": {
@@ -8991,8 +12478,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-blue-cool-10v)",
         "modes": {
+            "default-dark": "var(--usa-color-blue-cool-90)",
             "project-theme": "var(--usa-color-blue-cool-10v)",
-            "project-theme-dark": "var(--usa-color-blue-cool-90)"
+            "project-theme-dark": "var(--usa-color-blue-cool-90)",
+            "forest": "var(--usa-color-blue-cool-10v)",
+            "forest-dark": "var(--usa-color-blue-cool-90)",
+            "lagoon": "var(--usa-color-blue-cool-10v)",
+            "lagoon-dark": "var(--usa-color-blue-cool-90)",
+            "plum": "var(--usa-color-blue-cool-10v)",
+            "plum-dark": "var(--usa-color-blue-cool-90)",
+            "berry": "var(--usa-color-blue-cool-10v)",
+            "berry-dark": "var(--usa-color-blue-cool-90)",
+            "clay": "var(--usa-color-blue-cool-10v)",
+            "clay-dark": "var(--usa-color-blue-cool-90)"
         }
     },
     "--component-table-stripe-background-color": {
@@ -9003,8 +12501,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-color-base-lightest)",
         "modes": {
+            "default-dark": "var(--theme-color-base-lightest)",
             "project-theme": "var(--theme-color-base-lightest)",
-            "project-theme-dark": "var(--theme-color-base-lightest)"
+            "project-theme-dark": "var(--theme-color-base-lightest)",
+            "forest": "var(--theme-color-base-lightest)",
+            "forest-dark": "var(--theme-color-base-lightest)",
+            "lagoon": "var(--theme-color-base-lightest)",
+            "lagoon-dark": "var(--theme-color-base-lightest)",
+            "plum": "var(--theme-color-base-lightest)",
+            "plum-dark": "var(--theme-color-base-lightest)",
+            "berry": "var(--theme-color-base-lightest)",
+            "berry-dark": "var(--theme-color-base-lightest)",
+            "clay": "var(--theme-color-base-lightest)",
+            "clay-dark": "var(--theme-color-base-lightest)"
         }
     },
     "--component-table-stripe-text-color": {
@@ -9015,8 +12524,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-color-ink)",
         "modes": {
+            "default-dark": "var(--theme-color-ink)",
             "project-theme": "var(--theme-color-ink)",
-            "project-theme-dark": "var(--theme-color-ink)"
+            "project-theme-dark": "var(--theme-color-ink)",
+            "forest": "var(--theme-color-ink)",
+            "forest-dark": "var(--theme-color-ink)",
+            "lagoon": "var(--theme-color-ink)",
+            "lagoon-dark": "var(--theme-color-ink)",
+            "plum": "var(--theme-color-ink)",
+            "plum-dark": "var(--theme-color-ink)",
+            "berry": "var(--theme-color-ink)",
+            "berry-dark": "var(--theme-color-ink)",
+            "clay": "var(--theme-color-ink)",
+            "clay-dark": "var(--theme-color-ink)"
         }
     },
     "--component-table-text-color": {
@@ -9027,8 +12547,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-color-ink)",
         "modes": {
+            "default-dark": "var(--theme-color-ink)",
             "project-theme": "var(--theme-color-ink)",
-            "project-theme-dark": "var(--theme-color-ink)"
+            "project-theme-dark": "var(--theme-color-ink)",
+            "forest": "var(--theme-color-ink)",
+            "forest-dark": "var(--theme-color-ink)",
+            "lagoon": "var(--theme-color-ink)",
+            "lagoon-dark": "var(--theme-color-ink)",
+            "plum": "var(--theme-color-ink)",
+            "plum-dark": "var(--theme-color-ink)",
+            "berry": "var(--theme-color-ink)",
+            "berry-dark": "var(--theme-color-ink)",
+            "clay": "var(--theme-color-ink)",
+            "clay-dark": "var(--theme-color-ink)"
         }
     },
     "--component-table-unsorted-icon-color": {
@@ -9039,8 +12570,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--theme-color-base-medium)",
         "modes": {
+            "default-dark": "var(--theme-color-base-medium)",
             "project-theme": "var(--theme-color-base-medium)",
-            "project-theme-dark": "var(--theme-color-base-medium)"
+            "project-theme-dark": "var(--theme-color-base-medium)",
+            "forest": "var(--theme-color-base-medium)",
+            "forest-dark": "var(--theme-color-base-medium)",
+            "lagoon": "var(--theme-color-base-medium)",
+            "lagoon-dark": "var(--theme-color-base-medium)",
+            "plum": "var(--theme-color-base-medium)",
+            "plum-dark": "var(--theme-color-base-medium)",
+            "berry": "var(--theme-color-base-medium)",
+            "berry-dark": "var(--theme-color-base-medium)",
+            "clay": "var(--theme-color-base-medium)",
+            "clay-dark": "var(--theme-color-base-medium)"
         }
     },
     "--usa-font-family-serif": {

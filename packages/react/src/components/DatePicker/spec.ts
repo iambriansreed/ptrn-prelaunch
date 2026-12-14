@@ -14,7 +14,7 @@ export const spec: ComponentSpec = {
         {
             part: 'calendar',
             role: 'dialog',
-            description: 'A modal popup labelled "Choose Date" holding the Calendar, positioned under the field.',
+            description: 'A modal popup labelled "Choose date" holding the Calendar, positioned under the field.',
         },
     ],
     keyboard: [

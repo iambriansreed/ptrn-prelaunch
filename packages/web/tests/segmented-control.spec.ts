@@ -38,7 +38,7 @@ const WITH_ICONS = OPTIONS.map((option) => ({ ...option, icon: ICONS.circle }));
 /** Mirrors the presets in `packages/react/src/components/SegmentedControl/SegmentedControlExample.tsx`. */
 const PRESET_OPTIONS: Option[] = [
     { value: '1', label: 'Option 1', icon: ICONS.diamond, iconSelected: ICONS.diamondFill },
-    { value: '2', label: 'Disabled 2', disabled: true, icon: ICONS.circle },
+    { value: '2', label: 'Option 2', disabled: true, icon: ICONS.circle },
     { value: '3', label: 'Option 3', icon: ICONS.square, iconSelected: ICONS.squareFill },
 ];
 const PRESETS = {
@@ -87,9 +87,9 @@ test.describe('ptrn-segmented-control', () => {
     test('updates value and the selection on click, and ignores disabled segments', async ({ page }) => {
         await mount(page, PRESETS['With icons']);
         await recordChanges(page);
-        await tab(page, 'Disabled 2').click({ force: true });
+        await tab(page, 'Option 2').click({ force: true });
         await expect(tab(page, 'Option 1')).toHaveAttribute('aria-selected', 'true');
-        await expect(tab(page, 'Disabled 2')).toHaveAttribute('aria-disabled', 'true');
+        await expect(tab(page, 'Option 2')).toHaveAttribute('aria-disabled', 'true');
         await tab(page, 'Option 3').click();
         await expect(page.locator('ptrn-segmented-control')).toHaveAttribute('value', '3');
         await expect(tab(page, 'Option 3')).toHaveAttribute('aria-selected', 'true');

@@ -28,7 +28,7 @@ export const LinkExample: ComponentExample<LinkProps> = {
     },
     sections: [
         {
-            title: 'Variants with Pseudo States',
+            title: 'Variants with pseudo states',
             content: ({ props }) => <LinkDemo props={props} />,
         },
     ],
@@ -38,7 +38,7 @@ export const LinkExample: ComponentExample<LinkProps> = {
 /**
  * This component demonstrates the different pseudo states of the Link component.
  *
- * It is used in the LinkExample preset "Pseudo States", and also the Typography page.
+ * It is used in the LinkExample section "Variants with pseudo states", and also the Typography page.
  */
 export function LinkDemo(params: { props?: LinkProps }) {
     const states = ['default', 'hover', 'active', 'disabled', 'visited', 'focus'];
@@ -73,12 +73,12 @@ export function LinkDemo(params: { props?: LinkProps }) {
                             <div data-kind={kind} key={`${kind}-${state}`}>
                                 {!params.props ? (
                                     <a href={`https://ptrn.iambrian.com/fake-link/${id}+${kind}+${state}`} {...attr}>
-                                        Link Text
+                                        Link text
                                     </a>
                                 ) : (
                                     <Link
                                         {...params.props}
-                                        label="Link Text"
+                                        label="Link text"
                                         {...attr}
                                         variant={kind as LinkProps['variant']}
                                     />

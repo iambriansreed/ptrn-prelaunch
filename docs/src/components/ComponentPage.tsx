@@ -4,6 +4,7 @@ import { SwitchOption } from '@ptrn/react/SwitchOption';
 import { ComponentPageSection, componentToString } from '@ptrn/react/utils/demo';
 import { Fragment } from 'react';
 import { Link } from 'react-router-dom';
+import { AccessibilityTag } from 'components/AccessibilityTag';
 import { ComponentPageExample } from 'components/ComponentPageExample';
 import { ComponentProvider } from 'components/ComponentProvider';
 import { ComponentVariants } from 'components/ComponentVariants';
@@ -18,8 +19,9 @@ import { HtmlPlayground } from 'src/components/HtmlPlayground';
 import { Page } from 'src/components/Page';
 import { SpecSection } from 'src/components/SpecSection';
 import { TagComponent } from 'src/components/TagComponent';
-import { components, MetaComponentName, typesMeta } from 'src/meta';
+import { components, componentsMeta, MetaComponentName, typesMeta } from 'src/meta';
 import { DemoComponent } from 'src/types';
+import { isAccessibilityTested } from 'src/utils/accessibilityTested';
 import { GitHubIcon } from 'src/utils/githubIcon';
 import { useGlobalState } from 'src/utils/globalState';
 import { kebabCase } from 'src/utils/kebabCase';
@@ -40,13 +42,22 @@ export function ComponentPage({ componentName }: { componentName: MetaComponentN
 
     if (!component) return <h3>Component not available.</h3>;
 
+    const meta = componentsMeta.find((entry) => entry.name === component.name);
+
     const Component = components[component.name as keyof typeof components];
 
     return (
         <Page data-component-page>
-            <Flex align="center" gap="8" justify="space-between" style={{ width: '100%' }} wrap="wrap">
+            <Flex
+                align="center"
+                data-component-header
+                gap="8"
+                justify="space-between"
+                style={{ width: '100%' }}
+                wrap="wrap"
+            >
                 <h2 title="Introduction">{component.name}</h2>
-                <Flex align="center" gap="8">
+                <Flex align="center" gap="8" wrap="wrap">
                     <Button
                         as="a"
                         href={`https://github.com/iambriansreed/ptrn/blob/main/packages/react/src/components/${component.name}/${component.name}.tsx`}
@@ -63,6 +74,9 @@ export function ComponentPage({ componentName }: { componentName: MetaComponentN
                     {component.phase && (
                         <TagComponent component={{ phase: component.phase, name: phaseLabel(component.phase) }} />
                     )}
+                    {meta && isAccessibilityTested(meta, typesMeta) && (
+                        <AccessibilityTag name={component.name} slug={meta.slug} />
+                    )}
                 </Flex>
             </Flex>
             <FrameworkTabs
@@ -71,7 +85,7 @@ export function ComponentPage({ componentName }: { componentName: MetaComponentN
                 onChange={setFramework}
             />
             <ComponentProvider component={component}>
-                <article>
+                <article data-flow>
                     <Markup>{component.description}</Markup>
                     {isWebComponent && webComponent && (
                         <>
@@ -91,12 +105,7 @@ export function ComponentPage({ componentName }: { componentName: MetaComponentN
                     {(isWebComponent ? [] : component.presets)
                         ?.filter((p) => p.designPattern && !p.hidePlayground)
                         .map((preset, index) => (
-                            <div
-                                key={index}
-                                style={{
-                                    marginTop: 'var(--usa-spacing-3)',
-                                }}
-                            >
+                            <section data-flow key={index}>
                                 <h3 id={kebabCase(`Design-pattern-${preset.label}`)}>{preset.label}</h3>
                                 {typeof preset.designPattern === 'string' && <p>{preset.designPattern}</p>}
                                 <CodePlayground
@@ -107,7 +116,7 @@ export function ComponentPage({ componentName }: { componentName: MetaComponentN
                                         typesMeta,
                                     )}
                                 />
-                            </div>
+                            </section>
                         ))}
 
                     {(isWebComponent ? [] : component.sections)
@@ -121,31 +130,22 @@ export function ComponentPage({ componentName }: { componentName: MetaComponentN
                                 title={title}
                             />
                         ))}
-                    <div
-                        style={{
-                            display: 'flex',
-                            justifyContent: 'space-between',
-                            alignItems: 'center',
-                            marginTop: 'var(--usa-spacing-3)',
-                        }}
-                    >
-                        {component.showExample && (
-                            <>
-                                <h3>Demo</h3>
-                                {component.hasTouchTarget && (
-                                    <div data-touch-target-toggle style={{ marginBottom: '0.75em' }}>
-                                        <SwitchOption
-                                            checked={showTouchTarget}
-                                            label="Show Touch Target"
-                                            name="data-touch-target"
-                                            onChange={(checked) => setShowTouchTarget(checked)}
-                                            value="data-touch-target"
-                                        />
-                                    </div>
-                                )}
-                            </>
-                        )}
-                    </div>
+                    {component.showExample && (
+                        <div data-heading-row>
+                            <h3>Demo</h3>
+                            {component.hasTouchTarget && (
+                                <div data-touch-target-toggle>
+                                    <SwitchOption
+                                        checked={showTouchTarget}
+                                        label="Show touch target"
+                                        name="data-touch-target"
+                                        onChange={(checked) => setShowTouchTarget(checked)}
+                                        value="data-touch-target"
+                                    />
+                                </div>
+                            )}
+                        </div>
+                    )}
                     <ComponentPageExample />
                     {!!component.references?.length && (
                         <>
@@ -245,11 +245,7 @@ function Section({
     const Content = content;
 
     return (
-        <div
-            style={{
-                marginTop: 'var(--usa-spacing-3)',
-            }}
-        >
+        <section data-flow>
             {title && <h3 id={kebabCase(`section-${title}`)}>{title}</h3>}
             <div>
                 <Content
@@ -260,6 +256,6 @@ function Section({
                     props={component.defaultState || {}}
                 />
             </div>
-        </div>
+        </section>
     );
 }

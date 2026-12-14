@@ -6,7 +6,7 @@ import { render, screen } from '-/rtl/util';
 
 const VARIANTS = ['error', 'informational', 'success', 'warning'] as const;
 const Subject = (props: Partial<InlineAlertProps>) => (
-    <InlineAlert label="Example informational inline alert" {...props} />
+    <InlineAlert label="Changes may take a few minutes to appear." {...props} />
 );
 const alert = () => screen.getByRole('alert');
 
@@ -14,7 +14,7 @@ describe('InlineAlert (RTL)', () => {
     it('renders', () => {
         render(<Subject variant="informational" />);
 
-        expect(screen.getByText('Example informational inline alert')).toBeInTheDocument();
+        expect(screen.getByText('Changes may take a few minutes to appear.')).toBeInTheDocument();
     });
 });
 
@@ -23,7 +23,7 @@ describeBehaviors(spec, {
         render(<Subject />);
 
         expect(alert()).toHaveAttribute('data-ptrn', 'inline-alert');
-        expect(alert()).toHaveTextContent('Example informational inline alert');
+        expect(alert()).toHaveTextContent('Changes may take a few minutes to appear.');
     },
     variant: () => {
         const { rerender } = render(<Subject />);
@@ -51,7 +51,7 @@ describeBehaviors(spec, {
 
         expect(alert()).toHaveAttribute('id', 'hint');
         expect(alert()).toHaveAttribute('data-ptrn-owner', 'field');
-        expect(screen.getByRole('textbox')).toHaveAccessibleDescription('Example informational inline alert');
+        expect(screen.getByRole('textbox')).toHaveAccessibleDescription('Changes may take a few minutes to appear.');
     },
     'icon-decorative': () => {
         for (const variant of VARIANTS) {

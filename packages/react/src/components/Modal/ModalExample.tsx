@@ -7,7 +7,7 @@ import { ComponentExampleFn } from '-/utils/demo';
 export const ModalExample: ComponentExampleFn<ModalProps> = ({ action }) => ({
     variants: false,
     render: ({ props, setState }) => {
-        const label = 'Open Modal';
+        const label = 'Open modal';
         const { children, ...modalProps } = props;
 
         return (
@@ -25,17 +25,17 @@ export const ModalExample: ComponentExampleFn<ModalProps> = ({ action }) => ({
             value: 'confirmation',
             label: 'Modal (confirmation)',
             propState: {
-                header: 'Confirmation Modal',
-                description: 'This modal has a call to action and a cancel button.',
+                header: 'Change your email',
+                description: 'Confirm the change to your email address.',
                 children: (
                     <p>
-                        This is a confirmation modal. It has a call to action and a cancel button. The call to action is
-                        the primary button and the cancel button is the tertiary button.
+                        We will send a confirmation link to your new address. Open the link within 24 hours to finish
+                        the change. Until then, keep signing in with your current email.
                     </p>
                 ),
                 callToAction: {
-                    label: 'Call to Action',
-                    onClick: () => action('Call to Action clicked'),
+                    label: 'Confirm',
+                    onClick: () => action('Confirm clicked'),
                 },
                 cancelButton: 'Cancel',
             },
@@ -44,8 +44,8 @@ export const ModalExample: ComponentExampleFn<ModalProps> = ({ action }) => ({
             value: 'super long content',
             label: 'Modal (scrolling)',
             propState: {
-                header: 'Header Only',
-                description: 'This modal has no buttons.',
+                header: 'Choose options',
+                description: 'Pick the options you want to turn on.',
                 children: (
                     <div
                         style={{
@@ -53,10 +53,7 @@ export const ModalExample: ComponentExampleFn<ModalProps> = ({ action }) => ({
                             flexDirection: 'column',
                         }}
                     >
-                        <p>
-                            This is a demo of a scrolling modal. Most modals won&apos;t scroll but mobile uses modals as
-                            dropdowns which may have more items than can fit in the screen.
-                        </p>
+                        <p>Choose as many as you need. You can change them later in settings.</p>
                         {Array(30)
                             .fill('')
                             .map((_, index) => (

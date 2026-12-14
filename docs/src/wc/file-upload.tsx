@@ -91,7 +91,7 @@ const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web
         multiple
         accept="image/png, image/gif, image/svg+xml"
         max-file-size="5"
-        upload-subtitle="SVG, PNG, JPG or GIF (max. 5MB)"
+        upload-subtitle="SVG, PNG or GIF (max. 5MB)"
     ></ptrn-file-upload>
 </form>
 

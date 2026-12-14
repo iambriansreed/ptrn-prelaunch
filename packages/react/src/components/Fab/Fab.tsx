@@ -49,7 +49,7 @@ export type FabProps<As extends ElementType = ElementType> = Pick<
  *     () => {
  *         return (
  *             <div style={{ width: '100%', height: 100 }}>
- *                 <Fab icon={<SvgBolt />} label="Example label" placement="bottom-right" variant="neutral" />
+ *                 <Fab icon={<SvgBolt />} label="Quick action" placement="bottom-right" variant="neutral" />
  *             </div>
  *         );
  *     };

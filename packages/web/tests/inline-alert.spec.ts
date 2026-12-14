@@ -5,7 +5,7 @@ import { mount } from './mount';
 import { describeBehaviors } from './spec';
 
 const VARIANTS = ['informational', 'error', 'success', 'warning'] as const;
-const LABEL = 'Example informational inline alert';
+const LABEL = 'Changes may take a few minutes to appear.';
 
 const alert = (page: import('@playwright/test').Page) => page.getByRole('alert');
 

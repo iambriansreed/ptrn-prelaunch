@@ -2,10 +2,12 @@ import { PropsWithChildren, CSSProperties, useEffect } from 'react';
 import { useRouteMeta } from 'src/utils/useRouteMeta';
 
 interface PageProps extends PropsWithChildren {
+    /** Space the page's blocks with the docs vertical rhythm (`data-flow` in root.scss). */
+    flow?: boolean;
     style?: CSSProperties;
 }
 
-export function Page({ children, style }: PageProps) {
+export function Page({ children, flow, style }: PageProps) {
     const routeMeta = useRouteMeta();
 
     useEffect(() => {
@@ -17,7 +19,7 @@ export function Page({ children, style }: PageProps) {
     }, [routeMeta?.title]);
 
     return (
-        <div data-page style={style}>
+        <div data-flow={flow || undefined} data-page style={style}>
             {children}
         </div>
     );

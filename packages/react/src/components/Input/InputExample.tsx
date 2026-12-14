@@ -8,10 +8,10 @@ export type InputExampleProps = InputProps & { label: string; description?: stri
 export const InputExample: ComponentExample<InputExampleProps> = {
     containerStyle: { width: 320, padding: 0 },
     defaultState: {
-        label: 'Property Description',
-        'aria-label': 'input aria-label',
-        description: 'This is a description of the property.',
-        placeholder: 'Waterfront condo with great views',
+        label: 'Project name',
+        'aria-label': 'Project name',
+        description: 'Use a short name your team will recognize.',
+        placeholder: 'Website redesign',
     },
     render: ({ props, Component }) => <Component {...props} />,
     presets: [
@@ -25,7 +25,7 @@ export const InputExample: ComponentExample<InputExampleProps> = {
                 placeholder: '0.00',
                 name: 'currency',
                 label: 'Balance',
-                description: 'Enter the current balance',
+                description: 'Use the balance from your latest statement.',
             },
         },
         {
@@ -37,8 +37,8 @@ export const InputExample: ComponentExample<InputExampleProps> = {
                 trailing: '%',
                 placeholder: '0',
                 name: 'percent',
-                label: 'Growth Rate',
-                description: 'Enter the expected growth rate',
+                label: 'Growth rate',
+                description: 'The expected change over one year.',
             },
         },
         {
@@ -50,8 +50,8 @@ export const InputExample: ComponentExample<InputExampleProps> = {
                 placeholder: '0',
                 trailing: 'Acre(s)',
                 name: 'dimension',
-                label: 'Land Size',
-                description: 'Enter the size of the land',
+                label: 'Land size',
+                description: 'Round to the nearest tenth of an acre.',
             },
         },
     ],
@@ -66,7 +66,11 @@ export const Usage = () => {
 
     return (
         <div style={{ width: 320 }}>
-            <Field controlId="example-control-id" helperText="This is an example input field." label="Example Input">
+            <Field
+                controlId="example-control-id"
+                helperText="Use a short name your team will recognize."
+                label="Project name"
+            >
                 <Input id="example-control-id" name="example-name" onChange={setValue} value={value} />
             </Field>
         </div>

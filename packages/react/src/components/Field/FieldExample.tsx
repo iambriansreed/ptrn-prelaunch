@@ -9,9 +9,9 @@ export const FieldExample: ComponentExample<FieldProps & { value?: string }> = {
         return (
             <Field
                 {...props}
-                errorMessage="This is an error message."
-                helperText="This is an example description."
-                label="Example label"
+                errorMessage="Enter a project name."
+                helperText="Use a short name your team will recognize."
+                label="Project name"
             >
                 <Input
                     id={props.controlId}
@@ -28,9 +28,12 @@ export const Usage = () => {
     const [state, setState] = useState<string | undefined>(undefined);
 
     return (
-        <Field controlId="example-control-id" helperText="This is an example description." label="Example label">
+        <Field
+            controlId="example-control-id"
+            helperText="Use a short name your team will recognize."
+            label="Project name"
+        >
             <Input
-                aria-label="example aria-label"
                 id="example-control-id"
                 name="example-text"
                 onChange={(next) => {

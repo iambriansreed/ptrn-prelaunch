@@ -28,7 +28,7 @@ export const spec: ComponentSpec = {
     accessibility: {
         roles: 'Inherits Dialog: role dialog with aria-modal true.',
         labels: 'The header is the accessible name (aria-label) and the description is the accessible description (aria-description); both are required.',
-        focus: 'Inherits Dialog: focus moves in on open, is held, and returns to the opener on close.',
+        focus: 'Inherits Dialog: focus moves in on open (to the first control other than the close button, or to the modal itself), is held, and returns to the opener on close.',
         targetSize: 44,
     },
     behaviors: [
@@ -46,7 +46,11 @@ export const spec: ComponentSpec = {
         },
         { id: 'no-footer', description: 'Without a call to action there is no footer.' },
         { id: 'escape-closes', description: 'Escape calls onClose.' },
-        { id: 'focus-moves-in', description: 'Focus moves into the modal when it opens.' },
+        {
+            id: 'focus-moves-in',
+            description:
+                'Focus moves into the modal when it opens: to the first control other than the close button, or to the modal itself when there is none.',
+        },
         { id: 'axe-clean', description: 'An open modal passes axe-core.' },
     ],
 };

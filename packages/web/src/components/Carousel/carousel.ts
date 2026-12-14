@@ -160,7 +160,7 @@ export class PtrnCarousel extends LitElement {
         const show = (event: Event) => showTooltip(event.currentTarget as Element, this._tip(tipId));
         const hide = () => hideTooltip(this._tip(tipId));
         return html`<button
-                aria-label=${direction === 'next' ? 'Next Slide' : 'Previous Slide'}
+                aria-label=${direction === 'next' ? 'Next slide' : 'Previous slide'}
                 data-size="medium"
                 data-variant="tertiary"
                 ?disabled=${disabled}

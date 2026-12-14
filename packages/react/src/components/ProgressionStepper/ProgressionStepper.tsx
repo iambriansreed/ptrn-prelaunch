@@ -30,7 +30,7 @@ export type ProgressionStepperProps = {
      * The steps to display in the progress bar.
      *
      * @example
-     *     [{ name: 'Name of step 1' }, { name: 'Name of step 2' }, { name: 'Name of step 3' }];
+     *     [{ name: 'Account' }, { name: 'Address' }, { name: 'Review' }];
      *
      * @type Array<ProgressionStepperItem>
      * @required
@@ -60,7 +60,7 @@ export type ProgressionStepperProps = {
  * @example
  *     import { ProgressionStepper } from '@ptrn/react/ProgressionStepper';
  *
- *     <ProgressionStepper steps={[{ name: 'Step 1' }, { name: 'Step 2' }, { name: 'Step 3' }]} />;
+ *     <ProgressionStepper steps={[{ name: 'Account' }, { name: 'Address' }, { name: 'Review' }]} />;
  *
  * @name ProgressionStepper
  * @phase Stable

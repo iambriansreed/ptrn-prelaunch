@@ -11,7 +11,7 @@ const PRESET_OPTIONS: TabGroupProps['options'] = [
     },
     {
         value: '2',
-        label: 'Disabled 2',
+        label: 'Option 2',
         icon: undefined,
         iconSelected: undefined,
         badge: undefined,
@@ -67,7 +67,7 @@ export const presets: Preset<TabGroupProps>[] = [
         },
     },
     {
-        label: 'With icons & badges',
+        label: 'With icons and badges',
         propState: {
             value: '1',
             options: PRESET_OPTIONS.map((option, index) => ({
@@ -76,11 +76,11 @@ export const presets: Preset<TabGroupProps>[] = [
                 iconSelected: OPTION_ICONS[index].iconSelected,
                 badge: Math.round((index + 1) * 2.6),
             })),
-            label: 'Tabs with icons & badges',
+            label: 'Tabs with icons and badges',
         },
     },
     {
-        label: 'Long Text only',
+        label: 'Long text only',
         propState: {
             value: '1',
             options: PRESET_OPTIONS.map((option) => ({

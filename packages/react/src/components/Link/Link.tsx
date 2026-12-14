@@ -56,7 +56,7 @@ const TRAILING_ICONS: Record<NonNullable<LinkProps['trailingIcon']>, LazyExoticC
  * @example
  *     import { Link } from '@ptrn/react/Link';
  *
- *     <Link href="https://example.com" label="Example label" trailingIcon="external" />;
+ *     <Link href="https://example.com/help" label="Help center" trailingIcon="external" />;
  *
  * @name Link
  * @phase Stable

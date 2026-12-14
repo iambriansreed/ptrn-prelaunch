@@ -114,7 +114,7 @@ export class PtrnFileUpload extends LitElement {
 
     /** The name the files are submitted under in a form. */
     declare name: string;
-    /** Lets files be dropped on the zone, and titles it "Drag and Drop". */
+    /** Lets files be dropped on the zone, and titles it "Drag and drop". */
     declare dragAndDrop: boolean;
     /** Lets the user choose several files at once. */
     declare multiple: boolean;
@@ -311,8 +311,8 @@ export class PtrnFileUpload extends LitElement {
     }
 
     render() {
-        let title = 'Drag and Drop';
-        if (!this.dragAndDrop) title = this.multiple ? 'Upload Files' : 'Upload a File';
+        let title = 'Drag and drop';
+        if (!this.dragAndDrop) title = this.multiple ? 'Upload files' : 'Upload a file';
         const files = this.files ?? [];
         const zoneError = files.length === 1 && files[0].status === 'error';
 

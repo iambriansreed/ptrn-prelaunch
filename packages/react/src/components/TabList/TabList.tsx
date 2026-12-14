@@ -61,7 +61,7 @@ export type TabListProps<O extends TabOption = TabOption> = {
      * @example
      *     [
      *         { value: '1', label: 'Option 1' },
-     *         { value: '2', label: 'Disabled 2 ', disabled: true },
+     *         { value: '2', label: 'Option 2', disabled: true },
      *         { value: '3', label: 'Option 3' },
      *     ];
      *

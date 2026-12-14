@@ -31,7 +31,7 @@ export type InlineAlertProps = CommonProps<'owner'> & {
  * @example
  *     import { InlineAlert } from '@ptrn/react/InlineAlert';
  *
- *     <InlineAlert label="Example informational inline alert" variant="informational" />;
+ *     <InlineAlert label="Changes may take a few minutes to appear." variant="informational" />;
  *
  * @name InlineAlert
  * @phase Stable

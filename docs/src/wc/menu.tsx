@@ -27,8 +27,8 @@ type DemoProps = Partial<MenuProps> & { 'data-dark-mode'?: boolean };
 
 /** The menu the React demo renders (MenuExample.tsx), as markup, for a given dark mode switch state. */
 function menuItems(darkModeOn: boolean) {
-    return `<ptrn-list-item label="Michael Scott" sub-text="michael.scott@email.com">
-    <ptrn-avatar slot="leading" image="/avatar-01.png" name="Michael Scott"></ptrn-avatar>
+    return `<ptrn-list-item label="Maya Patel" sub-text="maya.patel@example.com">
+    <ptrn-avatar slot="leading" image="/avatar-01.png" name="Maya Patel"></ptrn-avatar>
 </ptrn-list-item>
 <ptrn-divider inset="2"></ptrn-divider>
 <ptrn-list-item href="#/my-profile" label="My profile">${leading(accountCircle)}</ptrn-list-item>

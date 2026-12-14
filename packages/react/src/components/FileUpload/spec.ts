@@ -8,7 +8,7 @@ export const spec: ComponentSpec = {
         {
             part: 'zone',
             description:
-                'A dashed box with a cloud icon, a title ("Upload a File", "Upload Files" or "Drag and Drop"), the uploadSubtitle and the Browse button. With dragAndDrop it carries the drag-over class while files hover it.',
+                'A dashed box with a cloud icon, a title ("Upload a file", "Upload files" or "Drag and drop"), the uploadSubtitle and the Browse button. With dragAndDrop it carries the drag-over class while files hover it.',
         },
         {
             part: 'file input',
@@ -69,12 +69,12 @@ export const spec: ComponentSpec = {
         {
             id: 'multiple-files',
             description:
-                'multipleFiles titles the zone "Upload Files", lets the input take several files and sends them to onUpload in one call.',
+                'multipleFiles titles the zone "Upload files", lets the input take several files and sends them to onUpload in one call.',
         },
         {
             id: 'drag-and-drop',
             description:
-                'dragAndDrop titles the zone "Drag and Drop", marks it drag-over while files hover and takes dropped files; without it drops are ignored.',
+                'dragAndDrop titles the zone "Drag and drop", marks it drag-over while files hover and takes dropped files; without it drops are ignored.',
         },
         {
             id: 'lists-files',

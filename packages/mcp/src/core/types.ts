@@ -67,7 +67,7 @@ export type Token = {
     kind: string;
     /** Value in the `default` USWDS theme (or the only value, for a token no theme changes). */
     value: string;
-    /** Values in the other USWDS themes (`project-theme`, `project-theme-dark`), where they differ. */
+    /** Values in the other themes (every `data-uswds-theme` value but `default`), where they differ. */
     themes?: Record<string, string>;
     description: string;
 };

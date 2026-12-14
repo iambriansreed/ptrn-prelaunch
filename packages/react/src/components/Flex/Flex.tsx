@@ -52,9 +52,9 @@ export type FlexProps<As extends ElementType = ElementType> = {
  *     () => {
  *         return (
  *             <Flex gap="24" justify="center" style={{ width: '100%' }}>
- *                 <div>Alpha</div>
- *                 <div>Beta</div>
- *                 <div>Gamma</div>
+ *                 <div>Item 1</div>
+ *                 <div>Item 2</div>
+ *                 <div>Item 3</div>
  *             </Flex>
  *         );
  *     };

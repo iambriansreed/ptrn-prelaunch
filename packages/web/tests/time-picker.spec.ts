@@ -13,7 +13,7 @@ const picker = (attributes = '') =>
 const USAGE = `<div style="width: 320px">
     <label for="destination-time">Time</label>
     <ptrn-time-picker id="destination-time" name="time" aria-describedby="destination-time-help"></ptrn-time-picker>
-    <p id="destination-time-help">The time picker allows you to select a time.</p>
+    <p id="destination-time-help">Times are in your local time zone.</p>
 </div>`;
 
 const host = (page: Page) => page.locator('ptrn-time-picker').first();
@@ -135,7 +135,7 @@ describeBehaviors(spec, {
         expect(await axNode(page, 'ptrn-time-picker')).toMatchObject({ role: 'group', name: 'Arrival' });
         await expect(page.getByRole('group', { name: 'Arrival' })).toBeVisible();
         expect(await segmentsAttribute(page, 'aria-label')).toEqual(['hours', 'minutes', 'meridiem']);
-        await expect(toggle(page)).toHaveAccessibleName('Open Time Picker');
+        await expect(toggle(page)).toHaveAccessibleName('Open time picker');
 
         await mount(
             page,
@@ -237,7 +237,7 @@ describeBehaviors(spec, {
         await expect(toggle(page)).toHaveAttribute('aria-expanded', 'true');
         const dialogId = await popup(page).getAttribute('id');
         await expect(toggle(page)).toHaveAttribute('aria-controls', dialogId!);
-        await expect(toggle(page)).toHaveAccessibleName('Close Time Picker');
+        await expect(toggle(page)).toHaveAccessibleName('Close time picker');
         await expect(popup(page)).toHaveAttribute('aria-modal', 'true');
         await expect(field(page)).toHaveAttribute('data-open');
         await expect(listbox(page, 'Select hours')).toBeFocused();

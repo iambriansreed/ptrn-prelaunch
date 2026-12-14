@@ -10,8 +10,8 @@ const subject = (attributes = '') =>
 
 /** Mirrors the presets in `packages/react/src/components/BannerAlert/BannerAlertExample.tsx`. */
 const PRESETS = {
-    'With CallToAction': `<ptrn-banner-alert action-label="Click me" body="With CallToAction body" closable header="With CallToAction Header"></ptrn-banner-alert>`,
-    'Without OnClose': `<ptrn-banner-alert body="Without OnClose body" header="Without OnClose Header"></ptrn-banner-alert>`,
+    'With call to action': `<ptrn-banner-alert action-label="Choose a plan" body="Choose a plan to keep your projects and settings." closable header="Your trial ends in 3 days"></ptrn-banner-alert>`,
+    'Without close button': `<ptrn-banner-alert body="Some features will be unavailable on Jan 24, 2026, from 1:00 to 3:00 in the morning." header="Scheduled maintenance"></ptrn-banner-alert>`,
 };
 
 const alert = (page: Page) => page.getByRole('alert');

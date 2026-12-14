@@ -13,11 +13,11 @@ const PtrnButton = 'ptrn-button' as unknown as ComponentType<any>;
 
 /** What the dot is attached to in the React example (`BadgeDotExample.tsx`): a button when outlined, else an avatar. */
 const attachedTo = (outline?: boolean) =>
-    outline ? <PtrnButton label="Button" size="large" /> : <PtrnAvatar image="/avatar-01.png" name="Andre Giant" />;
+    outline ? <PtrnButton label="Button" size="large" /> : <PtrnAvatar image="/avatar-01.png" name="Maya Patel" />;
 const attachedToHtml = (outline?: boolean) =>
     outline
         ? '<ptrn-button label="Button" size="large"></ptrn-button>'
-        : '<ptrn-avatar image="/avatar-01.png" name="Andre Giant"></ptrn-avatar>';
+        : '<ptrn-avatar image="/avatar-01.png" name="Maya Patel"></ptrn-avatar>';
 
 /** The demo state as attributes, in the order the markup shows them. */
 const attributes = ({ color, size, outline }: Partial<BadgeDotProps>) => ({

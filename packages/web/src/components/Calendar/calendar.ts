@@ -40,10 +40,10 @@ const WEEKDAYS = [
 type NavButton = { label: string; icon: ReturnType<typeof unsafeSVG>; move: (date: Date) => Date };
 
 const NAVIGATION: Record<'previousYear' | 'previousMonth' | 'nextMonth' | 'nextYear', NavButton> = {
-    previousYear: { label: 'Previous Year', icon: icon(doubleLeft), move: (date) => addYears(date, -1) },
-    previousMonth: { label: 'Previous Month', icon: icon(chevronLeft), move: (date) => addMonths(date, -1) },
-    nextMonth: { label: 'Next Month', icon: icon(chevronRight), move: (date) => addMonths(date, 1) },
-    nextYear: { label: 'Next Year', icon: icon(doubleRight), move: (date) => addYears(date, 1) },
+    previousYear: { label: 'Previous year', icon: icon(doubleLeft), move: (date) => addYears(date, -1) },
+    previousMonth: { label: 'Previous month', icon: icon(chevronLeft), move: (date) => addMonths(date, -1) },
+    nextMonth: { label: 'Next month', icon: icon(chevronRight), move: (date) => addMonths(date, 1) },
+    nextYear: { label: 'Next year', icon: icon(doubleRight), move: (date) => addYears(date, 1) },
 };
 
 const sameDate = (a: Date | undefined, b: Date | undefined) => (a && b ? isSameDay(a, b) : a === b);

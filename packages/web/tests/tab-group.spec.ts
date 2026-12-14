@@ -46,7 +46,7 @@ const OPTIONS: Option[] = [
 /** Mirrors the presets in `packages/react/src/components/TabGroup/TabGroupExample.tsx`. */
 const PRESET_OPTIONS: Option[] = [
     { value: '1', label: 'Option 1' },
-    { value: '2', label: 'Disabled 2', disabled: true },
+    { value: '2', label: 'Option 2', disabled: true },
     { value: '3', label: 'Option 3' },
 ];
 const ICON_SETS = [
@@ -61,11 +61,11 @@ const PRESETS = {
     Default: group(PRESET_OPTIONS, 'label="Default"'),
     'With icons': group(withIcons(PRESET_OPTIONS), 'label="Tabs with icons" value="1"'),
     'With badges': group(withBadges(PRESET_OPTIONS), 'label="Tabs with badges" value="1"'),
-    'With icons & badges': group(
+    'With icons and badges': group(
         withBadges(withIcons(PRESET_OPTIONS)),
-        'label="Tabs with icons &amp; badges" value="1"',
+        'label="Tabs with icons and badges" value="1"',
     ),
-    'Long Text only': group(
+    'Long text only': group(
         PRESET_OPTIONS.map((option) => ({
             ...option,
             label: `${option.label} with a very long label that never seems to end and goes on forever`,
@@ -107,7 +107,7 @@ test.describe('ptrn-tab-group', () => {
     });
 
     test('keeps its sizes under a page reset, which reaches the item hosts', async ({ page }) => {
-        await mount(page, PRESETS['With icons & badges']);
+        await mount(page, PRESETS['With icons and badges']);
         const widths = () =>
             page.getByRole('tab').evaluateAll((tabs) => tabs.map((t) => t.getBoundingClientRect().width));
         const before = await widths();

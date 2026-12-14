@@ -41,16 +41,16 @@ export type SearchBarProps<O extends SearchBarOption = SearchBarOption> = Omit<
          *
          * @example
          *     [
-         *         { label: 'Apple Pie' },
-         *         { label: 'Banana Split' },
-         *         { label: 'Cherry Tart' },
-         *         { label: 'Dragonfruit Sorbet' },
-         *         { label: 'Elderberry Jam' },
-         *         { label: 'Fig Newton' },
-         *         { label: 'Grape Soda' },
-         *         { label: 'Honeydew Smoothie' },
-         *         { label: 'Ice Cream Sandwich' },
-         *         { label: 'Jackfruit Pudding' },
+         *         { label: 'Apple pie' },
+         *         { label: 'Banana split' },
+         *         { label: 'Cherry tart' },
+         *         { label: 'Dragonfruit sorbet' },
+         *         { label: 'Elderberry jam' },
+         *         { label: 'Fig crumble' },
+         *         { label: 'Grape soda' },
+         *         { label: 'Honeydew smoothie' },
+         *         { label: 'Ice cream sandwich' },
+         *         { label: 'Jackfruit pudding' },
          *     ];
          *
          * @type Array<SearchBarOption>
@@ -75,18 +75,18 @@ export type SearchBarProps<O extends SearchBarOption = SearchBarOption> = Omit<
  *
  *         return (
  *             <SearchBar
- *                 aria-label="Example aria-label"
+ *                 aria-label="Search desserts"
  *                 items={[
- *                     { label: 'Apple Pie' },
- *                     { label: 'Banana Split' },
- *                     { label: 'Cherry Tart' },
- *                     { label: 'Dragonfruit Sorbet' },
- *                     { label: 'Elderberry Jam' },
- *                     { label: 'Fig Newton' },
- *                     { label: 'Grape Soda' },
- *                     { label: 'Honeydew Smoothie' },
- *                     { label: 'Ice Cream Sandwich' },
- *                     { label: 'Jackfruit Pudding' },
+ *                     { label: 'Apple pie' },
+ *                     { label: 'Banana split' },
+ *                     { label: 'Cherry tart' },
+ *                     { label: 'Dragonfruit sorbet' },
+ *                     { label: 'Elderberry jam' },
+ *                     { label: 'Fig crumble' },
+ *                     { label: 'Grape soda' },
+ *                     { label: 'Honeydew smoothie' },
+ *                     { label: 'Ice cream sandwich' },
+ *                     { label: 'Jackfruit pudding' },
  *                 ]}
  *                 name="example-name"
  *                 placeholder="Search"

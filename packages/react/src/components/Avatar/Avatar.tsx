@@ -14,7 +14,7 @@ export type AvatarProps = CommonProps<'disabled'> & {
      * The name of the person or entity represented by the avatar. This is used for accessibility purposes.
      *
      * @example
-     *     Andre Giant
+     *     Maya Patel
      *
      * @required
      */
@@ -38,7 +38,7 @@ export type AvatarProps = CommonProps<'disabled'> & {
      * initial is shown. For a name with three or more words, only the first two initials are used.
      *
      * @example
-     *     AG;
+     *     MP;
      */
     initials?: string;
     /**
@@ -88,8 +88,8 @@ export type AvatarProps = CommonProps<'disabled'> & {
  *         color="info"
  *         showIcon
  *         image="/avatar-01.png"
- *         initials="AR"
- *         name="Andre Giant"
+ *         initials="MP"
+ *         name="Maya Patel"
  *         size="large"
  *         disabled={false}
  *         onClick={() => action('Launch avatar popover')}

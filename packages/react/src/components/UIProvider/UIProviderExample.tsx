@@ -9,23 +9,32 @@ export const UIProviderExample: ComponentExample<UIProviderProps> = {
     presets,
     sections: [
         {
-            title: 'Theme Switching',
+            title: 'Theme switching',
             content: ({ Syntax }) => (
                 <div style={{}}>
                     <Syntax
-                        code={`// Example usage of theme switching
-import { useContext } from 'react';
-import { useUIContext } from '-/hooks/useUIContext';
+                        code={`// A theme menu and a dark mode button. Every theme has a dark version, so the button keeps the colors.
+import { useUIContext } from '@ptrn/react/hooks/useUIContext';
+import { LIGHT_THEMES, LightTheme, isDarkTheme, lightThemeOf, withDarkMode } from '@ptrn/react/utils/uiContext';
 
 export function ThemeSwitcher() {
-    const {theme, setTheme} = useUIContext();
+    const { theme, setTheme } = useUIContext();
+    const dark = isDarkTheme(theme);
 
     return (
         <div>
-            <p>Current theme: {theme}</p>
-            <button onClick={() => setTheme('default')}>Default</button>
-            <button onClick={() => setTheme('project-theme')}>Project</button>
-            <button onClick={() => setTheme('project-theme-dark')}>Project dark</button>
+            <select
+                aria-label="Theme"
+                onChange={(event) => setTheme(withDarkMode(event.target.value as LightTheme, dark))}
+                value={lightThemeOf(theme)}
+            >
+                {LIGHT_THEMES.map((name) => (
+                    <option key={name}>{name}</option>
+                ))}
+            </select>
+            <button onClick={() => setTheme(withDarkMode(theme, !dark))}>
+                {dark ? 'Light mode' : 'Dark mode'}
+            </button>
         </div>
     );
 }`}
@@ -35,13 +44,12 @@ export function ThemeSwitcher() {
             ),
         },
         {
-            title: 'Responsive Helpers',
+            title: 'Responsive helpers',
             content: ({ Syntax }) => (
                 <div style={{}}>
                     <Syntax
                         code={`// Example usage of isMobile, isTablet, and isDesktop
-import { useContext } from 'react';
-import { useUIContext } from '-/hooks/useUIContext';
+import { useUIContext } from '@ptrn/react/hooks/useUIContext';
 
 export function ResponsiveComponent() {
     const {isMobile, isTablet, isDesktop} = useUIContext();

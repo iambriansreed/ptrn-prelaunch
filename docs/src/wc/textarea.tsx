@@ -42,7 +42,7 @@ const textareaToHtml = (props: Record<string, unknown>) =>
 const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
 <form style="width: 320px">
-    <ptrn-textarea label="Textarea" helper-text="This is an example textarea field." name="example-name"></ptrn-textarea>
+    <ptrn-textarea label="Message" helper-text="Include as much detail as you can." name="example-name"></ptrn-textarea>
 </form>`;
 
 export const textareaWc: WebComponentDemo = {

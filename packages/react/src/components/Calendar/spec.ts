@@ -13,7 +13,7 @@ export const spec: ComponentSpec = {
             part: 'navigation buttons',
             role: 'button',
             description:
-                'Icon-only, labelled "Previous Year", "Previous Month", "Next Month" and "Next Year". They move the view and the active day by a month or a year without choosing a date.',
+                'Icon-only, labelled "Previous year", "Previous month", "Next month" and "Next year". They move the view and the active day by a month or a year without choosing a date.',
         },
         {
             part: 'grid',
@@ -43,12 +43,12 @@ export const spec: ComponentSpec = {
         {
             keys: ['Tab', 'Shift+Tab'],
             description:
-                'Move between the navigation buttons and the active day. With focusTrap, Tab from the grid returns to the Previous Year button and Shift+Tab from that button returns to the active day.',
+                'Move between the navigation buttons and the active day. With focusTrap, Tab from the grid returns to the Previous year button and Shift+Tab from that button returns to the active day.',
         },
     ],
     accessibility: {
         roles: 'A table with role grid, named by the month title through aria-labelledby, with a column header per weekday and a gridcell per day. The day matching value has aria-selected true and carries data-selected; no other day does. The active day has tabIndex 0; every other day has tabIndex -1. The navigation buttons are native buttons.',
-        labels: 'Each day is named by aria-label with its full date, "10 June 2024", which starts with the visible number so the name contains the label (Web Content Accessibility Guidelines 2.5.3). The column headers show the short weekday with the full name as abbr. The buttons are named "Previous Year", "Previous Month", "Next Month" and "Next Year".',
+        labels: 'Each day is named by aria-label with its full date, "10 June 2024", which starts with the visible number so the name contains the label (Web Content Accessibility Guidelines 2.5.3). The column headers show the short weekday with the full name as abbr. The buttons are named "Previous year", "Previous month", "Next month" and "Next year".',
         focus: 'The active day is the value on mount, or today without a valid value, and moves to a value that changes later. The arrow keys, Home, End, PageUp and PageDown move it and focus follows. The navigation buttons move it without moving focus. With focusTrap, as inside DatePicker, the active day takes focus on mount and Tab cycles between the grid and the buttons.',
         targetSize: 44,
     },

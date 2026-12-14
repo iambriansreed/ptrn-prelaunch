@@ -18,7 +18,7 @@ const field = (attributes = '') =>
 
 /** Mirrors the RadioGroupField presets: the RadioGroup presets with a label. */
 const PRESETS = {
-    'With Descriptions': `<ptrn-radio-group label="Radio Group Field" name="with-descriptions" value="option2">
+    'With descriptions': `<ptrn-radio-group label="Choose an option" name="with-descriptions" value="option2">
         <ptrn-radio-group-item value="option1" label="Option 1" description="Description for option 1"></ptrn-radio-group-item>
         <ptrn-radio-group-item value="option2" label="Option 2" description="Description for option 2 (disabled)" disabled></ptrn-radio-group-item>
         <ptrn-radio-group-item value="option3" label="Option 3" description="Description for option 3"></ptrn-radio-group-item>

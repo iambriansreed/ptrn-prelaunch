@@ -42,8 +42,8 @@ const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web
 
 <form style="width: 320px">
     <ptrn-input-number
-        label="Example Input Number"
-        helper-text="The input number allows you to increment or decrement a value."
+        label="Team size"
+        helper-text="Count everyone who needs access."
         name="example-name"
     ></ptrn-input-number>
 </form>`;

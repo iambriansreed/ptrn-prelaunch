@@ -4,7 +4,7 @@ import { spec } from '../../react/src/components/Card/spec';
 import { mount } from './mount';
 import { describeBehaviors } from './spec';
 
-const CONTENT = '<h3 id="card-title">Card Title</h3><p>This is some content inside the card.</p>';
+const CONTENT = '<h3 id="card-title">Project report</h3><p>The latest numbers are ready for your review.</p>';
 
 const card = (page: import('@playwright/test').Page) => page.locator('ptrn-card');
 
@@ -28,8 +28,8 @@ test.describe('ptrn-card', () => {
 describeBehaviors(spec, {
     'renders-children': async ({ page }) => {
         await mount(page, `<ptrn-card>${CONTENT}</ptrn-card>`);
-        await expect(card(page).getByText('Card Title')).toBeVisible();
-        await expect(card(page).getByText('This is some content inside the card.')).toBeVisible();
+        await expect(card(page).getByText('Project report')).toBeVisible();
+        await expect(card(page).getByText('The latest numbers are ready for your review.')).toBeVisible();
     },
     variants: async ({ page }) => {
         await mount(page, '<ptrn-card>Content</ptrn-card>');
@@ -43,7 +43,7 @@ describeBehaviors(spec, {
             page,
             `<ptrn-card aria-labelledby="card-title" data-testid="card" role="region" style="width: 400px">${CONTENT}</ptrn-card>`,
         );
-        const region = page.getByRole('region', { name: 'Card Title' });
+        const region = page.getByRole('region', { name: 'Project report' });
         await expect(region).toHaveAttribute('data-testid', 'card');
         expect(await region.evaluate((el) => el.tagName)).toBe('PTRN-CARD');
         expect((await region.boundingBox())!.width).toBe(400);

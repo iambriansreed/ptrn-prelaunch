@@ -104,13 +104,13 @@ test.describe('ptrn-calendar', () => {
 
     test('the navigation buttons show their labels as tooltips', async ({ page }) => {
         await mount(page, `<div style="padding-top: 80px">${calendar()}</div>`);
-        await button(page, 'Next Year').hover();
-        await expect(page.getByRole('tooltip')).toHaveText('Next Year');
+        await button(page, 'Next year').hover();
+        await expect(page.getByRole('tooltip')).toHaveText('Next year');
     });
 
     test('a month later from the 31st stays in that month', async ({ page }) => {
         await mount(page, calendar('value="2024-01-31"'));
-        await button(page, 'Next Month').click();
+        await button(page, 'Next month').click();
         await expect(day(page, '29 February 2024')).toHaveAttribute('tabindex', '0');
     });
 });
@@ -167,19 +167,19 @@ describeBehaviors(spec, {
         await mount(page, calendar());
         await record(page);
 
-        await button(page, 'Next Month').click();
+        await button(page, 'Next month').click();
         await expect(title(page)).toHaveText('July 2024');
         await expect(page.getByRole('grid', { name: 'July 2024' })).toBeVisible();
         await expect(day(page, '10 July 2024')).toHaveAttribute('tabindex', '0');
 
-        await button(page, 'Previous Month').click();
-        await button(page, 'Previous Month').click();
+        await button(page, 'Previous month').click();
+        await button(page, 'Previous month').click();
         await expect(title(page)).toHaveText('May 2024');
 
-        await button(page, 'Next Year').click();
+        await button(page, 'Next year').click();
         await expect(title(page)).toHaveText('May 2025');
 
-        await button(page, 'Previous Year').click();
+        await button(page, 'Previous year').click();
         await expect(title(page)).toHaveText('May 2024');
         await expect(day(page, '10 May 2024')).toHaveAttribute('tabindex', '0');
         expect(await changes(page)).toEqual([]);
@@ -243,7 +243,7 @@ describeBehaviors(spec, {
 
         await expectActive(page, '10 June 2024');
         await page.keyboard.press('Tab');
-        await expect(button(page, 'Previous Year')).toBeFocused();
+        await expect(button(page, 'Previous year')).toBeFocused();
         await page.keyboard.press('Shift+Tab');
         await expectActive(page, '10 June 2024');
 
@@ -255,7 +255,7 @@ describeBehaviors(spec, {
         await page.keyboard.press('Shift+Tab');
         await expect(day(page, '10 June 2024')).toBeFocused();
         await page.keyboard.press('Shift+Tab');
-        await expect(button(page, 'Next Year')).toBeFocused();
+        await expect(button(page, 'Next year')).toBeFocused();
     },
     ids: async ({ page }) => {
         await mount(page, calendar('id="cal" value="2024-06-10"'));
@@ -280,10 +280,10 @@ describeBehaviors(spec, {
         await expectSelected(page, '10 June 2024');
 
         // In a month without the value nothing is selected, and coming back finds the value still selected.
-        await button(page, 'Next Month').click();
+        await button(page, 'Next month').click();
         await expect(title(page)).toHaveText('July 2024');
         expect(await selected(page)).toEqual([]);
-        await button(page, 'Previous Month').click();
+        await button(page, 'Previous month').click();
         await expect(title(page)).toHaveText('June 2024');
         await expect(day(page, '15 June 2024')).toHaveAttribute('tabindex', '0');
         await expectSelected(page, '10 June 2024');
@@ -299,7 +299,7 @@ describeBehaviors(spec, {
         expect(await focusedIsBody(page)).toBe(true);
 
         // A value of the same day, set again, does not undo the user's navigation.
-        await button(page, 'Next Month').click();
+        await button(page, 'Next month').click();
         await expect(title(page)).toHaveText('September 2024');
         await host(page).evaluate((el) => {
             const calendarElement = el as HTMLElement & { value: string; requestUpdate: () => void };
@@ -312,7 +312,7 @@ describeBehaviors(spec, {
         // A value that goes away clears the selection and leaves the view.
         await setValue(page, null);
         await expect(title(page)).toHaveText('September 2024');
-        await button(page, 'Previous Month').click();
+        await button(page, 'Previous month').click();
         expect(await selected(page)).toEqual([]);
 
         // From no value to one, the view moves again.

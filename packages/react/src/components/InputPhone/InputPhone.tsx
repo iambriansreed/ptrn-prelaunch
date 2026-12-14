@@ -40,16 +40,16 @@ export type InputPhoneProps = Omit<FieldControlProps<string, SupportedCountryCod
         onChange: (next: string | undefined, countryCode: SupportedCountryCode) => void;
         /**
          * The default country code to select when the component is rendered. If not provided, it will attempt to guess
-         * based on the user's locale. If the guessed country code is not supported, it will default to 'US'. Based on
-         * [ISO](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) 2-letter country codes.
+         * based on the user's locale. If the guessed country code is not supported, it will default to 'US'. Uses
+         * [two-letter country codes](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes).
          *
          * @type string
          */
         initialCountryCode?: SupportedCountryCode;
         /**
          * Turns off formatting: the input shows the digits as typed and `onChange` gets them unchanged. Without it, the
-         * digits are formatted for the country as they are typed, "(937) 555-1060" in the U.S., and `onChange` gets the
-         * formatted text, which is the value to pass back.
+         * digits are formatted for the country as they are typed, "(202) 555-0142" in the United States, and `onChange`
+         * gets the formatted text, which is the value to pass back.
          *
          * @default false
          */
@@ -78,13 +78,9 @@ export type InputPhoneProps = Omit<FieldControlProps<string, SupportedCountryCod
  *
  *         return (
  *             <div style={{ width: 320 }}>
- *                 <Field
- *                     controlId="example-input-phone"
- *                     helperText="The phone input allows you to enter a phone number with country code."
- *                     label="Example Input Phone"
- *                 >
+ *                 <Field controlId="example-input-phone" helperText="Include the area code." label="Phone number">
  *                     <InputPhone
- *                         aria-label="Phone Number"
+ *                         aria-label="Phone number"
  *                         id="example-input-phone"
  *                         initialCountryCode="US"
  *                         name="example-name"

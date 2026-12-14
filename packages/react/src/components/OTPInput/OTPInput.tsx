@@ -50,12 +50,12 @@ export type OTPInputProps = CommonProps<'size'> &
  *     () => {
  *         return (
  *             <OTPInput
- *                 name="2-auth"
+ *                 name="verification-code"
  *                 length={6}
- *                 defaultValue="8675"
+ *                 defaultValue="4821"
  *                 onChange={(value) => {
- *                     // add a debounced API call to verify the OTP here
- *                     console.log('OTP value:', value);
+ *                     // Check the code here, for example with a debounced request to your server.
+ *                     console.log('Code:', value);
  *                 }}
  *                 alphanumeric={false}
  *             />

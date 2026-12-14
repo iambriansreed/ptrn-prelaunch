@@ -20,13 +20,9 @@ export type PasswordProps = FieldControlProps & Pick<InputProps, 'containerRef' 
  *
  *         return (
  *             <div>
- *                 <Field
- *                     controlId="example-password"
- *                     helperText="The password field allows you to enter a secure password."
- *                     label="Password"
- *                 >
+ *                 <Field controlId="example-password" helperText="Use at least 12 characters." label="Password">
  *                     <Password
- *                         aria-label="password"
+ *                         aria-label="Password"
  *                         id="example-password"
  *                         name="password"
  *                         onChange={(next) => setValue(next)}

@@ -8,8 +8,8 @@ import { describeBehaviors } from '-/rtl/spec';
 import { fireEvent, render, screen, waitFor } from '-/rtl/util';
 
 const base: PopoverProps = {
-    header: 'Popover Header',
-    content: 'This is a popover content',
+    header: 'Saved searches',
+    content: 'Save a search to run it again later from the sidebar.',
     children: (triggerProps) => <Button label="Toggle popover" {...triggerProps} />,
 };
 
@@ -41,8 +41,8 @@ describeBehaviors(spec, {
         render(<Popover {...base} />);
 
         await user.click(trigger());
-        expect(screen.getByText('Popover Header')).toBeInTheDocument();
-        expect(screen.getByText('This is a popover content')).toBeInTheDocument();
+        expect(screen.getByText('Saved searches')).toBeInTheDocument();
+        expect(screen.getByText('Save a search to run it again later from the sidebar.')).toBeInTheDocument();
 
         await user.click(trigger());
         await waitFor(() => expect(panel()).toBeNull());
@@ -79,7 +79,7 @@ describeBehaviors(spec, {
 
         await user.click(trigger());
         expect(panel()).toHaveAttribute('id', id!);
-        expect(trigger()).toHaveAccessibleDescription(/Popover Header/);
+        expect(trigger()).toHaveAccessibleDescription(/Saved searches/);
     },
     'calls-to-action': async () => {
         const user = userEvent.setup();

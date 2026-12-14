@@ -176,7 +176,7 @@ const SECTIONS: Section[] = [
 
 export function Typography() {
     return (
-        <Page>
+        <Page flow>
             <div data-prose>
                 <h1>Typography</h1>
                 <p>
@@ -205,7 +205,7 @@ import '@ptrn/styles/prose.css';
                 language="typescript"
             />
             {SECTIONS.map(({ title, guidance, html }) => (
-                <section data-typography-section key={title}>
+                <section data-flow key={title}>
                     <h2>{title}</h2>
                     <Markup>{guidance}</Markup>
                     <CodeExample code={{ str: html.trim(), language: 'html' }}>

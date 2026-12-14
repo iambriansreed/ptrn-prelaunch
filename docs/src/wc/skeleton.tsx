@@ -23,7 +23,7 @@ function SkeletonElement({ children, ...props }: SkeletonProps) {
 
 /**
  * The React demo state (the props table) rendered as the element, through the React example's own render, so the
- * "Loading Transition" preset swaps the placeholder for content after three seconds on both tabs.
+ * "Loading transition" preset swaps the placeholder for content after three seconds on both tabs.
  */
 function SkeletonWc(props: Partial<SkeletonProps>) {
     const { preset } = useComponentContext();
@@ -51,7 +51,7 @@ const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web
 
 <!-- Once the content is put inside the element, it shows instead. -->
 <ptrn-skeleton variant="photo" width="118" height="118">
-    <img alt="Andre Giant" src="/avatar-01.png" width="118" height="118" />
+    <img alt="Maya Patel" src="/avatar-01.png" width="118" height="118" />
 </ptrn-skeleton>`;
 
 export const skeletonWc: WebComponentDemo = {

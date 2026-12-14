@@ -65,7 +65,7 @@ const BOLT = boltIcon.trim().replace('<svg', '<svg slot="icon"');
 const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
 <div style="position: relative; height: var(--usa-spacing-15)">
-    <ptrn-fab label="Example label" variant="neutral">
+    <ptrn-fab label="Quick action" variant="neutral">
         ${BOLT}
     </ptrn-fab>
 </div>`;

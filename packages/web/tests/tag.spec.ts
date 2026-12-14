@@ -10,7 +10,7 @@ const LONG = 'Hello, this is a very long tag label that should be truncated if i
 /** Mirrors the presets in `packages/react/src/components/Tag/TagExample.tsx`, plus the default. */
 const PRESETS = {
     Default: '<ptrn-tag label="Draft"></ptrn-tag>',
-    'Long Label': `<ptrn-tag label="${LONG}" color="accent-cool" size="small" variant="flat"></ptrn-tag>`,
+    'Long label': `<ptrn-tag label="${LONG}" color="accent-cool" size="small" variant="flat"></ptrn-tag>`,
 };
 
 const tag = (page: Page) => page.locator('ptrn-tag [data-ptrn="tag"]');
@@ -25,7 +25,7 @@ test.describe('ptrn-tag', () => {
     });
 
     test('a long label is cut, and shows whole in a tooltip on hover', async ({ page }) => {
-        await mount(page, `<div style="padding: 60px">${PRESETS['Long Label']}</div>`);
+        await mount(page, `<div style="padding: 60px">${PRESETS['Long label']}</div>`);
         expect((await tag(page).boundingBox())!.width).toBe(200);
         const label = page.locator('ptrn-tag [data-truncated]');
         await expect(label).toHaveAttribute('role', 'note');

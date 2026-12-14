@@ -45,9 +45,9 @@ export type MenuProps<As extends ElementType = ElementType> = CommonProps<'id' |
  *     import { Menu } from '@ptrn/react/Menu';
  *
  *     <Menu>
- *         <ListItem label="List Item" />
- *         <ListItem label="List Item" />
- *         <ListItem label="List Item" />
+ *         <ListItem label="Item 1" />
+ *         <ListItem label="Item 2" />
+ *         <ListItem label="Item 3" />
  *     </Menu>;
  *
  * @name Menu

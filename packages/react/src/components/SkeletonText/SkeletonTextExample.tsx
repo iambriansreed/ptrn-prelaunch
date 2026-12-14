@@ -5,7 +5,7 @@ import { ComponentExample, Preset } from '-/utils/demo';
 
 export const presets: Preset<SkeletonTextProps>[] = [
     {
-        label: 'Loading Transition',
+        label: 'Loading transition',
         propState: {
             variant: 'body-base' as SkeletonTextProps['variant'],
             lines: 3,
@@ -15,7 +15,7 @@ export const presets: Preset<SkeletonTextProps>[] = [
 
 export const SkeletonTextExample: ComponentExample<SkeletonTextProps> = {
     render: ({ props, preset, Component }) => {
-        if (preset?.label === 'Loading Transition') return <SkeletonTextTransition {...props} Component={Component} />;
+        if (preset?.label === 'Loading transition') return <SkeletonTextTransition {...props} Component={Component} />;
         return <Component {...props} />;
     },
     presets,

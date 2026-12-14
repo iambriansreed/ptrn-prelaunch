@@ -41,18 +41,17 @@ export type CheckboxProps = Omit<FieldControlProps, 'onChange' | 'readOnly' | 'v
  *
  *         return (
  *             <label
- *                 htmlFor="sample-checkbox"
+ *                 htmlFor="terms-checkbox"
  *                 style={{ display: 'flex', alignItems: 'center', gap: 'var(--usa-spacing-1)' }}
  *             >
  *                 <Checkbox
- *                     aria-label="Sample"
  *                     checked={checked}
- *                     id="sample-checkbox"
- *                     name="sample-checkbox"
+ *                     id="terms-checkbox"
+ *                     name="terms"
  *                     onChange={(nextChecked) => setChecked(nextChecked)}
- *                     value="sample"
+ *                     value="accepted"
  *                 />
- *                 Checkbox Label
+ *                 I accept the terms
  *             </label>
  *         );
  *     };

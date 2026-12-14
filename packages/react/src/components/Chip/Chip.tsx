@@ -21,7 +21,7 @@ export type ChipProps = {
      * The label of the chip.
      *
      * @example
-     *     Hello I am Chip
+     *     Chip 1
      *
      * @required
      */
@@ -63,9 +63,7 @@ export type ChipProps = {
  * @example
  *     import { Chip } from '@ptrn/react/Chip';
  *
- *     <Chip label="Label" onClick={() => sendSnackbar('Chip clicked!')}>
- *         Example Chip
- *     </Chip>;
+ *     <Chip label="Chip 1" onClick={() => sendSnackbar('Chip clicked')} />;
  *
  * @name Chip
  * @phase Stable

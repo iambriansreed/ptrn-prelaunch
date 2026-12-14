@@ -28,7 +28,7 @@ describe('ProgressionStepper (RTL)', () => {
     it('renders', () => {
         const { getByText } = render(<ProgressionStepper {...presets[0].propState} />);
 
-        expect(getByText('Name of step 1')).toBeInTheDocument();
+        expect(getByText('Account')).toBeInTheDocument();
     });
 });
 

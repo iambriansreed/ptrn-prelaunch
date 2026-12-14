@@ -13,17 +13,17 @@ const carousel = (count = 3, attributes = 'label="Featured"') =>
 
 /** Mirrors the presets in `packages/react/src/components/Carousel/CarouselExample.tsx`, seven slides each. */
 const PRESETS = {
-    Mobile: carousel(7, 'label="Example label" item-width="90%" style="width: 375px"'),
-    '300px Width': carousel(7, 'label="Example label" item-width="300px"'),
-    'Full Width': carousel(7, 'label="Example label" item-width="100%"'),
-    '3/4 Width': carousel(7, 'label="Example label" item-width="75%"'),
-    '1/2 Width': carousel(7, 'label="Example label" item-width="50%"'),
-    '1/4 Width': carousel(7, 'label="Example label" item-width="25%"'),
+    Mobile: carousel(7, 'label="Featured stories" item-width="90%" style="width: 375px"'),
+    '300px width': carousel(7, 'label="Featured stories" item-width="300px"'),
+    'Full width': carousel(7, 'label="Featured stories" item-width="100%"'),
+    '3/4 width': carousel(7, 'label="Featured stories" item-width="75%"'),
+    '1/2 width': carousel(7, 'label="Featured stories" item-width="50%"'),
+    '1/4 width': carousel(7, 'label="Featured stories" item-width="25%"'),
 };
 
 const slide = (page: Page, n: number, total = 3) => page.getByRole('group', { name: `Slide ${n} of ${total}` });
-const next = (page: Page) => page.getByRole('button', { name: 'Next Slide' });
-const previous = (page: Page) => page.getByRole('button', { name: 'Previous Slide' });
+const next = (page: Page) => page.getByRole('button', { name: 'Next slide' });
+const previous = (page: Page) => page.getByRole('button', { name: 'Previous slide' });
 const live = (page: Page) => page.locator('ptrn-carousel [aria-live="polite"]');
 /** The text of the child shown in a slide (its slot's assigned element). */
 const slideText = (page: Page, n: number, total = 3) =>

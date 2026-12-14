@@ -42,7 +42,7 @@ const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web
 
 <ptrn-breadcrumb scroll-limit="5">
     <ptrn-breadcrumb-item label="Brioche" href="#brioche"></ptrn-breadcrumb-item>
-    <ptrn-breadcrumb-item label="Whole Wheat" href="#whole-wheat"></ptrn-breadcrumb-item>
+    <ptrn-breadcrumb-item label="Whole wheat" href="#whole-wheat"></ptrn-breadcrumb-item>
     <ptrn-breadcrumb-item label="Sourdough" href="#sourdough"></ptrn-breadcrumb-item>
     <ptrn-breadcrumb-item label="Rye" href="#rye"></ptrn-breadcrumb-item>
     <ptrn-breadcrumb-item label="Multigrain" href="#multigrain"></ptrn-breadcrumb-item>

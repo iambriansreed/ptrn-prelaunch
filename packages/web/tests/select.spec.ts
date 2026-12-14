@@ -31,17 +31,17 @@ const PRESETS = {
         'name="demo-select"',
         Array.from({ length: 10 }, (_, index) => ({ value: `${index + 1}`, label: `Option ${index + 1}` })),
     ),
-    SubText: select('menu-width="600px"', [
-        { value: 'Claude 4 Sonnet', label: 'Claude 4 Sonnet', subText: 'bedrock • claude-sonnet-4' },
-        { value: 'GPT 4.1', label: 'GPT 4.1', subText: 'azure • gpt-41' },
+    Subtext: select('menu-width="600px"', [
+        { value: 'economy', label: 'Economy', subText: '7 to 10 business days' },
+        { value: 'standard', label: 'Standard', subText: '3 to 5 business days' },
     ]),
     'Long text': select('', [
         { value: '1', label: 'This is a very long option that should truncate' },
         { value: '3', label: 'Short option' },
     ]),
-    'Trailing Text': select('value="1"', [
-        { value: '1', label: 'Option A', trailing: '$4.00' },
-        { value: '2', label: 'Option B', trailing: '$10.00' },
+    'Trailing text': select('value="1"', [
+        { value: '1', label: 'Option 1', trailing: '$4.00' },
+        { value: '2', label: 'Option 2', trailing: '$10.00' },
     ]),
 };
 
@@ -67,13 +67,13 @@ test.describe('ptrn-select', () => {
         expect(list!.width).toBeCloseTo(button!.width, 0);
         expect(list!.y).toBeCloseTo(button!.y + button!.height + 4, 0);
 
-        await mount(page, PRESETS.SubText);
+        await mount(page, PRESETS.Subtext);
         await control(page).click();
         expect((await listbox(page).boundingBox())!.width).toBeCloseTo(600, 0);
     });
 
     test('shows the trailing content of the selected option in the control', async ({ page }) => {
-        await mount(page, PRESETS['Trailing Text']);
+        await mount(page, PRESETS['Trailing text']);
         await expect(control(page)).toContainText('$4.00');
     });
 

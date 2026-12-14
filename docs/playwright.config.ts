@@ -5,7 +5,8 @@ import { defineConfig, devices } from '@playwright/test';
  *
  * - `npm test` runs the regular suite (console errors and examples on every page, component behavior).
  * - `npm run test:a11y` (PTRN_A11Y=1) runs the accessibility matrix instead: axe on every component's main example, in
- *   every theme, or only the theme named by PTRN_THEME. CI runs one job per theme.
+ *   every theme, or only the theme named by PTRN_THEME. CI runs one job per theme. Each passing component leaves a
+ *   record in `accessibility-results/`, which `npm run accessibility:report` turns into the evidence on its page.
  * - `npm run test:visual` (PTRN_VISUAL=1) runs the visual regression suite instead: a screenshot of every component's
  *   main example in every theme against the baselines in `tests/visual/__screenshots__`. `npm run test:visual:update`
  *   rewrites the baselines (on Linux, the platform CI renders on).
@@ -29,6 +30,8 @@ export default defineConfig({
         : visual
           ? ['**/tests/visual/**/*.spec.ts']
           : ['**/tests/*.spec.ts', '**/tests/components/**/*.spec.ts'],
+    // The accessibility suite records what each component passed; a run starts from an empty record.
+    globalSetup: a11y ? './tests/intensive/results.ts' : undefined,
     fullyParallel: true,
     forbidOnly: !!process.env.CI,
     // A visual difference is deterministic; retrying it only hides flakes in the baselines.

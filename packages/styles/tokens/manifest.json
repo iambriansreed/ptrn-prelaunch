@@ -4,7 +4,7 @@
         "exportedAt": "October 4, 2026 at 11:17 PM (UTC-04:00)",
         "exporter": "ptrn Export Tokens",
         "importedBy": "scripts/css-to-dtcg.ts from tokens.css and themes/*.css",
-        "derived": "uswds-theme/project-theme-dark.tokens.json by scripts/derive-dark-theme.ts from uswds-theme/project-theme.tokens.json"
+        "derived": "uswds-theme/forest.tokens.json by scripts/derive-color-themes.ts from uswds-theme/default.tokens.json; uswds-theme/lagoon.tokens.json by scripts/derive-color-themes.ts from uswds-theme/default.tokens.json; uswds-theme/plum.tokens.json by scripts/derive-color-themes.ts from uswds-theme/default.tokens.json; uswds-theme/berry.tokens.json by scripts/derive-color-themes.ts from uswds-theme/default.tokens.json; uswds-theme/clay.tokens.json by scripts/derive-color-themes.ts from uswds-theme/default.tokens.json; uswds-theme/default-dark.tokens.json by scripts/derive-dark-theme.ts from uswds-theme/default.tokens.json; uswds-theme/project-theme-dark.tokens.json by scripts/derive-dark-theme.ts from uswds-theme/project-theme.tokens.json; uswds-theme/forest-dark.tokens.json by scripts/derive-dark-theme.ts from uswds-theme/forest.tokens.json; uswds-theme/lagoon-dark.tokens.json by scripts/derive-dark-theme.ts from uswds-theme/lagoon.tokens.json; uswds-theme/plum-dark.tokens.json by scripts/derive-dark-theme.ts from uswds-theme/plum.tokens.json; uswds-theme/berry-dark.tokens.json by scripts/derive-dark-theme.ts from uswds-theme/berry.tokens.json; uswds-theme/clay-dark.tokens.json by scripts/derive-dark-theme.ts from uswds-theme/clay.tokens.json"
     },
     "collections": [
         {
@@ -68,15 +68,37 @@
             "attribute": "data-uswds-theme",
             "modes": [
                 "default",
+                "default-dark",
                 "project-theme",
-                "project-theme-dark"
+                "project-theme-dark",
+                "forest",
+                "forest-dark",
+                "lagoon",
+                "lagoon-dark",
+                "plum",
+                "plum-dark",
+                "berry",
+                "berry-dark",
+                "clay",
+                "clay-dark"
             ],
             "defaultMode": "default",
             "theme": true,
             "files": {
                 "default": "uswds-theme/default.tokens.json",
+                "default-dark": "uswds-theme/default-dark.tokens.json",
                 "project-theme": "uswds-theme/project-theme.tokens.json",
-                "project-theme-dark": "uswds-theme/project-theme-dark.tokens.json"
+                "project-theme-dark": "uswds-theme/project-theme-dark.tokens.json",
+                "forest": "uswds-theme/forest.tokens.json",
+                "forest-dark": "uswds-theme/forest-dark.tokens.json",
+                "lagoon": "uswds-theme/lagoon.tokens.json",
+                "lagoon-dark": "uswds-theme/lagoon-dark.tokens.json",
+                "plum": "uswds-theme/plum.tokens.json",
+                "plum-dark": "uswds-theme/plum-dark.tokens.json",
+                "berry": "uswds-theme/berry.tokens.json",
+                "berry-dark": "uswds-theme/berry-dark.tokens.json",
+                "clay": "uswds-theme/clay.tokens.json",
+                "clay-dark": "uswds-theme/clay-dark.tokens.json"
             }
         },
         {

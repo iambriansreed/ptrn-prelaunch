@@ -47,8 +47,8 @@ export type TooltipProps = {
  *     import { Tooltip } from '@ptrn/react/Tooltip';
  *     import { Button } from '@ptrn/react/Button';
  *
- *     <Tooltip label="I explain what this button does" placement="top">
- *         {(triggerProps) => <Button {...triggerProps}>Click me</Button>}
+ *     <Tooltip label="Saves your work" placement="top">
+ *         {(triggerProps) => <Button {...triggerProps}>Save</Button>}
  *     </Tooltip>;
  *
  * @name Tooltip

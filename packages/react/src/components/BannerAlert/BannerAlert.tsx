@@ -23,11 +23,17 @@ export type BannerAlertProps = {
     /**
      * The header of the banner alert.
      *
+     * @example
+     *     New features are available
+     *
      * @required
      */
     header: string;
     /**
      * The body of the banner alert.
+     *
+     * @example
+     *     See what changed in the latest update.
      *
      * @type multiline
      * @required
@@ -57,17 +63,17 @@ export type BannerAlertProps = {
  *         <BannerAlert
  *             elevated={true}
  *             variant="success"
- *             header="Success"
- *             body="Your request was processed successfully."
+ *             header="Your changes were saved"
+ *             body="Everyone on the project can see them now."
  *             onClose={() => sendSnackbar('Alert closed')}
  *             callToAction={{
- *                 label: 'Click me',
- *                 onClick: () => action('Call to action clicked!'),
+ *                 label: 'View changes',
+ *                 onClick: () => action('View changes clicked'),
  *             }}
  *         />
  *     </div>;
  *
- * @exampleDescription This example shows how to use the BannerAlert component with an error variant, a header, and a body message.
+ * @exampleDescription This example shows an elevated success alert with a header, a body message, a close button and a call to action.
  *
  *
  *

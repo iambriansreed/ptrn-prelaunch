@@ -67,12 +67,12 @@ function searchBarToHtml(props: Record<string, unknown>) {
 
 const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
-<ptrn-search-bar aria-label="Example aria-label" name="example-name" style="width: 320px">
-    <ptrn-search-bar-item label="Apple Pie"></ptrn-search-bar-item>
-    <ptrn-search-bar-item label="Banana Split"></ptrn-search-bar-item>
-    <ptrn-search-bar-item label="Cherry Tart"></ptrn-search-bar-item>
-    <ptrn-search-bar-item label="Dragonfruit Sorbet"></ptrn-search-bar-item>
-    <ptrn-search-bar-item label="Elderberry Jam"></ptrn-search-bar-item>
+<ptrn-search-bar aria-label="Search desserts" name="example-name" style="width: 320px">
+    <ptrn-search-bar-item label="Apple pie"></ptrn-search-bar-item>
+    <ptrn-search-bar-item label="Banana split"></ptrn-search-bar-item>
+    <ptrn-search-bar-item label="Cherry tart"></ptrn-search-bar-item>
+    <ptrn-search-bar-item label="Dragonfruit sorbet"></ptrn-search-bar-item>
+    <ptrn-search-bar-item label="Elderberry jam"></ptrn-search-bar-item>
 </ptrn-search-bar>
 
 <script type="module">

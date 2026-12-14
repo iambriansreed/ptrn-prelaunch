@@ -10,15 +10,19 @@
     --arrow-size: var(--usa-spacing-1);
     --arrow-offset: calc(var(--arrow-size) * -2);
     --arrow-background-color: var(--theme-body-background-color);
+    --arrow-border-color: var(--theme-color-base-lighter);
 
-    // A popover in the top layer: undo the UA box (inset, border, overflow); `place()` sets top and left.
+    // A popover in the top layer: undo the UA box (inset, overflow); `place()` sets top and left.
     position: fixed;
     inset: auto;
     margin: 0;
     overflow: visible;
-    border: none;
     color: var(--theme-body-text-color);
     background: var(--theme-body-background-color);
+
+    // The border sets the box apart where the shadow cannot: on a dark page a dark shadow does not show. Menu and
+    // Dialog draw the same one, and the arrow carries it on (--arrow-border-color).
+    border: var(--usa-spacing-1px) solid var(--theme-color-base-lighter);
     box-shadow: var(--card-shadow);
     padding: var(--usa-spacing-2);
     border-radius: var(--theme-border-radius-lg);
@@ -67,25 +71,29 @@
     &[data-placement^='top'] [data-arrow] {
         bottom: var(--arrow-offset);
         border-top-color: var(--arrow-background-color);
-        filter: drop-shadow(0 1px 1px var(--usa-color-black-transparent-10));
+        filter: drop-shadow(0 1px 0 var(--arrow-border-color))
+            drop-shadow(0 1px 1px var(--usa-color-black-transparent-10));
     }
 
     &[data-placement^='right'] [data-arrow] {
         margin-left: calc(var(--arrow-offset) * 2);
         border-right-color: var(--arrow-background-color);
-        filter: drop-shadow(-1px 0 1px var(--usa-color-black-transparent-10));
+        filter: drop-shadow(-1px 0 0 var(--arrow-border-color))
+            drop-shadow(-1px 0 1px var(--usa-color-black-transparent-10));
     }
 
     &[data-placement^='bottom'] [data-arrow] {
         top: -15px;
         border-bottom-color: var(--arrow-background-color);
-        filter: drop-shadow(0 -1px 1px var(--usa-color-black-transparent-10));
+        filter: drop-shadow(0 -1px 0 var(--arrow-border-color))
+            drop-shadow(0 -1px 1px var(--usa-color-black-transparent-10));
     }
 
     &[data-placement^='left'] [data-arrow] {
         right: var(--arrow-offset);
         border-left-color: var(--arrow-background-color);
-        filter: drop-shadow(1px 0 1px var(--usa-color-black-transparent-10));
+        filter: drop-shadow(1px 0 0 var(--arrow-border-color))
+            drop-shadow(1px 0 1px var(--usa-color-black-transparent-10));
     }
 
     [data-content] {

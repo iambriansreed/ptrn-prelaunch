@@ -18,10 +18,10 @@ const input = (attributes = '', content = '') => {
 
 /** Mirrors the presets in `packages/react/src/components/Input/InputExample.tsx`, in a 320px column like the demo. */
 const PRESETS = {
-    Default: `<ptrn-input aria-label="input aria-label" placeholder="Waterfront condo with great views"></ptrn-input>`,
-    Currency: `<ptrn-input label="Balance" helper-text="Enter the current balance" name="currency" placeholder="0.00" type="number"><span slot="leading">$</span></ptrn-input>`,
-    Percent: `<ptrn-input label="Growth Rate" helper-text="Enter the expected growth rate" name="percent" placeholder="0" type="number"><span slot="trailing">%</span></ptrn-input>`,
-    Dimension: `<ptrn-input label="Land Size" helper-text="Enter the size of the land" name="dimension" placeholder="0" type="number"><span slot="trailing">Acre(s)</span></ptrn-input>`,
+    Default: `<ptrn-input aria-label="Project name" placeholder="Website redesign"></ptrn-input>`,
+    Currency: `<ptrn-input label="Balance" helper-text="Use the balance from your latest statement." name="currency" placeholder="0.00" type="number"><span slot="leading">$</span></ptrn-input>`,
+    Percent: `<ptrn-input label="Growth rate" helper-text="The expected change over one year." name="percent" placeholder="0" type="number"><span slot="trailing">%</span></ptrn-input>`,
+    Dimension: `<ptrn-input label="Land size" helper-text="Round to the nearest tenth of an acre." name="dimension" placeholder="0" type="number"><span slot="trailing">Acre(s)</span></ptrn-input>`,
     Error: `<ptrn-input label="Email address" error-message="Enter an email address" name="email" required></ptrn-input>`,
 };
 

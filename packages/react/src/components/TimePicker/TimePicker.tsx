@@ -37,11 +37,7 @@ export type TimePickerProps = FieldControlProps & Pick<InputProps, 'size'>;
  *
  *         return (
  *             <div style={{ width: 320 }}>
- *                 <Field
- *                     controlId="destination-time"
- *                     helperText="The time picker allows you to select a time."
- *                     label="Time"
- *                 >
+ *                 <Field controlId="destination-time" helperText="Times are in your local time zone." label="Time">
  *                     <TimePicker id="destination-time" name="time" onChange={onChange} value={value} />
  *                 </Field>
  *             </div>
@@ -234,7 +230,7 @@ export function TimePicker({
                     innerRef={(node) => {
                         buttonRef.current = node;
                     }}
-                    label={`${open ? 'Close' : 'Open'} Time Picker`}
+                    label={`${open ? 'Close' : 'Open'} time picker`}
                     onClick={toggleOpen}
                     onKeyDown={handleKeyDown({ Enter: toggleOpen, Space: toggleOpen }, { preventDefault: true })}
                     role="combobox"

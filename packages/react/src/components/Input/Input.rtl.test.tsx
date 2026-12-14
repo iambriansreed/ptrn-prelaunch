@@ -95,7 +95,7 @@ describeBehaviors(spec, {
         await hasNoBasicA11yIssues(<Subject />)();
         await hasNoBasicA11yIssues(
             <Field controlId="email" helperText="We never share it." label="Email address">
-                <Input id="email" name="email" onChange={() => {}} value="a@b.co" />
+                <Input id="email" name="email" onChange={() => {}} value="maya.patel@example.com" />
             </Field>,
         )();
     },

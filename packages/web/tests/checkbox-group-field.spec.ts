@@ -23,10 +23,10 @@ const described = (n: number, extra = '') =>
 
 /** Mirrors the CheckboxGroupField presets: the CheckboxGroup presets with a label. */
 const PRESETS = {
-    'With Descriptions': `<ptrn-checkbox-group label="Checkbox Group Field" name="with-descriptions">
+    'With descriptions': `<ptrn-checkbox-group label="Options" name="with-descriptions">
         ${described(1)}${described(2, 'disabled checked')}${described(3)}
     </ptrn-checkbox-group>`,
-    'Group disabled': `<ptrn-checkbox-group disabled label="Checkbox Group Field" name="group-disabled">
+    'Group disabled': `<ptrn-checkbox-group disabled label="Options" name="group-disabled">
         ${described(1)}${described(2, 'checked')}${described(3)}
     </ptrn-checkbox-group>`,
     Helper: field('helper-text="Pick what applies" required label-trailing="Optional" select-all'),

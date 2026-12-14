@@ -4,17 +4,18 @@ import reactPackage from '../../packages/react/package.json' with { type: 'json'
 import { gotoUrl } from './utils';
 
 /**
- * The site header says which version of the library the site documents, read from the package at build time, and links
- * to the changelog. On a phone the version stays, under the site name, without crowding the buttons.
+ * The footer says which version of the library the site documents, read from the package at build time, and links to
+ * the changelog. The header holds only the site name and its buttons, and on a phone they do not crowd each other.
  */
 const documented = `@ptrn/react ${reactPackage.version}`;
 
-test('the header names the documented version and links to the changelog', async ({ page }) => {
+test('the footer names the documented version and links to the changelog', async ({ page }) => {
     await gotoUrl(page, '/get-started');
 
-    await expect(page.locator('[data-version]')).toHaveText(`Documents ${documented}`);
+    await expect(page.locator('[data-navbar]')).not.toContainText(documented);
+    await expect(page.locator('[data-footer]')).toContainText(`This site documents ${documented}.`);
 
-    await page.getByRole('link', { name: documented }).click();
+    await page.locator('[data-footer]').getByRole('link', { name: 'Changelog' }).click();
 
     await expect(page).toHaveURL(/\/changelog$/);
     await expect(page.getByRole('heading', { level: 1, name: 'Changelog' })).toBeVisible();
@@ -26,18 +27,15 @@ test('the header names the documented version and links to the changelog', async
 test.describe('on a 320px screen', () => {
     test.use({ viewport: { width: 320, height: 720 }, isMobile: true, hasTouch: true });
 
-    test('the header keeps the name, the version and its buttons apart', async ({ page }) => {
+    test('the header keeps the name and its buttons apart', async ({ page }) => {
         await gotoUrl(page, '/get-started');
 
-        const version = page.getByRole('link', { name: documented });
-        await expect(version).toBeVisible();
         await expect(page.locator('[data-brand]')).toBeVisible();
 
         const boxes = await page.evaluate(() =>
             [
                 '[data-header] > [data-ptrn="button"]',
                 '[data-brand]',
-                '[data-version]',
                 '[data-navbar-right] > [data-ptrn="button"]',
             ].flatMap((selector) =>
                 [...document.querySelectorAll(selector)]

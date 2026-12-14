@@ -24,7 +24,7 @@ export const FabExample: ComponentExample<FabProps> = {
         placement: false,
         iconOnly: {
             icon: 'MenuBook',
-            label: 'Menu Book',
+            label: 'Menu book',
         },
     },
 };
@@ -32,7 +32,7 @@ export const FabExample: ComponentExample<FabProps> = {
 export const Usage = () => {
     return (
         <div style={{ width: '100%', height: 100 }}>
-            <Fab icon={<SvgBolt />} label="Example label" placement="bottom-right" variant="neutral" />
+            <Fab icon={<SvgBolt />} label="Quick action" placement="bottom-right" variant="neutral" />
         </div>
     );
 };

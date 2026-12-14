@@ -15,7 +15,7 @@ const CHIPS = [
     ['Star', 'Close'],
     ['Cloud', 'KeyboardArrowDown'],
 ]
-    .map(([leading, trailing], i) => `<ptrn-chip label="chip ${i + 1}">${lead(leading)}${trail(trailing)}</ptrn-chip>`)
+    .map(([leading, trailing], i) => `<ptrn-chip label="Chip ${i + 1}">${lead(leading)}${trail(trailing)}</ptrn-chip>`)
     .join('');
 
 const FLAT = [
@@ -27,8 +27,8 @@ const FLAT = [
 ]
     .map(([leading, count], i) =>
         i === 2
-            ? `<ptrn-chip flat label="chip 3">${lead(String(leading))}${trail('Close')}</ptrn-chip>`
-            : `<ptrn-chip badge-count="${count}" badge-size="x-small" flat label="chip ${i + 1}">${lead(String(leading))}</ptrn-chip>`,
+            ? `<ptrn-chip flat label="Chip 3">${lead(String(leading))}${trail('Close')}</ptrn-chip>`
+            : `<ptrn-chip badge-count="${count}" badge-size="x-small" flat label="Chip ${i + 1}">${lead(String(leading))}</ptrn-chip>`,
     )
     .join('');
 
@@ -36,7 +36,7 @@ const FLAT = [
 const PRESETS = {
     Default: `<div style="width: 600px"><ptrn-chip-group>${CHIPS}</ptrn-chip-group></div>`,
     Scroll: `<div style="width: 600px"><ptrn-chip-group overflow="scroll">${CHIPS}</ptrn-chip-group></div>`,
-    'Scroll: Flat chips': `<div style="width: 600px"><ptrn-chip-group overflow="scroll">${FLAT}</ptrn-chip-group></div>`,
+    'Scroll: flat chips': `<div style="width: 600px"><ptrn-chip-group overflow="scroll">${FLAT}</ptrn-chip-group></div>`,
 };
 
 const group = (page: import('@playwright/test').Page) => page.locator('ptrn-chip-group [data-ptrn="chip-group"]');

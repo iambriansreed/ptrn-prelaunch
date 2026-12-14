@@ -9,9 +9,9 @@ const subject = (attributes = '', children = '') =>
 
 /** Mirrors the presets in `packages/react/src/components/EmptyState/EmptyStateExample.tsx`. */
 const PRESETS = {
-    'With CallToAction':
-        '<ptrn-empty-state action-label="Add payment method" body="Example body" header="Example header"></ptrn-empty-state>',
-    'With Custom Content': `<ptrn-empty-state body="No results found" header="We couldn't find any matching results. Try changing your search.">
+    'With call to action':
+        '<ptrn-empty-state action-label="Add payment method" body="Add a card to pay for your orders." header="No payment methods"></ptrn-empty-state>',
+    'With custom content': `<ptrn-empty-state body="We couldn't find any matching results. Try changing your search." header="No results found">
             <div style="height: 200px; width: 200px">Illustration slot or icon slot</div>
         </ptrn-empty-state>`,
 };

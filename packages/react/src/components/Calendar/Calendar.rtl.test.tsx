@@ -108,19 +108,19 @@ describeBehaviors(spec, {
         const onChange = jest.fn();
         render(<Subject onChange={onChange} />);
 
-        await user.click(button('Next Month'));
+        await user.click(button('Next month'));
         expect(title()).toHaveTextContent('July 2024');
         expect(screen.getByRole('grid', { name: 'July 2024' })).toBeInTheDocument();
         expect(day('10 July 2024')).toHaveAttribute('tabindex', '0');
 
-        await user.click(button('Previous Month'));
-        await user.click(button('Previous Month'));
+        await user.click(button('Previous month'));
+        await user.click(button('Previous month'));
         expect(title()).toHaveTextContent('May 2024');
 
-        await user.click(button('Next Year'));
+        await user.click(button('Next year'));
         expect(title()).toHaveTextContent('May 2025');
 
-        await user.click(button('Previous Year'));
+        await user.click(button('Previous year'));
         expect(title()).toHaveTextContent('May 2024');
         expect(day('10 May 2024')).toHaveAttribute('tabindex', '0');
         expect(onChange).not.toHaveBeenCalled();
@@ -189,7 +189,7 @@ describeBehaviors(spec, {
 
         await expectActive('10 June 2024');
         await user.tab();
-        expect(button('Previous Year')).toHaveFocus();
+        expect(button('Previous year')).toHaveFocus();
         await user.tab({ shift: true });
         await expectActive('10 June 2024');
 
@@ -208,7 +208,7 @@ describeBehaviors(spec, {
         await user.tab({ shift: true });
         expect(day('10 June 2024')).toHaveFocus();
         await user.tab({ shift: true });
-        expect(button('Next Year')).toHaveFocus();
+        expect(button('Next year')).toHaveFocus();
     },
     ids: () => {
         render(<Subject id="cal" />);
@@ -234,10 +234,10 @@ describeBehaviors(spec, {
         expectSelected('10 June 2024');
 
         // In a month without the value nothing is selected, and coming back finds the value still selected.
-        await user.click(button('Next Month'));
+        await user.click(button('Next month'));
         expect(title()).toHaveTextContent('July 2024');
         expect(selected()).toEqual([]);
-        await user.click(button('Previous Month'));
+        await user.click(button('Previous month'));
         expect(title()).toHaveTextContent('June 2024');
         expect(day('15 June 2024')).toHaveAttribute('tabindex', '0');
         expectSelected('10 June 2024');
@@ -254,7 +254,7 @@ describeBehaviors(spec, {
         expect(document.body).toHaveFocus();
 
         // A value of the same day, as a new Date on every render, does not undo the user's navigation.
-        await user.click(button('Next Month'));
+        await user.click(button('Next month'));
         expect(title()).toHaveTextContent('September 2024');
         rerender(<Subject value={new Date(2024, 7, 20, 15, 30)} />);
         expect(title()).toHaveTextContent('September 2024');
@@ -263,7 +263,7 @@ describeBehaviors(spec, {
         // A value that goes away clears the selection and leaves the view.
         rerender(<Subject value={undefined} />);
         expect(title()).toHaveTextContent('September 2024');
-        await user.click(button('Previous Month'));
+        await user.click(button('Previous month'));
         expect(selected()).toEqual([]);
 
         // From no value to one, the view moves again.

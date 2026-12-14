@@ -1,5 +1,6 @@
 import { Page } from '@playwright/test';
 import data from '../src/meta/data.json' with { type: 'json' };
+import { isAccessibilityTested } from '../src/utils/accessibilityTested';
 
 const { componentsMeta, typesMeta } = data;
 
@@ -35,9 +36,6 @@ const components = [...componentsMeta.filter((component) => component.phase !== 
  * The components whose page renders a live demo: they have a usage example and at least one prop to drive the demo
  * with. Utilities such as Portal, StylesProvider or Truncated document themselves without a demo.
  */
-const componentsWithDemo = components.filter((component) => {
-    const props = typesMeta.find((type) => type.name === `${component.name}Props`);
-    return !!component.usage && !!props?.properties?.length;
-});
+const componentsWithDemo = components.filter((component) => isAccessibilityTested(component, typesMeta));
 
 export { components, componentsWithDemo, gotoUrl };

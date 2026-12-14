@@ -5,7 +5,7 @@ import { mount } from './mount';
 import { describeBehaviors } from './spec';
 
 const CONTENT = `<div style="padding: var(--usa-spacing-2)">
-    <h1 id="title">Dialog Title</h1>
+    <h1 id="title">Dialog title</h1>
     <p>This is the content of the dialog.</p>
     <button type="button" data-close>Close</button>
 </div>`;
@@ -155,7 +155,7 @@ describeBehaviors(spec, {
             page,
             `<ptrn-dialog open labelledby="title" describedby="desc" description="A description">${CONTENT}<p id="desc">Described</p></ptrn-dialog>`,
         );
-        const dialog = page.getByRole('dialog', { name: 'Dialog Title' });
+        const dialog = page.getByRole('dialog', { name: 'Dialog title' });
         await expect(dialog).toBeVisible();
         await expect(dialog).toHaveAttribute('aria-modal', 'true');
         await expect(dialog).toHaveAccessibleDescription('Described A description');
@@ -182,6 +182,17 @@ describeBehaviors(spec, {
         await page.keyboard.press('Escape');
         await expect(page.getByRole('dialog')).toHaveCount(0);
         await expect(opener).toBeFocused();
+    },
+    'skips-close-button': async ({ page }) => {
+        const dialog = (controls: string) =>
+            `<ptrn-dialog labelledby="title" open><h1 id="title">Dialog title</h1>${controls}</ptrn-dialog>`;
+        const close = '<button type="button" data-dialog-close>Close</button>';
+
+        await mount(page, dialog(`${close}<button type="button">Cancel</button>`));
+        await expect(page.getByRole('button', { name: 'Cancel' })).toBeFocused();
+
+        await mount(page, dialog(close));
+        await expect(page.locator('ptrn-dialog [data-dialog-box]')).toBeFocused();
     },
     'scroll-lock': async ({ page }) => {
         await mount(page, page_());

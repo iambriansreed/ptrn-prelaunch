@@ -7,23 +7,23 @@ export const TooltipExample: ComponentExample<TooltipProps> = {
     },
     presets: [
         {
-            label: 'Long Label Tooltip',
+            label: 'Long label tooltip',
             propState: {
                 label: 'This is a longer tooltip label to demonstrate how the tooltip handles more content.',
                 placement: 'top',
-                children: (triggerProps) => <span {...triggerProps}>Long Tooltip Label</span>,
+                children: (triggerProps) => <span {...triggerProps}>Long tooltip label</span>,
             },
         },
         {
-            label: 'No Label',
+            label: 'No label',
             propState: {
                 label: '',
                 placement: 'top',
-                children: (triggerProps) => <span {...triggerProps}>No Label</span>,
+                children: (triggerProps) => <span {...triggerProps}>No label</span>,
             },
         },
     ],
     render: ({ props, Component }) => {
-        return <Component {...props}>{props.children || (() => <span>No Hover</span>)}</Component>;
+        return <Component {...props}>{props.children || (() => <span>No hover</span>)}</Component>;
     },
 };

@@ -32,13 +32,13 @@ const subject = (attributes = '') => {
     return group([...own, attributes].join(' '), OPTIONS);
 };
 
-const LONG = 'This is a very long label for option 1 that never seems to end';
-const LONG_DESCRIPTION =
-    'This is a very long label for option 1 that never seems to end. This is a very long label for option 2 that never seems to end.';
+const long = (option: number) => `This is a very long label for option ${option} that never seems to end`;
+const longDescription = (option: number) =>
+    `This is a very long description for option ${option} that never seems to end. It wraps onto more lines under the label. It keeps going so the text has to wrap again.`;
 
 /** Mirrors the presets in `packages/react/src/components/RadioGroup/RadioGroupExample.tsx`. */
 const PRESETS = {
-    'With Descriptions': group('aria-label="Radio group" name="with-descriptions" value="option2"', [
+    'With descriptions': group('aria-label="Radio group" name="with-descriptions" value="option2"', [
         { label: 'Option 1', value: 'option1', description: 'Description for option 1' },
         { label: 'Option 2', value: 'option2', description: 'Description for option 2 (disabled)', disabled: true },
         { label: 'Option 3', value: 'option3', description: 'Description for option 3' },
@@ -49,14 +49,18 @@ const PRESETS = {
         { label: 'Option 3', value: 'option3', description: 'Description for option 3' },
     ]),
     'Long labels': group('aria-label="Radio group" name="long-labels" value="option2"', [
-        { label: LONG, value: 'option1' },
-        { label: `${LONG}.`, value: 'option2' },
+        { label: long(1), value: 'option1' },
+        { label: long(2), value: 'option2' },
         { label: 'This is a very long label for option 3', value: 'option3' },
     ]),
-    'Long labels + long descriptions': group('aria-label="Radio group" name="long-both" value="option2"', [
-        { label: LONG, value: 'option1', description: LONG_DESCRIPTION },
-        { label: LONG, value: 'option2', description: LONG_DESCRIPTION },
-        { label: 'This is a very long label for option 3', value: 'option3', description: LONG_DESCRIPTION },
+    'Long labels and descriptions': group('aria-label="Radio group" name="long-both" value="option2"', [
+        {
+            label: long(1),
+            value: 'option1',
+            description: 'This is a very long description for option 1 that never seems to end.',
+        },
+        { label: long(2), value: 'option2', description: longDescription(2) },
+        { label: 'This is a very long label for option 3', value: 'option3', description: longDescription(3) },
     ]),
 };
 

@@ -29,7 +29,7 @@ export type BottomNavigationProps = Pick<TabListProps, 'label' | 'onChange' | 'o
  *             <BottomNavigation
  *                 variant="elevated"
  *                 mode="inline"
- *                 label="Bottom Navigation Example"
+ *                 label="Main navigation"
  *                 value={value}
  *                 onChange={(next) => setValue(next)}
  *                 options={[

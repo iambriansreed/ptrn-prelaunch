@@ -1,34 +1,41 @@
 import { BannerAlertProps } from '.';
+import { AlertVariant } from '-/types/common';
 import { ComponentExampleFn } from '-/utils/demo';
+
+/** The header shown when the demo's header is empty; `docs/src/wc/banner-alert.tsx` falls back to the same text. */
+const FALLBACK_HEADER = 'New features are available';
+
+/** What each alert in the variants section says, so the message fits its color. */
+const VARIANT_CONTENT: Record<AlertVariant, Pick<BannerAlertProps, 'body' | 'header'>> = {
+    informational: { header: 'New features are available', body: 'See what changed in the latest update.' },
+    success: { header: 'Your changes were saved', body: 'Everyone on the project can see them now.' },
+    warning: { header: 'Your session ends soon', body: 'Save your work so you do not lose any changes.' },
+    error: { header: 'We could not save your changes', body: 'Check your connection and try again.' },
+};
 
 export const BannerAlertExample: ComponentExampleFn<BannerAlertProps> = ({ action }) => ({
     render: ({ props, variant, Component }) => {
-        let nextHeader = props.header || 'This is a banner alert';
-        if (variant && variant.name === 'variant') {
-            if (variant.value === 'informational') nextHeader = 'This is informational banner';
-            if (variant.value === 'success') nextHeader = 'This is success banner';
-            if (variant.value === 'warning') nextHeader = 'This is warning banner';
-            if (variant.value === 'error') nextHeader = 'This is error banner';
-        }
-        return <Component {...props} header={nextHeader} />;
+        const content =
+            variant && variant.name === 'variant' ? VARIANT_CONTENT[variant.value as AlertVariant] : undefined;
+        return <Component {...props} header={props.header || FALLBACK_HEADER} {...content} />;
     },
     presets: [
         {
-            label: 'With CallToAction',
+            label: 'With call to action',
             propState: {
-                header: 'With CallToAction Header',
-                body: 'With CallToAction body',
+                header: 'Your trial ends in 3 days',
+                body: 'Choose a plan to keep your projects and settings.',
                 callToAction: {
-                    label: 'Click me',
-                    onClick: () => action('Call to action clicked!'),
+                    label: 'Choose a plan',
+                    onClick: () => action('Call to action clicked'),
                 },
             },
         },
         {
-            label: 'Without OnClose',
+            label: 'Without close button',
             propState: {
-                header: 'Without OnClose Header',
-                body: 'Without OnClose body',
+                header: 'Scheduled maintenance',
+                body: 'Some features will be unavailable on Jan 24, 2026, from 1:00 to 3:00 in the morning.',
                 onClose: undefined,
             },
         },

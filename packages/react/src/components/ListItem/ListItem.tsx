@@ -110,24 +110,25 @@ export type ListItemProps<As extends ElementType = ElementType> = CommonProps<'a
  * Trailing elements should be one of the following: [Icon](/icons), Checkbox, Button, Radio, Switch, Tag, Txt.
  *
  * @example
- *     import { SvgFolder } from '@ptrn/icons/Folder';
  *     import { SvgChevronRight } from '@ptrn/icons/ChevronRight';
+ *     import { SvgDescription } from '@ptrn/icons/Description';
+ *     import { SvgFolder } from '@ptrn/icons/Folder';
  *     import { ListItem } from '@ptrn/react/ListItem';
  *
  *     <div style={{ width: 300 }}>
  *         <ListItem
- *             leading={<SvgDelete />}
- *             label="File 13"
- *             subText="Last modified: Jan 21, 2024"
+ *             leading={<SvgFolder />}
+ *             label="Project files"
+ *             subText="Last modified: Jan 21, 2026"
  *             trailing={<SvgChevronRight />}
- *             onClick={() => sendSnackbar('Clicked Open Folder button')}
+ *             onClick={() => sendSnackbar('Opening Project files')}
  *         />
  *         <ListItem
- *             leading={<SvgFolder />}
- *             label="Death Star Plans"
- *             subText="Last modified: May 25, 1977"
+ *             leading={<SvgDescription />}
+ *             label="project-report.pdf"
+ *             subText="Last modified: Jan 14, 2026"
  *             trailing={<SvgChevronRight />}
- *             onClick={() => sendSnackbar('Downloading blueprints...')}
+ *             onClick={() => sendSnackbar('Downloading project-report.pdf...')}
  *         />
  *     </div>;
  *

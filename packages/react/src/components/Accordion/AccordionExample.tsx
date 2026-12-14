@@ -21,7 +21,7 @@ export const presets: Preset<AccordionProps>[] = [
                     id: '2',
                     title: 'Section 2',
                     children: <AccordionContent />,
-                    leading: <Avatar name="Avatar" size="small" />,
+                    leading: <Avatar name="Maya Patel" size="small" />,
                     trailing: <span>Trailing</span>,
                 },
                 {
@@ -76,7 +76,7 @@ export const AccordionExample: ComponentExampleFn<AccordionProps> = () => ({
                 id: '2',
                 title: 'Section 2',
                 children: <AccordionContent />,
-                leading: <Avatar name="Avatar" size="small" />,
+                leading: <Avatar name="Maya Patel" size="small" />,
                 trailing: <span>Trailing</span>,
             },
             {

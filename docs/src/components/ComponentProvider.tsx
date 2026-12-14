@@ -1,5 +1,4 @@
 import { DemoPreset } from '@ptrn/react/utils/demo';
-import { AxeResults } from 'axe-core';
 import { createContext, PropsWithChildren, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { BUILD, VERSION } from 'src/meta';
 import { DemoComponent } from 'src/types';
@@ -12,8 +11,6 @@ type ComponentContext<Props = Record<string, any>> = {
     setPropState: (propState: Partial<Props>) => void;
     resetAllState: () => void;
     changed: boolean;
-    axeResults: Record<string, AxeResults>;
-    setAxeResults: (param: { [html: string]: AxeResults | undefined }) => void;
     setPreset: (presetValue?: string | null | undefined) => void;
     preset?: DemoPreset;
     component: DemoComponent;
@@ -24,8 +21,6 @@ const componentContext = createContext<ComponentContext>({
     setPropState: () => {},
     resetAllState: () => {},
     changed: false,
-    axeResults: {},
-    setAxeResults: () => {},
     setPreset: () => {},
     component: undefined as unknown as DemoComponent,
 });
@@ -95,8 +90,6 @@ export function ComponentProvider({ children, component }: PropsWithChildren<{ c
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
-    const [axeResults, setAxeResults, resetAxeResults] = useStoreState<Record<string, any>>(`${key}-axe-results`, {});
-
     const [changed, setChanged] = useState(!deepEqualObjects(propState, defaultState));
 
     useEffect(() => {
@@ -109,8 +102,7 @@ export function ComponentProvider({ children, component }: PropsWithChildren<{ c
         setChanged(false);
         resetPropState();
         resetPreset();
-        resetAxeResults();
-    }, [resetPropState, resetPreset, resetAxeResults]);
+    }, [resetPropState, resetPreset]);
 
     const setPropState = useCallback(
         (update: StateUpdate | null, presetUpdate?: boolean) => {
@@ -164,8 +156,6 @@ export function ComponentProvider({ children, component }: PropsWithChildren<{ c
                 setPropState,
                 resetAllState,
                 changed,
-                axeResults,
-                setAxeResults,
                 setPreset: (nextPresetValue) => {
                     const nextPreset = presets?.find((p) => p.value === nextPresetValue);
                     setPreset(nextPreset?.value);

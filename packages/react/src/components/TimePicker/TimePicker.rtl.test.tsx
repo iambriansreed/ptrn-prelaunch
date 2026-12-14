@@ -94,7 +94,7 @@ describeBehaviors(spec, {
             'minutes',
             'meridiem',
         ]);
-        expect(toggle()).toHaveAccessibleName('Open Time Picker');
+        expect(toggle()).toHaveAccessibleName('Open time picker');
 
         rerender(
             <Field controlId="arrival" label="Arrival time">
@@ -209,7 +209,7 @@ describeBehaviors(spec, {
         const dialog = await openPopup(user);
         expect(isOpen()).toBe(true);
         expect(toggle()).toHaveAttribute('aria-controls', dialog.id);
-        expect(toggle()).toHaveAccessibleName('Close Time Picker');
+        expect(toggle()).toHaveAccessibleName('Close time picker');
         expect(dialog).toHaveAttribute('aria-modal', 'true');
         expect(group()).toHaveAttribute('data-open');
         await waitFor(() => expect(listbox('Select hours')).toHaveFocus());

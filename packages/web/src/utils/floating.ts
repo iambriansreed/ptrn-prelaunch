@@ -105,12 +105,15 @@ export function place(reference: Element, floating: HTMLElement, options: PlaceO
         const side = best.placement.split('-')[0] as Side;
         const clamp = (value: number, max: number) => Math.min(Math.max(value, arrowPadding), max - arrowPadding);
         const { width, height } = arrow.getBoundingClientRect();
+        // The arrow is positioned from the floating element's padding box, which a border (Popover's) moves in from
+        // the edges that best.x and best.y measure from. Floating UI measures the same way in React.
+        const { clientLeft, clientTop, clientWidth, clientHeight } = floating;
         if (side === 'top' || side === 'bottom') {
             arrow.style.top = '';
-            arrow.style.left = `${clamp(ref.left + ref.width / 2 - best.x - width / 2, size.width - width)}px`;
+            arrow.style.left = `${clamp(ref.left + ref.width / 2 - best.x - clientLeft - width / 2, clientWidth - width)}px`;
         } else {
             arrow.style.left = '';
-            arrow.style.top = `${clamp(ref.top + ref.height / 2 - best.y - height / 2, size.height - height)}px`;
+            arrow.style.top = `${clamp(ref.top + ref.height / 2 - best.y - clientTop - height / 2, clientHeight - height)}px`;
         }
     }
 

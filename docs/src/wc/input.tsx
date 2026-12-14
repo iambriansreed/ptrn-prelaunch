@@ -63,7 +63,7 @@ function inputToHtml(props: Record<string, unknown>) {
 const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
 <form style="width: 320px">
-    <ptrn-input label="Example Input" helper-text="This is an example input field." name="example-name"></ptrn-input>
+    <ptrn-input label="Project name" helper-text="Use a short name your team will recognize." name="example-name"></ptrn-input>
 </form>
 
 <script type="module">

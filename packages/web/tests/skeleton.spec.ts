@@ -7,7 +7,7 @@ import { describeBehaviors } from './spec';
 
 /** Mirrors the presets in `packages/react/src/components/Skeleton/SkeletonExample.tsx`, plus each variant. */
 const PRESETS = {
-    'Loading Transition': '<ptrn-skeleton width="100px" height="100px"></ptrn-skeleton>',
+    'Loading transition': '<ptrn-skeleton width="100px" height="100px"></ptrn-skeleton>',
     ...Object.fromEntries(
         ['rectangular', 'circular', 'photo', 'profile', 'thumbnail'].map((variant) => [
             variant,
@@ -24,7 +24,7 @@ const size = async (page: Page) => {
 
 test.describe('ptrn-skeleton', () => {
     test('shows the content once it arrives, in place of the placeholder', async ({ page }) => {
-        await mount(page, PRESETS['Loading Transition']);
+        await mount(page, PRESETS['Loading transition']);
         await expect(page.getByRole('status', { name: 'Loading' })).toBeVisible();
         await page.locator('ptrn-skeleton').evaluate((host) => (host.innerHTML = '<p>Loaded</p>'));
         await expect(page.getByText('Loaded')).toBeVisible();
@@ -53,7 +53,7 @@ test.describe('ptrn-skeleton', () => {
     test('pulses unless the visitor asks for reduced motion', async ({ page }) => {
         // The suite runs with reduced motion (playwright.config.ts); this test needs the default first.
         await page.emulateMedia({ reducedMotion: 'no-preference' });
-        await mount(page, PRESETS['Loading Transition']);
+        await mount(page, PRESETS['Loading transition']);
         await expect(placeholder(page)).toHaveCSS('animation-name', 'skeleton-pulse');
         await page.emulateMedia({ reducedMotion: 'reduce' });
         await expect(placeholder(page)).toHaveCSS('animation-name', 'none');

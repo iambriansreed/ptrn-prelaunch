@@ -5,17 +5,28 @@ import { SvgSearch } from '@ptrn/icons/Search';
 import { Button } from '@ptrn/react/Button';
 import { Dialog } from '@ptrn/react/Dialog';
 import { Link } from '@ptrn/react/Link/Link';
+import { Select } from '@ptrn/react/Select';
 import { useUIContext } from '@ptrn/react/hooks/useUIContext';
-import { isDarkTheme } from '@ptrn/react/utils/uiContext';
+import { LIGHT_THEMES, LightTheme, isDarkTheme, lightThemeOf, withDarkMode } from '@ptrn/react/utils/uiContext';
 import { useEffect, useMemo, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import { NavSide } from 'components/NavSide';
 import { SearchModal } from 'components/SearchModal';
 import { MODE, UI_HASH, BUILD } from 'src/meta';
 import { useGlobalState } from 'src/utils/globalState';
-import { DOCUMENTED_PACKAGE } from 'src/utils/packages';
 import useHotkeys from 'src/utils/useHotkeys';
 import { useRouteMeta } from 'src/utils/useRouteMeta';
+
+/** The theme menu's names for the light themes. The dark mode button picks each one's dark version. */
+const THEME_LABELS: Record<LightTheme, string> = {
+    default: 'Default',
+    'project-theme': 'Project',
+    forest: 'Forest',
+    lagoon: 'Lagoon',
+    plum: 'Plum',
+    berry: 'Berry',
+    clay: 'Clay',
+};
 
 export function Nav() {
     const [searchModalOpen, setSearchModalOpen] = useState<boolean>(false);
@@ -27,7 +38,6 @@ export function Nav() {
     useHotkeys('meta+k', () => setSearchModalOpen(true));
 
     const location = useLocation();
-    const navigate = useNavigate();
 
     useEffect(() => {
         window.scrollTo({
@@ -48,7 +58,7 @@ export function Nav() {
 
     const routeMeta = useRouteMeta();
 
-    // Which build this is, next to the version: a local checkout, the dev server or a test build. Production shows none.
+    // Which build this is, next to the site name: a local checkout, the dev server or a test build. Production shows none.
     const stage = BUILD === 'local' ? 'LOCAL' : { development: 'DEV', test: 'TEST', production: '' }[MODE];
     const build = stage && `${stage}${UI_HASH ? ` (${UI_HASH})` : ''}`;
 
@@ -74,27 +84,26 @@ export function Nav() {
                         <h1 data-brand>
                             <Link data-name href="/" label="ptrn" variant="subtle" />
                         </h1>
-                        <span data-version>
-                            <span data-version-prefix>Documents </span>
-                            <Link
-                                href="/changelog"
-                                label={`${DOCUMENTED_PACKAGE.name} ${DOCUMENTED_PACKAGE.version}`}
-                                onClick={(event) => {
-                                    event.preventDefault();
-                                    navigate('/changelog');
-                                }}
-                                variant="subtle"
-                            />
-                        </span>
                     </div>
                     {build && <span data-build>{build}</span>}
                 </div>
                 <div data-navbar-right="">
+                    <Select
+                        aria-label="Theme"
+                        data-theme-menu
+                        name="theme"
+                        onChange={(next) => {
+                            if (next) setTheme(withDarkMode(next as LightTheme, isDarkTheme(theme)));
+                        }}
+                        options={LIGHT_THEMES.map((name) => ({ label: THEME_LABELS[name], value: name }))}
+                        size="medium"
+                        value={lightThemeOf(theme)}
+                    />
                     <Button
                         icon={isDarkTheme(theme) ? <SvgDarkModeFill /> : <SvgDarkMode />}
                         iconOnly
                         label={`Switch to ${isDarkTheme(theme) ? 'light' : 'dark'} mode`}
-                        onClick={() => setTheme(isDarkTheme(theme) ? 'default' : 'project-theme-dark')}
+                        onClick={() => setTheme(withDarkMode(theme, !isDarkTheme(theme)))}
                         variant="secondary"
                     />
                     <Button

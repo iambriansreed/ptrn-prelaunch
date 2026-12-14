@@ -465,7 +465,7 @@ export class PtrnTimePicker extends LitElement {
     }
 
     private _toggleButton() {
-        const label = `${this._open ? 'Close' : 'Open'} Time Picker`;
+        const label = `${this._open ? 'Close' : 'Open'} time picker`;
         return html`<span
             aria-controls=${this._open ? this._menuId : nothing}
             aria-disabled=${this._locked ? 'true' : nothing}
@@ -553,7 +553,7 @@ export class PtrnTimePicker extends LitElement {
                 ${this._segment('minutes', parts.minutes)} ${this._segment('meridiem', parts.meridiem)}
                 ${this._toggleButton()}
             </div>
-            <span aria-hidden="true">${tooltipTemplate(`${this._open ? 'Close' : 'Open'} Time Picker`)}</span>
+            <span aria-hidden="true">${tooltipTemplate(`${this._open ? 'Close' : 'Open'} time picker`)}</span>
             ${this._open ? this._popupTemplate(parts) : nothing}
         `;
     }

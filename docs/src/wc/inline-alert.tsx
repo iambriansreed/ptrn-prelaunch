@@ -20,10 +20,10 @@ function inlineAlertToHtml({ label, owner, variant }: Partial<InlineAlertProps>)
 
 const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
-<ptrn-inline-alert variant="informational">Example informational inline alert</ptrn-inline-alert>
-<ptrn-inline-alert variant="error">Example error inline alert</ptrn-inline-alert>
-<ptrn-inline-alert variant="success">Example success inline alert</ptrn-inline-alert>
-<ptrn-inline-alert variant="warning">Example warning inline alert</ptrn-inline-alert>`;
+<ptrn-inline-alert variant="informational">Changes may take a few minutes to appear.</ptrn-inline-alert>
+<ptrn-inline-alert variant="error">Enter a valid email address.</ptrn-inline-alert>
+<ptrn-inline-alert variant="success">Your changes were saved.</ptrn-inline-alert>
+<ptrn-inline-alert variant="warning">Your session ends in 5 minutes.</ptrn-inline-alert>`;
 
 export const inlineAlertWc: WebComponentDemo = {
     tag: 'ptrn-inline-alert',

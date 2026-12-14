@@ -62,7 +62,7 @@ export const routes: RouteLink[] = [
                         <Markdown md={Intro} />
                     </Page>
                 ),
-                title: 'Get Started',
+                title: 'Get started',
                 navTitle: 'Overview',
                 markdown: Intro,
             },
@@ -73,7 +73,7 @@ export const routes: RouteLink[] = [
                         <Markdown md={FigmaPlugin} />
                     </Page>
                 ),
-                title: 'Figma Plugin',
+                title: 'Figma plugin',
                 markdown: FigmaPlugin,
             },
             {
@@ -83,7 +83,7 @@ export const routes: RouteLink[] = [
                         <Markdown md={AiReadiness} />
                     </Page>
                 ),
-                title: 'Coding Assistants',
+                title: 'Coding assistants',
                 markdown: AiReadiness,
             },
         ],
@@ -99,7 +99,7 @@ export const routes: RouteLink[] = [
                         <TokenCatalog />
                     </Page>
                 ),
-                title: 'Design Tokens',
+                title: 'Design tokens',
                 markdown: Tokens,
             },
             { path: '/colors', Component: Colors, title: 'Colors', hideSideNav: true },
@@ -165,7 +165,7 @@ export const routes: RouteLink[] = [
     },
     {
         path: '*',
-        title: 'Not Found',
+        title: 'Not found',
         hide: true,
         Component: Page404,
         noIndex: true,

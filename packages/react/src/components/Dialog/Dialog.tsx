@@ -1,6 +1,7 @@
 import './dialog.scss';
 import { FocusTrap } from 'focus-trap-react';
 import { ReactNode, useCallback, useEffect, useRef } from 'react';
+import { tabbable } from 'tabbable';
 import { Portal, PortalProps } from '-/components/Portal';
 import { Scrim } from '-/components/Scrim';
 import { useId } from '-/hooks/useId';
@@ -54,6 +55,16 @@ export type DialogProps = CommonProps<'id' | 'owner'> &
     };
 
 /**
+ * Where focus goes when the dialog opens: the first control in it that is not a close button (one marked
+ * `data-dialog-close`), or the box itself when there is no other. A close button focused on open is read out before
+ * anything the dialog says, and shows its tooltip without anyone asking; it stays one Tab away. The box is named by the
+ * heading, so a screen reader announces the dialog. `tabbable` is what focus-trap finds controls with.
+ */
+function initialFocus(box: HTMLElement) {
+    return tabbable(box).find((element) => !element.closest('[data-dialog-close]')) ?? box;
+}
+
+/**
  * Dialogs display important information that users need to acknowledge. They appear over the interface and may block
  * further interactions until an action is selected.
  *
@@ -61,6 +72,9 @@ export type DialogProps = CommonProps<'id' | 'owner'> &
  * and behavior.
  *
  * The dialog needs an accessible name: pass `aria-labelledby` with the id of its heading, or `aria-label`.
+ *
+ * When it opens, focus goes to the first control inside, passing over a close button marked `data-dialog-close`, or to
+ * the dialog itself when there is no other control. Mark your close button so it is not the first thing read out.
  *
  * Also known as: Tray, Drawer, Flyout, Sheet
  *
@@ -72,12 +86,13 @@ export type DialogProps = CommonProps<'id' | 'owner'> &
  *
  *         return (
  *             <>
- *                 <Button label="Open Dialog" onClick={() => setOpen(true)} />
+ *                 <Button label="Open dialog" onClick={() => setOpen(true)} />
  *                 <Dialog aria-labelledby="dialog-title" onClose={() => setOpen(false)} open={open}>
  *                     <div style={{ padding: 'var(--usa-spacing-2)' }}>
  *                         <Flex align="center" justify="space-between">
- *                             <h1 id="dialog-title">Dialog Title</h1>
+ *                             <h1 id="dialog-title">Dialog title</h1>
  *                             <Button
+ *                                 data-dialog-close
  *                                 icon={<SvgClose />}
  *                                 iconOnly
  *                                 label="Close dialog"
@@ -146,6 +161,7 @@ export function Dialog({
                         focusTrapOptions={{
                             clickOutsideDeactivates: true,
                             fallbackFocus: () => boxRef.current!,
+                            initialFocus: () => initialFocus(boxRef.current!),
                         }}
                     >
                         {/* aria-description is an ARIA 1.3 global property that the lint's ARIA data does not know yet. */}

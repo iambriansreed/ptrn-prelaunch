@@ -18,28 +18,32 @@ const stepper = (steps: Step[], attributes = '') =>
 
 const STEPS: Step[] = [{ name: 'Account' }, { name: 'Address', subtext: 'Where we ship' }, { name: 'Review' }];
 
-const names = (count: number, last: Step = { name: 'Review' }) => [
-    ...Array.from({ length: count }, (_, index) => ({ name: `Name of step ${index + 1}` })),
-    last,
+/** The widget presets' steps before the last one. */
+const WIDGET_STEPS: Step[] = [
+    { name: 'Account' },
+    { name: 'Contact details' },
+    { name: 'Address' },
+    { name: 'Delivery' },
+    { name: 'Payment' },
+    { name: 'Billing address' },
 ];
+
+const names = (count: number, last: Step = { name: 'Review' }) => [...WIDGET_STEPS.slice(0, count), last];
 
 /** Mirrors the presets in `packages/react/src/components/ProgressionStepper/ProgressionStepperExample.tsx`. */
 const PRESETS = {
-    Horizontal: stepper(
-        [
-            { name: 'Name of step 1' },
-            { name: 'Name of step 2', subtext: 'Subtext of step 2' },
-            { name: 'Name of step 3' },
-        ],
-        'variant="horizontal" completed-step="2"',
-    ),
+    Horizontal: stepper(STEPS, 'variant="horizontal" completed-step="2"'),
     Vertical: stepper(
-        [1, 2, 3].map((n) => ({ name: `Name of step ${n}`, subtext: `Subtext of step ${n}` })),
+        [
+            { name: 'Account', subtext: 'Your name and email' },
+            { name: 'Address', subtext: 'Where we ship' },
+            { name: 'Review', subtext: 'Check your order' },
+        ],
         'variant="vertical" completed-step="2"',
     ),
     Widget: stepper(names(6), 'variant="widget" completed-step="3"'),
-    'Widget (w/ subtext)': stepper(
-        names(6, { name: 'Review', subtext: 'Whoop, there it is...' }),
+    'Widget (with subtext)': stepper(
+        names(6, { name: 'Review', subtext: 'Check your order before you place it' }),
         'variant="widget" completed-step="6"',
     ),
 };
@@ -59,8 +63,8 @@ const setAttribute = (page: Page, name: string, value: string) =>
 test.describe('ptrn-progression-stepper', () => {
     test('renders the steps of every preset', async ({ page }) => {
         await mount(page, PRESETS.Horizontal);
-        await expect(page.getByText('Name of step 1')).toBeVisible();
-        await expect(page.getByText('Subtext of step 2')).toBeVisible();
+        await expect(page.getByText('Account')).toBeVisible();
+        await expect(page.getByText('Where we ship')).toBeVisible();
     });
 
     test('redraws when a step is added, removed or renamed', async ({ page }) => {

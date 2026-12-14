@@ -37,7 +37,7 @@ const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web
 <form style="width: 320px">
     <ptrn-password
         label="Password"
-        helper-text="The password field allows you to enter a secure password."
+        helper-text="Use at least 12 characters."
         name="password"
     ></ptrn-password>
 </form>`;

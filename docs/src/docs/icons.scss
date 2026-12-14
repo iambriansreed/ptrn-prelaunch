@@ -67,6 +67,11 @@
                 opacity: 0;
             }
 
+            // The label says what the tile shows: the outline icon, and on hover the filled one.
+            [data-no-fill] [data-hovered] {
+                display: none;
+            }
+
             &:hover {
                 background-color: var(--usa-color-black-transparent-10);
                 outline: solid 1px var(--theme-color-primary-lighter);
@@ -81,8 +86,14 @@
                     }
                 }
 
-                [data-no-fill] span {
-                    display: none;
+                [data-no-fill] {
+                    [data-unhovered] {
+                        display: none;
+                    }
+
+                    [data-hovered] {
+                        display: inline;
+                    }
                 }
             }
         }

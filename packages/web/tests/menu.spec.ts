@@ -13,7 +13,7 @@ const ICON = '<svg slot="leading" viewBox="0 0 16 16" aria-hidden="true"><circle
 /** Mirrors the demo in `packages/react/src/components/Menu/MenuExample.tsx`, with plain HTML for the avatar and switch. */
 const PRESETS = {
     Default: `<ptrn-menu style="padding: var(--usa-spacing-1)">
-        <ptrn-list-item label="Michael Scott" sub-text="michael.scott@email.com"></ptrn-list-item>
+        <ptrn-list-item label="Maya Patel" sub-text="maya.patel@example.com"></ptrn-list-item>
         <ptrn-divider inset="2"></ptrn-divider>
         <ptrn-list-item href="#/my-profile" label="My profile">${ICON}</ptrn-list-item>
         <ptrn-list-item href="#/settings" label="Settings">${ICON}</ptrn-list-item>

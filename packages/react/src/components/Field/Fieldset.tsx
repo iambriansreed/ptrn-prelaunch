@@ -20,13 +20,13 @@ import { InlineAlert } from '-/components/InlineAlert';
  *
  *         return (
  *             <Fieldset
- *                 label="Example label"
- *                 helperText="This is an example description."
+ *                 label="Project details"
+ *                 helperText="You can change these later in settings."
  *                 errorMessage={error}
  *                 required
  *             >
  *                 <Input
- *                     aria-label="example aria-label"
+ *                     aria-label="Project name"
  *                     name="example-text"
  *                     onChange={(next) => {
  *                         setState(next);

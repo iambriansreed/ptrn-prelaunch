@@ -7,14 +7,23 @@ falsey
 
 
 # PROPER NAMES
-Yoshi
-Wario
-Waluigi
-Inigo
-Fezzik
-Sisko
+# The demo cast (docs/README.md, "Demo avatars")
+Aiko
+Amara
+Fatima
+Haddad
+Harpreet
+Imani
+Kwame
+Mensah
+Moreau
+Okafor
+Priya
+Rahman
+Rossi
+Sharma
+Tanaka
 Moines
-Costanza
 
 # ARIA
 aria-autocomplete

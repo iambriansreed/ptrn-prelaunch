@@ -52,7 +52,11 @@ export type DatePickerProps = Omit<FieldControlProps, 'aria-label' | 'onChange' 
  *
  *         return (
  *             <div style={{ width: 320 }}>
- *                 <Field controlId="date1" helperText="The date picker allows you to select a date." label="Date">
+ *                 <Field
+ *                     controlId="date1"
+ *                     helperText="Type the date as mm/dd/yyyy, or pick it from the calendar."
+ *                     label="Date"
+ *                 >
  *                     <DatePicker id="date1" name="date1" onChange={setFieldDate} required value={fieldDate} />
  *                 </Field>
  *             </div>
@@ -136,7 +140,7 @@ export function DatePicker({
             />
             {calendarVisible && (
                 <div
-                    aria-label="Choose Date"
+                    aria-label="Choose date"
                     aria-modal="true"
                     data-ptrn="calendar-popup"
                     ref={(node) => elements.setFloating(node)}

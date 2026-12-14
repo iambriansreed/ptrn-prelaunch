@@ -32,7 +32,7 @@ import { TextareaField } from '@ptrn/react/TextareaField/TextareaField';
 import { TimePickerField } from '@ptrn/react/TimePickerField/TimePickerField';
 import { Tooltip } from '@ptrn/react/Tooltip/Tooltip';
 import { Txt } from '@ptrn/react/Txt/Txt';
-import { isDarkTheme } from '@ptrn/react/utils/uiContext';
+import { isDarkTheme, withDarkMode } from '@ptrn/react/utils/uiContext';
 import { useEffect, useRef, useState } from 'react';
 import { Page } from 'src/components/Page';
 import { action } from 'src/utils/actions';
@@ -56,13 +56,18 @@ export function Welcome() {
         };
     };
 
+    // The scheduling demo starts on today's date, in the month/day/year form the date pickers use.
+    const now = new Date();
+    const [month, day] = [now.getMonth() + 1, now.getDate()].map((part) => String(part).padStart(2, '0'));
+    const today = `${month}/${day}/${now.getFullYear()}`;
+
     const { theme, setTheme } = useGlobalState();
 
     const audioRef = useRef<HTMLAudioElement>(null);
 
     useEffect(() => {
         if (audioRef.current && state.volume) {
-            const volume = Number(state.volume) / 11;
+            const volume = Number(state.volume) / 10;
             audioRef.current.volume = volume;
             if (volume > 0.1) audioRef.current.play();
             else audioRef.current.pause();
@@ -84,7 +89,7 @@ export function Welcome() {
                     textAlign: 'center',
                 }}
             >
-                <h2>ptrn: The Foundation for your next Project</h2>
+                <h2 data-hero-title>The Foundation for your next Project</h2>
                 <p>
                     A set of custom-designed components that you can extend and build on. ptrn makes the Pattern Design
                     System easier to follow. Open source. Open code.
@@ -98,8 +103,8 @@ export function Welcome() {
                         justifyContent: 'center',
                     }}
                 >
-                    <Button as="a" href="/get-started" label="Get Started" size="small" variant="secondary" />
-                    <Button as="a" href="/components" label="View Components" size="small" variant="secondary" />
+                    <Button as="a" href="/get-started" label="Get started" size="small" variant="primary" />
+                    <Button as="a" href="/components" label="View components" size="small" variant="secondary" />
                 </div>
             </section>
             <section
@@ -131,24 +136,24 @@ export function Welcome() {
                             }}
                             style={{ display: 'contents' }}
                         >
-                            <Txt variant="labels-base">Payment Method</Txt>
-                            <Txt variant="body-small">All transactions are secure and encrypted</Txt>
+                            <Txt variant="labels-base">Payment method</Txt>
+                            <Txt variant="body-small">All payments are secure and encrypted.</Txt>
                             <InputField
-                                label="Name on Card"
+                                label="Name on card"
                                 size="small"
                                 {...stateProps<string>('payment-name')}
-                                placeholder="John Doe"
+                                placeholder="Maya Patel"
                             />
                             <Grid columns={[3, 1]} gap="16" style={{ alignItems: 'end' }}>
                                 <InputField
-                                    label="Card Number"
+                                    label="Card number"
                                     size="small"
                                     {...stateProps<string>('payment-card-number')}
                                     placeholder="1234 5678 9012 3456"
                                     type="number"
                                 />
                                 <InputField
-                                    label="Security Code"
+                                    label="Security code"
                                     size="small"
                                     {...stateProps<string>('payment-cvv')}
                                     placeholder="123"
@@ -157,7 +162,7 @@ export function Welcome() {
                             </Grid>
                             <Grid columns={[4, 6]} gap="16" style={{ alignItems: 'end' }}>
                                 <SelectField
-                                    label="Expiration Month"
+                                    label="Expiration month"
                                     size="small"
                                     {...stateProps<string>('payment-expiration')}
                                     options={Array.from({ length: 12 }, (_, i) => ({
@@ -168,7 +173,7 @@ export function Welcome() {
                                     scrollLimit={5}
                                 />
                                 <SelectField
-                                    label="Expiration Year"
+                                    label="Expiration year"
                                     size="small"
                                     {...stateProps<string>('payment-expiration-year')}
                                     options={Array.from({ length: 10 }, (_, i) => {
@@ -180,11 +185,11 @@ export function Welcome() {
                                 />
                             </Grid>
                             <Divider />
-                            <Txt variant="labels-base">Billing Address</Txt>
-                            <Txt variant="body-small">The billing address associated with your payment method</Txt>
+                            <Txt variant="labels-base">Billing address</Txt>
+                            <Txt variant="body-small">The address your card statements go to.</Txt>
                             <div>
                                 <CheckboxOption
-                                    label="Same as Shipping Address"
+                                    label="Same as shipping address"
                                     {...stateProps<boolean>('same-as-shipping')}
                                     checked={state['same-as-shipping'] as boolean}
                                     style={{ '--list-item-height': 'auto' }}
@@ -198,7 +203,7 @@ export function Welcome() {
                                 minRows={2}
                                 size="small"
                                 {...stateProps<string>('comments')}
-                                placeholder="Add any additional comments here..."
+                                placeholder="Leave the package at the side door."
                             />
                             <Flex gap="8">
                                 <Button label="Submit" type="submit" variant="primary" />
@@ -221,24 +226,24 @@ export function Welcome() {
                         >
                             <AvatarGroup
                                 items={[
-                                    { name: 'George Costanza', initials: 'GC', color: 'warning' },
-                                    { name: 'Alice Johnson', image: '/avatar-01.png' },
-                                    { name: 'Bob Smith', image: '/avatar-02.png' },
-                                    { name: 'Diana Prince', image: '/avatar-05.png' },
-                                    { name: 'Ethan Hunt', initials: 'EH', color: 'info' },
-                                    { name: 'Charlie Brown', image: '/avatar-03.png' },
-                                    { name: 'Frank Underwood', image: '/avatar-04.png' },
-                                    { name: 'Fiona Glenanne', initials: 'FG', color: 'error' },
-                                    { name: 'Hannah Baker', initials: 'HB', color: 'accent-cool' },
-                                    { name: 'Irene Adler', initials: 'IA', color: 'secondary' },
+                                    { name: 'Maya Patel', image: '/avatar-01.png' },
+                                    { name: 'Marcus Bell', initials: 'MB', color: 'warning' },
+                                    { name: 'Sofia Martinez', image: '/avatar-03.png' },
+                                    { name: 'Daniel Okafor', image: '/avatar-04.png' },
+                                    { name: 'Elena Rossi', image: '/avatar-05.png' },
+                                    { name: 'Kwame Mensah', image: '/avatar-06.png' },
+                                    { name: 'Aiko Tanaka', initials: 'AT', color: 'info' },
+                                    { name: 'Omar Haddad', initials: 'OH', color: 'error' },
+                                    { name: 'Fatima Rahman', initials: 'FR', color: 'accent-cool' },
+                                    { name: 'Liam Murphy', initials: 'LM', color: 'secondary' },
                                 ]}
                                 max={5}
                                 size="medium"
                                 variant="stacked"
                             />
-                            <Txt variant="subheader-medium">Team Members</Txt>
-                            <Txt variant="body-small">Manage your team and permissions here.</Txt>
-                            <Button label="Manage Team" variant="secondary" />
+                            <Txt variant="subheader-medium">Team members</Txt>
+                            <Txt variant="body-small">Choose who can view and edit this project.</Txt>
+                            <Button label="Manage team" variant="secondary" />
                         </Card>
                         <Flex
                             align="center"
@@ -246,11 +251,11 @@ export function Welcome() {
                             gap="16"
                             style={{ padding: 'var(--usa-spacing-2)', alignContent: 'start' }}
                         >
-                            <ProgressBar completion={75} label="Uploading Files..." size="large" />
+                            <ProgressBar completion={75} label="Uploading files..." size="large" />
                             <Slider
                                 {...stateProps<number>('volume')}
                                 label="Volume"
-                                max={11}
+                                max={10}
                                 min={0}
                                 step={0.1}
                                 value={state.volume as number | undefined}
@@ -258,8 +263,8 @@ export function Welcome() {
                             <SearchBar
                                 size="small"
                                 {...stateProps<string>('search')}
-                                placeholder="Search..."
-                                trailing={<Txt style={{ color: 'var(--theme-color-base-medium)' }}>12 Results</Txt>}
+                                placeholder="Search"
+                                trailing={<Txt style={{ color: 'var(--theme-color-base-medium)' }}>12 results</Txt>}
                             />
                             <Input
                                 showClearButton={false}
@@ -267,7 +272,7 @@ export function Welcome() {
                                 {...stateProps<string>('http')}
                                 leading="https://"
                                 trailing={
-                                    <Tooltip label="This is content in a tooltip.">
+                                    <Tooltip label="The address of your website">
                                         {(triggerProps) => <SvgInfo {...triggerProps} />}
                                     </Tooltip>
                                 }
@@ -306,47 +311,31 @@ export function Welcome() {
                     </Flex>
                     <Flex direction="column" gap="16">
                         <Grid columns={[1, 'auto']} gap="16">
-                            <DatePickerField
-                                label="Destination Date"
-                                {...stateProps<string>('destination-date', '10/26/1985')}
-                            />
-                            <TimePickerField label="Time" {...stateProps<string>('destination-time', '01:21')} />
+                            <DatePickerField label="Meeting date" {...stateProps<string>('meeting-date', today)} />
+                            <TimePickerField label="Meeting time" {...stateProps<string>('meeting-start', '09:30')} />
                         </Grid>
                         <Grid columns={[1, 'auto']} gap="16">
-                            <DatePickerField
-                                label="Present Date"
-                                {...stateProps<string>('present-time', new Date().toLocaleDateString())}
-                            />
+                            <DatePickerField label="Follow-up date" {...stateProps<string>('follow-up-date', today)} />
                             <TimePickerField
-                                label="Time"
-                                {...stateProps<string>(
-                                    'present-time-2',
-                                    new Date().toLocaleTimeString([], {
-                                        hour: '2-digit',
-                                        minute: '2-digit',
-                                        hour12: false,
-                                    }),
-                                )}
+                                label="Follow-up time"
+                                {...stateProps<string>('follow-up-start', '14:00')}
                             />
                         </Grid>
                         <Grid columns={[1, 'auto']} gap="16">
-                            <DatePickerField
-                                label="Last Date Departed"
-                                {...stateProps<string>('last-time-departed', '10/26/1985')}
-                            />
-                            <TimePickerField label="Time" {...stateProps<string>('last-time-departed-2', '01:20')} />
+                            <DatePickerField label="Reminder date" {...stateProps<string>('reminder-date', today)} />
+                            <TimePickerField label="Reminder time" {...stateProps<string>('reminder-time', '08:45')} />
                         </Grid>
 
                         <SegmentedControl
-                            {...stateProps<string>('time-period', 'present')}
-                            label="Menu"
+                            {...stateProps<string>('content-type', 'posts')}
+                            label="Content type"
                             options={[
                                 { label: 'Posts', value: 'posts' },
                                 { label: 'Media', value: 'media' },
                                 { label: 'Pages', value: 'pages' },
                                 { label: 'Comments', value: 'comments' },
                             ]}
-                            value={(state['time-period'] as string) || 'present'}
+                            value={(state['content-type'] as string) || 'posts'}
                             width="fill"
                         />
                         <Menu
@@ -354,9 +343,9 @@ export function Welcome() {
                             width="100%"
                         >
                             <ListItem
-                                label="Michael Scott"
-                                leading={<Avatar image="/avatar-01.png" name="Michael Scott" />}
-                                subText="michael.scott@email.com"
+                                label="Maya Patel"
+                                leading={<Avatar image="/avatar-01.png" name="Maya Patel" />}
+                                subText="maya.patel@example.com"
                             />
                             <Divider inset={2} padding />
                             <ListItem href="#/my-profile" label="My profile" leading={<SvgAccountCircle />} />
@@ -371,7 +360,7 @@ export function Welcome() {
                                         checked={isDarkTheme(theme)}
                                         name="dark-mode"
                                         onChange={() => {
-                                            setTheme(isDarkTheme(theme) ? 'default' : 'project-theme-dark');
+                                            setTheme(withDarkMode(theme, !isDarkTheme(theme)));
                                         }}
                                         value="dark-mode"
                                     />

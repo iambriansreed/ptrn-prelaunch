@@ -19,13 +19,13 @@ const CHECKBOX = '<input slot="trailing" type="checkbox" aria-label="Checkbox de
  * and checkbox.
  */
 const PRESETS = {
-    'Long Label': `<div style="width: 300px"><ptrn-list-item label="This is a really long label that should be truncated if it exceeds the width of the ListItem" sub-text="See below for other leading and trailing examples">${AVATAR}${CHECKBOX}</ptrn-list-item></div>`,
-    'As Div':
+    'Long label': `<div style="width: 300px"><ptrn-list-item label="Notes from the quarterly planning review with the design, engineering and product teams" sub-text="Last modified: Jan 21, 2026">${AVATAR}${CHECKBOX}</ptrn-list-item></div>`,
+    'As div':
         '<ptrn-list-item label="role = &quot;button&quot;" sub-text="aria-disabled = {true}" role="button" aria-disabled="true" clickable></ptrn-list-item>',
-    'As Button': '<ptrn-list-item label="as=&quot;button&quot;" sub-text="Button example" clickable></ptrn-list-item>',
-    'As Button Disabled':
+    'As button': '<ptrn-list-item label="as=&quot;button&quot;" sub-text="Button example" clickable></ptrn-list-item>',
+    'As button (disabled)':
         '<ptrn-list-item label="as=&quot;button&quot;" sub-text="Disabled button example" clickable disabled></ptrn-list-item>',
-    'As Button Read Only':
+    'As button (read only)':
         '<ptrn-list-item label="as=&quot;button&quot;" sub-text="Read only button example" clickable readonly></ptrn-list-item>',
 };
 
@@ -43,13 +43,13 @@ const clicks = (page: Page) => page.evaluate(() => (window as unknown as { click
 
 test.describe('ptrn-list-item', () => {
     test('is 52px tall with 8px padding, as React', async ({ page }) => {
-        await mount(page, '<ptrn-list-item label="File 13"></ptrn-list-item>');
+        await mount(page, '<ptrn-list-item label="Project report"></ptrn-list-item>');
         expect((await row(page).boundingBox())!.height).toBe(52);
         await expect(row(page)).toHaveCSS('padding', '8px');
     });
 
     test('a cut-short label shows whole in a tooltip on hover', async ({ page }) => {
-        await mount(page, PRESETS['Long Label']);
+        await mount(page, PRESETS['Long label']);
         await page.locator('ptrn-list-item [data-item-label] [data-text]').hover();
         await expect(page.locator('ptrn-list-item [data-ptrn="tooltip"]')).toBeVisible();
     });
@@ -76,9 +76,12 @@ test.describe('ptrn-list-item', () => {
 
 describeBehaviors(spec, {
     'renders-label': async ({ page }) => {
-        await mount(page, '<ptrn-list-item label="File 13" sub-text="Last modified: Jan 21, 2024"></ptrn-list-item>');
-        await expect(row(page)).toContainText('File 13');
-        await expect(page.locator('ptrn-list-item [data-sub-text]')).toHaveText('Last modified: Jan 21, 2024');
+        await mount(
+            page,
+            '<ptrn-list-item label="Project report" sub-text="Last modified: Jan 21, 2026"></ptrn-list-item>',
+        );
+        await expect(row(page)).toContainText('Project report');
+        await expect(page.locator('ptrn-list-item [data-sub-text]')).toHaveText('Last modified: Jan 21, 2026');
         await expect(row(page)).not.toHaveAttribute('role');
         await expect(row(page)).toHaveAttribute('tabindex', '-1');
     },
@@ -109,9 +112,9 @@ describeBehaviors(spec, {
         expect(await clicks(page)).toBe(3);
     },
     link: async ({ page }) => {
-        await mount(page, '<ptrn-list-item href="/files/13" label="File 13"></ptrn-list-item>');
-        const link = page.getByRole('link', { name: 'File 13' });
-        await expect(link).toHaveAttribute('href', '/files/13');
+        await mount(page, '<ptrn-list-item href="/files/project-report" label="Project report"></ptrn-list-item>');
+        const link = page.getByRole('link', { name: 'Project report' });
+        await expect(link).toHaveAttribute('href', '/files/project-report');
         expect(await link.evaluate((el) => el.tagName)).toBe('A');
     },
     'disabled-readonly': async ({ page }) => {
@@ -132,10 +135,10 @@ describeBehaviors(spec, {
     'role-override': async ({ page }) => {
         await mount(
             page,
-            '<ptrn-list-item label="Option A" role="option" aria-selected="false" clickable></ptrn-list-item>',
+            '<ptrn-list-item label="Option 1" role="option" aria-selected="false" clickable></ptrn-list-item>',
         );
         await countClicks(page);
-        const option = page.getByRole('option', { name: 'Option A' });
+        const option = page.getByRole('option', { name: 'Option 1' });
         expect(await option.evaluate((el) => el.localName)).toBe('ptrn-list-item');
         await expect(option).toHaveAttribute('tabindex', '0');
         await expect(page.getByRole('button')).toHaveCount(0);

@@ -17,11 +17,11 @@ const tooltip = (attributes = 'label="Example label"', trigger = ICON_BUTTON) =>
  */
 const PRESETS = {
     Default: tooltip('label="Example label" placement="top"'),
-    'Long Label Tooltip': tooltip(
+    'Long label tooltip': tooltip(
         'label="This is a longer tooltip label to demonstrate how the tooltip handles more content." placement="top"',
-        '<button type="button">Long Tooltip Label</button>',
+        '<button type="button">Long tooltip label</button>',
     ),
-    'No Label': tooltip('label="" placement="top"', '<button type="button">No Label</button>'),
+    'No label': tooltip('label="" placement="top"', '<button type="button">No label</button>'),
 };
 
 const trigger = (page: Page) => page.getByRole('button');
@@ -132,10 +132,10 @@ describeBehaviors(spec, {
         await expect(trigger(page)).toHaveAccessibleName('Example label');
     },
     'no-label': async ({ page }) => {
-        await mount(page, PRESETS['No Label']);
+        await mount(page, PRESETS['No label']);
         await expect(page.locator('[role="tooltip"]')).toHaveCount(0);
         await expect(trigger(page)).not.toHaveAttribute('aria-labelledby');
-        await expect(trigger(page)).toHaveAccessibleName('No Label');
+        await expect(trigger(page)).toHaveAccessibleName('No label');
         await trigger(page).hover();
         await expect(floating(page)).toBeHidden();
     },

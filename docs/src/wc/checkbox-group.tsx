@@ -80,7 +80,7 @@ export function checkboxGroupToHtml(props: Record<string, unknown>) {
 const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
 <form>
-    <ptrn-checkbox-group aria-label="Example Checkbox Group" name="example-checkbox-group" select-all>
+    <ptrn-checkbox-group aria-label="Options" name="options" select-all>
         <ptrn-checkbox-group-item value="option1" label="Option 1" checked></ptrn-checkbox-group-item>
         <ptrn-checkbox-group-item value="option2" label="Option 2"></ptrn-checkbox-group-item>
         <ptrn-checkbox-group-item value="option3" label="Option 3"></ptrn-checkbox-group-item>

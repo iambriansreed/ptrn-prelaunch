@@ -18,11 +18,11 @@ const slider = (attributes = '') => {
  * `mountPreset`).
  */
 const PRESETS = {
-    Basic: { html: slider('label="Basic option" min="20" max="80" value="30"'), format: '$' },
-    'Formatted Number': { html: slider('label="Price option" step="5" value="50"'), format: '$' },
-    'Range Slider': { html: slider('label="Range option" value="70,80"'), format: '%' },
-    'Continuous Slider': { html: slider('label="What is the purpose of life?" value="42"'), format: '' },
-    'Discrete Slider': { html: slider('label="Discrete option" step="10" value="40" marks'), format: '' },
+    Basic: { html: slider('label="Budget" min="20" max="80" value="30"'), format: '$' },
+    'Formatted number': { html: slider('label="Maximum price" step="5" value="50"'), format: '$' },
+    'Range slider': { html: slider('label="Discount range" value="70,80"'), format: '%' },
+    'Continuous slider': { html: slider('label="Volume" value="60"'), format: '' },
+    'Discrete slider': { html: slider('label="Brightness" step="10" value="40" marks'), format: '' },
 };
 
 async function mountPreset(page: Page, { html, format }: { html: string; format: string }) {

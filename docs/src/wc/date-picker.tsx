@@ -71,7 +71,7 @@ const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web
         name="date1"
         required
         label="Date"
-        helper-text="The date picker allows you to select a date."
+        helper-text="Type the date as mm/dd/yyyy, or pick it from the calendar."
     ></ptrn-date-picker>
 </form>`;
 

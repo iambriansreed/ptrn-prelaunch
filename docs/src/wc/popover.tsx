@@ -43,7 +43,7 @@ function PopoverWc({
 
     return (
         <>
-            <Txt style={{ marginBottom: `var(--usa-spacing-1)` }}>Click for a Popover</Txt>
+            <Txt style={{ marginBottom: `var(--usa-spacing-1)` }}>Click for a popover</Txt>
             <PtrnPopover
                 action-label={callToAction?.label || undefined}
                 content={content}
@@ -84,7 +84,7 @@ function popoverToHtml({
 
 const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
-<ptrn-popover placement="bottom" header="Popover Header" content="This is a popover content" action-label="Action">
+<ptrn-popover placement="bottom" header="Saved searches" content="Save a search to run it again later from the sidebar." action-label="Got it">
     <button type="button">Toggle popover</button>
 </ptrn-popover>
 

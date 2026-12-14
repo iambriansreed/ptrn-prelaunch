@@ -41,7 +41,7 @@ const otpToHtml = (props: Record<string, unknown>) =>
 const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
 <form>
-    <ptrn-otp-input name="2-auth" length="6" value="8675"></ptrn-otp-input>
+    <ptrn-otp-input name="verification-code" length="6" value="4821"></ptrn-otp-input>
 </form>
 
 <script type="module">

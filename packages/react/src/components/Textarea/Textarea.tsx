@@ -51,7 +51,7 @@ export type TextareaProps = CommonProps<'size'> &
  *
  *         return (
  *             <div style={{ width: 320 }}>
- *                 <Field controlId="example-textarea" helperText="This is an example textarea field." label="Textarea">
+ *                 <Field controlId="example-textarea" helperText="Include as much detail as you can." label="Message">
  *                     <Textarea id="example-textarea" name="example-name" onChange={setValue} value={value} />
  *                 </Field>
  *             </div>

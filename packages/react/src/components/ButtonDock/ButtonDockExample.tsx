@@ -3,43 +3,43 @@ import { ComponentExampleFn, Preset } from '-/utils/demo';
 
 export const presets: Preset<ButtonDockProps>[] = [
     {
-        label: 'One Button',
+        label: 'One button',
         propState: {
             mode: 'inline',
             primaryButton: {
                 children: 'Send',
-                label: 'send',
+                label: 'Send',
             },
             secondaryButton: undefined,
         },
     },
     {
-        label: 'Two Buttons',
+        label: 'Two buttons',
         propState: {
             mode: 'inline',
             arrangement: 'fill',
             secondaryButton: {
                 children: 'Cancel',
-                label: 'cancel',
+                label: 'Cancel',
             },
             primaryButton: {
                 children: 'Send',
-                label: 'send',
+                label: 'Send',
             },
         },
     },
     {
-        label: 'Two Buttons Spread',
+        label: 'Two buttons spread',
         propState: {
             mode: 'inline',
             arrangement: 'spread',
             secondaryButton: {
                 children: 'Cancel',
-                label: 'cancel',
+                label: 'Cancel',
             },
             primaryButton: {
                 children: 'Send',
-                label: 'send',
+                label: 'Send',
             },
         },
     },
@@ -61,13 +61,13 @@ export const ButtonDockExample: ComponentExampleFn<ButtonDockProps> = ({ action 
         if (newProps.primaryButton) {
             newProps.primaryButton = {
                 ...newProps.primaryButton,
-                onClick: () => action('Primary button clicked!'),
+                onClick: () => action('Primary button clicked'),
             };
         }
         if (newProps.secondaryButton) {
             newProps.secondaryButton = {
                 ...newProps.secondaryButton,
-                onClick: () => action('Secondary button clicked!'),
+                onClick: () => action('Secondary button clicked'),
             };
         }
         return <Component {...newProps} />;

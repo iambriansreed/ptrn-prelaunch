@@ -27,8 +27,8 @@ function cardToHtml({ variant }: Partial<CardProps>) {
 const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
 <ptrn-card variant="elevated" style="padding: var(--usa-spacing-2); max-width: 100%; width: 400px">
-    <h3>Card Title</h3>
-    <p>This is some content inside the card.</p>
+    <h3>Project report</h3>
+    <p>The latest numbers are ready for your review.</p>
 </ptrn-card>`;
 
 export const cardWc: WebComponentDemo = {

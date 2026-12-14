@@ -22,35 +22,35 @@ const item = (attributes: Record<string, string | number | undefined> = {}) => {
 
 /** Mirrors the presets in `packages/react/src/components/FileUploadItem/FileUploadItemExample.tsx`. */
 const PRESETS = {
-    'long file name': item({
-        'file-name': 'I-think-this-is-a-long-file-name.txt',
+    'Long file name': item({
+        'file-name': 'annual-budget-review-and-planning-notes-2026.txt',
         status: 'uploading',
         'cancel-button-label': 'Close',
         'file-size': 10,
         id: '10',
         progress: undefined,
     }),
-    'state: uploading': item({
-        'file-name': 'basic-file.png',
+    'State: uploading': item({
+        'file-name': 'team-photo.png',
         status: 'uploading',
         'file-size': 1.2,
         'cancel-button-label': 'Cancel',
         id: '1.2',
         progress: undefined,
     }),
-    'state: success': item({
-        'file-name': 'success-story.pdf',
+    'State: success': item({
+        'file-name': 'project-report.pdf',
         status: 'complete',
-        'cancel-button-label': 'Bye',
+        'cancel-button-label': 'Remove',
         'file-size': 42,
         id: '42',
         progress: 100,
     }),
-    'state: failed': item({
-        'file-name': 'file-name.txt',
+    'State: failed': item({
+        'file-name': 'meeting-notes.txt',
         status: 'error',
         'error-message': 'File too large. Please upload a smaller file.',
-        'cancel-button-label': 'Escape',
+        'cancel-button-label': 'Remove',
         'file-size': 10000000,
         id: '10000000',
         progress: undefined,
@@ -242,7 +242,7 @@ describeBehaviors(spec, {
             expect(results.violations).toEqual([]);
         }
         // With the tooltip open, too.
-        await mount(page, PRESETS['state: uploading']);
+        await mount(page, PRESETS['State: uploading']);
         await page.getByRole('button').focus();
         const results = await new AxeBuilder({ page }).include('ptrn-file-upload-item').analyze();
         expect(results.violations).toEqual([]);

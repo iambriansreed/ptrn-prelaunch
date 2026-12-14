@@ -40,10 +40,10 @@ const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web
 
 <form>
     <ptrn-checkbox-option
-        label="Example Checkbox"
-        description="This is an example checkbox option."
-        name="example-checkbox-name"
-        value="example-checkbox-value"
+        label="Subscribe to the newsletter"
+        description="One email a week. You can unsubscribe at any time."
+        name="newsletter"
+        value="subscribed"
     ></ptrn-checkbox-option>
 </form>`;
 

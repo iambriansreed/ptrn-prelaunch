@@ -8,7 +8,7 @@ import { describeBehaviors } from './spec';
 /** Mirrors the presets in `packages/react/src/components/SkeletonText/SkeletonTextExample.tsx`. */
 const PRESETS = {
     Default: '<ptrn-skeleton-text></ptrn-skeleton-text>',
-    'Loading Transition': '<ptrn-skeleton-text variant="body-base" lines="3"></ptrn-skeleton-text>',
+    'Loading transition': '<ptrn-skeleton-text variant="body-base" lines="3"></ptrn-skeleton-text>',
 };
 
 const placeholder = (page: Page) => page.locator('ptrn-skeleton-text [data-ptrn="skeleton-text"]');
@@ -16,7 +16,7 @@ const lines = (page: Page) => placeholder(page).locator('[data-line]');
 
 test.describe('ptrn-skeleton-text', () => {
     test('shows the text once it arrives, in place of the placeholder', async ({ page }) => {
-        await mount(page, PRESETS['Loading Transition']);
+        await mount(page, PRESETS['Loading transition']);
         await expect(page.getByRole('status', { name: 'Loading' })).toBeVisible();
         await page.locator('ptrn-skeleton-text').evaluate((host) => (host.innerHTML = '<p>Loaded text</p>'));
         await expect(page.getByText('Loaded text')).toBeVisible();

@@ -13,11 +13,11 @@ const trail = (count: number, attributes = '') =>
 
 /** Mirrors the presets in `packages/react/src/components/Breadcrumb/BreadcrumbExample.tsx`. */
 const PRESETS = {
-    '1 Item (nothing visible)': trail(1),
-    '2 Items (minimum)': trail(2),
-    '5 Items': trail(5),
-    '6 Items': trail(6),
-    'NOT recommended': trail(15),
+    '1 item (nothing visible)': trail(1),
+    '2 items (minimum)': trail(2),
+    '5 items': trail(5),
+    '6 items': trail(6),
+    'Not recommended': trail(15),
 };
 
 const overflow = (page: Page) => page.getByRole('button', { name: /more pages/ });
@@ -93,7 +93,7 @@ test.describe('ptrn-breadcrumb', () => {
 
 describeBehaviors(spec, {
     'needs-two': async ({ page }) => {
-        await mount(page, PRESETS['1 Item (nothing visible)']);
+        await mount(page, PRESETS['1 item (nothing visible)']);
         await expect(page.getByRole('navigation')).toHaveCount(0);
         await expect(page.getByText('Item 1')).toBeHidden();
     },

@@ -13,6 +13,8 @@ exports; everything else here is built from them.
 | `themes/default.css`            | Built. The `default` theme from the U.S. Web Design System, complete.                                                                                                                |
 | `themes/project-theme.css`      | Built. The `project-theme` theme from the U.S. Web Design System, complete.                                                                                                          |
 | `themes/project-theme-dark.css` | Built. The `project-theme-dark` theme, derived from `project-theme` (see below).                                                                                                     |
+| `themes/<color>.css`            | Built. The color themes `forest`, `lagoon`, `plum`, `berry` and `clay`, derived from `default` (see below).                                                                          |
+| `themes/<theme>-dark.css`       | Built. The dark version of every light theme, `default-dark` included (see below).                                                                                                   |
 | `tokens.js`, `tokens.d.ts`      | Built. Every token with its custom property name, Figma name, type, value and mode values, typed, for tooling and the docs.                                                          |
 | `fonts.css`                     | Hand-written. Loads Public Sans, Merriweather and Roboto Mono from this package's `@fontsource` dependencies, so the fonts ship with your app. Needs a bundler.                      |
 | `fonts.google.css`              | Hand-written. The same families from Google Fonts, for a page without a bundler.                                                                                                     |
@@ -76,16 +78,28 @@ focus style) use `string`, which is ptrn's extension of the type list.
 4. Run `npm run build --workspace @ptrn/styles`. It rebuilds `tokens.css`, `themes/` and `tokens.js` from the token
    files; the automated checks fail if the built files and the token files disagree.
 
-### The dark theme is derived
+### The color themes are derived
 
-`project-theme-dark` is not taken from the export. The Figma kit's dark mode only swaps ink and ink-reverse, which
-leaves every surface light under white text, so the build derives the dark mode from `project-theme` instead
-(`scripts/derive-dark-theme.ts`, run by `npm run build` through `--derive-dark`, or alone with
-`npm run tokens:derive-dark`). Each color family's ladder is mirrored: lightest and darkest, lighter and darker, light
-and dark trade places while medium and vivid stay, so filled controls keep their white text. The base ladder sits one
-step above the gray-90 page, disabled swaps black-transparent for white-transparent, and component tokens that name
-white or black take ink-reverse or ink. The manifest records this under `source.derived`. Edit the rule, not the file:
-the next build rewrites `tokens/uswds-theme/project-theme-dark.tokens.json`.
+The color themes `forest`, `lagoon`, `plum`, `berry` and `clay` are not in the export either. The kit's two themes are
+both blue on gray, so the build derives five more from `default` (`scripts/derive-color-themes.ts`, run by `npm run
+build` through `--derive-themes`, or alone with `npm run tokens:derive-colors`). Each moves the role ladders (primary,
+secondary, accent-cool, accent-warm, base) and the focus ring to other U.S. Web Design System color families, keeping
+every grade, so the contrast of `default` carries over, and sets a corner shape (`round`, `square` or the kit's) through
+the `border-radius` tokens. The state colors stay. To add or change a theme, edit `COLOR_THEMES` in that script, add the
+name to `COLOR_THEMES` in `@ptrn/react`, and import its stylesheets in `StylesProvider`. A theme removed from the script
+loses its token files on the next build.
+
+### The dark themes are derived
+
+No dark theme is taken from the export. The Figma kit's dark mode only swaps ink and ink-reverse, which leaves every
+surface light under white text, so the build derives a dark version of every light theme instead, after the color themes
+(`scripts/derive-dark-theme.ts`, or alone with `npm run tokens:derive-dark`). A light theme added in Figma gets its
+`-dark` version on the next build. Each color family's ladder is mirrored: lightest and darkest, lighter and darker,
+light and dark trade places while medium and vivid stay, so filled controls keep their white text. The base ladder sits
+one step above the grade 90 page in the light theme's own gray, disabled swaps black-transparent for white-transparent
+(or mirrors a solid gray's grade), and component tokens that name white or black take ink-reverse or ink. The manifest
+records both rules under `source.derived`. Edit the rules, not the files: the next build rewrites
+`tokens/uswds-theme/<theme>.tokens.json` for every derived theme.
 
 The ZIP also holds the stylesheets the plugin builds itself, so a consumer without this pipeline can still use the
 export directly. An export from an older plugin version that only produced stylesheets can be imported with

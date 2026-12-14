@@ -15,7 +15,7 @@ const escapeAttr = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g,
  * itself, so the demo calls the function with none and slots what it returns.
  */
 const trigger = (children: TooltipProps['children'] | undefined): ReactElement =>
-    typeof children === 'function' ? children({}) : <span>No Hover</span>;
+    typeof children === 'function' ? children({}) : <span>No hover</span>;
 
 /** The React demo state (the props table) rendered as the element. */
 function TooltipWc({ children, label, placement, disabled, showTail = true }: Partial<TooltipProps>) {
@@ -44,8 +44,8 @@ function tooltipToHtml({ children, label, placement, disabled, showTail = true }
 
 const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
-<ptrn-tooltip label="I explain what this button does" placement="top">
-    <button type="button">Click me</button>
+<ptrn-tooltip label="Saves your work" placement="top">
+    <button type="button">Save</button>
 </ptrn-tooltip>`;
 
 export const tooltipWc: WebComponentDemo = {

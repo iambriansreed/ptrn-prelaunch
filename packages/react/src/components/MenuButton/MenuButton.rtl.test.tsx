@@ -185,7 +185,7 @@ describeBehaviors(spec, {
         unmount();
 
         render(<MenuButton {...presets[0].propState} menuLabel="Row actions" />);
-        const iconOnly = screen.getByRole('button', { name: 'Actions for Jane Doe' });
+        const iconOnly = screen.getByRole('button', { name: 'Actions for Maya Patel' });
         expect(iconOnly.querySelector('[data-menu-button-arrow]')).not.toBeInTheDocument();
         await user.click(iconOnly);
         expect(await screen.findByRole('menu', { name: 'Row actions' })).toBeInTheDocument();

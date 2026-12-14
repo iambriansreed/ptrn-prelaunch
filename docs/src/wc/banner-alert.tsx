@@ -39,7 +39,7 @@ function BannerAlertWc(props: Partial<BannerAlertProps>) {
             body={body}
             closable={flag(typeof onClose === 'function')}
             elevated={flag(elevated)}
-            header={header || 'This is a banner alert'}
+            header={header || 'New features are available'}
             ref={ref}
             variant={variant}
         />
@@ -50,7 +50,7 @@ function BannerAlertWc(props: Partial<BannerAlertProps>) {
 function bannerAlertToHtml(props: Partial<BannerAlertProps>) {
     const attributes = attrs({
         variant: props.variant,
-        header: props.header || 'This is a banner alert',
+        header: props.header || 'New features are available',
         body: props.body,
         elevated: !!props.elevated,
         closable: typeof props.onClose === 'function',
@@ -63,12 +63,12 @@ const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web
 
 <ptrn-banner-alert
     variant="success"
-    header="Success"
+    header="Your changes were saved"
     elevated
     closable
-    action-label="Click me"
+    action-label="View changes"
 >
-    Your request was processed successfully.
+    Everyone on the project can see them now.
 </ptrn-banner-alert>`;
 
 export const bannerAlertWc: WebComponentDemo = {

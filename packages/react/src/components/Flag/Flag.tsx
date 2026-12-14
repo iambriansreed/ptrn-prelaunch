@@ -8,7 +8,10 @@ import { cssWithVars } from '-/utils/cwv';
 export type FlagCode = (typeof CODES)[number];
 
 export type FlagProps = {
-    /** The flag to show, an ISO 3166-1 alpha-2 country code or one of the sprite's extra flags, like `_European_Union`. */
+    /**
+     * The flag to show: a two-letter country code, like `us`, or one of the sprite's extra flags, like
+     * `_European_Union`.
+     */
     code: FlagCode;
     /**
      * The width and height of the flag in pixels.
@@ -37,7 +40,7 @@ const flagsByCode = Object.fromEntries(
 ) as Record<FlagCode, FlagByCodeComponent>;
 
 /**
- * Country flags by ISO 3166-1 alpha-2 code. A flag is a span that forwards its ref and accepts any span attribute.
+ * Country flags by two-letter country code. A flag is a span that forwards its ref and accepts any span attribute.
  *
  * @example
  *     import { Flag } from '@ptrn/react/Flag';

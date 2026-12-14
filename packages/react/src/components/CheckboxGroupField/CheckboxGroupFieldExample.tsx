@@ -5,7 +5,7 @@ import { ComponentExample, Preset } from '-/utils/demo';
 export const presets: Preset<CheckboxGroupFieldProps>[] = checkboxGroupExample.presets!.map((preset) => ({
     ...preset,
     propState: {
-        label: 'Checkbox Group Field',
+        label: 'Options',
         ...preset.propState,
     },
 }));

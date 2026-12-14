@@ -138,11 +138,12 @@ export function Icons() {
                                                         )}
                                                     </span>
                                                     <span data-no-fill>
-                                                        <span>Not </span>Filled
+                                                        <span data-unhovered>Not filled</span>
+                                                        <span data-hovered>Filled</span>
                                                     </span>
                                                 </>
                                             ) : (
-                                                <span data-no-variant>No Variant</span>
+                                                <span data-no-variant>No variant</span>
                                             )}
                                         </button>
                                     );
@@ -195,6 +196,7 @@ function SelectedIconDialog({
                     <span data-title>{icon.title}</span>
                     <span data-type>{titleCase(icon.type)}</span>
                     <Button
+                        data-dialog-close
                         icon={<SvgClose />}
                         iconOnly
                         label="Close"
@@ -216,7 +218,7 @@ function SelectedIconDialog({
                                     <SvgIcon name={iconName} width={120} />
                                 </CheckeredBackgroundContainer>
                                 {iconFilled && (
-                                    <ToggleOption label={showFilled ? 'Show Original' : 'Show Filled'}>
+                                    <ToggleOption label={showFilled ? 'Show original' : 'Show filled'}>
                                         <Switch
                                             aria-label="Filled"
                                             checked={showFilled}

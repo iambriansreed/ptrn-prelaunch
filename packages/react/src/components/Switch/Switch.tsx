@@ -32,13 +32,7 @@ export type SwitchProps = CommonProps<'aria-label' | 'disabled' | 'id' | 'name'>
  *         const [isChecked, setIsChecked] = useState<boolean>(false);
  *
  *         return (
- *             <Switch
- *                 aria-label="Example aria-label"
- *                 name="example-name"
- *                 value="example-value"
- *                 onChange={setIsChecked}
- *                 checked={isChecked}
- *             />
+ *             <Switch aria-label="Dark mode" name="dark-mode" value="on" onChange={setIsChecked} checked={isChecked} />
  *         );
  *     };
  *

@@ -6,14 +6,14 @@ import { randomNumber } from '-/utils/random';
 
 export const presets: Preset<FileUploadProps>[] = [
     {
-        label: 'multiple files',
+        label: 'Multiple files',
         propState: {
             dragAndDrop: false,
             multipleFiles: true,
         },
     },
     {
-        label: 'Drag and Drop Multiple Files',
+        label: 'Drag and drop multiple files',
         propState: {
             dragAndDrop: true,
             multipleFiles: true,

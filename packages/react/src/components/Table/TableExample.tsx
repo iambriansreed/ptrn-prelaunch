@@ -106,7 +106,7 @@ export const TableExample: ComponentExampleFn<TableProps<TableRow>> = ({
                         },
                         {
                             key: 'cssLines',
-                            label: 'Stylesheet Lines',
+                            label: 'Stylesheet lines',
                             width: '1fr',
                             sort: 'number',
                             align: 'right',

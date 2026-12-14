@@ -49,7 +49,7 @@ export type TxtProps<As extends ElementType = ElementType> = {
  * @example
  *     import { Txt } from '@ptrn/react/Txt';
  *
- *     <Txt>Example Txt</Txt>;
+ *     <Txt>Example text</Txt>;
  *
  * @name Txt
  * @phase Stable

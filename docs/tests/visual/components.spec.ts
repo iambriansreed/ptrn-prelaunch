@@ -1,6 +1,6 @@
 import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
-import { COLOR_THEMES } from '@ptrn/react/utils/uiContext';
+import { ColorTheme } from '@ptrn/react/utils/uiContext';
 
 import { webComponents } from '../../src/wc/names';
 import { componentsWithDemo, gotoUrl } from '../utils';
@@ -12,13 +12,21 @@ import { componentsWithDemo, gotoUrl } from '../utils';
  *
  * The baselines are rendered on Linux (CI's platform). Update them with `npm run test:visual:update` on Linux, or with
  * the "Update visual baselines" workflow, which uploads a fresh set as an artifact to commit. PTRN_THEME narrows the
- * run to one theme.
+ * run to one theme, or to a comma-separated list.
+ *
+ * Only the USWDS kit's two themes and their dark versions have baselines. ptrn's color themes are `default` with other
+ * color families at the same grades, so their screenshots would repeat `default` in other colors, a few hundred more
+ * baselines for no new layout. Their contrast is still checked: the accessibility matrix runs axe in every theme.
  */
-const requested = process.env.PTRN_THEME;
-const themes = requested ? COLOR_THEMES.filter((theme) => theme === requested) : [...COLOR_THEMES];
+const SCREENSHOT_THEMES: ColorTheme[] = ['default', 'default-dark', 'project-theme', 'project-theme-dark'];
+const requested = process.env.PTRN_THEME?.split(',').filter(Boolean);
+const unknown = requested?.filter((theme) => !(SCREENSHOT_THEMES as string[]).includes(theme)) ?? [];
+const themes = requested ? SCREENSHOT_THEMES.filter((theme) => requested.includes(theme)) : SCREENSHOT_THEMES;
 
-if (requested && themes.length === 0) {
-    throw new Error(`PTRN_THEME=${requested} is not a theme. Known themes: ${COLOR_THEMES.join(', ')}`);
+if (unknown.length) {
+    throw new Error(
+        `PTRN_THEME names ${unknown.join(', ')}, which has no baselines. Known: ${SCREENSHOT_THEMES.join(', ')}`,
+    );
 }
 
 const RENDER = '[data-main-example] [data-example-render]';

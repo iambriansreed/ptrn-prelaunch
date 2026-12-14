@@ -19,11 +19,12 @@ const isVisible = (element: HTMLElement) =>
 
 /**
  * The elements Tab reaches inside `root`, in the order of the flat tree: slotted content where it is slotted, and the
- * shadow roots of the elements inside.
+ * shadow roots of the elements inside. Elements matching `skip` are left out with everything inside them.
  */
-export function tabbables(root: Element | ShadowRoot): HTMLElement[] {
+export function tabbables(root: Element | ShadowRoot, skip?: string): HTMLElement[] {
     const found: HTMLElement[] = [];
     const visit = (element: Element) => {
+        if (skip && element.matches(skip)) return;
         if (
             element instanceof HTMLElement &&
             element.matches(FOCUSABLE) &&

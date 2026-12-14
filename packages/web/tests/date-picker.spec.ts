@@ -4,13 +4,13 @@ import { spec } from '../../react/src/components/DatePicker/spec';
 import { mount } from './mount';
 import { describeBehaviors } from './spec';
 
-/** The React suite's Subject: id and name "date", at 06/03/1985 unless the attributes give a value. */
+/** The React suite's Subject: id and name "date", at 01/21/2026 unless the attributes give a value. */
 const picker = (attributes = '') =>
-    `<ptrn-date-picker id="date" name="date" ${/\bvalue=/.test(attributes) ? '' : 'value="06/03/1985"'} ${attributes}></ptrn-date-picker>`;
+    `<ptrn-date-picker id="date" name="date" ${/\bvalue=/.test(attributes) ? '' : 'value="01/21/2026"'} ${attributes}></ptrn-date-picker>`;
 
 /** The Usage example in `packages/react/src/components/DatePicker/DatePickerExample.tsx`: a required field. */
 const USAGE = `<div style="width: 320px">
-    <ptrn-date-picker id="date1" name="date1" required label="Date" helper-text="The date picker allows you to select a date."></ptrn-date-picker>
+    <ptrn-date-picker id="date1" name="date1" required label="Date" helper-text="Type the date as mm/dd/yyyy, or pick it from the calendar."></ptrn-date-picker>
 </div>`;
 
 const MONTHS = [
@@ -31,7 +31,7 @@ const MONTHS = [
 const host = (page: Page) => page.locator('ptrn-date-picker').first();
 const input = (page: Page) => page.getByRole('textbox', { name: 'Enter or choose date' });
 const toggle = (page: Page) => page.getByRole('button', { name: 'Toggle calendar' });
-const calendar = (page: Page) => page.getByRole('dialog', { name: 'Choose Date' });
+const calendar = (page: Page) => page.getByRole('dialog', { name: 'Choose date' });
 // A day is a cell labelled with its full date.
 const day = (page: Page, label: string) => calendar(page).locator(`td[aria-label="${label}"]`);
 const selected = (page: Page) =>
@@ -63,7 +63,7 @@ test.describe('ptrn-date-picker', () => {
     test('submits its text with the form and requires a value when required', async ({ page }) => {
         await mount(page, `<form>${picker('required')}</form>`);
         const formValue = () => page.evaluate(() => new FormData(document.querySelector('form')!).get('date'));
-        expect(await formValue()).toBe('06/03/1985');
+        expect(await formValue()).toBe('01/21/2026');
 
         await input(page).fill('');
         expect(await formValue()).toBe('');
@@ -72,7 +72,7 @@ test.describe('ptrn-date-picker', () => {
         ).toBe(false);
 
         await page.evaluate(() => document.querySelector('form')!.reset());
-        await expect(input(page)).toHaveValue('06/03/1985');
+        await expect(input(page)).toHaveValue('01/21/2026');
     });
 
     test('a label pointing at it focuses the text field', async ({ page }) => {
@@ -98,8 +98,8 @@ test.describe('ptrn-date-picker', () => {
         await mount(page, picker());
         await record(page);
         await toggle(page).click();
-        await day(page, '15 June 1985').click();
-        expect(await changes(page)).toEqual(['06/15/1985']);
+        await day(page, '15 January 2026').click();
+        expect(await changes(page)).toEqual(['01/15/2026']);
     });
 
     test('a label names the field in place of the default', async ({ page }) => {
@@ -112,11 +112,11 @@ describeBehaviors(spec, {
     'renders-input': async ({ page }) => {
         await mount(page, picker());
 
-        await expect(input(page)).toHaveValue('06/03/1985');
+        await expect(input(page)).toHaveValue('01/21/2026');
         await expect(input(page)).toHaveAttribute('placeholder', 'mm/dd/yyyy');
 
-        await mount(page, picker('placeholder="Select Date"'));
-        await expect(input(page)).toHaveAttribute('placeholder', 'Select Date');
+        await mount(page, picker('placeholder="Select date"'));
+        await expect(input(page)).toHaveAttribute('placeholder', 'Select date');
     },
     typing: async ({ page }) => {
         await mount(page, picker('value=""'));
@@ -141,26 +141,26 @@ describeBehaviors(spec, {
         await record(page);
 
         await toggle(page).click();
-        await day(page, '15 June 1985').click();
-        expect(await changes(page)).toEqual(['06/15/1985']);
+        await day(page, '15 January 2026').click();
+        expect(await changes(page)).toEqual(['01/15/2026']);
         await expect(calendar(page)).toHaveCount(0);
-        await expect(input(page)).toHaveValue('06/15/1985');
+        await expect(input(page)).toHaveValue('01/15/2026');
     },
     'stays-open': async ({ page }) => {
         await mount(page, picker('keep-open'));
         await record(page);
 
         await toggle(page).click();
-        await day(page, '15 June 1985').click();
-        expect(await changes(page)).toEqual(['06/15/1985']);
+        await day(page, '15 January 2026').click();
+        expect(await changes(page)).toEqual(['01/15/2026']);
         await expect(calendar(page)).toBeVisible();
     },
     'calendar-shows-value': async ({ page }) => {
         await mount(page, picker());
 
         await toggle(page).click();
-        await expect(calendar(page).locator('[data-title]')).toHaveText('June 1985');
-        expect(await selected(page)).toEqual(['3 June 1985']);
+        await expect(calendar(page).locator('[data-title]')).toHaveText('January 2026');
+        expect(await selected(page)).toEqual(['21 January 2026']);
 
         // Today is only where the calendar opens: with nothing typed, nothing is chosen.
         await mount(page, picker('value=""'));

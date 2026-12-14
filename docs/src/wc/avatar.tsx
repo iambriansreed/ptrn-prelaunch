@@ -52,12 +52,12 @@ function avatarToHtml(props: Partial<AvatarProps>) {
 
 const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
-<ptrn-avatar name="Andre Giant" image="/avatar-01.png" size="large"></ptrn-avatar>
-<ptrn-avatar name="Inigo Montoya" color="info" size="large"></ptrn-avatar>
-<ptrn-avatar name="Princess Buttercup" show-icon color="accent-cool" size="large"></ptrn-avatar>
+<ptrn-avatar name="Maya Patel" image="/avatar-01.png" size="large"></ptrn-avatar>
+<ptrn-avatar name="Marcus Bell" color="info" size="large"></ptrn-avatar>
+<ptrn-avatar name="Sofia Martinez" show-icon color="accent-cool" size="large"></ptrn-avatar>
 
 <!-- A clickable avatar is a button: a click, Enter or Space fires "click". -->
-<ptrn-avatar name="Miracle Max" color="success" size="large" clickable onclick="console.log('Clicked')"></ptrn-avatar>`;
+<ptrn-avatar name="Daniel Okafor" color="success" size="large" clickable onclick="console.log('Clicked')"></ptrn-avatar>`;
 
 export const avatarWc: WebComponentDemo = {
     tag: 'ptrn-avatar',

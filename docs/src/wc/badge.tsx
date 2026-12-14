@@ -10,8 +10,8 @@ const PtrnBadge = 'ptrn-badge' as unknown as ComponentType<any>;
 const PtrnAvatar = 'ptrn-avatar' as unknown as ComponentType<any>;
 
 /** What the badge is attached to in the React example (`BadgeExample.tsx`): an avatar. */
-const ATTACHED_TO = <PtrnAvatar image="/avatar-01.png" name="Andre Giant" />;
-const ATTACHED_TO_HTML = '<ptrn-avatar image="/avatar-01.png" name="Andre Giant"></ptrn-avatar>';
+const ATTACHED_TO = <PtrnAvatar image="/avatar-01.png" name="Maya Patel" />;
+const ATTACHED_TO_HTML = '<ptrn-avatar image="/avatar-01.png" name="Maya Patel"></ptrn-avatar>';
 
 /** The demo state as attributes, in the order the markup shows them. */
 const attributes = ({ count, size, color, surfaceBorder }: Partial<BadgeProps>) => ({

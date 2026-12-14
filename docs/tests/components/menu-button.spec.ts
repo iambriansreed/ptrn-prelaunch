@@ -9,7 +9,7 @@ test('menu button moves focus into its menu, and Escape brings it back', async (
     const trigger = page.locator('[data-main-example] [data-example] button[aria-haspopup="menu"]').first();
     await trigger.click();
 
-    const menu = page.getByRole('menu', { name: 'Actions for Jane Doe' });
+    const menu = page.getByRole('menu', { name: 'Actions for Maya Patel' });
     await expect(menu).toBeVisible();
     const items = menu.getByRole('menuitem');
     await expect(items.first()).toBeFocused();
@@ -25,7 +25,7 @@ test('menu button moves focus into its menu, and Escape brings it back', async (
 test('breadcrumb overflow menu takes focus when it opens', async ({ page }) => {
     await gotoUrl(page, '/breadcrumb');
 
-    const preset = page.getByRole('button', { name: /6 Items/ }).first();
+    const preset = page.getByRole('button', { name: /6 items/i }).first();
     if (await preset.count()) await preset.click();
 
     const overflow = page.locator('[data-main-example] [data-example] button[aria-haspopup="menu"]').first();

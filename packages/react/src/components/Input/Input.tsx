@@ -69,8 +69,8 @@ export type InputProps = CommonProps<'owner' | 'size'> &
  *             <div style={{ width: 320 }}>
  *                 <Field
  *                     controlId="example-control-id"
- *                     helperText="This is an example input field."
- *                     label="Example Input"
+ *                     helperText="Use a short name your team will recognize."
+ *                     label="Project name"
  *                 >
  *                     <Input id="example-control-id" name="example-name" onChange={setValue} value={value} />
  *                 </Field>

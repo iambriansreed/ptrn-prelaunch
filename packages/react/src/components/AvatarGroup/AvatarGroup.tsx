@@ -11,10 +11,10 @@ export type AvatarGroupProps = CommonProps<'style'> & {
      *
      * @example
      *     [
-     *         { name: 'Fezzik', image: '/avatar-01.png' },
-     *         { name: 'Inigo Montoya', initials: 'IM', color: 'info' },
-     *         { name: 'Miracle Max', initials: 'MM', color: 'success' },
-     *         { name: 'Princess Buttercup', showIcon: true },
+     *         { name: 'Maya Patel', image: '/avatar-01.png' },
+     *         { name: 'Marcus Bell', initials: 'MB', color: 'info' },
+     *         { name: 'Sofia Martinez', initials: 'SM', color: 'success' },
+     *         { name: 'Daniel Okafor', showIcon: true },
      *     ];
      *
      * @type Array<AvatarItem>
@@ -60,23 +60,23 @@ export type AvatarGroupProps = CommonProps<'style'> & {
  *         variant="stacked"
  *         items={[
  *             {
- *                 name: 'Alice Johnson',
+ *                 name: 'Maya Patel',
  *                 image: '/avatar-01.png',
  *             },
  *             {
- *                 name: 'Bob Smith',
+ *                 name: 'Marcus Bell',
  *                 image: '/avatar-02.png',
  *             },
  *             {
- *                 name: 'Charlie Brown',
+ *                 name: 'Sofia Martinez',
  *                 image: '/avatar-03.png',
  *             },
  *             {
- *                 name: 'Diana Prince',
+ *                 name: 'Daniel Okafor',
  *                 image: '/avatar-04.png',
  *             },
  *             {
- *                 name: 'Ethan Hunt',
+ *                 name: 'Elena Rossi',
  *                 image: '/avatar-05.png',
  *             },
  *         ]}

@@ -85,11 +85,11 @@ function SnackbarWc(props: DemoProps) {
             >
                 {slotted(props.icon)}
             </PtrnSnackbar>
-            <PtrnButton data-inline label="Launch Inline Snackbar" size="medium" />
+            <PtrnButton data-inline label="Launch inline snackbar" size="medium" />
             <br />
-            <PtrnButton data-managed label="Launch Managed Snackbar" />
+            <PtrnButton data-managed label="Launch managed snackbar" />
             <br />
-            <PtrnButton data-clear label="Clear Managed Snackbar" />
+            <PtrnButton data-clear label="Clear managed snackbar" />
             <PtrnSnackbarManager />
         </div>
     );

@@ -13,9 +13,11 @@ export type DialogCloseDetail = { reason: 'escape' | 'scrim' };
  * Also known as: Tray, Drawer, Flyout, Sheet. `ptrn-modal` builds the standard header and footer on top of it.
  *
  * With `open` the element shows its content in a native `<dialog>` opened with `showModal()`: in the top layer, with
- * the rest of the page inert and its scrolling locked. Focus moves to the first control inside, Tab and Shift+Tab stay
+ * the rest of the page inert and its scrolling locked. Focus moves to the first control inside, passing over a close
+ * button marked `data-dialog-close` (or to the dialog itself when there is no other control), Tab and Shift+Tab stay
  * inside, and closing returns focus to where it was. Escape and a click on the scrim fire `ptrn-close`, then close the
- * dialog unless the event is cancelled (`preventDefault()`), so the page can keep it open or close it itself.
+ * dialog unless the event is cancelled (`preventDefault()`), so the page can keep it open or close it itself. Mark your
+ * close button so it is not the first thing read out.
  *
  * The dialog needs a name. `aria-labelledby` cannot reach from the `<dialog>` in the shadow root to a heading in your
  * content, so give the element `labelledby` with the heading's id (the element copies its text), or `label`.
@@ -154,13 +156,16 @@ export class PtrnDialog extends LitElement {
         document.documentElement.style.overflow = 'hidden';
         // Watch the content the name and description are read from.
         this._observer.observe(this.getRootNode(), { subtree: true, childList: true, characterData: true });
-        // Slotted elements render a microtask later; focus the first control once they have.
+        // Slotted elements render a microtask later; focus the first control once they have. A close button (marked
+        // data-dialog-close) is passed over: focused on open it is read out before anything the dialog says and shows
+        // its tooltip without anyone asking. It stays one Tab away, and with no other control the box itself, named by
+        // the heading, takes focus.
         await Promise.all(
             [...this.querySelectorAll('*')].map((element) => (element as Partial<LitElement>).updateComplete),
         );
         if (!this.open) return;
         const box = this._box;
-        if (box) (tabbables(box)[0] ?? box).focus();
+        if (box) (tabbables(box, '[data-dialog-close]')[0] ?? box).focus();
     }
 
     private _hide(dialog: HTMLDialogElement) {

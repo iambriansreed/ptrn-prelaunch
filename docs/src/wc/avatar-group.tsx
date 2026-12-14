@@ -52,11 +52,11 @@ function avatarGroupToHtml({ items = [], ...props }: Partial<AvatarGroupProps>) 
 const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
 <ptrn-avatar-group max="3" size="medium">
-    <ptrn-avatar name="Fezzik" image="/avatar-01.png"></ptrn-avatar>
-    <ptrn-avatar name="Inigo Montoya" initials="IM" color="info"></ptrn-avatar>
-    <ptrn-avatar name="Miracle Max" color="success"></ptrn-avatar>
-    <ptrn-avatar name="Princess Buttercup" show-icon color="accent-cool"></ptrn-avatar>
-    <ptrn-avatar name="Westley" image="/avatar-02.png"></ptrn-avatar>
+    <ptrn-avatar name="Maya Patel" image="/avatar-01.png"></ptrn-avatar>
+    <ptrn-avatar name="Marcus Bell" initials="MB" color="info"></ptrn-avatar>
+    <ptrn-avatar name="Sofia Martinez" color="success"></ptrn-avatar>
+    <ptrn-avatar name="Daniel Okafor" show-icon color="accent-cool"></ptrn-avatar>
+    <ptrn-avatar name="Elena Rossi" image="/avatar-05.png"></ptrn-avatar>
 </ptrn-avatar-group>`;
 
 export const avatarGroupWc: WebComponentDemo = {

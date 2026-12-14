@@ -38,11 +38,11 @@ export type ButtonDockProps = {
  *     <ButtonDock
  *         primaryButton={{
  *             children: 'Send',
- *             label: 'send',
+ *             label: 'Send',
  *         }}
  *         secondaryButton={{
  *             children: 'Cancel',
- *             label: 'cancel',
+ *             label: 'Cancel',
  *         }}
  *     />;
  *

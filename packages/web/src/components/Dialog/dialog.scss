@@ -122,6 +122,10 @@ dialog[data-ptrn='dialog'] {
     pointer-events: all;
     text-align: start;
     position: absolute;
+
+    // The border sets the box apart where the shadow cannot: on a dark page a dark shadow does not show. Menu draws
+    // the same one.
+    border: var(--usa-spacing-1px) solid var(--theme-color-base-lighter);
     box-shadow: var(--card-shadow);
     background: var(--theme-body-background-color);
     color: var(--theme-body-text-color);

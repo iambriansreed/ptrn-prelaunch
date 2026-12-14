@@ -29,8 +29,7 @@ so a drift between the Design Kit and the system's code is caught and reviewed r
 | **Component** | `--component-*` | `--component-button-padding`                | The component spec in Figma.                            |
 
 Components reach for the highest tier that expresses the intent. A button's background is a theme or component token,
-never `--usa-color-blue-60v` directly, because the theme is what changes between `default`, `project-theme` and
-`project-theme-dark`.
+never `--usa-color-blue-60v` directly, because the theme is what changes from one `data-uswds-theme` to the next.
 
 ## Modes
 
@@ -39,14 +38,25 @@ A collection with several modes is switched with its own `data-*` attribute on `
 `tokens.css` lists every attribute and its values. A token that aliases a themed token changes with it, so most
 components never need to know which mode is active.
 
-### The dark theme
+### The color themes
 
-`project-theme-dark` is derived from `project-theme` by `@ptrn/styles` rather than exported from Figma, because the
-kit's dark mode only swaps ink and ink-reverse. The rule mirrors each color family's ladder (lightest and darkest,
-lighter and darker, light and dark trade places; medium and vivid stay), keeps the base ladder one step above the
-gray-90 page, and swaps the transparent blacks and whites of the disabled tones. The U.S. Web Design System's grade
-arithmetic makes the contrast hold by construction: text and background grades 50 apart meet 4.5:1, so a `dark` tone
-on the page or on `base-lightest` passes in both themes.
+The kit's two themes are both blue on gray, so ptrn adds five that look different: `forest`, `lagoon`, `plum`, `berry`
+and `clay`. They follow the agency themes of state design systems such as Oklahoma's: one shared system, themes named
+after places in nature, each its own palette. Each is `default` with its role ladders (primary, secondary, the two
+accents and base) and focus ring moved to other U.S. Web Design System color families, and its own corner shape through
+the `border-radius` tokens: round for `forest`, `lagoon` and `berry`, square for `clay`, the kit's for `plum`. Every
+tone keeps its grade, and grades are set by luminance, so the contrast built into `default` holds in each. The state
+colors (info, success, warning, error) stay as they are, so they keep their meaning in every theme.
+
+### The dark themes
+
+Every light theme has a dark version, named with `-dark`: `default-dark`, `project-theme-dark`, `forest-dark` and so on.
+`@ptrn/styles` derives them rather than exporting them from Figma, because the kit's dark mode only swaps ink and
+ink-reverse. The rule mirrors each color family's ladder (lightest and darkest, lighter and darker, light and dark trade
+places; medium and vivid stay), keeps the base ladder one step above the grade 90 page (in the light theme's own gray),
+and swaps the transparent blacks and whites of the disabled tones. The U.S. Web Design System's grade arithmetic makes
+the contrast hold by construction: text and background grades 50 apart meet 4.5:1, so a `dark` tone on the page or on
+`base-lightest` passes in every theme.
 
 Components therefore pick tones by role, not by name: `medium` tones are fills that carry white text, `dark` and
 `darker` tones (and `--component-link-color`) are text on the page, `lightest` and `lighter` are surfaces and borders.

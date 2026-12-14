@@ -26,7 +26,7 @@ export const spec: ComponentSpec = {
             part: 'toggle',
             role: 'combobox',
             description:
-                'An icon-only control labelled "Open Time Picker" or "Close Time Picker", with aria-haspopup dialog, aria-expanded and aria-controls naming the open popup.',
+                'An icon-only control labelled "Open time picker" or "Close time picker", with aria-haspopup dialog, aria-expanded and aria-controls naming the open popup.',
         },
         {
             part: 'popup',
@@ -66,7 +66,7 @@ export const spec: ComponentSpec = {
     ],
     accessibility: {
         roles: 'A group holding three spinbuttons, with aria-valuemin and aria-valuemax on the numeric ones and aria-valuetext on all, and a combobox toggle with aria-haspopup dialog, aria-expanded and aria-controls naming the popup. The popup is a dialog with aria-modal holding three listboxes; their options carry aria-selected and each listbox names its active option through aria-activedescendant. disabled and readOnly reach the segments as aria-disabled and aria-readonly and the toggle as aria-disabled; invalid reaches the segments as aria-invalid, so each one is announced as invalid when it takes focus.',
-        labels: 'The group is named by aria-label, "Time picker" unless given another, and described by aria-describedby or, when given, aria-errormessage. The segments are "hours", "minutes" and "meridiem"; the toggle is "Open Time Picker" or "Close Time Picker"; the popup is "Select time" and its listboxes "Select hours", "Select minutes" and "Select meridiem". A Field label points at the hidden input, so it focuses the field but does not name the group.',
+        labels: 'The group is named by aria-label, "Time picker" unless given another, and described by aria-describedby or, when given, aria-errormessage. The segments are "hours", "minutes" and "meridiem"; the toggle is "Open time picker" or "Close time picker"; the popup is "Select time" and its listboxes "Select hours", "Select minutes" and "Select meridiem". A Field label points at the hidden input, so it focuses the field but does not name the group.',
         focus: 'Native focus moves through the segments and then the toggle. Opening the popup moves focus to the hours listbox and holds it in the popup; choosing an option moves it to the next listbox, and choosing a meridiem or pressing Escape closes the popup and returns focus to the toggle. Disabled and read-only fields are not in the tab order and do not open.',
         targetSize: 44,
     },

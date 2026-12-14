@@ -22,7 +22,7 @@ function SkeletonTextElement({ children, ...props }: SkeletonTextProps) {
 
 /**
  * The React demo state (the props table) rendered as the element, through the React example's own render, so the
- * "Loading Transition" preset swaps the placeholder for text after three seconds on both tabs.
+ * "Loading transition" preset swaps the placeholder for text after three seconds on both tabs.
  */
 function SkeletonTextWc(props: Partial<SkeletonTextProps>) {
     const { preset } = useComponentContext();

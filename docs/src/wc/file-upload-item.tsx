@@ -55,15 +55,15 @@ function fileUploadItemToHtml(props: Props) {
 const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
 <ptrn-file-upload-item
-    id="dunder"
-    file-name="dunder-mifflin-paper-co.jpg"
+    id="team-photo"
+    file-name="team-photo.jpg"
     file-size="1.43"
     status="uploading"
     progress="40"
 ></ptrn-file-upload-item>
 
 <script>
-    document.getElementById('dunder').addEventListener('ptrn-cancel', (event) => {
+    document.getElementById('team-photo').addEventListener('ptrn-cancel', (event) => {
         console.log('Cancel', event.detail.fileName);
     });
 </script>`;

@@ -42,7 +42,7 @@ const columns: TableColumn<ColorTableRow>[] = [
         width: '60px',
     },
     {
-        label: 'Variable Name',
+        label: 'Variable name',
         key: 'cssVariable',
         formatter(row: ColorTableRow) {
             return (

@@ -6,11 +6,11 @@ import { render } from '-/rtl/util';
 const TestBed = () => (
     <Field
         controlId="example-field-id"
-        errorMessage="This is an error message."
-        helperText="This is an example description."
-        label="Example label"
+        errorMessage="Enter a project name."
+        helperText="Use a short name your team will recognize."
+        label="Project name"
     >
-        <Input id="example-field-id" name="example-text" onChange={() => {}} value="Input text" />
+        <Input id="example-field-id" name="example-text" onChange={() => {}} value="Website redesign" />
     </Field>
 );
 
@@ -20,6 +20,6 @@ describe('Field (RTL)', () => {
     it('renders', () => {
         const { getByText } = render(<TestBed />);
 
-        expect(getByText('Example label')).toBeInTheDocument();
+        expect(getByText('Project name')).toBeInTheDocument();
     });
 });

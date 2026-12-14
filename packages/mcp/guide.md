@@ -23,7 +23,7 @@ Follow this when generating UI. Look components up with `search_components` and 
 ## Tokens, not hardcoded values
 
 - Colors, spacing, radii, shadows and type sizes come from the USWDS CSS variables: `var(--usa-spacing-2)`, not `16px`; a `--theme-color-*` variable, not `#fff`. Look them up with `get_tokens`.
-- Theme tokens change with the USWDS theme (`data-uswds-theme`, including `project-theme-dark`), so using them keeps every theme working. A hardcoded color breaks it.
+- Theme tokens change with the USWDS theme (`data-uswds-theme`: `default`, `project-theme`, the color themes `forest`, `lagoon`, `plum`, `berry` and `clay`, and a `-dark` version of each), so using them keeps every theme working. A hardcoded color breaks it.
 - Prefer a component prop over custom CSS. When custom CSS is unavoidable, use tokens in it.
 
 ## Accessibility

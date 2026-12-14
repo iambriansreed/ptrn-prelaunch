@@ -9,11 +9,11 @@ import { render, screen } from '-/rtl/util';
 const Subject = (props: Partial<CheckboxOptionProps>) => (
     <CheckboxOption
         checked
-        description="This is an example checkbox option."
-        label="Example Checkbox"
-        name="example-checkbox-name"
+        description="One email a week. You can unsubscribe at any time."
+        label="Subscribe to the newsletter"
+        name="newsletter"
         onChange={() => {}}
-        value="example-checkbox-value"
+        value="subscribed"
         {...props}
     />
 );
@@ -22,7 +22,7 @@ describe('CheckboxOption (RTL)', () => {
     it('renders', () => {
         render(<Subject />);
 
-        expect(screen.getByText('Example Checkbox')).toBeInTheDocument();
+        expect(screen.getByText('Subscribe to the newsletter')).toBeInTheDocument();
     });
 });
 
@@ -30,9 +30,11 @@ describeBehaviors(spec, {
     renders: () => {
         render(<Subject />);
 
-        expect(screen.getByText('This is an example checkbox option.')).toBeInTheDocument();
+        expect(screen.getByText('One email a week. You can unsubscribe at any time.')).toBeInTheDocument();
         expect(
-            screen.getByRole('checkbox', { name: 'Example Checkbox - This is an example checkbox option.' }),
+            screen.getByRole('checkbox', {
+                name: 'Subscribe to the newsletter - One email a week. You can unsubscribe at any time.',
+            }),
         ).toBeChecked();
     },
     toggle: async () => {
@@ -40,7 +42,7 @@ describeBehaviors(spec, {
         const onChange = jest.fn();
         render(<Subject checked={false} onChange={onChange} />);
 
-        await user.click(screen.getByText('Example Checkbox'));
+        await user.click(screen.getByText('Subscribe to the newsletter'));
         expect(onChange).toHaveBeenLastCalledWith(true, expect.anything());
 
         screen.getByRole('checkbox').focus();
@@ -54,7 +56,7 @@ describeBehaviors(spec, {
 
         expect(screen.getByRole('checkbox')).toBeDisabled();
         expect(document.querySelector('[data-ptrn="list-item"]')).toHaveAttribute('data-disabled');
-        await user.click(screen.getByText('Example Checkbox'));
+        await user.click(screen.getByText('Subscribe to the newsletter'));
         expect(onChange).not.toHaveBeenCalled();
     },
     'axe-clean': hasNoBasicA11yIssues(<Subject />),

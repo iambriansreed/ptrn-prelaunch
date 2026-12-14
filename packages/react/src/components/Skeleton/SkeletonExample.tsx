@@ -6,7 +6,7 @@ import { ComponentExample, ComponentExampleRenderProps, Preset } from '-/utils/d
 
 export const presets: Preset<SkeletonProps>[] = [
     {
-        label: 'Loading Transition',
+        label: 'Loading transition',
         propState: {
             width: '100px',
             height: '100px',
@@ -16,7 +16,7 @@ export const presets: Preset<SkeletonProps>[] = [
 
 export const SkeletonExample: ComponentExample<SkeletonProps> = {
     render: ({ props, preset, Component }) => {
-        if (preset?.label === 'Loading Transition') return <SkeletonTransition Component={Component} props={props} />;
+        if (preset?.label === 'Loading transition') return <SkeletonTransition Component={Component} props={props} />;
 
         return <Component {...props} />;
     },
@@ -44,6 +44,6 @@ const PROP_VARIANT_CHILDREN: Record<SkeletonVariant, SkeletonProps['children']> 
             Loaded
         </ExamplePlaceholder>
     ),
-    profile: <Avatar color="error" name="Bob Robertson" />,
+    profile: <Avatar color="error" name="Maya Patel" />,
     thumbnail: <ExamplePlaceholder height="100px" width="100px" />,
 };

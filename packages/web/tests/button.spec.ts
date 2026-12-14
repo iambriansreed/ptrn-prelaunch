@@ -9,7 +9,7 @@ const ADD = icon('Add');
 
 /** Mirrors the presets in `packages/react/src/components/Button/ButtonExample.tsx`. */
 const PRESETS = {
-    'Icon & Text': `<ptrn-button label="Add">${ADD}</ptrn-button>`,
+    'Icon and text': `<ptrn-button label="Add">${ADD}</ptrn-button>`,
     'Text only': '<ptrn-button label="Add"></ptrn-button>',
     'Icon only': `<ptrn-button icon-only label="Add">${ADD}</ptrn-button>`,
 };
@@ -138,7 +138,7 @@ describeBehaviors(spec, {
         await expect(page.getByRole('button', { name: 'Add' })).toHaveText('Add');
     },
     'icon-decorative': async ({ page }) => {
-        await mount(page, PRESETS['Icon & Text']);
+        await mount(page, PRESETS['Icon and text']);
         const wrapper = page.locator('ptrn-button').locator('[data-button-icon]');
         await expect(wrapper).toHaveAttribute('aria-hidden', 'true');
         await expect(page.getByRole('button', { name: 'Add' })).toHaveText('Add');

@@ -46,7 +46,7 @@ function linkToHtml(props: Partial<LinkProps>) {
 
 const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
-<ptrn-link href="https://example.com" label="Example label" trailing-icon="external"></ptrn-link>
+<ptrn-link href="https://example.com/help" label="Help center" trailing-icon="external"></ptrn-link>
 <ptrn-link href="/components" label="All components" trailing-icon="chevron" size="small"></ptrn-link>`;
 
 export const linkWc: WebComponentDemo = {

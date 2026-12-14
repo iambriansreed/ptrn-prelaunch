@@ -81,20 +81,20 @@ export type ButtonProps<As extends ElementType = ElementType> = CommonProps<'ari
  *
  * @example
  *     import { Button } from '@ptrn/react/Button';
- *     import { SvgPerson } from '@ptrn/icons/Person';
+ *     import { SvgAdd } from '@ptrn/icons/Add';
  *
  *     () => {
  *         return (
  *             <div>
  *                 <p>Standard usage</p>
- *                 <Button label="Click Me" onClick={() => action('Button clicked')} icon={<SvgPerson />} />
+ *                 <Button label="Add item" onClick={() => action('Button clicked')} icon={<SvgAdd />} />
  *                 <p style={{ marginTop: '20px' }}>Custom usage</p>
  *                 <Button
- *                     aria-label="Hello world example"
- *                     label="Custom Icon"
+ *                     aria-label="Language"
+ *                     label="Language"
  *                     onClick={() => action('Button clicked')}
  *                     variant="secondary"
- *                     tooltip="Hello world"
+ *                     tooltip="Change language"
  *                 >
  *                     <svg
  *                         focusable="false"

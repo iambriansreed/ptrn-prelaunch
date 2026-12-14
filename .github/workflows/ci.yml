@@ -152,11 +152,18 @@ jobs:
         runs-on: ubuntu-latest
         timeout-minutes: 25
         # Blocking since every theme passed: a violation in any theme fails the run. Fix the component or the token,
-        # never skip, quarantine or retry the row.
+        # never skip, quarantine or retry the row. The color themes share two jobs, light and dark, to keep the job
+        # count down.
         strategy:
             fail-fast: false
             matrix:
-                theme: [default, project-theme, project-theme-dark]
+                theme:
+                    - default
+                    - default-dark
+                    - project-theme
+                    - project-theme-dark
+                    - forest,lagoon,plum,berry,clay
+                    - forest-dark,lagoon-dark,plum-dark,berry-dark,clay-dark
         steps:
             - uses: actions/checkout@v4
             - uses: actions/setup-node@v4
@@ -172,6 +179,14 @@ jobs:
             - run: npm run test:a11y --workspace ptrn-docs
               env:
                   PTRN_THEME: ${{ matrix.theme }}
+            # What axe-core passed, per component and theme. The docs deploy in main.yml publishes it as the evidence
+            # behind each component's "WCAG passed" tag.
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: accessibility-results-${{ strategy.job-index }}
+                  path: docs/accessibility-results
+                  if-no-files-found: error
+                  retention-days: 7
             - uses: actions/upload-artifact@v4
               if: failure()
               with:
@@ -186,7 +201,7 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                theme: [default, project-theme, project-theme-dark]
+                theme: [default, default-dark, project-theme, project-theme-dark]
         steps:
             - uses: actions/checkout@v4
             - uses: actions/setup-node@v4
@@ -200,7 +215,7 @@ jobs:
             - run: npx playwright install --with-deps chromium
               timeout-minutes: 10
             # Every component's main example, and the Web Component tab where one exists, against the baselines in
-            # docs/tests/visual/__screenshots__. A change is reviewed and the baselines updated with the
+            # docs/tests/visual/__screenshots__. Only these four themes have baselines (see components.spec.ts). A change is reviewed and the baselines updated with the
             # "Update visual baselines" workflow, never by loosening the comparison.
             - run: npm run test:visual --workspace ptrn-docs
               env:

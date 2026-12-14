@@ -11,7 +11,7 @@ import { fireEvent, render, screen, waitFor } from '-/rtl/util';
 import { countryCodes, SupportedCountryCode } from '-/utils/countryCodes';
 
 const TestBed = () => (
-    <InputPhone aria-label="Phone number input" name="example-name" onChange={() => {}} value="9375551060" />
+    <InputPhone aria-label="Phone number input" name="example-name" onChange={() => {}} value="2025550142" />
 );
 
 const renderWithCountry = (initialCountryCode: SupportedCountryCode) =>
@@ -109,9 +109,9 @@ describe('InputPhone (RTL)', () => {
 
 describeBehaviors(spec, {
     'renders-input': () => {
-        render(<Subject required value="(937) 555-1060" />);
+        render(<Subject required value="(202) 555-0142" />);
 
-        expect(input()).toHaveValue('(937) 555-1060');
+        expect(input()).toHaveValue('(202) 555-0142');
         expect(input()).toHaveAttribute('name', 'phone');
         expect(input()).toBeRequired();
         expect(input()).toHaveAttribute('autocomplete', 'off');
@@ -218,22 +218,22 @@ describeBehaviors(spec, {
         const onChange = jest.fn();
         const { unmount } = render(<Typed initialCountryCode="US" onChange={onChange} />);
 
-        await user.type(input(), '9375551060');
-        expect(input()).toHaveValue('(937) 555-1060');
+        await user.type(input(), '2025550142');
+        expect(input()).toHaveValue('(202) 555-0142');
         expect(onChange.mock.calls.slice(0, 4)).toEqual([
-            ['9', 'US'],
-            ['93', 'US'],
-            ['(937)', 'US'],
-            ['(937) 5', 'US'],
+            ['2', 'US'],
+            ['20', 'US'],
+            ['(202)', 'US'],
+            ['(202) 5', 'US'],
         ]);
-        expect(onChange).toHaveBeenLastCalledWith('(937) 555-1060', 'US');
+        expect(onChange).toHaveBeenLastCalledWith('(202) 555-0142', 'US');
 
         unmount();
         onChange.mockClear();
         render(<Typed disableFormatting initialCountryCode="US" onChange={onChange} />);
-        await user.type(input(), '9375551060');
-        expect(input()).toHaveValue('9375551060');
-        expect(onChange).toHaveBeenLastCalledWith('9375551060', 'US');
+        await user.type(input(), '2025550142');
+        expect(input()).toHaveValue('2025550142');
+        expect(onChange).toHaveBeenLastCalledWith('2025550142', 'US');
     },
     'digits-only': async () => {
         const user = userEvent.setup();
@@ -358,7 +358,7 @@ describeBehaviors(spec, {
                     initialCountryCode="US"
                     name="phone"
                     onChange={() => {}}
-                    value="(937) 555-1060"
+                    value="(202) 555-0142"
                 />
             </Field>,
         )();

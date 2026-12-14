@@ -82,11 +82,7 @@ export type SelectProps = CommonProps<'size'> &
  *
  *         return (
  *             <div style={{ width: 320 }}>
- *                 <Field
- *                     controlId="example-select"
- *                     helperText="The select allows you to choose one option from a list of options."
- *                     label="Select an option"
- *                 >
+ *                 <Field controlId="example-select" helperText="You can change this later." label="Select an option">
  *                     <Select
  *                         id="example-select"
  *                         name="example-select"

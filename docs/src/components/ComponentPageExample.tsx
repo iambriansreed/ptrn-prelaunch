@@ -54,7 +54,6 @@ export function ComponentPageExample() {
             {component.showExample && (
                 <ErrorLogContext id={errorId}>
                     <CodeExample
-                        accessibility
                         code={
                             framework === 'web-component' && webComponent ? { language: 'html', str: html } : undefined
                         }
@@ -68,16 +67,7 @@ export function ComponentPageExample() {
             )}
             {component.props?.length > 0 && (
                 <>
-                    <div
-                        style={{
-                            display: 'flex',
-                            flexWrap: 'wrap',
-                            alignItems: 'center',
-                            gap: 'var(--usa-spacing-1)',
-                            justifyContent: 'space-between',
-                            marginTop: 'var(--usa-spacing-3)',
-                        }}
-                    >
+                    <div data-heading-row>
                         <h2 title="Props">{component.name}Props</h2>
                         {component.showExample && (
                             <Flex>
@@ -107,7 +97,7 @@ export function ComponentPageExample() {
                                                                     <Tag
                                                                         {...triggerProps}
                                                                         color="info"
-                                                                        label="Design Pattern"
+                                                                        label="Design pattern"
                                                                         size="x-small"
                                                                     />
                                                                 )}
@@ -115,7 +105,7 @@ export function ComponentPageExample() {
                                                         ) : null,
                                                     })) || []
                                             }
-                                            placeholder="Select Preset"
+                                            placeholder="Select preset"
                                             size="small"
                                             value={preset?.value}
                                         />

@@ -18,7 +18,7 @@ export function tokenTier(token: Pick<TokenInfo, 'collection' | 'css'>): string 
     return token.collection;
 }
 
-/** The catalog's address for one token: the token catalog on the Design Tokens page, filtered to it. */
+/** The catalog's address for one token: the token catalog on the design tokens page, filtered to it. */
 export function tokenUrl(css: string): string {
     return `/tokens?token=${encodeURIComponent(css)}#token-catalog`;
 }

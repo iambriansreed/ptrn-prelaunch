@@ -1,6 +1,17 @@
 import '@ptrn/styles/tokens.css';
 import '@ptrn/styles/themes/project-theme.css';
 import '@ptrn/styles/themes/project-theme-dark.css';
+import '@ptrn/styles/themes/default-dark.css';
+import '@ptrn/styles/themes/forest.css';
+import '@ptrn/styles/themes/forest-dark.css';
+import '@ptrn/styles/themes/lagoon.css';
+import '@ptrn/styles/themes/lagoon-dark.css';
+import '@ptrn/styles/themes/plum.css';
+import '@ptrn/styles/themes/plum-dark.css';
+import '@ptrn/styles/themes/berry.css';
+import '@ptrn/styles/themes/berry-dark.css';
+import '@ptrn/styles/themes/clay.css';
+import '@ptrn/styles/themes/clay-dark.css';
 import '@ptrn/styles/themes/default.css';
 import '-/styles/base.scss';
 import { ReactElement } from 'react';

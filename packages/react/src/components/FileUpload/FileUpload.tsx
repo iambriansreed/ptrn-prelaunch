@@ -182,8 +182,8 @@ export function FileUpload({
         setIsDragOver(action === 'over');
     };
 
-    let title = 'Drag and Drop';
-    if (!dragAndDrop) title = multipleFiles ? 'Upload Files' : 'Upload a File';
+    let title = 'Drag and drop';
+    if (!dragAndDrop) title = multipleFiles ? 'Upload files' : 'Upload a file';
 
     return (
         <>

@@ -45,7 +45,7 @@ export const NavSide = () => {
             <Button
                 destructive
                 icon={<SvgDeleteForever />}
-                label="Reset All State"
+                label="Reset all state"
                 onClick={() => {
                     resetGlobalState();
                     setTimeout(() => window.location.reload(), 100);

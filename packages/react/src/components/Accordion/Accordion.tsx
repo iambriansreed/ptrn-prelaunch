@@ -1,4 +1,3 @@
-/* eslint-disable @cspell/spellchecker */
 import './accordion.scss';
 import { SvgKeyboardArrowDown } from '@ptrn/icons/KeyboardArrowDown';
 import { SvgKeyboardArrowUp } from '@ptrn/icons/KeyboardArrowUp';
@@ -75,17 +74,17 @@ export type AccordionProps = {
  *             items={[
  *                 {
  *                     id: 1,
- *                     title: 'Lawrence Welk',
- *                     subtitle: 'The Champagne Music Maker',
+ *                     title: 'How do I reset my password?',
+ *                     subtitle: 'Account',
  *                     children:
- *                         'Lawrence Welk was an American accordionist, bandleader, and television impresario, who hosted The Lawrence Welk Show from 1951 to 1982.',
+ *                         'Select Forgot password on the sign-in page. We will email you a link to choose a new password.',
  *                 },
  *                 {
  *                     id: 2,
- *                     title: 'Myron Floren',
- *                     subtitle: 'The Happy Norwegian',
+ *                     title: 'Can I change my plan later?',
+ *                     subtitle: 'Billing',
  *                     children:
- *                         'Myron Floren was an American accordionist best known as the featured accordionist on The Lawrence Welk Show.',
+ *                         'Yes. Go to Settings, then Billing, and choose a new plan. The change starts on your next billing date.',
  *                 },
  *             ]}
  *         />

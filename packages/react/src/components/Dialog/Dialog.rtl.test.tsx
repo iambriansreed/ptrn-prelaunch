@@ -5,12 +5,13 @@ import { useState } from 'react';
 import { Dialog, DialogProps } from './Dialog';
 import { spec } from './spec';
 import { hasNoBasicA11yIssues } from '-/rtl/hasNoBasicA11yIssues';
+import { withLayout } from '-/rtl/layout';
 import { describeBehaviors } from '-/rtl/spec';
 import { render, screen, waitFor } from '-/rtl/util';
 
 const Content = () => (
     <>
-        <h1 id="title">Dialog Title</h1>
+        <h1 id="title">Dialog title</h1>
         <p>This is the content of the dialog.</p>
         <button type="button">Close</button>
     </>
@@ -41,7 +42,7 @@ describe('Dialog (RTL)', () => {
             </Dialog>,
         );
 
-        expect(screen.getByText('Dialog Title')).toBeInTheDocument();
+        expect(screen.getByText('Dialog title')).toBeInTheDocument();
     });
 });
 
@@ -115,7 +116,7 @@ describeBehaviors(spec, {
             </Dialog>,
         );
 
-        const dialog = screen.getByRole('dialog', { name: 'Dialog Title' });
+        const dialog = screen.getByRole('dialog', { name: 'Dialog title' });
         expect(dialog).toHaveAttribute('aria-modal', 'true');
         expect(dialog).toHaveAttribute('aria-describedby', 'desc');
         expect(dialog).toHaveAttribute('aria-description', 'A description');
@@ -148,6 +149,34 @@ describeBehaviors(spec, {
         await user.keyboard('{Escape}');
         await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
         expect(opener).toHaveFocus();
+    },
+    'skips-close-button': async () => {
+        const restore = withLayout();
+        try {
+            const { unmount } = render(
+                <Dialog aria-labelledby="title" onClose={() => {}} open>
+                    <h1 id="title">Dialog title</h1>
+                    <button data-dialog-close type="button">
+                        Close
+                    </button>
+                    <button type="button">Cancel</button>
+                </Dialog>,
+            );
+            await waitFor(() => expect(screen.getByRole('button', { name: 'Cancel' })).toHaveFocus());
+            unmount();
+
+            render(
+                <Dialog aria-labelledby="title" onClose={() => {}} open>
+                    <h1 id="title">Dialog title</h1>
+                    <button data-dialog-close type="button">
+                        Close
+                    </button>
+                </Dialog>,
+            );
+            await waitFor(() => expect(screen.getByRole('dialog')).toHaveFocus());
+        } finally {
+            restore();
+        }
     },
     'scroll-lock': async () => {
         const user = userEvent.setup();

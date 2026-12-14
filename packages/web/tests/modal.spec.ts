@@ -11,12 +11,12 @@ const modal = (attributes = '', content = 'Example Modal') =>
 /** Mirrors the presets in `packages/react/src/components/Modal/ModalExample.tsx`. */
 const PRESETS = {
     'Modal (confirmation)': modal(
-        'open action-label="Call to Action" cancel-button="Cancel"',
-        '<p>This is a confirmation modal. It has a call to action and a cancel button.</p>',
+        'open action-label="Confirm" cancel-button="Cancel"',
+        '<p>We will send a confirmation link to your new address.</p>',
     ),
     'Modal (scrolling)': modal(
         'open',
-        `<div style="display: flex; flex-direction: column"><p>This is a demo of a scrolling modal.</p>${Array.from(
+        `<div style="display: flex; flex-direction: column"><p>Choose as many as you need. You can change them later in settings.</p>${Array.from(
             { length: 30 },
             (_, index) => `<ptrn-list-item label="Option ${index + 1}"></ptrn-list-item>`,
         ).join('')}</div>`,
@@ -43,10 +43,31 @@ test.describe('ptrn-modal', () => {
         expect(await main.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true);
     });
 
+    // The contained cap was a percentage of the box, whose height follows its content, so it never applied: the box
+    // stayed inside its container while the modal in it ran thousands of pixels past it and nothing scrolled.
+    test('contained, a long content scrolls inside the modal, which stays within its container', async ({ page }) => {
+        const paragraphs = Array.from({ length: 60 }, (_, index) => `<p>Paragraph ${index + 1}</p>`).join('');
+        await mount(
+            page,
+            `<div id="host" style="position: relative; height: 400px">${modal('contained open', paragraphs)}</div>`,
+        );
+        const [host, box, content] = await Promise.all([
+            page.locator('#host').boundingBox(),
+            page.locator('ptrn-modal ptrn-dialog [data-dialog-box]').boundingBox(),
+            page.locator("ptrn-modal [data-ptrn='modal']").boundingBox(),
+        ]);
+        expect(box!.y).toBeGreaterThanOrEqual(host!.y);
+        expect(box!.y + box!.height).toBeLessThanOrEqual(host!.y + host!.height);
+        expect(content!.height).toBeLessThanOrEqual(box!.height);
+        expect(content!.y + content!.height).toBeLessThanOrEqual(host!.y + host!.height);
+        const main = page.locator('ptrn-modal [data-modal-main]');
+        expect(await main.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true);
+    });
+
     test('the footer puts the call to action last in a row, the cancel button before it', async ({ page }) => {
         await mount(page, PRESETS['Modal (confirmation)']);
         const [action, cancel] = await Promise.all([
-            page.getByRole('button', { name: 'Call to Action' }).boundingBox(),
+            page.getByRole('button', { name: 'Confirm' }).boundingBox(),
             page.getByRole('button', { name: 'Cancel' }).boundingBox(),
         ]);
         expect(action!.x).toBeGreaterThan(cancel!.x);
@@ -111,15 +132,20 @@ describeBehaviors(spec, {
     'escape-closes': async ({ page }) => {
         await mount(page, modal('open'));
         await record(page);
-        await expect(page.getByRole('button', { name: 'close' })).toBeFocused();
+        await expect(page.locator('ptrn-modal [data-dialog-box]')).toBeFocused();
         await page.keyboard.press('Escape');
         expect(await logged(page)).toEqual(['close:escape']);
         await expect(dialog(page)).toHaveCount(0);
     },
     'focus-moves-in': async ({ page }) => {
+        await mount(page, modal('action-label="Confirm"'));
+        await page.getByRole('button', { name: 'Open' }).click();
+        await expect(page.getByRole('button', { name: 'Confirm' })).toBeFocused();
+
+        // The close button is the only control, so the modal itself takes focus.
         await mount(page, modal());
         await page.getByRole('button', { name: 'Open' }).click();
-        await expect(page.getByRole('button', { name: 'close' })).toBeFocused();
+        await expect(page.locator('ptrn-modal [data-dialog-box]')).toBeFocused();
     },
     'axe-clean': async ({ page }) => {
         // The box and the scrim fade in, and axe measures contrast on what is painted: without motion they are there at once.

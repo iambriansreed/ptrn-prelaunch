@@ -15,9 +15,9 @@ const inputNumber = (attributes = '') => {
 
 /** Mirrors `packages/react/src/components/InputNumber/InputNumberExample.tsx` and its usage example. */
 const PRESETS = {
-    Default: inputNumber('aria-label="input number aria-label" value=""'),
+    Default: inputNumber('aria-label="Team size" value=""'),
     Left: inputNumber('align="left"'),
-    Field: `<div style="width: 320px"><ptrn-input-number label="Example Input Number" helper-text="The input number allows you to increment or decrement a value." name="example-name"></ptrn-input-number></div>`,
+    Field: `<div style="width: 320px"><ptrn-input-number label="Team size" helper-text="Count everyone who needs access." name="example-name"></ptrn-input-number></div>`,
     Error: `<div style="width: 320px"><ptrn-input-number label="Guests" error-message="Enter at least one guest" name="guests" min="1"></ptrn-input-number></div>`,
 };
 
@@ -89,10 +89,8 @@ test.describe('ptrn-input-number', () => {
         await mount(page, '<ptrn-input-number></ptrn-input-number>');
         await expect(field(page)).toHaveAccessibleName('Input number');
         await mount(page, PRESETS.Field);
-        await expect(field(page)).toHaveAccessibleName('Example Input Number');
-        await expect(field(page)).toHaveAccessibleDescription(
-            'The input number allows you to increment or decrement a value.',
-        );
+        await expect(field(page)).toHaveAccessibleName('Team size');
+        await expect(field(page)).toHaveAccessibleDescription('Count everyone who needs access.');
     });
 
     test('align="left" puts both buttons after the field', async ({ page }) => {

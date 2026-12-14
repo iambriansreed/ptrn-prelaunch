@@ -4,11 +4,11 @@ import { ComponentExampleFn, Preset } from '-/utils/demo';
 
 export const presets: Preset<EmptyStateProps>[] = [
     {
-        label: 'With Custom Content',
+        label: 'With custom content',
         propState: {
             callToAction: undefined,
-            body: 'No results found',
-            header: "We couldn't find any matching results. Try changing your search.",
+            body: "We couldn't find any matching results. Try changing your search.",
+            header: 'No results found',
             children: (
                 <ExamplePlaceholder
                     label="Illustration slot or icon slot"
@@ -27,13 +27,13 @@ export const EmptyStateExample: ComponentExampleFn<EmptyStateProps> = ({ action 
     render: ({ props: { children, ...props }, Component }) => <Component {...props}>{children}</Component>,
     presets: [
         {
-            label: 'With CallToAction',
+            label: 'With call to action',
             propState: {
-                body: 'Example body',
-                header: 'Example header',
+                body: 'Add a card to pay for your orders.',
+                header: 'No payment methods',
                 callToAction: {
                     label: 'Add payment method',
-                    onClick: () => action('Add payment method clicked!'),
+                    onClick: () => action('Add payment method clicked'),
                 },
                 children: undefined,
             },

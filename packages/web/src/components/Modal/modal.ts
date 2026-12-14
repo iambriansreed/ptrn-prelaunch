@@ -160,6 +160,7 @@ export class PtrnModal extends LitElement {
                 <div data-modal-header>
                     <div data-modal-title>${this.header}</div>
                     <ptrn-button
+                        data-dialog-close
                         icon-only
                         label="close"
                         size=${this._mobile ? 'medium' : 'small'}

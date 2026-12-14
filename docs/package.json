@@ -23,6 +23,7 @@
         "test:dev": "TEST_URL=http://localhost:8055 playwright test",
         "test": "playwright test",
         "test:a11y": "PTRN_A11Y=1 playwright test",
+        "accessibility:report": "vite-node ./.scripts/accessibility-report.ts",
         "preview": "vite preview --host 127.0.0.1 --port 8055 --strictPort",
         "test:visual": "PTRN_VISUAL=1 playwright test",
         "test:visual:update": "PTRN_VISUAL=1 playwright test --update-snapshots"
@@ -35,10 +36,9 @@
     "dependencies": {
         "@axe-core/playwright": "^4.10.1",
         "@ptrn/icons": "*",
-        "@ptrn/styles": "*",
         "@ptrn/react": "*",
+        "@ptrn/styles": "*",
         "@ptrn/web": "*",
-        "axe-core": "^4.10.2",
         "highlight.js": "^11.11.1",
         "markdown-to-jsx": "^7.7.4",
         "marked": "^15.0.6",

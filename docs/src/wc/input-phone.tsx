@@ -43,8 +43,8 @@ const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web
 
 <form style="width: 320px">
     <ptrn-input-phone
-        label="Example Input Phone"
-        helper-text="The phone input allows you to enter a phone number with country code."
+        label="Phone number"
+        helper-text="Include the area code."
         country-code="US"
         name="example-name"
     ></ptrn-input-phone>

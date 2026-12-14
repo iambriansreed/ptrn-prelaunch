@@ -158,7 +158,7 @@ export function useComponentDemo(componentName: MetaComponentName) {
 
             presets.push(
                 {
-                    label: 'No Preset',
+                    label: 'No preset',
                     value: NO_PRESET_VALUE,
                     propState: { ...defaultState, ...componentExample?.defaultState },
                 },

@@ -94,7 +94,7 @@ const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web
 
 <ptrn-table>
     <table>
-        <caption>U.S. States: Capitals and Quick Facts</caption>
+        <caption>U.S. states: capitals and quick facts</caption>
         <thead>
             <tr>
                 <th data-key="state" data-sort="string" data-width="160px">State</th>

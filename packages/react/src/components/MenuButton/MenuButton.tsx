@@ -82,7 +82,7 @@ export type MenuButtonProps = CommonProps<'aria-label' | 'disabled' | 'id' | 'ow
  *             { label: 'Edit', leading: <SvgEdit />, onClick: () => action('Edit chosen') },
  *             { label: 'Delete', leading: <SvgDelete />, onClick: () => action('Delete chosen') },
  *         ]}
- *         label="Actions for Jane Doe"
+ *         label="Actions for Maya Patel"
  *         placement="bottom-end"
  *         variant="tertiary"
  *     />;

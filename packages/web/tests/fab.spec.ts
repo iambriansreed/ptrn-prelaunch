@@ -12,7 +12,7 @@ const box = (html: string) => `<div style="position: relative; height: 200px; wi
 
 /** Mirrors the presets in `packages/react/src/components/Fab/FabExample.tsx` (the Button presets). */
 const PRESETS = {
-    'Icon & Text': box(`<ptrn-fab label="Add">${icon('Add')}</ptrn-fab>`),
+    'Icon and text': box(`<ptrn-fab label="Add">${icon('Add')}</ptrn-fab>`),
     'Text only': box('<ptrn-fab label="Add"></ptrn-fab>'),
     'Icon only': box(`<ptrn-fab icon-only label="Add">${icon('Add')}</ptrn-fab>`),
 };
