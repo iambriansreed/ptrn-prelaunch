@@ -90,7 +90,11 @@ test.describe('ptrn-input-number', () => {
         await expect(field(page)).toHaveAccessibleName('Input number');
         await mount(page, PRESETS.Field);
         await expect(field(page)).toHaveAccessibleName('Team size');
+        await expect(field(page)).not.toHaveAttribute('aria-label');
         await expect(field(page)).toHaveAccessibleDescription('Count everyone who needs access.');
+        // An aria-label wins over the label.
+        await mount(page, '<ptrn-input-number label="Team size" aria-label="Seats"></ptrn-input-number>');
+        await expect(field(page)).toHaveAccessibleName('Seats');
     });
 
     test('align="left" puts both buttons after the field', async ({ page }) => {

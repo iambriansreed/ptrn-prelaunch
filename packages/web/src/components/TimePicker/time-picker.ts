@@ -53,11 +53,12 @@ type Internals = ElementInternals & { ariaDescribedByElements?: Element[] | null
  *
  * It is a form control: in a form it submits its value under its `name`, a `<label for>` pointing at it focuses the
  * hours, a form reset restores the `value` attribute and a disabled fieldset disables it. The element itself is the
- * group: name it with `aria-label` ("Time picker" by default) and describe it with `aria-describedby`; with no
- * `aria-describedby`, an `aria-errormessage` id describes it instead. The segments are spinbuttons ("hours", "minutes",
- * "meridiem") that take digits, A and P, the arrow keys and Backspace. The toggle is a combobox that opens a modal
- * "Select time" dialog with three listboxes; choosing a meridiem, Escape or a click outside closes it and returns focus
- * to the toggle. `invalid` marks every segment `aria-invalid`.
+ * group. A `<label>` for it (pointing at its `id` or wrapping it) names the group, as the Field label names the React
+ * one; an `aria-label` on the element still wins. With neither the group is "Time picker". Describe it with
+ * `aria-describedby`; with no `aria-describedby`, an `aria-errormessage` id describes it instead. The segments are
+ * spinbuttons ("hours", "minutes", "meridiem") that take digits, A and P, the arrow keys and Backspace. The toggle is a
+ * combobox that opens a modal "Select time" dialog with three listboxes; choosing a meridiem, Escape or a click outside
+ * closes it and returns focus to the toggle. `invalid` marks every segment `aria-invalid`.
  *
  * How the React props carry over:
  *
@@ -66,7 +67,7 @@ type Internals = ElementInternals & { ariaDescribedByElements?: Element[] | null
  * | `value`             | `value` attribute and property | "HH:mm"; the attribute is the default a reset restores.  |
  * | `onChange`          | `ptrn-change` event            | `detail.value`. The element also sets `value`.           |
  * | `name`              | `name` attribute               | Submitted with the form through ElementInternals.        |
- * | `id`                | `id` attribute                 | A `<label for>` focuses the hours.                       |
+ * | `id`                | `id` attribute                 | A `<label for>` names the group and focuses the hours.   |
  * | `disabled`          | `disabled` attribute           |                                                          |
  * | `readOnly`          | `readonly` attribute           |                                                          |
  * | `invalid`           | `invalid` attribute            |                                                          |
@@ -135,7 +136,6 @@ export class PtrnTimePicker extends LitElement {
         super();
         this._internals = this.attachInternals() as Internals;
         this._internals.role = 'group';
-        this._internals.ariaLabel = 'Time picker';
         this.value = '';
         this.name = '';
         this.disabled = false;
@@ -188,6 +188,7 @@ export class PtrnTimePicker extends LitElement {
         // The role is on the element as well as in its internals, so tools that read attributes (axe, test locators)
         // see the group that the aria-label and aria-describedby on it belong to.
         if (!this.hasAttribute('role')) this.setAttribute('role', 'group');
+        this._name();
         this._describe();
     }
 
@@ -199,6 +200,17 @@ export class PtrnTimePicker extends LitElement {
     protected firstUpdated() {
         // The toggle shows its label as a tooltip while hovered or focused, as the React icon-only Button does.
         this._tooltip.attach(this._toggle);
+    }
+
+    /**
+     * "Time picker" names the group only when no `<label>` does. The default is an aria-label (through the internals),
+     * which would win over the label, as the React default would over the Field label. The label points at the element
+     * itself, so the browser names the group from it once the default is gone; React needs aria-labelledby because its
+     * label points at a hidden input. Checked when the element connects and each time it renders, so a label added
+     * later counts from the next render. An `aria-label` attribute on the element wins over both.
+     */
+    private _name() {
+        this._internals.ariaLabel = this._internals.labels?.length ? null : 'Time picker';
     }
 
     /** An `aria-errormessage` id describes the group, as React puts it in place of aria-describedby. */
@@ -234,6 +246,7 @@ export class PtrnTimePicker extends LitElement {
             const text = segmentText(kind, parts[kind]);
             if (segment && segment.textContent !== text) segment.textContent = text;
         }
+        this._name();
         this._describe();
 
         if (changed.has('_open') && this._open) {

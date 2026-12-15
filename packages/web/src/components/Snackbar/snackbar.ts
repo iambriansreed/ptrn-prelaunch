@@ -11,11 +11,13 @@ export type SnackbarCloseDetail = { reason: 'dismiss' | 'timeout' };
  * A brief message about something the user did, shown over the page until it is dismissed or times out.
  *
  * With `open` the element shows its text at the bottom of the screen, in a popover in the top layer, as an alert that
- * is announced when it appears. Focus moves into it and Tab stays inside while it is open, as in React (a click outside
- * lets focus go). For a brief confirmation that needs no action, like "Saved", set `disable-focus-trap`: focus stays
- * where it was and the text is still announced. The dismiss button and the `timeout` fire a cancelable `ptrn-close`,
- * then close it unless the event is cancelled. A snackbar with no dismiss button and no timeout cannot be dismissed, so
- * give it one of the two. `sendSnackbar()` and `ptrn-snackbar-manager` show one from anywhere on the page.
+ * is announced when it appears. Focus stays where it was, as a status message should leave it. Set `focus-trap` to move
+ * focus into the snackbar and keep Tab inside while it is open, as the React `focusTrap` does (a click outside lets
+ * focus go): that interrupts the user's work, so keep it for a message that asks for a decision or carries an action
+ * the user should not miss, and give it a dismiss button. The dismiss button and the `timeout` fire a cancelable
+ * `ptrn-close`, then close it unless the event is cancelled. The timeout runs from opening: changing other attributes
+ * while it is open does not restart it. A snackbar with no dismiss button and no timeout cannot be dismissed, so give
+ * it one of the two. `sendSnackbar()` and `ptrn-snackbar-manager` show one from anywhere on the page.
  *
  * How the React props carry over:
  *
@@ -24,7 +26,7 @@ export type SnackbarCloseDetail = { reason: 'dismiss' | 'timeout' };
  * - `closeButton` (default true) becomes the `hide-close-button` attribute (inverted)
  * - `closeButtonLabel` becomes the `close-button-label` attribute
  * - `icon` becomes the `icon` slot
- * - `disableFocusTrap` becomes the `disable-focus-trap` attribute
+ * - `focusTrap` becomes the `focus-trap` attribute
  *
  * @fires {CustomEvent<{ reason: 'dismiss' | 'timeout' }>} ptrn-close - When the dismiss button is clicked or the
  *   timeout runs out. Cancel it to keep the snackbar open.
@@ -39,7 +41,7 @@ export class PtrnSnackbar extends LitElement {
         timeout: { type: Number },
         hideCloseButton: { type: Boolean, attribute: 'hide-close-button' },
         closeButtonLabel: { type: String, attribute: 'close-button-label' },
-        disableFocusTrap: { type: Boolean, attribute: 'disable-focus-trap' },
+        focusTrap: { type: Boolean, attribute: 'focus-trap' },
         _hasIcon: { state: true },
         _truncated: { state: true },
     };
@@ -56,8 +58,8 @@ export class PtrnSnackbar extends LitElement {
     declare hideCloseButton: boolean;
     /** The label of the dismiss button. */
     declare closeButtonLabel: string;
-    /** Lets Tab leave the snackbar. */
-    declare disableFocusTrap: boolean;
+    /** Moves focus into the snackbar when it opens and keeps Tab inside until it closes. */
+    declare focusTrap: boolean;
     declare _hasIcon: boolean;
     /** Whether the text was cut short when last hovered, which renders its tooltip. */
     declare _truncated: boolean;
@@ -65,6 +67,8 @@ export class PtrnSnackbar extends LitElement {
     private _timer: ReturnType<typeof setTimeout> | undefined;
     /** Where focus was before the snackbar opened, to return it there. */
     private _opener: HTMLElement | null = null;
+    /** Whether focus was inside the snackbar as it closed: only then is it returned to the opener. */
+    private _hadFocus = false;
     /** Tab stays inside until a click outside lets focus go, as React's focus trap does. */
     private _trapping = false;
     private readonly _tooltip = new TooltipController(this, {
@@ -78,7 +82,7 @@ export class PtrnSnackbar extends LitElement {
         this.timeout = undefined;
         this.hideCloseButton = false;
         this.closeButtonLabel = 'Dismiss';
-        this.disableFocusTrap = false;
+        this.focusTrap = false;
         this._hasIcon = false;
         this._truncated = false;
     }
@@ -97,6 +101,12 @@ export class PtrnSnackbar extends LitElement {
         return this.renderRoot.querySelector<HTMLElement>('[data-snackbar-content]');
     }
 
+    protected willUpdate(changed: Map<string, unknown>) {
+        // Read before the render removes the content. Focus anywhere inside it (the dismiss button's own shadow root
+        // included) shows here as the shadow root's active element.
+        if (changed.has('open') && !this.open) this._hadFocus = !!(this.renderRoot as ShadowRoot).activeElement;
+    }
+
     protected updated(changed: Map<string, unknown>) {
         if (changed.has('open')) {
             if (this.open) this._show();
@@ -112,7 +122,7 @@ export class PtrnSnackbar extends LitElement {
         const active = deepActiveElement();
         this._opener = active instanceof HTMLElement && active !== document.body ? active : null;
         this._container?.showPopover();
-        this._trapping = !this.disableFocusTrap;
+        this._trapping = this.focusTrap;
         document.addEventListener('mousedown', this._onDocumentMouseDown);
         await Promise.all(
             [...(this._content?.querySelectorAll('*') ?? [])].map(
@@ -120,15 +130,17 @@ export class PtrnSnackbar extends LitElement {
             ),
         );
         const content = this._content;
-        if (this.open && content && !this.disableFocusTrap) (tabbables(content)[0] ?? content).focus();
+        if (this.open && content && this.focusTrap) (tabbables(content)[0] ?? content).focus();
     }
 
     private _hide() {
         document.removeEventListener('mousedown', this._onDocumentMouseDown);
-        // The content is gone, so focus that was in it fell back to the body: return it to where it came from.
+        // The content is gone, so focus that was in it fell back to the body: return it to where it came from. Focus that
+        // was never in it (no focus-trap, and the dismiss button not used) stays where the user left it.
         const active = deepActiveElement();
-        if (!active || active === document.body) this._opener?.focus();
+        if (this._hadFocus && (!active || active === document.body)) this._opener?.focus();
         this._opener = null;
+        this._hadFocus = false;
     }
 
     private readonly _onDocumentMouseDown = (event: MouseEvent) => {

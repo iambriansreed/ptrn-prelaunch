@@ -206,6 +206,16 @@ export class FieldControl extends LitElement {
         this._internals.setValidity(flags, anchor.validationMessage, anchor);
     }
 
+    /**
+     * The id of the visible label, when `label` draws one, as React's `useFieldLabelId` gives a control inside a
+     * matching Field. A native input is named by the label's `for` on its own. A control that is not, such as a
+     * combobox whose name also carries its value or a group, points `aria-labelledby` at this id, and a control that
+     * has a default name leaves the default out, since `aria-label` would win over the label.
+     */
+    protected get _labelId() {
+        return this.label ? FIELD_IDS.label : undefined;
+    }
+
     /** The aria attributes the control carries: its name, description and error state. */
     protected get _controlAria() {
         return {

@@ -99,6 +99,19 @@ test.describe('ptrn-input', () => {
         await expect(page.getByText('Optional hint')).toHaveAttribute('aria-hidden', 'true');
     });
 
+    // autocomplete was documented and typed as only off and on, so a field could not say it holds a name, an email or a
+    // phone number.
+    test('passes an autocomplete token naming the field purpose to the input, and is off by default', async ({
+        page,
+    }) => {
+        await mount(page, input());
+        await expect(textbox(page)).toHaveAttribute('autocomplete', 'off');
+        await mount(page, input('autocomplete="shipping postal-code"'));
+        await expect(textbox(page)).toHaveAttribute('autocomplete', 'shipping postal-code');
+        await page.locator('ptrn-input').evaluate((el) => ((el as HTMLInputElement).autocomplete = 'email'));
+        await expect(textbox(page)).toHaveAttribute('autocomplete', 'email');
+    });
+
     test('setting value from code fires no event', async ({ page }) => {
         await mount(page, input());
         const log = await recordChanges(page);

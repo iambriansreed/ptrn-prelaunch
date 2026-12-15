@@ -286,6 +286,12 @@ describeBehaviors(spec, {
         await expect(input(page)).toHaveAccessibleName('Phone number input');
         await mount(page, phone('aria-label="Mobile number"'));
         await expect(input(page)).toHaveAccessibleName('Mobile number');
+        // Inside a field the label names the input in place of the default; an aria-label still wins.
+        await mount(page, PRESETS.Field);
+        await expect(input(page)).toHaveAccessibleName('Phone number');
+        await expect(input(page)).not.toHaveAttribute('aria-label');
+        await mount(page, phone('label="Phone number" aria-label="Mobile number"'));
+        await expect(input(page)).toHaveAccessibleName('Mobile number');
         await mount(page, phone('helper-text="Include the area code." error-message="Enter a number"'));
         await expect(input(page)).toHaveAttribute('aria-errormessage', 'error');
         await expect(input(page)).toHaveAttribute('aria-invalid', 'true');

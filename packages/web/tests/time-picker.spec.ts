@@ -155,12 +155,21 @@ describeBehaviors(spec, {
         expect(await segmentsAttribute(page, 'aria-label')).toEqual(['hours', 'minutes', 'meridiem']);
         await expect(toggle(page)).toHaveAccessibleName('Open time picker');
 
+        // A label for the element names the group, as the Field label names the React one. The "Time picker" default
+        // used to win over it, so every time field on a form was called "Time picker".
         await mount(
             page,
             '<label for="arrival">Arrival time</label><ptrn-time-picker id="arrival" name="time" value="13:45"></ptrn-time-picker>',
         );
+        expect(await axNode(page, 'ptrn-time-picker')).toMatchObject({ role: 'group', name: 'Arrival time' });
         await page.getByText('Arrival time').click();
         await expect(segment(page, 'hours')).toBeFocused();
+
+        // A wrapping label names it too, and an aria-label still wins over the label.
+        await mount(page, '<label>Departure time <ptrn-time-picker name="time"></ptrn-time-picker></label>');
+        expect(await axNode(page, 'ptrn-time-picker')).toMatchObject({ role: 'group', name: 'Departure time' });
+        await host(page).evaluate((el) => el.setAttribute('aria-label', 'Leaving'));
+        expect(await axNode(page, 'ptrn-time-picker')).toMatchObject({ role: 'group', name: 'Leaving' });
     },
     described: async ({ page }) => {
         await mount(

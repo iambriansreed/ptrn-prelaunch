@@ -6,9 +6,10 @@ import styles from './input.scss';
 /**
  * An input that allows users to enter text, numbers or symbols in a singular line.
  *
- * The input needs a name: `label` (the visible label a Field gives the React Input) or `aria-label`. It is a form
- * control: it submits `name` and `value` with its form, mirrors the native input's validity, and goes back to its
- * `value` attribute on form reset.
+ * The input needs a name: `label` (the visible label a Field gives the React Input) or `aria-label`. A field that asks
+ * for the user's own details names its purpose with `autocomplete`, such as `email`. It is a form control: it submits
+ * `name` and `value` with its form, mirrors the native input's validity, and goes back to its `value` attribute on form
+ * reset.
  *
  * @fires {CustomEvent<{ value: string }>} ptrn-change - After the user types or clears the field. `detail.value` is the
  *   new value.
@@ -30,8 +31,13 @@ export class PtrnInput extends InputBase {
 
     /** The type of the native input. */
     declare type: 'number' | 'password' | 'text';
-    /** Whether the browser may offer to fill the field. */
-    declare autocomplete: 'off' | 'on';
+    /**
+     * The [autocomplete](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete) attribute of the
+     * input: `off` (the default), `on`, or the tokens naming what the field holds, such as `name`, `email`, `tel` or
+     * `shipping postal-code`. Name the purpose of a field that asks for the user's own details, so the browser can fill
+     * it in and assistive technology can tell what it is for.
+     */
+    declare autocomplete: AutoFill;
     /** Hides the button that clears the field. Keep it unless there is a reason not to. */
     declare hideClearButton: boolean;
     declare _hasLeading: boolean;

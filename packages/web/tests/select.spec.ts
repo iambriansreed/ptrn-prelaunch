@@ -201,6 +201,28 @@ describeBehaviors(spec, {
         await expect(control(page)).toHaveAccessibleName('Letter Alpha');
         await page.locator('ptrn-select').evaluate((el) => el.removeAttribute('aria-label'));
         await expect(control(page)).toHaveAccessibleName('Alpha');
+
+        // The visible label names the control, then the current option, so two selects on one form are told apart.
+        // The label's own text used to be copied into aria-label, so it did not follow the label (" (Required)" left
+        // out), and with no label at all the name was the option alone.
+        const items = OPTIONS.map(item).join('');
+        await mount(
+            page,
+            `<ptrn-select label="Country" value="a">${items}</ptrn-select><ptrn-select label="Region" required>${items}</ptrn-select>`,
+        );
+        const country = control(page).first();
+        await expect(country).toHaveAccessibleName('Country Alpha');
+        await expect(country).toHaveAttribute('aria-labelledby', 'label control');
+        await expect(country).toHaveAttribute('aria-label', 'Alpha');
+        await expect(control(page).last()).toHaveAccessibleName('Region (Required) Select one');
+
+        // An aria-label wins over the label.
+        await page
+            .locator('ptrn-select')
+            .first()
+            .evaluate((el) => el.setAttribute('aria-label', 'Nation'));
+        await expect(country).toHaveAccessibleName('Nation Alpha');
+        await expect(country).not.toHaveAttribute('aria-labelledby');
     },
     'axe-clean': async ({ page }) => {
         for (const html of Object.values(PRESETS)) {

@@ -66,8 +66,9 @@ test.describe('ptrn-otp-input', () => {
 
     test('a label names the cells and the helper text describes the first one', async ({ page }) => {
         await mount(page, PRESETS.Field);
-        await expect(page.getByRole('group', { name: 'Verification code', exact: true })).toBeVisible();
-        await expect(cellAt(page, 1)).toHaveAccessibleName('Verification code digit 1');
+        // The label names them through aria-labelledby, so its " (Required)" is read too, as on a native input.
+        await expect(page.getByRole('group', { name: 'Verification code (Required)', exact: true })).toBeVisible();
+        await expect(cellAt(page, 1)).toHaveAccessibleName('Verification code (Required) digit 1');
         await expect(cellAt(page, 1)).toHaveAccessibleDescription('The six digits we sent you.');
         await expect(cellAt(page, 2)).not.toHaveAttribute('aria-describedby');
     });
@@ -85,6 +86,26 @@ describeBehaviors(spec, {
             await expect(input).toHaveAttribute('autocomplete', 'off');
         }
         expect(await values(page)).toEqual(['1', '2', '', '']);
+
+        // Inside a field the label names the group and every cell, in place of the "OTP input" default; each cell lists
+        // the label and then itself, "digit N".
+        await mount(page, otp('length="4" label="Verification code"'));
+        await expect(group(page)).toHaveAccessibleName('Verification code');
+        await expect(group(page)).toHaveAttribute('aria-labelledby', 'label');
+        await expect(group(page)).not.toHaveAttribute('aria-label');
+        for (let position = 1; position <= 4; position++) {
+            await expect(cellAt(page, position)).toHaveAccessibleName(`Verification code digit ${position}`);
+            await expect(cellAt(page, position)).toHaveAttribute('aria-label', `digit ${position}`);
+        }
+        await expect(cellAt(page, 1)).toHaveAttribute('aria-labelledby', 'label control');
+        await expect(cellAt(page, 3)).toHaveAttribute('aria-labelledby', 'label digit-3');
+
+        // An aria-label still wins over the label.
+        await mount(page, otp('length="4" label="Verification code" aria-label="Code"'));
+        await expect(group(page)).toHaveAccessibleName('Code');
+        await expect(cellAt(page, 2)).toHaveAccessibleName('Code digit 2');
+        await expect(cellAt(page, 2)).not.toHaveAttribute('aria-labelledby');
+        await expect(cellAt(page, 2)).not.toHaveAttribute('id');
     },
     'field-attributes': async ({ page }) => {
         await mount(page, otp('invalid error-message="That code is wrong." label="Code" aria-label="OTP input"'));

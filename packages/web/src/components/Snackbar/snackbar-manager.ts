@@ -13,7 +13,8 @@ export type SendSnackbarOptions = {
     timeout?: number;
     closeButton?: boolean;
     closeButtonLabel?: string;
-    disableFocusTrap?: boolean;
+    /** Moves focus into the snackbar and keeps it there until it closes. Off by default. */
+    focusTrap?: boolean;
     /** The `<svg>` markup of a decorative icon. */
     icon?: string;
     /** Called when the snackbar closes. */
@@ -103,7 +104,7 @@ export class PtrnSnackbarManager extends LitElement {
             open
             text=${current.text}
             timeout=${current.timeout ?? nothing}
-            ?disable-focus-trap=${!!current.disableFocusTrap}
+            ?focus-trap=${!!current.focusTrap}
             ?hide-close-button=${current.closeButton === false}
             @ptrn-close=${this._onClose}
             >${current.icon ? unsafeSVG(current.icon.replace('<svg', '<svg slot="icon"')) : nothing}</ptrn-snackbar

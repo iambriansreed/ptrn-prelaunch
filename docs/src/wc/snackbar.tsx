@@ -15,21 +15,13 @@ const PtrnSnackbarManager = 'ptrn-snackbar-manager' as unknown as ComponentType<
 type DemoProps = Partial<SnackbarProps>;
 
 /** The attributes of `ptrn-snackbar` for the demo state. */
-const snackbarAttributes = ({
-    open,
-    text,
-    timeout,
-    closeButton = true,
-    closeButtonLabel,
-    focusTrap,
-}: DemoProps) => ({
+const snackbarAttributes = ({ open, text, timeout, closeButton = true, closeButtonLabel, focusTrap }: DemoProps) => ({
     open: !!open,
     text,
     timeout: timeout || undefined,
     'hide-close-button': closeButton === false,
     'close-button-label': closeButtonLabel && closeButtonLabel !== 'Dismiss' ? closeButtonLabel : undefined,
-    // ptrn-snackbar still holds focus unless told not to, where the React Snackbar now opts in with focusTrap.
-    'disable-focus-trap': !focusTrap,
+    'focus-trap': !!focusTrap,
 });
 
 /**
@@ -56,7 +48,7 @@ function SnackbarWc(props: DemoProps) {
                     timeout: current.timeout,
                     closeButton: current.closeButton,
                     closeButtonLabel: current.closeButtonLabel,
-                    disableFocusTrap: !current.focusTrap,
+                    focusTrap: current.focusTrap,
                     icon: (await iconHtml(current.icon, '')) || undefined,
                 });
             }
@@ -78,7 +70,7 @@ function SnackbarWc(props: DemoProps) {
         <div ref={ref} style={{ display: 'contents' }}>
             <PtrnSnackbar
                 close-button-label={attributes['close-button-label']}
-                disable-focus-trap={flag(attributes['disable-focus-trap'])}
+                focus-trap={flag(attributes['focus-trap'])}
                 hide-close-button={flag(attributes['hide-close-button'])}
                 open={flag(attributes.open)}
                 text={attributes.text}

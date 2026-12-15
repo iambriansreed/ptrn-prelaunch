@@ -50,8 +50,11 @@ const cloneSlot = (item: Element, slot: string) =>
  * - `placeholder`, `size`, `name`, `disabled`, `readOnly`, `required` and `invalid` become the attributes of the same
  *   names (`readonly`)
  * - `scrollLimit` becomes the `scroll-limit` attribute; `menuWidth` becomes the `menu-width` attribute
- * - `aria-label` becomes the `aria-label` attribute, read before the current option
+ * - `aria-label` becomes the `aria-label` attribute, read before the current option in place of `label`
  * - The surrounding `Field` becomes the `label`, `helper-text` and `error-message` attributes
+ *
+ * The name is a label followed by the current option or the placeholder, so the value is always read: `label` through
+ * `aria-labelledby` ("Country Canada"), else `aria-label`, else the option alone.
  *
  * Escape also closes the list.
  *
@@ -319,7 +322,10 @@ export class PtrnSelect extends FieldControl {
         const aria = this._controlAria;
         const parts = this._selectedParts(selected);
         const current = selected?.label || this.placeholder;
-        const name = [this.ariaLabel || this.label, current].filter(Boolean).join(' ');
+        // As in React: aria-labelledby names the visible label and then the control itself, which reads as its
+        // aria-label, the current option, in that walk. An aria-label wins over the label, so it goes in front instead.
+        const labelledBy = this.ariaLabel ? undefined : this._labelId;
+        const name = labelledBy ? current : [this.ariaLabel, current].filter(Boolean).join(' ');
 
         return html`${this._renderField(
                 html`<button
@@ -332,7 +338,8 @@ export class PtrnSelect extends FieldControl {
                     aria-expanded=${String(this._open)}
                     aria-haspopup="listbox"
                     aria-invalid=${aria.invalid}
-                    aria-label=${name}
+                    aria-label=${name || nothing}
+                    aria-labelledby=${labelledBy ? `${labelledBy} ${FIELD_IDS.control}` : nothing}
                     aria-readonly=${this.readOnly ? 'true' : nothing}
                     aria-required=${this.required ? 'true' : nothing}
                     data-ptrn="select"

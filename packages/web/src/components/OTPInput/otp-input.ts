@@ -11,10 +11,12 @@ const MAX_LENGTH = 10;
  *
  * Each cell takes one character: digits, or letters too when `alphanumeric`. Typing moves to the next cell and
  * Backspace on an empty one moves back; pasting fills the cells from the focused one, keeping only the characters the
- * input accepts ("123-456" fills six cells). Only the filled cells and the next empty one are tab stops. The group and
- * every cell are named from `aria-label` (or `label`), "OTP input" without either, a cell adding its position: "OTP
- * input digit 3". It is a form control: it submits `name` and the code with its form, `required` blocks submission
- * until every cell is filled, and a form reset goes back to the `value` attribute.
+ * input accepts ("123-456" fills six cells). Only the filled cells and the next empty one are tab stops. With `label`,
+ * the group and every cell are named from the visible label through `aria-labelledby`, a cell listing the label and
+ * then itself, whose `aria-label` is "digit N"; an `aria-label` still wins over the label. Without a label they are
+ * named from `aria-label`, "OTP input" by default. Either way a cell adds its position: "OTP input digit 3". It is a
+ * form control: it submits `name` and the code with its form, `required` blocks submission until every cell is filled,
+ * and a form reset goes back to the `value` attribute.
  *
  * @fires {CustomEvent<{ value: string }>} ptrn-change - When the last cell fills: `detail.value` is the whole code. Not
  *   before.
@@ -69,8 +71,23 @@ export class PtrnOTPInput extends FieldControl {
         return this._values.join('').trim();
     }
 
+    /** The aria-label the group and cells are named from. The React default only applies without a visible label. */
     private get _name() {
-        return this.ariaLabel || this.label || 'OTP input';
+        return this.ariaLabel || (this.label ? '' : 'OTP input');
+    }
+
+    /** The visible label, when it names the group and cells: aria-label would win over it, so only without one. */
+    private get _labelledBy() {
+        return this._name ? undefined : this._labelId;
+    }
+
+    /**
+     * A cell's id. The first is the control the label's `for` points at. The others need one only to list themselves
+     * after the label in `aria-labelledby`, where a cell reads as its own aria-label, so a cell is "<label> digit N".
+     */
+    private _cellId(index: number) {
+        if (index === 0) return FIELD_IDS.control;
+        return this._labelledBy ? `digit-${index + 1}` : undefined;
     }
 
     protected willUpdate(changed: PropertyValues) {
@@ -210,17 +227,21 @@ export class PtrnOTPInput extends FieldControl {
         const first = index === 0;
         const focusable = this._canFocus(index);
         const disabled = this._isDisabled;
+        const name = this._name;
+        const labelledBy = this._labelledBy;
+        const id = this._cellId(index);
         return html`<input
             aria-describedby=${first ? aria.describedBy : nothing}
             aria-errormessage=${first ? aria.errorMessage : nothing}
             aria-invalid=${first ? aria.invalid : nothing}
-            aria-label=${`${this._name} digit ${index + 1}`}
+            aria-label=${name ? `${name} digit ${index + 1}` : `digit ${index + 1}`}
+            aria-labelledby=${labelledBy ? `${labelledBy} ${id}` : nothing}
             autocomplete="off"
             data-digit
             data-index=${index}
             data-main-input
             ?data-not-selectable=${!focusable}
-            id=${first ? FIELD_IDS.control : nothing}
+            id=${id ?? nothing}
             inputmode=${this.alphanumeric ? 'text' : 'numeric'}
             maxlength="1"
             name=${this.name ? (first ? this.name : `${this.name}-${index}`) : nothing}
@@ -243,7 +264,8 @@ export class PtrnOTPInput extends FieldControl {
         const length = this._length;
         const indexes = Array.from({ length }, (_, index) => index);
         const group = html`<div
-            aria-label=${this._name}
+            aria-label=${this._name || nothing}
+            aria-labelledby=${this._labelledBy ?? nothing}
             data-ptrn="otp-input"
             data-size=${this.size || 'medium'}
             role="group"

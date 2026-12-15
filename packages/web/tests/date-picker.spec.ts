@@ -117,6 +117,19 @@ describeBehaviors(spec, {
 
         await mount(page, picker('placeholder="Select date"'));
         await expect(input(page)).toHaveAttribute('placeholder', 'Select date');
+
+        // Inside a field the label names the input, so a form with several dates tells them apart; the default would
+        // win over the label, so it is left out. An aria-label still wins.
+        await mount(
+            page,
+            `<ptrn-date-picker id="depart" label="Departure"></ptrn-date-picker><ptrn-date-picker id="return" label="Return"></ptrn-date-picker>`,
+        );
+        const inputs = page.locator('ptrn-date-picker input');
+        await expect(inputs.first()).toHaveAccessibleName('Departure');
+        await expect(inputs.first()).not.toHaveAttribute('aria-label');
+        await expect(inputs.last()).toHaveAccessibleName('Return');
+        await mount(page, picker('label="Departure" aria-label="Outbound date"'));
+        await expect(page.locator('ptrn-date-picker input')).toHaveAccessibleName('Outbound date');
     },
     typing: async ({ page }) => {
         await mount(page, picker('value=""'));
