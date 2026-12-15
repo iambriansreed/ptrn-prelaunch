@@ -324,6 +324,14 @@ describeBehaviors(spec, {
         rerender(<Subject aria-describedby="phone-help" aria-errormessage="phone-error" />);
         expect(input()).toHaveAttribute('aria-describedby', 'phone-help');
         expect(input()).toHaveAttribute('aria-errormessage', 'phone-error');
+
+        // The default aria-label used to win over the Field label, so the visible label did not name the input.
+        rerender(
+            <Field controlId="phone" label="Work phone">
+                <Subject id="phone" />
+            </Field>,
+        );
+        expect(input()).toHaveAccessibleName('Work phone');
     },
     'render-flag': async () => {
         const user = userEvent.setup();

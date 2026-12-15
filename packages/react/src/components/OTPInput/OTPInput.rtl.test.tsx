@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { OTPInput, OTPInputProps } from './OTPInput';
 import { presets } from './OTPInputExample';
 import { spec } from './spec';
+import { Field } from '-/components/Field';
 import { hasNoBasicA11yIssues } from '-/rtl/hasNoBasicA11yIssues';
 import { describeBehaviors } from '-/rtl/spec';
 import { fireEvent, render, screen } from '-/rtl/util';
@@ -27,7 +28,7 @@ describe('OTPInput (RTL)', () => {
 
 describeBehaviors(spec, {
     'renders-cells': () => {
-        render(<Subject defaultValue="12" length={4} />);
+        const { unmount } = render(<Subject defaultValue="12" length={4} />);
 
         expect(screen.getByRole('group', { name: 'OTP input' })).toBeInTheDocument();
         const inputs = screen.getAllByRole('textbox');
@@ -38,6 +39,24 @@ describeBehaviors(spec, {
             expect(input).toHaveAttribute('autocomplete', 'off');
         });
         expect(values()).toEqual(['1', '2', '', '']);
+        unmount();
+
+        // The default "OTP input" aria-label used to win over the Field label, on the group and on every cell.
+        render(
+            <Field controlId="code" label="Verification code">
+                <Subject id="code" length={3} />
+            </Field>,
+        );
+
+        expect(screen.getByRole('group', { name: 'Verification code' })).toHaveAttribute('data-ptrn', 'otp-input');
+        expect(screen.getAllByRole('textbox').map((input) => input.id)).toEqual([
+            'code',
+            'code-digit-2',
+            'code-digit-3',
+        ]);
+        screen.getAllByRole('textbox').forEach((input, index) => {
+            expect(input).toHaveAccessibleName(`Verification code digit ${index + 1}`);
+        });
     },
     'field-attributes': () => {
         render(

@@ -1,6 +1,7 @@
 import './select.scss';
 import { SvgExpandMore } from '@ptrn/icons/ExpandMore';
 import { useMemo, KeyboardEvent, MouseEvent } from 'react';
+import { useFieldLabelId } from '-/components/Field/context';
 import { ListItem, ListItemProps } from '-/components/ListItem';
 import { Menu, MenuProps } from '-/components/Menu';
 import { useArrowNavigation } from '-/hooks/useArrowNavigation';
@@ -115,6 +116,7 @@ export function Select({
     scrollLimit,
     required = false,
     'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledBy,
     menuWidth,
     'aria-describedby': ariaDescribedBy,
     'aria-errormessage': ariaErrorMessage,
@@ -136,6 +138,14 @@ export function Select({
     }, [optionsProp, id, value]);
 
     const selectedItem = useMemo((): SelectItem | undefined => items.find((o) => o.value === value), [items, value]);
+
+    // The name is a label followed by the current option or placeholder, so the value is always read. The label is the
+    // consumer's aria-labelledby, else the consumer's aria-label, else the visible label of a Field around the select.
+    // aria-labelledby names the button itself last: in that walk the button reads as its aria-label, the current
+    // option, so "Country" and "Canada" make "Country Canada".
+    const fieldLabelId = useFieldLabelId(id);
+    const currentLabel = selectedItem?.label || placeholder;
+    const labelledBy = ariaLabelledBy || (ariaLabel ? undefined : fieldLabelId);
 
     const { activeElementId, setActiveElementId, arrowKeyCallbacks } = useArrowNavigation({
         ids: availableItems.map((i) => i.id),
@@ -169,7 +179,6 @@ export function Select({
         <>
             <input name={name} type="hidden" value={value} />
             <button
-                aria-label={[ariaLabel, selectedItem?.label || placeholder].filter(Boolean).join(' ')}
                 {...elementProps}
                 aria-activedescendant={activeElementId || undefined}
                 aria-autocomplete="list"
@@ -179,6 +188,8 @@ export function Select({
                 aria-errormessage={ariaErrorMessage || undefined}
                 aria-expanded={open}
                 aria-haspopup="listbox"
+                aria-label={labelledBy ? currentLabel : [ariaLabel, currentLabel].filter(Boolean).join(' ')}
+                aria-labelledby={labelledBy ? `${labelledBy} ${id}` : undefined}
                 aria-readonly={readOnly || undefined}
                 aria-required={required || undefined}
                 data-invalid={invalid || undefined}
@@ -225,7 +236,7 @@ export function Select({
                     data-placeholder={!selectedItem || undefined}
                     data-ptrn-owner="select"
                     id={`${id}-selected-value`}
-                    label={selectedItem?.label || placeholder}
+                    label={currentLabel}
                     leading={selectedItem?.leading}
                     onClick={undefined}
                     owner="select"

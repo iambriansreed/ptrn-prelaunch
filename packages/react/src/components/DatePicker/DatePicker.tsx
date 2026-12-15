@@ -4,6 +4,7 @@ import { format } from 'date-fns';
 import { useMemo, useState } from 'react';
 import { Button } from '-/components/Button';
 import { Calendar, parseDate } from '-/components/Calendar';
+import { useFieldLabelId } from '-/components/Field/context';
 import { Input, InputProps } from '-/components/Input';
 import { useFloating } from '-/hooks/useFloating';
 import { useOutsideClick } from '-/hooks/useOutsideClick';
@@ -32,7 +33,8 @@ export type DatePickerProps = Omit<FieldControlProps, 'aria-label' | 'onChange' 
         /** Fires when the date changes with the new date */
         onChange: (next: string) => void;
         /**
-         * The aria-label attribute for the date input field.
+         * The aria-label attribute for the date input field. Inside a Field whose controlId is the DatePicker's id, the
+         * Field label names the input instead of the default; an aria-label given here still wins over it.
          *
          * @default Enter or choose date
          */
@@ -78,7 +80,7 @@ export function DatePicker({
     required = false,
     size,
     id,
-    'aria-label': ariaLabel = 'Enter or choose date',
+    'aria-label': ariaLabelProp,
     'aria-describedby': ariaDescribedBy,
     'aria-errormessage': ariaErrorMessage,
 }: DatePickerProps) {
@@ -99,6 +101,10 @@ export function DatePicker({
     });
 
     const calendarId = `${id}-calendar`;
+
+    // aria-label would win over the Field label, so the default is only for a DatePicker without one.
+    const fieldLabelId = useFieldLabelId(id);
+    const ariaLabel = ariaLabelProp ?? (fieldLabelId ? undefined : 'Enter or choose date');
 
     // Without a valid date nothing is selected; the calendar then opens on today by itself.
     const selectedDate = useMemo(() => parseDate(value), [value]);

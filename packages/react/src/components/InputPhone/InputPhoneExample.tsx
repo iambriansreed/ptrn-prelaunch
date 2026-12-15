@@ -21,7 +21,6 @@ export const Usage = () => {
         <div style={{ width: 320 }}>
             <Field controlId="example-input-phone" helperText="Include the area code." label="Phone number">
                 <InputPhone
-                    aria-label="Phone number"
                     id="example-input-phone"
                     initialCountryCode="US"
                     name="example-name"

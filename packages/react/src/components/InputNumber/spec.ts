@@ -24,7 +24,7 @@ export const spec: ComponentSpec = {
     ],
     accessibility: {
         roles: 'A native number input with min, max and step. The buttons carry aria-controls naming the input.',
-        labels: 'A Field whose controlId matches its id, or an aria-label.',
+        labels: 'A Field whose controlId matches its id names the input through its label, or an aria-label, which wins over the label. With neither the input is "Input number".',
         focus: 'Native focus on the input; the buttons are reachable by pointer and hold to repeat.',
         targetSize: 44,
     },

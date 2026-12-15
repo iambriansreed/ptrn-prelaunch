@@ -1,0 +1,32 @@
+# Hosted MCP server
+
+The `@ptrn/mcp` tools over the web, for assistants that take an address instead of a command. It runs on Railway at `https://mcp.ptrn.iambrian.com`. The server itself is `packages/mcp/src/core/http.ts`; this folder holds its deployment.
+
+```bash
+claude mcp add --transport http ptrn https://mcp.ptrn.iambrian.com/mcp
+```
+
+| Path              | Serves                                                                       |
+| ----------------- | ---------------------------------------------------------------------------- |
+| `/mcp`            | The latest published `@ptrn/react` release.                                  |
+| `/v<version>/mcp` | One release, `/v0.0.2/mcp`, so a project can match the version it installed. |
+| `/health`         | `ok`, for Railway's health check.                                            |
+
+Each version's data is the `catalog.json` that release ships on npm, fetched once and kept in memory, so the server never needs a redeploy for a new release. Before the first release, `/mcp` serves the catalog built into `@ptrn/mcp`. Everything it serves is public, so it has no sign-in.
+
+## Deploy
+
+1. In Railway, create a service from this GitHub repository, with the root directory left at the repository root (the build needs the workspace).
+2. Under Settings, set the config file path to `mcp/railway.json`.
+3. Under Networking, add the custom domain `mcp.ptrn.iambrian.com`, and add the `CNAME` record Railway shows at the DNS provider for `iambrian.com`.
+
+Railway sets `PORT`; the server listens on it.
+
+## Run it locally
+
+```bash
+npm run build --workspace @ptrn/mcp
+PORT=8090 node packages/mcp/dist/http.js
+```
+
+Then point a client at `http://localhost:8090/mcp`.

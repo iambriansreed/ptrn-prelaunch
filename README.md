@@ -20,6 +20,7 @@ A monorepo for the Pattern Design System: React components, Web Components, icon
 npm install @ptrn/react   # React components
 npm install @ptrn/web     # Web Components, no React needed
 claude mcp add ptrn -- npx -y @ptrn/mcp   # MCP server for AI coding tools
+claude mcp add --transport http ptrn https://mcp.ptrn.iambrian.com/mcp   # or the hosted one
 ```
 
 Both take their design tokens from the `@ptrn/styles` stylesheets on the page (see [Theme](#theme)). No `.npmrc` or token is needed.

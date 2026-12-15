@@ -9,6 +9,7 @@ import {
     type AgentDocsInput,
     DESIGN_MD_EXAMPLES,
     DOCS_PAGES,
+    HOSTED_MCP,
     renderDesignMd,
     renderLlmsTxt,
     serverTools,
@@ -95,6 +96,7 @@ describe('agent docs', () => {
         assert.match(text, /## Preview components\n\nPreview: [^\n]+\n\n- \[InputField\]/);
         for (const page of DOCS_PAGES) assert.ok(text.includes(`](https://example.test${page.path})`), page.path);
         assert.ok(text.includes('](https://example.test/DESIGN.md)'));
+        assert.ok(text.includes('](https://example.test/catalog/index.json)'), 'the catalog as JSON');
     });
 
     test('DESIGN.md lists every validator rule and every tool the server registers', () => {
@@ -123,6 +125,8 @@ describe('agent docs', () => {
         assert.match(text, /\| Primitive \| `--usa-\*` \| 3 \|/);
         assert.ok(text.includes('`--usa-spacing-1` is 8px'));
         assert.ok(text.includes('npx -y @ptrn/mcp'));
+        assert.ok(text.includes(`claude mcp add --transport http ptrn ${HOSTED_MCP}/mcp`), 'the hosted server');
+        assert.ok(text.includes('https://example.test/catalog/index.json lists every component'), 'the catalog');
         assert.ok(text.includes('- `<ptrn-accordion>`: A vertical stack of collapsible panels.'));
         assert.ok(text.includes('| [Button](https://example.test/button) | `@ptrn/react/Button` |'));
         assert.ok(!text.includes('Flag'));

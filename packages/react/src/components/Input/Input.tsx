@@ -1,6 +1,6 @@
 import './input.scss';
 import { SvgCancel } from '@ptrn/icons/Cancel';
-import { HTMLInputTypeAttribute, ReactNode, useMemo, useRef } from 'react';
+import { HTMLInputAutoCompleteAttribute, HTMLInputTypeAttribute, ReactNode, useMemo, useRef } from 'react';
 import { Button } from '-/components/Button';
 import { useTimeout } from '-/hooks/useTimeout';
 import { CommonProps, ElementProps, SetRef, FieldControlProps } from '-/types/common';
@@ -39,11 +39,14 @@ export type InputProps = CommonProps<'owner' | 'size'> &
          */
         type?: Extract<HTMLInputTypeAttribute, 'number' | 'password' | 'text'>;
         /**
-         * Whether the browser may help fill in the field automatically.
+         * The [autocomplete](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete) attribute of
+         * the input: `off`, `on`, or the tokens naming what the field holds, such as `name`, `email`, `tel` or
+         * `shipping postal-code`. Name the purpose of a field that asks for the user's own details, so the browser can
+         * fill it in and assistive technology can tell what it is for.
          *
          * @default off
          */
-        autoComplete?: 'off' | 'on';
+        autoComplete?: HTMLInputAutoCompleteAttribute;
         /**
          * Specifies if the clear button should be shown. This should almost always be true, but can be set to false.
          *
@@ -57,7 +60,8 @@ export type InputProps = CommonProps<'owner' | 'size'> &
 /**
  * An input that allows users to enter text, numbers or symbols on a single line.
  *
- * The input needs a name: a Field whose controlId matches its id, or an aria-label.
+ * The input needs a name: a Field whose controlId matches its id, or an aria-label. A field that asks for the user's
+ * own details names its purpose with autoComplete, such as `email` here.
  *
  * @example
  *     import { Input } from '@ptrn/react/Input';
@@ -69,10 +73,16 @@ export type InputProps = CommonProps<'owner' | 'size'> &
  *             <div style={{ width: 320 }}>
  *                 <Field
  *                     controlId="example-control-id"
- *                     helperText="Use a short name your team will recognize."
- *                     label="Project name"
+ *                     helperText="We send the receipt to this address."
+ *                     label="Email"
  *                 >
- *                     <Input id="example-control-id" name="example-name" onChange={setValue} value={value} />
+ *                     <Input
+ *                         autoComplete="email"
+ *                         id="example-control-id"
+ *                         name="email"
+ *                         onChange={setValue}
+ *                         value={value}
+ *                     />
  *                 </Field>
  *             </div>
  *         );

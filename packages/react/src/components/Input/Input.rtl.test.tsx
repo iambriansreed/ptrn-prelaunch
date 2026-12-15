@@ -20,6 +20,18 @@ describe('Input (RTL)', () => {
 
         expect(screen.getByLabelText('Example label')).toBeInTheDocument();
     });
+
+    // autoComplete took only off and on, so a field could not say it holds a name, an email or a phone number.
+    it('passes an autocomplete token naming the field purpose to the input, and is off by default', () => {
+        const { rerender } = render(<Subject />);
+        expect(input()).toHaveAttribute('autocomplete', 'off');
+
+        rerender(<Subject autoComplete="email" />);
+        expect(input()).toHaveAttribute('autocomplete', 'email');
+
+        rerender(<Subject autoComplete="shipping postal-code" />);
+        expect(input()).toHaveAttribute('autocomplete', 'shipping postal-code');
+    });
 });
 
 describeBehaviors(spec, {

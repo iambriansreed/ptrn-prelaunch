@@ -9,12 +9,12 @@ export const spec: ComponentSpec = {
             part: 'group',
             role: 'group',
             description:
-                'Wraps the segments and the toggle; named by aria-label ("Time picker" by default) and described by aria-describedby or aria-errormessage. Carries the size, the value and the open, disabled, read-only and invalid states as data attributes.',
+                'Wraps the segments and the toggle; named by the Field label inside a Field, else by aria-label ("Time picker" by default), and described by aria-describedby or aria-errormessage. Carries the size, the value and the open, disabled, read-only and invalid states as data attributes.',
         },
         {
             part: 'hidden input',
             description:
-                'Carries name and value for form submission. A Field label whose controlId matches the id points at it, so clicking the label focuses the hours segment.',
+                'Carries name and value for form submission. A Field label whose controlId matches the id points at it, so clicking the label focuses the hours segment; the label names the group through aria-labelledby.',
         },
         {
             part: 'segments',
@@ -66,7 +66,7 @@ export const spec: ComponentSpec = {
     ],
     accessibility: {
         roles: 'A group holding three spinbuttons, with aria-valuemin and aria-valuemax on the numeric ones and aria-valuetext on all, and a combobox toggle with aria-haspopup dialog, aria-expanded and aria-controls naming the popup. The popup is a dialog with aria-modal holding three listboxes; their options carry aria-selected and each listbox names its active option through aria-activedescendant. disabled and readOnly reach the segments as aria-disabled and aria-readonly and the toggle as aria-disabled; invalid reaches the segments as aria-invalid, so each one is announced as invalid when it takes focus.',
-        labels: 'The group is named by aria-label, "Time picker" unless given another, and described by aria-describedby or, when given, aria-errormessage. The segments are "hours", "minutes" and "meridiem"; the toggle is "Open time picker" or "Close time picker"; the popup is "Select time" and its listboxes "Select hours", "Select minutes" and "Select meridiem". A Field label points at the hidden input, so it focuses the field but does not name the group.',
+        labels: 'Inside a Field whose controlId is its id, the group is named by the Field label through aria-labelledby; an aria-label passed to it still wins. Without a Field the group is named by aria-label, "Time picker" unless given another. It is described by aria-describedby or, when given, aria-errormessage. The segments are "hours", "minutes" and "meridiem"; the toggle is "Open time picker" or "Close time picker"; the popup is "Select time" and its listboxes "Select hours", "Select minutes" and "Select meridiem". The Field label points at the hidden input, so clicking it focuses the hours segment.',
         focus: 'Native focus moves through the segments and then the toggle. Opening the popup moves focus to the hours listbox and holds it in the popup; choosing an option moves it to the next listbox, and choosing a meridiem or pressing Escape closes the popup and returns focus to the toggle. Disabled and read-only fields are not in the tab order and do not open.',
         targetSize: 44,
     },
@@ -79,7 +79,7 @@ export const spec: ComponentSpec = {
         {
             id: 'labelled',
             description:
-                'The group is named by aria-label ("Time picker" by default), the segments and the toggle by their own labels, and clicking a Field label focuses the hours segment.',
+                'The group is named by the Field label inside a Field, else by aria-label ("Time picker" by default), the segments and the toggle by their own labels, and clicking a Field label focuses the hours segment.',
         },
         {
             id: 'described',

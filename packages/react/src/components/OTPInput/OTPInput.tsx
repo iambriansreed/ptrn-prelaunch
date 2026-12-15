@@ -1,5 +1,6 @@
 import './otp-input.scss';
 import { useState } from 'react';
+import { useFieldLabelId } from '-/components/Field/context';
 import { useId } from '-/hooks/useId';
 import { CommonProps, FieldControlProps } from '-/types/common';
 import { handleKeyDown } from '-/utils/handleKeyDown';
@@ -73,7 +74,7 @@ export function OTPInput({
     size = 'medium',
     invalid = false,
     alphanumeric = false,
-    'aria-label': ariaLabel = 'OTP input',
+    'aria-label': ariaLabelProp,
     'aria-describedby': ariaDescribedBy,
     'aria-errormessage': ariaErrorMessage,
     disabled = false,
@@ -82,6 +83,15 @@ export function OTPInput({
     secure = false,
 }: OTPInputProps) {
     const id = useId(idProp);
+
+    // Inside a Field the group and the cells are named by its label, through aria-labelledby: aria-label would win over
+    // it, so the default is only for an OTPInput without one. A cell lists itself after the label, and reads as its own
+    // aria-label in that walk, so a cell is "<label> digit N" either way. Only then do the other cells need an id.
+    const fieldLabelId = useFieldLabelId(id);
+    const ariaLabel = ariaLabelProp ?? (fieldLabelId ? undefined : 'OTP input');
+    const labelledBy = ariaLabel ? undefined : fieldLabelId;
+    const cellId = (index: number) => (index === 0 ? id : labelledBy && `${id}-digit-${index + 1}`);
+
     const [values, setValuesState] = useState<string[]>(defaultValue?.split('') || []);
 
     const setValues = (newValues: string[] | ((prevValues: string[]) => string[])) => {
@@ -174,14 +184,13 @@ export function OTPInput({
         'aria-describedby': ariaDescribedBy || undefined,
         'aria-errormessage': ariaErrorMessage || undefined,
         'aria-invalid': invalid || undefined,
-        'aria-label': ariaLabel,
-        id,
         name,
     };
 
     return (
         <div
             aria-label={ariaLabel}
+            aria-labelledby={labelledBy}
             data-disabled={disabled || undefined}
             data-invalid={invalid || undefined}
             data-ptrn="otp-input"
@@ -210,12 +219,14 @@ export function OTPInput({
                             : {
                                   name: `${name}-${index}`,
                               })}
-                        aria-label={`${ariaLabel} digit ${index + 1}`}
+                        aria-label={ariaLabel ? `${ariaLabel} digit ${index + 1}` : `digit ${index + 1}`}
+                        aria-labelledby={labelledBy && `${labelledBy} ${cellId(index)}`}
                         autoComplete="off"
                         data-index={index}
                         data-main-input={true}
                         data-not-selectable={canBeFocused(index) ? undefined : true}
                         disabled={disabled || undefined}
+                        id={cellId(index) || undefined}
                         inputMode={alphanumeric ? 'text' : 'numeric'}
                         maxLength={1}
                         onChange={onChangeInput(index)}

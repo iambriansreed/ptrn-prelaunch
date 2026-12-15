@@ -5,8 +5,8 @@
  *
  * Both are rendered from what the MCP server serves: the catalog (`buildCatalog`), the consumer guide (`guide.md`), the
  * tools the server registers and the validator's `RULES`. The docs site serves them at its root
- * (`docs/.scripts/agent-files.ts`) and @ptrn/react ships DESIGN.md (its `prepack` runs this file), so none of them can
- * drift from the server or the packages.
+ * (`docs/.scripts/agent-files.ts`) beside the catalog as JSON (`catalog-files.ts`), and @ptrn/react ships DESIGN.md
+ * (its `prepack` runs this file), so none of them can drift from the server or the packages.
  *
  * $ tsx scripts/agent-docs.ts <dir>/DESIGN.md <dir>/llms.txt $ tsx scripts/agent-docs.ts --clean <dir>/DESIGN.md
  *
@@ -24,6 +24,7 @@ import { createServer } from '../src/core/server.js';
 import type { Catalog, Component, ComponentPhase } from '../src/core/types.js';
 import { RULES } from '../src/core/validate.js';
 import { buildCatalog } from './catalog.js';
+import { CATALOG_DIR } from './catalog-files.js';
 
 /** A docs page the files link to, besides the component pages. The docs suite opens every one. */
 export type DocsPage = { path: string; title: string; description: string; optional?: boolean };
@@ -55,7 +56,8 @@ export const DOCS_PAGES: DocsPage[] = [
         path: '/ai-readiness',
         title: 'Coding assistants',
         description:
-            'The Model Context Protocol server, llms.txt and DESIGN.md, and where ptrn stands on the Agent-Ready signals.',
+            'The Model Context Protocol server, the catalog as JSON, llms.txt and DESIGN.md, and where ptrn stands ' +
+            'on the Agent-Ready signals.',
     },
     {
         path: '/figma-plugin',
@@ -155,6 +157,9 @@ const MCP_CONFIG = `{
     }
 }`;
 
+/** The hosted MCP server (`mcp/`), for clients that take a web address instead of a command. */
+export const HOSTED_MCP = 'https://mcp.ptrn.iambrian.com';
+
 /** The TSX examples DESIGN.md shows, so a test can hold them to the validator. */
 export const DESIGN_MD_EXAMPLES = [REACT_SETUP];
 
@@ -198,13 +203,17 @@ export function renderLlmsTxt({ catalog, site, repository }: AgentDocsInput): st
                 '(`var(--usa-spacing-2)`, `--theme-color-*`), never hard-coded colors or pixel spacing.',
             '',
             'For the whole system in one file, read DESIGN.md. To let an AI client look components up and check the ' +
-                'code it writes, run the MCP server: `npx -y @ptrn/mcp`.',
+                `code it writes, connect the MCP server: \`npx -y @ptrn/mcp\`, or ${HOSTED_MCP}/mcp over HTTP. ` +
+                `Without a server, fetch the same data as JSON, starting at ${site}/${CATALOG_DIR}/index.json.`,
         ].join('\n'),
         [
             '## Docs',
             '',
             `- [DESIGN.md](${site}/DESIGN.md): The whole system for an agent: setup for React and Web Components, ` +
                 'the rules the MCP validator enforces, the token tiers, and every component with its import path.',
+            `- [Catalog](${site}/${CATALOG_DIR}/index.json): The MCP server's data as JSON: every component with ` +
+                'the address of its own file (props with types, allowed values and defaults, a usage example, the ' +
+                'behavior spec), the icons, and each token group with its value in every theme.',
             ...DOCS_PAGES.filter((p) => !p.optional).map(page),
         ].join('\n'),
         ...PHASES.map(({ phase, title, description }) =>
@@ -321,11 +330,27 @@ export function renderDesignMd({ catalog, guide, tools, elements, site, reposito
             MCP_CONFIG,
             '```',
             '',
+            'Run in a project, the server answers from the `catalog.json` the installed `@ptrn/react` ships, so it ' +
+                'describes the version the project uses.',
+            '',
+            `A client that takes a web address instead of a command can use the hosted server: \`${HOSTED_MCP}/mcp\` ` +
+                `for the latest release, or \`${HOSTED_MCP}/v<version>/mcp\` to match the installed one.`,
+            '',
+            '```bash',
+            `claude mcp add --transport http ptrn ${HOSTED_MCP}/mcp`,
+            '```',
+            '',
             'Its tools:',
             '',
             ...tools.map((t) => `- \`${t.name}\`: ${t.description}`),
             '',
             'Its `build_ui` prompt runs the whole loop: search, read each component, write the code, validate, fix.',
+            '',
+            `Without a server, the same data is on the docs site as JSON. ${site}/${CATALOG_DIR}/index.json lists ` +
+                'every component with the address of its own file (props, allowed values, defaults, the usage ' +
+                'example and the behavior spec), the icons file and a file for each token group. ' +
+                `${site}/${CATALOG_DIR}/versions.json lists a folder for each published release. Only searching and ` +
+                '`validate_code` need a server.',
         ].join('\n'),
         ['## Rules', '', guideRules(guide)].join('\n'),
         [
@@ -398,12 +423,17 @@ function webElements(root: string): WebElement[] {
         .sort((a, b) => a.tag.localeCompare(b.tag));
 }
 
+/** The docs site origin, without a trailing slash, from the site's CNAME. `root` is the repository root. */
+export function siteOrigin(root: string): string {
+    const cname = path.resolve(root, 'docs/assets/CNAME');
+    const host = fs.existsSync(cname) ? fs.readFileSync(cname, 'utf-8').trim() : 'ptrn.iambrian.com';
+    return `https://${host}`;
+}
+
 /** Everything the files are rendered from. `root` is the repository root. */
 export async function loadAgentDocsInput(root: string): Promise<AgentDocsInput> {
     const { catalog } = buildCatalog(root);
     const guide = fs.readFileSync(path.resolve(root, 'packages/mcp/guide.md'), 'utf-8');
-    const cname = path.resolve(root, 'docs/assets/CNAME');
-    const host = fs.existsSync(cname) ? fs.readFileSync(cname, 'utf-8').trim() : 'ptrn.iambrian.com';
     const { repository } = JSON.parse(fs.readFileSync(path.resolve(root, 'packages/react/package.json'), 'utf-8')) as {
         repository: { url: string };
     };
@@ -413,7 +443,7 @@ export async function loadAgentDocsInput(root: string): Promise<AgentDocsInput> 
         guide,
         tools: await serverTools(catalog, guide),
         elements: webElements(root),
-        site: `https://${host}`,
+        site: siteOrigin(root),
         repository: repository.url.replace(/^git\+/, '').replace(/\.git$/, ''),
     };
 }

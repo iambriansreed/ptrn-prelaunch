@@ -1,8 +1,7 @@
 import './tooltip.scss';
-import { ReactElement, useRef, useState } from 'react';
-import { Portal } from '-/components/Portal';
-import { Placement, useFloating } from '-/hooks/useFloating';
-import { useId } from '-/hooks/useId';
+import { ReactElement } from 'react';
+import { useTooltip } from './useTooltip';
+import { Placement } from '-/hooks/useFloating';
 
 export type TooltipTriggerProps = {
     onMouseOver?: () => void;
@@ -54,65 +53,13 @@ export type TooltipProps = {
  * @name Tooltip
  * @phase Stable
  */
-export function Tooltip({ placement = 'top', label, children, disabled = false, showTail = true }: TooltipProps) {
-    const id = useId();
-    const [show, setShow] = useState(false);
-
-    const arrowRef = useRef<HTMLElement | null>(null);
-
-    const { floatingStyles, middlewareData, elements } = useFloating({
-        placement,
-        strategy: 'fixed',
-        offsetOptions: showTail ? 8 : 4,
-        arrowRef,
-        hide: !show,
-        refWidth: false,
-    });
-
-    if (!label || disabled) return children({});
+export function Tooltip({ children, ...options }: TooltipProps) {
+    const { triggerProps, tooltip } = useTooltip(options);
 
     return (
         <>
-            {children({
-                onMouseOver: () => setShow(true),
-                onMouseLeave: () => setShow(false),
-                onFocus: () => setShow(true),
-                onBlur: () => setShow(false),
-                'aria-labelledby': id,
-                'data-tooltip-trigger': id,
-            })}
-            {label && (
-                <Portal>
-                    <div
-                        data-placement={middlewareData?.offset?.placement}
-                        data-ptrn="tooltip"
-                        id={id}
-                        ref={(node) => {
-                            elements.setFloating(node);
-                            elements.setReference(
-                                document.querySelector<HTMLElement>(`[data-tooltip-trigger="${id}"]`),
-                            );
-                        }}
-                        role="tooltip"
-                        style={floatingStyles}
-                    >
-                        <span data-text>{label}</span>
-                        <span
-                            aria-hidden
-                            data-arrow
-                            ref={(node) => {
-                                arrowRef.current = node;
-                            }}
-                            style={{
-                                zIndex: 'var(--z-index-tooltip-popover)',
-                                opacity: showTail ? 1 : 0,
-                                left: middlewareData.arrow?.x != null ? `${middlewareData.arrow?.x}px` : '',
-                                top: middlewareData.arrow?.y != null ? `${middlewareData.arrow?.y}px` : '',
-                            }}
-                        />
-                    </div>
-                </Portal>
-            )}
+            {children(triggerProps)}
+            {tooltip}
         </>
     );
 }

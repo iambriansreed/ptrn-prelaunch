@@ -106,7 +106,7 @@ Where each phase shows today:
 - Backlog and Dev components are not released. Each keeps a page that is reachable by its web address, so a component can be built and reviewed there, but nothing on the site lists or links to it: not the navigation, the components overview, search or another component's page. They still ship in `@ptrn/react`. The rule lives in `docs/src/utils/phases.ts` and `UNRELEASED_PHASES` in `packages/mcp/src/core/types.ts`.
 - The docs test suites cover every component past Backlog, Dev components included.
 - The `*Field` components are generated from their control and start in User Experience Review.
-- The Model Context Protocol server, `llms.txt` and `DESIGN.md` offer released components only, with User Experience Review presented as a preview.
+- The Model Context Protocol server, the catalog JSON, `llms.txt` and `DESIGN.md` offer released components only, with User Experience Review presented as a preview.
 
 > **Decision to make.** The User Experience Review phase describes a user experience team that ptrn does not have: today the maintainer does the design and accessibility review, and who else signs it off is open.
 

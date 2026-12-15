@@ -29,7 +29,10 @@ jobs:
 
     docs:
         name: Deploy docs site
-        needs: ci
+        # After the release step, so a version published by this run has its /v<version>/catalog/ folder in this deploy.
+        # A failed release still deploys the docs.
+        needs: [ci, release]
+        if: ${{ !cancelled() && needs.ci.result == 'success' }}
         runs-on: ubuntu-latest
         permissions:
             contents: read
@@ -55,6 +58,8 @@ jobs:
                   merge-multiple: true
             - run: npm run accessibility:report --workspace ptrn-docs
             - run: npm run build:docs
+            # A /v<version>/catalog/ folder for every published @ptrn/react release, from the catalog.json it ships.
+            - run: npm run catalog:versions --workspace ptrn-docs
             - uses: actions/configure-pages@v5
             - uses: actions/upload-pages-artifact@v3
               with:

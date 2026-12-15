@@ -1,6 +1,7 @@
 import './field.scss';
 import { ReactNode } from 'react';
 
+import { FieldControlIdContext } from './context';
 import { labelledById, errorMessageId, describedById } from './utils';
 import { InlineAlert } from '-/components/InlineAlert';
 import { CommonProps } from '-/types/common';
@@ -42,6 +43,10 @@ export type FieldProps = CommonProps<'style'> & {
     /**
      * The id attribute of the form control rendered in children (for example Input, Select or Textarea). Used to
      * associate the label (htmlFor) with the control for accessibility. Must exactly match the control's id.
+     *
+     * The control with this id is then named by the label: through htmlFor for a native input, and through
+     * aria-labelledby for Select, TimePicker and OTPInput. A default aria-label (DatePicker, InputNumber, InputPhone)
+     * is left out; an aria-label passed to the control still wins over the label.
      *
      * @required
      */
@@ -103,7 +108,7 @@ export function Field({
                     </span>
                 )}
             </label>
-            {children}
+            <FieldControlIdContext.Provider value={id}>{children}</FieldControlIdContext.Provider>
             {errorMessage ? (
                 <InlineAlert id={errorMessageId(id)} label={errorMessage} owner="field-error" variant="error" />
             ) : (

@@ -66,12 +66,8 @@ export const Usage = () => {
 
     return (
         <div style={{ width: 320 }}>
-            <Field
-                controlId="example-control-id"
-                helperText="Use a short name your team will recognize."
-                label="Project name"
-            >
-                <Input id="example-control-id" name="example-name" onChange={setValue} value={value} />
+            <Field controlId="example-control-id" helperText="We send the receipt to this address." label="Email">
+                <Input autoComplete="email" id="example-control-id" name="email" onChange={setValue} value={value} />
             </Field>
         </div>
     );

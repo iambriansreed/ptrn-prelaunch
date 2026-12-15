@@ -9,12 +9,12 @@ export const spec: ComponentSpec = {
             part: 'group',
             role: 'group',
             description:
-                'Wraps the cells; named by aria-label, "OTP input" by default, and reflects size, disabled, read-only, invalid and secure in data attributes.',
+                'Wraps the cells; named by the Field label inside a Field, else by aria-label, "OTP input" by default, and reflects size, disabled, read-only, invalid and secure in data attributes.',
         },
         {
             part: 'cell',
             description:
-                'One native input per character, maxLength 1 and autocomplete off; numeric input mode unless alphanumeric, type password when secure. Each is labelled "<aria-label> digit N".',
+                'One native input per character, maxLength 1 and autocomplete off; numeric input mode unless alphanumeric, type password when secure. Each is labelled "<label> digit N", the label being the Field label or aria-label.',
         },
         {
             part: 'first cell',
@@ -41,14 +41,14 @@ export const spec: ComponentSpec = {
     ],
     accessibility: {
         roles: 'A group of native single-character inputs. invalid sets aria-invalid on the first cell, and aria-describedby and aria-errormessage pass through to it; disabled, readOnly and required reach every cell.',
-        labels: 'The group and every cell are named from aria-label, "OTP input" by default; a cell adds its position, as "OTP input digit 3". Pair it with OTPInputField for a visible label, whose helper and error text reach the first cell.',
+        labels: 'Inside a Field whose controlId is its id, the group and every cell are named from the Field label through aria-labelledby, a cell listing the label and then itself with the aria-label "digit N"; an aria-label passed to it still wins. Without a Field they are named from aria-label, "OTP input" by default. Either way a cell adds its position, as "OTP input digit 3". Pair it with OTPInputField for a visible label, whose helper and error text reach the first cell.',
         focus: 'Native focus. Typing moves to the next cell and Backspace on an empty cell moves back; only the filled cells and the next empty one are in the tab order, and a click on a later cell lands on the next empty one. A paste leaves focus after the last pasted character.',
     },
     behaviors: [
         {
             id: 'renders-cells',
             description:
-                'One single-character input per length, in a group named by aria-label, each labelled with its position and filled from defaultValue.',
+                'One single-character input per length, in a group named by the Field label or aria-label, each labelled with its position and filled from defaultValue.',
         },
         {
             id: 'field-attributes',

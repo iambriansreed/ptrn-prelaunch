@@ -22,7 +22,6 @@ export type PasswordProps = FieldControlProps & Pick<InputProps, 'containerRef' 
  *             <div>
  *                 <Field controlId="example-password" helperText="Use at least 12 characters." label="Password">
  *                     <Password
- *                         aria-label="Password"
  *                         id="example-password"
  *                         name="password"
  *                         onChange={(next) => setValue(next)}

@@ -15,6 +15,7 @@
         "!dist/components/ExamplePlaceholder",
         "README.md",
         "DESIGN.md",
+        "catalog.json",
         "LICENSE",
         "NOTICE.md"
     ],
@@ -41,8 +42,8 @@
         "create:tests": "tsx .scripts/tasks/create-tests.ts",
         "clean": "tsx .scripts/clean.ts",
         "pr-check": "npx tsx .scripts/tasks/lint-components.ts && npm run lint && npm run build && npm run test",
-        "prepack": "node ../../scripts/copy-license.mjs && tsx ../mcp/scripts/agent-docs.ts DESIGN.md",
-        "postpack": "node ../../scripts/copy-license.mjs --clean && tsx ../mcp/scripts/agent-docs.ts --clean DESIGN.md",
+        "prepack": "node ../../scripts/copy-license.mjs && tsx ../mcp/scripts/agent-docs.ts DESIGN.md && tsx ../mcp/scripts/build-data.ts catalog.json",
+        "postpack": "node ../../scripts/copy-license.mjs --clean && tsx ../mcp/scripts/agent-docs.ts --clean DESIGN.md && tsx ../mcp/scripts/build-data.ts --clean catalog.json",
         "check:css-vars": "node ../../scripts/check-css-vars.mjs src --base src/styles/base.scss --base src/styles/_color-variants.scss"
     },
     "static-exports": {
@@ -51,7 +52,8 @@
             "default": "./dist/*.js"
         },
         "./styles/*.css": "./dist/styles/*.css",
-        "./package.json": "./package.json"
+        "./package.json": "./package.json",
+        "./catalog.json": "./catalog.json"
     },
     "exports": {
         "./*": {
@@ -162,6 +164,7 @@
             "types": "./dist/components/Carousel/*.d.ts",
             "default": "./dist/components/Carousel/*.js"
         },
+        "./catalog.json": "./catalog.json",
         "./Checkbox": {
             "types": "./dist/components/Checkbox/index.d.ts",
             "default": "./dist/components/Checkbox/index.js"

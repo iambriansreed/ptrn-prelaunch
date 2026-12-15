@@ -13,6 +13,7 @@ import {
     stringValueToParts,
 } from './utils';
 import { Button } from '-/components/Button';
+import { useFieldLabelId } from '-/components/Field/context';
 import { InputProps } from '-/components/Input';
 import { Menu } from '-/components/Menu';
 import { Portal } from '-/components/Portal';
@@ -56,7 +57,8 @@ export function TimePicker({
     name,
     size,
     onChange: onChangeProp,
-    'aria-label': ariaLabel = 'Time picker',
+    'aria-label': ariaLabelProp,
+    'aria-labelledby': ariaLabelledBy,
     'aria-describedby': ariaDescribedBy,
     'aria-errormessage': ariaErrorMessage,
     ...props
@@ -64,6 +66,12 @@ export function TimePicker({
     const id = useId(idProp);
 
     const menuId = `${id}-time-picker-menu`;
+
+    // A Field label points at the hidden input (so clicking it focuses the hours), which does not name the group, so
+    // the group takes the label through aria-labelledby. aria-label would win over it, so the default is only for a
+    // TimePicker without a Field label; an aria-label given here still wins.
+    const fieldLabelId = useFieldLabelId(id);
+    const ariaLabel = ariaLabelProp ?? (fieldLabelId ? undefined : 'Time picker');
 
     const { hours, minutes, meridiem } = useMemo(() => stringValueToParts(value || '00:00'), [value]);
 
@@ -157,6 +165,7 @@ export function TimePicker({
                 {...props}
                 aria-describedby={ariaErrorMessage || ariaDescribedBy || undefined}
                 aria-label={ariaLabel || undefined}
+                aria-labelledby={ariaLabelledBy || (ariaLabel ? undefined : fieldLabelId)}
                 data-disabled={disabled || undefined}
                 data-invalid={invalid || undefined}
                 data-name={name || undefined}

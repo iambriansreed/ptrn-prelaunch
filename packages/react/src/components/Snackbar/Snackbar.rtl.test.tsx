@@ -9,7 +9,7 @@ import { act, render, screen, waitFor } from '-/rtl/util';
 
 describe('Snackbar (RTL)', () => {
     it('renders', () => {
-        render(<Snackbar disableFocusTrap onClose={() => {}} open text="Saved" />);
+        render(<Snackbar onClose={() => {}} open text="Saved" />);
 
         expect(screen.getByText('Saved')).toBeInTheDocument();
     });
@@ -22,7 +22,7 @@ describeBehaviors(spec, {
         expect(screen.queryByRole('alert')).not.toBeInTheDocument();
     },
     'shows-text': () => {
-        render(<Snackbar disableFocusTrap onClose={() => {}} open text="Saved" />);
+        render(<Snackbar onClose={() => {}} open text="Saved" />);
 
         expect(screen.getByRole('alert')).toHaveTextContent('Saved');
         expect(document.querySelector('[data-ptrn="snackbar"]')?.parentElement).toBe(document.body);
@@ -30,16 +30,16 @@ describeBehaviors(spec, {
     'dismiss-button': async () => {
         const user = userEvent.setup();
         const onClose = jest.fn();
-        const { rerender } = render(<Snackbar disableFocusTrap onClose={onClose} open text="Saved" />);
+        const { rerender } = render(<Snackbar onClose={onClose} open text="Saved" />);
 
         await user.click(screen.getByRole('button', { name: 'Dismiss' }));
         expect(onClose).toHaveBeenCalledTimes(1);
 
-        rerender(<Snackbar closeButtonLabel="Got it" disableFocusTrap onClose={onClose} open text="Saved" />);
+        rerender(<Snackbar closeButtonLabel="Got it" onClose={onClose} open text="Saved" />);
         expect(screen.getByRole('button', { name: 'Got it' })).toBeInTheDocument();
     },
     'no-dismiss-button': () => {
-        render(<Snackbar closeButton={false} disableFocusTrap onClose={() => {}} open text="Saved" timeout={1000} />);
+        render(<Snackbar closeButton={false} onClose={() => {}} open text="Saved" timeout={1000} />);
 
         expect(screen.queryByRole('button')).not.toBeInTheDocument();
     },
@@ -47,24 +47,39 @@ describeBehaviors(spec, {
         jest.useFakeTimers();
         try {
             const onClose = jest.fn();
-            render(<Snackbar disableFocusTrap onClose={onClose} open text="Saved" timeout={2000} />);
+            const { rerender } = render(<Snackbar onClose={onClose} open text="Saved" timeout={2000} />);
 
             act(() => jest.advanceTimersByTime(1999));
             expect(onClose).not.toHaveBeenCalled();
             act(() => jest.advanceTimersByTime(1));
+            expect(onClose).toHaveBeenCalledTimes(1);
+
+            // A parent that re-renders with a new onClose (an inline arrow) used to restart the wait every render, so a
+            // parent re-rendering faster than the timeout kept the snackbar open for good.
+            const latest = jest.fn();
+            rerender(<Snackbar onClose={() => onClose()} open={false} text="Saved" timeout={2000} />);
+            rerender(<Snackbar onClose={() => onClose()} open text="Saved" timeout={2000} />);
+            for (let elapsed = 0; elapsed < 1500; elapsed += 500) {
+                act(() => jest.advanceTimersByTime(500));
+                rerender(<Snackbar onClose={() => onClose()} open text="Saved" timeout={2000} />);
+            }
+            rerender(<Snackbar onClose={latest} open text="Saved" timeout={2000} />);
+            act(() => jest.advanceTimersByTime(500));
+            // The wait ran from opening, and the latest onClose is the one called.
+            expect(latest).toHaveBeenCalledTimes(1);
             expect(onClose).toHaveBeenCalledTimes(1);
         } finally {
             jest.useRealTimers();
         }
     },
     'icon-decorative': () => {
-        render(<Snackbar disableFocusTrap icon={<svg data-testid="icon" />} onClose={() => {}} open text="Saved" />);
+        render(<Snackbar icon={<svg data-testid="icon" />} onClose={() => {}} open text="Saved" />);
 
         expect(screen.getByTestId('icon').parentElement).toHaveAttribute('aria-hidden', 'true');
     },
     'focus-moves-in': async () => {
         // Without a dismiss button there is nothing tabbable, so the trap must fall back to the content itself.
-        render(<Snackbar closeButton={false} onClose={() => {}} open text="Saved" timeout={5000} />);
+        render(<Snackbar closeButton={false} focusTrap onClose={() => {}} open text="Saved" timeout={5000} />);
 
         await waitFor(() => expect(screen.getByRole('alert')).toContainElement(document.activeElement as HTMLElement));
     },
@@ -73,7 +88,8 @@ describeBehaviors(spec, {
         const save = screen.getByRole('button', { name: 'Save' });
         save.focus();
 
-        render(<Snackbar disableFocusTrap onClose={() => {}} open text="Saved" />);
+        // No focusTrap: a status message is announced without taking focus.
+        render(<Snackbar onClose={() => {}} open text="Saved" />);
 
         expect(screen.getByRole('alert')).toHaveTextContent('Saved');
         // Give a trap the tick it would take to move focus, then check it never did.
@@ -83,7 +99,7 @@ describeBehaviors(spec, {
     managed: async () => {
         render(<SnackbarManager />);
 
-        act(() => sendSnackbar({ text: 'Managed message', disableFocusTrap: true }));
+        act(() => sendSnackbar({ text: 'Managed message' }));
         expect(screen.getByRole('alert')).toHaveTextContent('Managed message');
 
         act(() => sendSnackbar('Just text'));
@@ -91,6 +107,20 @@ describeBehaviors(spec, {
 
         act(() => clearSnackbar());
         expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+
+        // A new message replaces the one showing and gets its own full timeout.
+        jest.useFakeTimers();
+        try {
+            act(() => sendSnackbar({ text: 'First', timeout: 2000 }));
+            act(() => jest.advanceTimersByTime(1500));
+            act(() => sendSnackbar({ text: 'Second', timeout: 2000 }));
+            act(() => jest.advanceTimersByTime(1500));
+            expect(screen.getByRole('alert')).toHaveTextContent('Second');
+            act(() => jest.advanceTimersByTime(500));
+            expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+        } finally {
+            jest.useRealTimers();
+        }
     },
-    'axe-clean': hasNoBasicA11yIssues(<Snackbar disableFocusTrap onClose={() => {}} open text="Saved" />),
+    'axe-clean': hasNoBasicA11yIssues(<Snackbar onClose={() => {}} open text="Saved" />),
 });

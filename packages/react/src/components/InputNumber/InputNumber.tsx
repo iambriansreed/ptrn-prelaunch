@@ -2,6 +2,7 @@ import './input-number.scss';
 import { SvgAdd } from '@ptrn/icons/Add';
 import { SvgRemove } from '@ptrn/icons/Remove';
 import { useEffect, useRef } from 'react';
+import { useFieldLabelId } from '-/components/Field/context';
 import { useId } from '-/hooks/useId';
 import { useLongPress } from '-/hooks/useLongPress';
 import { CommonProps, FieldControlProps } from '-/types/common';
@@ -57,7 +58,6 @@ export type InputNumberProps = CommonProps<'size'> &
  *                     label="Team size"
  *                 >
  *                     <InputNumber
- *                         aria-label="Team size"
  *                         id="example-input-number"
  *                         name="example-name"
  *                         onChange={(nextValue) => setValue(nextValue)}
@@ -80,7 +80,7 @@ export function InputNumber({
     readOnly = false,
     name,
     id: idProp,
-    'aria-label': ariaLabel = 'Input number',
+    'aria-label': ariaLabelProp,
     max: maxProp,
     min: minProp,
     invalid = false,
@@ -91,6 +91,10 @@ export function InputNumber({
     ...inputElementProps
 }: InputNumberProps) {
     const inputId = useId(idProp);
+
+    // aria-label would win over the Field label, so the default is only for an InputNumber without one.
+    const fieldLabelId = useFieldLabelId(inputId);
+    const ariaLabel = ariaLabelProp ?? (fieldLabelId ? undefined : 'Input number');
 
     const [min, max] = setMinMax(minProp, maxProp);
 

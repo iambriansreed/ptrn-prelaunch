@@ -16,13 +16,7 @@ export const Usage = () => {
     return (
         <div>
             <Field controlId="example-password" helperText="Use at least 12 characters." label="Password">
-                <Password
-                    aria-label="Password"
-                    id="example-password"
-                    name="password"
-                    onChange={(next) => setValue(next)}
-                    value={value}
-                />
+                <Password id="example-password" name="password" onChange={(next) => setValue(next)} value={value} />
             </Field>
         </div>
     );

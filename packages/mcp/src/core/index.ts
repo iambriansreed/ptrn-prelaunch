@@ -1,4 +1,8 @@
-export { loadCatalog, loadGuide } from './catalog.js';
+export { installedCatalogFile, loadCatalog, loadGuide, loadProjectCatalog } from './catalog.js';
+export { createHttpServer, registryCatalogs } from './http.js';
+export type { CatalogSource } from './http.js';
+export { publishedCatalog, publishedReleases, readTarEntry, REACT_PACKAGE } from './published.js';
+export type { Releases } from './published.js';
 export { createServer } from './server.js';
 export * from './tools.js';
 export type * from './types.js';

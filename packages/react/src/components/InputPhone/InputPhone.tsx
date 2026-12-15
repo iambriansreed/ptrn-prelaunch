@@ -3,6 +3,7 @@ import { SvgExpandMore } from '@ptrn/icons/ExpandMore';
 import { AsYouType, getCountryCallingCode } from 'libphonenumber-js';
 import { ReactNode, useMemo, useRef, useState } from 'react';
 import { Button } from '-/components/Button';
+import { useFieldLabelId } from '-/components/Field/context';
 import { Input, InputProps } from '-/components/Input';
 import { ListItem } from '-/components/ListItem';
 import { Menu } from '-/components/Menu';
@@ -80,7 +81,6 @@ export type InputPhoneProps = Omit<FieldControlProps<string, SupportedCountryCod
  *             <div style={{ width: 320 }}>
  *                 <Field controlId="example-input-phone" helperText="Include the area code." label="Phone number">
  *                     <InputPhone
- *                         aria-label="Phone number"
  *                         id="example-input-phone"
  *                         initialCountryCode="US"
  *                         name="example-name"
@@ -110,12 +110,16 @@ export function InputPhone({
     size = 'medium',
     inputRef,
     scrollLimit = 5,
-    'aria-label': ariaLabel = 'Phone number input',
+    'aria-label': ariaLabelProp,
     'aria-describedby': ariaDescribedBy,
     'aria-errormessage': ariaErrorMessage,
 }: InputPhoneProps) {
     const id = useId(idProp);
     const menuId = useMemo(() => `${id}-menu`, [id]);
+
+    // aria-label would win over the Field label, so the default is only for an InputPhone without one.
+    const fieldLabelId = useFieldLabelId(id);
+    const ariaLabel = ariaLabelProp ?? (fieldLabelId ? undefined : 'Phone number input');
 
     const items = useIds(`input-phone-${id}`, SELECT_OPTIONS);
 

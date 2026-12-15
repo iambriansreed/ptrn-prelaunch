@@ -19,7 +19,7 @@ export const spec: ComponentSpec = {
         {
             part: 'input',
             description:
-                'A native text input, "Phone number input" unless aria-label says otherwise, with autocomplete off, inputmode tel and the Input clear button while there is a value. Only digits can be typed; the value shown is formatted for the country unless disableFormatting.',
+                'A native text input, named by the Field label inside a Field and otherwise "Phone number input" unless aria-label says otherwise, with autocomplete off, inputmode tel and the Input clear button while there is a value. Only digits can be typed; the value shown is formatted for the country unless disableFormatting.',
         },
         {
             part: 'list',
@@ -49,7 +49,7 @@ export const spec: ComponentSpec = {
     ],
     accessibility: {
         roles: 'The country button is a combobox with aria-haspopup listbox and aria-expanded. aria-owns names the list, which exists only while open, when aria-controls also names it and aria-activedescendant names the active option. The list is a listbox of options with aria-selected. The input is a native text field: invalid sets aria-invalid, and aria-describedby and aria-errormessage pass through to it. Choosing a country is announced through a polite live region: "Selected country code France".',
-        labels: 'aria-label names the input and defaults to "Phone number input", so a Field label is visible but does not name the input unless the same text is passed as aria-label. The country button is "select country code" and the list "Select country code"; the calling code and the flag are hidden from assistive technology, and each option is named by its country and calling code.',
+        labels: 'Inside a Field whose controlId is its id, the Field label names the input; an aria-label passed to it still wins. Without a Field, aria-label names the input and defaults to "Phone number input". The country button is "select country code" and the list "Select country code"; the calling code and the flag are hidden from assistive technology, and each option is named by its country and calling code.',
         focus: 'Native focus on the country button, then the input. Focus stays on the button while the list is open; the active option is virtual, through aria-activedescendant. Choosing a country closes the list and moves focus to the input. Disabled and read-only fields disable the button, so the list does not open.',
         targetSize: 44,
     },
@@ -107,7 +107,7 @@ export const spec: ComponentSpec = {
         {
             id: 'labelled',
             description:
-                'aria-label names the input, "Phone number input" by default; aria-describedby and aria-errormessage reach it.',
+                'The Field label names the input inside a Field, else aria-label, "Phone number input" by default; aria-describedby and aria-errormessage reach it.',
         },
         {
             id: 'render-flag',

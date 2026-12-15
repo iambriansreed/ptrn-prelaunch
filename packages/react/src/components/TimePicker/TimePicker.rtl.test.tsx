@@ -118,8 +118,18 @@ describeBehaviors(spec, {
                 <TimePicker id="arrival" name="time" onChange={() => {}} value="13:45" />
             </Field>,
         );
+        // The label points at the hidden input, so the group used to be "Time picker" whatever the label said.
+        expect(screen.getByRole('group', { name: 'Arrival time' })).toHaveAttribute('data-ptrn', 'time-picker');
         await user.click(screen.getByText('Arrival time'));
         expect(segment('hours')).toHaveFocus();
+
+        // A consumer aria-label still wins over the Field label.
+        rerender(
+            <Field controlId="arrival" label="Arrival time">
+                <TimePicker aria-label="Landing" id="arrival" name="time" onChange={() => {}} value="13:45" />
+            </Field>,
+        );
+        expect(screen.getByRole('group', { name: 'Landing' })).toHaveAttribute('data-ptrn', 'time-picker');
     },
     described: () => {
         const { rerender } = render(
@@ -133,7 +143,7 @@ describeBehaviors(spec, {
                 />
             </Field>,
         );
-        const picker = () => screen.getByRole('group', { name: 'Time picker' });
+        const picker = () => screen.getByRole('group', { name: 'Departure' });
         expect(picker()).toHaveAttribute('aria-describedby', 'depart-description');
         expect(picker()).toHaveAccessibleDescription('Boarding closes ten minutes before.');
 

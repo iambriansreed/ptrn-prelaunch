@@ -23,12 +23,16 @@ export const spec: ComponentSpec = {
     ],
     accessibility: {
         roles: 'The input is a text field. The calendar popup is a dialog with aria-modal that holds focus while open.',
-        labels: 'The input is named by aria-label ("Enter or choose date" by default); pair it with Field for a visible label. The toggle and the dialog have their own labels.',
+        labels: 'Inside a Field whose controlId is its id, the Field label names the input, so a form with several dates tells them apart; an aria-label passed to it still wins. Without a Field the input is named by aria-label, "Enter or choose date" by default. The toggle and the dialog have their own labels.',
         focus: 'Opening the calendar moves focus into it; choosing a date closes it and the field keeps the value.',
         targetSize: 44,
     },
     behaviors: [
-        { id: 'renders-input', description: 'The input shows the value with the default label and placeholder.' },
+        {
+            id: 'renders-input',
+            description:
+                'The input shows the value with the default label and placeholder; inside a Field the Field label names it instead of the default.',
+        },
         { id: 'typing', description: 'Typing calls onChange with the text so far.' },
         { id: 'toggle-calendar', description: 'The toggle opens the calendar dialog and closes it again.' },
         { id: 'pick-date', description: 'Choosing a day calls onChange with mm/dd/yyyy and closes the calendar.' },

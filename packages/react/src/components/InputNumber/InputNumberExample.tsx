@@ -20,7 +20,6 @@ export const Usage = () => {
         <div style={{ width: 320 }}>
             <Field controlId="example-input-number" helperText="Count everyone who needs access." label="Team size">
                 <InputNumber
-                    aria-label="Team size"
                     id="example-input-number"
                     name="example-name"
                     onChange={(nextValue) => setValue(nextValue)}

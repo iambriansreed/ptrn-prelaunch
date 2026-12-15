@@ -30,7 +30,8 @@ tmp/
 packages/*/LICENSE
 packages/*/NOTICE.md
 
-# DESIGN.md, rendered from the MCP catalog by packages/mcp/scripts/agent-docs.ts while @ptrn/react packs
+# DESIGN.md and catalog.json, rendered from the MCP catalog by packages/mcp/scripts while @ptrn/react packs
 packages/react/DESIGN.md
+packages/react/catalog.json
 
 .*

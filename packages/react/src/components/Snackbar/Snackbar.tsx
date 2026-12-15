@@ -56,23 +56,24 @@ export type SnackbarProps = CommonProps<'id'> & {
     /** A ref to the snackbar element. */
     innerRef?: SetRef<HTMLDivElement>;
     /**
-     * Leaves focus where it is instead of moving it into the snackbar and holding it there.
+     * Moves focus into the snackbar when it opens and holds it there until the snackbar is dismissed.
      *
-     * Set it for a brief confirmation that needs no action, like "Saved" or "Invitation sent": the text is still
-     * announced, because the snackbar is an alert, and the user keeps working. Keep the trap (the default) when the
-     * snackbar asks for a decision or carries an action the user should not miss.
+     * Leave it off (the default) for a status message, like "Saved" or "Invitation sent": the snackbar is an alert, so
+     * the text is announced without moving focus, and the user keeps working. Set it only when the snackbar asks for a
+     * decision or carries an action the user should not miss, and give it a dismiss button.
      *
      * @default false
      */
-    disableFocusTrap?: boolean;
+    focusTrap?: boolean;
 };
 
 /**
  * Snackbars provide brief feedback about user actions.
  *
- * By default focus moves into the snackbar and stays there until it is dismissed, which interrupts the user's workflow,
- * so keep that for messages that need acknowledgement. For a brief confirmation, like "Saved", set `disableFocusTrap`:
- * focus stays where it was and the message is still announced.
+ * Focus stays where it was when a snackbar opens: the snackbar is an alert, so its text is announced without moving
+ * focus, as a status message should be. Set `focusTrap` to move focus into the snackbar and hold it there until it is
+ * dismissed, which interrupts the user's workflow, so keep that for a message that needs a decision or
+ * acknowledgement.
  *
  * #### Inline
  *
@@ -102,7 +103,7 @@ export type SnackbarProps = CommonProps<'id'> & {
  *                 // -- managed snackbar
  *                 <Button
  *                     label="Show managed snackbar"
- *                     onClick={() => sendSnackbar({ text: 'Saved', disableFocusTrap: true, timeout: 5000 })}
+ *                     onClick={() => sendSnackbar({ text: 'Saved', timeout: 5000 })}
  *                 />
  *             </>
  *         );
@@ -121,19 +122,23 @@ export function Snackbar({
     onClose,
     open = false,
     innerRef,
-    disableFocusTrap = false,
+    focusTrap = false,
 }: SnackbarProps) {
     const id = useId(propId);
     const boxRef = useRef<HTMLDivElement | null>(null);
+
+    // The timeout calls the latest onClose without depending on it: a parent that re-renders with a new onClose
+    // function (an inline arrow, say) would otherwise restart the wait on every render and could keep the snackbar open.
+    const onCloseRef = useRef(onClose);
     useEffect(() => {
-        if (open && timeout) {
-            const timer = setTimeout(() => {
-                onClose?.();
-            }, timeout);
-            return () => clearTimeout(timer);
-        }
-        return undefined;
-    }, [open, timeout, onClose]);
+        onCloseRef.current = onClose;
+    }, [onClose]);
+
+    useEffect(() => {
+        if (!open || !timeout) return undefined;
+        const timer = setTimeout(() => onCloseRef.current?.(), timeout);
+        return () => clearTimeout(timer);
+    }, [open, timeout]);
 
     if (!open) return null;
 
@@ -141,7 +146,7 @@ export function Snackbar({
         <Portal>
             <div aria-live="off" data-ptrn="snackbar" id={id} ref={innerRef}>
                 <FocusTrap
-                    active={!disableFocusTrap}
+                    active={focusTrap}
                     focusTrapOptions={{
                         clickOutsideDeactivates: true,
                         fallbackFocus: () => boxRef.current!,

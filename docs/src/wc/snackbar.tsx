@@ -21,14 +21,15 @@ const snackbarAttributes = ({
     timeout,
     closeButton = true,
     closeButtonLabel,
-    disableFocusTrap,
+    focusTrap,
 }: DemoProps) => ({
     open: !!open,
     text,
     timeout: timeout || undefined,
     'hide-close-button': closeButton === false,
     'close-button-label': closeButtonLabel && closeButtonLabel !== 'Dismiss' ? closeButtonLabel : undefined,
-    'disable-focus-trap': !!disableFocusTrap,
+    // ptrn-snackbar still holds focus unless told not to, where the React Snackbar now opts in with focusTrap.
+    'disable-focus-trap': !focusTrap,
 });
 
 /**
@@ -55,7 +56,7 @@ function SnackbarWc(props: DemoProps) {
                     timeout: current.timeout,
                     closeButton: current.closeButton,
                     closeButtonLabel: current.closeButtonLabel,
-                    disableFocusTrap: current.disableFocusTrap,
+                    disableFocusTrap: !current.focusTrap,
                     icon: (await iconHtml(current.icon, '')) || undefined,
                 });
             }

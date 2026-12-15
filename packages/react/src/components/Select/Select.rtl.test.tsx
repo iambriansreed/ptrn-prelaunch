@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { presets } from './SelectExample';
 import { spec } from './spec';
 import { Select, SelectProps } from '.';
+import { Field } from '-/components/Field';
 import { hasNoBasicA11yIssues } from '-/rtl/hasNoBasicA11yIssues';
 import { describeBehaviors } from '-/rtl/spec';
 import { fireEvent, render, screen, waitFor } from '-/rtl/util';
@@ -147,6 +148,45 @@ describeBehaviors(spec, {
 
         rerender(<Subject aria-label={undefined} />);
         expect(control()).toHaveAccessibleName('Pick one');
+
+        // Two selects on one form were both "Select one": inside a Field the visible label names each, then its value.
+        rerender(
+            <form>
+                <Field controlId="from" label="From">
+                    <Subject aria-label={undefined} id="from" value="a" />
+                </Field>
+                <Field controlId="to" label="To" required>
+                    <Subject aria-label={undefined} id="to" />
+                </Field>
+            </form>,
+        );
+        expect(screen.getByRole('combobox', { name: 'From Alpha' })).toBeInTheDocument();
+        expect(screen.getByRole('combobox', { name: 'To (Required) Pick one' })).toBeInTheDocument();
+
+        // A consumer aria-label still wins over the Field label, as it does on a native input.
+        rerender(
+            <Field controlId="from" label="From">
+                <Subject aria-label="Origin" id="from" value="a" />
+            </Field>,
+        );
+        expect(control()).toHaveAccessibleName('Origin Alpha');
+
+        // A Field that labels another control leaves the select's own name alone.
+        rerender(
+            <Field controlId="other" label="From">
+                <Subject id="from" />
+            </Field>,
+        );
+        expect(control()).toHaveAccessibleName('Letter Pick one');
+
+        // A consumer aria-labelledby is read before the value too.
+        rerender(
+            <>
+                <span id="heading">Destination</span>
+                <Subject aria-label={undefined} aria-labelledby="heading" id="to" value="c" />
+            </>,
+        );
+        expect(control()).toHaveAccessibleName('Destination Gamma');
     },
     'axe-clean': async () => {
         for (const preset of presets) {

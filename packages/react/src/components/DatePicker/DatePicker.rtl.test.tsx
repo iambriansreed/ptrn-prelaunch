@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { format } from 'date-fns';
 import { DatePicker, DatePickerProps } from './DatePicker';
 import { spec } from './spec';
+import { Field } from '-/components/Field';
 import { describeBehaviors } from '-/rtl/spec';
 import { fireEvent, render, screen, waitFor } from '-/rtl/util';
 
@@ -32,10 +33,26 @@ describe('DatePicker (RTL)', () => {
 
 describeBehaviors(spec, {
     'renders-input': () => {
-        render(<Subject />);
+        const { rerender } = render(<Subject />);
 
         expect(input()).toHaveValue('01/21/2026');
         expect(input()).toHaveAttribute('placeholder', 'mm/dd/yyyy');
+
+        // The default aria-label used to win over the Field label, so every date on a form had the same name.
+        rerender(
+            <Field controlId="date" label="Departure date">
+                <Subject />
+            </Field>,
+        );
+        expect(screen.getByRole('textbox', { name: 'Departure date' })).toHaveValue('01/21/2026');
+
+        // A consumer aria-label still wins over the Field label, as it does on a native input.
+        rerender(
+            <Field controlId="date" label="Departure date">
+                <Subject aria-label="Leaving on" />
+            </Field>,
+        );
+        expect(screen.getByRole('textbox', { name: 'Leaving on' })).toBeInTheDocument();
     },
     typing: async () => {
         const user = userEvent.setup();

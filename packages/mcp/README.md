@@ -23,6 +23,12 @@ Any client that takes a Model Context Protocol server configuration (Claude Desk
 }
 ```
 
+A client that takes a web address instead of a command can use the hosted server, which needs nothing installed:
+
+```bash
+claude mcp add --transport http ptrn https://mcp.ptrn.iambrian.com/mcp
+```
+
 Then ask for what you want: "Build a sign-in form with an email field, a password field and a primary submit button." The `build_ui` prompt runs the whole loop. It is also available as a slash command in clients that show a server's prompts.
 
 ## What it gives the assistant
@@ -49,17 +55,23 @@ Nothing here calls a language model. The assistant you already use writes the co
 
 ## Versions
 
-The data is built from `@ptrn/react` at release time and every result carries that version, so upgrade `@ptrn/mcp` alongside `@ptrn/react`.
+Every `@ptrn/react` release ships a `catalog.json` that describes it, and every result carries its version.
+
+- Run in a project, the server answers from the installed `@ptrn/react`'s `catalog.json`, so it describes the version the project uses whatever version of `@ptrn/mcp` runs it. In a project without `@ptrn/react`, it answers from the catalog it was built with.
+- The hosted server serves the latest release at `/mcp` and any release at `/v<version>/mcp` (`/v0.0.2/mcp`), reading each release's `catalog.json` from npm.
+- Without a server, the docs site has the same data as JSON: `https://ptrn.iambrian.com/catalog/index.json`, and a `/v<version>/catalog/` folder for each release, listed in `/catalog/versions.json`. Searching and `validate_code` need a server.
 
 ## Development
 
 ```bash
 npm run build:data   # snapshot components, icons and tokens into data/
 npm run build        # build:data, then compile to dist/
-npm test             # unit tests, plus a real MCP client against the real server over stdio
+npm test             # unit tests, plus a real MCP client against the real server over stdio and HTTP
 npm run lint         # typecheck
 ```
 
 `build:data` reads `docs/src/meta/data.json` (generating it with `npm run meta` if it is missing), `packages/icons/icon-aliases.json` and the `packages/styles` token and theme stylesheets. It runs `validate_code` over each docs usage example. One that disagrees with its component's props is not served, and the build fails and lists it, so it is fixed where it lives (the component's `@example` JSDoc) instead of quietly disappearing.
 
-`scripts/agent-docs.ts` renders `DESIGN.md` and `llms.txt` from the same catalog, the guide, the server's tools and the validator's rules. The docs site serves both at its root, and `@ptrn/react` ships DESIGN.md.
+`scripts/agent-docs.ts` renders `DESIGN.md` and `llms.txt` from the same catalog, the guide, the server's tools and the validator's rules. The docs site serves both at its root, and `@ptrn/react` ships DESIGN.md. `scripts/catalog-files.ts` renders the catalog as the docs site's JSON files. `@ptrn/react`'s `prepack` writes its `catalog.json` with `scripts/build-data.ts catalog.json`.
+
+`src/http.ts` is the hosted server (`src/core/http.ts`); its Railway deployment is in [`mcp/`](../../mcp).

@@ -4,8 +4,9 @@ import { presets } from './CheckboxGroupFieldExample';
 import { spec } from './spec';
 import { CheckboxGroupField, CheckboxGroupFieldProps } from '.';
 import { hasNoBasicA11yIssues } from '-/rtl/hasNoBasicA11yIssues';
+import { withTextLayout } from '-/rtl/layout';
 import { describeBehaviors } from '-/rtl/spec';
-import { render, screen } from '-/rtl/util';
+import { render, screen, waitFor } from '-/rtl/util';
 
 const OPTIONS = [
     { value: '1', label: 'Option 1' },
@@ -30,6 +31,31 @@ describe('CheckboxGroupField (RTL)', () => {
         render(<Subject />);
 
         expect(screen.getAllByText('Example field label')[0]).toBeInTheDocument();
+    });
+
+    describe('with an option label wider than its option', () => {
+        const LONG = 'I will follow the park rules and leave the site as I found it.';
+        let restoreLayout: () => void;
+        beforeEach(() => {
+            restoreLayout = withTextLayout({ boxWidth: 200, charWidth: 8 });
+        });
+        afterEach(() => restoreLayout());
+
+        // Regression: on React 19 an option label cut short re-rendered until React stopped with "Maximum update depth
+        // exceeded" and unmounted the page.
+        it('renders and shows the full label in a tooltip on hover', async () => {
+            const user = userEvent.setup();
+            render(<Subject options={[...OPTIONS, { value: 'rules', label: LONG }]} />);
+
+            const label = screen.getByText(LONG);
+            expect(label).toHaveAttribute('data-truncated');
+            expect(inputs()).toHaveLength(4);
+
+            await user.hover(label);
+            const tooltip = await screen.findByRole('tooltip', { hidden: true });
+            expect(tooltip).toHaveTextContent(LONG);
+            await waitFor(() => expect(tooltip.style.opacity).toBe('1'));
+        });
     });
 });
 
