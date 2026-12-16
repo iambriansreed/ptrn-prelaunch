@@ -30,7 +30,9 @@
     "scripts": {
         "build": "tsx build.ts --derive-dark",
         "tokens:derive-dark": "tsx scripts/derive-dark-theme.ts",
-        "tokens:import": "tsx scripts/css-to-dtcg.ts",
+        "tokens:import": "tsx scripts/import-figma-export.ts",
+        "tokens:import-css": "tsx scripts/css-to-dtcg.ts",
+        "test": "tsx --test scripts/*.test.ts",
         "lint": "tsc --noEmit -p tsconfig.json",
         "prepack": "node ../../scripts/copy-license.mjs",
         "postpack": "node ../../scripts/copy-license.mjs --clean",

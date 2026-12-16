@@ -77,6 +77,7 @@ jobs:
             - run: npm run build:data --workspace @ptrn/mcp
             - run: npm test --workspace @ptrn/react
             - run: npm test --workspace @ptrn/mcp
+            - run: npm test --workspace @ptrn/styles
             # Runs the compiled Figma plugin against a fake file and builds its token files with @ptrn/styles.
             - run: npm test --workspace ptrn-figma-plugin
 

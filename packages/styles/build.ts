@@ -234,6 +234,14 @@ function main() {
         const { source } = manifest;
         const generated = [
             `Figma file: ${source.figmaFile}`,
+            ...(source.figmaFileKey
+                ? [
+                      `Figma file key: ${source.figmaFileKey}` +
+                          (source.figmaVersion
+                              ? `, version ${source.figmaVersion} (last modified ${source.figmaLastModified})`
+                              : ''),
+                  ]
+                : []),
             `Exported by ${source.exporter} on ${source.exportedAt}`,
             'Built from the DTCG token files in tokens/ by @ptrn/styles. Edit the tokens, not this file.',
         ];

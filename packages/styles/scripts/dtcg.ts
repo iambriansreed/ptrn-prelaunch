@@ -35,6 +35,12 @@ export type Manifest = {
         exportedAt: string;
         exporter: string;
         pluginVersion?: string;
+        /** The Figma file's key and link, from the plugin (when the link was pasted in its panel) or tokens:import. */
+        figmaFileKey?: string;
+        figmaFileUrl?: string;
+        /** The file's version id and last-modified time from Figma's REST API, stamped by tokens:import. */
+        figmaVersion?: string;
+        figmaLastModified?: string;
         importedBy?: string;
         /** A mode file that a script writes from another, rather than Figma. */
         derived?: string;
