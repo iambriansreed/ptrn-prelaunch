@@ -68,10 +68,18 @@ async function main() {
 
         const hasDefaultDescription = content.includes(`Component description.`);
         const hasFunctionName = content.includes(`.ptrnName = '${name}'`);
-        const hasDataName = content.includes(`data-ptrn="${slug}"`);
-        const hasOwnerName = content.includes(`owner="${slug}"`);
-        const hasDataUtilityName = content.includes(`data-ptrn-utility="${slug}"`);
-        const hasDataOwnerName = content.includes(`data-ptrn-owner="${slug}"`);
+        // The element that carries the attribute can live in a hook beside the component (Tooltip renders through
+        // useTooltip, which Truncated shares), so look in the component's own source files, not only its main file.
+        const componentDir = path.resolve(`./src/components/${name}`);
+        const sourceContent = fs
+            .readdirSync(componentDir)
+            .filter((file) => file.endsWith('.tsx') && !/(Example|\.test)\.tsx$/.test(file) && file !== 'index.tsx')
+            .map((file) => fs.readFileSync(path.join(componentDir, file), 'utf-8'))
+            .join('\n');
+        const hasDataName = sourceContent.includes(`data-ptrn="${slug}"`);
+        const hasOwnerName = sourceContent.includes(`owner="${slug}"`);
+        const hasDataUtilityName = sourceContent.includes(`data-ptrn-utility="${slug}"`);
+        const hasDataOwnerName = sourceContent.includes(`data-ptrn-owner="${slug}"`);
         const isGenerated = content.includes(`@generated`);
 
         const sassNameMatch = content.match(/import '\.\/(.*)\.scss'/);
