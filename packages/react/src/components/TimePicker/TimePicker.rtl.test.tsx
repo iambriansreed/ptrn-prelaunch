@@ -86,18 +86,18 @@ describeBehaviors(spec, {
         expect(hidden()).toHaveAttribute('name', 'time');
         expect(group()).toHaveAttribute('data-value', '13:45');
 
+        // An empty value used to show 12:00 AM, so an optional time nobody set looked chosen.
+        for (const empty of ['', undefined, 'later']) {
+            rerender(<Subject value={empty} />);
+            for (const name of ['hours', 'minutes', 'meridiem']) {
+                expect(segment(name)).toHaveTextContent('--');
+                expect(segment(name)).toHaveAttribute('aria-valuetext', 'Empty');
+            }
+            expect(group()).not.toHaveAttribute('data-value', '00:00');
+        }
         rerender(<Subject value="" />);
-        expect(segment('hours')).toHaveTextContent('12');
-        expect(segment('minutes')).toHaveTextContent('00');
-        expect(segment('meridiem')).toHaveTextContent('AM');
         expect(hidden()).toHaveValue('');
         expect(group()).not.toHaveAttribute('data-value');
-
-        rerender(<Subject value="later" />);
-        expect(segment('hours')).toHaveTextContent('--');
-        expect(segment('hours')).toHaveAttribute('aria-valuetext', 'Empty');
-        expect(segment('minutes')).toHaveTextContent('--');
-        expect(segment('minutes')).toHaveAttribute('aria-valuetext', 'Empty');
     },
     labelled: async () => {
         const user = userEvent.setup();
@@ -194,13 +194,30 @@ describeBehaviors(spec, {
         await user.keyboard('{Backspace}');
         expect(onChange).toHaveBeenLastCalledWith('');
         expect(hidden()).toHaveValue('');
+        expect(segment('hours')).toHaveTextContent('--');
         await user.keyboard('{Enter}');
         expect(segment('hours')).not.toHaveFocus();
+
+        // The minutes placeholder takes a leading zero, as 00 did: 0 then 5 is five past.
+        act(() => segment('minutes').focus());
+        await user.keyboard('0');
+        expect(onChange).toHaveBeenLastCalledWith('00:00');
+        await user.keyboard('5');
+        expect(onChange).toHaveBeenLastCalledWith('00:05');
+
+        // Backspace on the meridiem clears the value too, rather than setting AM, which made an empty field 12:00 AM.
+        act(() => segment('meridiem').focus());
+        await user.keyboard('{Backspace}');
+        expect(onChange).toHaveBeenLastCalledWith('');
+        expect(segment('meridiem')).toHaveTextContent('--');
+        onChange.mockClear();
+        await user.keyboard('{Backspace}');
+        expect(onChange).toHaveBeenLastCalledWith('');
     },
     'arrow-keys': async () => {
         const user = userEvent.setup();
         const onChange = jest.fn();
-        render(<Stateful onChange={onChange} value="12:59" />);
+        const { unmount } = render(<Stateful onChange={onChange} value="12:59" />);
 
         segment('hours').focus();
         await user.keyboard('{ArrowUp}');
@@ -223,6 +240,25 @@ describeBehaviors(spec, {
 
         await user.keyboard('{ArrowLeft}{ArrowLeft}');
         expect(segment('hours')).toHaveFocus();
+        unmount();
+
+        // On an empty value's placeholders, ArrowUp starts at the first value and ArrowDown at the last.
+        const steps: [string, string, string][] = [
+            ['hours', '{ArrowUp}', '01:00'],
+            ['hours', '{ArrowDown}', '00:00'],
+            ['minutes', '{ArrowUp}', '00:00'],
+            ['minutes', '{ArrowDown}', '00:59'],
+            ['meridiem', '{ArrowUp}', '00:00'],
+            ['meridiem', '{ArrowDown}', '12:00'],
+        ];
+        for (const [name, key, expected] of steps) {
+            onChange.mockClear();
+            const view = render(<Stateful onChange={onChange} value="" />);
+            act(() => segment(name).focus());
+            await user.keyboard(key);
+            expect(onChange).toHaveBeenLastCalledWith(expected);
+            view.unmount();
+        }
     },
     'toggle-popup': async () => {
         const user = userEvent.setup();

@@ -5,6 +5,7 @@ import { handleKeyDown } from '-/utils/handleKeyDown';
 export const MINUTE_BOUNDS = { min: 0, max: 59 } as const;
 export const HOUR_BOUNDS = { min: 1, max: 12 } as const;
 
+/** What a segment shows while the value is empty or not a time. */
 export const NUMBER_PLACEHOLDER = '--' as const;
 
 export type TimePickerType = 'hours' | 'meridiem' | 'minutes';
@@ -54,8 +55,8 @@ export function TimePickerSegment<T extends string>({
 
     const valueToContent = useCallback(
         (value: number | string | undefined) => {
-            if (kind === 'meridiem') return value?.toString() || 'AM';
-            if (typeof value === 'undefined') return NUMBER_PLACEHOLDER;
+            if (typeof value === 'undefined' || value === '') return NUMBER_PLACEHOLDER;
+            if (kind === 'meridiem') return value.toString();
             const boundedValue = bound({
                 num: value,
                 rollover: true,
@@ -77,17 +78,23 @@ export function TimePickerSegment<T extends string>({
     const handleIncrement = useCallback(
         (increment: number) => {
             const currentValue = ref.current?.textContent;
+            // A placeholder has nothing to step from, so ArrowUp starts at the first value and ArrowDown at the last,
+            // as a native time input does.
+            const empty = currentValue === NUMBER_PLACEHOLDER;
 
             if (kind === 'meridiem') {
-                const nextMeridiem = currentValue === 'AM' ? 'PM' : 'AM';
+                const nextMeridiem = empty ? (increment > 0 ? 'AM' : 'PM') : currentValue === 'AM' ? 'PM' : 'AM';
                 onChange(nextMeridiem as T);
                 return;
             }
-            const nextValue = bound({
-                num: Number(currentValue) + increment,
-                rollover: true,
-                ...(kind === 'minutes' ? MINUTE_BOUNDS : HOUR_BOUNDS),
-            })
+            const bounds = kind === 'minutes' ? MINUTE_BOUNDS : HOUR_BOUNDS;
+            const nextValue = (
+                empty
+                    ? increment > 0
+                        ? bounds.min
+                        : bounds.max
+                    : bound({ num: Number(currentValue) + increment, rollover: true, ...bounds })
+            )
                 .toString()
                 .padStart(2, '0');
 
@@ -160,7 +167,9 @@ export function TimePickerSegment<T extends string>({
             if (!/^\d$/.test(event.key)) return;
 
             let nextNumber = Number(event.key);
-            const currentValue = ref.current?.textContent;
+            // A placeholder holds no digits yet, so the minutes take a leading zero as they would from 00.
+            const text = ref.current?.textContent;
+            const currentValue = text === NUMBER_PLACEHOLDER ? '' : text;
 
             const addToExisting =
                 (kind === 'hours' && currentValue === '01' && nextNumber < 3) ||

@@ -8,7 +8,7 @@ export const spec: ComponentSpec = {
         {
             part: 'container',
             description:
-                'The root; carries data-size and, when the rows outnumber the page size, data-has-pagination. A scroll container inside it lets a wide table scroll sideways.',
+                'The root, never wider than its container; carries data-size and, when the rows outnumber the page size, data-has-pagination. A scroll container inside it holds the table and lets a wide table scroll sideways.',
         },
         {
             part: 'table',
@@ -39,7 +39,7 @@ export const spec: ComponentSpec = {
             part: 'footer',
             role: 'group',
             description:
-                'Only past the page size: "Showing a-b of n results", a visually hidden sentence describing the controls, and a Pagination named by that sentence.',
+                'Only past the page size: "Showing a-b of n results", a visually hidden sentence describing the controls, and a Pagination named by that sentence. It sits under the scroll container, at the width of the root, so the paging controls stay in view when a wide table scrolls, and wraps onto a second line when it does not fit.',
         },
     ],
     keyboard: [

@@ -51,6 +51,11 @@ describe('exporting the fixture with the kit theme collection', () => {
         assert.equal(blocks[':root']['--usa-font-weight-bold'], '700', 'a FONT_WEIGHT float stays unitless');
         assert.equal(blocks[':root']['--usa-font-family-sans'], '"Public Sans"');
         assert.equal(
+            blocks[':root']['--general-focus-label'],
+            '"Focus ring"',
+            'a string that is no keyword keeps quotes',
+        );
+        assert.equal(
             blocks[':root']['--spacing-usa-spacing-1'],
             '8px',
             'a clashing name takes its collection as prefix',
@@ -80,7 +85,8 @@ describe('exporting the fixture with the kit theme collection', () => {
             '--theme-color-ink': 'var(--usa-color-white)',
             '--theme-color-primary': 'var(--usa-color-blue-60v)',
             '--theme-spacing-gap': 'var(--usa-spacing-05)',
-            '--theme-focus-style': '"outline"',
+            '--theme-focus-style': 'outline',
+            '--theme-font-weight-bold': '800',
             '--general-border-color': 'var(--theme-color-ink)',
         });
         const light = declarations(file(result, 'themes/default.css'));
@@ -88,6 +94,7 @@ describe('exporting the fixture with the kit theme collection', () => {
             light[':where(:root), [data-uswds-theme="default"]']['--theme-color-ink'],
             'var(--usa-color-gray-90)',
         );
+        assert.equal(light[':where(:root), [data-uswds-theme="default"]']['--theme-font-weight-bold'], '700');
         assert.match(
             file(result, 'themes/default.css'),
             /The "default" mode of "USWDS Theme" \(its default\), complete\./,
@@ -158,7 +165,7 @@ describe('exporting the fixture with the kit theme collection', () => {
 
         const font = tokensOf(tokenFile(result, 'font.tokens.json'));
         assert.deepEqual(font['font.usa.font-weight.bold'], {
-            $type: 'number',
+            $type: 'fontWeight',
             $value: 700,
             $extensions: { ptrn: { css: '--usa-font-weight-bold', figma: '!-usa/font-weight/bold' } },
         });
@@ -174,12 +181,24 @@ describe('exporting the fixture with the kit theme collection', () => {
             $value: 'outline',
             $extensions: { ptrn: { css: '--theme-focus-style', figma: '#-theme/focus/style' } },
         });
+        assert.deepEqual(
+            dark['uswds-theme.theme.font-weight.bold'],
+            {
+                $type: 'fontWeight',
+                $value: 'extra bold',
+                $extensions: { ptrn: { css: '--theme-font-weight-bold', figma: '#-theme/font-weight/bold' } },
+            },
+            'a weight name stays as Figma has it in the token files',
+        );
         const light = tokensOf(tokenFile(result, 'uswds-theme/default.tokens.json'));
         assert.equal(light['uswds-theme.theme.color.ink'].$value, '{color.usa.color.gray.90}');
+        assert.equal(light['uswds-theme.theme.font-weight.bold'].$value, 'bold');
 
         const general = tokensOf(tokenFile(result, 'general.tokens.json'));
         assert.equal(general['general.general.border.color'].$value, '{uswds-theme.theme.color.ink}');
         assert.equal(general['general.general.row.gap'].$value, '{density.density.gap}');
+        assert.equal(general['general.general.focus.label'].$type, 'string');
+        assert.equal(general['general.general.focus.label'].$value, 'Focus ring');
 
         const paints = tokensOf(tokenFile(result, 'paint-styles.tokens.json'));
         assert.equal(paints['paint-styles.brand.primary'].$value, '{color.usa.color.blue.60v}');
@@ -198,6 +217,7 @@ describe('exporting the fixture with the kit theme collection', () => {
         const text = tokensOf(tokenFile(result, 'text-styles.tokens.json'));
         assert.equal(text['text-styles.heading.xl-font-family'].$type, 'fontFamily');
         assert.deepEqual(text['text-styles.heading.xl-font-size'].$value, { value: 32, unit: 'px' });
+        assert.equal(text['text-styles.heading.xl-font-weight'].$type, 'fontWeight');
         assert.equal(text['text-styles.heading.xl-font-weight'].$value, 700);
         assert.deepEqual(text['text-styles.body-letter-spacing'].$value, { value: 0, unit: 'px' });
     });
@@ -235,6 +255,23 @@ describe('exporting the fixture with the kit theme collection', () => {
             ),
         );
         assert.ok(css.includes(`\np {${indent}font: var(--body);`));
+    });
+});
+
+describe('a font weight variable whose name is not a weight', () => {
+    it('is left out with a note instead of writing an invalid weight', async () => {
+        const doc = structuredClone(fixture);
+        doc.collections
+            .find((c) => c.name === 'USWDS Theme')
+            .variables.push({ name: '#-theme/font-weight/chunky', type: 'STRING', value: 'chunky' });
+        const result = await loadPlugin(doc).exportTokens();
+        assert.deepEqual(result.skipped, ['#-theme/font-weight/chunky: unknown font weight "chunky"']);
+        for (const { name, css } of result.files) {
+            assert.ok(!css.includes('--theme-font-weight-chunky'), `${name} leaves it out`);
+        }
+        const dark = tokensOf(tokenFile(result, 'uswds-theme/project-theme-dark.tokens.json'));
+        assert.equal(dark['uswds-theme.theme.font-weight.chunky'], undefined);
+        assert.equal(dark['uswds-theme.theme.font-weight.bold'].$value, 'extra bold');
     });
 });
 

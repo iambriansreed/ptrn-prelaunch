@@ -43,6 +43,34 @@ describe('extractTokens', () => {
         assert.deepEqual(ink?.themes, { 'project-theme-dark': 'var(--usa-color-white)' });
     });
 
+    // The z-index layers are in @ptrn/react's base styles, not @ptrn/styles, so the catalog left them out and a
+    // stylesheet check rejected --z-index-navbar as unknown.
+    test("adds the z-index layers from @ptrn/react's base styles, and nothing else from them", () => {
+        const baseCss = `
+@use 'pkg:@ptrn/styles/reset';
+
+:root {
+    /* Sticky app headers and navigation bars. */
+    --z-index-navbar: 700;
+    --list-item-height: calc(var(--usa-spacing-6) + var(--usa-spacing-05));
+}
+`;
+        const tokens = extractTokens(tokensCss, themes, baseCss);
+        assert.deepEqual(
+            tokens.find((t) => t.name === '--z-index-navbar'),
+            {
+                name: '--z-index-navbar',
+                kind: 'z-index',
+                value: '700',
+                description: 'Sticky app headers and navigation bars.',
+            },
+        );
+        assert.equal(
+            tokens.some((t) => t.name === '--list-item-height'),
+            false,
+        );
+    });
+
     test('leaves themes unset when no other theme changes the token', () => {
         const radius = extractTokens(tokensCss, themes).find((t) => t.name === '--theme-border-radius-md');
         assert.equal(radius?.themes, undefined);
@@ -108,6 +136,69 @@ describe('extractComponents', () => {
 
     test('a component with no Props type gets an empty prop list', () => {
         assert.deepEqual(extractComponents(data)[1].props, []);
+    });
+
+    describe('with props typed by other object types', () => {
+        const nested = {
+            componentsMeta: [{ name: 'Select', slug: 'select', dependencies: [] }],
+            typesMeta: [
+                {
+                    name: 'SelectProps',
+                    properties: [
+                        {
+                            name: 'options',
+                            required: true,
+                            description: 'Options.',
+                            type: 'Array<SelectOption>',
+                            arrayType: 'SelectOption',
+                        },
+                        { name: 'trigger', required: false, description: 'Trigger.', type: 'ButtonProps' },
+                    ],
+                },
+                {
+                    name: 'SelectOption',
+                    description: 'An option.',
+                    properties: [
+                        { name: 'label', required: true, description: 'Text.', type: 'string' },
+                        { name: 'badge', required: false, description: 'Badge.', type: 'SelectBadge' },
+                    ],
+                },
+                {
+                    name: 'SelectBadge',
+                    properties: [{ name: 'count', required: true, description: 'Count.', type: 'number' }],
+                },
+                { name: 'ButtonProps', properties: [{ name: 'label', required: true, type: 'string' }] },
+            ],
+        };
+
+        // The catalog named TableColumn, SelectOption and ProgressionStepperItem without their fields, so an agent had
+        // to read the .d.ts files to fill an array prop.
+        test('lists the fields of each type a prop names, and of the types those name in turn', () => {
+            const [select] = extractComponents(nested);
+            assert.deepEqual(select.types, [
+                {
+                    name: 'SelectOption',
+                    description: 'An option.',
+                    props: [
+                        { name: 'label', required: true, description: 'Text.', type: 'string' },
+                        { name: 'badge', required: false, description: 'Badge.', type: 'SelectBadge' },
+                    ],
+                },
+                {
+                    name: 'SelectBadge',
+                    description: '',
+                    props: [{ name: 'count', required: true, description: 'Count.', type: 'number' }],
+                },
+            ]);
+        });
+
+        test("leaves out another component's props type, which get_component already describes", () => {
+            assert.ok(!extractComponents(nested)[0].types?.some((type) => type.name === 'ButtonProps'));
+        });
+
+        test('leaves types unset when no prop names an object type', () => {
+            assert.equal(extractComponents(data)[0].types, undefined);
+        });
     });
 });
 

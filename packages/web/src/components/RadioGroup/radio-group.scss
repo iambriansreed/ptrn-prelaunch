@@ -72,20 +72,12 @@
     [data-item-label] {
         text-align: left;
 
+        // The whole label, on as many lines as it needs; the row grows with it.
         [data-text] {
             width: 100%;
             font: 500 var(--usa-font-size-sans-3) / 20px var(--usa-font-family-ui);
             color: var(--theme-body-text-color);
-        }
-
-        // The React Truncated: one line with an ellipsis.
-        [data-truncated] {
-            max-width: 100%;
-            display: inline-block;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-            background-color: transparent;
+            overflow-wrap: anywhere;
         }
 
         [data-sub-text] {

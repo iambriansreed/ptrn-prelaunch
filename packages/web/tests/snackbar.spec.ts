@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { spec } from '../../react/src/components/Snackbar/spec';
+import { textLayout } from './computed';
 import { mount } from './mount';
 import { describeBehaviors } from './spec';
 
@@ -84,13 +85,24 @@ test.describe('ptrn-snackbar', () => {
         await expect(page.locator('#opener')).toBeFocused();
     });
 
-    test('a cut-short text shows whole in a tooltip on hover', async ({ page }) => {
-        await mount(
-            page,
-            `<ptrn-snackbar open text="${'A very long message that does not fit. '.repeat(4)}"></ptrn-snackbar>`,
-        );
-        await page.locator('ptrn-snackbar [data-label]').hover();
-        await expect(page.locator('ptrn-snackbar [data-ptrn="tooltip"]')).toBeVisible();
+    // The bar was 600px wide on any screen, and the text was cut to one line with the rest in a hover tooltip, which a
+    // phone cannot show.
+    test('on a phone, the bar fits the screen and a long text wraps onto more lines', async ({ page }) => {
+        await page.setViewportSize({ width: 375, height: 700 });
+        const text = 'Your changes were saved, and everyone on the project will see them the next time they open it.';
+        await mount(page, `<ptrn-snackbar open text="${text}"></ptrn-snackbar>`);
+        const content = (await page.locator('ptrn-snackbar [data-snackbar-content]').boundingBox())!;
+        expect(content.x).toBeGreaterThanOrEqual(0);
+        expect(content.x + content.width).toBeLessThanOrEqual(375);
+
+        const label = page.locator('ptrn-snackbar [data-label]');
+        await expect(label).toHaveText(text);
+        const layout = await textLayout(label, '[data-snackbar-content]');
+        expect(layout).toMatchObject({ clipped: false, ellipsis: false, inside: true });
+        expect(layout.lines).toBeGreaterThan(1);
+
+        await label.hover();
+        await expect(page.locator('ptrn-snackbar [data-ptrn="tooltip"]')).toHaveCount(0);
     });
 });
 

@@ -183,6 +183,37 @@ describeBehaviors(spec, {
         await expect(page.getByRole('dialog')).toHaveCount(0);
         await expect(opener).toBeFocused();
     },
+    'return-focus': async ({ page }) => {
+        const after = '<button type="button" id="after">After</button>';
+        const close = () => page.getByRole('button', { name: 'Close' }).click();
+
+        // The return-focus attribute is a selector, looked up as the dialog closes: here the action disabled the opener.
+        await mount(page, page_('labelledby="title" return-focus="#after"') + after);
+        await open(page);
+        await page.locator('#opener').evaluate((el) => ((el as HTMLButtonElement).disabled = true));
+        await close();
+        await expect(page.getByRole('dialog')).toHaveCount(0);
+        await expect(page.locator('#after')).toBeFocused();
+
+        // The returnFocus property is an element: here the action removed the opener.
+        await mount(page, page_() + after);
+        await page.locator('ptrn-dialog').evaluate((el) => {
+            (el as HTMLElement & { returnFocus: HTMLElement | null }).returnFocus =
+                document.querySelector<HTMLElement>('#after');
+        });
+        await open(page);
+        await page.locator('#opener').evaluate((el) => el.remove());
+        await close();
+        await expect(page.locator('#after')).toBeFocused();
+
+        // Without it, or when the selector matches nothing, focus goes back to the opener.
+        for (const attributes of ['labelledby="title"', 'labelledby="title" return-focus="#missing"']) {
+            await mount(page, page_(attributes) + after);
+            await open(page);
+            await close();
+            await expect(page.getByRole('button', { name: 'Open' }), attributes).toBeFocused();
+        }
+    },
     'skips-close-button': async ({ page }) => {
         const dialog = (controls: string) =>
             `<ptrn-dialog labelledby="title" open><h1 id="title">Dialog title</h1>${controls}</ptrn-dialog>`;

@@ -9,6 +9,13 @@ export type Prop = {
     default?: unknown;
 };
 
+/** An object type a component's props name, such as the items of an array prop. */
+export type PropType = {
+    name: string;
+    description: string;
+    props: Prop[];
+};
+
 /**
  * Where a component is in its lifecycle, from its `@phase` JSDoc tag. `Stable` is production ready, `UXReview` is
  * offered as a preview (usable, but the API may still change), and `Utility` is a building block or provider. `Backlog`
@@ -31,9 +38,20 @@ export type Component = {
     /** Import path, for example `@ptrn/react/Button`. */
     import: string;
     dependencies: string[];
+    /**
+     * The HTML element the component passes unlisted attributes on to (`button` for Button, so `type` and `form` work),
+     * or the element it renders by default when `as` can change it. Absent when it passes nothing on, and in catalogs
+     * built before it was added.
+     */
+    element?: string;
     /** Example JSX from the docs, when the component has one. */
     usage?: string;
     props: Prop[];
+    /**
+     * The object types its props name, with their fields: the item of an array prop (`SelectOption` for `options`) and
+     * the types those fields name in turn. Absent when no prop names one, and in catalogs built before it was added.
+     */
+    types?: PropType[];
     /** The behavior specification from the component's `spec.ts`, when it has one. */
     spec?: ComponentSpec;
 };

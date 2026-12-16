@@ -33,23 +33,26 @@ Then ask for what you want: "Build a sign-in form with an email field, a passwor
 
 ## What it gives the assistant
 
-| Tool                | What it does                                                                                      |
-| ------------------- | ------------------------------------------------------------------------------------------------- |
-| `list_components`   | Every component with a one-line description.                                                      |
-| `search_components` | Finds components by name or purpose ("date picker", "modal").                                     |
-| `get_component`     | Props with types, allowed values and defaults, the import path, dependencies and a usage example. |
-| `search_icons`      | Finds icons by name or meaning, with the import path and named export.                            |
-| `get_tokens`        | Custom properties with light and dark values. Call with no `kind` to list the groups.             |
-| `get_guidelines`    | Setup, imports, token and accessibility rules.                                                    |
-| `validate_code`     | Checks `.tsx` code and reports problems with a suggested fix for each. See below.                 |
+| Tool                | What it does                                                                                                |
+| ------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `list_components`   | Every component with a one-line description.                                                                |
+| `search_components` | Finds components by name or purpose ("date picker", "modal").                                               |
+| `get_component`     | Props with types, allowed values and defaults, the import path, dependencies and a usage example.           |
+| `search_icons`      | Finds icons by name or meaning, with the import path and named export.                                      |
+| `get_tokens`        | Custom properties with light and dark values. Call with no `kind` to list the groups.                       |
+| `get_guidelines`    | Setup, imports, token and accessibility rules.                                                              |
+| `validate_code`     | Checks `.tsx` code, or a stylesheet with `language: "css"`, and suggests a fix for each problem. See below. |
 
 `validate_code` reports:
 
 - imports from `@ptrn/react` or `@ptrn/icons` that do not exist, imports through the library's internal `-/` alias, and icons imported without their `Svg` prefix;
 - components used without an import;
 - props a component does not have, values outside a prop's allowed set, and missing required props;
+- `var()` of a ptrn custom property that does not exist (`--theme-*`, `--usa-*`, `--component-*`, `--z-index-*` and the like; the app's own custom properties are not checked), with the closest token as the fix;
 - hardcoded colors, and pixel spacing that has a token;
 - native elements that have a ptrn component (`<button>` for `Button`).
+
+With `language: "css"` it checks a CSS or SCSS stylesheet for the same token, color and spacing problems.
 
 Nothing here calls a language model. The assistant you already use writes the code, and this server gives it the design system and checks the result.
 
@@ -60,6 +63,8 @@ Every `@ptrn/react` release ships a `catalog.json` that describes it, and every 
 - Run in a project, the server answers from the installed `@ptrn/react`'s `catalog.json`, so it describes the version the project uses whatever version of `@ptrn/mcp` runs it. In a project without `@ptrn/react`, it answers from the catalog it was built with.
 - The hosted server serves the latest release at `/mcp` and any release at `/v<version>/mcp` (`/v0.0.2/mcp`), reading each release's `catalog.json` from npm.
 - Without a server, the docs site has the same data as JSON: `https://ptrn.iambrian.com/catalog/index.json`, and a `/v<version>/catalog/` folder for each release, listed in `/catalog/versions.json`. Searching and `validate_code` need a server.
+
+`validate_code` parses TSX with TypeScript's compiler API, which TypeScript 7 (the native port) does not have, so the server depends on TypeScript 5.9 itself. In a project on TypeScript 7, npm installs that 5.9 privately under `@ptrn/mcp`; the project's own TypeScript is not used or changed.
 
 ## Development
 

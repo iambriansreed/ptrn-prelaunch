@@ -147,6 +147,37 @@ describeBehaviors(spec, {
         await page.getByRole('button', { name: 'Open' }).click();
         await expect(page.locator('ptrn-modal [data-dialog-box]')).toBeFocused();
     },
+    'return-focus': async ({ page }) => {
+        const after = '<button type="button" id="after">After</button>';
+        const openModal = async () => {
+            await page.getByRole('button', { name: 'Open' }).click();
+            await expect(dialog(page)).toBeVisible();
+        };
+
+        // The return-focus attribute is a selector, passed on to the dialog and looked up as it closes.
+        await mount(page, modal('return-focus="#after"') + after);
+        await openModal();
+        await page.getByRole('button', { name: 'close' }).click();
+        await expect(dialog(page)).toHaveCount(0);
+        await expect(page.locator('#after')).toBeFocused();
+
+        // The returnFocus property is an element.
+        await mount(page, modal() + after);
+        await page.locator('ptrn-modal').evaluate((el) => {
+            (el as HTMLElement & { returnFocus: HTMLElement | null }).returnFocus =
+                document.querySelector<HTMLElement>('#after');
+        });
+        await openModal();
+        await page.keyboard.press('Escape');
+        await expect(dialog(page)).toHaveCount(0);
+        await expect(page.locator('#after')).toBeFocused();
+
+        // Without it, focus goes back to the opener.
+        await mount(page, modal() + after);
+        await openModal();
+        await page.keyboard.press('Escape');
+        await expect(page.getByRole('button', { name: 'Open' })).toBeFocused();
+    },
     'axe-clean': async ({ page }) => {
         // The box and the scrim fade in, and axe measures contrast on what is painted: without motion they are there at once.
         await page.emulateMedia({ reducedMotion: 'reduce' });

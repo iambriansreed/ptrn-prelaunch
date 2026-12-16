@@ -13,6 +13,17 @@ describe('Snackbar (RTL)', () => {
 
         expect(screen.getByText('Saved')).toBeInTheDocument();
     });
+
+    // The message was cut to one line with the rest in a tooltip, which is out of reach on a phone.
+    it('wraps a long message instead of cutting it short', () => {
+        const LONG = 'Your changes are saved, and everyone on the project can see them now.';
+        render(<Snackbar onClose={() => {}} open text={LONG} />);
+
+        const message = screen.getByText(LONG);
+        expect(message).toHaveAttribute('data-label');
+        expect(message).not.toHaveAttribute('data-truncated');
+        expect(message.closest('[data-truncated]')).toBeNull();
+    });
 });
 
 describeBehaviors(spec, {

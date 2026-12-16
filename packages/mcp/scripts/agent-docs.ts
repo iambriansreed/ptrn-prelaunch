@@ -123,7 +123,7 @@ const TOKEN_TIERS = [
     {
         tier: 'Theme',
         prefix: '--theme-',
-        examples: ['--theme-color-ink', '--theme-color-primary'],
+        examples: ['--theme-color-ink', '--theme-color-primary-medium'],
         role: 'Semantic choices made from primitives. Changes with the theme.',
     },
     {
@@ -287,11 +287,22 @@ export function renderDesignMd({ catalog, guide, tools, elements, site, reposito
             '```',
             '',
             'Import the fonts once in the entry so the bundler ships them, render `StylesProvider` once to load the ' +
-                'tokens, every theme and the base styles, and wrap the app in `UIProvider`, which holds the theme, ' +
+                'tokens, the themes and the base styles, and wrap the app in `UIProvider`, which holds the theme, ' +
                 'responsive state and live announcements:',
             '',
             '```tsx',
             REACT_SETUP,
+            '```',
+            '',
+            '`StylesProvider` loads the `default` theme and its dark version at once, and each other theme the first ' +
+                'time `UIProvider` switches to it. A theme that only part of the page sets with its own ' +
+                '`data-uswds-theme` goes in its `themes` prop.',
+            '',
+            "Put `data-ptrn` on the page's `<body>`. The base styles give the page ptrn's font, background, text " +
+                'color and link styles only there:',
+            '',
+            '```html',
+            '<body data-ptrn>',
             '```',
             '',
             'Without React, load `@ptrn/styles/reset.css`, `@ptrn/styles/tokens.css` and one theme from ' +

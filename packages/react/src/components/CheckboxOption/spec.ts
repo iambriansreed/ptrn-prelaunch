@@ -9,7 +9,11 @@ export const spec: ComponentSpec = {
             description: 'A label element wrapping the control and its text, so the whole row toggles it.',
         },
         { part: 'checkbox', role: 'checkbox', description: 'The Checkbox control.' },
-        { part: 'label and description', description: 'The visible text; the description sits under the label.' },
+        {
+            part: 'label and description',
+            description:
+                'The visible text; the label wraps onto more lines when it does not fit, and the description sits under it.',
+        },
     ],
     keyboard: [{ keys: ['Space'], description: 'Toggles the checkbox.' }],
     accessibility: {

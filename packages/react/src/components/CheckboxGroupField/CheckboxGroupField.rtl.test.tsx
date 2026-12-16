@@ -6,7 +6,7 @@ import { CheckboxGroupField, CheckboxGroupFieldProps } from '.';
 import { hasNoBasicA11yIssues } from '-/rtl/hasNoBasicA11yIssues';
 import { withTextLayout } from '-/rtl/layout';
 import { describeBehaviors } from '-/rtl/spec';
-import { render, screen, waitFor } from '-/rtl/util';
+import { render, screen } from '-/rtl/util';
 
 const OPTIONS = [
     { value: '1', label: 'Option 1' },
@@ -42,19 +42,19 @@ describe('CheckboxGroupField (RTL)', () => {
         afterEach(() => restoreLayout());
 
         // Regression: on React 19 an option label cut short re-rendered until React stopped with "Maximum update depth
-        // exceeded" and unmounted the page.
-        it('renders and shows the full label in a tooltip on hover', async () => {
+        // exceeded" and unmounted the page. The label was then cut to one line with the rest in a tooltip; it wraps now,
+        // as a USWDS checkbox label does, so the whole label is on screen and there is no tooltip.
+        it('renders the full label, wrapping, with no tooltip on hover', async () => {
             const user = userEvent.setup();
             render(<Subject options={[...OPTIONS, { value: 'rules', label: LONG }]} />);
 
             const label = screen.getByText(LONG);
-            expect(label).toHaveAttribute('data-truncated');
+            expect(label).toHaveAttribute('data-text');
+            expect(label).not.toHaveAttribute('data-truncated');
             expect(inputs()).toHaveLength(4);
 
             await user.hover(label);
-            const tooltip = await screen.findByRole('tooltip', { hidden: true });
-            expect(tooltip).toHaveTextContent(LONG);
-            await waitFor(() => expect(tooltip.style.opacity).toBe('1'));
+            expect(screen.queryByRole('tooltip', { hidden: true })).not.toBeInTheDocument();
         });
     });
 });

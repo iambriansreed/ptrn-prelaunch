@@ -37,7 +37,8 @@ export type SearchBarProps<O extends SearchBarOption = SearchBarOption> = Omit<
          */
         placeholder: string;
         /**
-         * Content to display in the menu.
+         * The results to filter as the user types, shown in a list under the field. Without items the field is a plain
+         * search box and shows no list; an empty array shows "No results found" for any query.
          *
          * @example
          *     [
@@ -128,7 +129,9 @@ export function SearchBar<O extends SearchBarOption>({
     }, [items, value]);
 
     const hasQuery = !!value?.trim().length;
-    const noResults = hasQuery && filteredItems.length === 0;
+    // Only a search through items can come up empty. Without items the field is a plain search box (the app shows the
+    // results itself), so it opens no list; `items={[]}` is still a search that found nothing.
+    const noResults = itemsProp !== undefined && hasQuery && filteredItems.length === 0;
 
     useEffect(() => {
         if (noResults) sendAriaLiveMessage('No results found', 'assertive');
@@ -171,7 +174,7 @@ export function SearchBar<O extends SearchBarOption>({
         if (!hasFocus || dismissed) return setActiveElementId(null);
         if (noResults) return setActiveElementId(noResultsId);
         if (activeElementId) return;
-        setActiveElementId(hasQuery ? filteredItems[0].id : null);
+        setActiveElementId(hasQuery ? (filteredItems[0]?.id ?? null) : null);
     }, [hasFocus, dismissed, noResults, hasQuery, filteredItems, activeElementId, setActiveElementId, noResultsId]);
 
     return (

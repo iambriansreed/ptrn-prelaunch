@@ -1,5 +1,14 @@
 import { validateCode, type Rule } from '../src/core/validate.js';
-import type { Catalog, Component, ComponentPhase, ComponentSpec, Icon, Prop, Token } from '../src/core/types.js';
+import type {
+    Catalog,
+    Component,
+    ComponentPhase,
+    ComponentSpec,
+    Icon,
+    Prop,
+    PropType,
+    Token,
+} from '../src/core/types.js';
 
 type RawProperty = {
     name: string;
@@ -8,7 +17,11 @@ type RawProperty = {
     default?: unknown;
     type?: string | string[];
     options?: string[];
+    /** The item type of an array prop, for example `SelectOption` for `Array<SelectOption>`. */
+    arrayType?: string;
 };
+
+type RawType = { name: string; description?: string; properties?: RawProperty[] };
 
 type RawData = {
     componentsMeta: {
@@ -17,10 +30,11 @@ type RawData = {
         description?: string;
         phase?: ComponentPhase;
         dependencies?: string[];
+        element?: string;
         usage?: { code?: string };
         spec?: ComponentSpec;
     }[];
-    typesMeta: { name: string; properties?: RawProperty[] }[];
+    typesMeta: RawType[];
 };
 
 type RawIcon = { name: string; title?: string; alias?: string };
@@ -37,10 +51,37 @@ function toProp(raw: RawProperty): Prop {
     return prop;
 }
 
-/** Joins each component with the `<Name>Props` entry that lists its props. */
+/**
+ * The object types that props name, as an array's items (`Array<SelectOption>`) or as the whole type, followed into the
+ * types their own fields name. Another component's props type (`ButtonProps`) is left out: `get_component` describes
+ * that component.
+ */
+function referencedTypes(properties: RawProperty[], types: Map<string, RawType>): PropType[] {
+    const found: PropType[] = [];
+    const seen = new Set<string>();
+    const visit = (props: RawProperty[]) => {
+        for (const prop of props) {
+            const name = prop.arrayType ?? (typeof prop.type === 'string' ? prop.type : undefined);
+            const type = name && !name.endsWith('Props') && !seen.has(name) ? types.get(name) : undefined;
+            if (!type) continue;
+            seen.add(type.name);
+            found.push({
+                name: type.name,
+                description: type.description ?? '',
+                props: (type.properties ?? []).map(toProp),
+            });
+            visit(type.properties ?? []);
+        }
+    };
+    visit(properties);
+    return found;
+}
+
+/** Joins each component with the `<Name>Props` entry that lists its props, and the object types those props name. */
 export function extractComponents(data: RawData): Component[] {
-    const props = new Map(data.typesMeta.map((t) => [t.name, t.properties ?? []]));
+    const types = new Map(data.typesMeta.map((t) => [t.name, t]));
     return data.componentsMeta.map((c) => {
+        const properties = types.get(`${c.name}Props`)?.properties ?? [];
         const component: Component = {
             name: c.name,
             slug: c.slug,
@@ -48,8 +89,11 @@ export function extractComponents(data: RawData): Component[] {
             phase: c.phase ?? 'Backlog',
             import: `@ptrn/react/${c.name}`,
             dependencies: c.dependencies ?? [],
-            props: (props.get(`${c.name}Props`) ?? []).map(toProp),
+            props: properties.map(toProp),
         };
+        const named = referencedTypes(properties, types);
+        if (c.element) component.element = c.element;
+        if (named.length) component.types = named;
         if (c.usage?.code) component.usage = c.usage.code;
         if (c.spec) component.spec = c.spec;
         return component;
@@ -77,6 +121,7 @@ function ruleBody(css: string, selector: string): string {
 
 /** The group a token belongs to: the first word after the USWDS prefixes (`color`, `spacing`, `font`, `component`). */
 function tokenKind(name: string) {
+    if (name.startsWith('--z-index-')) return 'z-index';
     return name
         .slice(2)
         .replace(/^(general-usa-|spacing-usa-|usa-|theme-)/, '')
@@ -105,9 +150,11 @@ function declarations(body: string): { name: string; value: string; description:
 
 /**
  * Reads the tokens from `tokens.css` and each USWDS theme file (keyed by theme name). A theme token's value is its
- * `default` value, and `themes` holds the other themes' values where they differ.
+ * `default` value, and `themes` holds the other themes' values where they differ. `baseCss` is @ptrn/react's base
+ * stylesheet, which adds the stacking layers (`--z-index-*`) an app stacks its own layers between; its other custom
+ * properties are the components' own and are left out.
  */
-export function extractTokens(tokensCss: string, themeCss: Record<string, string>): Token[] {
+export function extractTokens(tokensCss: string, themeCss: Record<string, string>, baseCss = ''): Token[] {
     const themeValues = Object.fromEntries(
         Object.entries(themeCss).map(([theme, css]) => [
             theme,
@@ -116,7 +163,8 @@ export function extractTokens(tokensCss: string, themeCss: Record<string, string
     );
     const { default: defaults = new Map(), ...others } = themeValues;
     const base = declarations(ruleBody(tokensCss, ':root'));
-    return [...base, ...defaults.values()].map((d) => {
+    const layers = declarations(ruleBody(baseCss, ':root')).filter((d) => d.name.startsWith('--z-index-'));
+    return [...base, ...defaults.values(), ...layers].map((d) => {
         const token: Token = { name: d.name, kind: tokenKind(d.name), value: d.value, description: d.description };
         for (const [theme, values] of Object.entries(others)) {
             const value = values.get(d.name)?.value;

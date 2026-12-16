@@ -19,7 +19,7 @@ export const spec: ComponentSpec = {
         {
             part: 'input',
             description:
-                'A native text input, named by the Field label inside a Field and otherwise "Phone number input" unless aria-label says otherwise, with autocomplete off, inputmode tel and the Input clear button while there is a value. Only digits can be typed; the value shown is formatted for the country unless disableFormatting.',
+                'A native text input, named by the Field label inside a Field and otherwise "Phone number input" unless aria-label says otherwise, with autocomplete tel-national unless autoComplete says otherwise, inputmode tel and the Input clear button while there is a value. Only digits can be typed; the value shown is formatted for the country unless disableFormatting.',
         },
         {
             part: 'list',
@@ -54,9 +54,11 @@ export const spec: ComponentSpec = {
         targetSize: 44,
     },
     behaviors: [
+        { id: 'renders-input', description: 'The value, name and required reach a text input.' },
         {
-            id: 'renders-input',
-            description: 'The value, name and required reach a text input with autocomplete off.',
+            id: 'autocomplete',
+            description:
+                "The input fills from the browser's saved phone number: autocomplete is tel-national unless autoComplete says otherwise.",
         },
         {
             id: 'country-button',

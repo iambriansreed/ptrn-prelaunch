@@ -8,7 +8,10 @@ import type { Catalog, Component, Token } from './types.js';
  * from here, and DESIGN.md and llms.txt list the rules from here, so the published rules are the enforced ones.
  */
 export const RULES = {
-    syntax: { severity: 'error', description: 'The code does not parse as TSX.' },
+    syntax: {
+        severity: 'error',
+        description: 'The code does not parse as TSX. Stylesheets are checked without parsing.',
+    },
     'unknown-import': {
         severity: 'error',
         description:
@@ -35,6 +38,11 @@ export const RULES = {
         description:
             'A hex, `rgb()` or `hsl()` color, which breaks theming and dark mode. Use a `--theme-color-*` token.',
     },
+    'unknown-token': {
+        severity: 'error',
+        description:
+            "A `var()` of a ptrn custom property (`--theme-*`, `--usa-*`, `--component-*`, `--z-index-*` and the like) that does not exist, so the browser drops the declaration. Custom properties of other names are the app's own and are not checked.",
+    },
     'hardcoded-spacing': {
         severity: 'warning',
         description: 'A pixel padding, margin or gap that has a `--usa-spacing-*` token.',
@@ -56,14 +64,110 @@ export type Issue = {
 
 export type ValidationResult = { version: string; ok: boolean; issues: Issue[] };
 
+export type ValidateOptions = {
+    /** `css` checks a stylesheet (CSS or SCSS): token names, colors and spacing. Default `tsx`. */
+    language?: 'css' | 'tsx';
+};
+
 /** Attributes that pass straight through to the DOM element, so they are not listed as component props. */
 const PASSTHROUGH = new Set(['key', 'ref', 'style', 'className', 'class', 'id', 'role', 'title', 'tabIndex', 'slot']);
+/**
+ * HTML attributes a component passes on to its element when the catalog names that element (`element`), as React spells
+ * them: the global ones, then each element's own. A component without `element` gets none of these, since its catalog
+ * predates the field or it does not pass attributes on.
+ */
+const GLOBAL_ATTRIBUTES = [
+    'accessKey',
+    'autoCapitalize',
+    'autoFocus',
+    'contentEditable',
+    'dir',
+    'draggable',
+    'enterKeyHint',
+    'hidden',
+    'inert',
+    'inputMode',
+    'lang',
+    'nonce',
+    'popover',
+    'spellCheck',
+    'translate',
+];
+const ELEMENT_ATTRIBUTES: Record<string, readonly string[]> = {
+    a: ['download', 'href', 'hrefLang', 'ping', 'referrerPolicy', 'rel', 'target', 'type'],
+    button: [
+        'disabled',
+        'form',
+        'formAction',
+        'formEncType',
+        'formMethod',
+        'formNoValidate',
+        'formTarget',
+        'name',
+        'popoverTarget',
+        'popoverTargetAction',
+        'type',
+        'value',
+    ],
+    img: [
+        'alt',
+        'crossOrigin',
+        'decoding',
+        'fetchPriority',
+        'height',
+        'loading',
+        'referrerPolicy',
+        'sizes',
+        'src',
+        'srcSet',
+        'useMap',
+        'width',
+    ],
+    input: [
+        'accept',
+        'autoComplete',
+        'capture',
+        'checked',
+        'defaultChecked',
+        'defaultValue',
+        'disabled',
+        'form',
+        'list',
+        'max',
+        'maxLength',
+        'min',
+        'minLength',
+        'multiple',
+        'name',
+        'pattern',
+        'placeholder',
+        'readOnly',
+        'required',
+        'size',
+        'step',
+        'type',
+        'value',
+    ],
+};
+
+function isNativeAttribute(element: string | undefined, name: string) {
+    if (!element) return false;
+    return GLOBAL_ATTRIBUTES.includes(name) || (ELEMENT_ATTRIBUTES[element]?.includes(name) ?? false);
+}
+
 /** Attributes whose string value is not styling, so `href="#bad"` is not read as a color. */
 const NON_STYLE_ATTRIBUTES = new Set(['href', 'to', 'id', 'htmlFor', 'for', 'src', 'name', 'key']);
 const NON_ICON_PATHS = new Set(['SvgIcon', 'meta', 'index']);
 const HEX = /#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})\b/gi;
 const FUNCTIONAL_COLOR = /\b(?:rgba?|hsla?)\(/gi;
 const SPACING_PROPERTY = /^(?:padding|margin)(?:[A-Z]\w*)?$|^(?:gap|rowGap|columnGap)$/;
+/** Ptrn's own custom properties. A `var()` of any other name belongs to the app and is not checked. */
+const PTRN_PROPERTY = /^--(?:usa|general-usa|spacing-usa|theme|component|z-index)-/;
+const VAR_REFERENCE = /var\(\s*(--[\w-]+)/g;
+/** A custom property the code declares itself: `--gap: 4px` in CSS, `'--gap': 4` in a style object. */
+const PROPERTY_DECLARATION = /(--[\w-]+)['"]?\s*:/g;
+/** A declaration in a stylesheet, for checking its value (not the selector) for colors. */
+const CSS_DECLARATION = /([\w-]+)\s*:\s*([^;{}]+)/g;
 const SPACING_IN_CSS = /\b(?:padding|margin|gap|row-gap|column-gap)(?:-[a-z]+)*\s*:\s*([^;'"`}]+)/gi;
 
 const RAW_ELEMENTS: Record<string, string> = {
@@ -123,14 +227,22 @@ function literalValue(attribute: ts.JsxAttribute): string | undefined {
     return undefined;
 }
 
-export function validateCode(catalog: Catalog, code: string): ValidationResult {
-    const source = ts.createSourceFile('input.tsx', code, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+export function validateCode(catalog: Catalog, code: string, options: ValidateOptions = {}): ValidationResult {
     const issues: Issue[] = [];
+    const lineStarts = [0, ...[...code.matchAll(/\n/g)].map((m) => (m.index ?? 0) + 1)];
+    let source: ts.SourceFile | undefined;
 
     const add = (node: ts.Node | number, rule: Rule, message: string, fix?: string) => {
         const position = typeof node === 'number' ? node : node.getStart(source);
-        const { line, character } = source.getLineAndCharacterOfPosition(position);
-        const issue: Issue = { rule, severity: RULES[rule].severity, line: line + 1, column: character + 1, message };
+        let line = lineStarts.length - 1;
+        while (lineStarts[line] > position) line--;
+        const issue: Issue = {
+            rule,
+            severity: RULES[rule].severity,
+            line: line + 1,
+            column: position - lineStarts[line] + 1,
+            message,
+        };
         if (fix) issue.fix = fix;
         issues.push(issue);
     };
@@ -144,6 +256,90 @@ export function validateCode(catalog: Catalog, code: string): ValidationResult {
         };
     };
 
+    const spacingTokens = catalog.tokens.filter((t) => t.kind === 'spacing');
+    const colorTokens = catalog.tokens.filter((t) => tokenHex(t.value) !== undefined);
+    const tokenNames = catalog.tokens.map((t) => t.name);
+    const knownProperties = new Set([...tokenNames, ...[...code.matchAll(PROPERTY_DECLARATION)].map((m) => m[1])]);
+
+    const spacingToken = (px: number): Token | undefined => spacingTokens.find((t) => t.value === `${px}px`);
+
+    /** Each problem in a piece of CSS text (a stylesheet, or a string in TSX), at its index in that text. */
+    const styleFindings = (text: string) => {
+        const found: { index: number; rule: Rule; message: string; fix: string }[] = [];
+        for (const match of text.matchAll(VAR_REFERENCE)) {
+            const name = match[1];
+            if (!PTRN_PROPERTY.test(name) || knownProperties.has(name)) continue;
+            // Every color family's base step is -medium, and the bare name is the usual first guess.
+            const suggestion = tokenNames.includes(`${name}-medium`)
+                ? `${name}-medium`
+                : closest(name, tokenNames, 1)[0];
+            found.push({
+                index: match.index ?? 0,
+                rule: 'unknown-token',
+                message: `${name} is not a ptrn token, so the browser drops this declaration.`,
+                fix: suggestion ? `Did you mean var(${suggestion})?` : 'See get_tokens.',
+            });
+        }
+        return found;
+    };
+    const colorFindings = (text: string) => {
+        const found: { index: number; message: string; fix: string }[] = [];
+        for (const match of text.matchAll(HEX)) {
+            const wanted = normalizeHex(match[0]);
+            const names = colorTokens
+                .filter((t) => tokenHex(t.value) === wanted)
+                .slice(0, 3)
+                .map((t) => `var(${t.name})`);
+            found.push({
+                index: match.index ?? 0,
+                message: `Hardcoded color ${match[0]} breaks theming and dark mode.`,
+                fix: names.length > 0 ? `Use ${names.join(' or ')}.` : 'Use a --theme-color-* token. See get_tokens.',
+            });
+        }
+        for (const match of text.matchAll(FUNCTIONAL_COLOR)) {
+            found.push({
+                index: match.index ?? 0,
+                message: `Hardcoded ${match[0]}...) color breaks theming and dark mode.`,
+                fix: 'Use a --theme-color-* token. See get_tokens.',
+            });
+        }
+        return found;
+    };
+    const spacingFindings = (text: string) => {
+        const found: { index: number; written: string; token: Token }[] = [];
+        for (const match of text.matchAll(SPACING_IN_CSS)) {
+            const valueStart = (match.index ?? 0) + match[0].length - match[1].length;
+            for (const px of match[1].matchAll(/(\d+(?:\.\d+)?)px/g)) {
+                const token = spacingToken(Number(px[1]));
+                if (token) found.push({ index: valueStart + (px.index ?? 0), written: px[0], token });
+            }
+        }
+        return found;
+    };
+    const spacingFix = (token: Token) => `Use var(${token.name}) (${token.value}).`;
+
+    if (options.language === 'css') {
+        // Comments are blanked to spaces, so positions still match the stylesheet as written.
+        const css = code.replace(/\/\*[\s\S]*?\*\//g, (comment) => comment.replace(/[^\n]/g, ' '));
+        for (const finding of styleFindings(css)) add(finding.index, finding.rule, finding.message, finding.fix);
+        for (const declaration of css.matchAll(CSS_DECLARATION)) {
+            const valueStart = (declaration.index ?? 0) + declaration[0].length - declaration[2].length;
+            for (const finding of colorFindings(declaration[2])) {
+                add(valueStart + finding.index, 'hardcoded-color', finding.message, finding.fix);
+            }
+        }
+        for (const finding of spacingFindings(css)) {
+            add(
+                finding.index,
+                'hardcoded-spacing',
+                `Hardcoded spacing ${finding.written} has a token.`,
+                spacingFix(finding.token),
+            );
+        }
+        return finish();
+    }
+
+    source = ts.createSourceFile('input.tsx', code, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
     const syntaxErrors = (source as unknown as { parseDiagnostics: ts.Diagnostic[] }).parseDiagnostics;
     if (syntaxErrors.length > 0) {
         for (const diagnostic of syntaxErrors) {
@@ -155,16 +351,11 @@ export function validateCode(catalog: Catalog, code: string): ValidationResult {
     const components = new Map(catalog.components.map((c) => [c.name, c]));
     const iconNames = catalog.icons.map((i) => i.name);
     const icons = new Set(iconNames);
-    const spacingTokens = catalog.tokens.filter((t) => t.kind === 'spacing');
-    const colorTokens = catalog.tokens.filter((t) => tokenHex(t.value) !== undefined);
-
     /** Local name to the ptrn component it was imported as. */
     const bound = new Map<string, Component>();
     /** Every name the file declares itself, so a local `Button` is not reported as a missing import. */
     const declared = new Set<string>();
     const reportedMissing = new Set<string>();
-
-    const spacingToken = (px: number): Token | undefined => spacingTokens.find((t) => t.value === `${px}px`);
 
     const checkImport = (node: ts.ImportDeclaration) => {
         if (!ts.isStringLiteral(node.moduleSpecifier)) return;
@@ -288,6 +479,7 @@ export function validateCode(catalog: Catalog, code: string): ValidationResult {
             if (!prop) {
                 const passthrough =
                     PASSTHROUGH.has(name) ||
+                    isNativeAttribute(component.element, name) ||
                     name.startsWith('data-') ||
                     name.startsWith('aria-') ||
                     /^on[A-Z]/.test(name);
@@ -351,42 +543,13 @@ export function validateCode(catalog: Catalog, code: string): ValidationResult {
             if (NON_STYLE_ATTRIBUTES.has(name) || name.startsWith('aria-')) return;
         }
 
-        for (const match of text.matchAll(HEX)) {
-            const wanted = normalizeHex(match[0]);
-            const names = colorTokens
-                .filter((t) => tokenHex(t.value) === wanted)
-                .slice(0, 3)
-                .map((t) => `var(${t.name})`);
-            add(
-                node,
-                'hardcoded-color',
-                `Hardcoded color ${match[0]} breaks theming and dark mode.`,
-                names.length > 0 ? `Use ${names.join(' or ')}.` : 'Use a --theme-color-* token. See get_tokens.',
-            );
-        }
-        for (const match of text.matchAll(FUNCTIONAL_COLOR)) {
-            add(
-                node,
-                'hardcoded-color',
-                `Hardcoded ${match[0]}...) color breaks theming and dark mode.`,
-                'Use a --theme-color-* token. See get_tokens.',
-            );
-        }
-        for (const match of text.matchAll(SPACING_IN_CSS)) {
-            for (const px of match[1].matchAll(/(\d+(?:\.\d+)?)px/g)) {
-                const token = spacingToken(Number(px[1]));
-                if (token) reportSpacing(node, px[0], token);
-            }
-        }
+        for (const finding of styleFindings(text)) add(node, finding.rule, finding.message, finding.fix);
+        for (const finding of colorFindings(text)) add(node, 'hardcoded-color', finding.message, finding.fix);
+        for (const finding of spacingFindings(text)) reportSpacing(node, finding.written, finding.token);
     };
 
     function reportSpacing(node: ts.Node, written: string, token: Token) {
-        add(
-            node,
-            'hardcoded-spacing',
-            `Hardcoded spacing ${written} has a token.`,
-            `Use var(${token.name}) (${token.value}).`,
-        );
+        add(node, 'hardcoded-spacing', `Hardcoded spacing ${written} has a token.`, spacingFix(token));
     }
 
     const checkSpacingProperty = (node: ts.PropertyAssignment) => {

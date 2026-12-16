@@ -55,6 +55,7 @@ export function buildCatalog(root: string): ReturnType<typeof withoutStaleUsage>
                         fs.readFileSync(path.resolve(stylesDir, 'themes', file), 'utf-8'),
                     ]),
             ),
+            fs.readFileSync(path.resolve(root, 'packages/react/src/styles/base.scss'), 'utf-8'),
         ),
     };
 

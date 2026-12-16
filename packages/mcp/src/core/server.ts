@@ -103,13 +103,20 @@ export function createServer(catalog: Catalog, guide: string): McpServer {
             title: 'Validate code',
             description:
                 'Checks TSX against the design system and reports unknown components, props or icons, values outside ' +
-                "a prop's allowed set, missing required props, hardcoded colors and spacing that have a token, and " +
-                'raw HTML that has a ptrn component. Each issue has a suggested fix. Run this on generated UI and ' +
-                'fix every error before answering.',
-            inputSchema: { code: z.string().describe('The TSX to check. A full file or a snippet.') },
+                "a prop's allowed set, missing required props, ptrn tokens that do not exist, hardcoded colors and " +
+                'spacing that have a token, and raw HTML that has a ptrn component. With language "css" it checks a ' +
+                'stylesheet (CSS or SCSS) for unknown tokens, hardcoded colors and spacing. Each issue has a ' +
+                'suggested fix. Run this on generated UI and stylesheets and fix every error before answering.',
+            inputSchema: {
+                code: z.string().describe('The code to check. A full file or a snippet.'),
+                language: z
+                    .enum(['tsx', 'css'])
+                    .optional()
+                    .describe('tsx (the default) for components, css for a CSS or SCSS stylesheet.'),
+            },
             annotations: readOnly,
         },
-        async ({ code }) => json(validateCode(catalog, code)),
+        async ({ code, language }) => json(validateCode(catalog, code, { language })),
     );
 
     server.registerPrompt(

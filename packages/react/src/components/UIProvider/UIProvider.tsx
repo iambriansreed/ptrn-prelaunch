@@ -11,6 +11,13 @@ export type UIProviderProps = {
      * @required
      */
     children: ReactNode;
+    /**
+     * The theme to start on, for example one the app saved from an earlier visit. Read on the first render only:
+     * `setTheme` from `useUIContext` changes the theme after that.
+     *
+     * @default default
+     */
+    defaultTheme?: ColorTheme;
 };
 
 /**
@@ -23,8 +30,8 @@ export type UIProviderProps = {
  * @name UIProvider
  * @phase Utility
  */
-export function UIProvider({ children }: UIProviderProps) {
-    const [theme, setTheme] = useState<ColorTheme>('default');
+export function UIProvider({ children, defaultTheme }: UIProviderProps) {
+    const [theme, setTheme] = useState<ColorTheme>(defaultTheme ?? 'default');
     // Keep track of device width to determine if we are in mobile, tablet, or desktop mode
 
     const [deviceWidth, setDeviceWidth] = useDebounceState(() => {

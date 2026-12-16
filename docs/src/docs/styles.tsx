@@ -22,21 +22,34 @@ export function Stylesheets() {
 
             <h3 title="Style providers">Providers</h3>
             <p>
-                If you are using <strong>@ptrn/react</strong> React components, render the style provider once. It adds
-                the tokens, every theme and the base styles to the page. <code>UIProvider</code> sets{' '}
-                <code>data-uswds-theme</code> from its <code>theme</code>.
+                If you are using <strong>@ptrn/react</strong> React components, render the style provider once, inside{' '}
+                <code>UIProvider</code>. It adds the tokens, the <code>default</code> theme and its dark version and the
+                base styles to the page, and loads each other theme the first time <code>UIProvider</code> switches to
+                it, so an app&apos;s bundle does not carry every theme. <code>UIProvider</code> sets{' '}
+                <code>data-uswds-theme</code> on <code>html</code> from its <code>theme</code>. Pass <code>themes</code>{' '}
+                to load a theme at once, for a part of the page that sets its own <code>data-uswds-theme</code>.
             </p>
             <Syntax
                 code={`import { StylesProvider } from '@ptrn/react/StylesProvider';
+import { UIProvider } from '@ptrn/react/UIProvider';
 
 createRoot(document.getElementById('root')!).render(
     <StrictMode>
-        <StylesProvider />
-        <RouterProvider router={router} />
+        <UIProvider>
+            <StylesProvider />
+            <RouterProvider router={router} />
+        </UIProvider>
     </StrictMode>,
 );`}
                 language="typescript"
             />
+            <p>
+                The base styles give the page its font, background, text color and link styles on a <code>body</code>{' '}
+                with the <code>data-ptrn</code> attribute, so add it to the page:
+            </p>
+            <div>
+                <Syntax code="<body data-ptrn>" language="html" />
+            </div>
 
             <h3>Stylesheets</h3>
             <p>

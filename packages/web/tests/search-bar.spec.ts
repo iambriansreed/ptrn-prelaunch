@@ -187,6 +187,17 @@ describeBehaviors(spec, {
         const live = page.locator('ptrn-search-bar [aria-live]');
         await expect(live).toHaveText('No results found');
         await expect(live).toHaveAttribute('aria-live', 'assertive');
+
+        // Without items it is a plain search field: every query used to show and announce "No results found".
+        await mount(page, searchBar('no-results-message="Try another dessert"', []));
+        await field(page).pressSequentially('zzz');
+        await expect(field(page)).toHaveValue('zzz');
+        await page.keyboard.press('ArrowDown');
+        await expect(field(page)).toHaveAttribute('aria-expanded', 'false');
+        await expect(field(page)).not.toHaveAttribute('aria-activedescendant');
+        await expect(listbox(page)).toBeHidden();
+        await expect(page.getByText('No results found')).toHaveCount(0);
+        await expect(page.locator('ptrn-search-bar [aria-live]')).toHaveText('');
     },
     'axe-clean': async ({ page }) => {
         for (const html of Object.values(PRESETS)) {

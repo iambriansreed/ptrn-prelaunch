@@ -69,6 +69,7 @@ export function CheckboxOption({
             owner="checkbox-option"
             style={style}
             subText={description}
+            truncate={false}
             width="hug"
         />
     );

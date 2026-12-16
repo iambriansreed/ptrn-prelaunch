@@ -90,10 +90,21 @@ describeBehaviors(spec, {
             await expect(page.getByRole('button'), attribute).toHaveCount(0);
         }
     },
-    'no-clear-or-autocomplete': async ({ page }) => {
+    'no-clear-button': async ({ page }) => {
         await mount(page, password());
         await field(page).focus();
         await expect(page.getByRole('button', { name: 'Clear' })).toHaveCount(0);
+    },
+    // The field used to force autocomplete off, so password managers could not fill it.
+    autocomplete: async ({ page }) => {
+        await mount(page, password());
+        await expect(field(page)).toHaveAttribute('autocomplete', 'current-password');
+
+        await mount(page, password('autocomplete="new-password"'));
+        await expect(field(page)).toHaveAttribute('autocomplete', 'new-password');
+        await page
+            .locator('ptrn-password')
+            .evaluate((el) => ((el as HTMLElement & { autocomplete: string }).autocomplete = 'off'));
         await expect(field(page)).toHaveAttribute('autocomplete', 'off');
     },
     'axe-clean': async ({ page }) => {

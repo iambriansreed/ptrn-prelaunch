@@ -28,9 +28,10 @@ export type InputPhoneChangeDetail = { value: string; countryCode: SupportedCoun
  * A country button in front of the field shows the calling code and opens the list of countries (Enter, Space or
  * ArrowDown; the arrows move through it and wrap, Enter chooses, Escape closes). Only digits can be typed, and the
  * number is formatted for the country as it is typed, "(937) 555-1060" in the United States, unless
- * `disable-formatting`. The field is "Phone number input" unless `aria-label` or `label` names it. It is a form
- * control: it submits the number under `name` and the country under `<name>-country-code`, and a form reset goes back
- * to the `value` and `country-code` attributes.
+ * `disable-formatting`. The field is "Phone number input" unless `aria-label` or `label` names it. Its `autocomplete`
+ * is `tel-national`, so the browser can fill in the user's own number without the country code the button carries. It
+ * is a form control: it submits the number under `name` and the country under `<name>-country-code`, and a form reset
+ * goes back to the `value` and `country-code` attributes.
  *
  * @fires {CustomEvent<{ value: string; countryCode: string }>} ptrn-change - As the number is typed or cleared:
  *   `detail.value` is the number as shown, `detail.countryCode` its country. Choosing a country fires nothing; the next
@@ -40,6 +41,7 @@ export type InputPhoneChangeDetail = { value: string; countryCode: SupportedCoun
  */
 export class PtrnInputPhone extends InputBase {
     static properties = {
+        autocomplete: { type: String },
         countryCode: { type: String, attribute: 'country-code' },
         disableFormatting: { type: Boolean, attribute: 'disable-formatting' },
         scrollLimit: { type: Number, attribute: 'scroll-limit' },
@@ -50,6 +52,12 @@ export class PtrnInputPhone extends InputBase {
 
     static styles = styles;
 
+    /**
+     * The [autocomplete](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete) attribute of the
+     * input: `tel-national` (the default), the number without its country code, which the country button holds; a
+     * section or kind in front of it, such as `work tel-national`; or `off` for a number that is not the user's own.
+     */
+    declare autocomplete: AutoFill;
     /**
      * The country of the number, a standard two-letter country code (React's `initialCountryCode`). Without one it is
      * guessed from the user's locale, and `US` when the locale names no supported country.
@@ -72,6 +80,7 @@ export class PtrnInputPhone extends InputBase {
 
     constructor() {
         super();
+        this.autocomplete = 'tel-national';
         this.countryCode = guessUserCountryCode();
         this.disableFormatting = false;
         this.scrollLimit = 5;
@@ -263,7 +272,7 @@ export class PtrnInputPhone extends InputBase {
     render() {
         const box = this._renderInputBox({
             type: 'text',
-            autocomplete: 'off',
+            autocomplete: this.autocomplete,
             inputmode: 'tel',
             clearable: true,
             owner: 'input-phone',

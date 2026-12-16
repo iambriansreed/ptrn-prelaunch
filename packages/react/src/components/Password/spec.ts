@@ -7,7 +7,7 @@ export const spec: ComponentSpec = {
         {
             part: 'input',
             description:
-                'An Input of type password, or text while shown; never offers the clear button or autocomplete.',
+                'An Input of type password, or text while shown, with autocomplete current-password unless autoComplete says otherwise; never offers the clear button.',
         },
         {
             part: 'toggle',
@@ -33,7 +33,12 @@ export const spec: ComponentSpec = {
         },
         { id: 'typing', description: 'Typing calls onChange with the new value.' },
         { id: 'no-toggle-when-locked', description: 'Disabled or read-only, there is no toggle.' },
-        { id: 'no-clear-or-autocomplete', description: 'No clear button, and autocomplete is off.' },
+        { id: 'no-clear-button', description: 'There is no clear button, whatever the value.' },
+        {
+            id: 'autocomplete',
+            description:
+                "The input offers the browser's saved password: autocomplete is current-password unless autoComplete says otherwise (new-password on a sign-up form).",
+        },
         { id: 'axe-clean', description: 'A labelled password field passes axe-core.' },
     ],
 };

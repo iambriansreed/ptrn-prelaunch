@@ -11,17 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import {
-    Collection,
-    Manifest,
-    Prop,
-    TokenValue,
-    rgbFromCss,
-    shadowFromCss,
-    slug,
-    tokenPath,
-    writeTokenFiles,
-} from './dtcg.js';
+import { Collection, Manifest, Prop, TokenValue, slug, tokenPath, valueFromCss, writeTokenFiles } from './dtcg.js';
 
 const args = process.argv.slice(2);
 const option = (name: string, fallback: string) => {
@@ -220,24 +210,14 @@ function toValue(text: string, prop: Prop): TokenValue {
         if (!target) throw new Error(`${prop.name} references ${alias[1]}, which is not a token`);
         return { $value: `{${target}}` };
     }
-    const color = rgbFromCss(text);
-    if (color) return { $type: 'color', $value: color };
-    const px = text.match(/^(-?\d*\.?\d+)px$/);
-    if (px) return { $type: 'dimension', $value: { value: Number(px[1]), unit: 'px' } };
-    if (/^-?\d*\.?\d+$/.test(text)) return { $type: 'number', $value: Number(text) };
-    const quoted = text.match(/^"(.*)"$/);
-    if (quoted) {
-        // A variable named "font-family/sans" or a text style's "(font family)" property, as in the plugin.
-        const about = (what: string) => new RegExp(`font[-\\s/]?${what}`, 'i').test(`${prop.comment} ${prop.name}`);
-        if (about('family')) return { $type: 'fontFamily', $value: quoted[1] };
-        if (about('weight')) return { $type: 'fontWeight', $value: quoted[1] };
-        // No DTCG type fits a plain string (a size name, a focus style); `string` is ptrn's extension.
-        warnings.push(`${prop.name} is a plain string ("${quoted[1]}"), exported with the non-standard type string`);
-        return { $type: 'string', $value: quoted[1] };
+    const value = valueFromCss(text, { figma: prop.comment, css: prop.name });
+    if (!value) throw new Error(`${prop.name}: cannot type the value ${text}`);
+    if (value.$type === 'string') {
+        warnings.push(
+            `${prop.name} is a plain string (${JSON.stringify(value.$value)}), exported with the non-standard type string`,
+        );
     }
-    const shadow = shadowFromCss(text);
-    if (shadow) return { $type: 'shadow', $value: shadow };
-    throw new Error(`${prop.name}: cannot type the value ${text}`);
+    return value;
 }
 
 const manifest: Manifest = {

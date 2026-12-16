@@ -1,7 +1,6 @@
 import { LitElement, html, nothing } from 'lit';
 import { define } from '../../utils/define';
 import { deepActiveElement, tabbables, trapTab } from '../../utils/focus';
-import { TooltipController, tooltipTemplate } from '../../utils/tooltip-controller';
 import '../Button/button';
 import styles from './snackbar.scss';
 
@@ -11,13 +10,15 @@ export type SnackbarCloseDetail = { reason: 'dismiss' | 'timeout' };
  * A brief message about something the user did, shown over the page until it is dismissed or times out.
  *
  * With `open` the element shows its text at the bottom of the screen, in a popover in the top layer, as an alert that
- * is announced when it appears. Focus stays where it was, as a status message should leave it. Set `focus-trap` to move
- * focus into the snackbar and keep Tab inside while it is open, as the React `focusTrap` does (a click outside lets
- * focus go): that interrupts the user's work, so keep it for a message that asks for a decision or carries an action
- * the user should not miss, and give it a dismiss button. The dismiss button and the `timeout` fire a cancelable
- * `ptrn-close`, then close it unless the event is cancelled. The timeout runs from opening: changing other attributes
- * while it is open does not restart it. A snackbar with no dismiss button and no timeout cannot be dismissed, so give
- * it one of the two. `sendSnackbar()` and `ptrn-snackbar-manager` show one from anywhere on the page.
+ * is announced when it appears. The bar is 600px wide, or the width of the screen when that is narrower, and a text
+ * that does not fit on one line wraps onto more lines. Focus stays where it was, as a status message should leave it.
+ * Set `focus-trap` to move focus into the snackbar and keep Tab inside while it is open, as the React `focusTrap` does
+ * (a click outside lets focus go): that interrupts the user's work, so keep it for a message that asks for a decision
+ * or carries an action the user should not miss, and give it a dismiss button. The dismiss button and the `timeout`
+ * fire a cancelable `ptrn-close`, then close it unless the event is cancelled. The timeout runs from opening: changing
+ * other attributes while it is open does not restart it. A snackbar with no dismiss button and no timeout cannot be
+ * dismissed, so give it one of the two. `sendSnackbar()` and `ptrn-snackbar-manager` show one from anywhere on the
+ * page.
  *
  * How the React props carry over:
  *
@@ -43,7 +44,6 @@ export class PtrnSnackbar extends LitElement {
         closeButtonLabel: { type: String, attribute: 'close-button-label' },
         focusTrap: { type: Boolean, attribute: 'focus-trap' },
         _hasIcon: { state: true },
-        _truncated: { state: true },
     };
 
     static styles = styles;
@@ -61,8 +61,6 @@ export class PtrnSnackbar extends LitElement {
     /** Moves focus into the snackbar when it opens and keeps Tab inside until it closes. */
     declare focusTrap: boolean;
     declare _hasIcon: boolean;
-    /** Whether the text was cut short when last hovered, which renders its tooltip. */
-    declare _truncated: boolean;
 
     private _timer: ReturnType<typeof setTimeout> | undefined;
     /** Where focus was before the snackbar opened, to return it there. */
@@ -71,9 +69,6 @@ export class PtrnSnackbar extends LitElement {
     private _hadFocus = false;
     /** Tab stays inside until a click outside lets focus go, as React's focus trap does. */
     private _trapping = false;
-    private readonly _tooltip = new TooltipController(this, {
-        popover: () => this.renderRoot.querySelector<HTMLElement>('[data-ptrn="tooltip"]'),
-    });
 
     constructor() {
         super();
@@ -84,7 +79,6 @@ export class PtrnSnackbar extends LitElement {
         this.closeButtonLabel = 'Dismiss';
         this.focusTrap = false;
         this._hasIcon = false;
-        this._truncated = false;
     }
 
     disconnectedCallback() {
@@ -163,16 +157,6 @@ export class PtrnSnackbar extends LitElement {
         if (this._trapping && this._content) trapTab(event, this._content);
     }
 
-    /** Shows the whole text in a tooltip while the pointer is on it, when it is cut short. */
-    private async _onTextOver(event: MouseEvent) {
-        const text = event.currentTarget as HTMLElement;
-        this._truncated = text.scrollWidth > text.clientWidth;
-        if (!this._truncated) return;
-        await this.updateComplete;
-        this._tooltip.attach(text);
-        this._tooltip.show();
-    }
-
     render() {
         if (!this.open) return nothing;
         return html`<div aria-live="off" data-ptrn="snackbar" popover="manual">
@@ -185,9 +169,7 @@ export class PtrnSnackbar extends LitElement {
                                 (this._hasIcon = (event.target as HTMLSlotElement).assignedNodes().length > 0)}
                         ></slot
                     ></span>
-                    <span data-label @mouseover=${this._onTextOver} @mouseleave=${() => this._tooltip.hide()}
-                        >${this.text}</span
-                    >
+                    <span data-label>${this.text}</span>
                 </div>
                 ${
                     this.hideCloseButton
@@ -199,7 +181,6 @@ export class PtrnSnackbar extends LitElement {
                           ></ptrn-button>`
                 }
             </div>
-            ${this._truncated ? html`<span aria-hidden="true">${tooltipTemplate(this.text)}</span>` : nothing}
         </div>`;
     }
 }

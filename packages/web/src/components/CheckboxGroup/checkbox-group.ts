@@ -15,10 +15,11 @@ const ALL_LABEL = 'All';
  * A group of checkboxes that allows users to choose one or more items from a list or turn a feature on or off.
  *
  * Each option is a `ptrn-checkbox-group-item` child; the group draws them all as native checkboxes sharing one name in
- * its own shadow root. Name the group with `aria-label`, or with `label`, which renders the CheckboxGroupField parts: a
- * fieldset named by its legend, with `helper-text` or `error-message` under the options, which reach every checkbox. It
- * is a form control: it submits each checked value under `name` with its form, `required` blocks submission until an
- * option is checked, and a form reset goes back to the items' `checked` attributes.
+ * its own shadow root. A label too long for one line wraps onto more lines, and its row grows to hold it. Name the
+ * group with `aria-label`, or with `label`, which renders the CheckboxGroupField parts: a fieldset named by its legend,
+ * with `helper-text` or `error-message` under the options, which reach every checkbox. It is a form control: it submits
+ * each checked value under `name` with its form, `required` blocks submission until an option is checked, and a form
+ * reset goes back to the items' `checked` attributes.
  *
  * How the React props carry over:
  *
@@ -179,7 +180,7 @@ export class PtrnCheckboxGroup extends FieldControl {
                 </span>
             </span>
             <span data-item-label>
-                <span data-text data-truncated>${label}</span>
+                <span data-text>${label}</span>
                 ${description ? html`<span data-sub-text>${description}</span>` : nothing}
             </span>
         </label>`;

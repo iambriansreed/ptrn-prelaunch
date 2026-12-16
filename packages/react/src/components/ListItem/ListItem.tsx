@@ -96,6 +96,13 @@ export type ListItemProps<As extends ElementType = ElementType> = CommonProps<'a
          * @default fill
          */
         width?: 'fill' | 'hug';
+        /**
+         * Cuts the label to one line, with the full text in a tooltip when it does not fit. False lets the label wrap
+         * onto more lines instead of cutting it short with a tooltip, as checkbox and radio labels do.
+         *
+         * @default true
+         */
+        truncate?: boolean;
     };
 
 /**
@@ -154,6 +161,7 @@ function ListItem<As extends ElementType = ElementType>({
     'aria-disabled': ariaDisabled,
     'aria-readonly': ariaReadonly,
     width,
+    truncate = true,
     ...props
 }: ElementProps<ListItemProps<As>, As>) {
     const id = useId(idProp);
@@ -206,7 +214,7 @@ function ListItem<As extends ElementType = ElementType>({
                 </span>
             )}
             <span {...labelProps} data-item-label>
-                <Truncated data-text>{label}</Truncated>
+                {truncate ? <Truncated data-text>{label}</Truncated> : <span data-text>{label}</span>}
                 {subText && <span data-sub-text>{subText}</span>}
             </span>
             {trailing && (

@@ -5,7 +5,17 @@ import { Input, InputProps } from '-/components/Input';
 import { useId } from '-/hooks/useId';
 import { FieldControlProps } from '-/types/common';
 
-export type PasswordProps = FieldControlProps & Pick<InputProps, 'containerRef' | 'inputProps' | 'inputRef' | 'size'>;
+export type PasswordProps = FieldControlProps &
+    Pick<InputProps, 'containerRef' | 'inputProps' | 'inputRef' | 'size'> & {
+        /**
+         * The [autocomplete](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete) attribute of
+         * the input, so the browser can offer the user's saved password. Pass `new-password` on a sign-up or
+         * change-password form, where the browser suggests a new one instead.
+         *
+         * @default current-password
+         */
+        autoComplete?: InputProps['autoComplete'];
+    };
 
 /**
  * An input field for entering a password, with a toggle to show or hide it.
@@ -46,6 +56,7 @@ export function Password({
     readOnly,
     disabled,
     id: idProp,
+    autoComplete = 'current-password',
     'aria-label': ariaLabel,
     'aria-describedby': ariaDescribedBy,
     'aria-errormessage': ariaErrorMessage,
@@ -66,7 +77,7 @@ export function Password({
             aria-describedby={ariaDescribedBy}
             aria-errormessage={ariaErrorMessage}
             aria-label={ariaLabel || undefined}
-            autoComplete="off"
+            autoComplete={autoComplete}
             containerRef={containerRef}
             data-ptrn-owner="password"
             id={id}

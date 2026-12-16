@@ -53,24 +53,6 @@ test.describe('ptrn-button', () => {
         expect(await page.getByRole('button', { name: 'Wide' }).evaluate((el) => el.offsetWidth)).toBe(300);
     });
 
-    test('type="submit" submits its form and type="reset" resets it', async ({ page }) => {
-        await mount(
-            page,
-            `<form onsubmit="event.preventDefault(); window.submitted = (window.submitted || 0) + 1">
-                <input name="q" value="start" />
-                <ptrn-button label="Send" type="submit"></ptrn-button>
-                <ptrn-button label="Clear" type="reset"></ptrn-button>
-                <ptrn-button label="Nothing"></ptrn-button>
-            </form>`,
-        );
-        await page.getByRole('textbox').fill('changed');
-        await page.getByRole('button', { name: 'Nothing' }).click();
-        await page.getByRole('button', { name: 'Send' }).click();
-        expect(await page.evaluate(() => (window as unknown as { submitted: number }).submitted)).toBe(1);
-        await page.getByRole('button', { name: 'Clear' }).click();
-        await expect(page.getByRole('textbox')).toHaveValue('start');
-    });
-
     test('focus() on the element focuses the inner button', async ({ page }) => {
         await mount(page, '<ptrn-button label="Save"></ptrn-button>');
         await page.locator('ptrn-button').evaluate((el) => (el as HTMLElement).focus());
@@ -172,6 +154,31 @@ describeBehaviors(spec, {
         await expect(link).toHaveAttribute('href', '#somewhere');
         await link.click();
         expect(await page.evaluate(() => location.hash)).toBe('#somewhere');
+    },
+    // The inner button sits in a shadow root, where its own type cannot reach the form, so it stays type="button" and
+    // the element submits or resets its form itself.
+    'submit-type': async ({ page }) => {
+        await mount(
+            page,
+            `<form onsubmit="event.preventDefault(); window.submitted = (window.submitted || 0) + 1">
+                <input name="q" value="start" />
+                <ptrn-button label="Send" type="submit"></ptrn-button>
+                <ptrn-button label="Clear" type="reset"></ptrn-button>
+                <ptrn-button label="Nothing"></ptrn-button>
+            </form>`,
+        );
+        expect(
+            await page
+                .locator('ptrn-button[label="Nothing"]')
+                .evaluate((el) => (el as HTMLElement & { type: string }).type),
+        ).toBe('button');
+        await page.getByRole('textbox').fill('changed');
+        await page.getByRole('button', { name: 'Nothing' }).click();
+        expect(await page.evaluate(() => (window as unknown as { submitted?: number }).submitted)).toBeUndefined();
+        await page.getByRole('button', { name: 'Send' }).click();
+        expect(await page.evaluate(() => (window as unknown as { submitted: number }).submitted)).toBe(1);
+        await page.getByRole('button', { name: 'Clear' }).click();
+        await expect(page.getByRole('textbox')).toHaveValue('start');
     },
     'children-label': async ({ page }) => {
         await mount(page, '<ptrn-button label="Ignored">From children</ptrn-button>');

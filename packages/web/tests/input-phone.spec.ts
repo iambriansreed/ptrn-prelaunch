@@ -84,12 +84,23 @@ describeBehaviors(spec, {
         await expect(input(page)).toHaveValue('(202) 555-0142');
         await expect(input(page)).toHaveAttribute('name', 'phone');
         await expect(input(page)).toHaveAttribute('required', '');
-        await expect(input(page)).toHaveAttribute('autocomplete', 'off');
         expect(
             await page
                 .locator('ptrn-input-phone')
                 .evaluate((host) => !!host.shadowRoot!.querySelector('[data-ptrn="input-phone"] input')),
         ).toBe(true);
+    },
+    // The input used to force autocomplete off, so the browser could not fill in the user's own number.
+    autocomplete: async ({ page }) => {
+        await mount(page, phone());
+        await expect(input(page)).toHaveAttribute('autocomplete', 'tel-national');
+
+        await mount(page, phone('autocomplete="off"'));
+        await expect(input(page)).toHaveAttribute('autocomplete', 'off');
+        await page
+            .locator('ptrn-input-phone')
+            .evaluate((el) => ((el as HTMLElement & { autocomplete: string }).autocomplete = 'work tel-national'));
+        await expect(input(page)).toHaveAttribute('autocomplete', 'work tel-national');
     },
     'country-button': async ({ page }) => {
         await mount(page, phone());

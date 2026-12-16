@@ -89,6 +89,18 @@ describe('src/stdio.integration.test.ts - ptrn-mcp over stdio', () => {
         assert.equal(bad.issues[0].rule, 'invalid-prop-value');
     });
 
+    test('validate_code checks a stylesheet when asked for css', async () => {
+        const result = await call('validate_code', {
+            code: `.card {\n  color: var(--theme-color-inc);\n}`,
+            language: 'css',
+        });
+        assert.equal(result.ok, false);
+        assert.deepEqual(
+            result.issues.map((issue: { rule: string; line: number }) => [issue.rule, issue.line]),
+            [['unknown-token', 2]],
+        );
+    });
+
     test('get_guidelines returns the guide as text', async () => {
         const result = (await client.callTool({ name: 'get_guidelines', arguments: {} })) as TextResult;
         assert.match(result.content[0].text, /Building UI with ptrn/);

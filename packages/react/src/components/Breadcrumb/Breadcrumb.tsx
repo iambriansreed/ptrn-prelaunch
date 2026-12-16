@@ -40,7 +40,7 @@ export type BreadcrumbProps = CommonProps<'id'> &
  * Used to indicate the current page's location within a navigational hierarchy.
  *
  * @example
- *     import { Breadcrumb } from '@ptrn/react/breadcrumb';
+ *     import { Breadcrumb } from '@ptrn/react/Breadcrumb';
  *
  *     <div style={{ padding: '0px 20px', width: '100%' }}>
  *         <Breadcrumb

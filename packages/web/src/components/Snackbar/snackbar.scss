@@ -1,5 +1,4 @@
 @use '../../styles/reset';
-@use '../../styles/tooltip-box' as tooltip;
 
 :host {
     display: contents;
@@ -39,20 +38,23 @@
     border-radius: var(--theme-border-radius-lg);
     padding: var(--usa-spacing-1) var(--usa-spacing-1) var(--usa-spacing-1) var(--usa-spacing-2);
     gap: var(--usa-spacing-105);
-    width: 600px;
+
+    // 600px, or the width of a narrower screen, inside the container's padding.
+    width: min(600px, 100%);
     box-shadow:
         0 0 1px 0 var(--usa-color-black-transparent-30),
         0 0 12px 0 var(--usa-color-black-transparent-20);
     background-color: var(--theme-color-ink);
     color: var(--theme-color-ink-reverse);
-    height: var(--usa-spacing-7);
+
+    // One line of text makes it 56px tall; a longer text wraps and the bar grows with it.
+    min-height: var(--usa-spacing-7);
     outline: none;
 
     [data-snackbar-icon-text] {
         flex: 1 1 0;
         min-width: 0;
         max-width: 100%;
-        overflow: hidden;
         display: flex;
         align-items: center;
         gap: var(--usa-spacing-105);
@@ -71,13 +73,12 @@
         }
     }
 
-    // React's Truncated.
+    // The whole message, on as many lines as it needs; a word too long for the bar breaks rather than overflowing.
     [data-label] {
+        display: block;
+        min-width: 0;
         max-width: 100%;
-        display: inline-block;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
+        overflow-wrap: anywhere;
     }
 
     ptrn-button {
@@ -87,8 +88,4 @@
     ptrn-button::part(button) {
         color: inherit;
     }
-}
-
-[data-ptrn='tooltip'] {
-    @include tooltip.tooltip;
 }

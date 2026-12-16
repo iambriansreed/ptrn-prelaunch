@@ -5,7 +5,11 @@ import { tabbable } from 'tabbable';
 import { Portal, PortalProps } from '-/components/Portal';
 import { Scrim } from '-/components/Scrim';
 import { useId } from '-/hooks/useId';
+import { useIsomorphicEffect } from '-/hooks/useIsomorphicEffect';
 import { CommonProps, ElementProps, SetRef } from '-/types/common';
+
+/** An element to focus, or a function that returns one when it is needed. */
+export type DialogReturnFocus = HTMLElement | (() => HTMLElement | null | undefined) | null;
 
 export type DialogProps = CommonProps<'id' | 'owner'> &
     Pick<PortalProps, 'container'> & {
@@ -52,6 +56,13 @@ export type DialogProps = CommonProps<'id' | 'owner'> &
          * @default false
          */
         disableFocusTrap?: boolean;
+        /**
+         * Where focus goes when the dialog closes, instead of back to the element that opened it: an element, or a
+         * function that returns one when the dialog closes. Use it when the action in the dialog disables or removes
+         * its opener (deleting the row whose button opened it), since focus cannot return there and would fall to the
+         * page. When it gives nothing, focus returns to the opener.
+         */
+        returnFocus?: DialogReturnFocus;
     };
 
 /**
@@ -63,6 +74,9 @@ export type DialogProps = CommonProps<'id' | 'owner'> &
 function initialFocus(box: HTMLElement) {
     return tabbable(box).find((element) => !element.closest('[data-dialog-close]')) ?? box;
 }
+
+const resolveReturnFocus = (returnFocus: DialogReturnFocus | undefined) =>
+    (typeof returnFocus === 'function' ? returnFocus() : returnFocus) || undefined;
 
 /**
  * Dialogs display important information that users need to acknowledge. They appear over the interface and may block
@@ -123,6 +137,7 @@ export function Dialog({
     owner,
     container,
     disableFocusTrap,
+    returnFocus,
     'aria-label': ariaLabel,
     'aria-labelledby': ariaLabelledBy,
     'aria-describedby': ariaDescribedBy,
@@ -133,6 +148,24 @@ export function Dialog({
     const boxRef = useRef<HTMLDivElement | null>(null);
 
     const handleKeyDown = useCallback((e: KeyboardEvent) => open && e.key === 'Escape' && onClose(), [onClose, open]);
+
+    // focus-trap reads its options once, when the trap is made, and returns focus a tick after the dialog unmounts, so
+    // it reads returnFocus through this ref. A layout effect keeps the ref current before the dialog's own cleanup
+    // below runs, so a returnFocus given in the render that closes the dialog is the one used.
+    const returnFocusRef = useRef(returnFocus);
+    const disableFocusTrapRef = useRef(disableFocusTrap);
+    useIsomorphicEffect(() => {
+        returnFocusRef.current = returnFocus;
+        disableFocusTrapRef.current = disableFocusTrap;
+    }, [returnFocus, disableFocusTrap]);
+
+    // Without a trap nothing returns focus, so the dialog moves it to returnFocus itself when it closes.
+    useEffect(() => {
+        if (!open) return undefined;
+        return () => {
+            if (disableFocusTrapRef.current) resolveReturnFocus(returnFocusRef.current)?.focus();
+        };
+    }, [open]);
 
     useEffect(() => {
         document.documentElement.style.overflow = open ? 'hidden' : '';
@@ -162,6 +195,7 @@ export function Dialog({
                             clickOutsideDeactivates: true,
                             fallbackFocus: () => boxRef.current!,
                             initialFocus: () => initialFocus(boxRef.current!),
+                            setReturnFocus: (opener) => resolveReturnFocus(returnFocusRef.current) ?? opener,
                         }}
                     >
                         {/* aria-description is an ARIA 1.3 global property that the lint's ARIA data does not know yet. */}

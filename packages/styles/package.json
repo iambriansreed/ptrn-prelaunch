@@ -33,8 +33,8 @@
         "tokens:derive-dark": "tsx scripts/derive-dark-theme.ts",
         "tokens:import": "tsx scripts/import-figma-export.ts",
         "tokens:import-css": "tsx scripts/css-to-dtcg.ts",
-        "test": "tsx --test scripts/*.test.ts",
         "lint": "tsc --noEmit -p tsconfig.json",
+        "test": "tsx --test \"scripts/**/*.test.ts\"",
         "prepack": "node ../../scripts/copy-license.mjs",
         "postpack": "node ../../scripts/copy-license.mjs --clean",
         "tokens:check-uswds": "tsx scripts/uswds-check.ts"
@@ -42,6 +42,7 @@
     "exports": {
         "./tokens.css": "./tokens.css",
         "./fonts.css": "./fonts.css",
+        "./fonts.latin.css": "./fonts.latin.css",
         "./reset.css": "./reset.css",
         "./prose.css": "./prose.css",
         "./reset": {

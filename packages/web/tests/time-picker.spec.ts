@@ -132,18 +132,20 @@ describeBehaviors(spec, {
         expect(await submitted(page)).toBe('13:45');
         await expect(field(page)).toHaveAttribute('data-value', '13:45');
 
+        // An empty value used to show 12:00 AM, which reads as a time that was chosen.
+        for (const value of ['', 'later']) {
+            await host(page).evaluate((el, next) => el.setAttribute('value', next), value);
+            for (const name of ['hours', 'minutes', 'meridiem']) {
+                await expect(segment(page, name), `${name} of "${value}"`).toHaveText('--');
+                await expect(segment(page, name), `${name} of "${value}"`).toHaveAttribute('aria-valuetext', 'Empty');
+            }
+        }
         await host(page).evaluate((el) => el.setAttribute('value', ''));
-        await expect(segment(page, 'hours')).toHaveText('12');
-        await expect(segment(page, 'minutes')).toHaveText('00');
-        await expect(segment(page, 'meridiem')).toHaveText('AM');
         expect(await submitted(page)).toBeNull();
         await expect(field(page)).not.toHaveAttribute('data-value');
-
-        await host(page).evaluate((el) => el.setAttribute('value', 'later'));
-        await expect(segment(page, 'hours')).toHaveText('--');
-        await expect(segment(page, 'hours')).toHaveAttribute('aria-valuetext', 'Empty');
-        await expect(segment(page, 'minutes')).toHaveText('--');
-        await expect(segment(page, 'minutes')).toHaveAttribute('aria-valuetext', 'Empty');
+        // Nothing is chosen in the popup either.
+        await openPopup(page);
+        await expect(popup(page).locator('[aria-selected="true"]')).toHaveCount(0);
     },
     labelled: async ({ page }) => {
         await mount(page, '<ptrn-time-picker name="time" value="13:45"></ptrn-time-picker>');
@@ -195,11 +197,15 @@ describeBehaviors(spec, {
     typing: async ({ page }) => {
         await mount(page, `<form>${picker('value=""')}</form>`);
         await record(page);
+        await expect(segment(page, 'hours')).toHaveText('--');
 
         await segment(page, 'hours').focus();
         // A 3 can only be three o'clock, so the hours are complete and focus moves on.
         await page.keyboard.press('3');
         expect(await lastChange(page)).toBe('03:00');
+        await expect(segment(page, 'hours')).toHaveText('03');
+        await expect(segment(page, 'minutes')).toHaveText('00');
+        await expect(segment(page, 'meridiem')).toHaveText('AM');
         await expect(segment(page, 'minutes')).toBeFocused();
         await page.keyboard.type('45');
         expect(await lastChange(page)).toBe('03:45');
@@ -251,6 +257,24 @@ describeBehaviors(spec, {
         await page.keyboard.press('ArrowLeft');
         await page.keyboard.press('ArrowLeft');
         await expect(segment(page, 'hours')).toBeFocused();
+
+        // From an empty value, ArrowUp starts the segment at its first value and ArrowDown at its last, as in React.
+        for (const [name, key, value, text] of [
+            ['hours', 'ArrowUp', '01:00', '01'],
+            ['hours', 'ArrowDown', '00:00', '12'],
+            ['minutes', 'ArrowUp', '00:00', '00'],
+            ['minutes', 'ArrowDown', '00:59', '59'],
+            ['meridiem', 'ArrowUp', '00:00', 'AM'],
+            ['meridiem', 'ArrowDown', '12:00', 'PM'],
+        ]) {
+            await mount(page, picker('value=""'));
+            await record(page);
+            await expect(segment(page, name)).toHaveText('--');
+            await segment(page, name).focus();
+            await page.keyboard.press(key);
+            expect(await lastChange(page), name).toBe(value);
+            await expect(segment(page, name)).toHaveText(text);
+        }
     },
     'toggle-popup': async ({ page }) => {
         await mount(page, picker());

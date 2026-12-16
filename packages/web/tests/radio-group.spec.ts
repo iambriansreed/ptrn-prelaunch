@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { spec } from '../../react/src/components/RadioGroup/spec';
+import { textLayout } from './computed';
 import { mount } from './mount';
 import { describeBehaviors } from './spec';
 
@@ -104,6 +105,16 @@ test.describe('ptrn-radio-group', () => {
         await expect(radio(page, 'Option 4')).toBeChecked();
         await page.locator('ptrn-radio-group-item[value="4"]').evaluate((el) => el.setAttribute('label', 'Fourth'));
         await expect(radio(page, 'Fourth')).toBeChecked();
+    });
+
+    // Each label was cut to one line with an ellipsis, hiding the end of a long option.
+    test('a long option label wraps onto more lines inside its row', async ({ page }) => {
+        await mount(page, PRESETS['Long labels'].replace('width: 320px', 'width: 200px'));
+        const text = page.locator('ptrn-radio-group [data-text]').first();
+        await expect(text).toHaveText(long(1));
+        const layout = await textLayout(text, 'label');
+        expect(layout).toMatchObject({ clipped: false, ellipsis: false, inside: true });
+        expect(layout.lines).toBeGreaterThan(1);
     });
 
     test('works without a name', async ({ page }) => {

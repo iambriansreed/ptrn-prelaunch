@@ -143,6 +143,75 @@ export function shadowToCss(value: ShadowValue | ShadowValue[]) {
         .join(', ');
 }
 
+/**
+ * CSS font weights by name, keyed without spaces or hyphens: the common weight names of CSS Fonts Level 4, which the
+ * design token format's `fontWeight` names follow. The kit's font weight variables hold Figma style names such as
+ * "extra bold", and `font-weight` only takes a number or `normal`/`bold`. The Figma plugin keeps the same table in
+ * `figma-plugin/src/code.ts`.
+ */
+const FONT_WEIGHTS = new Map([
+    ['thin', 100],
+    ['hairline', 100],
+    ['extralight', 200],
+    ['ultralight', 200],
+    ['light', 300],
+    ['normal', 400],
+    ['regular', 400],
+    ['book', 400],
+    ['medium', 500],
+    ['semibold', 600],
+    ['demibold', 600],
+    ['bold', 700],
+    ['extrabold', 800],
+    ['ultrabold', 800],
+    ['black', 900],
+    ['heavy', 900],
+    ['extrablack', 950],
+    ['ultrablack', 950],
+]);
+
+/** A font weight name as its CSS number: "bold" is 700, "Extra-Bold" 800. Throws on a name it does not know. */
+export function fontWeightNumber(name: string) {
+    const weight = FONT_WEIGHTS.get(name.toLowerCase().replace(/[\s-]+/g, ''));
+    if (weight === undefined) throw new Error(`unknown font weight "${name}"`);
+    return weight;
+}
+
+/**
+ * A plain CSS identifier, which a `string` token is written as without quotes so it works as a keyword: `outline-style:
+ * var(--theme-global-focus-style)` needs `solid`, not `"solid"`. The Figma plugin uses the same pattern.
+ */
+const PLAIN_IDENTIFIER = /^[a-z][a-z-]*$/;
+
+/**
+ * The token a CSS value stands for: the reverse of `valueToCss`, except references, which the caller resolves because
+ * it knows every token's path. A font family or weight is told apart from a plain string or number by the token's
+ * names, its Figma name and custom property (a variable called `font-family/sans`, or a text style's `(font family)`
+ * property). Returns null when no type fits.
+ */
+export function valueFromCss(text: string, names: { figma: string; css: string }): TokenValue | null {
+    const about = (what: string) => new RegExp(`font[-\\s/]?${what}`, 'i').test(`${names.figma} ${names.css}`);
+    const color = rgbFromCss(text);
+    if (color) return { $type: 'color', $value: color };
+    const px = text.match(/^(-?\d*\.?\d+)px$/);
+    if (px) return { $type: 'dimension', $value: { value: Number(px[1]), unit: 'px' } };
+    // A font weight is written as its number, so a number on a font weight token is a weight, not a plain number.
+    if (/^-?\d*\.?\d+$/.test(text)) return { $type: about('weight') ? 'fontWeight' : 'number', $value: Number(text) };
+    const quoted = text.match(/^"(.*)"$/);
+    if (quoted) {
+        if (about('family')) return { $type: 'fontFamily', $value: quoted[1] };
+        // A weight name in quotes comes from an export made before weights were written as numbers.
+        if (about('weight')) return { $type: 'fontWeight', $value: quoted[1] };
+        // No DTCG type fits a plain string (a size name, a focus style); `string` is ptrn's extension.
+        return { $type: 'string', $value: quoted[1] };
+    }
+    // Only a `string` token is written as a bare identifier; a font family is always quoted and a weight is a number.
+    if (PLAIN_IDENTIFIER.test(text) && !about('family') && !about('weight')) return { $type: 'string', $value: text };
+    const shadow = shadowFromCss(text);
+    if (shadow) return { $type: 'shadow', $value: shadow };
+    return null;
+}
+
 /** A token's `$value` as CSS text. References are resolved by the caller, which knows every token's CSS name. */
 export function valueToCss(token: TokenValue, type: string | undefined, resolveReference: (path: string) => string) {
     const value = token.$value;
@@ -155,10 +224,11 @@ export function valueToCss(token: TokenValue, type: string | undefined, resolveR
         case 'number':
             return num(value as number);
         case 'fontFamily':
-        case 'string':
             return JSON.stringify(value);
+        case 'string':
+            return PLAIN_IDENTIFIER.test(value as string) ? (value as string) : JSON.stringify(value);
         case 'fontWeight':
-            return typeof value === 'number' ? num(value) : JSON.stringify(value);
+            return num(typeof value === 'number' ? value : fontWeightNumber(String(value)));
         case 'shadow':
             return shadowToCss(value as ShadowValue | ShadowValue[]);
         default:

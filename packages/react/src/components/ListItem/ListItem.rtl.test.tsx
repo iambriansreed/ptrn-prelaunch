@@ -16,6 +16,17 @@ describe('ListItem (RTL)', () => {
 
         expect(screen.getByText(presets[0].propState.label)).toBeInTheDocument();
     });
+
+    it('truncates the label to one line, unless truncate is false', () => {
+        const { rerender } = render(<ListItem label="Project report" />);
+        expect(screen.getByText('Project report')).toHaveAttribute('data-truncated');
+        expect(screen.getByText('Project report')).toHaveAttribute('data-text');
+
+        rerender(<ListItem label="Project report" truncate={false} />);
+        expect(screen.getByText('Project report')).not.toHaveAttribute('data-truncated');
+        expect(screen.getByText('Project report')).toHaveAttribute('data-text');
+        expect(screen.getByText('Project report').parentElement).toHaveAttribute('data-item-label');
+    });
 });
 
 describeBehaviors(spec, {

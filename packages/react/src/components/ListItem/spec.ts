@@ -7,7 +7,11 @@ export const spec: ComponentSpec = {
     anatomy: [
         { part: 'item', description: 'A div by default, an anchor with href, or the element given by `as`.' },
         { part: 'leading', description: 'Optional content before the label: an icon, an image or an avatar.' },
-        { part: 'label', description: 'The text, truncated to one line, with optional sub text under it.' },
+        {
+            part: 'label',
+            description:
+                'The text, truncated to one line with the full text in a tooltip, unless truncate is false; optional sub text sits under it.',
+        },
         { part: 'trailing', description: 'Optional content after the label: an icon or a control.' },
     ],
     keyboard: [

@@ -20,7 +20,7 @@ export const spec: ComponentSpec = {
             part: 'segments',
             role: 'spinbutton',
             description:
-                'Editable hours (1 to 12), minutes (0 to 59) and meridiem (AM or PM) segments showing the 12-hour time; aria-valuetext carries the shown value, or "Empty" when the value is not a time.',
+                'Editable hours (1 to 12), minutes (0 to 59) and meridiem (AM or PM) segments showing the 12-hour time, or -- placeholders when the value is empty or not a time; aria-valuetext carries the shown value, or "Empty" for a placeholder.',
         },
         {
             part: 'toggle',
@@ -52,7 +52,7 @@ export const spec: ComponentSpec = {
         {
             keys: ['ArrowUp', 'ArrowDown'],
             description:
-                'Step the focused segment, wrapping at its ends; on the meridiem segment, switch AM and PM. In a listbox, move the active option, wrapping at the ends.',
+                'Step the focused segment, wrapping at its ends; on the meridiem segment, switch AM and PM. On a -- placeholder, ArrowUp sets the first value (01, 00, AM) and ArrowDown the last (12, 59, PM). In a listbox, move the active option, wrapping at the ends.',
         },
         { keys: ['ArrowLeft', 'ArrowRight'], description: 'Move between the segments.' },
         { keys: ['Backspace'], description: 'On a segment, clears the value.' },
@@ -74,7 +74,7 @@ export const spec: ComponentSpec = {
         {
             id: 'shows-value',
             description:
-                'The HH:mm value shows as 12-hour segments and the hidden input carries name and value; an empty value shows 12:00 AM and a value that is not a time shows empty segments.',
+                "The segments show the value's hours, minutes and meridiem; an empty value shows -- placeholders, not a time.",
         },
         {
             id: 'labelled',
@@ -93,7 +93,7 @@ export const spec: ComponentSpec = {
         {
             id: 'arrow-keys',
             description:
-                'ArrowUp and ArrowDown step the focused segment, wrapping at its ends and switching the meridiem; ArrowLeft and ArrowRight move between the segments.',
+                'ArrowUp and ArrowDown step the focused segment, wrapping at its ends and switching the meridiem, and on a -- placeholder start at its first or last value; ArrowLeft and ArrowRight move between the segments.',
         },
         {
             id: 'toggle-popup',

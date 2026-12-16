@@ -12,4 +12,11 @@ describe('RadioOption (RTL)', () => {
 
         expect(getByLabelText('Example label')).toBeInTheDocument();
     });
+
+    // The label was cut to one line, with the rest only in a tooltip; it wraps, as a USWDS radio label does.
+    it('lets the label wrap instead of truncating it', () => {
+        const { getByText } = render(<TestBed />);
+
+        expect(getByText('Example label')).not.toHaveAttribute('data-truncated');
+    });
 });

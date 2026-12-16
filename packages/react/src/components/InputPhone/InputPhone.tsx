@@ -33,6 +33,14 @@ export type InputPhoneProps = Omit<FieldControlProps<string, SupportedCountryCod
     Pick<InputProps, 'inputRef' | 'size'> &
     ScrollListItemsStyleProps & {
         /**
+         * The [autocomplete](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete) attribute of
+         * the input. The country code is its own control, so the input holds the national number and the browser fills
+         * it from the user's saved phone number. Pass `off` for a number that is not the user's own.
+         *
+         * @default tel-national
+         */
+        autoComplete?: InputProps['autoComplete'];
+        /**
          * Fires as the number is typed or cleared, with the value to show, formatted for the country unless
          * disableFormatting, and the country code it belongs to.
          *
@@ -109,6 +117,7 @@ export function InputPhone({
     required = false,
     size = 'medium',
     inputRef,
+    autoComplete = 'tel-national',
     scrollLimit = 5,
     'aria-label': ariaLabelProp,
     'aria-describedby': ariaDescribedBy,
@@ -176,7 +185,7 @@ export function InputPhone({
                     aria-describedby={ariaDescribedBy}
                     aria-errormessage={ariaErrorMessage}
                     aria-label={ariaLabel || undefined}
-                    autoComplete="off"
+                    autoComplete={autoComplete}
                     containerRef={elements.setReference}
                     disabled={disabled}
                     id={id}

@@ -73,7 +73,10 @@ export function TimePicker({
     const fieldLabelId = useFieldLabelId(id);
     const ariaLabel = ariaLabelProp ?? (fieldLabelId ? undefined : 'Time picker');
 
+    // Typing into an empty field merges into midnight, so the first segment set makes a whole time. The segments
+    // still show placeholders until then, or an optional time nobody set would look chosen as 12:00 AM.
     const { hours, minutes, meridiem } = useMemo(() => stringValueToParts(value || '00:00'), [value]);
+    const shown = value && hours !== undefined ? { hours, minutes, meridiem } : undefined;
 
     const setValue = useCallback(
         (
@@ -204,7 +207,7 @@ export function TimePicker({
                     readOnly={readOnly}
                     setRef={setFirstField}
                     type="hours"
-                    value={hours}
+                    value={shown?.hours}
                 />
                 <span aria-hidden="true">:</span>
                 <TimePickerSegment
@@ -215,17 +218,18 @@ export function TimePicker({
                     onChange={(next) => setValue({ minutes: next || undefined })}
                     readOnly={readOnly}
                     type="minutes"
-                    value={minutes}
+                    value={shown?.minutes}
                 />
                 <TimePickerSegment
                     disabled={disabled}
                     id={`${id}-meridiem`}
                     invalid={invalid}
                     name={`${name}-meridiem`}
-                    onChange={(next) => setValue({ meridiem: next || 'AM' })}
+                    // Backspace sends null, which clears the value as it does on the hours and minutes.
+                    onChange={(next) => (next ? setValue({ meridiem: next }) : onChangeProp(''))}
                     readOnly={readOnly}
                     type="meridiem"
-                    value={meridiem}
+                    value={shown?.meridiem}
                 />
                 <Button
                     aria-controls={open ? menuId : undefined}
@@ -295,7 +299,7 @@ export function TimePicker({
                                         setTimeout(() => listBoxRefs.current?.minutes?.focus(), 10);
                                     }}
                                     options={hourOptions}
-                                    selectedValue={hours}
+                                    selectedValue={shown?.hours}
                                     type="hours"
                                 />
                                 <TimePickerListbox
@@ -304,7 +308,7 @@ export function TimePicker({
                                         setTimeout(() => listBoxRefs.current?.meridiem?.focus(), 10);
                                     }}
                                     options={minuteOptions}
-                                    selectedValue={minutes}
+                                    selectedValue={shown?.minutes}
                                     type="minutes"
                                 />
                                 <TimePickerListbox
@@ -314,7 +318,7 @@ export function TimePicker({
                                         setTimeout(() => buttonRef.current?.focus(), 10);
                                     }}
                                     options={meridiemOptions}
-                                    selectedValue={meridiem}
+                                    selectedValue={shown?.meridiem}
                                     type="meridiem"
                                 />
                             </div>

@@ -18,7 +18,8 @@ export const spec: ComponentSpec = {
         {
             part: 'no results',
             role: 'option',
-            description: '"No results found" and noResultsMessage, a disabled option shown when nothing matches.',
+            description:
+                '"No results found" and noResultsMessage, a disabled option shown when items are given and none matches.',
         },
     ],
     keyboard: [
@@ -55,7 +56,8 @@ export const spec: ComponentSpec = {
         { id: 'escape-closes', description: 'Escape closes the results, and typing opens them again.' },
         {
             id: 'no-results',
-            description: 'A query without matches shows "No results found" with noResultsMessage and announces it.',
+            description:
+                'When items are given and none match the query, the list shows "No results found". Without items it shows no list, as a plain search field.',
         },
         { id: 'axe-clean', description: 'Closed and open, the search bar passes axe-core.' },
     ],

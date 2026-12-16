@@ -37,7 +37,6 @@
 
     // Never wider than its container, so a wide table scrolls inside itself even in a centered or flex layout.
     max-width: 100%;
-    overflow: auto hidden;
     text-align: left;
     color: var(--component-table-text-color);
     font: 400 var(--theme-body-font-size) / 1.5 var(--usa-font-family-body);
@@ -61,15 +60,18 @@
         --padding-y: var(--usa-spacing-05);
     }
 
+    // Only the table scrolls sideways. The pagination sits after this container, as wide as the element, so its buttons
+    // stay on screen however wide the table is.
     [data-scroll-container] {
-        width: fit-content;
-        min-width: 100%;
+        max-width: 100%;
+        overflow: auto hidden;
     }
 
     table {
         display: grid;
         grid-template-columns: var(--template-columns);
         border-collapse: collapse;
+        width: fit-content;
         min-width: 100%;
 
         tr,
@@ -260,9 +262,10 @@
 
     [data-pagination] {
         display: flex;
-        flex-direction: row;
+        flex-flow: row wrap;
         justify-content: space-between;
         align-items: center;
+        gap: var(--usa-spacing-1) var(--usa-spacing-2);
         padding: var(--usa-spacing-105) var(--usa-spacing-2);
         width: 100%;
 

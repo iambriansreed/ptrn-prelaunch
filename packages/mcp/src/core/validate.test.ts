@@ -116,6 +116,35 @@ describe('validateCode: props', () => {
         assert.equal(issue.severity, 'warning');
     });
 
+    describe('on a component that passes native attributes to its element', () => {
+        const onElement = (element: string | undefined): Catalog => ({
+            ...catalog,
+            components: catalog.components.map((c) => (c.name === 'Button' ? { ...c, element } : c)),
+        });
+        const check = (element: string | undefined, code: string) =>
+            validateCode(onElement(element), `${imp}${code}`).issues.map((i) => `${i.rule}: ${i.message}`);
+
+        // A submit button was flagged as `Button has no prop "type"`, though Button passes it on to its <button>.
+        test("accepts that element's own attributes and the global ones", () => {
+            assert.deepEqual(
+                check('button', `const a = <Button label="x" type="submit" form="f" name="go" hidden lang="en" />;`),
+                [],
+            );
+        });
+
+        test('still flags an attribute that element does not have', () => {
+            assert.deepEqual(check('button', `const a = <Button label="x" href="/" />;`), [
+                'unknown-prop: Button has no prop "href".',
+            ]);
+        });
+
+        test('still flags native attributes when the catalog does not name the element', () => {
+            assert.deepEqual(check(undefined, `const a = <Button label="x" type="submit" />;`), [
+                'unknown-prop: Button has no prop "type".',
+            ]);
+        });
+    });
+
     test('flags a value outside the allowed set and lists the allowed values', () => {
         const [issue] = validateCode(catalog, `${imp}const a = <Button label="x" variant="huge" />;`).issues;
         assert.equal(issue.rule, 'invalid-prop-value');
@@ -191,6 +220,63 @@ describe('validateCode: tokens', () => {
 
     test('leaves spacing that has no matching token alone', () => {
         assert.deepEqual(rules(`const s = <div style={{ padding: 10 }} />;`), []);
+    });
+
+    // A token that does not exist resolves to nothing, so the browser drops the whole declaration and nothing says why.
+    test('flags a ptrn token that does not exist and suggests the closest one', () => {
+        const [issue] = validateCode(catalog, `const s = { color: 'var(--theme-color-inc)' };`).issues;
+        assert.equal(issue.rule, 'unknown-token');
+        assert.equal(issue.severity, 'error');
+        assert.match(issue.message, /--theme-color-inc/);
+        assert.match(issue.fix ?? '', /--theme-color-ink/);
+    });
+
+    test("points a color family's bare name at its -medium step", () => {
+        const withPrimary: Catalog = {
+            ...catalog,
+            tokens: [
+                ...catalog.tokens,
+                { name: '--theme-color-primary-dark', kind: 'color', value: '#1a4480', description: '' },
+                { name: '--theme-color-primary-medium', kind: 'color', value: '#005ea2', description: '' },
+            ],
+        };
+        const [issue] = validateCode(withPrimary, `const s = { color: 'var(--theme-color-primary)' };`).issues;
+        assert.match(issue.fix ?? '', /--theme-color-primary-medium/);
+    });
+
+    test("leaves the app's own custom properties alone", () => {
+        assert.deepEqual(rules(`const s = { gap: 'var(--app-gap)', color: 'var(--theme-color-ink)' };`), []);
+    });
+
+    test('accepts a ptrn-prefixed name the file declares itself', () => {
+        assert.deepEqual(rules(`const s = { '--theme-local': 'red', color: 'var(--theme-local)' };`), []);
+    });
+});
+
+describe('validateCode: stylesheets', () => {
+    const css = (code: string) => validateCode(catalog, code, { language: 'css' }).issues;
+
+    // validate_code read TSX only, so a stylesheet came back as syntax errors and a wrong token name passed unseen.
+    test('checks a stylesheet instead of parsing it as TSX', () => {
+        assert.deepEqual(css(`.card {\n  color: var(--theme-color-ink);\n  padding: var(--usa-spacing-2);\n}`), []);
+    });
+
+    test('reports an unknown token at its line and column', () => {
+        const [issue] = css(`.card {\n  color: var(--theme-color-inc);\n}`);
+        assert.equal(issue.rule, 'unknown-token');
+        assert.equal(issue.line, 2);
+        assert.equal(issue.column, 10);
+    });
+
+    test('accepts a custom property the stylesheet declares itself', () => {
+        assert.deepEqual(css(`:root { --theme-gutter: 4px; }\n.a { margin: var(--theme-gutter); }`), []);
+    });
+
+    test('flags hardcoded colors and spacing that has a token', () => {
+        assert.deepEqual(
+            css(`.a {\n  color: #fff;\n  padding: 16px;\n}`).map((i) => `${i.rule} ${i.line}`),
+            ['hardcoded-color 2', 'hardcoded-spacing 3'],
+        );
     });
 });
 

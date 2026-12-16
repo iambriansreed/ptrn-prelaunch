@@ -26,6 +26,7 @@ export function RadioOption({ label: labelProp, description, disabled, ...radioP
             leading={<Radio {...radioProps} aria-label={ariaLabel} disabled={disabled} />}
             owner="radio-option"
             subText={description}
+            truncate={false}
             width="hug"
         />
     );

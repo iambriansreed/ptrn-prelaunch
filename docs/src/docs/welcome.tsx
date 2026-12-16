@@ -210,7 +210,7 @@ export function Welcome() {
                             </Flex>
                         </form>
                     </Card>
-                    <Flex direction="column" gap="8">
+                    <Flex align="flex-start" direction="column" gap="8">
                         <Card
                             style={{
                                 display: 'flex',
@@ -308,7 +308,7 @@ export function Welcome() {
                             />
                         </div>
                     </Flex>
-                    <Flex direction="column" gap="16">
+                    <Flex align="flex-start" direction="column" gap="16">
                         <Grid columns={[1, 'auto']} gap="16">
                             <DatePickerField label="Meeting date" {...stateProps<string>('meeting-date', today)} />
                             <TimePickerField label="Meeting time" {...stateProps<string>('meeting-start', '09:30')} />

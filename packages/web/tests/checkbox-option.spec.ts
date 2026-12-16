@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { spec } from '../../react/src/components/CheckboxOption/spec';
+import { textLayout } from './computed';
 import { mount } from './mount';
 import { describeBehaviors } from './spec';
 
@@ -24,6 +25,20 @@ test.describe('ptrn-checkbox-option', () => {
             .locator('form')
             .evaluate((form) => [...new FormData(form as HTMLFormElement)].map(([k, v]) => `${k}=${v}`));
         expect(entries).toEqual(['news=yes']);
+    });
+
+    // The label was cut to one line with an ellipsis, hiding the end of a long option.
+    test('a long label wraps onto more lines inside the row', async ({ page }) => {
+        const label = 'Send me the weekly newsletter with every update and the occasional survey';
+        await mount(
+            page,
+            `<div style="width: 200px">${subject(`label="${label}"`).replace('label="Subscribe" ', '')}</div>`,
+        );
+        const text = page.locator('ptrn-checkbox-option [data-text]');
+        await expect(text).toHaveText(label);
+        const layout = await textLayout(text, 'label');
+        expect(layout).toMatchObject({ clipped: false, ellipsis: false, inside: true });
+        expect(layout.lines).toBeGreaterThan(1);
     });
 
     test('shows the focus ring on the row when the checkbox has keyboard focus', async ({ page }) => {

@@ -98,8 +98,9 @@ function formatCell(value: unknown): unknown {
  * props, which also take sort functions and cell formatters.
  *
  * The drawn table is native: `th scope="col"` headers, `aria-colcount` and `aria-rowcount` for the whole data set,
- * `aria-sort` and a sort button on each sortable header, and a polite live region that announces sort and page
- * changes.
+ * `aria-sort` and a sort button on each sortable header, and a polite live region that announces sort and page changes.
+ * A table wider than the element scrolls sideways on its own, while the paging controls under it stay as wide as the
+ * element, wrapping onto a second row when they do not fit, so they stay on screen on a phone.
  *
  * How the React props carry over:
  *
@@ -439,8 +440,8 @@ export class PtrnTable extends LitElement {
                             )}
                         </tbody>
                     </table>
-                    ${hasPagination ? this._footer(rows.length, pageSize) : nothing}
                 </div>
+                ${hasPagination ? this._footer(rows.length, pageSize) : nothing}
                 <div aria-live="polite" data-sr-only role="status">${this._message}</div>
             </div>
         `;

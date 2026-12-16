@@ -11,16 +11,31 @@
 
 @use 'pkg:@ptrn/styles/reset';
 
+/*
+ * The stacking layers, highest first. They are tokens (get_tokens kind "z-index"), so an app can stack its own layers
+ * between them: a sticky header at --z-index-navbar sits above page content and below menus and dialogs. Each comment
+ * is the token's description in the catalog.
+ */
 :root {
+    /* Snackbars, above everything but the focus ring. */
     --z-index-snackbar: 1200;
+    /* The focus ring, above every other layer. */
     --z-index-focus: 9999;
+    /* A ButtonDock pinned to the bottom of the screen. */
     --z-index-button-dock: 1150;
+    /* Tooltips and popovers. */
     --z-index-tooltip-popover: 1100;
+    /* Dialogs and modals, above the scrim. */
     --z-index-dialog: 1000;
+    /* Menus and the lists of Select, SearchBar and other dropdowns. */
     --z-index-dropdown: 1000;
+    /* The scrim behind a dialog or sheet. */
     --z-index-scrim: 900;
+    /* Floating action buttons. */
     --z-index-fab: 800;
+    /* Sticky app headers and navigation bars, above page content and below menus and dialogs. */
     --z-index-navbar: 700;
+    /* Sticky page footers. */
     --z-index-footer: 600;
     --list-item-height: calc(var(--usa-spacing-6) + var(--usa-spacing-05));
     --button-border-width: 1px;

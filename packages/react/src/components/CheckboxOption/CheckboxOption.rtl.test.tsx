@@ -24,6 +24,13 @@ describe('CheckboxOption (RTL)', () => {
 
         expect(screen.getByText('Subscribe to the newsletter')).toBeInTheDocument();
     });
+
+    // The label was cut to one line, with the rest only in a tooltip; it wraps, as a USWDS checkbox label does.
+    it('lets the label wrap instead of truncating it', () => {
+        render(<Subject />);
+
+        expect(screen.getByText('Subscribe to the newsletter')).not.toHaveAttribute('data-truncated');
+    });
 });
 
 describeBehaviors(spec, {

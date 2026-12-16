@@ -27,7 +27,7 @@ export type CardProps = {
  * details.
  *
  * @example
- *     import { Card } from '@ptrn/react/card';
+ *     import { Card } from '@ptrn/react/Card';
  *
  *     <Card variant="elevated" style={{ padding: 'var(--usa-spacing-2)', maxWidth: '100%', width: '400px' }}>
  *         <h3>Project report</h3>

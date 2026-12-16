@@ -105,7 +105,12 @@ function main() {
                 const css = cssOf(raw.slice(1, -1));
                 return { text: `var(${css})`, refs: [css] };
             }
-            return { text: valueToCss({ $value: raw }, typeOf(token), cssOf), refs: [] };
+            try {
+                return { text: valueToCss({ $value: raw }, typeOf(token), cssOf), refs: [] };
+            } catch (error) {
+                // An unknown font weight name, say, names the token it is in.
+                throw new Error(`${token.path.join('.')}: ${error instanceof Error ? error.message : error}`);
+            }
         };
 
         const props: Prop[] = [];

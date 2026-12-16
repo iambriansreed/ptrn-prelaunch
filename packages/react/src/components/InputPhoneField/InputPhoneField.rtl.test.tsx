@@ -27,4 +27,10 @@ describe('InputPhoneField (RTL)', () => {
         expect(screen.getByRole('textbox', { name: 'Home phone' })).toHaveAttribute('name', 'home');
         expect(screen.getByRole('textbox', { name: 'Work phone' })).toHaveAttribute('name', 'work');
     });
+
+    it('passes autoComplete to the input', () => {
+        render(<InputPhoneField autoComplete="tel" label="Phone" name="phone" onChange={() => {}} value="" />);
+
+        expect(screen.getByRole('textbox', { name: 'Phone' })).toHaveAttribute('autocomplete', 'tel');
+    });
 });

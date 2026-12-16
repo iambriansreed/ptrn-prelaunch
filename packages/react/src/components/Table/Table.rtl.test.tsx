@@ -85,6 +85,27 @@ describe('Table (RTL)', () => {
 
         expect(screen.getByText('State Capitals')).toBeInTheDocument();
     });
+
+    // The footer sat inside the element that scrolls sideways and was as wide as the table, so on a phone the page
+    // buttons were off screen, at the far end of a wide table.
+    it('keeps the paging controls outside the part that scrolls sideways', () => {
+        render(<Subject data={many(12)} pageSize={5} />);
+
+        const scroller = root().querySelector('[data-scroll-container]');
+        const footer = document.querySelector('[data-pagination]');
+        expect(scroller).toContainElement(table());
+        expect(scroller).not.toContainElement(footer as HTMLElement);
+        expect(footer?.parentElement).toBe(root());
+    });
+
+    // Other props were spread on the table as well as the root, so an id, a class or a data attribute landed twice.
+    it('passes other props to the root only', () => {
+        render(<Table className="wide" columns={COLUMNS} data={states()} data-testid="states" title="States" />);
+
+        expect(screen.getByTestId('states')).toBe(root());
+        expect(root()).toHaveClass('wide');
+        expect(table()).not.toHaveAttribute('class');
+    });
 });
 
 describeBehaviors(spec, {

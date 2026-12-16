@@ -90,6 +90,8 @@ export const fixture = {
                     ],
                 },
                 { name: '#-theme/focus/style', type: 'STRING', value: 'outline' },
+                // The kit's font weights are STRING variables holding style names, not numbers.
+                { name: '#-theme/font-weight/bold', type: 'STRING', values: ['bold', 'bold', 'extra bold'] },
             ],
         },
         {
@@ -103,6 +105,7 @@ export const fixture = {
             variables: [
                 { name: 'general/border/color', type: 'COLOR', value: alias('USWDS Theme/#-theme/color/ink') },
                 { name: 'general/row/gap', type: 'FLOAT', value: alias('Density/density/gap') },
+                { name: 'general/focus/label', type: 'STRING', value: 'Focus ring' },
             ],
         },
     ],

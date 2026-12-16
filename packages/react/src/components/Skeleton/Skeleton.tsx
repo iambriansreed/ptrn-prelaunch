@@ -47,7 +47,7 @@ export type SkeletonProps = {
  * SkeletonRectangular, SkeletonText, SkeletonThumbnail, SkeletonCircular.
  *
  * @example
- *     import { Skeleton } from '@ptrn/react/skeleton';
+ *     import { Skeleton } from '@ptrn/react/Skeleton';
  *
  *     <Skeleton variant="photo" width={210} height={118}>
  *         <img

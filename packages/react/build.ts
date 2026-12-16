@@ -25,6 +25,7 @@ import util from 'util';
 // eslint-disable-next-line no-restricted-imports -- a repository-level build helper, outside this package
 import { addJsExtensions } from '../../scripts/add-js-extensions.mjs';
 import packageData from './package.json';
+import { styleModule } from './styleModule';
 
 import { compilerOptions } from './tsconfig.json';
 
@@ -123,8 +124,11 @@ async function fileProcessing() {
                     // fix import paths for styles
                     newFileContent = cssImportsInjected(newFileContent);
 
-                    // fix import paths for '@ptrn/styles. The css files are now in the dist/styles directory.
-                    newFileContent = newFileContent.replaceAll("import '@ptrn/styles/", "import '-/styles/");
+                    // fix import paths for '@ptrn/styles. The css files are now in the dist/styles directory. The
+                    // dynamic form is StylesProvider loading a theme the first time a page needs it.
+                    newFileContent = newFileContent
+                        .replaceAll("import '@ptrn/styles/", "import '-/styles/")
+                        .replaceAll("import('@ptrn/styles/", "import('-/styles/");
                 }
 
                 // translate alias imports to relative paths
@@ -153,21 +157,23 @@ const tsConfigPathsToRelative = Object.fromEntries(
  * tsConfigPathsToRelative object to find the corresponding relative path for each alias import in the file content.
  */
 function aliasToRelative(fileContent: string, filePath: string) {
+    // Either quote: tsc writes the import types it infers in a .d.ts with double quotes (`import("-/utils/uiContext")`),
+    // and a missed one there reaches consumers as an unresolvable path, which their type checker reads as `any`.
     const aliasImportMatches = fileContent.matchAll(
         new RegExp(
-            `((?:import|export) [^'\\n]*?|import\\()'(${Object.keys(tsConfigPathsToRelative).join('|')})([^']+)'(;?)`,
+            `((?:import|export) [^'"\\n]*?|import\\()(['"])(${Object.keys(tsConfigPathsToRelative).join('|')})([^'"]+)\\2(;?)`,
             'g',
         ),
     );
 
     for (const match of aliasImportMatches) {
-        const [fullMatch, lead, aliasPathMatched, actualImportedFile, semicolon] = match;
+        const [fullMatch, lead, quote, aliasPathMatched, actualImportedFile, semicolon] = match;
 
         const relativePath = tsConfigPathsToRelative[aliasPathMatched] || '';
         const relative = path.relative(path.dirname(filePath), path.resolve(relativePath, actualImportedFile)) || '.';
         // path.relative gives a sibling as `useFloating`, which a resolver reads as a package name: keep the `./`.
         const relativeFilePath = relative.startsWith('.') ? relative : `./${relative}`;
-        const newImport = `${lead}'${relativeFilePath}'${semicolon}`;
+        const newImport = `${lead}${quote}${relativeFilePath}${quote}${semicolon}`;
 
         fileContent = fileContent.replace(fullMatch, newImport);
     }
@@ -176,9 +182,10 @@ function aliasToRelative(fileContent: string, filePath: string) {
 }
 
 /**
- * Fails the build when an emitted module imports something that is neither a relative path nor a package the library
- * depends on. That is a broken alias rewrite (a sibling written as `useFloating` instead of `./useFloating.js`), and it
- * would otherwise only fail later, in a consumer's bundler.
+ * Fails the build when an emitted module or declaration file imports something that is neither a relative path nor a
+ * package the library depends on. That is a broken alias rewrite (a sibling written as `useFloating` instead of
+ * `./useFloating.js`, or a leftover `-/` alias), and it would otherwise only fail later: in a consumer's bundler, or as
+ * a type that silently became `any`.
  */
 function failOnStrayImports(dir: string) {
     // The package's own name shows up in the JSDoc examples the modules keep (`import { Button } from '@ptrn/react/Button'`).
@@ -198,7 +205,7 @@ function failOnStrayImports(dir: string) {
         for (const entry of fs.readdirSync(folder, { withFileTypes: true })) {
             const file = path.join(folder, entry.name);
             if (entry.isDirectory()) walk(file);
-            else if (entry.name.endsWith('.js'))
+            else if (entry.name.endsWith('.js') || entry.name.endsWith('.d.ts'))
                 for (const [, specifier] of fs.readFileSync(file, 'utf8').matchAll(specifiers))
                     if (!allowed(specifier)) strays.push(`${path.relative(dir, file)}: '${specifier}'`);
         }
@@ -209,10 +216,15 @@ function failOnStrayImports(dir: string) {
 }
 
 function cssImportsInjected(fileContent: string) {
-    return fileContent.replace(/import ['"]([^'"]+\/)?([^.]+)\.(s?css)['"];?/g, (_match, importPath = '', name) => {
-        const nextImportPath = importPath || '';
-        return `import '${nextImportPath}${name}.css.js';`;
-    });
+    return fileContent
+        .replace(/import ['"]([^'"]+\/)?([^.]+)\.(s?css)['"];?/g, (_match, importPath = '', name) => {
+            const nextImportPath = importPath || '';
+            return `import '${nextImportPath}${name}.css.js';`;
+        })
+        .replace(
+            /import\((['"])([^'"]+\/)?([^./'"]+)\.s?css\1\)/g,
+            (_match, quote, importPath = '', name) => `import(${quote}${importPath}${name}.css.js${quote})`,
+        );
 }
 
 type ExportEntry = string | { types: string; default: string };
@@ -269,12 +281,7 @@ async function componentExports() {
     return writeFile(path.resolve('./package.json'), `${JSON.stringify(packageData, null, 4)}\n`, 'utf-8');
 }
 
-/**
- * Writes a `.css.js` module that appends the stylesheet to `<head>` once. The id, derived from the file's path in dist,
- * stops the same stylesheet being appended twice when two bundles load it, and the `document` guard keeps the import
- * harmless during server rendering. The CSS is embedded as a JSON string, so backticks, backslashes and `${` in the
- * stylesheet cannot break the module.
- */
+/** Writes the `.css.js` module that adds a stylesheet to the page (see `styleModule`). */
 async function createImportableCss(cssContent: string, destPath: string) {
     // The injected <style> is resolved by the browser against the page, so an @import of a package or a relative file
     // would 404 at runtime (that is how the fonts once went missing). Only absolute URLs can be injected.
@@ -286,21 +293,9 @@ async function createImportableCss(cssContent: string, destPath: string) {
             `${path.relative(distPath, destPath)} would inject @import ${unresolvable.join(', ')}, which a browser cannot resolve from a runtime <style>. Import that stylesheet through the app's bundler instead.`,
         );
     }
-    const id = JSON.stringify(
-        path
-            .relative(distPath, destPath)
-            .replace(/\.css\.js$/, '')
-            .replace(/[\\/]/g, '-'),
-    );
-    return await writeFile(
-        destPath,
-        `/** Generated by the build script. Do not edit. */
-if (typeof document !== 'undefined' && document.documentElement.dataset.ptrnStyles !== 'external' && !document.querySelector(\`style[data-ptrn-style=${id}]\`)) {
-    const style = document.createElement('style');
-    style.dataset.ptrnStyle = ${id};
-    style.appendChild(document.createTextNode(${JSON.stringify(cssContent)}));
-    document.head.appendChild(style);
-}
-`,
-    );
+    const id = path
+        .relative(distPath, destPath)
+        .replace(/\.css\.js$/, '')
+        .replace(/[\\/]/g, '-');
+    return await writeFile(destPath, styleModule(id, cssContent));
 }

@@ -13,6 +13,11 @@ figma.showUI(__html__, {
 interface Value {
     text: string;
     refs: string[];
+    /**
+     * The token for the token files when the CSS text is not the variable's own value: a STRING variable's token is the
+     * string as Figma holds it ("extra bold"), while the stylesheet gets its CSS (`800`).
+     */
+    token?: { $type: string; $value: unknown };
 }
 
 interface Prop {
@@ -57,6 +62,8 @@ interface TokenFile {
     text: string;
 }
 
+// CSS font weights by name, keyed without spaces or hyphens: the common weight names of CSS Fonts Level 4, which the
+// design token format's fontWeight names follow. packages/styles/scripts/dtcg.ts keeps the same table.
 const WEIGHTS: Record<string, number> = {
     thin: 100,
     hairline: 100,
@@ -72,9 +79,33 @@ const WEIGHTS: Record<string, number> = {
     bold: 700,
     extrabold: 800,
     ultrabold: 800,
-    heavy: 800,
     black: 900,
+    heavy: 900,
+    extrablack: 950,
+    ultrablack: 950,
 };
+
+/** A weight name's CSS number, or undefined: "Extra Bold", "extra-bold" and "extrabold" are all 800. */
+function weightOf(name: string): number | undefined {
+    const key = name.toLowerCase().replace(/[\s-]+/g, '');
+    return Object.prototype.hasOwnProperty.call(WEIGHTS, key) ? WEIGHTS[key] : undefined;
+}
+
+// A font weight variable holds a Figma style name ("bold"), and `font-weight` only takes a number, so the stylesheet
+// gets the number. A name that is not a weight is an error rather than a guess.
+function fontWeight(name: string) {
+    const weight = weightOf(name);
+    if (weight === undefined) throw new Error(`unknown font weight "${name}"`);
+    return weight;
+}
+
+// A STRING that is a plain CSS identifier is written without quotes, so it works as a keyword: `outline-style` takes
+// `solid`, not `"solid"`. packages/styles/scripts/dtcg.ts uses the same pattern.
+const PLAIN_IDENTIFIER = /^[a-z][a-z-]*$/;
+
+// Whether a variable or style property is a font family or weight, by its Figma and CSS names: a variable called
+// "font-family/sans", or a text style's "(font weight)" property.
+const isAbout = (what: 'family' | 'weight', names: string) => new RegExp(`font[-\\s/]?${what}`, 'i').test(names);
 
 const IMAGE_DIR = 'images';
 
@@ -293,7 +324,7 @@ function parseFontStyle(style: string | undefined) {
     const key = (style ?? '').toLowerCase().replace(/[\s-]+/g, '');
     return {
         italic: /italic|oblique/.test(key),
-        weight: WEIGHTS[key.replace(/italic|oblique/g, '')] ?? 400,
+        weight: weightOf(key.replace(/italic|oblique/g, '')) ?? 400,
     };
 }
 
@@ -399,7 +430,7 @@ async function buildStylesheet(
         return { text: text ?? literal, refs };
     }
 
-    async function variableValue({ variable }: Entry, modeId: string): Promise<Value | null> {
+    async function variableValue({ variable, name }: Entry, modeId: string): Promise<Value | null> {
         const raw = variable.valuesByMode[modeId];
         if (raw === undefined) return null;
 
@@ -414,8 +445,19 @@ async function buildStylesheet(
                 return { text: rgb(raw as RGBA), refs };
             case 'FLOAT':
                 return { text: isUnitless(variable) ? num(raw as number) : px(raw as number), refs };
-            case 'STRING':
-                return { text: JSON.stringify(raw), refs };
+            case 'STRING': {
+                const value = raw as string;
+                const names = `${variable.name} ${name}`;
+                if (isAbout('family', names)) {
+                    return { text: JSON.stringify(value), refs, token: { $type: 'fontFamily', $value: value } };
+                }
+                if (isAbout('weight', names)) {
+                    return { text: num(fontWeight(value)), refs, token: { $type: 'fontWeight', $value: value } };
+                }
+                // No DTCG type fits a plain string (a size name, a focus style); `string` is ptrn's extension.
+                const text = PLAIN_IDENTIFIER.test(value) ? value : JSON.stringify(value);
+                return { text, refs, token: { $type: 'string', $value: value } };
+            }
             default:
                 return { text: String(raw), refs };
         }
@@ -1023,15 +1065,18 @@ async function buildStylesheet(
             }
             const pixels = text.match(/^(-?\d*\.?\d+)px$/);
             if (pixels) return { $type: 'dimension', $value: dimension(pixels[1]) };
-            if (/^-?\d*\.?\d+$/.test(text)) return { $type: 'number', $value: Number(text) };
+            const names = `${prop.comment} ${prop.name}`;
+            // A FLOAT scoped to font weight, or a text style's "(font weight)" property, is a weight, not a plain number.
+            if (/^-?\d*\.?\d+$/.test(text)) {
+                return { $type: isAbout('weight', names) ? 'fontWeight' : 'number', $value: Number(text) };
+            }
             if (text === 'true' || text === 'false') return { $type: 'boolean', $value: text === 'true' };
+            // STRING variables carry their token (Value.token), so a bare word here is a text style's `normal` or
+            // `underline`, or a grid alignment, which have no DTCG form; only quoted text is a string.
             const quoted = text.match(/^"(.*)"$/);
             if (quoted) {
-                // A variable named "font-family/sans" or a text style's "(font family)" property.
-                const about = (what: string) =>
-                    new RegExp(`font[-\\s/]?${what}`, 'i').test(`${prop.comment} ${prop.name}`);
-                if (about('family')) return { $type: 'fontFamily', $value: quoted[1] };
-                if (about('weight')) return { $type: 'fontWeight', $value: quoted[1] };
+                if (isAbout('family', names)) return { $type: 'fontFamily', $value: quoted[1] };
+                if (isAbout('weight', names)) return { $type: 'fontWeight', $value: quoted[1] };
                 // No DTCG type fits a plain string (a size name, a focus style); `string` is ptrn's extension.
                 return { $type: 'string', $value: quoted[1] };
             }
@@ -1074,7 +1119,7 @@ async function buildStylesheet(
             const root: Json = {};
             for (const prop of collection.props) {
                 const value = mode && mode !== collection.defaultMode ? prop.modes.get(mode) || prop.def : prop.def;
-                const token = toToken(value.text, prop);
+                const token = value.token ? Object.assign({}, value.token) : toToken(value.text, prop);
                 if (!token) {
                     skip(prop);
                     continue;

@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { spec } from '../../react/src/components/CheckboxGroup/spec';
+import { textLayout } from './computed';
 import { mount } from './mount';
 import { describeBehaviors } from './spec';
 
@@ -109,6 +110,16 @@ test.describe('ptrn-checkbox-group', () => {
         await expect(box(page, 'Option 1')).not.toBeChecked();
         await expect(box(page, 'Option 3')).toBeChecked();
         await expect(page.locator('ptrn-checkbox-group-item[value="3"]')).toHaveAttribute('checked', '');
+    });
+
+    // Each label was cut to one line with an ellipsis, hiding the end of a long option.
+    test('a long option label wraps onto more lines inside its row', async ({ page }) => {
+        await mount(page, `<div style="width: 200px">${PRESETS['Long labels']}</div>`);
+        const text = page.locator('ptrn-checkbox-group [data-text]').first();
+        await expect(text).toHaveText('This is a very long label for option 1 that never seems to end');
+        const layout = await textLayout(text, 'label');
+        expect(layout).toMatchObject({ clipped: false, ellipsis: false, inside: true });
+        expect(layout.lines).toBeGreaterThan(1);
     });
 
     test('draws an item added later', async ({ page }) => {

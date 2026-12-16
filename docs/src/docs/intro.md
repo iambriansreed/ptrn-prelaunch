@@ -6,29 +6,47 @@ You can find the source for every package in this monorepo at [https://github.co
 
 Want to help build the Pattern Design System? Start with [Contributing](/contributing). Have feedback about this website or any of our packages? Open an issue on the [GitHub issue tracker](https://github.com/iambriansreed/ptrn/issues).
 
-## @ptrn/react
+## Install
 
 ```bash
-npm install @ptrn/react
+npm install @ptrn/react @ptrn/icons @ptrn/styles react react-dom
 ```
 
-The `@ptrn/react` package provides all the React components, hooks, and utilities. It automatically includes all styles from `@ptrn/styles`, so you don't need to install `@ptrn/styles` separately. To apply styles, render the <a href="/styles#style-providers">StylesProvider</a>. Explore the available components on the <a data-testid="components-link" href="/components">components page</a>.
+Your app imports from all three packages, so install all three:
 
-## @ptrn/icons
+- `@ptrn/react` provides the React components, hooks and utilities. Explore them on the <a data-testid="components-link" href="/components">components page</a>.
+- `@ptrn/icons` provides the icons, one import path per icon. Browse them on the <a data-testid="icons-link" href="/icons">icons page</a>.
+- `@ptrn/styles` holds the U.S. Web Design System design tokens and themes, exported from its Design Kit in Figma, the shared reset and the fonts. You can browse the stylesheets on the <a data-testid="styles-link" href="/styles">styles page</a>.
 
-```bash
-npm install @ptrn/icons
+## Set up React
+
+Import the fonts once in your app's entry, wrap the app in `UIProvider` (the theme, responsive state and live announcements components read) and render the <a href="/styles#style-providers">StylesProvider</a> once inside it:
+
+```tsx
+import '@ptrn/styles/fonts.css';
+import { Button } from '@ptrn/react/Button';
+import { StylesProvider } from '@ptrn/react/StylesProvider';
+import { UIProvider } from '@ptrn/react/UIProvider';
+
+export function App() {
+    return (
+        <UIProvider>
+            <StylesProvider />
+            <Button label="Save" variant="primary" />
+        </UIProvider>
+    );
+}
 ```
 
-The `@ptrn/icons` package provides the full set of icons. Browse the full icon library on the <a data-testid="icons-link" href="/icons">icons page</a>.
+Then put `data-ptrn` on the page's `<body>`. The base styles give the page the ptrn font, background, text color and link styles only there:
 
-## @ptrn/styles
-
-```bash
-npm install @ptrn/styles
+```html
+<body data-ptrn>
+    <div id="root"></div>
+</body>
 ```
 
-The `@ptrn/styles` package is typically not used directly unless you are building with something other than React or need to access raw stylesheets and utilities. It contains the U.S. Web Design System design tokens and themes, exported from its Design Kit in Figma, and the shared reset. You can browse the available stylesheets on the <a data-testid="styles-link" href="/styles">styles page</a>.
+Without React, load `@ptrn/styles/reset.css`, `@ptrn/styles/tokens.css` and one theme from `@ptrn/styles/themes/`, as the <a href="/styles">styles page</a> shows.
 
 ### Versioning
 

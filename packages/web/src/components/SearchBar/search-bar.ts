@@ -19,9 +19,11 @@ const NO_RESULTS_ID = 'no-results';
  * The results are `ptrn-search-bar-item` children. Typing opens the ones whose label contains the query (any case),
  * with the first one active; ArrowDown opens them all from an empty field. The field is a combobox and focus never
  * leaves it: ArrowDown and ArrowUp move the active result, Enter chooses it and Escape closes the list until the next
- * keystroke, while ArrowLeft, ArrowRight and Space edit the text. A query without matches shows "No results found" and
- * announces it. The field needs a name: `aria-label`, or `label` for a visible one. It is a form control: it submits
- * `name` and the text with its form.
+ * keystroke, while ArrowLeft, ArrowRight and Space edit the text. When there are items and none matches the query, the
+ * list shows "No results found" and announces it. With no `ptrn-search-bar-item` children it shows no list at all and
+ * works as a plain search field, for a page that searches on `ptrn-change` and shows the results itself. The field
+ * needs a name: `aria-label`, or `label` for a visible one. It is a form control: it submits `name` and the text with
+ * its form.
  *
  * @fires {CustomEvent<{ value: string; item?: { label: string } }>} ptrn-change - After the user types, clears the
  *   field or chooses a result. `detail.value` is the new text; `detail.item` is the result chosen, if any.
@@ -83,8 +85,9 @@ export class PtrnSearchBar extends InputBase {
         return !!String(this.value ?? '').trim().length;
     }
 
+    /** Only with items to search: without any, the field is a plain search field and has nothing to report. */
     private get _noResults() {
-        return this._hasQuery && this._results.length === 0;
+        return this._hasQuery && this._items.length > 0 && this._results.length === 0;
     }
 
     /** The ids the arrow keys move through: the results, or the "No results found" row standing in for them. */

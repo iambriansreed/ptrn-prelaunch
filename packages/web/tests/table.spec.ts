@@ -136,6 +136,39 @@ test.describe('ptrn-table', () => {
         await expect(page.getByRole('table', { name: 'Capitals' })).toBeVisible();
     });
 
+    // The pager sat inside the area that scrolls sideways and was as wide as the table, so on a phone its buttons were
+    // off screen at the far right.
+    test('on a phone, the table scrolls sideways on its own and the pager stays on screen', async ({ page }) => {
+        await page.setViewportSize({ width: 375, height: 800 });
+        const columns = Array.from({ length: 8 }, (_, i) => ({ key: `c${i}`, label: `Column ${i + 1}` }));
+        const rows = Array.from({ length: 12 }, (_, r) =>
+            Object.fromEntries(columns.map(({ key }, c) => [key, `Cell ${r + 1}-${c + 1}`])),
+        );
+        await mount(page, table({ columns, rows, attributes: 'page-size="5"' }));
+
+        // The table scrolls inside its own container...
+        const scroller = page.locator('ptrn-table [data-scroll-container]');
+        await expect(scroller).toHaveCSS('overflow-x', 'auto');
+        expect(await scroller.evaluate((element) => element.scrollWidth > element.clientWidth)).toBe(true);
+        // ...and nothing around the pager scrolls sideways.
+        const scrollingAncestors = await page.locator('ptrn-table [data-pagination]').evaluate((footer) => {
+            const found: string[] = [];
+            for (let element = footer.parentElement; element; element = element.parentElement) {
+                const { overflowX } = getComputedStyle(element);
+                if (overflowX === 'auto' || overflowX === 'scroll') found.push(element.outerHTML.slice(0, 60));
+            }
+            return found;
+        });
+        expect(scrollingAncestors).toEqual([]);
+
+        const pager = (await page.locator('ptrn-table [data-pagination]').boundingBox())!;
+        const table_ = (await page.locator('ptrn-table').boundingBox())!;
+        expect(pager.width).toBeCloseTo(table_.width, 0);
+        const next = (await page.getByRole('button', { name: 'Next page (2)' }).boundingBox())!;
+        expect(next.x).toBeGreaterThanOrEqual(0);
+        expect(next.x + next.width).toBeLessThanOrEqual(375);
+    });
+
     test('a page number past the last page goes to the last page', async ({ page }) => {
         await mount(page, PRESETS.Usage);
         const field = page.getByRole('spinbutton', { name: 'Page number' });

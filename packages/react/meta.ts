@@ -168,6 +168,21 @@ async function loadSpec(dir: string, name: string): Promise<ComponentSpec | unde
     return module.spec;
 }
 
+/**
+ * The element a component passes the rest of its props on to: the tag in `ElementProps<NameProps, 'tag'>`, or, when
+ * that is the `As` of an `as` prop, the default it gives `as`.
+ */
+function componentElement(content: string, name: string): string | undefined {
+    const match = content.match(new RegExp(`ElementProps<${name}Props(?:<[^>]*>)?,\\s*(?:'(\\w+)'|(\\w+))`));
+    if (!match) return undefined;
+    if (match[1]) return match[1];
+    const generic = match[2];
+    const fallback =
+        content.match(new RegExp(`\\bas(?::\\s*${generic})?\\s*=\\s*'(\\w+)'`)) ??
+        content.match(new RegExp(`\\b${generic}\\s+extends[^=>,]+=\\s*'(\\w+)'`));
+    return fallback?.[1];
+}
+
 function generateComponentMeta({
     filePath: componentFile,
     content,
@@ -219,8 +234,10 @@ function generateComponentMeta({
         slug,
         dependencies,
         usage,
+        hasExample: fs.existsSync(path.join(dir, `${name}Example.tsx`)),
         css,
         hasTouchTarget: css.includes('data-touch-target'),
+        element: componentElement(content, name),
         phase: (COMPONENT_PHASE_ORDER.includes(componentDoc.phase as ComponentPhase)
             ? componentDoc.phase
             : 'Backlog') as ComponentPhase,
@@ -276,8 +293,10 @@ function generateTypes() {
             : [];
     });
 
+    // global.d.ts declares the stylesheet modules. It exports no type, so the filter above leaves it out, and without it
+    // a component that imports a stylesheet dynamically (StylesProvider's themes) fails to type-check here.
     const program = TJS.getProgramFromFiles(
-        files,
+        [...files, path.resolve('src/global.d.ts')],
         {
             module: 'ES2020',
             target: 'ES2020',

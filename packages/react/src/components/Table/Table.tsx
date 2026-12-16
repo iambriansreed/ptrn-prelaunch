@@ -161,11 +161,11 @@ export function Table<R extends TableRow>({
             data-ptrn="table"
             data-size={size || 'medium'}
             id={tableId}
-            style={props.style}
         >
+            {/* Only the table scrolls sideways. The footer sits under it at the width of the box, so the paging
+                controls stay in view on a narrow screen however wide the table is. */}
             <div data-scroll-container>
                 <table
-                    {...props}
                     aria-colcount={totalColumns}
                     aria-rowcount={data.length}
                     style={cssWithVars({
@@ -228,17 +228,17 @@ export function Table<R extends TableRow>({
                         ))}
                     </tbody>
                 </table>
-                {hasPagination && (
-                    <TableFooter
-                        id={tableId}
-                        pageIndex={pageIndex}
-                        pageSize={pageSize}
-                        setPageIndex={setPageIndex}
-                        totalPages={totalPages}
-                        totalRows={data.length}
-                    />
-                )}
             </div>
+            {hasPagination && (
+                <TableFooter
+                    id={tableId}
+                    pageIndex={pageIndex}
+                    pageSize={pageSize}
+                    setPageIndex={setPageIndex}
+                    totalPages={totalPages}
+                    totalRows={data.length}
+                />
+            )}
         </div>
     );
 }

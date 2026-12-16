@@ -32,7 +32,7 @@ export class PtrnCheckboxOption extends PtrnCheckbox {
 
     static styles = styles;
 
-    /** The label of the option, and the accessible name of the checkbox. */
+    /** The label of the option, and the accessible name of the checkbox. A long label wraps onto more lines. */
     declare label: string;
     /** A second line under the label, added to the accessible name. */
     declare description: string;
@@ -57,7 +57,7 @@ export class PtrnCheckboxOption extends PtrnCheckbox {
                 </span>
             </span>
             <span data-item-label>
-                <span data-text data-truncated>${this.label}</span>
+                <span data-text>${this.label}</span>
                 ${this.description ? html`<span data-sub-text>${this.description}</span>` : nothing}
             </span>
         </label>`;

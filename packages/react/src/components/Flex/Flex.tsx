@@ -19,9 +19,11 @@ export type FlexProps<As extends ElementType = ElementType> = {
      */
     as?: As;
     /**
-     * The align-items style to apply to the Flex.
+     * The align-items style to apply to the Flex. Left unset, CSS stretches the children across the cross axis (to the
+     * full width of a column, the full height of a row); pass `flex-start` (or `start`) to keep each child at its own
+     * size.
      *
-     * @default flex-start
+     * @default stretch
      */
     align?: CSSProperties['alignItems'] | 'end' | 'start';
     /**
@@ -67,7 +69,7 @@ export function Flex<As extends ElementType = ElementType>({
     gap,
     style,
     as,
-    align = 'flex-start',
+    align,
     justify = 'flex-start',
     wrap,
     direction = 'row',

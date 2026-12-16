@@ -117,7 +117,7 @@ describeBehaviors(spec, {
     },
     'no-results': async () => {
         const user = userEvent.setup();
-        render(<Stateful noResultsMessage="Try another dessert" />);
+        const { unmount } = render(<Stateful noResultsMessage="Try another dessert" />);
 
         await user.type(field(), 'zzz');
         await waitFor(() => expect(isOpen()).toBe(true));
@@ -128,6 +128,25 @@ describeBehaviors(spec, {
         const live = document.querySelector('[data-ptrn-aria-live]');
         expect(live).toHaveTextContent('No results found');
         expect(live).toHaveAttribute('aria-live', 'assertive');
+        unmount();
+
+        // An empty list of items is still a list with nothing in it.
+        const empty = render(<Stateful items={[]} />);
+        await user.type(field(), 'pie');
+        await waitFor(() => expect(isOpen()).toBe(true));
+        expect(within(screen.getByRole('listbox', { hidden: true })).getByText('No results found')).toBeInTheDocument();
+        empty.unmount();
+
+        // Without items there is nothing to search through, so no list opens, even on ArrowDown, and nothing is
+        // announced. The live region outlives the renders above, so it goes first.
+        document.querySelectorAll('[data-ptrn-aria-live]').forEach((element) => element.remove());
+        render(<Stateful items={undefined} />);
+        await user.type(field(), 'pie');
+        expect(field()).toHaveValue('pie');
+        await user.keyboard('{ArrowDown}');
+        expect(isOpen()).toBe(false);
+        expect(field()).not.toHaveAttribute('aria-activedescendant');
+        expect(screen.queryByText('No results found')).not.toBeInTheDocument();
     },
     'axe-clean': async () => {
         await hasNoBasicA11yIssues(<Stateful />)();

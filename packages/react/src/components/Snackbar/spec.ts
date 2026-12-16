@@ -11,7 +11,7 @@ export const spec: ComponentSpec = {
             description: 'The icon, the text and the dismiss button. Holds focus while open when focusTrap is set.',
         },
         { part: 'icon', description: 'Optional, decorative.' },
-        { part: 'text', description: 'The message, truncated to its line.' },
+        { part: 'text', description: 'The message, wrapping onto more lines when it does not fit.' },
         {
             part: 'dismiss button',
             role: 'button',

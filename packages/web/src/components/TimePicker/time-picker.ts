@@ -11,6 +11,7 @@ import {
     HOUR_OPTIONS,
     MERIDIEM_OPTIONS,
     MINUTE_OPTIONS,
+    PLACEHOLDER,
     bound,
     partsToValue,
     segmentText,
@@ -103,7 +104,10 @@ export class PtrnTimePicker extends LitElement {
         return [...super.observedAttributes, 'aria-errormessage'];
     }
 
-    /** The time as a 24-hour "HH:mm" string. Empty shows 12:00 AM; anything else that is not a time shows "--". */
+    /**
+     * The time as a 24-hour "HH:mm" string. Empty, or anything else that is not a time, shows "--" in each segment
+     * until a time is typed or picked.
+     */
     declare value: string;
     /** The name the value is submitted under in a form. */
     declare name: string;
@@ -240,7 +244,7 @@ export class PtrnTimePicker extends LitElement {
 
     protected updated(changed: PropertyValues<this>) {
         // The segments are contenteditable, so their text is set here rather than rendered, as in React.
-        const parts = valueToParts(this.value || '00:00');
+        const parts = valueToParts(this.value);
         for (const kind of SEGMENTS) {
             const segment = this._segmentElement(kind);
             const text = segmentText(kind, parts[kind]);
@@ -292,11 +296,11 @@ export class PtrnTimePicker extends LitElement {
         const wasOpen = this._open;
         if (open && !wasOpen) {
             // Each listbox starts on the chosen option, or the first.
-            const parts = valueToParts(this.value || '00:00');
+            const parts = valueToParts(this.value);
             this._activeOptions = {
                 hours: parts.hours && HOUR_OPTIONS.includes(parts.hours) ? parts.hours : HOUR_OPTIONS[0],
                 minutes: parts.minutes && MINUTE_OPTIONS.includes(parts.minutes) ? parts.minutes : MINUTE_OPTIONS[0],
-                meridiem: parts.meridiem,
+                meridiem: parts.meridiem ?? MERIDIEM_OPTIONS[0],
             };
         }
         this._open = open;
@@ -311,9 +315,13 @@ export class PtrnTimePicker extends LitElement {
         this._setOpen(!this._open);
     }
 
-    /** Sets one part of the time, from the current value, and reports the new value. */
+    /**
+     * Sets one part of the time, from the current value, and reports the new value. From an empty value (or one that is
+     * not a time) the other parts start at 12:00 AM, so the first digit, arrow or letter typed makes a whole time.
+     */
     private _change(kind: Segment, part: string | null) {
-        const parts = valueToParts(this.value || '00:00');
+        const current = valueToParts(this.value);
+        const parts = current.hours === undefined ? valueToParts('00:00') : current;
         const next = { ...parts, [kind]: part || undefined };
         const value = partsToValue(next.hours, next.minutes, (next.meridiem || 'AM') as Meridiem);
         this.value = value;
@@ -401,11 +409,16 @@ export class PtrnTimePicker extends LitElement {
 
     private _increment(element: HTMLElement, kind: Segment, step: number) {
         const current = element.textContent;
+        // A -- placeholder starts at the segment's first value going up and its last going down.
+        const empty = current === PLACEHOLDER;
         if (kind === 'meridiem') {
-            this._change('meridiem', current === 'AM' ? 'PM' : 'AM');
+            const next = empty ? (step > 0 ? 'AM' : 'PM') : current === 'AM' ? 'PM' : 'AM';
+            this._change('meridiem', next);
             return;
         }
-        const text = String(bound(Number(current) + step, BOUNDS[kind], true)).padStart(2, '0');
+        const { min, max } = BOUNDS[kind];
+        const number = empty ? (step > 0 ? min : max) : bound(Number(current) + step, BOUNDS[kind], true);
+        const text = String(number).padStart(2, '0');
         this._change(kind, text);
         element.textContent = text;
     }
@@ -552,7 +565,7 @@ export class PtrnTimePicker extends LitElement {
     }
 
     render() {
-        const parts = valueToParts(this.value || '00:00');
+        const parts = valueToParts(this.value);
         return html`
             <div
                 ?data-disabled=${this.disabled || this._formDisabled}

@@ -10,7 +10,7 @@ export type ModalCallToAction = Pick<ButtonProps, 'destructive'> & Pick<CallToAc
 
 export type ModalProps = Pick<
     DialogProps,
-    'container' | 'disableFocusTrap' | 'id' | 'innerRef' | 'onClose' | 'open' | 'owner'
+    'container' | 'disableFocusTrap' | 'id' | 'innerRef' | 'onClose' | 'open' | 'owner' | 'returnFocus'
 > & {
     /**
      * Modal header.
@@ -22,16 +22,14 @@ export type ModalProps = Pick<
      */
     header: string;
     /**
-     * Modal description. Used for the
-     * [aria-description](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-description)
-     * attribute.
+     * A description of the modal for assistive technology, set as its
+     * [aria-description](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-description).
+     * It is not shown on screen: put the text people should read in the children.
      *
      * @example
      *     Email change confirmation.
-     *
-     * @required
      */
-    description: string;
+    description?: string;
     /**
      * Whether to show the cancel button in the footer.
      *
@@ -134,7 +132,7 @@ export function Modal({
     return (
         <Dialog
             {...dialogProps}
-            aria-description={description}
+            aria-description={description || undefined}
             aria-label={header}
             disableFocusTrap={disableFocusTrap}
             placement="center"

@@ -16,9 +16,10 @@ const MOBILE = '(width < 640px)';
 /**
  * A Dialog with a standard header, close button and footer, for information the user has to acknowledge.
  *
- * Built on `ptrn-dialog`: in the top layer, the page inert, focus held inside and returned on close. The header names
- * the dialog and the description describes it. The close button, the cancel button, Escape and the scrim fire a
- * cancelable `ptrn-close`, then close the modal unless it is cancelled; the call to action fires `ptrn-action`.
+ * Built on `ptrn-dialog`: in the top layer, the page inert, focus held inside and returned on close (to the opener, or
+ * to `return-focus` when the call to action disabled or removed the opener). The header names the dialog and the
+ * description describes it. The close button, the cancel button, Escape and the scrim fire a cancelable `ptrn-close`,
+ * then close the modal unless it is cancelled; the call to action fires `ptrn-action`.
  *
  * How the React props carry over:
  *
@@ -28,6 +29,7 @@ const MOBILE = '(width < 640px)';
  * - `cancelButton` becomes the `cancel-button` attribute: present for "Cancel", or its value as the label
  * - `buttonFormat` becomes the `button-format` attribute
  * - `disableFocusTrap` becomes the `disable-focus-trap` attribute; `container` becomes the `contained` attribute
+ * - `returnFocus` becomes the `returnFocus` property (an element) or the `return-focus` attribute (a CSS selector)
  * - `children` becomes the default slot
  *
  * @fires {CustomEvent<{ reason: 'escape' | 'scrim' | 'close' | 'cancel' }>} ptrn-close - When the user asks to close.
@@ -46,6 +48,7 @@ export class PtrnModal extends LitElement {
         cancelButton: { type: String, attribute: 'cancel-button' },
         buttonFormat: { type: String, attribute: 'button-format', reflect: true },
         disableFocusTrap: { type: Boolean, attribute: 'disable-focus-trap' },
+        returnFocus: { attribute: 'return-focus' },
         contained: { type: Boolean },
         _mobile: { state: true },
     };
@@ -68,6 +71,13 @@ export class PtrnModal extends LitElement {
     declare buttonFormat: 'horizontal' | 'vertical';
     /** Lets Tab leave the modal. Modals should hold focus, so leave it off. */
     declare disableFocusTrap: boolean;
+    /**
+     * Where focus goes when the modal closes, instead of back to the opener: an element, or a CSS selector, which is
+     * what the `return-focus` attribute holds, looked up in the document as the modal closes. Use it when the call to
+     * action disables or removes the opener. Without it, or when it names nothing that can take focus, focus goes back
+     * to the opener.
+     */
+    declare returnFocus: HTMLElement | string | null;
     /** Fills the nearest positioned ancestor instead of the screen. */
     declare contained: boolean;
     declare _mobile: boolean;
@@ -85,6 +95,7 @@ export class PtrnModal extends LitElement {
         this.cancelButton = null;
         this.buttonFormat = 'horizontal';
         this.disableFocusTrap = false;
+        this.returnFocus = null;
         this.contained = false;
         this._mobile = this._media.matches;
     }
@@ -154,6 +165,7 @@ export class PtrnModal extends LitElement {
             ?contained=${this.contained}
             ?disable-focus-trap=${this.disableFocusTrap}
             .open=${this.open}
+            .returnFocus=${this.returnFocus}
             @ptrn-close=${this._onDialogClose}
         >
             <div data-ptrn="modal">

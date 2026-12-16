@@ -9,6 +9,30 @@ export const UIProviderExample: ComponentExample<UIProviderProps> = {
     presets,
     sections: [
         {
+            title: 'Starting theme',
+            content: ({ Syntax }) => (
+                <div style={{}}>
+                    <Syntax
+                        code={`// Start on the theme the user chose on an earlier visit. setTheme changes it after.
+import { ReactNode } from 'react';
+import { UIProvider } from '@ptrn/react/UIProvider';
+import { COLOR_THEMES, ColorTheme } from '@ptrn/react/utils/uiContext';
+
+const saved = localStorage.getItem('theme') as ColorTheme | null;
+
+export function App({ children }: { children: ReactNode }) {
+    return (
+        <UIProvider defaultTheme={saved && COLOR_THEMES.includes(saved) ? saved : 'default'}>
+            {children}
+        </UIProvider>
+    );
+}`}
+                        language="typescript"
+                    />
+                </div>
+            ),
+        },
+        {
             title: 'Theme switching',
             content: ({ Syntax }) => (
                 <div style={{}}>

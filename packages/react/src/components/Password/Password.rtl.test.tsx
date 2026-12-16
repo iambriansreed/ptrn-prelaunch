@@ -49,11 +49,17 @@ describeBehaviors(spec, {
         rerender(<Subject readOnly />);
         expect(screen.queryByRole('button')).not.toBeInTheDocument();
     },
-    'no-clear-or-autocomplete': () => {
+    'no-clear-button': () => {
         render(<Subject />);
 
         expect(screen.queryByRole('button', { name: 'Clear' })).not.toBeInTheDocument();
-        expect(field()).toHaveAttribute('autocomplete', 'off');
+    },
+    autocomplete: () => {
+        const { rerender } = render(<Subject />);
+        expect(field()).toHaveAttribute('autocomplete', 'current-password');
+
+        rerender(<Subject autoComplete="new-password" />);
+        expect(field()).toHaveAttribute('autocomplete', 'new-password');
     },
     'axe-clean': hasNoBasicA11yIssues(<Subject />),
 });

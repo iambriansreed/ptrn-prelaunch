@@ -1,3 +1,4 @@
+/* eslint-disable react/no-multi-comp */
 import { jest } from '@jest/globals';
 import userEvent from '@testing-library/user-event';
 import { useEffect, useState } from 'react';
@@ -16,6 +17,36 @@ const base: ModalProps = {
     open: true,
     children: 'Example Modal',
 };
+
+/** Opens a modal whose Archive action disables the opener; returnFocus sends focus to Next instead. */
+function DisablingOpener({ withReturnFocus }: { withReturnFocus?: boolean }) {
+    const [open, setOpen] = useState(false);
+    const [archived, setArchived] = useState(false);
+    const [next, setNext] = useState<HTMLButtonElement | null>(null);
+    return (
+        <>
+            <button disabled={archived} onClick={() => setOpen(true)} type="button">
+                Open
+            </button>
+            <button ref={setNext} type="button">
+                Next
+            </button>
+            <Modal
+                callToAction={{
+                    label: 'Archive',
+                    onClick: () => {
+                        setArchived(true);
+                        setOpen(false);
+                    },
+                }}
+                header="Archive the report?"
+                onClose={() => setOpen(false)}
+                open={open}
+                returnFocus={withReturnFocus ? () => next : undefined}
+            />
+        </>
+    );
+}
 
 describe('Modal (RTL)', () => {
     it('renders', () => {
@@ -66,12 +97,19 @@ describeBehaviors(spec, {
         expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     },
     'header-and-description': () => {
-        render(<Modal {...base} disableFocusTrap />);
+        const { rerender } = render(<Modal {...base} description={undefined} disableFocusTrap />);
+        expect(screen.getByRole('dialog', { name: 'Example header' })).not.toHaveAttribute('aria-description');
+        rerender(<Modal {...base} description="" disableFocusTrap />);
+        expect(screen.getByRole('dialog', { name: 'Example header' })).not.toHaveAttribute('aria-description');
+
+        rerender(<Modal {...base} disableFocusTrap />);
 
         const dialog = screen.getByRole('dialog', { name: 'Example header' });
         expect(dialog).toHaveAttribute('aria-description', 'Example description');
         expect(dialog).toHaveAttribute('aria-modal', 'true');
         expect(screen.getByText('Example header')).toBeVisible();
+        // The description is only for assistive technology.
+        expect(screen.queryByText('Example description')).not.toBeInTheDocument();
     },
     'close-button': async () => {
         const user = userEvent.setup();
@@ -146,6 +184,25 @@ describeBehaviors(spec, {
         } finally {
             restore();
         }
+    },
+    'return-focus': async () => {
+        const user = userEvent.setup();
+        const button = (name: string) => screen.getByRole('button', { name });
+        const archive = async () => {
+            await user.click(button('Open'));
+            await user.click(await screen.findByRole('button', { name: 'Archive' }));
+            await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+        };
+
+        // Without returnFocus, focus goes back to the opener, which the action disabled, so it fell to the page.
+        const { unmount } = render(<DisablingOpener />);
+        await archive();
+        await waitFor(() => expect(document.body).toHaveFocus());
+        unmount();
+
+        render(<DisablingOpener withReturnFocus />);
+        await archive();
+        await waitFor(() => expect(button('Next')).toHaveFocus());
     },
     'axe-clean': hasNoBasicA11yIssues(
         <Modal {...base} callToAction={{ label: 'Confirm', onClick: () => {} }} cancelButton disableFocusTrap />,

@@ -12,11 +12,11 @@ type Option = { value: string; label: string; description: string; disabled: boo
  * A group of radios that allows users to choose one or more items from a list or turn a feature on or off.
  *
  * Each option is a `ptrn-radio-group-item` child; the group draws them all as native radios sharing one name in its own
- * shadow root, so Tab enters on the chosen radio and the arrow keys move the choice, skipping disabled options. Name
- * the group with `aria-label`, or with `label`, which renders the RadioGroupField parts: a fieldset named by its
- * legend, with `helper-text` or `error-message` under the options. It is a form control: it submits `name` and the
- * chosen value with its form, `required` blocks submission until an option is chosen, and a form reset goes back to the
- * `value` attribute.
+ * shadow root, so Tab enters on the chosen radio and the arrow keys move the choice, skipping disabled options. A label
+ * too long for one line wraps onto more lines, and its row grows to hold it. Name the group with `aria-label`, or with
+ * `label`, which renders the RadioGroupField parts: a fieldset named by its legend, with `helper-text` or
+ * `error-message` under the options. It is a form control: it submits `name` and the chosen value with its form,
+ * `required` blocks submission until an option is chosen, and a form reset goes back to the `value` attribute.
  *
  * @fires {CustomEvent<{ value: string }>} ptrn-change - After the user chooses an option. `detail.value` is its value.
  * @fires {Event} change - With `ptrn-change`, so code that listens for the native event works too.
@@ -103,7 +103,7 @@ export class PtrnRadioGroup extends FieldControl {
                 </span>
             </span>
             <span data-item-label>
-                <span data-text data-truncated>${option.label}</span>
+                <span data-text>${option.label}</span>
                 ${option.description ? html`<span data-sub-text>${option.description}</span>` : nothing}
             </span>
         </label>`;

@@ -8,7 +8,8 @@ export const MINUTE_OPTIONS = ['00', '05', '10', '15', '20', '25', '30', '35', '
 export const MERIDIEM_OPTIONS: Meridiem[] = ['AM', 'PM'];
 
 export const BOUNDS = { hours: { min: 1, max: 12 }, minutes: { min: 0, max: 59 } } as const;
-export const NUMBER_PLACEHOLDER = '--';
+/** What a segment shows while its part is missing: every segment of an empty value. */
+export const PLACEHOLDER = '--';
 
 /** A number kept within `min` and `max`; past an end it wraps to the other end with `rollover`, or stops there. */
 export function bound(
@@ -25,13 +26,17 @@ export function bound(
 
 const pad = (value: number) => String(value).padStart(2, '0');
 
-/** A 24-hour "HH:mm" value as the 12-hour parts the segments show; not a time, the numbers are undefined. */
-export function valueToParts(value: string) {
+/** A 24-hour "HH:mm" value as the 12-hour parts the segments show; empty or not a time, every part is undefined. */
+export function valueToParts(value: string): {
+    hours: string | undefined;
+    minutes: string | undefined;
+    meridiem: Meridiem | undefined;
+} {
     const match = /^(\d{1,2}):(\d{1,2})$/.exec(value);
     const hours24 = match ? Number(match[1]) : NaN;
     const minutes = match ? Number(match[2]) : NaN;
     if (!match || hours24 > 23 || minutes > 59) {
-        return { hours: undefined, minutes: undefined, meridiem: 'AM' as Meridiem };
+        return { hours: undefined, minutes: undefined, meridiem: undefined };
     }
     return {
         hours: pad(hours24 % 12 || 12),
@@ -49,9 +54,9 @@ export function partsToValue(hours: string | undefined, minutes: string | undefi
     return `${pad(hours24)}:${pad(Number(minutes))}`;
 }
 
-/** What a segment shows for its part. */
+/** What a segment shows for its part: `--` while it is missing. */
 export function segmentText(kind: Segment, part: string | undefined) {
-    if (kind === 'meridiem') return part || 'AM';
-    if (part === undefined) return NUMBER_PLACEHOLDER;
+    if (!part) return PLACEHOLDER;
+    if (kind === 'meridiem') return part;
     return pad(bound(part, BOUNDS[kind], true));
 }

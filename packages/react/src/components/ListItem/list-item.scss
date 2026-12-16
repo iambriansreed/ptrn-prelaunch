@@ -80,10 +80,13 @@
     [data-item-label] {
         text-align: left;
 
+        // A label that is not truncated wraps (white-space stays normal) and the row grows to hold it: the row's
+        // height is a min-height. A word longer than the row breaks rather than being cut off.
         [data-text] {
             width: 100%;
             font: 500 var(--usa-font-size-sans-3) / 20px var(--usa-font-family-ui);
             color: var(--theme-body-text-color);
+            overflow-wrap: break-word;
         }
 
         [data-sub-text] {

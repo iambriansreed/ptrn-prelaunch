@@ -32,6 +32,45 @@ function Opener(props: Partial<DialogProps>) {
     );
 }
 
+/**
+ * An opener whose action, Archive in the dialog, disables it, as deleting or archiving the row a button belongs to
+ * does. The Next button is where focus should go instead. `target` picks how returnFocus names it.
+ */
+function DisablingOpener({ target, ...props }: Partial<DialogProps> & { target?: 'element' | 'function' | 'nothing' }) {
+    const [open, setOpen] = useState(false);
+    const [archived, setArchived] = useState(false);
+    const [next, setNext] = useState<HTMLButtonElement | null>(null);
+    const returnFocus = { element: next, function: () => next, nothing: () => null }[target ?? 'nothing'];
+    return (
+        <>
+            <button disabled={archived} onClick={() => setOpen(true)} type="button">
+                Open
+            </button>
+            <button ref={setNext} type="button">
+                Next
+            </button>
+            <Dialog
+                aria-labelledby="title"
+                onClose={() => setOpen(false)}
+                open={open}
+                returnFocus={target ? returnFocus : undefined}
+                {...props}
+            >
+                <h1 id="title">Archive the report?</h1>
+                <button
+                    onClick={() => {
+                        setArchived(true);
+                        setOpen(false);
+                    }}
+                    type="button"
+                >
+                    Archive
+                </button>
+            </Dialog>
+        </>
+    );
+}
+
 const scrim = () => document.querySelector('[data-ptrn="scrim"]') as HTMLElement;
 
 describe('Dialog (RTL)', () => {
@@ -149,6 +188,44 @@ describeBehaviors(spec, {
         await user.keyboard('{Escape}');
         await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
         expect(opener).toHaveFocus();
+    },
+    'return-focus': async () => {
+        const user = userEvent.setup();
+        const button = (name: string) => screen.getByRole('button', { name });
+        const archive = async () => {
+            await user.click(button('Open'));
+            await user.click(await screen.findByRole('button', { name: 'Archive' }));
+            await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+        };
+
+        // Without returnFocus, focus returns to the opener.
+        let view = render(<Opener />);
+        await user.click(button('Open'));
+        await user.keyboard('{Escape}');
+        await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+        await waitFor(() => expect(button('Open')).toHaveFocus());
+        view.unmount();
+
+        // The opener the action disabled cannot take focus back, so it fell to the page.
+        for (const target of ['element', 'function'] as const) {
+            view = render(<DisablingOpener target={target} />);
+            await archive();
+            await waitFor(() => expect(button('Next')).toHaveFocus());
+            view.unmount();
+        }
+
+        // Without a trap the dialog returns focus itself.
+        view = render(<DisablingOpener disableFocusTrap target="element" />);
+        await archive();
+        await waitFor(() => expect(button('Next')).toHaveFocus());
+        view.unmount();
+
+        // A returnFocus that gives nothing falls back to the opener.
+        render(<Opener returnFocus={() => null} />);
+        await user.click(button('Open'));
+        await user.keyboard('{Escape}');
+        await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+        await waitFor(() => expect(button('Open')).toHaveFocus());
     },
     'skips-close-button': async () => {
         const restore = withLayout();

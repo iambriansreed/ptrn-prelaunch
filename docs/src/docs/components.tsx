@@ -53,7 +53,7 @@ export function Components() {
                 Utility components are used to build complex components by composing simpler ones. These are not meant
                 to be used directly in applications but can be useful in prototyping and building new components.
             </p>
-            <Grid columns={[1, 1, 1]} gap="32" style={{ maxWidth: '900px' }}>
+            <Grid columns={3} gap="32" minColumnWidth="200px" style={{ maxWidth: '900px' }}>
                 {componentsMeta
                     .filter((component) => component.phase === 'Utility' && showUtilityComponent(component))
                     .map((component) => (

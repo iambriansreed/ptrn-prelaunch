@@ -15,9 +15,10 @@ export type DialogCloseDetail = { reason: 'escape' | 'scrim' };
  * With `open` the element shows its content in a native `<dialog>` opened with `showModal()`: in the top layer, with
  * the rest of the page inert and its scrolling locked. Focus moves to the first control inside, passing over a close
  * button marked `data-dialog-close` (or to the dialog itself when there is no other control), Tab and Shift+Tab stay
- * inside, and closing returns focus to where it was. Escape and a click on the scrim fire `ptrn-close`, then close the
- * dialog unless the event is cancelled (`preventDefault()`), so the page can keep it open or close it itself. Mark your
- * close button so it is not the first thing read out.
+ * inside, and closing returns focus to where it was, or to `return-focus` when the action taken in the dialog disabled
+ * or removed the opener. Escape and a click on the scrim fire `ptrn-close`, then close the dialog unless the event is
+ * cancelled (`preventDefault()`), so the page can keep it open or close it itself. Mark your close button so it is not
+ * the first thing read out.
  *
  * The dialog needs a name. `aria-labelledby` cannot reach from the `<dialog>` in the shadow root to a heading in your
  * content, so give the element `labelledby` with the heading's id (the element copies its text), or `label`.
@@ -29,6 +30,7 @@ export type DialogCloseDetail = { reason: 'escape' | 'scrim' };
  * - `showScrim` (default true) becomes the `hide-scrim` attribute (inverted)
  * - `widthFull` becomes the `width-full` attribute
  * - `disableFocusTrap` becomes the `disable-focus-trap` attribute
+ * - `returnFocus` becomes the `returnFocus` property (an element) or the `return-focus` attribute (a CSS selector)
  * - `container` becomes the `contained` attribute: the dialog fills the nearest positioned ancestor instead of the
  *   screen, without the top layer, and the rest of the page stays usable, as in React
  * - `aria-label`, `aria-labelledby`, `aria-describedby` and `aria-description` become the `label`, `labelledby`,
@@ -48,6 +50,7 @@ export class PtrnDialog extends LitElement {
         hideScrim: { type: Boolean, attribute: 'hide-scrim' },
         widthFull: { type: Boolean, attribute: 'width-full' },
         disableFocusTrap: { type: Boolean, attribute: 'disable-focus-trap' },
+        returnFocus: { attribute: 'return-focus' },
         contained: { type: Boolean, reflect: true },
         label: { type: String },
         labelledby: { type: String },
@@ -69,6 +72,14 @@ export class PtrnDialog extends LitElement {
     declare widthFull: boolean;
     /** Lets Tab leave the dialog. Dialogs should hold focus, so leave it off. */
     declare disableFocusTrap: boolean;
+    /**
+     * Where focus goes when the dialog closes, instead of back to the opener (the element that had focus when it
+     * opened): an element, or a CSS selector, which is what the `return-focus` attribute holds. A selector is looked up
+     * in the document as the dialog closes; for an element inside a shadow root, set the property to the element. Use
+     * it when the action taken in the dialog disables or removes the opener, such as deleting the row whose button
+     * opened it. Without it, or when it names nothing that can take focus, focus goes back to the opener.
+     */
+    declare returnFocus: HTMLElement | string | null;
     /** Fills the nearest positioned ancestor instead of the screen, without blocking the rest of the page. */
     declare contained: boolean;
     /** The dialog's name, when it has no visible heading to point at. */
@@ -93,6 +104,7 @@ export class PtrnDialog extends LitElement {
         this.hideScrim = false;
         this.widthFull = false;
         this.disableFocusTrap = false;
+        this.returnFocus = null;
         this.contained = false;
         this.label = '';
         this.labelledby = '';
@@ -172,8 +184,23 @@ export class PtrnDialog extends LitElement {
         dialog.close();
         this._observer.disconnect();
         this._unlockScroll();
-        this._opener?.focus();
+        const target = this._returnTarget();
+        target?.focus();
+        if (!target?.matches(':focus, :focus-within')) this._opener?.focus();
         this._opener = null;
+    }
+
+    /** The `returnFocus` element, or the first element in the document its selector matches. */
+    private _returnTarget(): HTMLElement | null {
+        const target = this.returnFocus;
+        if (target instanceof HTMLElement) return target.isConnected ? target : null;
+        if (!target) return null;
+        try {
+            return document.querySelector<HTMLElement>(target);
+        } catch {
+            // Not a valid selector: focus goes back to the opener.
+            return null;
+        }
     }
 
     private _unlockScroll() {

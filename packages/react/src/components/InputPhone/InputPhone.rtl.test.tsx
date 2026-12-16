@@ -114,8 +114,15 @@ describeBehaviors(spec, {
         expect(input()).toHaveValue('(202) 555-0142');
         expect(input()).toHaveAttribute('name', 'phone');
         expect(input()).toBeRequired();
-        expect(input()).toHaveAttribute('autocomplete', 'off');
         expect(document.querySelector('[data-ptrn="input-phone"]')).toContainElement(input());
+    },
+    autocomplete: () => {
+        // The country code is its own control, so the field holds the national number.
+        const { rerender } = render(<Subject />);
+        expect(input()).toHaveAttribute('autocomplete', 'tel-national');
+
+        rerender(<Subject autoComplete="off" />);
+        expect(input()).toHaveAttribute('autocomplete', 'off');
     },
     'country-button': () => {
         const { unmount } = render(<Subject />);

@@ -3,7 +3,6 @@ import { FocusTrap } from 'focus-trap-react';
 import { ReactNode, isValidElement, useEffect, useRef } from 'react';
 import { Button } from '-/components/Button';
 import { Portal } from '-/components/Portal';
-import { Truncated } from '-/components/Truncated';
 import { useId } from '-/hooks/useId';
 import { CommonProps, SetRef } from '-/types/common';
 
@@ -159,7 +158,9 @@ export function Snackbar({
                                     {icon}
                                 </span>
                             )}
-                            <Truncated data-label>{text}</Truncated>
+                            {/* Wraps rather than truncating: a tooltip with the rest of the text is out of reach
+                                on a phone, and a snackbar is gone before anyone could hover it anyway. */}
+                            <span data-label>{text}</span>
                         </div>
                         {closeButton && <Button label={closeButtonLabel} onClick={onClose} variant="tertiary" />}
                     </div>

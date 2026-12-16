@@ -77,10 +77,17 @@ export type ComponentMeta = BaseMeta & {
     dependencies: string[];
     css: string;
     hasTouchTarget: boolean;
+    /**
+     * The HTML element the component passes the rest of its props on to, from `ElementProps<Props, 'tag'>` in its
+     * signature, or the default of its `as` prop. Absent when it passes nothing on.
+     */
+    element?: string;
     usage?: {
         code: string;
         description?: string;
     };
+    /** Whether the component has an example file (`<Name>Example.tsx`), the only source of a Utility's demo. */
+    hasExample?: boolean;
     phase: ComponentPhase;
     generated?: boolean;
     /** The component's behavior specification, from `spec.ts` next to its source. */

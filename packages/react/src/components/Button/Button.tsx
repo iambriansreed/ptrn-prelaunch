@@ -74,6 +74,13 @@ export type ButtonProps<As extends ElementType = ElementType> = CommonProps<'ari
     onClick?: (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void;
     /** A ref to the Button element. */
     innerRef?: SetRef<HTMLButtonElement>;
+    /**
+     * The type of the button. `submit` submits the form the button is in and `reset` resets it; the default, `button`,
+     * does neither. Applies only when the Button renders a native button.
+     *
+     * @default button
+     */
+    type?: 'button' | 'reset' | 'submit';
 };
 
 /**
@@ -131,6 +138,7 @@ export function Button<As extends ElementType = ElementType>(
         innerRef,
         owner,
         role,
+        type,
         'aria-label': ariaLabel,
         ...containerProps
     } = props;
@@ -144,7 +152,6 @@ export function Button<As extends ElementType = ElementType>(
 
     const button = ({ 'aria-labelledby': tooltipId, ...triggerProps }: TooltipTriggerProps) => (
         <As
-            type={As === 'button' ? 'button' : undefined}
             {...containerProps}
             {...triggerProps}
             // The tooltip names an icon-only button (its text is the label) unless the consumer gave an aria-label, and
@@ -178,6 +185,7 @@ export function Button<As extends ElementType = ElementType>(
             }}
             ref={innerRef}
             role={role || (As !== 'button' ? 'button' : undefined)}
+            type={As === 'button' ? (type ?? 'button') : undefined}
         >
             {children && typeof children !== 'string' ? (
                 children
