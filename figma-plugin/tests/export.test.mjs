@@ -295,6 +295,59 @@ describe('choosing the theme collection', () => {
     });
 });
 
+describe('recording which Figma file the tokens came from', () => {
+    const KEY = 'AbCdEf0123456789xyzQrs';
+    const manifestOf = (result) => JSON.parse(result.tokenFiles.find((f) => f.name === 'tokens/manifest.json').text);
+
+    it('records no key until the file link is known', async () => {
+        const result = await loadPlugin().exportTokens();
+        assert.equal(manifestOf(result).source.figmaFileKey, undefined);
+        assert.equal(result.figmaFileKey, null);
+        assert.equal(result.fileKeyFromApi, false);
+        assert.doesNotMatch(result.files[0].css, /Figma file key/);
+    });
+
+    it('records the key from a pasted link, remembers the link in the file, and clears it', async () => {
+        const plugin = loadPlugin();
+        const link = `https://www.figma.com/design/${KEY}/USWDS-Design-Kit?node-id=0-1&t=abc`;
+
+        const linked = await plugin.exportTokens({ fileLink: `  ${link} ` });
+        const { source } = manifestOf(linked);
+        assert.equal(source.figmaFileKey, KEY);
+        assert.equal(source.figmaFileUrl, `https://www.figma.com/design/${KEY}`);
+        assert.equal(source.figmaFile, fixture.name);
+        assert.match(linked.files[0].css, new RegExp(`Figma file key: ${KEY}`));
+        assert.equal(linked.fileLink, link);
+        assert.equal(plugin.pluginData.fileLink, link);
+
+        const remembered = await plugin.exportTokens();
+        assert.equal(manifestOf(remembered).source.figmaFileKey, KEY, 'an export without a link uses the saved one');
+
+        const cleared = await plugin.exportTokens({ fileLink: '' });
+        assert.equal(manifestOf(cleared).source.figmaFileKey, undefined);
+        assert.equal(plugin.pluginData.fileLink, '');
+    });
+
+    it('accepts the older /file/ links and a bare key, and ignores anything else', async () => {
+        const plugin = loadPlugin();
+        const old = await plugin.exportTokens({ fileLink: `https://www.figma.com/file/${KEY}/Kit` });
+        assert.equal(manifestOf(old).source.figmaFileKey, KEY);
+        const bare = await plugin.exportTokens({ fileLink: KEY });
+        assert.equal(manifestOf(bare).source.figmaFileKey, KEY);
+        const other = await plugin.exportTokens({ fileLink: 'https://example.com/design/not-figma' });
+        assert.equal(manifestOf(other).source.figmaFileKey, undefined);
+        assert.equal(other.figmaFileKey, null);
+    });
+
+    it('prefers the key the plugin API gives a private plugin', async () => {
+        const plugin = loadPlugin();
+        plugin.figma.fileKey = KEY;
+        const result = await plugin.exportTokens({ fileLink: 'https://www.figma.com/design/SomeOtherKey123/x' });
+        assert.equal(manifestOf(result).source.figmaFileKey, KEY);
+        assert.equal(result.fileKeyFromApi, true);
+    });
+});
+
 describe('a file without variables or styles', () => {
     it('reports an error instead of an empty export', async () => {
         const plugin = loadPlugin({ name: 'Empty', collections: [] });

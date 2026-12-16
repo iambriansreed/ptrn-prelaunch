@@ -20,6 +20,10 @@ interface ExportResult {
     fileName: string;
     imageDir: string;
     figmaFile: string;
+    /** The link saved for this file, the key the export recorded (null when unknown), and whether the API gave it. */
+    fileLink: string;
+    figmaFileKey: string | null;
+    fileKeyFromApi: boolean;
     properties: number;
     modeAttributes: number;
 }
@@ -114,6 +118,9 @@ function createZip(files: ZipFile[]) {
         imagesLabel: '[data-images-label]',
         themeSetting: '[data-theme-setting]',
         themeSelect: '[data-theme-select]',
+        linkSetting: '[data-link-setting]',
+        linkInput: '[data-link-input]',
+        linkHint: '[data-link-hint]',
         download: '[data-download]',
         copy: '[data-copy]',
         feedback: '[data-feedback]',
@@ -180,15 +187,27 @@ function createZip(files: ZipFile[]) {
         fit();
     }
 
-    // Without a theme collection the plugin uses the one saved in the file, or detects it.
-    function start(themeCollection?: string | null) {
+    // Without a theme collection the plugin uses the one saved in the file, or detects it; the file link likewise.
+    function start(themeCollection?: string | null, fileLink?: string) {
         result = null;
         setProgress('Starting export', 0);
         feedback('');
         show('working');
-        const message: { type: string; themeCollection?: string | null } = { type: 'EXPORT' };
+        const message: { type: string; themeCollection?: string | null; fileLink?: string } = { type: 'EXPORT' };
         if (themeCollection !== undefined) message.themeCollection = themeCollection;
+        if (fileLink !== undefined) message.fileLink = fileLink;
         parent.postMessage({ pluginMessage: message }, '*');
+    }
+
+    // The manifest records the file's key when the link is known. Private plugins get the key from the API instead.
+    function showFileLink({ fileLink, figmaFileKey, fileKeyFromApi }: ExportResult) {
+        ui!.linkSetting.hidden = fileKeyFromApi;
+        (ui!.linkInput as HTMLInputElement).value = fileLink;
+        ui!.linkHint.textContent = figmaFileKey
+            ? `Recorded in the manifest as key ${figmaFileKey}.`
+            : fileLink
+              ? 'Not a Figma file link. Use Share, then Copy link.'
+              : 'Optional. Use Share, then Copy link, so the manifest records which file this came from.';
     }
 
     function showThemeOptions({ themeOptions, themeCollection }: ExportResult) {
@@ -249,6 +268,7 @@ function createZip(files: ZipFile[]) {
 
         ui!.file.textContent = next.figmaFile;
         ui!.file.title = next.figmaFile;
+        showFileLink(next);
 
         ui!.properties.textContent = next.properties.toLocaleString();
         ui!.propertiesLabel.textContent = plural(next.properties, 'property', 'properties');
@@ -325,6 +345,9 @@ function createZip(files: ZipFile[]) {
     ui.retry.onclick = () => start();
     ui.again.onclick = () => start();
     ui.themeSelect.onchange = () => start((ui!.themeSelect as HTMLSelectElement).value || null);
+    // Re-export with the new link, keeping the theme collection the panel shows.
+    ui.linkInput.onchange = () =>
+        start(result ? result.themeCollection : undefined, (ui!.linkInput as HTMLInputElement).value);
 
     window.onmessage = ({ data }) => {
         const message = data?.pluginMessage;

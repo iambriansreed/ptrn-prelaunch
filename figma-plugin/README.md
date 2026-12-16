@@ -28,7 +28,7 @@ The ZIP always holds a `tokens/` folder: `manifest.json` and one file in the [st
 
 Each file's top-level group is the collection slug, so a reference is unambiguous across collections (`{color.usa.color.red.50}`). Every token carries `$extensions.ptrn.css` (its custom property name, exactly as the stylesheet declares it) and `$extensions.ptrn.figma` (its name in Figma). Colors are `srgb` objects with a hex fallback, sizes are `dimension` objects, font names are `fontFamily`, and a Figma string that no standard type fits uses `string`, ptrn's extension of the type list. A value the standard format cannot express (a gradient, an image fill, a `font` shorthand) stays in the stylesheet only; the header lists them.
 
-To refresh `@ptrn/styles`, replace its `tokens/` folder with the one from the ZIP and run `npm run build --workspace @ptrn/styles`.
+To refresh `@ptrn/styles`, paste the file's link (**Share > Copy link**) into **Link to this Figma file** before you download, then run `npm run tokens:import --workspace @ptrn/styles -- <the ZIP>` and `npm run build --workspace @ptrn/styles`. The link puts the file's key in the manifest; the import adds its version from Figma's REST API when `FIGMA_TOKEN` holds a personal access token. Figma gives plugins the file key only when they are private to an organization, which is why the panel asks for the link.
 
 ## What the stylesheet looks like
 

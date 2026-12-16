@@ -72,11 +72,18 @@ focus style) use `string`, which is ptrn's extension of the type list.
 ## Update the tokens
 
 1. Build the Figma plugin: `npm run build --workspace ptrn-figma-plugin`.
-2. In the U.S. Web Design System Design Kit file in Figma, run **Plugins > Development > ptrn Export Tokens** and
-   click **Download ZIP**.
-3. Replace this package's `tokens/` folder with the `tokens/` folder from the ZIP.
+2. In the U.S. Web Design System Design Kit file in the Figma desktop app, run **Plugins > Development > ptrn Export
+   Tokens**. Paste the file's link (**Share > Copy link**) into **Link to this Figma file**, so the manifest records the
+   file's key, then click **Download ZIP**.
+3. Import it: `npm run tokens:import --workspace @ptrn/styles -- ~/Downloads/<file>.zip`. It replaces the token files
+   in `tokens/` (keeping `uswds.json`), and removes any the export no longer has; the build in step 4 derives ptrn's
+   own themes again. With a Figma personal access token in `FIGMA_TOKEN` (Figma: **Settings > Security > Personal
+   access tokens**, with read access to file content), it also records the file's version and last-modified time from
+   Figma's REST API, so the build can be traced to one version of the file. `--figma-file <link>` supplies the key when
+   the export did not record it.
 4. Run `npm run build --workspace @ptrn/styles`. It rebuilds `tokens.css`, `themes/` and `tokens.js` from the token
-   files; the automated checks fail if the built files and the token files disagree.
+   files, with the file, key and version in their headers; the automated checks fail if the built files and the token
+   files disagree.
 
 ### The color themes are derived
 
@@ -103,7 +110,7 @@ records both rules under `source.derived`. Edit the rules, not the files: the ne
 
 The ZIP also holds the stylesheets the plugin builds itself, so a consumer without this pipeline can still use the
 export directly. An export from an older plugin version that only produced stylesheets can be imported with
-`npm run tokens:import -- --from <folder with tokens.css and themes/>`.
+`npm run tokens:import-css -- --from <folder with tokens.css and themes/>`.
 
 ## Cross-check with U.S. Web Design System Core
 
