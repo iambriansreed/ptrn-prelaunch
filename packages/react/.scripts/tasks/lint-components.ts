@@ -66,12 +66,22 @@ async function main() {
             return;
         }
 
+        // A component can render its markup from a hook or helper beside it (Tooltip renders through useTooltip.tsx),
+        // so the data attribute is looked for in every source file in its folder. Tests, examples and the spec are
+        // left out: they name the attribute in selectors, which would hide a component that lost it.
+        const componentDir = path.resolve(`./src/components/${name}`);
+        const sourceContent = fs
+            .readdirSync(componentDir)
+            .filter((file) => /\.tsx?$/.test(file) && !/\.test\.tsx?$|Example\.tsx$|^spec\.ts$/.test(file))
+            .map((file) => fs.readFileSync(path.join(componentDir, file), 'utf-8'))
+            .join('\n');
+
         const hasDefaultDescription = content.includes(`Component description.`);
         const hasFunctionName = content.includes(`.ptrnName = '${name}'`);
-        const hasDataName = content.includes(`data-ptrn="${slug}"`);
-        const hasOwnerName = content.includes(`owner="${slug}"`);
-        const hasDataUtilityName = content.includes(`data-ptrn-utility="${slug}"`);
-        const hasDataOwnerName = content.includes(`data-ptrn-owner="${slug}"`);
+        const hasDataName = sourceContent.includes(`data-ptrn="${slug}"`);
+        const hasOwnerName = sourceContent.includes(`owner="${slug}"`);
+        const hasDataUtilityName = sourceContent.includes(`data-ptrn-utility="${slug}"`);
+        const hasDataOwnerName = sourceContent.includes(`data-ptrn-owner="${slug}"`);
         const isGenerated = content.includes(`@generated`);
 
         const sassNameMatch = content.match(/import '\.\/(.*)\.scss'/);
