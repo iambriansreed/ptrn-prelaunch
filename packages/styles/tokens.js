@@ -1,58 +1,18 @@
 /** Generated from tokens/ by `npm run build` in @ptrn/styles. Do not edit. */
 export const source = {
     "figmaFile": "USWDS Design Kit Beta (Community)",
-    "exportedAt": "October 4, 2026 at 11:17 PM (UTC-04:00)",
+    "figmaFileKey": "muTYpHpVZzjAA3wuqomblA",
+    "figmaFileUrl": "https://www.figma.com/design/muTYpHpVZzjAA3wuqomblA",
+    "exportedAt": "December 17, 2026 at 1:28 PM (UTC-05:00)",
     "exporter": "ptrn Export Tokens",
-    "importedBy": "scripts/css-to-dtcg.ts from tokens.css and themes/*.css",
+    "pluginVersion": "0.0.1",
+    "figmaVersion": "2434039416971904455",
+    "figmaLastModified": "2026-12-17T18:34:31Z",
+    "corrected": "--theme-color-disabled-dark in uswds-theme/project-theme.tokens.json by scripts/correct-tokens.ts; --theme-color-disabled-darker in uswds-theme/project-theme.tokens.json by scripts/correct-tokens.ts; --theme-color-disabled-darkest in uswds-theme/project-theme.tokens.json by scripts/correct-tokens.ts",
     "derived": "uswds-theme/forest.tokens.json by scripts/derive-color-themes.ts from uswds-theme/default.tokens.json; uswds-theme/lagoon.tokens.json by scripts/derive-color-themes.ts from uswds-theme/default.tokens.json; uswds-theme/plum.tokens.json by scripts/derive-color-themes.ts from uswds-theme/default.tokens.json; uswds-theme/berry.tokens.json by scripts/derive-color-themes.ts from uswds-theme/default.tokens.json; uswds-theme/clay.tokens.json by scripts/derive-color-themes.ts from uswds-theme/default.tokens.json; uswds-theme/default-dark.tokens.json by scripts/derive-dark-theme.ts from uswds-theme/default.tokens.json; uswds-theme/project-theme-dark.tokens.json by scripts/derive-dark-theme.ts from uswds-theme/project-theme.tokens.json; uswds-theme/forest-dark.tokens.json by scripts/derive-dark-theme.ts from uswds-theme/forest.tokens.json; uswds-theme/lagoon-dark.tokens.json by scripts/derive-dark-theme.ts from uswds-theme/lagoon.tokens.json; uswds-theme/plum-dark.tokens.json by scripts/derive-dark-theme.ts from uswds-theme/plum.tokens.json; uswds-theme/berry-dark.tokens.json by scripts/derive-dark-theme.ts from uswds-theme/berry.tokens.json; uswds-theme/clay-dark.tokens.json by scripts/derive-dark-theme.ts from uswds-theme/clay.tokens.json"
 };
 
 export const collections = [
-    {
-        "name": "Color",
-        "slug": "color",
-        "kind": "variables"
-    },
-    {
-        "name": "Spacing",
-        "slug": "spacing",
-        "kind": "variables"
-    },
-    {
-        "name": "Font",
-        "slug": "font",
-        "kind": "variables"
-    },
-    {
-        "name": "Radius",
-        "slug": "radius",
-        "kind": "variables"
-    },
-    {
-        "name": "Font type / Proto",
-        "slug": "font-type-proto",
-        "kind": "variables"
-    },
-    {
-        "name": "Spacing",
-        "slug": "spacing-2",
-        "kind": "variables"
-    },
-    {
-        "name": "XX _System",
-        "slug": "xx-system",
-        "kind": "variables"
-    },
-    {
-        "name": "General",
-        "slug": "general",
-        "kind": "variables"
-    },
-    {
-        "name": "Effect styles",
-        "slug": "effect-styles",
-        "kind": "styles"
-    },
     {
         "name": "USWDS Theme",
         "slug": "uswds-theme",
@@ -76,6 +36,21 @@ export const collections = [
         ],
         "defaultMode": "default",
         "theme": true
+    },
+    {
+        "name": "Color",
+        "slug": "color",
+        "kind": "variables"
+    },
+    {
+        "name": "Spacing",
+        "slug": "spacing",
+        "kind": "variables"
+    },
+    {
+        "name": "Font",
+        "slug": "font",
+        "kind": "variables"
     },
     {
         "name": "Font type / Serif",
@@ -163,6 +138,11 @@ export const collections = [
         "defaultMode": "sans"
     },
     {
+        "name": "Radius",
+        "slug": "radius",
+        "kind": "variables"
+    },
+    {
         "name": "Font role / Alt",
         "slug": "font-role-alt",
         "kind": "variables",
@@ -174,5034 +154,35 @@ export const collections = [
             "proto"
         ],
         "defaultMode": "sans"
+    },
+    {
+        "name": "Font type / Proto",
+        "slug": "font-type-proto",
+        "kind": "variables"
+    },
+    {
+        "name": "Spacing",
+        "slug": "spacing-2",
+        "kind": "variables"
+    },
+    {
+        "name": "XX _System",
+        "slug": "xx-system",
+        "kind": "variables"
+    },
+    {
+        "name": "General",
+        "slug": "general",
+        "kind": "variables"
+    },
+    {
+        "name": "Effect styles",
+        "slug": "effect-styles",
+        "kind": "styles"
     }
 ];
 
 export const tokens = {
-    "--usa-color-red-5": {
-        "css": "--usa-color-red-5",
-        "path": "color.usa.color.red.5",
-        "figma": "!-usa/color/red/5",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(249 238 238)"
-    },
-    "--usa-color-red-10": {
-        "css": "--usa-color-red-10",
-        "path": "color.usa.color.red.10",
-        "figma": "!-usa/color/red/10",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(248 225 222)"
-    },
-    "--usa-color-red-20": {
-        "css": "--usa-color-red-20",
-        "path": "color.usa.color.red.20",
-        "figma": "!-usa/color/red/20",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(247 187 177)"
-    },
-    "--usa-color-red-30": {
-        "css": "--usa-color-red-30",
-        "path": "color.usa.color.red.30",
-        "figma": "!-usa/color/red/30",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(242 147 140)"
-    },
-    "--usa-color-red-40": {
-        "css": "--usa-color-red-40",
-        "path": "color.usa.color.red.40",
-        "figma": "!-usa/color/red/40",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(233 105 95)"
-    },
-    "--usa-color-red-50": {
-        "css": "--usa-color-red-50",
-        "path": "color.usa.color.red.50",
-        "figma": "!-usa/color/red/50",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(216 57 51)"
-    },
-    "--usa-color-red-60": {
-        "css": "--usa-color-red-60",
-        "path": "color.usa.color.red.60",
-        "figma": "!-usa/color/red/60",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(162 55 55)"
-    },
-    "--usa-color-red-70": {
-        "css": "--usa-color-red-70",
-        "path": "color.usa.color.red.70",
-        "figma": "!-usa/color/red/70",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(111 51 49)"
-    },
-    "--usa-color-red-80": {
-        "css": "--usa-color-red-80",
-        "path": "color.usa.color.red.80",
-        "figma": "!-usa/color/red/80",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(62 41 39)"
-    },
-    "--usa-color-red-90": {
-        "css": "--usa-color-red-90",
-        "path": "color.usa.color.red.90",
-        "figma": "!-usa/color/red/90",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(27 22 22)"
-    },
-    "--usa-color-red-5v": {
-        "css": "--usa-color-red-5v",
-        "path": "color.usa.color.red.5v",
-        "figma": "!-usa/color/red/5v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(255 243 242)"
-    },
-    "--usa-color-red-10v": {
-        "css": "--usa-color-red-10v",
-        "path": "color.usa.color.red.10v",
-        "figma": "!-usa/color/red/10v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(253 224 219)"
-    },
-    "--usa-color-red-20v": {
-        "css": "--usa-color-red-20v",
-        "path": "color.usa.color.red.20v",
-        "figma": "!-usa/color/red/20v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(253 184 174)"
-    },
-    "--usa-color-red-30v": {
-        "css": "--usa-color-red-30v",
-        "path": "color.usa.color.red.30v",
-        "figma": "!-usa/color/red/30v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(255 141 123)"
-    },
-    "--usa-color-red-40v": {
-        "css": "--usa-color-red-40v",
-        "path": "color.usa.color.red.40v",
-        "figma": "!-usa/color/red/40v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(251 90 71)"
-    },
-    "--usa-color-red-50v": {
-        "css": "--usa-color-red-50v",
-        "path": "color.usa.color.red.50v",
-        "figma": "!-usa/color/red/50v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(229 34 7)"
-    },
-    "--usa-color-red-60v": {
-        "css": "--usa-color-red-60v",
-        "path": "color.usa.color.red.60v",
-        "figma": "!-usa/color/red/60v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(181 9 9)"
-    },
-    "--usa-color-red-70v": {
-        "css": "--usa-color-red-70v",
-        "path": "color.usa.color.red.70v",
-        "figma": "!-usa/color/red/70v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(139 10 3)"
-    },
-    "--usa-color-red-80v": {
-        "css": "--usa-color-red-80v",
-        "path": "color.usa.color.red.80v",
-        "figma": "!-usa/color/red/80v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(92 17 17)"
-    },
-    "--usa-color-red-cool-5": {
-        "css": "--usa-color-red-cool-5",
-        "path": "color.usa.color.red-cool.5",
-        "figma": "!-usa/color/red-cool/5",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(248 239 241)"
-    },
-    "--usa-color-red-cool-10": {
-        "css": "--usa-color-red-cool-10",
-        "path": "color.usa.color.red-cool.10",
-        "figma": "!-usa/color/red-cool/10",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(243 225 228)"
-    },
-    "--usa-color-red-cool-20": {
-        "css": "--usa-color-red-cool-20",
-        "path": "color.usa.color.red-cool.20",
-        "figma": "!-usa/color/red-cool/20",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(236 190 198)"
-    },
-    "--usa-color-red-cool-30": {
-        "css": "--usa-color-red-cool-30",
-        "path": "color.usa.color.red-cool.30",
-        "figma": "!-usa/color/red-cool/30",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(224 154 166)"
-    },
-    "--usa-color-red-cool-40": {
-        "css": "--usa-color-red-cool-40",
-        "path": "color.usa.color.red-cool.40",
-        "figma": "!-usa/color/red-cool/40",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(225 107 128)"
-    },
-    "--usa-color-red-cool-50": {
-        "css": "--usa-color-red-cool-50",
-        "path": "color.usa.color.red-cool.50",
-        "figma": "!-usa/color/red-cool/50",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(205 66 91)"
-    },
-    "--usa-color-red-cool-60": {
-        "css": "--usa-color-red-cool-60",
-        "path": "color.usa.color.red-cool.60",
-        "figma": "!-usa/color/red-cool/60",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(158 57 75)"
-    },
-    "--usa-color-red-cool-70": {
-        "css": "--usa-color-red-cool-70",
-        "path": "color.usa.color.red-cool.70",
-        "figma": "!-usa/color/red-cool/70",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(104 54 63)"
-    },
-    "--usa-color-red-cool-80": {
-        "css": "--usa-color-red-cool-80",
-        "path": "color.usa.color.red-cool.80",
-        "figma": "!-usa/color/red-cool/80",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(64 40 44)"
-    },
-    "--usa-color-red-cool-90": {
-        "css": "--usa-color-red-cool-90",
-        "path": "color.usa.color.red-cool.90",
-        "figma": "!-usa/color/red-cool/90",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(30 21 23)"
-    },
-    "--usa-color-red-cool-5v": {
-        "css": "--usa-color-red-cool-5v",
-        "path": "color.usa.color.red-cool.5v",
-        "figma": "!-usa/color/red-cool/5v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(255 240 243)"
-    },
-    "--usa-color-red-cool-10v": {
-        "css": "--usa-color-red-cool-10v",
-        "path": "color.usa.color.red-cool.10v",
-        "figma": "!-usa/color/red-cool/10v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(248 222 225)"
-    },
-    "--usa-color-red-cool-20v": {
-        "css": "--usa-color-red-cool-20v",
-        "path": "color.usa.color.red-cool.20v",
-        "figma": "!-usa/color/red-cool/20v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(248 185 197)"
-    },
-    "--usa-color-red-cool-30v": {
-        "css": "--usa-color-red-cool-30v",
-        "path": "color.usa.color.red-cool.30v",
-        "figma": "!-usa/color/red-cool/30v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(253 139 160)"
-    },
-    "--usa-color-red-cool-40v": {
-        "css": "--usa-color-red-cool-40v",
-        "path": "color.usa.color.red-cool.40v",
-        "figma": "!-usa/color/red-cool/40v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(244 93 121)"
-    },
-    "--usa-color-red-cool-50v": {
-        "css": "--usa-color-red-cool-50v",
-        "path": "color.usa.color.red-cool.50v",
-        "figma": "!-usa/color/red-cool/50v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(228 27 60)"
-    },
-    "--usa-color-red-cool-60v": {
-        "css": "--usa-color-red-cool-60v",
-        "path": "color.usa.color.red-cool.60v",
-        "figma": "!-usa/color/red-cool/60v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(180 29 57)"
-    },
-    "--usa-color-red-cool-70v": {
-        "css": "--usa-color-red-cool-70v",
-        "path": "color.usa.color.red-cool.70v",
-        "figma": "!-usa/color/red-cool/70v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(131 33 51)"
-    },
-    "--usa-color-red-cool-80v": {
-        "css": "--usa-color-red-cool-80v",
-        "path": "color.usa.color.red-cool.80v",
-        "figma": "!-usa/color/red-cool/80v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(79 28 36)"
-    },
-    "--usa-color-red-warm-5": {
-        "css": "--usa-color-red-warm-5",
-        "path": "color.usa.color.red-warm.5",
-        "figma": "!-usa/color/red-warm/5",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(246 239 234)"
-    },
-    "--usa-color-red-warm-10": {
-        "css": "--usa-color-red-warm-10",
-        "path": "color.usa.color.red-warm.10",
-        "figma": "!-usa/color/red-warm/10",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(244 227 219)"
-    },
-    "--usa-color-red-warm-20": {
-        "css": "--usa-color-red-warm-20",
-        "path": "color.usa.color.red-warm.20",
-        "figma": "!-usa/color/red-warm/20",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(236 192 167)"
-    },
-    "--usa-color-red-warm-30": {
-        "css": "--usa-color-red-warm-30",
-        "path": "color.usa.color.red-warm.30",
-        "figma": "!-usa/color/red-warm/30",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(220 160 129)"
-    },
-    "--usa-color-red-warm-40": {
-        "css": "--usa-color-red-warm-40",
-        "path": "color.usa.color.red-warm.40",
-        "figma": "!-usa/color/red-warm/40",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(210 122 86)"
-    },
-    "--usa-color-red-warm-50": {
-        "css": "--usa-color-red-warm-50",
-        "path": "color.usa.color.red-warm.50",
-        "figma": "!-usa/color/red-warm/50",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(195 81 44)"
-    },
-    "--usa-color-red-warm-60": {
-        "css": "--usa-color-red-warm-60",
-        "path": "color.usa.color.red-warm.60",
-        "figma": "!-usa/color/red-warm/60",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(128 80 57)"
-    },
-    "--usa-color-red-warm-70": {
-        "css": "--usa-color-red-warm-70",
-        "path": "color.usa.color.red-warm.70",
-        "figma": "!-usa/color/red-warm/70",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(82 66 54)"
-    },
-    "--usa-color-red-warm-80": {
-        "css": "--usa-color-red-warm-80",
-        "path": "color.usa.color.red-warm.80",
-        "figma": "!-usa/color/red-warm/80",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(51 45 41)"
-    },
-    "--usa-color-red-warm-90": {
-        "css": "--usa-color-red-warm-90",
-        "path": "color.usa.color.red-warm.90",
-        "figma": "!-usa/color/red-warm/90",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(31 28 24)"
-    },
-    "--usa-color-red-warm-5v": {
-        "css": "--usa-color-red-warm-5v",
-        "path": "color.usa.color.red-warm.5v",
-        "figma": "!-usa/color/red-warm/5v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(255 245 238)"
-    },
-    "--usa-color-red-warm-10v": {
-        "css": "--usa-color-red-warm-10v",
-        "path": "color.usa.color.red-warm.10v",
-        "figma": "!-usa/color/red-warm/10v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(252 225 212)"
-    },
-    "--usa-color-red-warm-20v": {
-        "css": "--usa-color-red-warm-20v",
-        "path": "color.usa.color.red-warm.20v",
-        "figma": "!-usa/color/red-warm/20v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(246 189 156)"
-    },
-    "--usa-color-red-warm-30v": {
-        "css": "--usa-color-red-warm-30v",
-        "path": "color.usa.color.red-warm.30v",
-        "figma": "!-usa/color/red-warm/30v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(243 146 104)"
-    },
-    "--usa-color-red-warm-40v": {
-        "css": "--usa-color-red-warm-40v",
-        "path": "color.usa.color.red-warm.40v",
-        "figma": "!-usa/color/red-warm/40v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(239 94 37)"
-    },
-    "--usa-color-red-warm-50v": {
-        "css": "--usa-color-red-warm-50v",
-        "path": "color.usa.color.red-warm.50v",
-        "figma": "!-usa/color/red-warm/50v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(213 67 9)"
-    },
-    "--usa-color-red-warm-60v": {
-        "css": "--usa-color-red-warm-60v",
-        "path": "color.usa.color.red-warm.60v",
-        "figma": "!-usa/color/red-warm/60v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(156 61 16)"
-    },
-    "--usa-color-red-warm-70v": {
-        "css": "--usa-color-red-warm-70v",
-        "path": "color.usa.color.red-warm.70v",
-        "figma": "!-usa/color/red-warm/70v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(99 52 15)"
-    },
-    "--usa-color-red-warm-80v": {
-        "css": "--usa-color-red-warm-80v",
-        "path": "color.usa.color.red-warm.80v",
-        "figma": "!-usa/color/red-warm/80v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(62 42 30)"
-    },
-    "--usa-color-orange-5": {
-        "css": "--usa-color-orange-5",
-        "path": "color.usa.color.orange.5",
-        "figma": "!-usa/color/orange/5",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(246 239 233)"
-    },
-    "--usa-color-orange-10": {
-        "css": "--usa-color-orange-10",
-        "path": "color.usa.color.orange.10",
-        "figma": "!-usa/color/orange/10",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(242 228 212)"
-    },
-    "--usa-color-orange-20": {
-        "css": "--usa-color-orange-20",
-        "path": "color.usa.color.orange.20",
-        "figma": "!-usa/color/orange/20",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(243 191 144)"
-    },
-    "--usa-color-orange-30": {
-        "css": "--usa-color-orange-30",
-        "path": "color.usa.color.orange.30",
-        "figma": "!-usa/color/orange/30",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(240 152 96)"
-    },
-    "--usa-color-orange-40": {
-        "css": "--usa-color-orange-40",
-        "path": "color.usa.color.orange.40",
-        "figma": "!-usa/color/orange/40",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(221 117 51)"
-    },
-    "--usa-color-orange-50": {
-        "css": "--usa-color-orange-50",
-        "path": "color.usa.color.orange.50",
-        "figma": "!-usa/color/orange/50",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(168 100 55)"
-    },
-    "--usa-color-orange-60": {
-        "css": "--usa-color-orange-60",
-        "path": "color.usa.color.orange.60",
-        "figma": "!-usa/color/orange/60",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(119 85 64)"
-    },
-    "--usa-color-orange-70": {
-        "css": "--usa-color-orange-70",
-        "path": "color.usa.color.orange.70",
-        "figma": "!-usa/color/orange/70",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(82 66 54)"
-    },
-    "--usa-color-orange-80": {
-        "css": "--usa-color-orange-80",
-        "path": "color.usa.color.orange.80",
-        "figma": "!-usa/color/orange/80",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(51 45 39)"
-    },
-    "--usa-color-orange-90": {
-        "css": "--usa-color-orange-90",
-        "path": "color.usa.color.orange.90",
-        "figma": "!-usa/color/orange/90",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(27 22 20)"
-    },
-    "--usa-color-orange-5v": {
-        "css": "--usa-color-orange-5v",
-        "path": "color.usa.color.orange.5v",
-        "figma": "!-usa/color/orange/5v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(254 242 228)"
-    },
-    "--usa-color-orange-10v": {
-        "css": "--usa-color-orange-10v",
-        "path": "color.usa.color.orange.10v",
-        "figma": "!-usa/color/orange/10v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(252 226 197)"
-    },
-    "--usa-color-orange-20v": {
-        "css": "--usa-color-orange-20v",
-        "path": "color.usa.color.orange.20v",
-        "figma": "!-usa/color/orange/20v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(255 188 120)"
-    },
-    "--usa-color-orange-30v": {
-        "css": "--usa-color-orange-30v",
-        "path": "color.usa.color.orange.30v",
-        "figma": "!-usa/color/orange/30v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(250 148 65)"
-    },
-    "--usa-color-orange-40v": {
-        "css": "--usa-color-orange-40v",
-        "path": "color.usa.color.orange.40v",
-        "figma": "!-usa/color/orange/40v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(230 111 14)"
-    },
-    "--usa-color-orange-50v": {
-        "css": "--usa-color-orange-50v",
-        "path": "color.usa.color.orange.50v",
-        "figma": "!-usa/color/orange/50v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(192 86 0)"
-    },
-    "--usa-color-orange-60v": {
-        "css": "--usa-color-orange-60v",
-        "path": "color.usa.color.orange.60v",
-        "figma": "!-usa/color/orange/60v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(140 71 28)"
-    },
-    "--usa-color-orange-70v": {
-        "css": "--usa-color-orange-70v",
-        "path": "color.usa.color.orange.70v",
-        "figma": "!-usa/color/orange/70v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(95 54 23)"
-    },
-    "--usa-color-orange-80v": {
-        "css": "--usa-color-orange-80v",
-        "path": "color.usa.color.orange.80v",
-        "figma": "!-usa/color/orange/80v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(53 35 19)"
-    },
-    "--usa-color-orange-warm-5": {
-        "css": "--usa-color-orange-warm-5",
-        "path": "color.usa.color.orange-warm.5",
-        "figma": "!-usa/color/orange-warm/5",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(250 238 229)"
-    },
-    "--usa-color-orange-warm-10": {
-        "css": "--usa-color-orange-warm-10",
-        "path": "color.usa.color.orange-warm.10",
-        "figma": "!-usa/color/orange-warm/10",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(251 224 208)"
-    },
-    "--usa-color-orange-warm-20": {
-        "css": "--usa-color-orange-warm-20",
-        "path": "color.usa.color.orange-warm.20",
-        "figma": "!-usa/color/orange-warm/20",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(247 188 162)"
-    },
-    "--usa-color-orange-warm-30": {
-        "css": "--usa-color-orange-warm-30",
-        "path": "color.usa.color.orange-warm.30",
-        "figma": "!-usa/color/orange-warm/30",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(243 150 109)"
-    },
-    "--usa-color-orange-warm-40": {
-        "css": "--usa-color-orange-warm-40",
-        "path": "color.usa.color.orange-warm.40",
-        "figma": "!-usa/color/orange-warm/40",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(225 113 65)"
-    },
-    "--usa-color-orange-warm-50": {
-        "css": "--usa-color-orange-warm-50",
-        "path": "color.usa.color.orange-warm.50",
-        "figma": "!-usa/color/orange-warm/50",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(189 87 39)"
-    },
-    "--usa-color-orange-warm-60": {
-        "css": "--usa-color-orange-warm-60",
-        "path": "color.usa.color.orange-warm.60",
-        "figma": "!-usa/color/orange-warm/60",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(145 71 52)"
-    },
-    "--usa-color-orange-warm-70": {
-        "css": "--usa-color-orange-warm-70",
-        "path": "color.usa.color.orange-warm.70",
-        "figma": "!-usa/color/orange-warm/70",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(99 58 50)"
-    },
-    "--usa-color-orange-warm-80": {
-        "css": "--usa-color-orange-warm-80",
-        "path": "color.usa.color.orange-warm.80",
-        "figma": "!-usa/color/orange-warm/80",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(61 41 37)"
-    },
-    "--usa-color-orange-warm-90": {
-        "css": "--usa-color-orange-warm-90",
-        "path": "color.usa.color.orange-warm.90",
-        "figma": "!-usa/color/orange-warm/90",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(28 22 21)"
-    },
-    "--usa-color-orange-warm-5v": {
-        "css": "--usa-color-orange-warm-5v",
-        "path": "color.usa.color.orange-warm.5v",
-        "figma": "!-usa/color/orange-warm/5v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(255 243 234)"
-    },
-    "--usa-color-orange-warm-10v": {
-        "css": "--usa-color-orange-warm-10v",
-        "path": "color.usa.color.orange-warm.10v",
-        "figma": "!-usa/color/orange-warm/10v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(255 226 209)"
-    },
-    "--usa-color-orange-warm-20v": {
-        "css": "--usa-color-orange-warm-20v",
-        "path": "color.usa.color.orange-warm.20v",
-        "figma": "!-usa/color/orange-warm/20v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(251 186 167)"
-    },
-    "--usa-color-orange-warm-30v": {
-        "css": "--usa-color-orange-warm-30v",
-        "path": "color.usa.color.orange-warm.30v",
-        "figma": "!-usa/color/orange-warm/30v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(252 144 109)"
-    },
-    "--usa-color-orange-warm-40v": {
-        "css": "--usa-color-orange-warm-40v",
-        "path": "color.usa.color.orange-warm.40v",
-        "figma": "!-usa/color/orange-warm/40v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(255 88 10)"
-    },
-    "--usa-color-orange-warm-50v": {
-        "css": "--usa-color-orange-warm-50v",
-        "path": "color.usa.color.orange-warm.50v",
-        "figma": "!-usa/color/orange-warm/50v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(207 73 0)"
-    },
-    "--usa-color-orange-warm-60v": {
-        "css": "--usa-color-orange-warm-60v",
-        "path": "color.usa.color.orange-warm.60v",
-        "figma": "!-usa/color/orange-warm/60v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(167 47 16)"
-    },
-    "--usa-color-orange-warm-70v": {
-        "css": "--usa-color-orange-warm-70v",
-        "path": "color.usa.color.orange-warm.70v",
-        "figma": "!-usa/color/orange-warm/70v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(120 35 18)"
-    },
-    "--usa-color-orange-warm-80v": {
-        "css": "--usa-color-orange-warm-80v",
-        "path": "color.usa.color.orange-warm.80v",
-        "figma": "!-usa/color/orange-warm/80v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(61 35 29)"
-    },
-    "--usa-color-gold-5": {
-        "css": "--usa-color-gold-5",
-        "path": "color.usa.color.gold.5",
-        "figma": "!-usa/color/gold/5",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(245 240 230)"
-    },
-    "--usa-color-gold-10": {
-        "css": "--usa-color-gold-10",
-        "path": "color.usa.color.gold.10",
-        "figma": "!-usa/color/gold/10",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(241 229 205)"
-    },
-    "--usa-color-gold-20": {
-        "css": "--usa-color-gold-20",
-        "path": "color.usa.color.gold.20",
-        "figma": "!-usa/color/gold/20",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(222 198 154)"
-    },
-    "--usa-color-gold-30": {
-        "css": "--usa-color-gold-30",
-        "path": "color.usa.color.gold.30",
-        "figma": "!-usa/color/gold/30",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(199 169 123)"
-    },
-    "--usa-color-gold-40": {
-        "css": "--usa-color-gold-40",
-        "path": "color.usa.color.gold.40",
-        "figma": "!-usa/color/gold/40",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(173 139 101)"
-    },
-    "--usa-color-gold-50": {
-        "css": "--usa-color-gold-50",
-        "path": "color.usa.color.gold.50",
-        "figma": "!-usa/color/gold/50",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(142 112 79)"
-    },
-    "--usa-color-gold-60": {
-        "css": "--usa-color-gold-60",
-        "path": "color.usa.color.gold.60",
-        "figma": "!-usa/color/gold/60",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(107 89 71)"
-    },
-    "--usa-color-gold-70": {
-        "css": "--usa-color-gold-70",
-        "path": "color.usa.color.gold.70",
-        "figma": "!-usa/color/gold/70",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(77 68 56)"
-    },
-    "--usa-color-gold-80": {
-        "css": "--usa-color-gold-80",
-        "path": "color.usa.color.gold.80",
-        "figma": "!-usa/color/gold/80",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(50 45 38)"
-    },
-    "--usa-color-gold-90": {
-        "css": "--usa-color-gold-90",
-        "path": "color.usa.color.gold.90",
-        "figma": "!-usa/color/gold/90",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(25 23 20)"
-    },
-    "--usa-color-gold-5v": {
-        "css": "--usa-color-gold-5v",
-        "path": "color.usa.color.gold.5v",
-        "figma": "!-usa/color/gold/5v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(254 240 200)"
-    },
-    "--usa-color-gold-10v": {
-        "css": "--usa-color-gold-10v",
-        "path": "color.usa.color.gold.10v",
-        "figma": "!-usa/color/gold/10v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(255 227 150)"
-    },
-    "--usa-color-gold-20v": {
-        "css": "--usa-color-gold-20v",
-        "path": "color.usa.color.gold.20v",
-        "figma": "!-usa/color/gold/20v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(255 190 46)"
-    },
-    "--usa-color-gold-30v": {
-        "css": "--usa-color-gold-30v",
-        "path": "color.usa.color.gold.30v",
-        "figma": "!-usa/color/gold/30v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(229 160 0)"
-    },
-    "--usa-color-gold-40v": {
-        "css": "--usa-color-gold-40v",
-        "path": "color.usa.color.gold.40v",
-        "figma": "!-usa/color/gold/40v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(194 133 12)"
-    },
-    "--usa-color-gold-50v": {
-        "css": "--usa-color-gold-50v",
-        "path": "color.usa.color.gold.50v",
-        "figma": "!-usa/color/gold/50v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(147 111 56)"
-    },
-    "--usa-color-gold-60v": {
-        "css": "--usa-color-gold-60v",
-        "path": "color.usa.color.gold.60v",
-        "figma": "!-usa/color/gold/60v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(122 89 26)"
-    },
-    "--usa-color-gold-70v": {
-        "css": "--usa-color-gold-70v",
-        "path": "color.usa.color.gold.70v",
-        "figma": "!-usa/color/gold/70v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(92 65 10)"
-    },
-    "--usa-color-gold-80v": {
-        "css": "--usa-color-gold-80v",
-        "path": "color.usa.color.gold.80v",
-        "figma": "!-usa/color/gold/80v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(59 43 21)"
-    },
-    "--usa-color-yellow-5": {
-        "css": "--usa-color-yellow-5",
-        "path": "color.usa.color.yellow.5",
-        "figma": "!-usa/color/yellow/5",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(250 243 209)"
-    },
-    "--usa-color-yellow-10": {
-        "css": "--usa-color-yellow-10",
-        "path": "color.usa.color.yellow.10",
-        "figma": "!-usa/color/yellow/10",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(245 230 175)"
-    },
-    "--usa-color-yellow-20": {
-        "css": "--usa-color-yellow-20",
-        "path": "color.usa.color.yellow.20",
-        "figma": "!-usa/color/yellow/20",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(230 199 76)"
-    },
-    "--usa-color-yellow-30": {
-        "css": "--usa-color-yellow-30",
-        "path": "color.usa.color.yellow.30",
-        "figma": "!-usa/color/yellow/30",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(201 171 72)"
-    },
-    "--usa-color-yellow-40": {
-        "css": "--usa-color-yellow-40",
-        "path": "color.usa.color.yellow.40",
-        "figma": "!-usa/color/yellow/40",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(168 143 72)"
-    },
-    "--usa-color-yellow-50": {
-        "css": "--usa-color-yellow-50",
-        "path": "color.usa.color.yellow.50",
-        "figma": "!-usa/color/yellow/50",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(138 114 55)"
-    },
-    "--usa-color-yellow-60": {
-        "css": "--usa-color-yellow-60",
-        "path": "color.usa.color.yellow.60",
-        "figma": "!-usa/color/yellow/60",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(107 90 57)"
-    },
-    "--usa-color-yellow-70": {
-        "css": "--usa-color-yellow-70",
-        "path": "color.usa.color.yellow.70",
-        "figma": "!-usa/color/yellow/70",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(80 67 50)"
-    },
-    "--usa-color-yellow-80": {
-        "css": "--usa-color-yellow-80",
-        "path": "color.usa.color.yellow.80",
-        "figma": "!-usa/color/yellow/80",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(51 45 39)"
-    },
-    "--usa-color-yellow-90": {
-        "css": "--usa-color-yellow-90",
-        "path": "color.usa.color.yellow.90",
-        "figma": "!-usa/color/yellow/90",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(26 22 20)"
-    },
-    "--usa-color-yellow-5v": {
-        "css": "--usa-color-yellow-5v",
-        "path": "color.usa.color.yellow.5v",
-        "figma": "!-usa/color/yellow/5v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(255 245 194)"
-    },
-    "--usa-color-yellow-10v": {
-        "css": "--usa-color-yellow-10v",
-        "path": "color.usa.color.yellow.10v",
-        "figma": "!-usa/color/yellow/10v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(254 230 133)"
-    },
-    "--usa-color-yellow-20v": {
-        "css": "--usa-color-yellow-20v",
-        "path": "color.usa.color.yellow.20v",
-        "figma": "!-usa/color/yellow/20v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(250 206 0)"
-    },
-    "--usa-color-yellow-30v": {
-        "css": "--usa-color-yellow-30v",
-        "path": "color.usa.color.yellow.30v",
-        "figma": "!-usa/color/yellow/30v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(221 170 1)"
-    },
-    "--usa-color-yellow-40v": {
-        "css": "--usa-color-yellow-40v",
-        "path": "color.usa.color.yellow.40v",
-        "figma": "!-usa/color/yellow/40v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(179 140 0)"
-    },
-    "--usa-color-yellow-50v": {
-        "css": "--usa-color-yellow-50v",
-        "path": "color.usa.color.yellow.50v",
-        "figma": "!-usa/color/yellow/50v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(148 113 0)"
-    },
-    "--usa-color-yellow-60v": {
-        "css": "--usa-color-yellow-60v",
-        "path": "color.usa.color.yellow.60v",
-        "figma": "!-usa/color/yellow/60v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(119 96 23)"
-    },
-    "--usa-color-yellow-70v": {
-        "css": "--usa-color-yellow-70v",
-        "path": "color.usa.color.yellow.70v",
-        "figma": "!-usa/color/yellow/70v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(92 72 9)"
-    },
-    "--usa-color-yellow-80v": {
-        "css": "--usa-color-yellow-80v",
-        "path": "color.usa.color.yellow.80v",
-        "figma": "!-usa/color/yellow/80v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(66 45 25)"
-    },
-    "--usa-color-green-5": {
-        "css": "--usa-color-green-5",
-        "path": "color.usa.color.green.5",
-        "figma": "!-usa/color/green/5",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(234 244 221)"
-    },
-    "--usa-color-green-10": {
-        "css": "--usa-color-green-10",
-        "path": "color.usa.color.green.10",
-        "figma": "!-usa/color/green/10",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(223 234 205)"
-    },
-    "--usa-color-green-20": {
-        "css": "--usa-color-green-20",
-        "path": "color.usa.color.green.20",
-        "figma": "!-usa/color/green/20",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(184 210 147)"
-    },
-    "--usa-color-green-30": {
-        "css": "--usa-color-green-30",
-        "path": "color.usa.color.green.30",
-        "figma": "!-usa/color/green/30",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(155 182 114)"
-    },
-    "--usa-color-green-40": {
-        "css": "--usa-color-green-40",
-        "path": "color.usa.color.green.40",
-        "figma": "!-usa/color/green/40",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(125 155 78)"
-    },
-    "--usa-color-green-50": {
-        "css": "--usa-color-green-50",
-        "path": "color.usa.color.green.50",
-        "figma": "!-usa/color/green/50",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(96 127 53)"
-    },
-    "--usa-color-green-60": {
-        "css": "--usa-color-green-60",
-        "path": "color.usa.color.green.60",
-        "figma": "!-usa/color/green/60",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(76 100 36)"
-    },
-    "--usa-color-green-70": {
-        "css": "--usa-color-green-70",
-        "path": "color.usa.color.green.70",
-        "figma": "!-usa/color/green/70",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(60 74 41)"
-    },
-    "--usa-color-green-80": {
-        "css": "--usa-color-green-80",
-        "path": "color.usa.color.green.80",
-        "figma": "!-usa/color/green/80",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(41 48 33)"
-    },
-    "--usa-color-green-90": {
-        "css": "--usa-color-green-90",
-        "path": "color.usa.color.green.90",
-        "figma": "!-usa/color/green/90",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(22 24 20)"
-    },
-    "--usa-color-green-5v": {
-        "css": "--usa-color-green-5v",
-        "path": "color.usa.color.green.5v",
-        "figma": "!-usa/color/green/5v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(221 249 199)"
-    },
-    "--usa-color-green-10v": {
-        "css": "--usa-color-green-10v",
-        "path": "color.usa.color.green.10v",
-        "figma": "!-usa/color/green/10v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(197 238 147)"
-    },
-    "--usa-color-green-20v": {
-        "css": "--usa-color-green-20v",
-        "path": "color.usa.color.green.20v",
-        "figma": "!-usa/color/green/20v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(152 208 53)"
-    },
-    "--usa-color-green-30v": {
-        "css": "--usa-color-green-30v",
-        "path": "color.usa.color.green.30v",
-        "figma": "!-usa/color/green/30v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(127 177 53)"
-    },
-    "--usa-color-green-40v": {
-        "css": "--usa-color-green-40v",
-        "path": "color.usa.color.green.40v",
-        "figma": "!-usa/color/green/40v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(113 159 42)"
-    },
-    "--usa-color-green-50v": {
-        "css": "--usa-color-green-50v",
-        "path": "color.usa.color.green.50v",
-        "figma": "!-usa/color/green/50v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(83 130 0)"
-    },
-    "--usa-color-green-60v": {
-        "css": "--usa-color-green-60v",
-        "path": "color.usa.color.green.60v",
-        "figma": "!-usa/color/green/60v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(70 108 4)"
-    },
-    "--usa-color-green-70v": {
-        "css": "--usa-color-green-70v",
-        "path": "color.usa.color.green.70v",
-        "figma": "!-usa/color/green/70v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(47 74 11)"
-    },
-    "--usa-color-green-80v": {
-        "css": "--usa-color-green-80v",
-        "path": "color.usa.color.green.80v",
-        "figma": "!-usa/color/green/80v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(36 52 19)"
-    },
-    "--usa-color-green-cool-5": {
-        "css": "--usa-color-green-cool-5",
-        "path": "color.usa.color.green-cool.5",
-        "figma": "!-usa/color/green-cool/5",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(236 243 236)"
-    },
-    "--usa-color-green-cool-10": {
-        "css": "--usa-color-green-cool-10",
-        "path": "color.usa.color.green-cool.10",
-        "figma": "!-usa/color/green-cool/10",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(219 235 222)"
-    },
-    "--usa-color-green-cool-20": {
-        "css": "--usa-color-green-cool-20",
-        "path": "color.usa.color.green-cool.20",
-        "figma": "!-usa/color/green-cool/20",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(180 208 185)"
-    },
-    "--usa-color-green-cool-30": {
-        "css": "--usa-color-green-cool-30",
-        "path": "color.usa.color.green-cool.30",
-        "figma": "!-usa/color/green-cool/30",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(134 185 142)"
-    },
-    "--usa-color-green-cool-40": {
-        "css": "--usa-color-green-cool-40",
-        "path": "color.usa.color.green-cool.40",
-        "figma": "!-usa/color/green-cool/40",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(94 159 105)"
-    },
-    "--usa-color-green-cool-50": {
-        "css": "--usa-color-green-cool-50",
-        "path": "color.usa.color.green-cool.50",
-        "figma": "!-usa/color/green-cool/50",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(77 128 85)"
-    },
-    "--usa-color-green-cool-60": {
-        "css": "--usa-color-green-cool-60",
-        "path": "color.usa.color.green-cool.60",
-        "figma": "!-usa/color/green-cool/60",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(68 100 67)"
-    },
-    "--usa-color-green-cool-70": {
-        "css": "--usa-color-green-cool-70",
-        "path": "color.usa.color.green-cool.70",
-        "figma": "!-usa/color/green-cool/70",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(55 73 59)"
-    },
-    "--usa-color-green-cool-80": {
-        "css": "--usa-color-green-cool-80",
-        "path": "color.usa.color.green-cool.80",
-        "figma": "!-usa/color/green-cool/80",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(40 49 42)"
-    },
-    "--usa-color-green-cool-90": {
-        "css": "--usa-color-green-cool-90",
-        "path": "color.usa.color.green-cool.90",
-        "figma": "!-usa/color/green-cool/90",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(26 31 26)"
-    },
-    "--usa-color-green-cool-5v": {
-        "css": "--usa-color-green-cool-5v",
-        "path": "color.usa.color.green-cool.5v",
-        "figma": "!-usa/color/green-cool/5v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(227 245 225)"
-    },
-    "--usa-color-green-cool-10v": {
-        "css": "--usa-color-green-cool-10v",
-        "path": "color.usa.color.green-cool.10v",
-        "figma": "!-usa/color/green-cool/10v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(183 245 189)"
-    },
-    "--usa-color-green-cool-20v": {
-        "css": "--usa-color-green-cool-20v",
-        "path": "color.usa.color.green-cool.20v",
-        "figma": "!-usa/color/green-cool/20v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(112 225 123)"
-    },
-    "--usa-color-green-cool-30v": {
-        "css": "--usa-color-green-cool-30v",
-        "path": "color.usa.color.green-cool.30v",
-        "figma": "!-usa/color/green-cool/30v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(33 200 52)"
-    },
-    "--usa-color-green-cool-40v": {
-        "css": "--usa-color-green-cool-40v",
-        "path": "color.usa.color.green-cool.40v",
-        "figma": "!-usa/color/green-cool/40v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(0 169 28)"
-    },
-    "--usa-color-green-cool-50v": {
-        "css": "--usa-color-green-cool-50v",
-        "path": "color.usa.color.green-cool.50v",
-        "figma": "!-usa/color/green-cool/50v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(0 136 23)"
-    },
-    "--usa-color-green-cool-60v": {
-        "css": "--usa-color-green-cool-60v",
-        "path": "color.usa.color.green-cool.60v",
-        "figma": "!-usa/color/green-cool/60v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(33 110 31)"
-    },
-    "--usa-color-green-cool-70v": {
-        "css": "--usa-color-green-cool-70v",
-        "path": "color.usa.color.green-cool.70v",
-        "figma": "!-usa/color/green-cool/70v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(21 76 33)"
-    },
-    "--usa-color-green-cool-80v": {
-        "css": "--usa-color-green-cool-80v",
-        "path": "color.usa.color.green-cool.80v",
-        "figma": "!-usa/color/green-cool/80v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(25 49 30)"
-    },
-    "--usa-color-green-warm-5": {
-        "css": "--usa-color-green-warm-5",
-        "path": "color.usa.color.green-warm.5",
-        "figma": "!-usa/color/green-warm/5",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(241 244 215)"
-    },
-    "--usa-color-green-warm-10": {
-        "css": "--usa-color-green-warm-10",
-        "path": "color.usa.color.green-warm.10",
-        "figma": "!-usa/color/green-warm/10",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(231 234 183)"
-    },
-    "--usa-color-green-warm-20": {
-        "css": "--usa-color-green-warm-20",
-        "path": "color.usa.color.green-warm.20",
-        "figma": "!-usa/color/green-warm/20",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(203 209 122)"
-    },
-    "--usa-color-green-warm-30": {
-        "css": "--usa-color-green-warm-30",
-        "path": "color.usa.color.green-warm.30",
-        "figma": "!-usa/color/green-warm/30",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(166 181 87)"
-    },
-    "--usa-color-green-warm-40": {
-        "css": "--usa-color-green-warm-40",
-        "path": "color.usa.color.green-warm.40",
-        "figma": "!-usa/color/green-warm/40",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(138 152 75)"
-    },
-    "--usa-color-green-warm-50": {
-        "css": "--usa-color-green-warm-50",
-        "path": "color.usa.color.green-warm.50",
-        "figma": "!-usa/color/green-warm/50",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(111 122 65)"
-    },
-    "--usa-color-green-warm-60": {
-        "css": "--usa-color-green-warm-60",
-        "path": "color.usa.color.green-warm.60",
-        "figma": "!-usa/color/green-warm/60",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(90 95 56)"
-    },
-    "--usa-color-green-warm-70": {
-        "css": "--usa-color-green-warm-70",
-        "path": "color.usa.color.green-warm.70",
-        "figma": "!-usa/color/green-warm/70",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(69 71 47)"
-    },
-    "--usa-color-green-warm-80": {
-        "css": "--usa-color-green-warm-80",
-        "path": "color.usa.color.green-warm.80",
-        "figma": "!-usa/color/green-warm/80",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(45 47 33)"
-    },
-    "--usa-color-green-warm-90": {
-        "css": "--usa-color-green-warm-90",
-        "path": "color.usa.color.green-warm.90",
-        "figma": "!-usa/color/green-warm/90",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(23 23 18)"
-    },
-    "--usa-color-green-warm-5v": {
-        "css": "--usa-color-green-warm-5v",
-        "path": "color.usa.color.green-warm.5v",
-        "figma": "!-usa/color/green-warm/5v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(245 251 193)"
-    },
-    "--usa-color-green-warm-10v": {
-        "css": "--usa-color-green-warm-10v",
-        "path": "color.usa.color.green-warm.10v",
-        "figma": "!-usa/color/green-warm/10v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(231 244 52)"
-    },
-    "--usa-color-green-warm-20v": {
-        "css": "--usa-color-green-warm-20v",
-        "path": "color.usa.color.green-warm.20v",
-        "figma": "!-usa/color/green-warm/20v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(197 211 10)"
-    },
-    "--usa-color-green-warm-30v": {
-        "css": "--usa-color-green-warm-30v",
-        "path": "color.usa.color.green-warm.30v",
-        "figma": "!-usa/color/green-warm/30v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(163 183 44)"
-    },
-    "--usa-color-green-warm-40v": {
-        "css": "--usa-color-green-warm-40v",
-        "path": "color.usa.color.green-warm.40v",
-        "figma": "!-usa/color/green-warm/40v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(126 156 29)"
-    },
-    "--usa-color-green-warm-50v": {
-        "css": "--usa-color-green-warm-50v",
-        "path": "color.usa.color.green-warm.50v",
-        "figma": "!-usa/color/green-warm/50v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(106 125 0)"
-    },
-    "--usa-color-green-warm-60v": {
-        "css": "--usa-color-green-warm-60v",
-        "path": "color.usa.color.green-warm.60v",
-        "figma": "!-usa/color/green-warm/60v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(90 102 19)"
-    },
-    "--usa-color-green-warm-70v": {
-        "css": "--usa-color-green-warm-70v",
-        "path": "color.usa.color.green-warm.70v",
-        "figma": "!-usa/color/green-warm/70v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(75 78 16)"
-    },
-    "--usa-color-green-warm-80v": {
-        "css": "--usa-color-green-warm-80v",
-        "path": "color.usa.color.green-warm.80v",
-        "figma": "!-usa/color/green-warm/80v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(56 56 11)"
-    },
-    "--usa-color-mint-5": {
-        "css": "--usa-color-mint-5",
-        "path": "color.usa.color.mint.5",
-        "figma": "!-usa/color/mint/5",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(219 246 237)"
-    },
-    "--usa-color-mint-10": {
-        "css": "--usa-color-mint-10",
-        "path": "color.usa.color.mint.10",
-        "figma": "!-usa/color/mint/10",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(199 239 226)"
-    },
-    "--usa-color-mint-20": {
-        "css": "--usa-color-mint-20",
-        "path": "color.usa.color.mint.20",
-        "figma": "!-usa/color/mint/20",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(146 217 187)"
-    },
-    "--usa-color-mint-30": {
-        "css": "--usa-color-mint-30",
-        "path": "color.usa.color.mint.30",
-        "figma": "!-usa/color/mint/30",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(90 191 149)"
-    },
-    "--usa-color-mint-40": {
-        "css": "--usa-color-mint-40",
-        "path": "color.usa.color.mint.40",
-        "figma": "!-usa/color/mint/40",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(52 163 126)"
-    },
-    "--usa-color-mint-50": {
-        "css": "--usa-color-mint-50",
-        "path": "color.usa.color.mint.50",
-        "figma": "!-usa/color/mint/50",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(46 131 103)"
-    },
-    "--usa-color-mint-60": {
-        "css": "--usa-color-mint-60",
-        "path": "color.usa.color.mint.60",
-        "figma": "!-usa/color/mint/60",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(40 104 70)"
-    },
-    "--usa-color-mint-70": {
-        "css": "--usa-color-mint-70",
-        "path": "color.usa.color.mint.70",
-        "figma": "!-usa/color/mint/70",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(32 78 52)"
-    },
-    "--usa-color-mint-80": {
-        "css": "--usa-color-mint-80",
-        "path": "color.usa.color.mint.80",
-        "figma": "!-usa/color/mint/80",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(25 51 36)"
-    },
-    "--usa-color-mint-90": {
-        "css": "--usa-color-mint-90",
-        "path": "color.usa.color.mint.90",
-        "figma": "!-usa/color/mint/90",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(13 26 18)"
-    },
-    "--usa-color-mint-5v": {
-        "css": "--usa-color-mint-5v",
-        "path": "color.usa.color.mint.5v",
-        "figma": "!-usa/color/mint/5v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(201 251 235)"
-    },
-    "--usa-color-mint-10v": {
-        "css": "--usa-color-mint-10v",
-        "path": "color.usa.color.mint.10v",
-        "figma": "!-usa/color/mint/10v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(131 252 212)"
-    },
-    "--usa-color-mint-20v": {
-        "css": "--usa-color-mint-20v",
-        "path": "color.usa.color.mint.20v",
-        "figma": "!-usa/color/mint/20v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(12 237 166)"
-    },
-    "--usa-color-mint-30v": {
-        "css": "--usa-color-mint-30v",
-        "path": "color.usa.color.mint.30v",
-        "figma": "!-usa/color/mint/30v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(4 197 133)"
-    },
-    "--usa-color-mint-40v": {
-        "css": "--usa-color-mint-40v",
-        "path": "color.usa.color.mint.40v",
-        "figma": "!-usa/color/mint/40v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(0 168 113)"
-    },
-    "--usa-color-mint-50v": {
-        "css": "--usa-color-mint-50v",
-        "path": "color.usa.color.mint.50v",
-        "figma": "!-usa/color/mint/50v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(0 134 89)"
-    },
-    "--usa-color-mint-60v": {
-        "css": "--usa-color-mint-60v",
-        "path": "color.usa.color.mint.60v",
-        "figma": "!-usa/color/mint/60v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(20 105 71)"
-    },
-    "--usa-color-mint-70v": {
-        "css": "--usa-color-mint-70v",
-        "path": "color.usa.color.mint.70v",
-        "figma": "!-usa/color/mint/70v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(12 78 41)"
-    },
-    "--usa-color-mint-80v": {
-        "css": "--usa-color-mint-80v",
-        "path": "color.usa.color.mint.80v",
-        "figma": "!-usa/color/mint/80v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(13 53 30)"
-    },
-    "--usa-color-mint-cool-5": {
-        "css": "--usa-color-mint-cool-5",
-        "path": "color.usa.color.mint-cool.5",
-        "figma": "!-usa/color/mint-cool/5",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(224 247 246)"
-    },
-    "--usa-color-mint-cool-10": {
-        "css": "--usa-color-mint-cool-10",
-        "path": "color.usa.color.mint-cool.10",
-        "figma": "!-usa/color/mint-cool/10",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(196 238 235)"
-    },
-    "--usa-color-mint-cool-20": {
-        "css": "--usa-color-mint-cool-20",
-        "path": "color.usa.color.mint-cool.20",
-        "figma": "!-usa/color/mint-cool/20",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(155 212 207)"
-    },
-    "--usa-color-mint-cool-30": {
-        "css": "--usa-color-mint-cool-30",
-        "path": "color.usa.color.mint-cool.30",
-        "figma": "!-usa/color/mint-cool/30",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(111 186 179)"
-    },
-    "--usa-color-mint-cool-40": {
-        "css": "--usa-color-mint-cool-40",
-        "path": "color.usa.color.mint-cool.40",
-        "figma": "!-usa/color/mint-cool/40",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(79 158 153)"
-    },
-    "--usa-color-mint-cool-50": {
-        "css": "--usa-color-mint-cool-50",
-        "path": "color.usa.color.mint-cool.50",
-        "figma": "!-usa/color/mint-cool/50",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(64 128 126)"
-    },
-    "--usa-color-mint-cool-60": {
-        "css": "--usa-color-mint-cool-60",
-        "path": "color.usa.color.mint-cool.60",
-        "figma": "!-usa/color/mint-cool/60",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(55 100 98)"
-    },
-    "--usa-color-mint-cool-70": {
-        "css": "--usa-color-mint-cool-70",
-        "path": "color.usa.color.mint-cool.70",
-        "figma": "!-usa/color/mint-cool/70",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(42 75 69)"
-    },
-    "--usa-color-mint-cool-80": {
-        "css": "--usa-color-mint-cool-80",
-        "path": "color.usa.color.mint-cool.80",
-        "figma": "!-usa/color/mint-cool/80",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(32 49 49)"
-    },
-    "--usa-color-mint-cool-90": {
-        "css": "--usa-color-mint-cool-90",
-        "path": "color.usa.color.mint-cool.90",
-        "figma": "!-usa/color/mint-cool/90",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(17 24 24)"
-    },
-    "--usa-color-mint-cool-5v": {
-        "css": "--usa-color-mint-cool-5v",
-        "path": "color.usa.color.mint-cool.5v",
-        "figma": "!-usa/color/mint-cool/5v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(213 251 243)"
-    },
-    "--usa-color-mint-cool-10v": {
-        "css": "--usa-color-mint-cool-10v",
-        "path": "color.usa.color.mint-cool.10v",
-        "figma": "!-usa/color/mint-cool/10v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(126 251 225)"
-    },
-    "--usa-color-mint-cool-20v": {
-        "css": "--usa-color-mint-cool-20v",
-        "path": "color.usa.color.mint-cool.20v",
-        "figma": "!-usa/color/mint-cool/20v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(41 225 203)"
-    },
-    "--usa-color-mint-cool-30v": {
-        "css": "--usa-color-mint-cool-30v",
-        "path": "color.usa.color.mint-cool.30v",
-        "figma": "!-usa/color/mint-cool/30v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(29 194 174)"
-    },
-    "--usa-color-mint-cool-40v": {
-        "css": "--usa-color-mint-cool-40v",
-        "path": "color.usa.color.mint-cool.40v",
-        "figma": "!-usa/color/mint-cool/40v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(0 163 152)"
-    },
-    "--usa-color-mint-cool-50v": {
-        "css": "--usa-color-mint-cool-50v",
-        "path": "color.usa.color.mint-cool.50v",
-        "figma": "!-usa/color/mint-cool/50v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(0 132 128)"
-    },
-    "--usa-color-mint-cool-60v": {
-        "css": "--usa-color-mint-cool-60v",
-        "path": "color.usa.color.mint-cool.60v",
-        "figma": "!-usa/color/mint-cool/60v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(15 100 96)"
-    },
-    "--usa-color-mint-cool-70v": {
-        "css": "--usa-color-mint-cool-70v",
-        "path": "color.usa.color.mint-cool.70v",
-        "figma": "!-usa/color/mint-cool/70v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(11 75 63)"
-    },
-    "--usa-color-mint-cool-80v": {
-        "css": "--usa-color-mint-cool-80v",
-        "path": "color.usa.color.mint-cool.80v",
-        "figma": "!-usa/color/mint-cool/80v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(18 49 49)"
-    },
-    "--usa-color-cyan-5": {
-        "css": "--usa-color-cyan-5",
-        "path": "color.usa.color.cyan.5",
-        "figma": "!-usa/color/cyan/5",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(231 246 248)"
-    },
-    "--usa-color-cyan-10": {
-        "css": "--usa-color-cyan-10",
-        "path": "color.usa.color.cyan.10",
-        "figma": "!-usa/color/cyan/10",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(204 236 242)"
-    },
-    "--usa-color-cyan-20": {
-        "css": "--usa-color-cyan-20",
-        "path": "color.usa.color.cyan.20",
-        "figma": "!-usa/color/cyan/20",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(153 222 234)"
-    },
-    "--usa-color-cyan-30": {
-        "css": "--usa-color-cyan-30",
-        "path": "color.usa.color.cyan.30",
-        "figma": "!-usa/color/cyan/30",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(93 192 209)"
-    },
-    "--usa-color-cyan-40": {
-        "css": "--usa-color-cyan-40",
-        "path": "color.usa.color.cyan.40",
-        "figma": "!-usa/color/cyan/40",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(68 157 172)"
-    },
-    "--usa-color-cyan-50": {
-        "css": "--usa-color-cyan-50",
-        "path": "color.usa.color.cyan.50",
-        "figma": "!-usa/color/cyan/50",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(22 128 146)"
-    },
-    "--usa-color-cyan-60": {
-        "css": "--usa-color-cyan-60",
-        "path": "color.usa.color.cyan.60",
-        "figma": "!-usa/color/cyan/60",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(42 100 109)"
-    },
-    "--usa-color-cyan-70": {
-        "css": "--usa-color-cyan-70",
-        "path": "color.usa.color.cyan.70",
-        "figma": "!-usa/color/cyan/70",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(44 74 78)"
-    },
-    "--usa-color-cyan-80": {
-        "css": "--usa-color-cyan-80",
-        "path": "color.usa.color.cyan.80",
-        "figma": "!-usa/color/cyan/80",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(32 49 51)"
-    },
-    "--usa-color-cyan-90": {
-        "css": "--usa-color-cyan-90",
-        "path": "color.usa.color.cyan.90",
-        "figma": "!-usa/color/cyan/90",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(17 24 25)"
-    },
-    "--usa-color-cyan-5v": {
-        "css": "--usa-color-cyan-5v",
-        "path": "color.usa.color.cyan.5v",
-        "figma": "!-usa/color/cyan/5v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(229 250 255)"
-    },
-    "--usa-color-cyan-10v": {
-        "css": "--usa-color-cyan-10v",
-        "path": "color.usa.color.cyan.10v",
-        "figma": "!-usa/color/cyan/10v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(168 242 255)"
-    },
-    "--usa-color-cyan-20v": {
-        "css": "--usa-color-cyan-20v",
-        "path": "color.usa.color.cyan.20v",
-        "figma": "!-usa/color/cyan/20v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(82 218 242)"
-    },
-    "--usa-color-cyan-30v": {
-        "css": "--usa-color-cyan-30v",
-        "path": "color.usa.color.cyan.30v",
-        "figma": "!-usa/color/cyan/30v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(0 189 227)"
-    },
-    "--usa-color-cyan-40v": {
-        "css": "--usa-color-cyan-40v",
-        "path": "color.usa.color.cyan.40v",
-        "figma": "!-usa/color/cyan/40v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(0 158 193)"
-    },
-    "--usa-color-cyan-50v": {
-        "css": "--usa-color-cyan-50v",
-        "path": "color.usa.color.cyan.50v",
-        "figma": "!-usa/color/cyan/50v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(0 129 161)"
-    },
-    "--usa-color-cyan-60v": {
-        "css": "--usa-color-cyan-60v",
-        "path": "color.usa.color.cyan.60v",
-        "figma": "!-usa/color/cyan/60v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(0 104 125)"
-    },
-    "--usa-color-cyan-70v": {
-        "css": "--usa-color-cyan-70v",
-        "path": "color.usa.color.cyan.70v",
-        "figma": "!-usa/color/cyan/70v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(14 79 92)"
-    },
-    "--usa-color-cyan-80v": {
-        "css": "--usa-color-cyan-80v",
-        "path": "color.usa.color.cyan.80v",
-        "figma": "!-usa/color/cyan/80v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(9 59 68)"
-    },
-    "--usa-color-blue-5": {
-        "css": "--usa-color-blue-5",
-        "path": "color.usa.color.blue.5",
-        "figma": "!-usa/color/blue/5",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(239 246 251)"
-    },
-    "--usa-color-blue-10": {
-        "css": "--usa-color-blue-10",
-        "path": "color.usa.color.blue.10",
-        "figma": "!-usa/color/blue/10",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(217 232 246)"
-    },
-    "--usa-color-blue-20": {
-        "css": "--usa-color-blue-20",
-        "path": "color.usa.color.blue.20",
-        "figma": "!-usa/color/blue/20",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(170 205 236)"
-    },
-    "--usa-color-blue-30": {
-        "css": "--usa-color-blue-30",
-        "path": "color.usa.color.blue.30",
-        "figma": "!-usa/color/blue/30",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(115 179 231)"
-    },
-    "--usa-color-blue-40": {
-        "css": "--usa-color-blue-40",
-        "path": "color.usa.color.blue.40",
-        "figma": "!-usa/color/blue/40",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(79 151 209)"
-    },
-    "--usa-color-blue-50": {
-        "css": "--usa-color-blue-50",
-        "path": "color.usa.color.blue.50",
-        "figma": "!-usa/color/blue/50",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(35 120 195)"
-    },
-    "--usa-color-blue-60": {
-        "css": "--usa-color-blue-60",
-        "path": "color.usa.color.blue.60",
-        "figma": "!-usa/color/blue/60",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(44 96 138)"
-    },
-    "--usa-color-blue-70": {
-        "css": "--usa-color-blue-70",
-        "path": "color.usa.color.blue.70",
-        "figma": "!-usa/color/blue/70",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(39 72 99)"
-    },
-    "--usa-color-blue-80": {
-        "css": "--usa-color-blue-80",
-        "path": "color.usa.color.blue.80",
-        "figma": "!-usa/color/blue/80",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(31 48 62)"
-    },
-    "--usa-color-blue-90": {
-        "css": "--usa-color-blue-90",
-        "path": "color.usa.color.blue.90",
-        "figma": "!-usa/color/blue/90",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(17 24 29)"
-    },
-    "--usa-color-blue-5v": {
-        "css": "--usa-color-blue-5v",
-        "path": "color.usa.color.blue.5v",
-        "figma": "!-usa/color/blue/5v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(232 245 255)"
-    },
-    "--usa-color-blue-10v": {
-        "css": "--usa-color-blue-10v",
-        "path": "color.usa.color.blue.10v",
-        "figma": "!-usa/color/blue/10v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(207 232 255)"
-    },
-    "--usa-color-blue-20v": {
-        "css": "--usa-color-blue-20v",
-        "path": "color.usa.color.blue.20v",
-        "figma": "!-usa/color/blue/20v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(161 211 255)"
-    },
-    "--usa-color-blue-30v": {
-        "css": "--usa-color-blue-30v",
-        "path": "color.usa.color.blue.30v",
-        "figma": "!-usa/color/blue/30v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(88 180 255)"
-    },
-    "--usa-color-blue-40v": {
-        "css": "--usa-color-blue-40v",
-        "path": "color.usa.color.blue.40v",
-        "figma": "!-usa/color/blue/40v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(36 145 255)"
-    },
-    "--usa-color-blue-50v": {
-        "css": "--usa-color-blue-50v",
-        "path": "color.usa.color.blue.50v",
-        "figma": "!-usa/color/blue/50v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(0 118 214)"
-    },
-    "--usa-color-blue-60v": {
-        "css": "--usa-color-blue-60v",
-        "path": "color.usa.color.blue.60v",
-        "figma": "!-usa/color/blue/60v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(0 94 162)"
-    },
-    "--usa-color-blue-70v": {
-        "css": "--usa-color-blue-70v",
-        "path": "color.usa.color.blue.70v",
-        "figma": "!-usa/color/blue/70v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(11 71 120)"
-    },
-    "--usa-color-blue-80v": {
-        "css": "--usa-color-blue-80v",
-        "path": "color.usa.color.blue.80v",
-        "figma": "!-usa/color/blue/80v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(17 47 78)"
-    },
-    "--usa-color-blue-cool-5": {
-        "css": "--usa-color-blue-cool-5",
-        "path": "color.usa.color.blue-cool.5",
-        "figma": "!-usa/color/blue-cool/5",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(231 242 245)"
-    },
-    "--usa-color-blue-cool-10": {
-        "css": "--usa-color-blue-cool-10",
-        "path": "color.usa.color.blue-cool.10",
-        "figma": "!-usa/color/blue-cool/10",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(218 233 238)"
-    },
-    "--usa-color-blue-cool-20": {
-        "css": "--usa-color-blue-cool-20",
-        "path": "color.usa.color.blue-cool.20",
-        "figma": "!-usa/color/blue-cool/20",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(173 207 220)"
-    },
-    "--usa-color-blue-cool-30": {
-        "css": "--usa-color-blue-cool-30",
-        "path": "color.usa.color.blue-cool.30",
-        "figma": "!-usa/color/blue-cool/30",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(130 180 201)"
-    },
-    "--usa-color-blue-cool-40": {
-        "css": "--usa-color-blue-cool-40",
-        "path": "color.usa.color.blue-cool.40",
-        "figma": "!-usa/color/blue-cool/40",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(100 153 175)"
-    },
-    "--usa-color-blue-cool-50": {
-        "css": "--usa-color-blue-cool-50",
-        "path": "color.usa.color.blue-cool.50",
-        "figma": "!-usa/color/blue-cool/50",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(58 125 149)"
-    },
-    "--usa-color-blue-cool-60": {
-        "css": "--usa-color-blue-cool-60",
-        "path": "color.usa.color.blue-cool.60",
-        "figma": "!-usa/color/blue-cool/60",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(46 98 118)"
-    },
-    "--usa-color-blue-cool-70": {
-        "css": "--usa-color-blue-cool-70",
-        "path": "color.usa.color.blue-cool.70",
-        "figma": "!-usa/color/blue-cool/70",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(34 74 88)"
-    },
-    "--usa-color-blue-cool-80": {
-        "css": "--usa-color-blue-cool-80",
-        "path": "color.usa.color.blue-cool.80",
-        "figma": "!-usa/color/blue-cool/80",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(20 51 61)"
-    },
-    "--usa-color-blue-cool-90": {
-        "css": "--usa-color-blue-cool-90",
-        "path": "color.usa.color.blue-cool.90",
-        "figma": "!-usa/color/blue-cool/90",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(15 25 28)"
-    },
-    "--usa-color-blue-cool-5v": {
-        "css": "--usa-color-blue-cool-5v",
-        "path": "color.usa.color.blue-cool.5v",
-        "figma": "!-usa/color/blue-cool/5v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(225 243 248)"
-    },
-    "--usa-color-blue-cool-10v": {
-        "css": "--usa-color-blue-cool-10v",
-        "path": "color.usa.color.blue-cool.10v",
-        "figma": "!-usa/color/blue-cool/10v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(195 235 250)"
-    },
-    "--usa-color-blue-cool-20v": {
-        "css": "--usa-color-blue-cool-20v",
-        "path": "color.usa.color.blue-cool.20v",
-        "figma": "!-usa/color/blue-cool/20v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(151 212 234)"
-    },
-    "--usa-color-blue-cool-30v": {
-        "css": "--usa-color-blue-cool-30v",
-        "path": "color.usa.color.blue-cool.30v",
-        "figma": "!-usa/color/blue-cool/30v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(89 185 222)"
-    },
-    "--usa-color-blue-cool-40v": {
-        "css": "--usa-color-blue-cool-40v",
-        "path": "color.usa.color.blue-cool.40v",
-        "figma": "!-usa/color/blue-cool/40v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(40 160 203)"
-    },
-    "--usa-color-blue-cool-50v": {
-        "css": "--usa-color-blue-cool-50v",
-        "path": "color.usa.color.blue-cool.50v",
-        "figma": "!-usa/color/blue-cool/50v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(13 126 162)"
-    },
-    "--usa-color-blue-cool-60v": {
-        "css": "--usa-color-blue-cool-60v",
-        "path": "color.usa.color.blue-cool.60v",
-        "figma": "!-usa/color/blue-cool/60v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(7 100 141)"
-    },
-    "--usa-color-blue-cool-70v": {
-        "css": "--usa-color-blue-cool-70v",
-        "path": "color.usa.color.blue-cool.70v",
-        "figma": "!-usa/color/blue-cool/70v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(7 75 105)"
-    },
-    "--usa-color-blue-cool-80v": {
-        "css": "--usa-color-blue-cool-80v",
-        "path": "color.usa.color.blue-cool.80v",
-        "figma": "!-usa/color/blue-cool/80v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(0 45 63)"
-    },
-    "--usa-color-blue-warm-5": {
-        "css": "--usa-color-blue-warm-5",
-        "path": "color.usa.color.blue-warm.5",
-        "figma": "!-usa/color/blue-warm/5",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(236 241 247)"
-    },
-    "--usa-color-blue-warm-10": {
-        "css": "--usa-color-blue-warm-10",
-        "path": "color.usa.color.blue-warm.10",
-        "figma": "!-usa/color/blue-warm/10",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(225 231 241)"
-    },
-    "--usa-color-blue-warm-20": {
-        "css": "--usa-color-blue-warm-20",
-        "path": "color.usa.color.blue-warm.20",
-        "figma": "!-usa/color/blue-warm/20",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(187 202 228)"
-    },
-    "--usa-color-blue-warm-30": {
-        "css": "--usa-color-blue-warm-30",
-        "path": "color.usa.color.blue-warm.30",
-        "figma": "!-usa/color/blue-warm/30",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(152 175 210)"
-    },
-    "--usa-color-blue-warm-40": {
-        "css": "--usa-color-blue-warm-40",
-        "path": "color.usa.color.blue-warm.40",
-        "figma": "!-usa/color/blue-warm/40",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(114 146 199)"
-    },
-    "--usa-color-blue-warm-50": {
-        "css": "--usa-color-blue-warm-50",
-        "path": "color.usa.color.blue-warm.50",
-        "figma": "!-usa/color/blue-warm/50",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(74 119 180)"
-    },
-    "--usa-color-blue-warm-60": {
-        "css": "--usa-color-blue-warm-60",
-        "path": "color.usa.color.blue-warm.60",
-        "figma": "!-usa/color/blue-warm/60",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(52 93 150)"
-    },
-    "--usa-color-blue-warm-70": {
-        "css": "--usa-color-blue-warm-70",
-        "path": "color.usa.color.blue-warm.70",
-        "figma": "!-usa/color/blue-warm/70",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(47 70 104)"
-    },
-    "--usa-color-blue-warm-80": {
-        "css": "--usa-color-blue-warm-80",
-        "path": "color.usa.color.blue-warm.80",
-        "figma": "!-usa/color/blue-warm/80",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(37 47 62)"
-    },
-    "--usa-color-blue-warm-90": {
-        "css": "--usa-color-blue-warm-90",
-        "path": "color.usa.color.blue-warm.90",
-        "figma": "!-usa/color/blue-warm/90",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(19 23 31)"
-    },
-    "--usa-color-blue-warm-5v": {
-        "css": "--usa-color-blue-warm-5v",
-        "path": "color.usa.color.blue-warm.5v",
-        "figma": "!-usa/color/blue-warm/5v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(237 245 255)"
-    },
-    "--usa-color-blue-warm-10v": {
-        "css": "--usa-color-blue-warm-10v",
-        "path": "color.usa.color.blue-warm.10v",
-        "figma": "!-usa/color/blue-warm/10v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(212 229 255)"
-    },
-    "--usa-color-blue-warm-20v": {
-        "css": "--usa-color-blue-warm-20v",
-        "path": "color.usa.color.blue-warm.20v",
-        "figma": "!-usa/color/blue-warm/20v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(173 205 255)"
-    },
-    "--usa-color-blue-warm-30v": {
-        "css": "--usa-color-blue-warm-30v",
-        "path": "color.usa.color.blue-warm.30v",
-        "figma": "!-usa/color/blue-warm/30v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(129 174 252)"
-    },
-    "--usa-color-blue-warm-40v": {
-        "css": "--usa-color-blue-warm-40v",
-        "path": "color.usa.color.blue-warm.40v",
-        "figma": "!-usa/color/blue-warm/40v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(89 148 246)"
-    },
-    "--usa-color-blue-warm-50v": {
-        "css": "--usa-color-blue-warm-50v",
-        "path": "color.usa.color.blue-warm.50v",
-        "figma": "!-usa/color/blue-warm/50v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(38 114 222)"
-    },
-    "--usa-color-blue-warm-60v": {
-        "css": "--usa-color-blue-warm-60v",
-        "path": "color.usa.color.blue-warm.60v",
-        "figma": "!-usa/color/blue-warm/60v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(0 80 216)"
-    },
-    "--usa-color-blue-warm-70v": {
-        "css": "--usa-color-blue-warm-70v",
-        "path": "color.usa.color.blue-warm.70v",
-        "figma": "!-usa/color/blue-warm/70v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(26 68 128)"
-    },
-    "--usa-color-blue-warm-80v": {
-        "css": "--usa-color-blue-warm-80v",
-        "path": "color.usa.color.blue-warm.80v",
-        "figma": "!-usa/color/blue-warm/80v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(22 46 81)"
-    },
-    "--usa-color-indigo-5": {
-        "css": "--usa-color-indigo-5",
-        "path": "color.usa.color.indigo.5",
-        "figma": "!-usa/color/indigo/5",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(239 239 248)"
-    },
-    "--usa-color-indigo-10": {
-        "css": "--usa-color-indigo-10",
-        "path": "color.usa.color.indigo.10",
-        "figma": "!-usa/color/indigo/10",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(229 228 250)"
-    },
-    "--usa-color-indigo-20": {
-        "css": "--usa-color-indigo-20",
-        "path": "color.usa.color.indigo.20",
-        "figma": "!-usa/color/indigo/20",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(197 197 243)"
-    },
-    "--usa-color-indigo-30": {
-        "css": "--usa-color-indigo-30",
-        "path": "color.usa.color.indigo.30",
-        "figma": "!-usa/color/indigo/30",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(165 168 235)"
-    },
-    "--usa-color-indigo-40": {
-        "css": "--usa-color-indigo-40",
-        "path": "color.usa.color.indigo.40",
-        "figma": "!-usa/color/indigo/40",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(136 137 219)"
-    },
-    "--usa-color-indigo-50": {
-        "css": "--usa-color-indigo-50",
-        "path": "color.usa.color.indigo.50",
-        "figma": "!-usa/color/indigo/50",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(103 108 200)"
-    },
-    "--usa-color-indigo-60": {
-        "css": "--usa-color-indigo-60",
-        "path": "color.usa.color.indigo.60",
-        "figma": "!-usa/color/indigo/60",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(77 82 175)"
-    },
-    "--usa-color-indigo-70": {
-        "css": "--usa-color-indigo-70",
-        "path": "color.usa.color.indigo.70",
-        "figma": "!-usa/color/indigo/70",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(61 64 118)"
-    },
-    "--usa-color-indigo-80": {
-        "css": "--usa-color-indigo-80",
-        "path": "color.usa.color.indigo.80",
-        "figma": "!-usa/color/indigo/80",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(43 44 64)"
-    },
-    "--usa-color-indigo-90": {
-        "css": "--usa-color-indigo-90",
-        "path": "color.usa.color.indigo.90",
-        "figma": "!-usa/color/indigo/90",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(22 23 31)"
-    },
-    "--usa-color-indigo-5v": {
-        "css": "--usa-color-indigo-5v",
-        "path": "color.usa.color.indigo.5v",
-        "figma": "!-usa/color/indigo/5v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(240 240 255)"
-    },
-    "--usa-color-indigo-10v": {
-        "css": "--usa-color-indigo-10v",
-        "path": "color.usa.color.indigo.10v",
-        "figma": "!-usa/color/indigo/10v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(224 224 255)"
-    },
-    "--usa-color-indigo-20v": {
-        "css": "--usa-color-indigo-20v",
-        "path": "color.usa.color.indigo.20v",
-        "figma": "!-usa/color/indigo/20v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(204 206 255)"
-    },
-    "--usa-color-indigo-30v": {
-        "css": "--usa-color-indigo-30v",
-        "path": "color.usa.color.indigo.30v",
-        "figma": "!-usa/color/indigo/30v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(163 167 250)"
-    },
-    "--usa-color-indigo-40v": {
-        "css": "--usa-color-indigo-40v",
-        "path": "color.usa.color.indigo.40v",
-        "figma": "!-usa/color/indigo/40v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(130 137 255)"
-    },
-    "--usa-color-indigo-50v": {
-        "css": "--usa-color-indigo-50v",
-        "path": "color.usa.color.indigo.50v",
-        "figma": "!-usa/color/indigo/50v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(101 107 215)"
-    },
-    "--usa-color-indigo-60v": {
-        "css": "--usa-color-indigo-60v",
-        "path": "color.usa.color.indigo.60v",
-        "figma": "!-usa/color/indigo/60v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(74 80 196)"
-    },
-    "--usa-color-indigo-70v": {
-        "css": "--usa-color-indigo-70v",
-        "path": "color.usa.color.indigo.70v",
-        "figma": "!-usa/color/indigo/70v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(51 51 163)"
-    },
-    "--usa-color-indigo-80v": {
-        "css": "--usa-color-indigo-80v",
-        "path": "color.usa.color.indigo.80v",
-        "figma": "!-usa/color/indigo/80v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(33 36 99)"
-    },
-    "--usa-color-indigo-cool-5": {
-        "css": "--usa-color-indigo-cool-5",
-        "path": "color.usa.color.indigo-cool.5",
-        "figma": "!-usa/color/indigo-cool/5",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(238 240 249)"
-    },
-    "--usa-color-indigo-cool-10": {
-        "css": "--usa-color-indigo-cool-10",
-        "path": "color.usa.color.indigo-cool.10",
-        "figma": "!-usa/color/indigo-cool/10",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(225 230 249)"
-    },
-    "--usa-color-indigo-cool-20": {
-        "css": "--usa-color-indigo-cool-20",
-        "path": "color.usa.color.indigo-cool.20",
-        "figma": "!-usa/color/indigo-cool/20",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(187 200 245)"
-    },
-    "--usa-color-indigo-cool-30": {
-        "css": "--usa-color-indigo-cool-30",
-        "path": "color.usa.color.indigo-cool.30",
-        "figma": "!-usa/color/indigo-cool/30",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(150 171 238)"
-    },
-    "--usa-color-indigo-cool-40": {
-        "css": "--usa-color-indigo-cool-40",
-        "path": "color.usa.color.indigo-cool.40",
-        "figma": "!-usa/color/indigo-cool/40",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(107 142 232)"
-    },
-    "--usa-color-indigo-cool-50": {
-        "css": "--usa-color-indigo-cool-50",
-        "path": "color.usa.color.indigo-cool.50",
-        "figma": "!-usa/color/indigo-cool/50",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(73 111 216)"
-    },
-    "--usa-color-indigo-cool-60": {
-        "css": "--usa-color-indigo-cool-60",
-        "path": "color.usa.color.indigo-cool.60",
-        "figma": "!-usa/color/indigo-cool/60",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(63 87 166)"
-    },
-    "--usa-color-indigo-cool-70": {
-        "css": "--usa-color-indigo-cool-70",
-        "path": "color.usa.color.indigo-cool.70",
-        "figma": "!-usa/color/indigo-cool/70",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(55 66 116)"
-    },
-    "--usa-color-indigo-cool-80": {
-        "css": "--usa-color-indigo-cool-80",
-        "path": "color.usa.color.indigo-cool.80",
-        "figma": "!-usa/color/indigo-cool/80",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(41 45 66)"
-    },
-    "--usa-color-indigo-cool-90": {
-        "css": "--usa-color-indigo-cool-90",
-        "path": "color.usa.color.indigo-cool.90",
-        "figma": "!-usa/color/indigo-cool/90",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(21 22 34)"
-    },
-    "--usa-color-indigo-cool-5v": {
-        "css": "--usa-color-indigo-cool-5v",
-        "path": "color.usa.color.indigo-cool.5v",
-        "figma": "!-usa/color/indigo-cool/5v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(237 240 255)"
-    },
-    "--usa-color-indigo-cool-10v": {
-        "css": "--usa-color-indigo-cool-10v",
-        "path": "color.usa.color.indigo-cool.10v",
-        "figma": "!-usa/color/indigo-cool/10v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(222 229 255)"
-    },
-    "--usa-color-indigo-cool-20v": {
-        "css": "--usa-color-indigo-cool-20v",
-        "path": "color.usa.color.indigo-cool.20v",
-        "figma": "!-usa/color/indigo-cool/20v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(184 200 255)"
-    },
-    "--usa-color-indigo-cool-30v": {
-        "css": "--usa-color-indigo-cool-30v",
-        "path": "color.usa.color.indigo-cool.30v",
-        "figma": "!-usa/color/indigo-cool/30v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(148 173 255)"
-    },
-    "--usa-color-indigo-cool-40v": {
-        "css": "--usa-color-indigo-cool-40v",
-        "path": "color.usa.color.indigo-cool.40v",
-        "figma": "!-usa/color/indigo-cool/40v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(98 142 244)"
-    },
-    "--usa-color-indigo-cool-50v": {
-        "css": "--usa-color-indigo-cool-50v",
-        "path": "color.usa.color.indigo-cool.50v",
-        "figma": "!-usa/color/indigo-cool/50v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(72 102 255)"
-    },
-    "--usa-color-indigo-cool-60v": {
-        "css": "--usa-color-indigo-cool-60v",
-        "path": "color.usa.color.indigo-cool.60v",
-        "figma": "!-usa/color/indigo-cool/60v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(62 77 237)"
-    },
-    "--usa-color-indigo-cool-70v": {
-        "css": "--usa-color-indigo-cool-70v",
-        "path": "color.usa.color.indigo-cool.70v",
-        "figma": "!-usa/color/indigo-cool/70v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(34 47 191)"
-    },
-    "--usa-color-indigo-cool-80v": {
-        "css": "--usa-color-indigo-cool-80v",
-        "path": "color.usa.color.indigo-cool.80v",
-        "figma": "!-usa/color/indigo-cool/80v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(27 43 133)"
-    },
-    "--usa-color-indigo-warm-5": {
-        "css": "--usa-color-indigo-warm-5",
-        "path": "color.usa.color.indigo-warm.5",
-        "figma": "!-usa/color/indigo-warm/5",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(241 239 247)"
-    },
-    "--usa-color-indigo-warm-10": {
-        "css": "--usa-color-indigo-warm-10",
-        "path": "color.usa.color.indigo-warm.10",
-        "figma": "!-usa/color/indigo-warm/10",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(231 227 250)"
-    },
-    "--usa-color-indigo-warm-20": {
-        "css": "--usa-color-indigo-warm-20",
-        "path": "color.usa.color.indigo-warm.20",
-        "figma": "!-usa/color/indigo-warm/20",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(203 196 242)"
-    },
-    "--usa-color-indigo-warm-30": {
-        "css": "--usa-color-indigo-warm-30",
-        "path": "color.usa.color.indigo-warm.30",
-        "figma": "!-usa/color/indigo-warm/30",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(175 165 232)"
-    },
-    "--usa-color-indigo-warm-40": {
-        "css": "--usa-color-indigo-warm-40",
-        "path": "color.usa.color.indigo-warm.40",
-        "figma": "!-usa/color/indigo-warm/40",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(146 135 216)"
-    },
-    "--usa-color-indigo-warm-50": {
-        "css": "--usa-color-indigo-warm-50",
-        "path": "color.usa.color.indigo-warm.50",
-        "figma": "!-usa/color/indigo-warm/50",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(118 101 209)"
-    },
-    "--usa-color-indigo-warm-60": {
-        "css": "--usa-color-indigo-warm-60",
-        "path": "color.usa.color.indigo-warm.60",
-        "figma": "!-usa/color/indigo-warm/60",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(94 81 158)"
-    },
-    "--usa-color-indigo-warm-70": {
-        "css": "--usa-color-indigo-warm-70",
-        "path": "color.usa.color.indigo-warm.70",
-        "figma": "!-usa/color/indigo-warm/70",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(69 60 123)"
-    },
-    "--usa-color-indigo-warm-80": {
-        "css": "--usa-color-indigo-warm-80",
-        "path": "color.usa.color.indigo-warm.80",
-        "figma": "!-usa/color/indigo-warm/80",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(46 44 64)"
-    },
-    "--usa-color-indigo-warm-90": {
-        "css": "--usa-color-indigo-warm-90",
-        "path": "color.usa.color.indigo-warm.90",
-        "figma": "!-usa/color/indigo-warm/90",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(24 22 29)"
-    },
-    "--usa-color-indigo-warm-5v": {
-        "css": "--usa-color-indigo-warm-5v",
-        "path": "color.usa.color.indigo-warm.5v",
-        "figma": "!-usa/color/indigo-warm/5v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(245 242 255)"
-    },
-    "--usa-color-indigo-warm-10v": {
-        "css": "--usa-color-indigo-warm-10v",
-        "path": "color.usa.color.indigo-warm.10v",
-        "figma": "!-usa/color/indigo-warm/10v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(228 222 255)"
-    },
-    "--usa-color-indigo-warm-20v": {
-        "css": "--usa-color-indigo-warm-20v",
-        "path": "color.usa.color.indigo-warm.20v",
-        "figma": "!-usa/color/indigo-warm/20v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(207 196 253)"
-    },
-    "--usa-color-indigo-warm-30v": {
-        "css": "--usa-color-indigo-warm-30v",
-        "path": "color.usa.color.indigo-warm.30v",
-        "figma": "!-usa/color/indigo-warm/30v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(182 159 255)"
-    },
-    "--usa-color-indigo-warm-40v": {
-        "css": "--usa-color-indigo-warm-40v",
-        "path": "color.usa.color.indigo-warm.40v",
-        "figma": "!-usa/color/indigo-warm/40v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(150 126 251)"
-    },
-    "--usa-color-indigo-warm-50v": {
-        "css": "--usa-color-indigo-warm-50v",
-        "path": "color.usa.color.indigo-warm.50v",
-        "figma": "!-usa/color/indigo-warm/50v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(116 95 233)"
-    },
-    "--usa-color-indigo-warm-60v": {
-        "css": "--usa-color-indigo-warm-60v",
-        "path": "color.usa.color.indigo-warm.60v",
-        "figma": "!-usa/color/indigo-warm/60v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(89 66 210)"
-    },
-    "--usa-color-indigo-warm-70v": {
-        "css": "--usa-color-indigo-warm-70v",
-        "path": "color.usa.color.indigo-warm.70v",
-        "figma": "!-usa/color/indigo-warm/70v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(61 44 157)"
-    },
-    "--usa-color-indigo-warm-80v": {
-        "css": "--usa-color-indigo-warm-80v",
-        "path": "color.usa.color.indigo-warm.80v",
-        "figma": "!-usa/color/indigo-warm/80v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(38 31 91)"
-    },
-    "--usa-color-violet-5": {
-        "css": "--usa-color-violet-5",
-        "path": "color.usa.color.violet.5",
-        "figma": "!-usa/color/violet/5",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(244 241 249)"
-    },
-    "--usa-color-violet-10": {
-        "css": "--usa-color-violet-10",
-        "path": "color.usa.color.violet.10",
-        "figma": "!-usa/color/violet/10",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(235 227 249)"
-    },
-    "--usa-color-violet-20": {
-        "css": "--usa-color-violet-20",
-        "path": "color.usa.color.violet.20",
-        "figma": "!-usa/color/violet/20",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(208 195 233)"
-    },
-    "--usa-color-violet-30": {
-        "css": "--usa-color-violet-30",
-        "path": "color.usa.color.violet.30",
-        "figma": "!-usa/color/violet/30",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(184 162 227)"
-    },
-    "--usa-color-violet-40": {
-        "css": "--usa-color-violet-40",
-        "path": "color.usa.color.violet.40",
-        "figma": "!-usa/color/violet/40",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(157 132 210)"
-    },
-    "--usa-color-violet-50": {
-        "css": "--usa-color-violet-50",
-        "path": "color.usa.color.violet.50",
-        "figma": "!-usa/color/violet/50",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(129 104 179)"
-    },
-    "--usa-color-violet-60": {
-        "css": "--usa-color-violet-60",
-        "path": "color.usa.color.violet.60",
-        "figma": "!-usa/color/violet/60",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(102 81 144)"
-    },
-    "--usa-color-violet-70": {
-        "css": "--usa-color-violet-70",
-        "path": "color.usa.color.violet.70",
-        "figma": "!-usa/color/violet/70",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(76 61 105)"
-    },
-    "--usa-color-violet-80": {
-        "css": "--usa-color-violet-80",
-        "path": "color.usa.color.violet.80",
-        "figma": "!-usa/color/violet/80",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(49 43 63)"
-    },
-    "--usa-color-violet-90": {
-        "css": "--usa-color-violet-90",
-        "path": "color.usa.color.violet.90",
-        "figma": "!-usa/color/violet/90",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(24 22 29)"
-    },
-    "--usa-color-violet-5v": {
-        "css": "--usa-color-violet-5v",
-        "path": "color.usa.color.violet.5v",
-        "figma": "!-usa/color/violet/5v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(247 242 255)"
-    },
-    "--usa-color-violet-10v": {
-        "css": "--usa-color-violet-10v",
-        "path": "color.usa.color.violet.10v",
-        "figma": "!-usa/color/violet/10v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(237 227 255)"
-    },
-    "--usa-color-violet-20v": {
-        "css": "--usa-color-violet-20v",
-        "path": "color.usa.color.violet.20v",
-        "figma": "!-usa/color/violet/20v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(213 191 255)"
-    },
-    "--usa-color-violet-30v": {
-        "css": "--usa-color-violet-30v",
-        "path": "color.usa.color.violet.30v",
-        "figma": "!-usa/color/violet/30v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(195 157 235)"
-    },
-    "--usa-color-violet-40v": {
-        "css": "--usa-color-violet-40v",
-        "path": "color.usa.color.violet.40v",
-        "figma": "!-usa/color/violet/40v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(173 121 233)"
-    },
-    "--usa-color-violet-50v": {
-        "css": "--usa-color-violet-50v",
-        "path": "color.usa.color.violet.50v",
-        "figma": "!-usa/color/violet/50v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(147 85 220)"
-    },
-    "--usa-color-violet-60v": {
-        "css": "--usa-color-violet-60v",
-        "path": "color.usa.color.violet.60v",
-        "figma": "!-usa/color/violet/60v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(120 60 185)"
-    },
-    "--usa-color-violet-70v": {
-        "css": "--usa-color-violet-70v",
-        "path": "color.usa.color.violet.70v",
-        "figma": "!-usa/color/violet/70v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(84 39 143)"
-    },
-    "--usa-color-violet-80v": {
-        "css": "--usa-color-violet-80v",
-        "path": "color.usa.color.violet.80v",
-        "figma": "!-usa/color/violet/80v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(57 33 94)"
-    },
-    "--usa-color-violet-warm-5": {
-        "css": "--usa-color-violet-warm-5",
-        "path": "color.usa.color.violet-warm.5",
-        "figma": "!-usa/color/violet-warm/5",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(248 240 249)"
-    },
-    "--usa-color-violet-warm-10": {
-        "css": "--usa-color-violet-warm-10",
-        "path": "color.usa.color.violet-warm.10",
-        "figma": "!-usa/color/violet-warm/10",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(246 223 248)"
-    },
-    "--usa-color-violet-warm-20": {
-        "css": "--usa-color-violet-warm-20",
-        "path": "color.usa.color.violet-warm.20",
-        "figma": "!-usa/color/violet-warm/20",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(226 190 228)"
-    },
-    "--usa-color-violet-warm-30": {
-        "css": "--usa-color-violet-warm-30",
-        "path": "color.usa.color.violet-warm.30",
-        "figma": "!-usa/color/violet-warm/30",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(210 154 216)"
-    },
-    "--usa-color-violet-warm-40": {
-        "css": "--usa-color-violet-warm-40",
-        "path": "color.usa.color.violet-warm.40",
-        "figma": "!-usa/color/violet-warm/40",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(191 119 200)"
-    },
-    "--usa-color-violet-warm-50": {
-        "css": "--usa-color-violet-warm-50",
-        "path": "color.usa.color.violet-warm.50",
-        "figma": "!-usa/color/violet-warm/50",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(176 74 189)"
-    },
-    "--usa-color-violet-warm-60": {
-        "css": "--usa-color-violet-warm-60",
-        "path": "color.usa.color.violet-warm.60",
-        "figma": "!-usa/color/violet-warm/60",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(134 67 129)"
-    },
-    "--usa-color-violet-warm-70": {
-        "css": "--usa-color-violet-warm-70",
-        "path": "color.usa.color.violet-warm.70",
-        "figma": "!-usa/color/violet-warm/70",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(92 57 90)"
-    },
-    "--usa-color-violet-warm-80": {
-        "css": "--usa-color-violet-warm-80",
-        "path": "color.usa.color.violet-warm.80",
-        "figma": "!-usa/color/violet-warm/80",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(56 41 54)"
-    },
-    "--usa-color-violet-warm-90": {
-        "css": "--usa-color-violet-warm-90",
-        "path": "color.usa.color.violet-warm.90",
-        "figma": "!-usa/color/violet-warm/90",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(27 21 27)"
-    },
-    "--usa-color-violet-warm-5v": {
-        "css": "--usa-color-violet-warm-5v",
-        "path": "color.usa.color.violet-warm.5v",
-        "figma": "!-usa/color/violet-warm/5v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(254 242 255)"
-    },
-    "--usa-color-violet-warm-10v": {
-        "css": "--usa-color-violet-warm-10v",
-        "path": "color.usa.color.violet-warm.10v",
-        "figma": "!-usa/color/violet-warm/10v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(251 220 255)"
-    },
-    "--usa-color-violet-warm-20v": {
-        "css": "--usa-color-violet-warm-20v",
-        "path": "color.usa.color.violet-warm.20v",
-        "figma": "!-usa/color/violet-warm/20v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(244 178 255)"
-    },
-    "--usa-color-violet-warm-30v": {
-        "css": "--usa-color-violet-warm-30v",
-        "path": "color.usa.color.violet-warm.30v",
-        "figma": "!-usa/color/violet-warm/30v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(238 131 255)"
-    },
-    "--usa-color-violet-warm-40v": {
-        "css": "--usa-color-violet-warm-40v",
-        "path": "color.usa.color.violet-warm.40v",
-        "figma": "!-usa/color/violet-warm/40v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(216 91 239)"
-    },
-    "--usa-color-violet-warm-50v": {
-        "css": "--usa-color-violet-warm-50v",
-        "path": "color.usa.color.violet-warm.50v",
-        "figma": "!-usa/color/violet-warm/50v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(190 50 208)"
-    },
-    "--usa-color-violet-warm-60v": {
-        "css": "--usa-color-violet-warm-60v",
-        "path": "color.usa.color.violet-warm.60v",
-        "figma": "!-usa/color/violet-warm/60v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(147 52 140)"
-    },
-    "--usa-color-violet-warm-70v": {
-        "css": "--usa-color-violet-warm-70v",
-        "path": "color.usa.color.violet-warm.70v",
-        "figma": "!-usa/color/violet-warm/70v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(113 30 108)"
-    },
-    "--usa-color-violet-warm-80v": {
-        "css": "--usa-color-violet-warm-80v",
-        "path": "color.usa.color.violet-warm.80v",
-        "figma": "!-usa/color/violet-warm/80v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(72 20 65)"
-    },
-    "--usa-color-magenta-5": {
-        "css": "--usa-color-magenta-5",
-        "path": "color.usa.color.magenta.5",
-        "figma": "!-usa/color/magenta/5",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(249 240 242)"
-    },
-    "--usa-color-magenta-10": {
-        "css": "--usa-color-magenta-10",
-        "path": "color.usa.color.magenta.10",
-        "figma": "!-usa/color/magenta/10",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(246 225 232)"
-    },
-    "--usa-color-magenta-20": {
-        "css": "--usa-color-magenta-20",
-        "path": "color.usa.color.magenta.20",
-        "figma": "!-usa/color/magenta/20",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(240 187 204)"
-    },
-    "--usa-color-magenta-30": {
-        "css": "--usa-color-magenta-30",
-        "path": "color.usa.color.magenta.30",
-        "figma": "!-usa/color/magenta/30",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(232 149 179)"
-    },
-    "--usa-color-magenta-40": {
-        "css": "--usa-color-magenta-40",
-        "path": "color.usa.color.magenta.40",
-        "figma": "!-usa/color/magenta/40",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(224 105 159)"
-    },
-    "--usa-color-magenta-50": {
-        "css": "--usa-color-magenta-50",
-        "path": "color.usa.color.magenta.50",
-        "figma": "!-usa/color/magenta/50",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(200 66 129)"
-    },
-    "--usa-color-magenta-60": {
-        "css": "--usa-color-magenta-60",
-        "path": "color.usa.color.magenta.60",
-        "figma": "!-usa/color/magenta/60",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(139 69 102)"
-    },
-    "--usa-color-magenta-70": {
-        "css": "--usa-color-magenta-70",
-        "path": "color.usa.color.magenta.70",
-        "figma": "!-usa/color/magenta/70",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(102 54 75)"
-    },
-    "--usa-color-magenta-80": {
-        "css": "--usa-color-magenta-80",
-        "path": "color.usa.color.magenta.80",
-        "figma": "!-usa/color/magenta/80",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(64 39 49)"
-    },
-    "--usa-color-magenta-90": {
-        "css": "--usa-color-magenta-90",
-        "path": "color.usa.color.magenta.90",
-        "figma": "!-usa/color/magenta/90",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(27 22 23)"
-    },
-    "--usa-color-magenta-5v": {
-        "css": "--usa-color-magenta-5v",
-        "path": "color.usa.color.magenta.5v",
-        "figma": "!-usa/color/magenta/5v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(255 242 245)"
-    },
-    "--usa-color-magenta-10v": {
-        "css": "--usa-color-magenta-10v",
-        "path": "color.usa.color.magenta.10v",
-        "figma": "!-usa/color/magenta/10v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(255 221 234)"
-    },
-    "--usa-color-magenta-20v": {
-        "css": "--usa-color-magenta-20v",
-        "path": "color.usa.color.magenta.20v",
-        "figma": "!-usa/color/magenta/20v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(255 180 207)"
-    },
-    "--usa-color-magenta-30v": {
-        "css": "--usa-color-magenta-30v",
-        "path": "color.usa.color.magenta.30v",
-        "figma": "!-usa/color/magenta/30v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(255 135 178)"
-    },
-    "--usa-color-magenta-40v": {
-        "css": "--usa-color-magenta-40v",
-        "path": "color.usa.color.magenta.40v",
-        "figma": "!-usa/color/magenta/40v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(253 68 150)"
-    },
-    "--usa-color-magenta-50v": {
-        "css": "--usa-color-magenta-50v",
-        "path": "color.usa.color.magenta.50v",
-        "figma": "!-usa/color/magenta/50v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(215 45 121)"
-    },
-    "--usa-color-magenta-60v": {
-        "css": "--usa-color-magenta-60v",
-        "path": "color.usa.color.magenta.60v",
-        "figma": "!-usa/color/magenta/60v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(171 33 101)"
-    },
-    "--usa-color-magenta-70v": {
-        "css": "--usa-color-magenta-70v",
-        "path": "color.usa.color.magenta.70v",
-        "figma": "!-usa/color/magenta/70v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(115 31 68)"
-    },
-    "--usa-color-magenta-80v": {
-        "css": "--usa-color-magenta-80v",
-        "path": "color.usa.color.magenta.80v",
-        "figma": "!-usa/color/magenta/80v",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(79 23 46)"
-    },
-    "--usa-color-gray-1": {
-        "css": "--usa-color-gray-1",
-        "path": "color.usa.color.gray.1",
-        "figma": "!-usa/color/gray/1",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(252 252 252)"
-    },
-    "--usa-color-gray-2": {
-        "css": "--usa-color-gray-2",
-        "path": "color.usa.color.gray.2",
-        "figma": "!-usa/color/gray/2",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(249 249 249)"
-    },
-    "--usa-color-gray-3": {
-        "css": "--usa-color-gray-3",
-        "path": "color.usa.color.gray.3",
-        "figma": "!-usa/color/gray/3",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(246 246 246)"
-    },
-    "--usa-color-gray-4": {
-        "css": "--usa-color-gray-4",
-        "path": "color.usa.color.gray.4",
-        "figma": "!-usa/color/gray/4",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(243 243 243)"
-    },
-    "--usa-color-gray-5": {
-        "css": "--usa-color-gray-5",
-        "path": "color.usa.color.gray.5",
-        "figma": "!-usa/color/gray/5",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(240 240 240)"
-    },
-    "--usa-color-gray-10": {
-        "css": "--usa-color-gray-10",
-        "path": "color.usa.color.gray.10",
-        "figma": "!-usa/color/gray/10",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(230 230 230)"
-    },
-    "--usa-color-gray-20": {
-        "css": "--usa-color-gray-20",
-        "path": "color.usa.color.gray.20",
-        "figma": "!-usa/color/gray/20",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(201 201 201)"
-    },
-    "--usa-color-gray-30": {
-        "css": "--usa-color-gray-30",
-        "path": "color.usa.color.gray.30",
-        "figma": "!-usa/color/gray/30",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(173 173 173)"
-    },
-    "--usa-color-gray-40": {
-        "css": "--usa-color-gray-40",
-        "path": "color.usa.color.gray.40",
-        "figma": "!-usa/color/gray/40",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(145 145 145)"
-    },
-    "--usa-color-gray-50": {
-        "css": "--usa-color-gray-50",
-        "path": "color.usa.color.gray.50",
-        "figma": "!-usa/color/gray/50",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(117 117 117)"
-    },
-    "--usa-color-gray-60": {
-        "css": "--usa-color-gray-60",
-        "path": "color.usa.color.gray.60",
-        "figma": "!-usa/color/gray/60",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(92 92 92)"
-    },
-    "--usa-color-gray-70": {
-        "css": "--usa-color-gray-70",
-        "path": "color.usa.color.gray.70",
-        "figma": "!-usa/color/gray/70",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(69 69 69)"
-    },
-    "--usa-color-gray-80": {
-        "css": "--usa-color-gray-80",
-        "path": "color.usa.color.gray.80",
-        "figma": "!-usa/color/gray/80",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(46 46 46)"
-    },
-    "--usa-color-gray-90": {
-        "css": "--usa-color-gray-90",
-        "path": "color.usa.color.gray.90",
-        "figma": "!-usa/color/gray/90",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(27 27 27)"
-    },
-    "--usa-color-gray-cool-1": {
-        "css": "--usa-color-gray-cool-1",
-        "path": "color.usa.color.gray-cool.1",
-        "figma": "!-usa/color/gray-cool/1",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(251 252 253)"
-    },
-    "--usa-color-gray-cool-2": {
-        "css": "--usa-color-gray-cool-2",
-        "path": "color.usa.color.gray-cool.2",
-        "figma": "!-usa/color/gray-cool/2",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(247 249 250)"
-    },
-    "--usa-color-gray-cool-3": {
-        "css": "--usa-color-gray-cool-3",
-        "path": "color.usa.color.gray-cool.3",
-        "figma": "!-usa/color/gray-cool/3",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(245 246 247)"
-    },
-    "--usa-color-gray-cool-4": {
-        "css": "--usa-color-gray-cool-4",
-        "path": "color.usa.color.gray-cool.4",
-        "figma": "!-usa/color/gray-cool/4",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(241 243 246)"
-    },
-    "--usa-color-gray-cool-5": {
-        "css": "--usa-color-gray-cool-5",
-        "path": "color.usa.color.gray-cool.5",
-        "figma": "!-usa/color/gray-cool/5",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(237 239 240)"
-    },
-    "--usa-color-gray-cool-10": {
-        "css": "--usa-color-gray-cool-10",
-        "path": "color.usa.color.gray-cool.10",
-        "figma": "!-usa/color/gray-cool/10",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(223 225 226)"
-    },
-    "--usa-color-gray-cool-20": {
-        "css": "--usa-color-gray-cool-20",
-        "path": "color.usa.color.gray-cool.20",
-        "figma": "!-usa/color/gray-cool/20",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(198 202 206)"
-    },
-    "--usa-color-gray-cool-30": {
-        "css": "--usa-color-gray-cool-30",
-        "path": "color.usa.color.gray-cool.30",
-        "figma": "!-usa/color/gray-cool/30",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(169 174 177)"
-    },
-    "--usa-color-gray-cool-40": {
-        "css": "--usa-color-gray-cool-40",
-        "path": "color.usa.color.gray-cool.40",
-        "figma": "!-usa/color/gray-cool/40",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(141 146 151)"
-    },
-    "--usa-color-gray-cool-50": {
-        "css": "--usa-color-gray-cool-50",
-        "path": "color.usa.color.gray-cool.50",
-        "figma": "!-usa/color/gray-cool/50",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(113 118 122)"
-    },
-    "--usa-color-gray-cool-60": {
-        "css": "--usa-color-gray-cool-60",
-        "path": "color.usa.color.gray-cool.60",
-        "figma": "!-usa/color/gray-cool/60",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(86 92 101)"
-    },
-    "--usa-color-gray-cool-70": {
-        "css": "--usa-color-gray-cool-70",
-        "path": "color.usa.color.gray-cool.70",
-        "figma": "!-usa/color/gray-cool/70",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(61 69 81)"
-    },
-    "--usa-color-gray-cool-80": {
-        "css": "--usa-color-gray-cool-80",
-        "path": "color.usa.color.gray-cool.80",
-        "figma": "!-usa/color/gray-cool/80",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(45 46 47)"
-    },
-    "--usa-color-gray-cool-90": {
-        "css": "--usa-color-gray-cool-90",
-        "path": "color.usa.color.gray-cool.90",
-        "figma": "!-usa/color/gray-cool/90",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(28 29 31)"
-    },
-    "--usa-color-gray-warm-1": {
-        "css": "--usa-color-gray-warm-1",
-        "path": "color.usa.color.gray-warm.1",
-        "figma": "!-usa/color/gray-warm/1",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(252 252 251)"
-    },
-    "--usa-color-gray-warm-2": {
-        "css": "--usa-color-gray-warm-2",
-        "path": "color.usa.color.gray-warm.2",
-        "figma": "!-usa/color/gray-warm/2",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(249 249 247)"
-    },
-    "--usa-color-gray-warm-3": {
-        "css": "--usa-color-gray-warm-3",
-        "path": "color.usa.color.gray-warm.3",
-        "figma": "!-usa/color/gray-warm/3",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(246 246 242)"
-    },
-    "--usa-color-gray-warm-4": {
-        "css": "--usa-color-gray-warm-4",
-        "path": "color.usa.color.gray-warm.4",
-        "figma": "!-usa/color/gray-warm/4",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(245 245 240)"
-    },
-    "--usa-color-gray-warm-5": {
-        "css": "--usa-color-gray-warm-5",
-        "path": "color.usa.color.gray-warm.5",
-        "figma": "!-usa/color/gray-warm/5",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(240 240 236)"
-    },
-    "--usa-color-gray-warm-10": {
-        "css": "--usa-color-gray-warm-10",
-        "path": "color.usa.color.gray-warm.10",
-        "figma": "!-usa/color/gray-warm/10",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(230 230 226)"
-    },
-    "--usa-color-gray-warm-20": {
-        "css": "--usa-color-gray-warm-20",
-        "path": "color.usa.color.gray-warm.20",
-        "figma": "!-usa/color/gray-warm/20",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(202 201 192)"
-    },
-    "--usa-color-gray-warm-30": {
-        "css": "--usa-color-gray-warm-30",
-        "path": "color.usa.color.gray-warm.30",
-        "figma": "!-usa/color/gray-warm/30",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(175 174 162)"
-    },
-    "--usa-color-gray-warm-40": {
-        "css": "--usa-color-gray-warm-40",
-        "path": "color.usa.color.gray-warm.40",
-        "figma": "!-usa/color/gray-warm/40",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(146 146 133)"
-    },
-    "--usa-color-gray-warm-50": {
-        "css": "--usa-color-gray-warm-50",
-        "path": "color.usa.color.gray-warm.50",
-        "figma": "!-usa/color/gray-warm/50",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(118 118 106)"
-    },
-    "--usa-color-gray-warm-60": {
-        "css": "--usa-color-gray-warm-60",
-        "path": "color.usa.color.gray-warm.60",
-        "figma": "!-usa/color/gray-warm/60",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(93 93 82)"
-    },
-    "--usa-color-gray-warm-70": {
-        "css": "--usa-color-gray-warm-70",
-        "path": "color.usa.color.gray-warm.70",
-        "figma": "!-usa/color/gray-warm/70",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(69 69 64)"
-    },
-    "--usa-color-gray-warm-80": {
-        "css": "--usa-color-gray-warm-80",
-        "path": "color.usa.color.gray-warm.80",
-        "figma": "!-usa/color/gray-warm/80",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(46 46 42)"
-    },
-    "--usa-color-gray-warm-90": {
-        "css": "--usa-color-gray-warm-90",
-        "path": "color.usa.color.gray-warm.90",
-        "figma": "!-usa/color/gray-warm/90",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(23 23 22)"
-    },
-    "--usa-color-white": {
-        "css": "--usa-color-white",
-        "path": "color.usa.color.white",
-        "figma": "!-usa/color/white",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(255 255 255)"
-    },
-    "--usa-color-black": {
-        "css": "--usa-color-black",
-        "path": "color.usa.color.black",
-        "figma": "!-usa/color/black",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(0 0 0)"
-    },
-    "--usa-color-white-transparent-5": {
-        "css": "--usa-color-white-transparent-5",
-        "path": "color.usa.color.white-transparent.5",
-        "figma": "!-usa/color/white-transparent/5",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(255 255 255 / 1%)"
-    },
-    "--usa-color-white-transparent-10": {
-        "css": "--usa-color-white-transparent-10",
-        "path": "color.usa.color.white-transparent.10",
-        "figma": "!-usa/color/white-transparent/10",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(255 255 255 / 10%)"
-    },
-    "--usa-color-white-transparent-20": {
-        "css": "--usa-color-white-transparent-20",
-        "path": "color.usa.color.white-transparent.20",
-        "figma": "!-usa/color/white-transparent/20",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(255 255 255 / 20%)"
-    },
-    "--usa-color-white-transparent-30": {
-        "css": "--usa-color-white-transparent-30",
-        "path": "color.usa.color.white-transparent.30",
-        "figma": "!-usa/color/white-transparent/30",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(255 255 255 / 30%)"
-    },
-    "--usa-color-white-transparent-40": {
-        "css": "--usa-color-white-transparent-40",
-        "path": "color.usa.color.white-transparent.40",
-        "figma": "!-usa/color/white-transparent/40",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(255 255 255 / 40%)"
-    },
-    "--usa-color-white-transparent-50": {
-        "css": "--usa-color-white-transparent-50",
-        "path": "color.usa.color.white-transparent.50",
-        "figma": "!-usa/color/white-transparent/50",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(255 255 255 / 50%)"
-    },
-    "--usa-color-white-transparent-60": {
-        "css": "--usa-color-white-transparent-60",
-        "path": "color.usa.color.white-transparent.60",
-        "figma": "!-usa/color/white-transparent/60",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(255 255 255 / 60%)"
-    },
-    "--usa-color-white-transparent-70": {
-        "css": "--usa-color-white-transparent-70",
-        "path": "color.usa.color.white-transparent.70",
-        "figma": "!-usa/color/white-transparent/70",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(255 255 255 / 70%)"
-    },
-    "--usa-color-white-transparent-80": {
-        "css": "--usa-color-white-transparent-80",
-        "path": "color.usa.color.white-transparent.80",
-        "figma": "!-usa/color/white-transparent/80",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(255 255 255 / 80%)"
-    },
-    "--usa-color-white-transparent-90": {
-        "css": "--usa-color-white-transparent-90",
-        "path": "color.usa.color.white-transparent.90",
-        "figma": "!-usa/color/white-transparent/90",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(255 255 255 / 90%)"
-    },
-    "--usa-color-black-transparent-5": {
-        "css": "--usa-color-black-transparent-5",
-        "path": "color.usa.color.black-transparent.5",
-        "figma": "!-usa/color/black-transparent/5",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(0 0 0 / 1%)"
-    },
-    "--usa-color-black-transparent-10": {
-        "css": "--usa-color-black-transparent-10",
-        "path": "color.usa.color.black-transparent.10",
-        "figma": "!-usa/color/black-transparent/10",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(0 0 0 / 10%)"
-    },
-    "--usa-color-black-transparent-20": {
-        "css": "--usa-color-black-transparent-20",
-        "path": "color.usa.color.black-transparent.20",
-        "figma": "!-usa/color/black-transparent/20",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(0 0 0 / 20%)"
-    },
-    "--usa-color-black-transparent-30": {
-        "css": "--usa-color-black-transparent-30",
-        "path": "color.usa.color.black-transparent.30",
-        "figma": "!-usa/color/black-transparent/30",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(0 0 0 / 30%)"
-    },
-    "--usa-color-black-transparent-40": {
-        "css": "--usa-color-black-transparent-40",
-        "path": "color.usa.color.black-transparent.40",
-        "figma": "!-usa/color/black-transparent/40",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(0 0 0 / 40%)"
-    },
-    "--usa-color-black-transparent-50": {
-        "css": "--usa-color-black-transparent-50",
-        "path": "color.usa.color.black-transparent.50",
-        "figma": "!-usa/color/black-transparent/50",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(0 0 0 / 50%)"
-    },
-    "--usa-color-black-transparent-60": {
-        "css": "--usa-color-black-transparent-60",
-        "path": "color.usa.color.black-transparent.60",
-        "figma": "!-usa/color/black-transparent/60",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(0 0 0 / 60%)"
-    },
-    "--usa-color-black-transparent-70": {
-        "css": "--usa-color-black-transparent-70",
-        "path": "color.usa.color.black-transparent.70",
-        "figma": "!-usa/color/black-transparent/70",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(0 0 0 / 70%)"
-    },
-    "--usa-color-black-transparent-80": {
-        "css": "--usa-color-black-transparent-80",
-        "path": "color.usa.color.black-transparent.80",
-        "figma": "!-usa/color/black-transparent/80",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(0 0 0 / 80%)"
-    },
-    "--usa-color-black-transparent-90": {
-        "css": "--usa-color-black-transparent-90",
-        "path": "color.usa.color.black-transparent.90",
-        "figma": "!-usa/color/black-transparent/90",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(0 0 0 / 90%)"
-    },
-    "--usa-color-none": {
-        "css": "--usa-color-none",
-        "path": "color.usa.color.none",
-        "figma": "!-usa/color/none",
-        "collection": "color",
-        "type": "color",
-        "value": "rgb(255 255 255 / 0%)"
-    },
-    "--usa-spacing-0": {
-        "css": "--usa-spacing-0",
-        "path": "spacing.usa.spacing.0",
-        "figma": "!-usa/spacing/0",
-        "collection": "spacing",
-        "type": "dimension",
-        "value": "0px"
-    },
-    "--usa-spacing-1": {
-        "css": "--usa-spacing-1",
-        "path": "spacing.usa.spacing.1",
-        "figma": "!-usa/spacing/1",
-        "collection": "spacing",
-        "type": "dimension",
-        "value": "8px"
-    },
-    "--usa-spacing-2": {
-        "css": "--usa-spacing-2",
-        "path": "spacing.usa.spacing.2",
-        "figma": "!-usa/spacing/2",
-        "collection": "spacing",
-        "type": "dimension",
-        "value": "16px"
-    },
-    "--usa-spacing-3": {
-        "css": "--usa-spacing-3",
-        "path": "spacing.usa.spacing.3",
-        "figma": "!-usa/spacing/3",
-        "collection": "spacing",
-        "type": "dimension",
-        "value": "24px"
-    },
-    "--usa-spacing-4": {
-        "css": "--usa-spacing-4",
-        "path": "spacing.usa.spacing.4",
-        "figma": "!-usa/spacing/4",
-        "collection": "spacing",
-        "type": "dimension",
-        "value": "32px"
-    },
-    "--usa-spacing-5": {
-        "css": "--usa-spacing-5",
-        "path": "spacing.usa.spacing.5",
-        "figma": "!-usa/spacing/5",
-        "collection": "spacing",
-        "type": "dimension",
-        "value": "40px"
-    },
-    "--usa-spacing-6": {
-        "css": "--usa-spacing-6",
-        "path": "spacing.usa.spacing.6",
-        "figma": "!-usa/spacing/6",
-        "collection": "spacing",
-        "type": "dimension",
-        "value": "48px"
-    },
-    "--usa-spacing-7": {
-        "css": "--usa-spacing-7",
-        "path": "spacing.usa.spacing.7",
-        "figma": "!-usa/spacing/7",
-        "collection": "spacing",
-        "type": "dimension",
-        "value": "56px"
-    },
-    "--usa-spacing-8": {
-        "css": "--usa-spacing-8",
-        "path": "spacing.usa.spacing.8",
-        "figma": "!-usa/spacing/8",
-        "collection": "spacing",
-        "type": "dimension",
-        "value": "64px"
-    },
-    "--usa-spacing-9": {
-        "css": "--usa-spacing-9",
-        "path": "spacing.usa.spacing.9",
-        "figma": "!-usa/spacing/9",
-        "collection": "spacing",
-        "type": "dimension",
-        "value": "72px"
-    },
-    "--usa-spacing-10": {
-        "css": "--usa-spacing-10",
-        "path": "spacing.usa.spacing.10",
-        "figma": "!-usa/spacing/10",
-        "collection": "spacing",
-        "type": "dimension",
-        "value": "80px"
-    },
-    "--usa-spacing-15": {
-        "css": "--usa-spacing-15",
-        "path": "spacing.usa.spacing.15",
-        "figma": "!-usa/spacing/15",
-        "collection": "spacing",
-        "type": "dimension",
-        "value": "120px"
-    },
-    "--usa-spacing-105": {
-        "css": "--usa-spacing-105",
-        "path": "spacing.usa.spacing.105",
-        "figma": "!-usa/spacing/105",
-        "collection": "spacing",
-        "type": "dimension",
-        "value": "12px"
-    },
-    "--usa-spacing-205": {
-        "css": "--usa-spacing-205",
-        "path": "spacing.usa.spacing.205",
-        "figma": "!-usa/spacing/205",
-        "collection": "spacing",
-        "type": "dimension",
-        "value": "20px"
-    },
-    "--usa-spacing-1px": {
-        "css": "--usa-spacing-1px",
-        "path": "spacing.usa.spacing.1px",
-        "figma": "!-usa/spacing/1px",
-        "collection": "spacing",
-        "type": "dimension",
-        "value": "1px"
-    },
-    "--usa-spacing-2px": {
-        "css": "--usa-spacing-2px",
-        "path": "spacing.usa.spacing.2px",
-        "figma": "!-usa/spacing/2px",
-        "collection": "spacing",
-        "type": "dimension",
-        "value": "2px"
-    },
-    "--usa-spacing-05": {
-        "css": "--usa-spacing-05",
-        "path": "spacing.usa.spacing.05",
-        "figma": "!-usa/spacing/05",
-        "collection": "spacing",
-        "type": "dimension",
-        "value": "4px"
-    },
-    "--usa-spacing-card": {
-        "css": "--usa-spacing-card",
-        "path": "spacing.usa.spacing.card",
-        "figma": "!-usa/spacing/card",
-        "collection": "spacing",
-        "type": "dimension",
-        "value": "160px"
-    },
-    "--usa-spacing-card-lg": {
-        "css": "--usa-spacing-card-lg",
-        "path": "spacing.usa.spacing.card-lg",
-        "figma": "!-usa/spacing/card-lg",
-        "collection": "spacing",
-        "type": "dimension",
-        "value": "240px"
-    },
-    "--usa-spacing-mobile": {
-        "css": "--usa-spacing-mobile",
-        "path": "spacing.usa.spacing.mobile",
-        "figma": "!-usa/spacing/mobile",
-        "collection": "spacing",
-        "type": "dimension",
-        "value": "320px"
-    },
-    "--usa-spacing-mobile-lg": {
-        "css": "--usa-spacing-mobile-lg",
-        "path": "spacing.usa.spacing.mobile-lg",
-        "figma": "!-usa/spacing/mobile-lg",
-        "collection": "spacing",
-        "type": "dimension",
-        "value": "480px"
-    },
-    "--usa-spacing-tablet": {
-        "css": "--usa-spacing-tablet",
-        "path": "spacing.usa.spacing.tablet",
-        "figma": "!-usa/spacing/tablet",
-        "collection": "spacing",
-        "type": "dimension",
-        "value": "640px"
-    },
-    "--usa-spacing-tablet-lg": {
-        "css": "--usa-spacing-tablet-lg",
-        "path": "spacing.usa.spacing.tablet-lg",
-        "figma": "!-usa/spacing/tablet-lg",
-        "collection": "spacing",
-        "type": "dimension",
-        "value": "880px"
-    },
-    "--usa-spacing-desktop": {
-        "css": "--usa-spacing-desktop",
-        "path": "spacing.usa.spacing.desktop",
-        "figma": "!-usa/spacing/desktop",
-        "collection": "spacing",
-        "type": "dimension",
-        "value": "1024px"
-    },
-    "--usa-spacing-desktop-lg": {
-        "css": "--usa-spacing-desktop-lg",
-        "path": "spacing.usa.spacing.desktop-lg",
-        "figma": "!-usa/spacing/desktop-lg",
-        "collection": "spacing",
-        "type": "dimension",
-        "value": "1200px"
-    },
-    "--usa-spacing-widescreen": {
-        "css": "--usa-spacing-widescreen",
-        "path": "spacing.usa.spacing.widescreen",
-        "figma": "!-usa/spacing/widescreen",
-        "collection": "spacing",
-        "type": "dimension",
-        "value": "1400px"
-    },
-    "--usa-spacing-touch-minimum": {
-        "css": "--usa-spacing-touch-minimum",
-        "path": "spacing.usa.spacing.touch-minimum",
-        "figma": "!-usa/spacing/touch-minimum",
-        "collection": "spacing",
-        "type": "dimension",
-        "value": "var(--usa-spacing-6)"
-    },
-    "--usa-spacing-pointer-minimum": {
-        "css": "--usa-spacing-pointer-minimum",
-        "path": "spacing.usa.spacing.pointer-minimum",
-        "figma": "!-usa/spacing/pointer-minimum",
-        "collection": "spacing",
-        "type": "dimension",
-        "value": "var(--usa-spacing-3)"
-    },
-    "--usa-font-size-1": {
-        "css": "--usa-font-size-1",
-        "path": "font.usa.font-size.1",
-        "figma": "!-usa/font-size/1",
-        "collection": "font",
-        "type": "dimension",
-        "value": "12px"
-    },
-    "--usa-font-size-2": {
-        "css": "--usa-font-size-2",
-        "path": "font.usa.font-size.2",
-        "figma": "!-usa/font-size/2",
-        "collection": "font",
-        "type": "dimension",
-        "value": "13px"
-    },
-    "--usa-font-size-3": {
-        "css": "--usa-font-size-3",
-        "path": "font.usa.font-size.3",
-        "figma": "!-usa/font-size/3",
-        "collection": "font",
-        "type": "dimension",
-        "value": "14px"
-    },
-    "--usa-font-size-4": {
-        "css": "--usa-font-size-4",
-        "path": "font.usa.font-size.4",
-        "figma": "!-usa/font-size/4",
-        "collection": "font",
-        "type": "dimension",
-        "value": "15px"
-    },
-    "--usa-font-size-5": {
-        "css": "--usa-font-size-5",
-        "path": "font.usa.font-size.5",
-        "figma": "!-usa/font-size/5",
-        "collection": "font",
-        "type": "dimension",
-        "value": "16px"
-    },
-    "--usa-font-size-6": {
-        "css": "--usa-font-size-6",
-        "path": "font.usa.font-size.6",
-        "figma": "!-usa/font-size/6",
-        "collection": "font",
-        "type": "dimension",
-        "value": "17px"
-    },
-    "--usa-font-size-7": {
-        "css": "--usa-font-size-7",
-        "path": "font.usa.font-size.7",
-        "figma": "!-usa/font-size/7",
-        "collection": "font",
-        "type": "dimension",
-        "value": "18px"
-    },
-    "--usa-font-size-8": {
-        "css": "--usa-font-size-8",
-        "path": "font.usa.font-size.8",
-        "figma": "!-usa/font-size/8",
-        "collection": "font",
-        "type": "dimension",
-        "value": "20px"
-    },
-    "--usa-font-size-9": {
-        "css": "--usa-font-size-9",
-        "path": "font.usa.font-size.9",
-        "figma": "!-usa/font-size/9",
-        "collection": "font",
-        "type": "dimension",
-        "value": "22px"
-    },
-    "--usa-font-size-10": {
-        "css": "--usa-font-size-10",
-        "path": "font.usa.font-size.10",
-        "figma": "!-usa/font-size/10",
-        "collection": "font",
-        "type": "dimension",
-        "value": "24px"
-    },
-    "--usa-font-size-11": {
-        "css": "--usa-font-size-11",
-        "path": "font.usa.font-size.11",
-        "figma": "!-usa/font-size/11",
-        "collection": "font",
-        "type": "dimension",
-        "value": "28px"
-    },
-    "--usa-font-size-12": {
-        "css": "--usa-font-size-12",
-        "path": "font.usa.font-size.12",
-        "figma": "!-usa/font-size/12",
-        "collection": "font",
-        "type": "dimension",
-        "value": "32px"
-    },
-    "--usa-font-size-13": {
-        "css": "--usa-font-size-13",
-        "path": "font.usa.font-size.13",
-        "figma": "!-usa/font-size/13",
-        "collection": "font",
-        "type": "dimension",
-        "value": "36px"
-    },
-    "--usa-font-size-14": {
-        "css": "--usa-font-size-14",
-        "path": "font.usa.font-size.14",
-        "figma": "!-usa/font-size/14",
-        "collection": "font",
-        "type": "dimension",
-        "value": "40px"
-    },
-    "--usa-font-size-15": {
-        "css": "--usa-font-size-15",
-        "path": "font.usa.font-size.15",
-        "figma": "!-usa/font-size/15",
-        "collection": "font",
-        "type": "dimension",
-        "value": "48px"
-    },
-    "--usa-font-size-16": {
-        "css": "--usa-font-size-16",
-        "path": "font.usa.font-size.16",
-        "figma": "!-usa/font-size/16",
-        "collection": "font",
-        "type": "dimension",
-        "value": "56px"
-    },
-    "--usa-font-size-17": {
-        "css": "--usa-font-size-17",
-        "path": "font.usa.font-size.17",
-        "figma": "!-usa/font-size/17",
-        "collection": "font",
-        "type": "dimension",
-        "value": "64px"
-    },
-    "--usa-font-size-18": {
-        "css": "--usa-font-size-18",
-        "path": "font.usa.font-size.18",
-        "figma": "!-usa/font-size/18",
-        "collection": "font",
-        "type": "dimension",
-        "value": "80px"
-    },
-    "--usa-font-size-19": {
-        "css": "--usa-font-size-19",
-        "path": "font.usa.font-size.19",
-        "figma": "!-usa/font-size/19",
-        "collection": "font",
-        "type": "dimension",
-        "value": "120px"
-    },
-    "--usa-font-size-20": {
-        "css": "--usa-font-size-20",
-        "path": "font.usa.font-size.20",
-        "figma": "!-usa/font-size/20",
-        "collection": "font",
-        "type": "dimension",
-        "value": "140px"
-    },
-    "--usa-font-size-micro": {
-        "css": "--usa-font-size-micro",
-        "path": "font.usa.font-size.micro",
-        "figma": "!-usa/font-size/micro",
-        "collection": "font",
-        "type": "dimension",
-        "value": "10px"
-    },
-    "--usa-radius-none": {
-        "css": "--usa-radius-none",
-        "path": "radius.usa.radius.none",
-        "figma": "!-usa/radius/none",
-        "collection": "radius",
-        "type": "dimension",
-        "value": "0px"
-    },
-    "--usa-radius-pill": {
-        "css": "--usa-radius-pill",
-        "path": "radius.usa.radius.pill",
-        "figma": "!-usa/radius/pill",
-        "collection": "radius",
-        "type": "dimension",
-        "value": "1000px"
-    },
-    "--usa-font-family-proto": {
-        "css": "--usa-font-family-proto",
-        "path": "font-type-proto.usa.font-family.proto",
-        "figma": "!-usa/font-family/proto",
-        "collection": "font-type-proto",
-        "type": "fontFamily",
-        "value": "\"Comic Sans MS\""
-    },
-    "--usa-font-size-proto-1": {
-        "css": "--usa-font-size-proto-1",
-        "path": "font-type-proto.usa.font-size.proto.1",
-        "figma": "!-usa/font-size/proto/1",
-        "collection": "font-type-proto",
-        "type": "dimension",
-        "value": "11.4px"
-    },
-    "--usa-font-size-proto-2": {
-        "css": "--usa-font-size-proto-2",
-        "path": "font-type-proto.usa.font-size.proto.2",
-        "figma": "!-usa/font-size/proto/2",
-        "collection": "font-type-proto",
-        "type": "dimension",
-        "value": "12.4px"
-    },
-    "--usa-font-size-proto-3": {
-        "css": "--usa-font-size-proto-3",
-        "path": "font-type-proto.usa.font-size.proto.3",
-        "figma": "!-usa/font-size/proto/3",
-        "collection": "font-type-proto",
-        "type": "dimension",
-        "value": "13.3px"
-    },
-    "--usa-font-size-proto-4": {
-        "css": "--usa-font-size-proto-4",
-        "path": "font-type-proto.usa.font-size.proto.4",
-        "figma": "!-usa/font-size/proto/4",
-        "collection": "font-type-proto",
-        "type": "dimension",
-        "value": "14.3px"
-    },
-    "--usa-font-size-proto-5": {
-        "css": "--usa-font-size-proto-5",
-        "path": "font-type-proto.usa.font-size.proto.5",
-        "figma": "!-usa/font-size/proto/5",
-        "collection": "font-type-proto",
-        "type": "dimension",
-        "value": "15.2px"
-    },
-    "--usa-font-size-proto-6": {
-        "css": "--usa-font-size-proto-6",
-        "path": "font-type-proto.usa.font-size.proto.6",
-        "figma": "!-usa/font-size/proto/6",
-        "collection": "font-type-proto",
-        "type": "dimension",
-        "value": "16.2px"
-    },
-    "--usa-font-size-proto-7": {
-        "css": "--usa-font-size-proto-7",
-        "path": "font-type-proto.usa.font-size.proto.7",
-        "figma": "!-usa/font-size/proto/7",
-        "collection": "font-type-proto",
-        "type": "dimension",
-        "value": "17.1px"
-    },
-    "--usa-font-size-proto-8": {
-        "css": "--usa-font-size-proto-8",
-        "path": "font-type-proto.usa.font-size.proto.8",
-        "figma": "!-usa/font-size/proto/8",
-        "collection": "font-type-proto",
-        "type": "dimension",
-        "value": "19px"
-    },
-    "--usa-font-size-proto-9": {
-        "css": "--usa-font-size-proto-9",
-        "path": "font-type-proto.usa.font-size.proto.9",
-        "figma": "!-usa/font-size/proto/9",
-        "collection": "font-type-proto",
-        "type": "dimension",
-        "value": "20.9px"
-    },
-    "--usa-font-size-proto-10": {
-        "css": "--usa-font-size-proto-10",
-        "path": "font-type-proto.usa.font-size.proto.10",
-        "figma": "!-usa/font-size/proto/10",
-        "collection": "font-type-proto",
-        "type": "dimension",
-        "value": "22.8px"
-    },
-    "--usa-font-size-proto-11": {
-        "css": "--usa-font-size-proto-11",
-        "path": "font-type-proto.usa.font-size.proto.11",
-        "figma": "!-usa/font-size/proto/11",
-        "collection": "font-type-proto",
-        "type": "dimension",
-        "value": "26.6px"
-    },
-    "--usa-font-size-proto-12": {
-        "css": "--usa-font-size-proto-12",
-        "path": "font-type-proto.usa.font-size.proto.12",
-        "figma": "!-usa/font-size/proto/12",
-        "collection": "font-type-proto",
-        "type": "dimension",
-        "value": "30.4px"
-    },
-    "--usa-font-size-proto-13": {
-        "css": "--usa-font-size-proto-13",
-        "path": "font-type-proto.usa.font-size.proto.13",
-        "figma": "!-usa/font-size/proto/13",
-        "collection": "font-type-proto",
-        "type": "dimension",
-        "value": "34.2px"
-    },
-    "--usa-font-size-proto-14": {
-        "css": "--usa-font-size-proto-14",
-        "path": "font-type-proto.usa.font-size.proto.14",
-        "figma": "!-usa/font-size/proto/14",
-        "collection": "font-type-proto",
-        "type": "dimension",
-        "value": "38px"
-    },
-    "--usa-font-size-proto-15": {
-        "css": "--usa-font-size-proto-15",
-        "path": "font-type-proto.usa.font-size.proto.15",
-        "figma": "!-usa/font-size/proto/15",
-        "collection": "font-type-proto",
-        "type": "dimension",
-        "value": "45.6px"
-    },
-    "--usa-font-size-proto-16": {
-        "css": "--usa-font-size-proto-16",
-        "path": "font-type-proto.usa.font-size.proto.16",
-        "figma": "!-usa/font-size/proto/16",
-        "collection": "font-type-proto",
-        "type": "dimension",
-        "value": "53.2px"
-    },
-    "--usa-font-size-proto-17": {
-        "css": "--usa-font-size-proto-17",
-        "path": "font-type-proto.usa.font-size.proto.17",
-        "figma": "!-usa/font-size/proto/17",
-        "collection": "font-type-proto",
-        "type": "dimension",
-        "value": "60.8px"
-    },
-    "--usa-font-size-proto-18": {
-        "css": "--usa-font-size-proto-18",
-        "path": "font-type-proto.usa.font-size.proto.18",
-        "figma": "!-usa/font-size/proto/18",
-        "collection": "font-type-proto",
-        "type": "dimension",
-        "value": "76px"
-    },
-    "--usa-font-size-proto-19": {
-        "css": "--usa-font-size-proto-19",
-        "path": "font-type-proto.usa.font-size.proto.19",
-        "figma": "!-usa/font-size/proto/19",
-        "collection": "font-type-proto",
-        "type": "dimension",
-        "value": "114px"
-    },
-    "--usa-font-size-proto-20": {
-        "css": "--usa-font-size-proto-20",
-        "path": "font-type-proto.usa.font-size.proto.20",
-        "figma": "!-usa/font-size/proto/20",
-        "collection": "font-type-proto",
-        "type": "dimension",
-        "value": "133px"
-    },
-    "--usa-font-size-proto-micro": {
-        "css": "--usa-font-size-proto-micro",
-        "path": "font-type-proto.usa.font-size.proto.micro",
-        "figma": "!-usa/font-size/proto/micro",
-        "collection": "font-type-proto",
-        "type": "dimension",
-        "value": "9.5px"
-    },
-    "--spacing-usa-spacing-1": {
-        "css": "--spacing-usa-spacing-1",
-        "path": "spacing-2.usa.spacing.1",
-        "figma": "usa/spacing/1",
-        "collection": "spacing-2",
-        "type": "dimension",
-        "value": "8px"
-    },
-    "--spacing-usa-spacing-2": {
-        "css": "--spacing-usa-spacing-2",
-        "path": "spacing-2.usa.spacing.2",
-        "figma": "usa/spacing/2",
-        "collection": "spacing-2",
-        "type": "dimension",
-        "value": "16px"
-    },
-    "--spacing-usa-spacing-4": {
-        "css": "--spacing-usa-spacing-4",
-        "path": "spacing-2.usa.spacing.4",
-        "figma": "usa/spacing/4",
-        "collection": "spacing-2",
-        "type": "dimension",
-        "value": "32px"
-    },
-    "--spacing-usa-spacing-205": {
-        "css": "--spacing-usa-spacing-205",
-        "path": "spacing-2.usa.spacing.205",
-        "figma": "usa/spacing/205",
-        "collection": "spacing-2",
-        "type": "dimension",
-        "value": "20px"
-    },
-    "--spacing-usa-spacing-05": {
-        "css": "--spacing-usa-spacing-05",
-        "path": "spacing-2.usa.spacing.05",
-        "figma": "usa/spacing/05",
-        "collection": "spacing-2",
-        "type": "dimension",
-        "value": "4px"
-    },
-    "--spacing-usa-spacing-desktop": {
-        "css": "--spacing-usa-spacing-desktop",
-        "path": "spacing-2.usa.spacing.desktop",
-        "figma": "usa/spacing/desktop",
-        "collection": "spacing-2",
-        "type": "dimension",
-        "value": "1024px"
-    },
-    "--spacing-usa-spacing-2px": {
-        "css": "--spacing-usa-spacing-2px",
-        "path": "spacing-2.usa.spacing.2px",
-        "figma": "usa/spacing/2px",
-        "collection": "spacing-2",
-        "type": "dimension",
-        "value": "2px"
-    },
-    "--local-xx-spacing-4": {
-        "css": "--local-xx-spacing-4",
-        "path": "xx-system.local.xx.spacing.4",
-        "figma": "local/xx/spacing/4",
-        "collection": "xx-system",
-        "type": "dimension",
-        "value": "32px"
-    },
-    "--general-usa-color-white": {
-        "css": "--general-usa-color-white",
-        "path": "general.usa.color.white",
-        "figma": "usa/color/white",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(255 255 255)"
-    },
-    "--general-usa-color-gray-10": {
-        "css": "--general-usa-color-gray-10",
-        "path": "general.usa.color.gray.10",
-        "figma": "usa/color/gray/10",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(230 230 230)"
-    },
-    "--general-usa-color-gray-30": {
-        "css": "--general-usa-color-gray-30",
-        "path": "general.usa.color.gray.30",
-        "figma": "usa/color/gray/30",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(173 173 173)"
-    },
-    "--general-usa-color-gray-50": {
-        "css": "--general-usa-color-gray-50",
-        "path": "general.usa.color.gray.50",
-        "figma": "usa/color/gray/50",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(117 117 117)"
-    },
-    "--general-usa-color-gray-80": {
-        "css": "--general-usa-color-gray-80",
-        "path": "general.usa.color.gray.80",
-        "figma": "usa/color/gray/80",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(46 46 46)"
-    },
-    "--general-usa-color-none": {
-        "css": "--general-usa-color-none",
-        "path": "general.usa.color.none",
-        "figma": "usa/color/none",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(255 255 255 / 0%)"
-    },
-    "--general-usa-color-blue-warm-5": {
-        "css": "--general-usa-color-blue-warm-5",
-        "path": "general.usa.color.blue-warm.5",
-        "figma": "usa/color/blue-warm/5",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(236 241 247)"
-    },
-    "--general-usa-color-blue-warm-20": {
-        "css": "--general-usa-color-blue-warm-20",
-        "path": "general.usa.color.blue-warm.20",
-        "figma": "usa/color/blue-warm/20",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(187 202 228)"
-    },
-    "--general-usa-color-blue-warm-70": {
-        "css": "--general-usa-color-blue-warm-70",
-        "path": "general.usa.color.blue-warm.70",
-        "figma": "usa/color/blue-warm/70",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(47 70 104)"
-    },
-    "--general-usa-color-blue-warm-80": {
-        "css": "--general-usa-color-blue-warm-80",
-        "path": "general.usa.color.blue-warm.80",
-        "figma": "usa/color/blue-warm/80",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(37 47 62)"
-    },
-    "--general-usa-color-blue-warm-60v": {
-        "css": "--general-usa-color-blue-warm-60v",
-        "path": "general.usa.color.blue-warm.60v",
-        "figma": "usa/color/blue-warm/60v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(0 80 216)"
-    },
-    "--general-usa-color-blue-warm-50v": {
-        "css": "--general-usa-color-blue-warm-50v",
-        "path": "general.usa.color.blue-warm.50v",
-        "figma": "usa/color/blue-warm/50v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(38 114 222)"
-    },
-    "--general-usa-color-blue-warm-70v": {
-        "css": "--general-usa-color-blue-warm-70v",
-        "path": "general.usa.color.blue-warm.70v",
-        "figma": "usa/color/blue-warm/70v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(26 68 128)"
-    },
-    "--general-usa-color-blue-warm-80v": {
-        "css": "--general-usa-color-blue-warm-80v",
-        "path": "general.usa.color.blue-warm.80v",
-        "figma": "usa/color/blue-warm/80v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(22 46 81)"
-    },
-    "--general-usa-color-blue-10": {
-        "css": "--general-usa-color-blue-10",
-        "path": "general.usa.color.blue.10",
-        "figma": "usa/color/blue/10",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(217 232 246)"
-    },
-    "--general-usa-color-blue-30": {
-        "css": "--general-usa-color-blue-30",
-        "path": "general.usa.color.blue.30",
-        "figma": "usa/color/blue/30",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(115 179 231)"
-    },
-    "--general-usa-color-blue-60v": {
-        "css": "--general-usa-color-blue-60v",
-        "path": "general.usa.color.blue.60v",
-        "figma": "usa/color/blue/60v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(0 94 162)"
-    },
-    "--general-usa-color-red-cool-10v": {
-        "css": "--general-usa-color-red-cool-10v",
-        "path": "general.usa.color.red-cool.10v",
-        "figma": "usa/color/red-cool/10v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(248 222 225)"
-    },
-    "--general-usa-color-red-cool-50v": {
-        "css": "--general-usa-color-red-cool-50v",
-        "path": "general.usa.color.red-cool.50v",
-        "figma": "usa/color/red-cool/50v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(228 27 60)"
-    },
-    "--general-usa-color-gold-10": {
-        "css": "--general-usa-color-gold-10",
-        "path": "general.usa.color.gold.10",
-        "figma": "usa/color/gold/10",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(241 229 205)"
-    },
-    "--general-usa-color-gold-60": {
-        "css": "--general-usa-color-gold-60",
-        "path": "general.usa.color.gold.60",
-        "figma": "usa/color/gold/60",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(107 89 71)"
-    },
-    "--general-usa-color-gold-70": {
-        "css": "--general-usa-color-gold-70",
-        "path": "general.usa.color.gold.70",
-        "figma": "usa/color/gold/70",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(77 68 56)"
-    },
-    "--general-usa-color-gold-80": {
-        "css": "--general-usa-color-gold-80",
-        "path": "general.usa.color.gold.80",
-        "figma": "usa/color/gold/80",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(50 45 38)"
-    },
-    "--general-usa-color-gold-20v": {
-        "css": "--general-usa-color-gold-20v",
-        "path": "general.usa.color.gold.20v",
-        "figma": "usa/color/gold/20v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(255 190 46)"
-    },
-    "--general-usa-color-gold-50v": {
-        "css": "--general-usa-color-gold-50v",
-        "path": "general.usa.color.gold.50v",
-        "figma": "usa/color/gold/50v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(147 111 56)"
-    },
-    "--general-usa-color-red-20": {
-        "css": "--general-usa-color-red-20",
-        "path": "general.usa.color.red.20",
-        "figma": "usa/color/red/20",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(247 187 177)"
-    },
-    "--general-usa-color-red-30": {
-        "css": "--general-usa-color-red-30",
-        "path": "general.usa.color.red.30",
-        "figma": "usa/color/red/30",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(242 147 140)"
-    },
-    "--general-usa-color-red-50": {
-        "css": "--general-usa-color-red-50",
-        "path": "general.usa.color.red.50",
-        "figma": "usa/color/red/50",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(216 57 51)"
-    },
-    "--general-usa-color-red-60": {
-        "css": "--general-usa-color-red-60",
-        "path": "general.usa.color.red.60",
-        "figma": "usa/color/red/60",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(162 55 55)"
-    },
-    "--general-usa-color-red-70": {
-        "css": "--general-usa-color-red-70",
-        "path": "general.usa.color.red.70",
-        "figma": "usa/color/red/70",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(111 51 49)"
-    },
-    "--general-usa-color-red-50v": {
-        "css": "--general-usa-color-red-50v",
-        "path": "general.usa.color.red.50v",
-        "figma": "usa/color/red/50v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(229 34 7)"
-    },
-    "--general-usa-color-red-70v": {
-        "css": "--general-usa-color-red-70v",
-        "path": "general.usa.color.red.70v",
-        "figma": "usa/color/red/70v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(139 10 3)"
-    },
-    "--general-usa-color-red-80v": {
-        "css": "--general-usa-color-red-80v",
-        "path": "general.usa.color.red.80v",
-        "figma": "usa/color/red/80v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(92 17 17)"
-    },
-    "--general-usa-color-mint-5v": {
-        "css": "--general-usa-color-mint-5v",
-        "path": "general.usa.color.mint.5v",
-        "figma": "usa/color/mint/5v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(201 251 235)"
-    },
-    "--general-usa-color-blue-cool-5v": {
-        "css": "--general-usa-color-blue-cool-5v",
-        "path": "general.usa.color.blue-cool.5v",
-        "figma": "usa/color/blue-cool/5v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(225 243 248)"
-    },
-    "--general-usa-color-indigo-5": {
-        "css": "--general-usa-color-indigo-5",
-        "path": "general.usa.color.indigo.5",
-        "figma": "usa/color/indigo/5",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(239 239 248)"
-    },
-    "--general-usa-color-indigo-10": {
-        "css": "--general-usa-color-indigo-10",
-        "path": "general.usa.color.indigo.10",
-        "figma": "usa/color/indigo/10",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(229 228 250)"
-    },
-    "--general-usa-color-indigo-80": {
-        "css": "--general-usa-color-indigo-80",
-        "path": "general.usa.color.indigo.80",
-        "figma": "usa/color/indigo/80",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(43 44 64)"
-    },
-    "--general-usa-color-indigo-70v": {
-        "css": "--general-usa-color-indigo-70v",
-        "path": "general.usa.color.indigo.70v",
-        "figma": "usa/color/indigo/70v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(51 51 163)"
-    },
-    "--general-usa-color-orange-10": {
-        "css": "--general-usa-color-orange-10",
-        "path": "general.usa.color.orange.10",
-        "figma": "usa/color/orange/10",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(242 228 212)"
-    },
-    "--general-usa-color-orange-60": {
-        "css": "--general-usa-color-orange-60",
-        "path": "general.usa.color.orange.60",
-        "figma": "usa/color/orange/60",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(119 85 64)"
-    },
-    "--general-usa-color-orange-20v": {
-        "css": "--general-usa-color-orange-20v",
-        "path": "general.usa.color.orange.20v",
-        "figma": "usa/color/orange/20v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(255 188 120)"
-    },
-    "--general-usa-color-orange-30v": {
-        "css": "--general-usa-color-orange-30v",
-        "path": "general.usa.color.orange.30v",
-        "figma": "usa/color/orange/30v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(250 148 65)"
-    },
-    "--general-usa-color-orange-50v": {
-        "css": "--general-usa-color-orange-50v",
-        "path": "general.usa.color.orange.50v",
-        "figma": "usa/color/orange/50v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(192 86 0)"
-    },
-    "--general-usa-color-cyan-20": {
-        "css": "--general-usa-color-cyan-20",
-        "path": "general.usa.color.cyan.20",
-        "figma": "usa/color/cyan/20",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(153 222 234)"
-    },
-    "--general-usa-color-cyan-70": {
-        "css": "--general-usa-color-cyan-70",
-        "path": "general.usa.color.cyan.70",
-        "figma": "usa/color/cyan/70",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(44 74 78)"
-    },
-    "--general-usa-color-cyan-30v": {
-        "css": "--general-usa-color-cyan-30v",
-        "path": "general.usa.color.cyan.30v",
-        "figma": "usa/color/cyan/30v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(0 189 227)"
-    },
-    "--general-usa-color-cyan-60v": {
-        "css": "--general-usa-color-cyan-60v",
-        "path": "general.usa.color.cyan.60v",
-        "figma": "usa/color/cyan/60v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(0 104 125)"
-    },
-    "--general-usa-color-green-cool-5": {
-        "css": "--general-usa-color-green-cool-5",
-        "path": "general.usa.color.green-cool.5",
-        "figma": "usa/color/green-cool/5",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(236 243 236)"
-    },
-    "--general-usa-color-green-cool-20v": {
-        "css": "--general-usa-color-green-cool-20v",
-        "path": "general.usa.color.green-cool.20v",
-        "figma": "usa/color/green-cool/20v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(112 225 123)"
-    },
-    "--general-usa-color-green-cool-40v": {
-        "css": "--general-usa-color-green-cool-40v",
-        "path": "general.usa.color.green-cool.40v",
-        "figma": "usa/color/green-cool/40v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(0 169 28)"
-    },
-    "--general-usa-color-green-cool-60v": {
-        "css": "--general-usa-color-green-cool-60v",
-        "path": "general.usa.color.green-cool.60v",
-        "figma": "usa/color/green-cool/60v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(33 110 31)"
-    },
-    "--general-usa-color-green-cool-70v": {
-        "css": "--general-usa-color-green-cool-70v",
-        "path": "general.usa.color.green-cool.70v",
-        "figma": "usa/color/green-cool/70v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(21 76 33)"
-    },
-    "--general-usa-color-yellow-5": {
-        "css": "--general-usa-color-yellow-5",
-        "path": "general.usa.color.yellow.5",
-        "figma": "usa/color/yellow/5",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(250 243 209)"
-    },
-    "--general-usa-color-yellow-70": {
-        "css": "--general-usa-color-yellow-70",
-        "path": "general.usa.color.yellow.70",
-        "figma": "usa/color/yellow/70",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(80 67 50)"
-    },
-    "--general-usa-color-yellow-80": {
-        "css": "--general-usa-color-yellow-80",
-        "path": "general.usa.color.yellow.80",
-        "figma": "usa/color/yellow/80",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(51 45 39)"
-    },
-    "--general-usa-color-yellow-10v": {
-        "css": "--general-usa-color-yellow-10v",
-        "path": "general.usa.color.yellow.10v",
-        "figma": "usa/color/yellow/10v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(254 230 133)"
-    },
-    "--general-usa-color-yellow-30v": {
-        "css": "--general-usa-color-yellow-30v",
-        "path": "general.usa.color.yellow.30v",
-        "figma": "usa/color/yellow/30v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(221 170 1)"
-    },
-    "--general-usa-color-yellow-50v": {
-        "css": "--general-usa-color-yellow-50v",
-        "path": "general.usa.color.yellow.50v",
-        "figma": "usa/color/yellow/50v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(148 113 0)"
-    },
-    "--general-usa-color-red-warm-60v": {
-        "css": "--general-usa-color-red-warm-60v",
-        "path": "general.usa.color.red-warm.60v",
-        "figma": "usa/color/red-warm/60v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(156 61 16)"
-    },
-    "--general-usa-color-black-transparent-20": {
-        "css": "--general-usa-color-black-transparent-20",
-        "path": "general.usa.color.black-transparent.20",
-        "figma": "usa/color/black-transparent/20",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(0 0 0 / 20%)"
-    },
-    "--general-usa-color-black-transparent-30": {
-        "css": "--general-usa-color-black-transparent-30",
-        "path": "general.usa.color.black-transparent.30",
-        "figma": "usa/color/black-transparent/30",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(0 0 0 / 30%)"
-    },
-    "--general-usa-color-black-transparent-50": {
-        "css": "--general-usa-color-black-transparent-50",
-        "path": "general.usa.color.black-transparent.50",
-        "figma": "usa/color/black-transparent/50",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(0 0 0 / 50%)"
-    },
-    "--card-shadow": {
-        "css": "--card-shadow",
-        "path": "effect-styles.card-shadow",
-        "figma": "card-shadow",
-        "collection": "effect-styles",
-        "type": "shadow",
-        "value": "0px 4px 8px 0px rgb(0 0 0 / 15%)"
-    },
     "--theme-body-background-color": {
         "css": "--theme-body-background-color",
         "path": "uswds-theme.theme.body.background-color",
@@ -9917,29 +4898,6 @@ export const tokens = {
             "clay-dark": "var(--usa-font-family-ui)"
         }
     },
-    "--component-header-max-width": {
-        "css": "--component-header-max-width",
-        "path": "uswds-theme.component.header.max-width",
-        "figma": "@-component/header/max-width",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-desktop)",
-        "modes": {
-            "default-dark": "var(--usa-spacing-desktop)",
-            "project-theme": "var(--usa-spacing-desktop)",
-            "project-theme-dark": "var(--usa-spacing-desktop)",
-            "forest": "var(--usa-spacing-desktop)",
-            "forest-dark": "var(--usa-spacing-desktop)",
-            "lagoon": "var(--usa-spacing-desktop)",
-            "lagoon-dark": "var(--usa-spacing-desktop)",
-            "plum": "var(--usa-spacing-desktop)",
-            "plum-dark": "var(--usa-spacing-desktop)",
-            "berry": "var(--usa-spacing-desktop)",
-            "berry-dark": "var(--usa-spacing-desktop)",
-            "clay": "var(--usa-spacing-desktop)",
-            "clay-dark": "var(--usa-spacing-desktop)"
-        }
-    },
     "--component-header-logo-text-width": {
         "css": "--component-header-logo-text-width",
         "path": "uswds-theme.component.header.logo.text-width",
@@ -9961,6 +4919,29 @@ export const tokens = {
             "berry-dark": "33px",
             "clay": "33px",
             "clay-dark": "33px"
+        }
+    },
+    "--component-header-max-width": {
+        "css": "--component-header-max-width",
+        "path": "uswds-theme.component.header.max-width",
+        "figma": "@-component/header/max-width",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-desktop)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-desktop)",
+            "project-theme": "var(--usa-spacing-desktop)",
+            "project-theme-dark": "var(--usa-spacing-desktop)",
+            "forest": "var(--usa-spacing-desktop)",
+            "forest-dark": "var(--usa-spacing-desktop)",
+            "lagoon": "var(--usa-spacing-desktop)",
+            "lagoon-dark": "var(--usa-spacing-desktop)",
+            "plum": "var(--usa-spacing-desktop)",
+            "plum-dark": "var(--usa-spacing-desktop)",
+            "berry": "var(--usa-spacing-desktop)",
+            "berry-dark": "var(--usa-spacing-desktop)",
+            "clay": "var(--usa-spacing-desktop)",
+            "clay-dark": "var(--usa-spacing-desktop)"
         }
     },
     "--component-header-min-width": {
@@ -12585,6 +7566,4262 @@ export const tokens = {
             "clay-dark": "var(--theme-color-base-medium)"
         }
     },
+    "--usa-color-red-5": {
+        "css": "--usa-color-red-5",
+        "path": "color.usa.color.red.5",
+        "figma": "!-usa/color/red/5",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(249 238 238)"
+    },
+    "--usa-color-red-10": {
+        "css": "--usa-color-red-10",
+        "path": "color.usa.color.red.10",
+        "figma": "!-usa/color/red/10",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(248 225 222)"
+    },
+    "--usa-color-red-20": {
+        "css": "--usa-color-red-20",
+        "path": "color.usa.color.red.20",
+        "figma": "!-usa/color/red/20",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(247 187 177)"
+    },
+    "--usa-color-red-30": {
+        "css": "--usa-color-red-30",
+        "path": "color.usa.color.red.30",
+        "figma": "!-usa/color/red/30",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(242 147 140)"
+    },
+    "--usa-color-red-40": {
+        "css": "--usa-color-red-40",
+        "path": "color.usa.color.red.40",
+        "figma": "!-usa/color/red/40",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(233 105 95)"
+    },
+    "--usa-color-red-50": {
+        "css": "--usa-color-red-50",
+        "path": "color.usa.color.red.50",
+        "figma": "!-usa/color/red/50",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(216 57 51)"
+    },
+    "--usa-color-red-60": {
+        "css": "--usa-color-red-60",
+        "path": "color.usa.color.red.60",
+        "figma": "!-usa/color/red/60",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(162 55 55)"
+    },
+    "--usa-color-red-70": {
+        "css": "--usa-color-red-70",
+        "path": "color.usa.color.red.70",
+        "figma": "!-usa/color/red/70",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(111 51 49)"
+    },
+    "--usa-color-red-80": {
+        "css": "--usa-color-red-80",
+        "path": "color.usa.color.red.80",
+        "figma": "!-usa/color/red/80",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(62 41 39)"
+    },
+    "--usa-color-red-90": {
+        "css": "--usa-color-red-90",
+        "path": "color.usa.color.red.90",
+        "figma": "!-usa/color/red/90",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(27 22 22)"
+    },
+    "--usa-color-red-5v": {
+        "css": "--usa-color-red-5v",
+        "path": "color.usa.color.red.5v",
+        "figma": "!-usa/color/red/5v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(255 243 242)"
+    },
+    "--usa-color-red-10v": {
+        "css": "--usa-color-red-10v",
+        "path": "color.usa.color.red.10v",
+        "figma": "!-usa/color/red/10v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(253 224 219)"
+    },
+    "--usa-color-red-20v": {
+        "css": "--usa-color-red-20v",
+        "path": "color.usa.color.red.20v",
+        "figma": "!-usa/color/red/20v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(253 184 174)"
+    },
+    "--usa-color-red-30v": {
+        "css": "--usa-color-red-30v",
+        "path": "color.usa.color.red.30v",
+        "figma": "!-usa/color/red/30v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(255 141 123)"
+    },
+    "--usa-color-red-40v": {
+        "css": "--usa-color-red-40v",
+        "path": "color.usa.color.red.40v",
+        "figma": "!-usa/color/red/40v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(251 90 71)"
+    },
+    "--usa-color-red-50v": {
+        "css": "--usa-color-red-50v",
+        "path": "color.usa.color.red.50v",
+        "figma": "!-usa/color/red/50v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(229 34 7)"
+    },
+    "--usa-color-red-60v": {
+        "css": "--usa-color-red-60v",
+        "path": "color.usa.color.red.60v",
+        "figma": "!-usa/color/red/60v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(181 9 9)"
+    },
+    "--usa-color-red-70v": {
+        "css": "--usa-color-red-70v",
+        "path": "color.usa.color.red.70v",
+        "figma": "!-usa/color/red/70v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(139 10 3)"
+    },
+    "--usa-color-red-80v": {
+        "css": "--usa-color-red-80v",
+        "path": "color.usa.color.red.80v",
+        "figma": "!-usa/color/red/80v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(92 17 17)"
+    },
+    "--usa-color-red-cool-5": {
+        "css": "--usa-color-red-cool-5",
+        "path": "color.usa.color.red-cool.5",
+        "figma": "!-usa/color/red-cool/5",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(248 239 241)"
+    },
+    "--usa-color-red-cool-10": {
+        "css": "--usa-color-red-cool-10",
+        "path": "color.usa.color.red-cool.10",
+        "figma": "!-usa/color/red-cool/10",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(243 225 228)"
+    },
+    "--usa-color-red-cool-20": {
+        "css": "--usa-color-red-cool-20",
+        "path": "color.usa.color.red-cool.20",
+        "figma": "!-usa/color/red-cool/20",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(236 190 198)"
+    },
+    "--usa-color-red-cool-30": {
+        "css": "--usa-color-red-cool-30",
+        "path": "color.usa.color.red-cool.30",
+        "figma": "!-usa/color/red-cool/30",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(224 154 166)"
+    },
+    "--usa-color-red-cool-40": {
+        "css": "--usa-color-red-cool-40",
+        "path": "color.usa.color.red-cool.40",
+        "figma": "!-usa/color/red-cool/40",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(225 107 128)"
+    },
+    "--usa-color-red-cool-50": {
+        "css": "--usa-color-red-cool-50",
+        "path": "color.usa.color.red-cool.50",
+        "figma": "!-usa/color/red-cool/50",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(205 66 91)"
+    },
+    "--usa-color-red-cool-60": {
+        "css": "--usa-color-red-cool-60",
+        "path": "color.usa.color.red-cool.60",
+        "figma": "!-usa/color/red-cool/60",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(158 57 75)"
+    },
+    "--usa-color-red-cool-70": {
+        "css": "--usa-color-red-cool-70",
+        "path": "color.usa.color.red-cool.70",
+        "figma": "!-usa/color/red-cool/70",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(104 54 63)"
+    },
+    "--usa-color-red-cool-80": {
+        "css": "--usa-color-red-cool-80",
+        "path": "color.usa.color.red-cool.80",
+        "figma": "!-usa/color/red-cool/80",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(64 40 44)"
+    },
+    "--usa-color-red-cool-90": {
+        "css": "--usa-color-red-cool-90",
+        "path": "color.usa.color.red-cool.90",
+        "figma": "!-usa/color/red-cool/90",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(30 21 23)"
+    },
+    "--usa-color-red-cool-5v": {
+        "css": "--usa-color-red-cool-5v",
+        "path": "color.usa.color.red-cool.5v",
+        "figma": "!-usa/color/red-cool/5v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(255 240 243)"
+    },
+    "--usa-color-red-cool-10v": {
+        "css": "--usa-color-red-cool-10v",
+        "path": "color.usa.color.red-cool.10v",
+        "figma": "!-usa/color/red-cool/10v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(248 222 225)"
+    },
+    "--usa-color-red-cool-20v": {
+        "css": "--usa-color-red-cool-20v",
+        "path": "color.usa.color.red-cool.20v",
+        "figma": "!-usa/color/red-cool/20v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(248 185 197)"
+    },
+    "--usa-color-red-cool-30v": {
+        "css": "--usa-color-red-cool-30v",
+        "path": "color.usa.color.red-cool.30v",
+        "figma": "!-usa/color/red-cool/30v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(253 139 160)"
+    },
+    "--usa-color-red-cool-40v": {
+        "css": "--usa-color-red-cool-40v",
+        "path": "color.usa.color.red-cool.40v",
+        "figma": "!-usa/color/red-cool/40v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(244 93 121)"
+    },
+    "--usa-color-red-cool-50v": {
+        "css": "--usa-color-red-cool-50v",
+        "path": "color.usa.color.red-cool.50v",
+        "figma": "!-usa/color/red-cool/50v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(228 27 60)"
+    },
+    "--usa-color-red-cool-60v": {
+        "css": "--usa-color-red-cool-60v",
+        "path": "color.usa.color.red-cool.60v",
+        "figma": "!-usa/color/red-cool/60v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(180 29 57)"
+    },
+    "--usa-color-red-cool-70v": {
+        "css": "--usa-color-red-cool-70v",
+        "path": "color.usa.color.red-cool.70v",
+        "figma": "!-usa/color/red-cool/70v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(131 33 51)"
+    },
+    "--usa-color-red-cool-80v": {
+        "css": "--usa-color-red-cool-80v",
+        "path": "color.usa.color.red-cool.80v",
+        "figma": "!-usa/color/red-cool/80v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(79 28 36)"
+    },
+    "--usa-color-red-warm-5": {
+        "css": "--usa-color-red-warm-5",
+        "path": "color.usa.color.red-warm.5",
+        "figma": "!-usa/color/red-warm/5",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(246 239 234)"
+    },
+    "--usa-color-red-warm-10": {
+        "css": "--usa-color-red-warm-10",
+        "path": "color.usa.color.red-warm.10",
+        "figma": "!-usa/color/red-warm/10",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(244 227 219)"
+    },
+    "--usa-color-red-warm-20": {
+        "css": "--usa-color-red-warm-20",
+        "path": "color.usa.color.red-warm.20",
+        "figma": "!-usa/color/red-warm/20",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(236 192 167)"
+    },
+    "--usa-color-red-warm-30": {
+        "css": "--usa-color-red-warm-30",
+        "path": "color.usa.color.red-warm.30",
+        "figma": "!-usa/color/red-warm/30",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(220 160 129)"
+    },
+    "--usa-color-red-warm-40": {
+        "css": "--usa-color-red-warm-40",
+        "path": "color.usa.color.red-warm.40",
+        "figma": "!-usa/color/red-warm/40",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(210 122 86)"
+    },
+    "--usa-color-red-warm-50": {
+        "css": "--usa-color-red-warm-50",
+        "path": "color.usa.color.red-warm.50",
+        "figma": "!-usa/color/red-warm/50",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(195 81 44)"
+    },
+    "--usa-color-red-warm-60": {
+        "css": "--usa-color-red-warm-60",
+        "path": "color.usa.color.red-warm.60",
+        "figma": "!-usa/color/red-warm/60",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(128 80 57)"
+    },
+    "--usa-color-red-warm-70": {
+        "css": "--usa-color-red-warm-70",
+        "path": "color.usa.color.red-warm.70",
+        "figma": "!-usa/color/red-warm/70",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(82 66 54)"
+    },
+    "--usa-color-red-warm-80": {
+        "css": "--usa-color-red-warm-80",
+        "path": "color.usa.color.red-warm.80",
+        "figma": "!-usa/color/red-warm/80",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(51 45 41)"
+    },
+    "--usa-color-red-warm-90": {
+        "css": "--usa-color-red-warm-90",
+        "path": "color.usa.color.red-warm.90",
+        "figma": "!-usa/color/red-warm/90",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(31 28 24)"
+    },
+    "--usa-color-red-warm-5v": {
+        "css": "--usa-color-red-warm-5v",
+        "path": "color.usa.color.red-warm.5v",
+        "figma": "!-usa/color/red-warm/5v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(255 245 238)"
+    },
+    "--usa-color-red-warm-10v": {
+        "css": "--usa-color-red-warm-10v",
+        "path": "color.usa.color.red-warm.10v",
+        "figma": "!-usa/color/red-warm/10v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(252 225 212)"
+    },
+    "--usa-color-red-warm-20v": {
+        "css": "--usa-color-red-warm-20v",
+        "path": "color.usa.color.red-warm.20v",
+        "figma": "!-usa/color/red-warm/20v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(246 189 156)"
+    },
+    "--usa-color-red-warm-30v": {
+        "css": "--usa-color-red-warm-30v",
+        "path": "color.usa.color.red-warm.30v",
+        "figma": "!-usa/color/red-warm/30v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(243 146 104)"
+    },
+    "--usa-color-red-warm-40v": {
+        "css": "--usa-color-red-warm-40v",
+        "path": "color.usa.color.red-warm.40v",
+        "figma": "!-usa/color/red-warm/40v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(239 94 37)"
+    },
+    "--usa-color-red-warm-50v": {
+        "css": "--usa-color-red-warm-50v",
+        "path": "color.usa.color.red-warm.50v",
+        "figma": "!-usa/color/red-warm/50v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(213 67 9)"
+    },
+    "--usa-color-red-warm-60v": {
+        "css": "--usa-color-red-warm-60v",
+        "path": "color.usa.color.red-warm.60v",
+        "figma": "!-usa/color/red-warm/60v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(156 61 16)"
+    },
+    "--usa-color-red-warm-70v": {
+        "css": "--usa-color-red-warm-70v",
+        "path": "color.usa.color.red-warm.70v",
+        "figma": "!-usa/color/red-warm/70v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(99 52 15)"
+    },
+    "--usa-color-red-warm-80v": {
+        "css": "--usa-color-red-warm-80v",
+        "path": "color.usa.color.red-warm.80v",
+        "figma": "!-usa/color/red-warm/80v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(62 42 30)"
+    },
+    "--usa-color-orange-5": {
+        "css": "--usa-color-orange-5",
+        "path": "color.usa.color.orange.5",
+        "figma": "!-usa/color/orange/5",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(246 239 233)"
+    },
+    "--usa-color-orange-10": {
+        "css": "--usa-color-orange-10",
+        "path": "color.usa.color.orange.10",
+        "figma": "!-usa/color/orange/10",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(242 228 212)"
+    },
+    "--usa-color-orange-20": {
+        "css": "--usa-color-orange-20",
+        "path": "color.usa.color.orange.20",
+        "figma": "!-usa/color/orange/20",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(243 191 144)"
+    },
+    "--usa-color-orange-30": {
+        "css": "--usa-color-orange-30",
+        "path": "color.usa.color.orange.30",
+        "figma": "!-usa/color/orange/30",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(240 152 96)"
+    },
+    "--usa-color-orange-40": {
+        "css": "--usa-color-orange-40",
+        "path": "color.usa.color.orange.40",
+        "figma": "!-usa/color/orange/40",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(221 117 51)"
+    },
+    "--usa-color-orange-50": {
+        "css": "--usa-color-orange-50",
+        "path": "color.usa.color.orange.50",
+        "figma": "!-usa/color/orange/50",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(168 100 55)"
+    },
+    "--usa-color-orange-60": {
+        "css": "--usa-color-orange-60",
+        "path": "color.usa.color.orange.60",
+        "figma": "!-usa/color/orange/60",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(119 85 64)"
+    },
+    "--usa-color-orange-70": {
+        "css": "--usa-color-orange-70",
+        "path": "color.usa.color.orange.70",
+        "figma": "!-usa/color/orange/70",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(82 66 54)"
+    },
+    "--usa-color-orange-80": {
+        "css": "--usa-color-orange-80",
+        "path": "color.usa.color.orange.80",
+        "figma": "!-usa/color/orange/80",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(51 45 39)"
+    },
+    "--usa-color-orange-90": {
+        "css": "--usa-color-orange-90",
+        "path": "color.usa.color.orange.90",
+        "figma": "!-usa/color/orange/90",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(27 22 20)"
+    },
+    "--usa-color-orange-5v": {
+        "css": "--usa-color-orange-5v",
+        "path": "color.usa.color.orange.5v",
+        "figma": "!-usa/color/orange/5v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(254 242 228)"
+    },
+    "--usa-color-orange-10v": {
+        "css": "--usa-color-orange-10v",
+        "path": "color.usa.color.orange.10v",
+        "figma": "!-usa/color/orange/10v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(252 226 197)"
+    },
+    "--usa-color-orange-20v": {
+        "css": "--usa-color-orange-20v",
+        "path": "color.usa.color.orange.20v",
+        "figma": "!-usa/color/orange/20v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(255 188 120)"
+    },
+    "--usa-color-orange-30v": {
+        "css": "--usa-color-orange-30v",
+        "path": "color.usa.color.orange.30v",
+        "figma": "!-usa/color/orange/30v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(250 148 65)"
+    },
+    "--usa-color-orange-40v": {
+        "css": "--usa-color-orange-40v",
+        "path": "color.usa.color.orange.40v",
+        "figma": "!-usa/color/orange/40v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(230 111 14)"
+    },
+    "--usa-color-orange-50v": {
+        "css": "--usa-color-orange-50v",
+        "path": "color.usa.color.orange.50v",
+        "figma": "!-usa/color/orange/50v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(192 86 0)"
+    },
+    "--usa-color-orange-60v": {
+        "css": "--usa-color-orange-60v",
+        "path": "color.usa.color.orange.60v",
+        "figma": "!-usa/color/orange/60v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(140 71 28)"
+    },
+    "--usa-color-orange-70v": {
+        "css": "--usa-color-orange-70v",
+        "path": "color.usa.color.orange.70v",
+        "figma": "!-usa/color/orange/70v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(95 54 23)"
+    },
+    "--usa-color-orange-80v": {
+        "css": "--usa-color-orange-80v",
+        "path": "color.usa.color.orange.80v",
+        "figma": "!-usa/color/orange/80v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(53 35 19)"
+    },
+    "--usa-color-orange-warm-5": {
+        "css": "--usa-color-orange-warm-5",
+        "path": "color.usa.color.orange-warm.5",
+        "figma": "!-usa/color/orange-warm/5",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(250 238 229)"
+    },
+    "--usa-color-orange-warm-10": {
+        "css": "--usa-color-orange-warm-10",
+        "path": "color.usa.color.orange-warm.10",
+        "figma": "!-usa/color/orange-warm/10",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(251 224 208)"
+    },
+    "--usa-color-orange-warm-20": {
+        "css": "--usa-color-orange-warm-20",
+        "path": "color.usa.color.orange-warm.20",
+        "figma": "!-usa/color/orange-warm/20",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(247 188 162)"
+    },
+    "--usa-color-orange-warm-30": {
+        "css": "--usa-color-orange-warm-30",
+        "path": "color.usa.color.orange-warm.30",
+        "figma": "!-usa/color/orange-warm/30",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(243 150 109)"
+    },
+    "--usa-color-orange-warm-40": {
+        "css": "--usa-color-orange-warm-40",
+        "path": "color.usa.color.orange-warm.40",
+        "figma": "!-usa/color/orange-warm/40",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(225 113 65)"
+    },
+    "--usa-color-orange-warm-50": {
+        "css": "--usa-color-orange-warm-50",
+        "path": "color.usa.color.orange-warm.50",
+        "figma": "!-usa/color/orange-warm/50",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(189 87 39)"
+    },
+    "--usa-color-orange-warm-60": {
+        "css": "--usa-color-orange-warm-60",
+        "path": "color.usa.color.orange-warm.60",
+        "figma": "!-usa/color/orange-warm/60",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(145 71 52)"
+    },
+    "--usa-color-orange-warm-70": {
+        "css": "--usa-color-orange-warm-70",
+        "path": "color.usa.color.orange-warm.70",
+        "figma": "!-usa/color/orange-warm/70",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(99 58 50)"
+    },
+    "--usa-color-orange-warm-80": {
+        "css": "--usa-color-orange-warm-80",
+        "path": "color.usa.color.orange-warm.80",
+        "figma": "!-usa/color/orange-warm/80",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(61 41 37)"
+    },
+    "--usa-color-orange-warm-90": {
+        "css": "--usa-color-orange-warm-90",
+        "path": "color.usa.color.orange-warm.90",
+        "figma": "!-usa/color/orange-warm/90",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(28 22 21)"
+    },
+    "--usa-color-orange-warm-5v": {
+        "css": "--usa-color-orange-warm-5v",
+        "path": "color.usa.color.orange-warm.5v",
+        "figma": "!-usa/color/orange-warm/5v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(255 243 234)"
+    },
+    "--usa-color-orange-warm-10v": {
+        "css": "--usa-color-orange-warm-10v",
+        "path": "color.usa.color.orange-warm.10v",
+        "figma": "!-usa/color/orange-warm/10v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(255 226 209)"
+    },
+    "--usa-color-orange-warm-20v": {
+        "css": "--usa-color-orange-warm-20v",
+        "path": "color.usa.color.orange-warm.20v",
+        "figma": "!-usa/color/orange-warm/20v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(251 186 167)"
+    },
+    "--usa-color-orange-warm-30v": {
+        "css": "--usa-color-orange-warm-30v",
+        "path": "color.usa.color.orange-warm.30v",
+        "figma": "!-usa/color/orange-warm/30v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(252 144 109)"
+    },
+    "--usa-color-orange-warm-40v": {
+        "css": "--usa-color-orange-warm-40v",
+        "path": "color.usa.color.orange-warm.40v",
+        "figma": "!-usa/color/orange-warm/40v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(255 88 10)"
+    },
+    "--usa-color-orange-warm-50v": {
+        "css": "--usa-color-orange-warm-50v",
+        "path": "color.usa.color.orange-warm.50v",
+        "figma": "!-usa/color/orange-warm/50v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(207 73 0)"
+    },
+    "--usa-color-orange-warm-60v": {
+        "css": "--usa-color-orange-warm-60v",
+        "path": "color.usa.color.orange-warm.60v",
+        "figma": "!-usa/color/orange-warm/60v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(167 47 16)"
+    },
+    "--usa-color-orange-warm-70v": {
+        "css": "--usa-color-orange-warm-70v",
+        "path": "color.usa.color.orange-warm.70v",
+        "figma": "!-usa/color/orange-warm/70v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(120 35 18)"
+    },
+    "--usa-color-orange-warm-80v": {
+        "css": "--usa-color-orange-warm-80v",
+        "path": "color.usa.color.orange-warm.80v",
+        "figma": "!-usa/color/orange-warm/80v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(61 35 29)"
+    },
+    "--usa-color-gold-5": {
+        "css": "--usa-color-gold-5",
+        "path": "color.usa.color.gold.5",
+        "figma": "!-usa/color/gold/5",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(245 240 230)"
+    },
+    "--usa-color-gold-10": {
+        "css": "--usa-color-gold-10",
+        "path": "color.usa.color.gold.10",
+        "figma": "!-usa/color/gold/10",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(241 229 205)"
+    },
+    "--usa-color-gold-20": {
+        "css": "--usa-color-gold-20",
+        "path": "color.usa.color.gold.20",
+        "figma": "!-usa/color/gold/20",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(222 198 154)"
+    },
+    "--usa-color-gold-30": {
+        "css": "--usa-color-gold-30",
+        "path": "color.usa.color.gold.30",
+        "figma": "!-usa/color/gold/30",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(199 169 123)"
+    },
+    "--usa-color-gold-40": {
+        "css": "--usa-color-gold-40",
+        "path": "color.usa.color.gold.40",
+        "figma": "!-usa/color/gold/40",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(173 139 101)"
+    },
+    "--usa-color-gold-50": {
+        "css": "--usa-color-gold-50",
+        "path": "color.usa.color.gold.50",
+        "figma": "!-usa/color/gold/50",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(142 112 79)"
+    },
+    "--usa-color-gold-60": {
+        "css": "--usa-color-gold-60",
+        "path": "color.usa.color.gold.60",
+        "figma": "!-usa/color/gold/60",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(107 89 71)"
+    },
+    "--usa-color-gold-70": {
+        "css": "--usa-color-gold-70",
+        "path": "color.usa.color.gold.70",
+        "figma": "!-usa/color/gold/70",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(77 68 56)"
+    },
+    "--usa-color-gold-80": {
+        "css": "--usa-color-gold-80",
+        "path": "color.usa.color.gold.80",
+        "figma": "!-usa/color/gold/80",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(50 45 38)"
+    },
+    "--usa-color-gold-90": {
+        "css": "--usa-color-gold-90",
+        "path": "color.usa.color.gold.90",
+        "figma": "!-usa/color/gold/90",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(25 23 20)"
+    },
+    "--usa-color-gold-5v": {
+        "css": "--usa-color-gold-5v",
+        "path": "color.usa.color.gold.5v",
+        "figma": "!-usa/color/gold/5v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(254 240 200)"
+    },
+    "--usa-color-gold-10v": {
+        "css": "--usa-color-gold-10v",
+        "path": "color.usa.color.gold.10v",
+        "figma": "!-usa/color/gold/10v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(255 227 150)"
+    },
+    "--usa-color-gold-20v": {
+        "css": "--usa-color-gold-20v",
+        "path": "color.usa.color.gold.20v",
+        "figma": "!-usa/color/gold/20v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(255 190 46)"
+    },
+    "--usa-color-gold-30v": {
+        "css": "--usa-color-gold-30v",
+        "path": "color.usa.color.gold.30v",
+        "figma": "!-usa/color/gold/30v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(229 160 0)"
+    },
+    "--usa-color-gold-40v": {
+        "css": "--usa-color-gold-40v",
+        "path": "color.usa.color.gold.40v",
+        "figma": "!-usa/color/gold/40v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(194 133 12)"
+    },
+    "--usa-color-gold-50v": {
+        "css": "--usa-color-gold-50v",
+        "path": "color.usa.color.gold.50v",
+        "figma": "!-usa/color/gold/50v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(147 111 56)"
+    },
+    "--usa-color-gold-60v": {
+        "css": "--usa-color-gold-60v",
+        "path": "color.usa.color.gold.60v",
+        "figma": "!-usa/color/gold/60v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(122 89 26)"
+    },
+    "--usa-color-gold-70v": {
+        "css": "--usa-color-gold-70v",
+        "path": "color.usa.color.gold.70v",
+        "figma": "!-usa/color/gold/70v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(92 65 10)"
+    },
+    "--usa-color-gold-80v": {
+        "css": "--usa-color-gold-80v",
+        "path": "color.usa.color.gold.80v",
+        "figma": "!-usa/color/gold/80v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(59 43 21)"
+    },
+    "--usa-color-yellow-5": {
+        "css": "--usa-color-yellow-5",
+        "path": "color.usa.color.yellow.5",
+        "figma": "!-usa/color/yellow/5",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(250 243 209)"
+    },
+    "--usa-color-yellow-10": {
+        "css": "--usa-color-yellow-10",
+        "path": "color.usa.color.yellow.10",
+        "figma": "!-usa/color/yellow/10",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(245 230 175)"
+    },
+    "--usa-color-yellow-20": {
+        "css": "--usa-color-yellow-20",
+        "path": "color.usa.color.yellow.20",
+        "figma": "!-usa/color/yellow/20",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(230 199 76)"
+    },
+    "--usa-color-yellow-30": {
+        "css": "--usa-color-yellow-30",
+        "path": "color.usa.color.yellow.30",
+        "figma": "!-usa/color/yellow/30",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(201 171 72)"
+    },
+    "--usa-color-yellow-40": {
+        "css": "--usa-color-yellow-40",
+        "path": "color.usa.color.yellow.40",
+        "figma": "!-usa/color/yellow/40",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(168 143 72)"
+    },
+    "--usa-color-yellow-50": {
+        "css": "--usa-color-yellow-50",
+        "path": "color.usa.color.yellow.50",
+        "figma": "!-usa/color/yellow/50",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(138 114 55)"
+    },
+    "--usa-color-yellow-60": {
+        "css": "--usa-color-yellow-60",
+        "path": "color.usa.color.yellow.60",
+        "figma": "!-usa/color/yellow/60",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(107 90 57)"
+    },
+    "--usa-color-yellow-70": {
+        "css": "--usa-color-yellow-70",
+        "path": "color.usa.color.yellow.70",
+        "figma": "!-usa/color/yellow/70",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(80 67 50)"
+    },
+    "--usa-color-yellow-80": {
+        "css": "--usa-color-yellow-80",
+        "path": "color.usa.color.yellow.80",
+        "figma": "!-usa/color/yellow/80",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(51 45 39)"
+    },
+    "--usa-color-yellow-90": {
+        "css": "--usa-color-yellow-90",
+        "path": "color.usa.color.yellow.90",
+        "figma": "!-usa/color/yellow/90",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(26 22 20)"
+    },
+    "--usa-color-yellow-5v": {
+        "css": "--usa-color-yellow-5v",
+        "path": "color.usa.color.yellow.5v",
+        "figma": "!-usa/color/yellow/5v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(255 245 194)"
+    },
+    "--usa-color-yellow-10v": {
+        "css": "--usa-color-yellow-10v",
+        "path": "color.usa.color.yellow.10v",
+        "figma": "!-usa/color/yellow/10v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(254 230 133)"
+    },
+    "--usa-color-yellow-20v": {
+        "css": "--usa-color-yellow-20v",
+        "path": "color.usa.color.yellow.20v",
+        "figma": "!-usa/color/yellow/20v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(250 206 0)"
+    },
+    "--usa-color-yellow-30v": {
+        "css": "--usa-color-yellow-30v",
+        "path": "color.usa.color.yellow.30v",
+        "figma": "!-usa/color/yellow/30v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(221 170 1)"
+    },
+    "--usa-color-yellow-40v": {
+        "css": "--usa-color-yellow-40v",
+        "path": "color.usa.color.yellow.40v",
+        "figma": "!-usa/color/yellow/40v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(179 140 0)"
+    },
+    "--usa-color-yellow-50v": {
+        "css": "--usa-color-yellow-50v",
+        "path": "color.usa.color.yellow.50v",
+        "figma": "!-usa/color/yellow/50v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(148 113 0)"
+    },
+    "--usa-color-yellow-60v": {
+        "css": "--usa-color-yellow-60v",
+        "path": "color.usa.color.yellow.60v",
+        "figma": "!-usa/color/yellow/60v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(119 96 23)"
+    },
+    "--usa-color-yellow-70v": {
+        "css": "--usa-color-yellow-70v",
+        "path": "color.usa.color.yellow.70v",
+        "figma": "!-usa/color/yellow/70v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(92 72 9)"
+    },
+    "--usa-color-yellow-80v": {
+        "css": "--usa-color-yellow-80v",
+        "path": "color.usa.color.yellow.80v",
+        "figma": "!-usa/color/yellow/80v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(66 45 25)"
+    },
+    "--usa-color-green-5": {
+        "css": "--usa-color-green-5",
+        "path": "color.usa.color.green.5",
+        "figma": "!-usa/color/green/5",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(234 244 221)"
+    },
+    "--usa-color-green-10": {
+        "css": "--usa-color-green-10",
+        "path": "color.usa.color.green.10",
+        "figma": "!-usa/color/green/10",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(223 234 205)"
+    },
+    "--usa-color-green-20": {
+        "css": "--usa-color-green-20",
+        "path": "color.usa.color.green.20",
+        "figma": "!-usa/color/green/20",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(184 210 147)"
+    },
+    "--usa-color-green-30": {
+        "css": "--usa-color-green-30",
+        "path": "color.usa.color.green.30",
+        "figma": "!-usa/color/green/30",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(155 182 114)"
+    },
+    "--usa-color-green-40": {
+        "css": "--usa-color-green-40",
+        "path": "color.usa.color.green.40",
+        "figma": "!-usa/color/green/40",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(125 155 78)"
+    },
+    "--usa-color-green-50": {
+        "css": "--usa-color-green-50",
+        "path": "color.usa.color.green.50",
+        "figma": "!-usa/color/green/50",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(96 127 53)"
+    },
+    "--usa-color-green-60": {
+        "css": "--usa-color-green-60",
+        "path": "color.usa.color.green.60",
+        "figma": "!-usa/color/green/60",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(76 100 36)"
+    },
+    "--usa-color-green-70": {
+        "css": "--usa-color-green-70",
+        "path": "color.usa.color.green.70",
+        "figma": "!-usa/color/green/70",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(60 74 41)"
+    },
+    "--usa-color-green-80": {
+        "css": "--usa-color-green-80",
+        "path": "color.usa.color.green.80",
+        "figma": "!-usa/color/green/80",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(41 48 33)"
+    },
+    "--usa-color-green-90": {
+        "css": "--usa-color-green-90",
+        "path": "color.usa.color.green.90",
+        "figma": "!-usa/color/green/90",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(22 24 20)"
+    },
+    "--usa-color-green-5v": {
+        "css": "--usa-color-green-5v",
+        "path": "color.usa.color.green.5v",
+        "figma": "!-usa/color/green/5v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(221 249 199)"
+    },
+    "--usa-color-green-10v": {
+        "css": "--usa-color-green-10v",
+        "path": "color.usa.color.green.10v",
+        "figma": "!-usa/color/green/10v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(197 238 147)"
+    },
+    "--usa-color-green-20v": {
+        "css": "--usa-color-green-20v",
+        "path": "color.usa.color.green.20v",
+        "figma": "!-usa/color/green/20v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(152 208 53)"
+    },
+    "--usa-color-green-30v": {
+        "css": "--usa-color-green-30v",
+        "path": "color.usa.color.green.30v",
+        "figma": "!-usa/color/green/30v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(127 177 53)"
+    },
+    "--usa-color-green-40v": {
+        "css": "--usa-color-green-40v",
+        "path": "color.usa.color.green.40v",
+        "figma": "!-usa/color/green/40v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(113 159 42)"
+    },
+    "--usa-color-green-50v": {
+        "css": "--usa-color-green-50v",
+        "path": "color.usa.color.green.50v",
+        "figma": "!-usa/color/green/50v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(83 130 0)"
+    },
+    "--usa-color-green-60v": {
+        "css": "--usa-color-green-60v",
+        "path": "color.usa.color.green.60v",
+        "figma": "!-usa/color/green/60v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(70 108 4)"
+    },
+    "--usa-color-green-70v": {
+        "css": "--usa-color-green-70v",
+        "path": "color.usa.color.green.70v",
+        "figma": "!-usa/color/green/70v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(47 74 11)"
+    },
+    "--usa-color-green-80v": {
+        "css": "--usa-color-green-80v",
+        "path": "color.usa.color.green.80v",
+        "figma": "!-usa/color/green/80v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(36 52 19)"
+    },
+    "--usa-color-green-cool-5": {
+        "css": "--usa-color-green-cool-5",
+        "path": "color.usa.color.green-cool.5",
+        "figma": "!-usa/color/green-cool/5",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(236 243 236)"
+    },
+    "--usa-color-green-cool-10": {
+        "css": "--usa-color-green-cool-10",
+        "path": "color.usa.color.green-cool.10",
+        "figma": "!-usa/color/green-cool/10",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(219 235 222)"
+    },
+    "--usa-color-green-cool-20": {
+        "css": "--usa-color-green-cool-20",
+        "path": "color.usa.color.green-cool.20",
+        "figma": "!-usa/color/green-cool/20",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(180 208 185)"
+    },
+    "--usa-color-green-cool-30": {
+        "css": "--usa-color-green-cool-30",
+        "path": "color.usa.color.green-cool.30",
+        "figma": "!-usa/color/green-cool/30",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(134 185 142)"
+    },
+    "--usa-color-green-cool-40": {
+        "css": "--usa-color-green-cool-40",
+        "path": "color.usa.color.green-cool.40",
+        "figma": "!-usa/color/green-cool/40",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(94 159 105)"
+    },
+    "--usa-color-green-cool-50": {
+        "css": "--usa-color-green-cool-50",
+        "path": "color.usa.color.green-cool.50",
+        "figma": "!-usa/color/green-cool/50",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(77 128 85)"
+    },
+    "--usa-color-green-cool-60": {
+        "css": "--usa-color-green-cool-60",
+        "path": "color.usa.color.green-cool.60",
+        "figma": "!-usa/color/green-cool/60",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(68 100 67)"
+    },
+    "--usa-color-green-cool-70": {
+        "css": "--usa-color-green-cool-70",
+        "path": "color.usa.color.green-cool.70",
+        "figma": "!-usa/color/green-cool/70",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(55 73 59)"
+    },
+    "--usa-color-green-cool-80": {
+        "css": "--usa-color-green-cool-80",
+        "path": "color.usa.color.green-cool.80",
+        "figma": "!-usa/color/green-cool/80",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(40 49 42)"
+    },
+    "--usa-color-green-cool-90": {
+        "css": "--usa-color-green-cool-90",
+        "path": "color.usa.color.green-cool.90",
+        "figma": "!-usa/color/green-cool/90",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(26 31 26)"
+    },
+    "--usa-color-green-cool-5v": {
+        "css": "--usa-color-green-cool-5v",
+        "path": "color.usa.color.green-cool.5v",
+        "figma": "!-usa/color/green-cool/5v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(227 245 225)"
+    },
+    "--usa-color-green-cool-10v": {
+        "css": "--usa-color-green-cool-10v",
+        "path": "color.usa.color.green-cool.10v",
+        "figma": "!-usa/color/green-cool/10v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(183 245 189)"
+    },
+    "--usa-color-green-cool-20v": {
+        "css": "--usa-color-green-cool-20v",
+        "path": "color.usa.color.green-cool.20v",
+        "figma": "!-usa/color/green-cool/20v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(112 225 123)"
+    },
+    "--usa-color-green-cool-30v": {
+        "css": "--usa-color-green-cool-30v",
+        "path": "color.usa.color.green-cool.30v",
+        "figma": "!-usa/color/green-cool/30v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(33 200 52)"
+    },
+    "--usa-color-green-cool-40v": {
+        "css": "--usa-color-green-cool-40v",
+        "path": "color.usa.color.green-cool.40v",
+        "figma": "!-usa/color/green-cool/40v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(0 169 28)"
+    },
+    "--usa-color-green-cool-50v": {
+        "css": "--usa-color-green-cool-50v",
+        "path": "color.usa.color.green-cool.50v",
+        "figma": "!-usa/color/green-cool/50v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(0 136 23)"
+    },
+    "--usa-color-green-cool-60v": {
+        "css": "--usa-color-green-cool-60v",
+        "path": "color.usa.color.green-cool.60v",
+        "figma": "!-usa/color/green-cool/60v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(33 110 31)"
+    },
+    "--usa-color-green-cool-70v": {
+        "css": "--usa-color-green-cool-70v",
+        "path": "color.usa.color.green-cool.70v",
+        "figma": "!-usa/color/green-cool/70v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(21 76 33)"
+    },
+    "--usa-color-green-cool-80v": {
+        "css": "--usa-color-green-cool-80v",
+        "path": "color.usa.color.green-cool.80v",
+        "figma": "!-usa/color/green-cool/80v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(25 49 30)"
+    },
+    "--usa-color-green-warm-5": {
+        "css": "--usa-color-green-warm-5",
+        "path": "color.usa.color.green-warm.5",
+        "figma": "!-usa/color/green-warm/5",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(241 244 215)"
+    },
+    "--usa-color-green-warm-10": {
+        "css": "--usa-color-green-warm-10",
+        "path": "color.usa.color.green-warm.10",
+        "figma": "!-usa/color/green-warm/10",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(231 234 183)"
+    },
+    "--usa-color-green-warm-20": {
+        "css": "--usa-color-green-warm-20",
+        "path": "color.usa.color.green-warm.20",
+        "figma": "!-usa/color/green-warm/20",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(203 209 122)"
+    },
+    "--usa-color-green-warm-30": {
+        "css": "--usa-color-green-warm-30",
+        "path": "color.usa.color.green-warm.30",
+        "figma": "!-usa/color/green-warm/30",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(166 181 87)"
+    },
+    "--usa-color-green-warm-40": {
+        "css": "--usa-color-green-warm-40",
+        "path": "color.usa.color.green-warm.40",
+        "figma": "!-usa/color/green-warm/40",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(138 152 75)"
+    },
+    "--usa-color-green-warm-50": {
+        "css": "--usa-color-green-warm-50",
+        "path": "color.usa.color.green-warm.50",
+        "figma": "!-usa/color/green-warm/50",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(111 122 65)"
+    },
+    "--usa-color-green-warm-60": {
+        "css": "--usa-color-green-warm-60",
+        "path": "color.usa.color.green-warm.60",
+        "figma": "!-usa/color/green-warm/60",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(90 95 56)"
+    },
+    "--usa-color-green-warm-70": {
+        "css": "--usa-color-green-warm-70",
+        "path": "color.usa.color.green-warm.70",
+        "figma": "!-usa/color/green-warm/70",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(69 71 47)"
+    },
+    "--usa-color-green-warm-80": {
+        "css": "--usa-color-green-warm-80",
+        "path": "color.usa.color.green-warm.80",
+        "figma": "!-usa/color/green-warm/80",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(45 47 33)"
+    },
+    "--usa-color-green-warm-90": {
+        "css": "--usa-color-green-warm-90",
+        "path": "color.usa.color.green-warm.90",
+        "figma": "!-usa/color/green-warm/90",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(23 23 18)"
+    },
+    "--usa-color-green-warm-5v": {
+        "css": "--usa-color-green-warm-5v",
+        "path": "color.usa.color.green-warm.5v",
+        "figma": "!-usa/color/green-warm/5v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(245 251 193)"
+    },
+    "--usa-color-green-warm-10v": {
+        "css": "--usa-color-green-warm-10v",
+        "path": "color.usa.color.green-warm.10v",
+        "figma": "!-usa/color/green-warm/10v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(231 244 52)"
+    },
+    "--usa-color-green-warm-20v": {
+        "css": "--usa-color-green-warm-20v",
+        "path": "color.usa.color.green-warm.20v",
+        "figma": "!-usa/color/green-warm/20v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(197 211 10)"
+    },
+    "--usa-color-green-warm-30v": {
+        "css": "--usa-color-green-warm-30v",
+        "path": "color.usa.color.green-warm.30v",
+        "figma": "!-usa/color/green-warm/30v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(163 183 44)"
+    },
+    "--usa-color-green-warm-40v": {
+        "css": "--usa-color-green-warm-40v",
+        "path": "color.usa.color.green-warm.40v",
+        "figma": "!-usa/color/green-warm/40v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(126 156 29)"
+    },
+    "--usa-color-green-warm-50v": {
+        "css": "--usa-color-green-warm-50v",
+        "path": "color.usa.color.green-warm.50v",
+        "figma": "!-usa/color/green-warm/50v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(106 125 0)"
+    },
+    "--usa-color-green-warm-60v": {
+        "css": "--usa-color-green-warm-60v",
+        "path": "color.usa.color.green-warm.60v",
+        "figma": "!-usa/color/green-warm/60v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(90 102 19)"
+    },
+    "--usa-color-green-warm-70v": {
+        "css": "--usa-color-green-warm-70v",
+        "path": "color.usa.color.green-warm.70v",
+        "figma": "!-usa/color/green-warm/70v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(75 78 16)"
+    },
+    "--usa-color-green-warm-80v": {
+        "css": "--usa-color-green-warm-80v",
+        "path": "color.usa.color.green-warm.80v",
+        "figma": "!-usa/color/green-warm/80v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(56 56 11)"
+    },
+    "--usa-color-mint-5": {
+        "css": "--usa-color-mint-5",
+        "path": "color.usa.color.mint.5",
+        "figma": "!-usa/color/mint/5",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(219 246 237)"
+    },
+    "--usa-color-mint-10": {
+        "css": "--usa-color-mint-10",
+        "path": "color.usa.color.mint.10",
+        "figma": "!-usa/color/mint/10",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(199 239 226)"
+    },
+    "--usa-color-mint-20": {
+        "css": "--usa-color-mint-20",
+        "path": "color.usa.color.mint.20",
+        "figma": "!-usa/color/mint/20",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(146 217 187)"
+    },
+    "--usa-color-mint-30": {
+        "css": "--usa-color-mint-30",
+        "path": "color.usa.color.mint.30",
+        "figma": "!-usa/color/mint/30",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(90 191 149)"
+    },
+    "--usa-color-mint-40": {
+        "css": "--usa-color-mint-40",
+        "path": "color.usa.color.mint.40",
+        "figma": "!-usa/color/mint/40",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(52 163 126)"
+    },
+    "--usa-color-mint-50": {
+        "css": "--usa-color-mint-50",
+        "path": "color.usa.color.mint.50",
+        "figma": "!-usa/color/mint/50",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(46 131 103)"
+    },
+    "--usa-color-mint-60": {
+        "css": "--usa-color-mint-60",
+        "path": "color.usa.color.mint.60",
+        "figma": "!-usa/color/mint/60",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(40 104 70)"
+    },
+    "--usa-color-mint-70": {
+        "css": "--usa-color-mint-70",
+        "path": "color.usa.color.mint.70",
+        "figma": "!-usa/color/mint/70",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(32 78 52)"
+    },
+    "--usa-color-mint-80": {
+        "css": "--usa-color-mint-80",
+        "path": "color.usa.color.mint.80",
+        "figma": "!-usa/color/mint/80",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(25 51 36)"
+    },
+    "--usa-color-mint-90": {
+        "css": "--usa-color-mint-90",
+        "path": "color.usa.color.mint.90",
+        "figma": "!-usa/color/mint/90",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(13 26 18)"
+    },
+    "--usa-color-mint-5v": {
+        "css": "--usa-color-mint-5v",
+        "path": "color.usa.color.mint.5v",
+        "figma": "!-usa/color/mint/5v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(201 251 235)"
+    },
+    "--usa-color-mint-10v": {
+        "css": "--usa-color-mint-10v",
+        "path": "color.usa.color.mint.10v",
+        "figma": "!-usa/color/mint/10v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(131 252 212)"
+    },
+    "--usa-color-mint-20v": {
+        "css": "--usa-color-mint-20v",
+        "path": "color.usa.color.mint.20v",
+        "figma": "!-usa/color/mint/20v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(12 237 166)"
+    },
+    "--usa-color-mint-30v": {
+        "css": "--usa-color-mint-30v",
+        "path": "color.usa.color.mint.30v",
+        "figma": "!-usa/color/mint/30v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(4 197 133)"
+    },
+    "--usa-color-mint-40v": {
+        "css": "--usa-color-mint-40v",
+        "path": "color.usa.color.mint.40v",
+        "figma": "!-usa/color/mint/40v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(0 168 113)"
+    },
+    "--usa-color-mint-50v": {
+        "css": "--usa-color-mint-50v",
+        "path": "color.usa.color.mint.50v",
+        "figma": "!-usa/color/mint/50v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(0 134 89)"
+    },
+    "--usa-color-mint-60v": {
+        "css": "--usa-color-mint-60v",
+        "path": "color.usa.color.mint.60v",
+        "figma": "!-usa/color/mint/60v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(20 105 71)"
+    },
+    "--usa-color-mint-70v": {
+        "css": "--usa-color-mint-70v",
+        "path": "color.usa.color.mint.70v",
+        "figma": "!-usa/color/mint/70v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(12 78 41)"
+    },
+    "--usa-color-mint-80v": {
+        "css": "--usa-color-mint-80v",
+        "path": "color.usa.color.mint.80v",
+        "figma": "!-usa/color/mint/80v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(13 53 30)"
+    },
+    "--usa-color-mint-cool-5": {
+        "css": "--usa-color-mint-cool-5",
+        "path": "color.usa.color.mint-cool.5",
+        "figma": "!-usa/color/mint-cool/5",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(224 247 246)"
+    },
+    "--usa-color-mint-cool-10": {
+        "css": "--usa-color-mint-cool-10",
+        "path": "color.usa.color.mint-cool.10",
+        "figma": "!-usa/color/mint-cool/10",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(196 238 235)"
+    },
+    "--usa-color-mint-cool-20": {
+        "css": "--usa-color-mint-cool-20",
+        "path": "color.usa.color.mint-cool.20",
+        "figma": "!-usa/color/mint-cool/20",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(155 212 207)"
+    },
+    "--usa-color-mint-cool-30": {
+        "css": "--usa-color-mint-cool-30",
+        "path": "color.usa.color.mint-cool.30",
+        "figma": "!-usa/color/mint-cool/30",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(111 186 179)"
+    },
+    "--usa-color-mint-cool-40": {
+        "css": "--usa-color-mint-cool-40",
+        "path": "color.usa.color.mint-cool.40",
+        "figma": "!-usa/color/mint-cool/40",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(79 158 153)"
+    },
+    "--usa-color-mint-cool-50": {
+        "css": "--usa-color-mint-cool-50",
+        "path": "color.usa.color.mint-cool.50",
+        "figma": "!-usa/color/mint-cool/50",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(64 128 126)"
+    },
+    "--usa-color-mint-cool-60": {
+        "css": "--usa-color-mint-cool-60",
+        "path": "color.usa.color.mint-cool.60",
+        "figma": "!-usa/color/mint-cool/60",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(55 100 98)"
+    },
+    "--usa-color-mint-cool-70": {
+        "css": "--usa-color-mint-cool-70",
+        "path": "color.usa.color.mint-cool.70",
+        "figma": "!-usa/color/mint-cool/70",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(42 75 69)"
+    },
+    "--usa-color-mint-cool-80": {
+        "css": "--usa-color-mint-cool-80",
+        "path": "color.usa.color.mint-cool.80",
+        "figma": "!-usa/color/mint-cool/80",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(32 49 49)"
+    },
+    "--usa-color-mint-cool-90": {
+        "css": "--usa-color-mint-cool-90",
+        "path": "color.usa.color.mint-cool.90",
+        "figma": "!-usa/color/mint-cool/90",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(17 24 24)"
+    },
+    "--usa-color-mint-cool-5v": {
+        "css": "--usa-color-mint-cool-5v",
+        "path": "color.usa.color.mint-cool.5v",
+        "figma": "!-usa/color/mint-cool/5v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(213 251 243)"
+    },
+    "--usa-color-mint-cool-10v": {
+        "css": "--usa-color-mint-cool-10v",
+        "path": "color.usa.color.mint-cool.10v",
+        "figma": "!-usa/color/mint-cool/10v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(126 251 225)"
+    },
+    "--usa-color-mint-cool-20v": {
+        "css": "--usa-color-mint-cool-20v",
+        "path": "color.usa.color.mint-cool.20v",
+        "figma": "!-usa/color/mint-cool/20v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(41 225 203)"
+    },
+    "--usa-color-mint-cool-30v": {
+        "css": "--usa-color-mint-cool-30v",
+        "path": "color.usa.color.mint-cool.30v",
+        "figma": "!-usa/color/mint-cool/30v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(29 194 174)"
+    },
+    "--usa-color-mint-cool-40v": {
+        "css": "--usa-color-mint-cool-40v",
+        "path": "color.usa.color.mint-cool.40v",
+        "figma": "!-usa/color/mint-cool/40v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(0 163 152)"
+    },
+    "--usa-color-mint-cool-50v": {
+        "css": "--usa-color-mint-cool-50v",
+        "path": "color.usa.color.mint-cool.50v",
+        "figma": "!-usa/color/mint-cool/50v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(0 132 128)"
+    },
+    "--usa-color-mint-cool-60v": {
+        "css": "--usa-color-mint-cool-60v",
+        "path": "color.usa.color.mint-cool.60v",
+        "figma": "!-usa/color/mint-cool/60v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(15 100 96)"
+    },
+    "--usa-color-mint-cool-70v": {
+        "css": "--usa-color-mint-cool-70v",
+        "path": "color.usa.color.mint-cool.70v",
+        "figma": "!-usa/color/mint-cool/70v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(11 75 63)"
+    },
+    "--usa-color-mint-cool-80v": {
+        "css": "--usa-color-mint-cool-80v",
+        "path": "color.usa.color.mint-cool.80v",
+        "figma": "!-usa/color/mint-cool/80v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(18 49 49)"
+    },
+    "--usa-color-cyan-5": {
+        "css": "--usa-color-cyan-5",
+        "path": "color.usa.color.cyan.5",
+        "figma": "!-usa/color/cyan/5",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(231 246 248)"
+    },
+    "--usa-color-cyan-10": {
+        "css": "--usa-color-cyan-10",
+        "path": "color.usa.color.cyan.10",
+        "figma": "!-usa/color/cyan/10",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(204 236 242)"
+    },
+    "--usa-color-cyan-20": {
+        "css": "--usa-color-cyan-20",
+        "path": "color.usa.color.cyan.20",
+        "figma": "!-usa/color/cyan/20",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(153 222 234)"
+    },
+    "--usa-color-cyan-30": {
+        "css": "--usa-color-cyan-30",
+        "path": "color.usa.color.cyan.30",
+        "figma": "!-usa/color/cyan/30",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(93 192 209)"
+    },
+    "--usa-color-cyan-40": {
+        "css": "--usa-color-cyan-40",
+        "path": "color.usa.color.cyan.40",
+        "figma": "!-usa/color/cyan/40",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(68 157 172)"
+    },
+    "--usa-color-cyan-50": {
+        "css": "--usa-color-cyan-50",
+        "path": "color.usa.color.cyan.50",
+        "figma": "!-usa/color/cyan/50",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(22 128 146)"
+    },
+    "--usa-color-cyan-60": {
+        "css": "--usa-color-cyan-60",
+        "path": "color.usa.color.cyan.60",
+        "figma": "!-usa/color/cyan/60",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(42 100 109)"
+    },
+    "--usa-color-cyan-70": {
+        "css": "--usa-color-cyan-70",
+        "path": "color.usa.color.cyan.70",
+        "figma": "!-usa/color/cyan/70",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(44 74 78)"
+    },
+    "--usa-color-cyan-80": {
+        "css": "--usa-color-cyan-80",
+        "path": "color.usa.color.cyan.80",
+        "figma": "!-usa/color/cyan/80",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(32 49 51)"
+    },
+    "--usa-color-cyan-90": {
+        "css": "--usa-color-cyan-90",
+        "path": "color.usa.color.cyan.90",
+        "figma": "!-usa/color/cyan/90",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(17 24 25)"
+    },
+    "--usa-color-cyan-5v": {
+        "css": "--usa-color-cyan-5v",
+        "path": "color.usa.color.cyan.5v",
+        "figma": "!-usa/color/cyan/5v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(229 250 255)"
+    },
+    "--usa-color-cyan-10v": {
+        "css": "--usa-color-cyan-10v",
+        "path": "color.usa.color.cyan.10v",
+        "figma": "!-usa/color/cyan/10v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(168 242 255)"
+    },
+    "--usa-color-cyan-20v": {
+        "css": "--usa-color-cyan-20v",
+        "path": "color.usa.color.cyan.20v",
+        "figma": "!-usa/color/cyan/20v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(82 218 242)"
+    },
+    "--usa-color-cyan-30v": {
+        "css": "--usa-color-cyan-30v",
+        "path": "color.usa.color.cyan.30v",
+        "figma": "!-usa/color/cyan/30v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(0 189 227)"
+    },
+    "--usa-color-cyan-40v": {
+        "css": "--usa-color-cyan-40v",
+        "path": "color.usa.color.cyan.40v",
+        "figma": "!-usa/color/cyan/40v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(0 158 193)"
+    },
+    "--usa-color-cyan-50v": {
+        "css": "--usa-color-cyan-50v",
+        "path": "color.usa.color.cyan.50v",
+        "figma": "!-usa/color/cyan/50v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(0 129 161)"
+    },
+    "--usa-color-cyan-60v": {
+        "css": "--usa-color-cyan-60v",
+        "path": "color.usa.color.cyan.60v",
+        "figma": "!-usa/color/cyan/60v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(0 104 125)"
+    },
+    "--usa-color-cyan-70v": {
+        "css": "--usa-color-cyan-70v",
+        "path": "color.usa.color.cyan.70v",
+        "figma": "!-usa/color/cyan/70v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(14 79 92)"
+    },
+    "--usa-color-cyan-80v": {
+        "css": "--usa-color-cyan-80v",
+        "path": "color.usa.color.cyan.80v",
+        "figma": "!-usa/color/cyan/80v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(9 59 68)"
+    },
+    "--usa-color-blue-5": {
+        "css": "--usa-color-blue-5",
+        "path": "color.usa.color.blue.5",
+        "figma": "!-usa/color/blue/5",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(239 246 251)"
+    },
+    "--usa-color-blue-10": {
+        "css": "--usa-color-blue-10",
+        "path": "color.usa.color.blue.10",
+        "figma": "!-usa/color/blue/10",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(217 232 246)"
+    },
+    "--usa-color-blue-20": {
+        "css": "--usa-color-blue-20",
+        "path": "color.usa.color.blue.20",
+        "figma": "!-usa/color/blue/20",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(170 205 236)"
+    },
+    "--usa-color-blue-30": {
+        "css": "--usa-color-blue-30",
+        "path": "color.usa.color.blue.30",
+        "figma": "!-usa/color/blue/30",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(115 179 231)"
+    },
+    "--usa-color-blue-40": {
+        "css": "--usa-color-blue-40",
+        "path": "color.usa.color.blue.40",
+        "figma": "!-usa/color/blue/40",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(79 151 209)"
+    },
+    "--usa-color-blue-50": {
+        "css": "--usa-color-blue-50",
+        "path": "color.usa.color.blue.50",
+        "figma": "!-usa/color/blue/50",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(35 120 195)"
+    },
+    "--usa-color-blue-60": {
+        "css": "--usa-color-blue-60",
+        "path": "color.usa.color.blue.60",
+        "figma": "!-usa/color/blue/60",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(44 96 138)"
+    },
+    "--usa-color-blue-70": {
+        "css": "--usa-color-blue-70",
+        "path": "color.usa.color.blue.70",
+        "figma": "!-usa/color/blue/70",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(39 72 99)"
+    },
+    "--usa-color-blue-80": {
+        "css": "--usa-color-blue-80",
+        "path": "color.usa.color.blue.80",
+        "figma": "!-usa/color/blue/80",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(31 48 62)"
+    },
+    "--usa-color-blue-90": {
+        "css": "--usa-color-blue-90",
+        "path": "color.usa.color.blue.90",
+        "figma": "!-usa/color/blue/90",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(17 24 29)"
+    },
+    "--usa-color-blue-5v": {
+        "css": "--usa-color-blue-5v",
+        "path": "color.usa.color.blue.5v",
+        "figma": "!-usa/color/blue/5v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(232 245 255)"
+    },
+    "--usa-color-blue-10v": {
+        "css": "--usa-color-blue-10v",
+        "path": "color.usa.color.blue.10v",
+        "figma": "!-usa/color/blue/10v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(207 232 255)"
+    },
+    "--usa-color-blue-20v": {
+        "css": "--usa-color-blue-20v",
+        "path": "color.usa.color.blue.20v",
+        "figma": "!-usa/color/blue/20v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(161 211 255)"
+    },
+    "--usa-color-blue-30v": {
+        "css": "--usa-color-blue-30v",
+        "path": "color.usa.color.blue.30v",
+        "figma": "!-usa/color/blue/30v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(88 180 255)"
+    },
+    "--usa-color-blue-40v": {
+        "css": "--usa-color-blue-40v",
+        "path": "color.usa.color.blue.40v",
+        "figma": "!-usa/color/blue/40v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(36 145 255)"
+    },
+    "--usa-color-blue-50v": {
+        "css": "--usa-color-blue-50v",
+        "path": "color.usa.color.blue.50v",
+        "figma": "!-usa/color/blue/50v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(0 118 214)"
+    },
+    "--usa-color-blue-60v": {
+        "css": "--usa-color-blue-60v",
+        "path": "color.usa.color.blue.60v",
+        "figma": "!-usa/color/blue/60v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(0 94 162)"
+    },
+    "--usa-color-blue-70v": {
+        "css": "--usa-color-blue-70v",
+        "path": "color.usa.color.blue.70v",
+        "figma": "!-usa/color/blue/70v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(11 71 120)"
+    },
+    "--usa-color-blue-80v": {
+        "css": "--usa-color-blue-80v",
+        "path": "color.usa.color.blue.80v",
+        "figma": "!-usa/color/blue/80v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(17 47 78)"
+    },
+    "--usa-color-blue-cool-5": {
+        "css": "--usa-color-blue-cool-5",
+        "path": "color.usa.color.blue-cool.5",
+        "figma": "!-usa/color/blue-cool/5",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(231 242 245)"
+    },
+    "--usa-color-blue-cool-10": {
+        "css": "--usa-color-blue-cool-10",
+        "path": "color.usa.color.blue-cool.10",
+        "figma": "!-usa/color/blue-cool/10",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(218 233 238)"
+    },
+    "--usa-color-blue-cool-20": {
+        "css": "--usa-color-blue-cool-20",
+        "path": "color.usa.color.blue-cool.20",
+        "figma": "!-usa/color/blue-cool/20",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(173 207 220)"
+    },
+    "--usa-color-blue-cool-30": {
+        "css": "--usa-color-blue-cool-30",
+        "path": "color.usa.color.blue-cool.30",
+        "figma": "!-usa/color/blue-cool/30",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(130 180 201)"
+    },
+    "--usa-color-blue-cool-40": {
+        "css": "--usa-color-blue-cool-40",
+        "path": "color.usa.color.blue-cool.40",
+        "figma": "!-usa/color/blue-cool/40",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(100 153 175)"
+    },
+    "--usa-color-blue-cool-50": {
+        "css": "--usa-color-blue-cool-50",
+        "path": "color.usa.color.blue-cool.50",
+        "figma": "!-usa/color/blue-cool/50",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(58 125 149)"
+    },
+    "--usa-color-blue-cool-60": {
+        "css": "--usa-color-blue-cool-60",
+        "path": "color.usa.color.blue-cool.60",
+        "figma": "!-usa/color/blue-cool/60",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(46 98 118)"
+    },
+    "--usa-color-blue-cool-70": {
+        "css": "--usa-color-blue-cool-70",
+        "path": "color.usa.color.blue-cool.70",
+        "figma": "!-usa/color/blue-cool/70",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(34 74 88)"
+    },
+    "--usa-color-blue-cool-80": {
+        "css": "--usa-color-blue-cool-80",
+        "path": "color.usa.color.blue-cool.80",
+        "figma": "!-usa/color/blue-cool/80",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(20 51 61)"
+    },
+    "--usa-color-blue-cool-90": {
+        "css": "--usa-color-blue-cool-90",
+        "path": "color.usa.color.blue-cool.90",
+        "figma": "!-usa/color/blue-cool/90",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(15 25 28)"
+    },
+    "--usa-color-blue-cool-5v": {
+        "css": "--usa-color-blue-cool-5v",
+        "path": "color.usa.color.blue-cool.5v",
+        "figma": "!-usa/color/blue-cool/5v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(225 243 248)"
+    },
+    "--usa-color-blue-cool-10v": {
+        "css": "--usa-color-blue-cool-10v",
+        "path": "color.usa.color.blue-cool.10v",
+        "figma": "!-usa/color/blue-cool/10v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(195 235 250)"
+    },
+    "--usa-color-blue-cool-20v": {
+        "css": "--usa-color-blue-cool-20v",
+        "path": "color.usa.color.blue-cool.20v",
+        "figma": "!-usa/color/blue-cool/20v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(151 212 234)"
+    },
+    "--usa-color-blue-cool-30v": {
+        "css": "--usa-color-blue-cool-30v",
+        "path": "color.usa.color.blue-cool.30v",
+        "figma": "!-usa/color/blue-cool/30v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(89 185 222)"
+    },
+    "--usa-color-blue-cool-40v": {
+        "css": "--usa-color-blue-cool-40v",
+        "path": "color.usa.color.blue-cool.40v",
+        "figma": "!-usa/color/blue-cool/40v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(40 160 203)"
+    },
+    "--usa-color-blue-cool-50v": {
+        "css": "--usa-color-blue-cool-50v",
+        "path": "color.usa.color.blue-cool.50v",
+        "figma": "!-usa/color/blue-cool/50v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(13 126 162)"
+    },
+    "--usa-color-blue-cool-60v": {
+        "css": "--usa-color-blue-cool-60v",
+        "path": "color.usa.color.blue-cool.60v",
+        "figma": "!-usa/color/blue-cool/60v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(7 100 141)"
+    },
+    "--usa-color-blue-cool-70v": {
+        "css": "--usa-color-blue-cool-70v",
+        "path": "color.usa.color.blue-cool.70v",
+        "figma": "!-usa/color/blue-cool/70v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(7 75 105)"
+    },
+    "--usa-color-blue-cool-80v": {
+        "css": "--usa-color-blue-cool-80v",
+        "path": "color.usa.color.blue-cool.80v",
+        "figma": "!-usa/color/blue-cool/80v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(0 45 63)"
+    },
+    "--usa-color-blue-warm-5": {
+        "css": "--usa-color-blue-warm-5",
+        "path": "color.usa.color.blue-warm.5",
+        "figma": "!-usa/color/blue-warm/5",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(236 241 247)"
+    },
+    "--usa-color-blue-warm-10": {
+        "css": "--usa-color-blue-warm-10",
+        "path": "color.usa.color.blue-warm.10",
+        "figma": "!-usa/color/blue-warm/10",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(225 231 241)"
+    },
+    "--usa-color-blue-warm-20": {
+        "css": "--usa-color-blue-warm-20",
+        "path": "color.usa.color.blue-warm.20",
+        "figma": "!-usa/color/blue-warm/20",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(187 202 228)"
+    },
+    "--usa-color-blue-warm-30": {
+        "css": "--usa-color-blue-warm-30",
+        "path": "color.usa.color.blue-warm.30",
+        "figma": "!-usa/color/blue-warm/30",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(152 175 210)"
+    },
+    "--usa-color-blue-warm-40": {
+        "css": "--usa-color-blue-warm-40",
+        "path": "color.usa.color.blue-warm.40",
+        "figma": "!-usa/color/blue-warm/40",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(114 146 199)"
+    },
+    "--usa-color-blue-warm-50": {
+        "css": "--usa-color-blue-warm-50",
+        "path": "color.usa.color.blue-warm.50",
+        "figma": "!-usa/color/blue-warm/50",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(74 119 180)"
+    },
+    "--usa-color-blue-warm-60": {
+        "css": "--usa-color-blue-warm-60",
+        "path": "color.usa.color.blue-warm.60",
+        "figma": "!-usa/color/blue-warm/60",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(52 93 150)"
+    },
+    "--usa-color-blue-warm-70": {
+        "css": "--usa-color-blue-warm-70",
+        "path": "color.usa.color.blue-warm.70",
+        "figma": "!-usa/color/blue-warm/70",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(47 70 104)"
+    },
+    "--usa-color-blue-warm-80": {
+        "css": "--usa-color-blue-warm-80",
+        "path": "color.usa.color.blue-warm.80",
+        "figma": "!-usa/color/blue-warm/80",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(37 47 62)"
+    },
+    "--usa-color-blue-warm-90": {
+        "css": "--usa-color-blue-warm-90",
+        "path": "color.usa.color.blue-warm.90",
+        "figma": "!-usa/color/blue-warm/90",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(19 23 31)"
+    },
+    "--usa-color-blue-warm-5v": {
+        "css": "--usa-color-blue-warm-5v",
+        "path": "color.usa.color.blue-warm.5v",
+        "figma": "!-usa/color/blue-warm/5v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(237 245 255)"
+    },
+    "--usa-color-blue-warm-10v": {
+        "css": "--usa-color-blue-warm-10v",
+        "path": "color.usa.color.blue-warm.10v",
+        "figma": "!-usa/color/blue-warm/10v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(212 229 255)"
+    },
+    "--usa-color-blue-warm-20v": {
+        "css": "--usa-color-blue-warm-20v",
+        "path": "color.usa.color.blue-warm.20v",
+        "figma": "!-usa/color/blue-warm/20v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(173 205 255)"
+    },
+    "--usa-color-blue-warm-30v": {
+        "css": "--usa-color-blue-warm-30v",
+        "path": "color.usa.color.blue-warm.30v",
+        "figma": "!-usa/color/blue-warm/30v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(129 174 252)"
+    },
+    "--usa-color-blue-warm-40v": {
+        "css": "--usa-color-blue-warm-40v",
+        "path": "color.usa.color.blue-warm.40v",
+        "figma": "!-usa/color/blue-warm/40v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(89 148 246)"
+    },
+    "--usa-color-blue-warm-50v": {
+        "css": "--usa-color-blue-warm-50v",
+        "path": "color.usa.color.blue-warm.50v",
+        "figma": "!-usa/color/blue-warm/50v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(38 114 222)"
+    },
+    "--usa-color-blue-warm-60v": {
+        "css": "--usa-color-blue-warm-60v",
+        "path": "color.usa.color.blue-warm.60v",
+        "figma": "!-usa/color/blue-warm/60v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(0 80 216)"
+    },
+    "--usa-color-blue-warm-70v": {
+        "css": "--usa-color-blue-warm-70v",
+        "path": "color.usa.color.blue-warm.70v",
+        "figma": "!-usa/color/blue-warm/70v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(26 68 128)"
+    },
+    "--usa-color-blue-warm-80v": {
+        "css": "--usa-color-blue-warm-80v",
+        "path": "color.usa.color.blue-warm.80v",
+        "figma": "!-usa/color/blue-warm/80v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(22 46 81)"
+    },
+    "--usa-color-indigo-5": {
+        "css": "--usa-color-indigo-5",
+        "path": "color.usa.color.indigo.5",
+        "figma": "!-usa/color/indigo/5",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(239 239 248)"
+    },
+    "--usa-color-indigo-10": {
+        "css": "--usa-color-indigo-10",
+        "path": "color.usa.color.indigo.10",
+        "figma": "!-usa/color/indigo/10",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(229 228 250)"
+    },
+    "--usa-color-indigo-20": {
+        "css": "--usa-color-indigo-20",
+        "path": "color.usa.color.indigo.20",
+        "figma": "!-usa/color/indigo/20",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(197 197 243)"
+    },
+    "--usa-color-indigo-30": {
+        "css": "--usa-color-indigo-30",
+        "path": "color.usa.color.indigo.30",
+        "figma": "!-usa/color/indigo/30",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(165 168 235)"
+    },
+    "--usa-color-indigo-40": {
+        "css": "--usa-color-indigo-40",
+        "path": "color.usa.color.indigo.40",
+        "figma": "!-usa/color/indigo/40",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(136 137 219)"
+    },
+    "--usa-color-indigo-50": {
+        "css": "--usa-color-indigo-50",
+        "path": "color.usa.color.indigo.50",
+        "figma": "!-usa/color/indigo/50",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(103 108 200)"
+    },
+    "--usa-color-indigo-60": {
+        "css": "--usa-color-indigo-60",
+        "path": "color.usa.color.indigo.60",
+        "figma": "!-usa/color/indigo/60",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(77 82 175)"
+    },
+    "--usa-color-indigo-70": {
+        "css": "--usa-color-indigo-70",
+        "path": "color.usa.color.indigo.70",
+        "figma": "!-usa/color/indigo/70",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(61 64 118)"
+    },
+    "--usa-color-indigo-80": {
+        "css": "--usa-color-indigo-80",
+        "path": "color.usa.color.indigo.80",
+        "figma": "!-usa/color/indigo/80",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(43 44 64)"
+    },
+    "--usa-color-indigo-90": {
+        "css": "--usa-color-indigo-90",
+        "path": "color.usa.color.indigo.90",
+        "figma": "!-usa/color/indigo/90",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(22 23 31)"
+    },
+    "--usa-color-indigo-5v": {
+        "css": "--usa-color-indigo-5v",
+        "path": "color.usa.color.indigo.5v",
+        "figma": "!-usa/color/indigo/5v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(240 240 255)"
+    },
+    "--usa-color-indigo-10v": {
+        "css": "--usa-color-indigo-10v",
+        "path": "color.usa.color.indigo.10v",
+        "figma": "!-usa/color/indigo/10v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(224 224 255)"
+    },
+    "--usa-color-indigo-20v": {
+        "css": "--usa-color-indigo-20v",
+        "path": "color.usa.color.indigo.20v",
+        "figma": "!-usa/color/indigo/20v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(204 206 255)"
+    },
+    "--usa-color-indigo-30v": {
+        "css": "--usa-color-indigo-30v",
+        "path": "color.usa.color.indigo.30v",
+        "figma": "!-usa/color/indigo/30v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(163 167 250)"
+    },
+    "--usa-color-indigo-40v": {
+        "css": "--usa-color-indigo-40v",
+        "path": "color.usa.color.indigo.40v",
+        "figma": "!-usa/color/indigo/40v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(130 137 255)"
+    },
+    "--usa-color-indigo-50v": {
+        "css": "--usa-color-indigo-50v",
+        "path": "color.usa.color.indigo.50v",
+        "figma": "!-usa/color/indigo/50v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(101 107 215)"
+    },
+    "--usa-color-indigo-60v": {
+        "css": "--usa-color-indigo-60v",
+        "path": "color.usa.color.indigo.60v",
+        "figma": "!-usa/color/indigo/60v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(74 80 196)"
+    },
+    "--usa-color-indigo-70v": {
+        "css": "--usa-color-indigo-70v",
+        "path": "color.usa.color.indigo.70v",
+        "figma": "!-usa/color/indigo/70v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(51 51 163)"
+    },
+    "--usa-color-indigo-80v": {
+        "css": "--usa-color-indigo-80v",
+        "path": "color.usa.color.indigo.80v",
+        "figma": "!-usa/color/indigo/80v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(33 36 99)"
+    },
+    "--usa-color-indigo-cool-5": {
+        "css": "--usa-color-indigo-cool-5",
+        "path": "color.usa.color.indigo-cool.5",
+        "figma": "!-usa/color/indigo-cool/5",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(238 240 249)"
+    },
+    "--usa-color-indigo-cool-10": {
+        "css": "--usa-color-indigo-cool-10",
+        "path": "color.usa.color.indigo-cool.10",
+        "figma": "!-usa/color/indigo-cool/10",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(225 230 249)"
+    },
+    "--usa-color-indigo-cool-20": {
+        "css": "--usa-color-indigo-cool-20",
+        "path": "color.usa.color.indigo-cool.20",
+        "figma": "!-usa/color/indigo-cool/20",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(187 200 245)"
+    },
+    "--usa-color-indigo-cool-30": {
+        "css": "--usa-color-indigo-cool-30",
+        "path": "color.usa.color.indigo-cool.30",
+        "figma": "!-usa/color/indigo-cool/30",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(150 171 238)"
+    },
+    "--usa-color-indigo-cool-40": {
+        "css": "--usa-color-indigo-cool-40",
+        "path": "color.usa.color.indigo-cool.40",
+        "figma": "!-usa/color/indigo-cool/40",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(107 142 232)"
+    },
+    "--usa-color-indigo-cool-50": {
+        "css": "--usa-color-indigo-cool-50",
+        "path": "color.usa.color.indigo-cool.50",
+        "figma": "!-usa/color/indigo-cool/50",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(73 111 216)"
+    },
+    "--usa-color-indigo-cool-60": {
+        "css": "--usa-color-indigo-cool-60",
+        "path": "color.usa.color.indigo-cool.60",
+        "figma": "!-usa/color/indigo-cool/60",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(63 87 166)"
+    },
+    "--usa-color-indigo-cool-70": {
+        "css": "--usa-color-indigo-cool-70",
+        "path": "color.usa.color.indigo-cool.70",
+        "figma": "!-usa/color/indigo-cool/70",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(55 66 116)"
+    },
+    "--usa-color-indigo-cool-80": {
+        "css": "--usa-color-indigo-cool-80",
+        "path": "color.usa.color.indigo-cool.80",
+        "figma": "!-usa/color/indigo-cool/80",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(41 45 66)"
+    },
+    "--usa-color-indigo-cool-90": {
+        "css": "--usa-color-indigo-cool-90",
+        "path": "color.usa.color.indigo-cool.90",
+        "figma": "!-usa/color/indigo-cool/90",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(21 22 34)"
+    },
+    "--usa-color-indigo-cool-5v": {
+        "css": "--usa-color-indigo-cool-5v",
+        "path": "color.usa.color.indigo-cool.5v",
+        "figma": "!-usa/color/indigo-cool/5v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(237 240 255)"
+    },
+    "--usa-color-indigo-cool-10v": {
+        "css": "--usa-color-indigo-cool-10v",
+        "path": "color.usa.color.indigo-cool.10v",
+        "figma": "!-usa/color/indigo-cool/10v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(222 229 255)"
+    },
+    "--usa-color-indigo-cool-20v": {
+        "css": "--usa-color-indigo-cool-20v",
+        "path": "color.usa.color.indigo-cool.20v",
+        "figma": "!-usa/color/indigo-cool/20v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(184 200 255)"
+    },
+    "--usa-color-indigo-cool-30v": {
+        "css": "--usa-color-indigo-cool-30v",
+        "path": "color.usa.color.indigo-cool.30v",
+        "figma": "!-usa/color/indigo-cool/30v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(148 173 255)"
+    },
+    "--usa-color-indigo-cool-40v": {
+        "css": "--usa-color-indigo-cool-40v",
+        "path": "color.usa.color.indigo-cool.40v",
+        "figma": "!-usa/color/indigo-cool/40v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(98 142 244)"
+    },
+    "--usa-color-indigo-cool-50v": {
+        "css": "--usa-color-indigo-cool-50v",
+        "path": "color.usa.color.indigo-cool.50v",
+        "figma": "!-usa/color/indigo-cool/50v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(72 102 255)"
+    },
+    "--usa-color-indigo-cool-60v": {
+        "css": "--usa-color-indigo-cool-60v",
+        "path": "color.usa.color.indigo-cool.60v",
+        "figma": "!-usa/color/indigo-cool/60v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(62 77 237)"
+    },
+    "--usa-color-indigo-cool-70v": {
+        "css": "--usa-color-indigo-cool-70v",
+        "path": "color.usa.color.indigo-cool.70v",
+        "figma": "!-usa/color/indigo-cool/70v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(34 47 191)"
+    },
+    "--usa-color-indigo-cool-80v": {
+        "css": "--usa-color-indigo-cool-80v",
+        "path": "color.usa.color.indigo-cool.80v",
+        "figma": "!-usa/color/indigo-cool/80v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(27 43 133)"
+    },
+    "--usa-color-indigo-warm-5": {
+        "css": "--usa-color-indigo-warm-5",
+        "path": "color.usa.color.indigo-warm.5",
+        "figma": "!-usa/color/indigo-warm/5",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(241 239 247)"
+    },
+    "--usa-color-indigo-warm-10": {
+        "css": "--usa-color-indigo-warm-10",
+        "path": "color.usa.color.indigo-warm.10",
+        "figma": "!-usa/color/indigo-warm/10",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(231 227 250)"
+    },
+    "--usa-color-indigo-warm-20": {
+        "css": "--usa-color-indigo-warm-20",
+        "path": "color.usa.color.indigo-warm.20",
+        "figma": "!-usa/color/indigo-warm/20",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(203 196 242)"
+    },
+    "--usa-color-indigo-warm-30": {
+        "css": "--usa-color-indigo-warm-30",
+        "path": "color.usa.color.indigo-warm.30",
+        "figma": "!-usa/color/indigo-warm/30",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(175 165 232)"
+    },
+    "--usa-color-indigo-warm-40": {
+        "css": "--usa-color-indigo-warm-40",
+        "path": "color.usa.color.indigo-warm.40",
+        "figma": "!-usa/color/indigo-warm/40",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(146 135 216)"
+    },
+    "--usa-color-indigo-warm-50": {
+        "css": "--usa-color-indigo-warm-50",
+        "path": "color.usa.color.indigo-warm.50",
+        "figma": "!-usa/color/indigo-warm/50",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(118 101 209)"
+    },
+    "--usa-color-indigo-warm-60": {
+        "css": "--usa-color-indigo-warm-60",
+        "path": "color.usa.color.indigo-warm.60",
+        "figma": "!-usa/color/indigo-warm/60",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(94 81 158)"
+    },
+    "--usa-color-indigo-warm-70": {
+        "css": "--usa-color-indigo-warm-70",
+        "path": "color.usa.color.indigo-warm.70",
+        "figma": "!-usa/color/indigo-warm/70",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(69 60 123)"
+    },
+    "--usa-color-indigo-warm-80": {
+        "css": "--usa-color-indigo-warm-80",
+        "path": "color.usa.color.indigo-warm.80",
+        "figma": "!-usa/color/indigo-warm/80",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(46 44 64)"
+    },
+    "--usa-color-indigo-warm-90": {
+        "css": "--usa-color-indigo-warm-90",
+        "path": "color.usa.color.indigo-warm.90",
+        "figma": "!-usa/color/indigo-warm/90",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(24 22 29)"
+    },
+    "--usa-color-indigo-warm-5v": {
+        "css": "--usa-color-indigo-warm-5v",
+        "path": "color.usa.color.indigo-warm.5v",
+        "figma": "!-usa/color/indigo-warm/5v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(245 242 255)"
+    },
+    "--usa-color-indigo-warm-10v": {
+        "css": "--usa-color-indigo-warm-10v",
+        "path": "color.usa.color.indigo-warm.10v",
+        "figma": "!-usa/color/indigo-warm/10v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(228 222 255)"
+    },
+    "--usa-color-indigo-warm-20v": {
+        "css": "--usa-color-indigo-warm-20v",
+        "path": "color.usa.color.indigo-warm.20v",
+        "figma": "!-usa/color/indigo-warm/20v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(207 196 253)"
+    },
+    "--usa-color-indigo-warm-30v": {
+        "css": "--usa-color-indigo-warm-30v",
+        "path": "color.usa.color.indigo-warm.30v",
+        "figma": "!-usa/color/indigo-warm/30v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(182 159 255)"
+    },
+    "--usa-color-indigo-warm-40v": {
+        "css": "--usa-color-indigo-warm-40v",
+        "path": "color.usa.color.indigo-warm.40v",
+        "figma": "!-usa/color/indigo-warm/40v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(150 126 251)"
+    },
+    "--usa-color-indigo-warm-50v": {
+        "css": "--usa-color-indigo-warm-50v",
+        "path": "color.usa.color.indigo-warm.50v",
+        "figma": "!-usa/color/indigo-warm/50v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(116 95 233)"
+    },
+    "--usa-color-indigo-warm-60v": {
+        "css": "--usa-color-indigo-warm-60v",
+        "path": "color.usa.color.indigo-warm.60v",
+        "figma": "!-usa/color/indigo-warm/60v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(89 66 210)"
+    },
+    "--usa-color-indigo-warm-70v": {
+        "css": "--usa-color-indigo-warm-70v",
+        "path": "color.usa.color.indigo-warm.70v",
+        "figma": "!-usa/color/indigo-warm/70v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(61 44 157)"
+    },
+    "--usa-color-indigo-warm-80v": {
+        "css": "--usa-color-indigo-warm-80v",
+        "path": "color.usa.color.indigo-warm.80v",
+        "figma": "!-usa/color/indigo-warm/80v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(38 31 91)"
+    },
+    "--usa-color-violet-5": {
+        "css": "--usa-color-violet-5",
+        "path": "color.usa.color.violet.5",
+        "figma": "!-usa/color/violet/5",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(244 241 249)"
+    },
+    "--usa-color-violet-10": {
+        "css": "--usa-color-violet-10",
+        "path": "color.usa.color.violet.10",
+        "figma": "!-usa/color/violet/10",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(235 227 249)"
+    },
+    "--usa-color-violet-20": {
+        "css": "--usa-color-violet-20",
+        "path": "color.usa.color.violet.20",
+        "figma": "!-usa/color/violet/20",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(208 195 233)"
+    },
+    "--usa-color-violet-30": {
+        "css": "--usa-color-violet-30",
+        "path": "color.usa.color.violet.30",
+        "figma": "!-usa/color/violet/30",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(184 162 227)"
+    },
+    "--usa-color-violet-40": {
+        "css": "--usa-color-violet-40",
+        "path": "color.usa.color.violet.40",
+        "figma": "!-usa/color/violet/40",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(157 132 210)"
+    },
+    "--usa-color-violet-50": {
+        "css": "--usa-color-violet-50",
+        "path": "color.usa.color.violet.50",
+        "figma": "!-usa/color/violet/50",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(129 104 179)"
+    },
+    "--usa-color-violet-60": {
+        "css": "--usa-color-violet-60",
+        "path": "color.usa.color.violet.60",
+        "figma": "!-usa/color/violet/60",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(102 81 144)"
+    },
+    "--usa-color-violet-70": {
+        "css": "--usa-color-violet-70",
+        "path": "color.usa.color.violet.70",
+        "figma": "!-usa/color/violet/70",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(76 61 105)"
+    },
+    "--usa-color-violet-80": {
+        "css": "--usa-color-violet-80",
+        "path": "color.usa.color.violet.80",
+        "figma": "!-usa/color/violet/80",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(49 43 63)"
+    },
+    "--usa-color-violet-90": {
+        "css": "--usa-color-violet-90",
+        "path": "color.usa.color.violet.90",
+        "figma": "!-usa/color/violet/90",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(24 22 29)"
+    },
+    "--usa-color-violet-5v": {
+        "css": "--usa-color-violet-5v",
+        "path": "color.usa.color.violet.5v",
+        "figma": "!-usa/color/violet/5v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(247 242 255)"
+    },
+    "--usa-color-violet-10v": {
+        "css": "--usa-color-violet-10v",
+        "path": "color.usa.color.violet.10v",
+        "figma": "!-usa/color/violet/10v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(237 227 255)"
+    },
+    "--usa-color-violet-20v": {
+        "css": "--usa-color-violet-20v",
+        "path": "color.usa.color.violet.20v",
+        "figma": "!-usa/color/violet/20v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(213 191 255)"
+    },
+    "--usa-color-violet-30v": {
+        "css": "--usa-color-violet-30v",
+        "path": "color.usa.color.violet.30v",
+        "figma": "!-usa/color/violet/30v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(195 157 235)"
+    },
+    "--usa-color-violet-40v": {
+        "css": "--usa-color-violet-40v",
+        "path": "color.usa.color.violet.40v",
+        "figma": "!-usa/color/violet/40v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(173 121 233)"
+    },
+    "--usa-color-violet-50v": {
+        "css": "--usa-color-violet-50v",
+        "path": "color.usa.color.violet.50v",
+        "figma": "!-usa/color/violet/50v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(147 85 220)"
+    },
+    "--usa-color-violet-60v": {
+        "css": "--usa-color-violet-60v",
+        "path": "color.usa.color.violet.60v",
+        "figma": "!-usa/color/violet/60v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(120 60 185)"
+    },
+    "--usa-color-violet-70v": {
+        "css": "--usa-color-violet-70v",
+        "path": "color.usa.color.violet.70v",
+        "figma": "!-usa/color/violet/70v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(84 39 143)"
+    },
+    "--usa-color-violet-80v": {
+        "css": "--usa-color-violet-80v",
+        "path": "color.usa.color.violet.80v",
+        "figma": "!-usa/color/violet/80v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(57 33 94)"
+    },
+    "--usa-color-violet-warm-5": {
+        "css": "--usa-color-violet-warm-5",
+        "path": "color.usa.color.violet-warm.5",
+        "figma": "!-usa/color/violet-warm/5",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(248 240 249)"
+    },
+    "--usa-color-violet-warm-10": {
+        "css": "--usa-color-violet-warm-10",
+        "path": "color.usa.color.violet-warm.10",
+        "figma": "!-usa/color/violet-warm/10",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(246 223 248)"
+    },
+    "--usa-color-violet-warm-20": {
+        "css": "--usa-color-violet-warm-20",
+        "path": "color.usa.color.violet-warm.20",
+        "figma": "!-usa/color/violet-warm/20",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(226 190 228)"
+    },
+    "--usa-color-violet-warm-30": {
+        "css": "--usa-color-violet-warm-30",
+        "path": "color.usa.color.violet-warm.30",
+        "figma": "!-usa/color/violet-warm/30",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(210 154 216)"
+    },
+    "--usa-color-violet-warm-40": {
+        "css": "--usa-color-violet-warm-40",
+        "path": "color.usa.color.violet-warm.40",
+        "figma": "!-usa/color/violet-warm/40",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(191 119 200)"
+    },
+    "--usa-color-violet-warm-50": {
+        "css": "--usa-color-violet-warm-50",
+        "path": "color.usa.color.violet-warm.50",
+        "figma": "!-usa/color/violet-warm/50",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(176 74 189)"
+    },
+    "--usa-color-violet-warm-60": {
+        "css": "--usa-color-violet-warm-60",
+        "path": "color.usa.color.violet-warm.60",
+        "figma": "!-usa/color/violet-warm/60",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(134 67 129)"
+    },
+    "--usa-color-violet-warm-70": {
+        "css": "--usa-color-violet-warm-70",
+        "path": "color.usa.color.violet-warm.70",
+        "figma": "!-usa/color/violet-warm/70",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(92 57 90)"
+    },
+    "--usa-color-violet-warm-80": {
+        "css": "--usa-color-violet-warm-80",
+        "path": "color.usa.color.violet-warm.80",
+        "figma": "!-usa/color/violet-warm/80",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(56 41 54)"
+    },
+    "--usa-color-violet-warm-90": {
+        "css": "--usa-color-violet-warm-90",
+        "path": "color.usa.color.violet-warm.90",
+        "figma": "!-usa/color/violet-warm/90",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(27 21 27)"
+    },
+    "--usa-color-violet-warm-5v": {
+        "css": "--usa-color-violet-warm-5v",
+        "path": "color.usa.color.violet-warm.5v",
+        "figma": "!-usa/color/violet-warm/5v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(254 242 255)"
+    },
+    "--usa-color-violet-warm-10v": {
+        "css": "--usa-color-violet-warm-10v",
+        "path": "color.usa.color.violet-warm.10v",
+        "figma": "!-usa/color/violet-warm/10v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(251 220 255)"
+    },
+    "--usa-color-violet-warm-20v": {
+        "css": "--usa-color-violet-warm-20v",
+        "path": "color.usa.color.violet-warm.20v",
+        "figma": "!-usa/color/violet-warm/20v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(244 178 255)"
+    },
+    "--usa-color-violet-warm-30v": {
+        "css": "--usa-color-violet-warm-30v",
+        "path": "color.usa.color.violet-warm.30v",
+        "figma": "!-usa/color/violet-warm/30v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(238 131 255)"
+    },
+    "--usa-color-violet-warm-40v": {
+        "css": "--usa-color-violet-warm-40v",
+        "path": "color.usa.color.violet-warm.40v",
+        "figma": "!-usa/color/violet-warm/40v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(216 91 239)"
+    },
+    "--usa-color-violet-warm-50v": {
+        "css": "--usa-color-violet-warm-50v",
+        "path": "color.usa.color.violet-warm.50v",
+        "figma": "!-usa/color/violet-warm/50v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(190 50 208)"
+    },
+    "--usa-color-violet-warm-60v": {
+        "css": "--usa-color-violet-warm-60v",
+        "path": "color.usa.color.violet-warm.60v",
+        "figma": "!-usa/color/violet-warm/60v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(147 52 140)"
+    },
+    "--usa-color-violet-warm-70v": {
+        "css": "--usa-color-violet-warm-70v",
+        "path": "color.usa.color.violet-warm.70v",
+        "figma": "!-usa/color/violet-warm/70v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(113 30 108)"
+    },
+    "--usa-color-violet-warm-80v": {
+        "css": "--usa-color-violet-warm-80v",
+        "path": "color.usa.color.violet-warm.80v",
+        "figma": "!-usa/color/violet-warm/80v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(72 20 65)"
+    },
+    "--usa-color-magenta-5": {
+        "css": "--usa-color-magenta-5",
+        "path": "color.usa.color.magenta.5",
+        "figma": "!-usa/color/magenta/5",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(249 240 242)"
+    },
+    "--usa-color-magenta-10": {
+        "css": "--usa-color-magenta-10",
+        "path": "color.usa.color.magenta.10",
+        "figma": "!-usa/color/magenta/10",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(246 225 232)"
+    },
+    "--usa-color-magenta-20": {
+        "css": "--usa-color-magenta-20",
+        "path": "color.usa.color.magenta.20",
+        "figma": "!-usa/color/magenta/20",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(240 187 204)"
+    },
+    "--usa-color-magenta-30": {
+        "css": "--usa-color-magenta-30",
+        "path": "color.usa.color.magenta.30",
+        "figma": "!-usa/color/magenta/30",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(232 149 179)"
+    },
+    "--usa-color-magenta-40": {
+        "css": "--usa-color-magenta-40",
+        "path": "color.usa.color.magenta.40",
+        "figma": "!-usa/color/magenta/40",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(224 105 159)"
+    },
+    "--usa-color-magenta-50": {
+        "css": "--usa-color-magenta-50",
+        "path": "color.usa.color.magenta.50",
+        "figma": "!-usa/color/magenta/50",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(200 66 129)"
+    },
+    "--usa-color-magenta-60": {
+        "css": "--usa-color-magenta-60",
+        "path": "color.usa.color.magenta.60",
+        "figma": "!-usa/color/magenta/60",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(139 69 102)"
+    },
+    "--usa-color-magenta-70": {
+        "css": "--usa-color-magenta-70",
+        "path": "color.usa.color.magenta.70",
+        "figma": "!-usa/color/magenta/70",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(102 54 75)"
+    },
+    "--usa-color-magenta-80": {
+        "css": "--usa-color-magenta-80",
+        "path": "color.usa.color.magenta.80",
+        "figma": "!-usa/color/magenta/80",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(64 39 49)"
+    },
+    "--usa-color-magenta-90": {
+        "css": "--usa-color-magenta-90",
+        "path": "color.usa.color.magenta.90",
+        "figma": "!-usa/color/magenta/90",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(27 22 23)"
+    },
+    "--usa-color-magenta-5v": {
+        "css": "--usa-color-magenta-5v",
+        "path": "color.usa.color.magenta.5v",
+        "figma": "!-usa/color/magenta/5v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(255 242 245)"
+    },
+    "--usa-color-magenta-10v": {
+        "css": "--usa-color-magenta-10v",
+        "path": "color.usa.color.magenta.10v",
+        "figma": "!-usa/color/magenta/10v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(255 221 234)"
+    },
+    "--usa-color-magenta-20v": {
+        "css": "--usa-color-magenta-20v",
+        "path": "color.usa.color.magenta.20v",
+        "figma": "!-usa/color/magenta/20v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(255 180 207)"
+    },
+    "--usa-color-magenta-30v": {
+        "css": "--usa-color-magenta-30v",
+        "path": "color.usa.color.magenta.30v",
+        "figma": "!-usa/color/magenta/30v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(255 135 178)"
+    },
+    "--usa-color-magenta-40v": {
+        "css": "--usa-color-magenta-40v",
+        "path": "color.usa.color.magenta.40v",
+        "figma": "!-usa/color/magenta/40v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(253 68 150)"
+    },
+    "--usa-color-magenta-50v": {
+        "css": "--usa-color-magenta-50v",
+        "path": "color.usa.color.magenta.50v",
+        "figma": "!-usa/color/magenta/50v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(215 45 121)"
+    },
+    "--usa-color-magenta-60v": {
+        "css": "--usa-color-magenta-60v",
+        "path": "color.usa.color.magenta.60v",
+        "figma": "!-usa/color/magenta/60v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(171 33 101)"
+    },
+    "--usa-color-magenta-70v": {
+        "css": "--usa-color-magenta-70v",
+        "path": "color.usa.color.magenta.70v",
+        "figma": "!-usa/color/magenta/70v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(115 31 68)"
+    },
+    "--usa-color-magenta-80v": {
+        "css": "--usa-color-magenta-80v",
+        "path": "color.usa.color.magenta.80v",
+        "figma": "!-usa/color/magenta/80v",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(79 23 46)"
+    },
+    "--usa-color-gray-1": {
+        "css": "--usa-color-gray-1",
+        "path": "color.usa.color.gray.1",
+        "figma": "!-usa/color/gray/1",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(252 252 252)"
+    },
+    "--usa-color-gray-2": {
+        "css": "--usa-color-gray-2",
+        "path": "color.usa.color.gray.2",
+        "figma": "!-usa/color/gray/2",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(249 249 249)"
+    },
+    "--usa-color-gray-3": {
+        "css": "--usa-color-gray-3",
+        "path": "color.usa.color.gray.3",
+        "figma": "!-usa/color/gray/3",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(246 246 246)"
+    },
+    "--usa-color-gray-4": {
+        "css": "--usa-color-gray-4",
+        "path": "color.usa.color.gray.4",
+        "figma": "!-usa/color/gray/4",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(243 243 243)"
+    },
+    "--usa-color-gray-5": {
+        "css": "--usa-color-gray-5",
+        "path": "color.usa.color.gray.5",
+        "figma": "!-usa/color/gray/5",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(240 240 240)"
+    },
+    "--usa-color-gray-10": {
+        "css": "--usa-color-gray-10",
+        "path": "color.usa.color.gray.10",
+        "figma": "!-usa/color/gray/10",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(230 230 230)"
+    },
+    "--usa-color-gray-20": {
+        "css": "--usa-color-gray-20",
+        "path": "color.usa.color.gray.20",
+        "figma": "!-usa/color/gray/20",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(201 201 201)"
+    },
+    "--usa-color-gray-30": {
+        "css": "--usa-color-gray-30",
+        "path": "color.usa.color.gray.30",
+        "figma": "!-usa/color/gray/30",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(173 173 173)"
+    },
+    "--usa-color-gray-40": {
+        "css": "--usa-color-gray-40",
+        "path": "color.usa.color.gray.40",
+        "figma": "!-usa/color/gray/40",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(145 145 145)"
+    },
+    "--usa-color-gray-50": {
+        "css": "--usa-color-gray-50",
+        "path": "color.usa.color.gray.50",
+        "figma": "!-usa/color/gray/50",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(117 117 117)"
+    },
+    "--usa-color-gray-60": {
+        "css": "--usa-color-gray-60",
+        "path": "color.usa.color.gray.60",
+        "figma": "!-usa/color/gray/60",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(92 92 92)"
+    },
+    "--usa-color-gray-70": {
+        "css": "--usa-color-gray-70",
+        "path": "color.usa.color.gray.70",
+        "figma": "!-usa/color/gray/70",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(69 69 69)"
+    },
+    "--usa-color-gray-80": {
+        "css": "--usa-color-gray-80",
+        "path": "color.usa.color.gray.80",
+        "figma": "!-usa/color/gray/80",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(46 46 46)"
+    },
+    "--usa-color-gray-90": {
+        "css": "--usa-color-gray-90",
+        "path": "color.usa.color.gray.90",
+        "figma": "!-usa/color/gray/90",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(27 27 27)"
+    },
+    "--usa-color-gray-cool-1": {
+        "css": "--usa-color-gray-cool-1",
+        "path": "color.usa.color.gray-cool.1",
+        "figma": "!-usa/color/gray-cool/1",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(251 252 253)"
+    },
+    "--usa-color-gray-cool-2": {
+        "css": "--usa-color-gray-cool-2",
+        "path": "color.usa.color.gray-cool.2",
+        "figma": "!-usa/color/gray-cool/2",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(247 249 250)"
+    },
+    "--usa-color-gray-cool-3": {
+        "css": "--usa-color-gray-cool-3",
+        "path": "color.usa.color.gray-cool.3",
+        "figma": "!-usa/color/gray-cool/3",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(245 246 247)"
+    },
+    "--usa-color-gray-cool-4": {
+        "css": "--usa-color-gray-cool-4",
+        "path": "color.usa.color.gray-cool.4",
+        "figma": "!-usa/color/gray-cool/4",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(241 243 246)"
+    },
+    "--usa-color-gray-cool-5": {
+        "css": "--usa-color-gray-cool-5",
+        "path": "color.usa.color.gray-cool.5",
+        "figma": "!-usa/color/gray-cool/5",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(237 239 240)"
+    },
+    "--usa-color-gray-cool-10": {
+        "css": "--usa-color-gray-cool-10",
+        "path": "color.usa.color.gray-cool.10",
+        "figma": "!-usa/color/gray-cool/10",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(223 225 226)"
+    },
+    "--usa-color-gray-cool-20": {
+        "css": "--usa-color-gray-cool-20",
+        "path": "color.usa.color.gray-cool.20",
+        "figma": "!-usa/color/gray-cool/20",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(198 202 206)"
+    },
+    "--usa-color-gray-cool-30": {
+        "css": "--usa-color-gray-cool-30",
+        "path": "color.usa.color.gray-cool.30",
+        "figma": "!-usa/color/gray-cool/30",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(169 174 177)"
+    },
+    "--usa-color-gray-cool-40": {
+        "css": "--usa-color-gray-cool-40",
+        "path": "color.usa.color.gray-cool.40",
+        "figma": "!-usa/color/gray-cool/40",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(141 146 151)"
+    },
+    "--usa-color-gray-cool-50": {
+        "css": "--usa-color-gray-cool-50",
+        "path": "color.usa.color.gray-cool.50",
+        "figma": "!-usa/color/gray-cool/50",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(113 118 122)"
+    },
+    "--usa-color-gray-cool-60": {
+        "css": "--usa-color-gray-cool-60",
+        "path": "color.usa.color.gray-cool.60",
+        "figma": "!-usa/color/gray-cool/60",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(86 92 101)"
+    },
+    "--usa-color-gray-cool-70": {
+        "css": "--usa-color-gray-cool-70",
+        "path": "color.usa.color.gray-cool.70",
+        "figma": "!-usa/color/gray-cool/70",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(61 69 81)"
+    },
+    "--usa-color-gray-cool-80": {
+        "css": "--usa-color-gray-cool-80",
+        "path": "color.usa.color.gray-cool.80",
+        "figma": "!-usa/color/gray-cool/80",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(45 46 47)"
+    },
+    "--usa-color-gray-cool-90": {
+        "css": "--usa-color-gray-cool-90",
+        "path": "color.usa.color.gray-cool.90",
+        "figma": "!-usa/color/gray-cool/90",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(28 29 31)"
+    },
+    "--usa-color-gray-warm-1": {
+        "css": "--usa-color-gray-warm-1",
+        "path": "color.usa.color.gray-warm.1",
+        "figma": "!-usa/color/gray-warm/1",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(252 252 251)"
+    },
+    "--usa-color-gray-warm-2": {
+        "css": "--usa-color-gray-warm-2",
+        "path": "color.usa.color.gray-warm.2",
+        "figma": "!-usa/color/gray-warm/2",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(249 249 247)"
+    },
+    "--usa-color-gray-warm-3": {
+        "css": "--usa-color-gray-warm-3",
+        "path": "color.usa.color.gray-warm.3",
+        "figma": "!-usa/color/gray-warm/3",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(246 246 242)"
+    },
+    "--usa-color-gray-warm-4": {
+        "css": "--usa-color-gray-warm-4",
+        "path": "color.usa.color.gray-warm.4",
+        "figma": "!-usa/color/gray-warm/4",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(245 245 240)"
+    },
+    "--usa-color-gray-warm-5": {
+        "css": "--usa-color-gray-warm-5",
+        "path": "color.usa.color.gray-warm.5",
+        "figma": "!-usa/color/gray-warm/5",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(240 240 236)"
+    },
+    "--usa-color-gray-warm-10": {
+        "css": "--usa-color-gray-warm-10",
+        "path": "color.usa.color.gray-warm.10",
+        "figma": "!-usa/color/gray-warm/10",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(230 230 226)"
+    },
+    "--usa-color-gray-warm-20": {
+        "css": "--usa-color-gray-warm-20",
+        "path": "color.usa.color.gray-warm.20",
+        "figma": "!-usa/color/gray-warm/20",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(202 201 192)"
+    },
+    "--usa-color-gray-warm-30": {
+        "css": "--usa-color-gray-warm-30",
+        "path": "color.usa.color.gray-warm.30",
+        "figma": "!-usa/color/gray-warm/30",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(175 174 162)"
+    },
+    "--usa-color-gray-warm-40": {
+        "css": "--usa-color-gray-warm-40",
+        "path": "color.usa.color.gray-warm.40",
+        "figma": "!-usa/color/gray-warm/40",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(146 146 133)"
+    },
+    "--usa-color-gray-warm-50": {
+        "css": "--usa-color-gray-warm-50",
+        "path": "color.usa.color.gray-warm.50",
+        "figma": "!-usa/color/gray-warm/50",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(118 118 106)"
+    },
+    "--usa-color-gray-warm-60": {
+        "css": "--usa-color-gray-warm-60",
+        "path": "color.usa.color.gray-warm.60",
+        "figma": "!-usa/color/gray-warm/60",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(93 93 82)"
+    },
+    "--usa-color-gray-warm-70": {
+        "css": "--usa-color-gray-warm-70",
+        "path": "color.usa.color.gray-warm.70",
+        "figma": "!-usa/color/gray-warm/70",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(69 69 64)"
+    },
+    "--usa-color-gray-warm-80": {
+        "css": "--usa-color-gray-warm-80",
+        "path": "color.usa.color.gray-warm.80",
+        "figma": "!-usa/color/gray-warm/80",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(46 46 42)"
+    },
+    "--usa-color-gray-warm-90": {
+        "css": "--usa-color-gray-warm-90",
+        "path": "color.usa.color.gray-warm.90",
+        "figma": "!-usa/color/gray-warm/90",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(23 23 22)"
+    },
+    "--usa-color-white": {
+        "css": "--usa-color-white",
+        "path": "color.usa.color.white",
+        "figma": "!-usa/color/white",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(255 255 255)"
+    },
+    "--usa-color-black": {
+        "css": "--usa-color-black",
+        "path": "color.usa.color.black",
+        "figma": "!-usa/color/black",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(0 0 0)"
+    },
+    "--usa-color-white-transparent-5": {
+        "css": "--usa-color-white-transparent-5",
+        "path": "color.usa.color.white-transparent.5",
+        "figma": "!-usa/color/white-transparent/5",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(255 255 255 / 1%)"
+    },
+    "--usa-color-white-transparent-10": {
+        "css": "--usa-color-white-transparent-10",
+        "path": "color.usa.color.white-transparent.10",
+        "figma": "!-usa/color/white-transparent/10",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(255 255 255 / 10%)"
+    },
+    "--usa-color-white-transparent-20": {
+        "css": "--usa-color-white-transparent-20",
+        "path": "color.usa.color.white-transparent.20",
+        "figma": "!-usa/color/white-transparent/20",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(255 255 255 / 20%)"
+    },
+    "--usa-color-white-transparent-30": {
+        "css": "--usa-color-white-transparent-30",
+        "path": "color.usa.color.white-transparent.30",
+        "figma": "!-usa/color/white-transparent/30",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(255 255 255 / 30%)"
+    },
+    "--usa-color-white-transparent-40": {
+        "css": "--usa-color-white-transparent-40",
+        "path": "color.usa.color.white-transparent.40",
+        "figma": "!-usa/color/white-transparent/40",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(255 255 255 / 40%)"
+    },
+    "--usa-color-white-transparent-50": {
+        "css": "--usa-color-white-transparent-50",
+        "path": "color.usa.color.white-transparent.50",
+        "figma": "!-usa/color/white-transparent/50",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(255 255 255 / 50%)"
+    },
+    "--usa-color-white-transparent-60": {
+        "css": "--usa-color-white-transparent-60",
+        "path": "color.usa.color.white-transparent.60",
+        "figma": "!-usa/color/white-transparent/60",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(255 255 255 / 60%)"
+    },
+    "--usa-color-white-transparent-70": {
+        "css": "--usa-color-white-transparent-70",
+        "path": "color.usa.color.white-transparent.70",
+        "figma": "!-usa/color/white-transparent/70",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(255 255 255 / 70%)"
+    },
+    "--usa-color-white-transparent-80": {
+        "css": "--usa-color-white-transparent-80",
+        "path": "color.usa.color.white-transparent.80",
+        "figma": "!-usa/color/white-transparent/80",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(255 255 255 / 80%)"
+    },
+    "--usa-color-white-transparent-90": {
+        "css": "--usa-color-white-transparent-90",
+        "path": "color.usa.color.white-transparent.90",
+        "figma": "!-usa/color/white-transparent/90",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(255 255 255 / 90%)"
+    },
+    "--usa-color-black-transparent-5": {
+        "css": "--usa-color-black-transparent-5",
+        "path": "color.usa.color.black-transparent.5",
+        "figma": "!-usa/color/black-transparent/5",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(0 0 0 / 1%)"
+    },
+    "--usa-color-black-transparent-10": {
+        "css": "--usa-color-black-transparent-10",
+        "path": "color.usa.color.black-transparent.10",
+        "figma": "!-usa/color/black-transparent/10",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(0 0 0 / 10%)"
+    },
+    "--usa-color-black-transparent-20": {
+        "css": "--usa-color-black-transparent-20",
+        "path": "color.usa.color.black-transparent.20",
+        "figma": "!-usa/color/black-transparent/20",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(0 0 0 / 20%)"
+    },
+    "--usa-color-black-transparent-30": {
+        "css": "--usa-color-black-transparent-30",
+        "path": "color.usa.color.black-transparent.30",
+        "figma": "!-usa/color/black-transparent/30",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(0 0 0 / 30%)"
+    },
+    "--usa-color-black-transparent-40": {
+        "css": "--usa-color-black-transparent-40",
+        "path": "color.usa.color.black-transparent.40",
+        "figma": "!-usa/color/black-transparent/40",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(0 0 0 / 40%)"
+    },
+    "--usa-color-black-transparent-50": {
+        "css": "--usa-color-black-transparent-50",
+        "path": "color.usa.color.black-transparent.50",
+        "figma": "!-usa/color/black-transparent/50",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(0 0 0 / 50%)"
+    },
+    "--usa-color-black-transparent-60": {
+        "css": "--usa-color-black-transparent-60",
+        "path": "color.usa.color.black-transparent.60",
+        "figma": "!-usa/color/black-transparent/60",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(0 0 0 / 60%)"
+    },
+    "--usa-color-black-transparent-70": {
+        "css": "--usa-color-black-transparent-70",
+        "path": "color.usa.color.black-transparent.70",
+        "figma": "!-usa/color/black-transparent/70",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(0 0 0 / 70%)"
+    },
+    "--usa-color-black-transparent-80": {
+        "css": "--usa-color-black-transparent-80",
+        "path": "color.usa.color.black-transparent.80",
+        "figma": "!-usa/color/black-transparent/80",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(0 0 0 / 80%)"
+    },
+    "--usa-color-black-transparent-90": {
+        "css": "--usa-color-black-transparent-90",
+        "path": "color.usa.color.black-transparent.90",
+        "figma": "!-usa/color/black-transparent/90",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(0 0 0 / 90%)"
+    },
+    "--usa-color-none": {
+        "css": "--usa-color-none",
+        "path": "color.usa.color.none",
+        "figma": "!-usa/color/none",
+        "collection": "color",
+        "type": "color",
+        "value": "rgb(255 255 255 / 0%)"
+    },
+    "--usa-spacing-0": {
+        "css": "--usa-spacing-0",
+        "path": "spacing.usa.spacing.0",
+        "figma": "!-usa/spacing/0",
+        "collection": "spacing",
+        "type": "dimension",
+        "value": "0px"
+    },
+    "--usa-spacing-1": {
+        "css": "--usa-spacing-1",
+        "path": "spacing.usa.spacing.1",
+        "figma": "!-usa/spacing/1",
+        "collection": "spacing",
+        "type": "dimension",
+        "value": "8px"
+    },
+    "--usa-spacing-2": {
+        "css": "--usa-spacing-2",
+        "path": "spacing.usa.spacing.2",
+        "figma": "!-usa/spacing/2",
+        "collection": "spacing",
+        "type": "dimension",
+        "value": "16px"
+    },
+    "--usa-spacing-3": {
+        "css": "--usa-spacing-3",
+        "path": "spacing.usa.spacing.3",
+        "figma": "!-usa/spacing/3",
+        "collection": "spacing",
+        "type": "dimension",
+        "value": "24px"
+    },
+    "--usa-spacing-4": {
+        "css": "--usa-spacing-4",
+        "path": "spacing.usa.spacing.4",
+        "figma": "!-usa/spacing/4",
+        "collection": "spacing",
+        "type": "dimension",
+        "value": "32px"
+    },
+    "--usa-spacing-5": {
+        "css": "--usa-spacing-5",
+        "path": "spacing.usa.spacing.5",
+        "figma": "!-usa/spacing/5",
+        "collection": "spacing",
+        "type": "dimension",
+        "value": "40px"
+    },
+    "--usa-spacing-6": {
+        "css": "--usa-spacing-6",
+        "path": "spacing.usa.spacing.6",
+        "figma": "!-usa/spacing/6",
+        "collection": "spacing",
+        "type": "dimension",
+        "value": "48px"
+    },
+    "--usa-spacing-7": {
+        "css": "--usa-spacing-7",
+        "path": "spacing.usa.spacing.7",
+        "figma": "!-usa/spacing/7",
+        "collection": "spacing",
+        "type": "dimension",
+        "value": "56px"
+    },
+    "--usa-spacing-8": {
+        "css": "--usa-spacing-8",
+        "path": "spacing.usa.spacing.8",
+        "figma": "!-usa/spacing/8",
+        "collection": "spacing",
+        "type": "dimension",
+        "value": "64px"
+    },
+    "--usa-spacing-9": {
+        "css": "--usa-spacing-9",
+        "path": "spacing.usa.spacing.9",
+        "figma": "!-usa/spacing/9",
+        "collection": "spacing",
+        "type": "dimension",
+        "value": "72px"
+    },
+    "--usa-spacing-10": {
+        "css": "--usa-spacing-10",
+        "path": "spacing.usa.spacing.10",
+        "figma": "!-usa/spacing/10",
+        "collection": "spacing",
+        "type": "dimension",
+        "value": "80px"
+    },
+    "--usa-spacing-15": {
+        "css": "--usa-spacing-15",
+        "path": "spacing.usa.spacing.15",
+        "figma": "!-usa/spacing/15",
+        "collection": "spacing",
+        "type": "dimension",
+        "value": "120px"
+    },
+    "--usa-spacing-105": {
+        "css": "--usa-spacing-105",
+        "path": "spacing.usa.spacing.105",
+        "figma": "!-usa/spacing/105",
+        "collection": "spacing",
+        "type": "dimension",
+        "value": "12px"
+    },
+    "--usa-spacing-205": {
+        "css": "--usa-spacing-205",
+        "path": "spacing.usa.spacing.205",
+        "figma": "!-usa/spacing/205",
+        "collection": "spacing",
+        "type": "dimension",
+        "value": "20px"
+    },
+    "--usa-spacing-1px": {
+        "css": "--usa-spacing-1px",
+        "path": "spacing.usa.spacing.1px",
+        "figma": "!-usa/spacing/1px",
+        "collection": "spacing",
+        "type": "dimension",
+        "value": "1px"
+    },
+    "--usa-spacing-2px": {
+        "css": "--usa-spacing-2px",
+        "path": "spacing.usa.spacing.2px",
+        "figma": "!-usa/spacing/2px",
+        "collection": "spacing",
+        "type": "dimension",
+        "value": "2px"
+    },
+    "--usa-spacing-05": {
+        "css": "--usa-spacing-05",
+        "path": "spacing.usa.spacing.05",
+        "figma": "!-usa/spacing/05",
+        "collection": "spacing",
+        "type": "dimension",
+        "value": "4px"
+    },
+    "--usa-spacing-card": {
+        "css": "--usa-spacing-card",
+        "path": "spacing.usa.spacing.card",
+        "figma": "!-usa/spacing/card",
+        "collection": "spacing",
+        "type": "dimension",
+        "value": "160px"
+    },
+    "--usa-spacing-card-lg": {
+        "css": "--usa-spacing-card-lg",
+        "path": "spacing.usa.spacing.card-lg",
+        "figma": "!-usa/spacing/card-lg",
+        "collection": "spacing",
+        "type": "dimension",
+        "value": "240px"
+    },
+    "--usa-spacing-mobile": {
+        "css": "--usa-spacing-mobile",
+        "path": "spacing.usa.spacing.mobile",
+        "figma": "!-usa/spacing/mobile",
+        "collection": "spacing",
+        "type": "dimension",
+        "value": "320px"
+    },
+    "--usa-spacing-mobile-lg": {
+        "css": "--usa-spacing-mobile-lg",
+        "path": "spacing.usa.spacing.mobile-lg",
+        "figma": "!-usa/spacing/mobile-lg",
+        "collection": "spacing",
+        "type": "dimension",
+        "value": "480px"
+    },
+    "--usa-spacing-tablet": {
+        "css": "--usa-spacing-tablet",
+        "path": "spacing.usa.spacing.tablet",
+        "figma": "!-usa/spacing/tablet",
+        "collection": "spacing",
+        "type": "dimension",
+        "value": "640px"
+    },
+    "--usa-spacing-tablet-lg": {
+        "css": "--usa-spacing-tablet-lg",
+        "path": "spacing.usa.spacing.tablet-lg",
+        "figma": "!-usa/spacing/tablet-lg",
+        "collection": "spacing",
+        "type": "dimension",
+        "value": "880px"
+    },
+    "--usa-spacing-desktop": {
+        "css": "--usa-spacing-desktop",
+        "path": "spacing.usa.spacing.desktop",
+        "figma": "!-usa/spacing/desktop",
+        "collection": "spacing",
+        "type": "dimension",
+        "value": "1024px"
+    },
+    "--usa-spacing-desktop-lg": {
+        "css": "--usa-spacing-desktop-lg",
+        "path": "spacing.usa.spacing.desktop-lg",
+        "figma": "!-usa/spacing/desktop-lg",
+        "collection": "spacing",
+        "type": "dimension",
+        "value": "1200px"
+    },
+    "--usa-spacing-widescreen": {
+        "css": "--usa-spacing-widescreen",
+        "path": "spacing.usa.spacing.widescreen",
+        "figma": "!-usa/spacing/widescreen",
+        "collection": "spacing",
+        "type": "dimension",
+        "value": "1400px"
+    },
+    "--usa-spacing-touch-minimum": {
+        "css": "--usa-spacing-touch-minimum",
+        "path": "spacing.usa.spacing.touch-minimum",
+        "figma": "!-usa/spacing/touch-minimum",
+        "collection": "spacing",
+        "type": "dimension",
+        "value": "var(--usa-spacing-6)"
+    },
+    "--usa-spacing-pointer-minimum": {
+        "css": "--usa-spacing-pointer-minimum",
+        "path": "spacing.usa.spacing.pointer-minimum",
+        "figma": "!-usa/spacing/pointer-minimum",
+        "collection": "spacing",
+        "type": "dimension",
+        "value": "var(--usa-spacing-3)"
+    },
+    "--usa-font-size-1": {
+        "css": "--usa-font-size-1",
+        "path": "font.usa.font-size.1",
+        "figma": "!-usa/font-size/1",
+        "collection": "font",
+        "type": "dimension",
+        "value": "12px"
+    },
+    "--usa-font-size-2": {
+        "css": "--usa-font-size-2",
+        "path": "font.usa.font-size.2",
+        "figma": "!-usa/font-size/2",
+        "collection": "font",
+        "type": "dimension",
+        "value": "13px"
+    },
+    "--usa-font-size-3": {
+        "css": "--usa-font-size-3",
+        "path": "font.usa.font-size.3",
+        "figma": "!-usa/font-size/3",
+        "collection": "font",
+        "type": "dimension",
+        "value": "14px"
+    },
+    "--usa-font-size-4": {
+        "css": "--usa-font-size-4",
+        "path": "font.usa.font-size.4",
+        "figma": "!-usa/font-size/4",
+        "collection": "font",
+        "type": "dimension",
+        "value": "15px"
+    },
+    "--usa-font-size-5": {
+        "css": "--usa-font-size-5",
+        "path": "font.usa.font-size.5",
+        "figma": "!-usa/font-size/5",
+        "collection": "font",
+        "type": "dimension",
+        "value": "16px"
+    },
+    "--usa-font-size-6": {
+        "css": "--usa-font-size-6",
+        "path": "font.usa.font-size.6",
+        "figma": "!-usa/font-size/6",
+        "collection": "font",
+        "type": "dimension",
+        "value": "17px"
+    },
+    "--usa-font-size-7": {
+        "css": "--usa-font-size-7",
+        "path": "font.usa.font-size.7",
+        "figma": "!-usa/font-size/7",
+        "collection": "font",
+        "type": "dimension",
+        "value": "18px"
+    },
+    "--usa-font-size-8": {
+        "css": "--usa-font-size-8",
+        "path": "font.usa.font-size.8",
+        "figma": "!-usa/font-size/8",
+        "collection": "font",
+        "type": "dimension",
+        "value": "20px"
+    },
+    "--usa-font-size-9": {
+        "css": "--usa-font-size-9",
+        "path": "font.usa.font-size.9",
+        "figma": "!-usa/font-size/9",
+        "collection": "font",
+        "type": "dimension",
+        "value": "22px"
+    },
+    "--usa-font-size-10": {
+        "css": "--usa-font-size-10",
+        "path": "font.usa.font-size.10",
+        "figma": "!-usa/font-size/10",
+        "collection": "font",
+        "type": "dimension",
+        "value": "24px"
+    },
+    "--usa-font-size-11": {
+        "css": "--usa-font-size-11",
+        "path": "font.usa.font-size.11",
+        "figma": "!-usa/font-size/11",
+        "collection": "font",
+        "type": "dimension",
+        "value": "28px"
+    },
+    "--usa-font-size-12": {
+        "css": "--usa-font-size-12",
+        "path": "font.usa.font-size.12",
+        "figma": "!-usa/font-size/12",
+        "collection": "font",
+        "type": "dimension",
+        "value": "32px"
+    },
+    "--usa-font-size-13": {
+        "css": "--usa-font-size-13",
+        "path": "font.usa.font-size.13",
+        "figma": "!-usa/font-size/13",
+        "collection": "font",
+        "type": "dimension",
+        "value": "36px"
+    },
+    "--usa-font-size-14": {
+        "css": "--usa-font-size-14",
+        "path": "font.usa.font-size.14",
+        "figma": "!-usa/font-size/14",
+        "collection": "font",
+        "type": "dimension",
+        "value": "40px"
+    },
+    "--usa-font-size-15": {
+        "css": "--usa-font-size-15",
+        "path": "font.usa.font-size.15",
+        "figma": "!-usa/font-size/15",
+        "collection": "font",
+        "type": "dimension",
+        "value": "48px"
+    },
+    "--usa-font-size-16": {
+        "css": "--usa-font-size-16",
+        "path": "font.usa.font-size.16",
+        "figma": "!-usa/font-size/16",
+        "collection": "font",
+        "type": "dimension",
+        "value": "56px"
+    },
+    "--usa-font-size-17": {
+        "css": "--usa-font-size-17",
+        "path": "font.usa.font-size.17",
+        "figma": "!-usa/font-size/17",
+        "collection": "font",
+        "type": "dimension",
+        "value": "64px"
+    },
+    "--usa-font-size-18": {
+        "css": "--usa-font-size-18",
+        "path": "font.usa.font-size.18",
+        "figma": "!-usa/font-size/18",
+        "collection": "font",
+        "type": "dimension",
+        "value": "80px"
+    },
+    "--usa-font-size-19": {
+        "css": "--usa-font-size-19",
+        "path": "font.usa.font-size.19",
+        "figma": "!-usa/font-size/19",
+        "collection": "font",
+        "type": "dimension",
+        "value": "120px"
+    },
+    "--usa-font-size-20": {
+        "css": "--usa-font-size-20",
+        "path": "font.usa.font-size.20",
+        "figma": "!-usa/font-size/20",
+        "collection": "font",
+        "type": "dimension",
+        "value": "140px"
+    },
+    "--usa-font-size-micro": {
+        "css": "--usa-font-size-micro",
+        "path": "font.usa.font-size.micro",
+        "figma": "!-usa/font-size/micro",
+        "collection": "font",
+        "type": "dimension",
+        "value": "10px"
+    },
     "--usa-font-family-serif": {
         "css": "--usa-font-family-serif",
         "path": "font-type-serif.usa.font-family.serif",
@@ -14878,6 +14115,22 @@ export const tokens = {
             "proto": "var(--theme-font-size-proto-3xl)"
         }
     },
+    "--usa-radius-none": {
+        "css": "--usa-radius-none",
+        "path": "radius.usa.radius.none",
+        "figma": "!-usa/radius/none",
+        "collection": "radius",
+        "type": "dimension",
+        "value": "0px"
+    },
+    "--usa-radius-pill": {
+        "css": "--usa-radius-pill",
+        "path": "radius.usa.radius.pill",
+        "figma": "!-usa/radius/pill",
+        "collection": "radius",
+        "type": "dimension",
+        "value": "1000px"
+    },
     "--usa-font-family-alt": {
         "css": "--usa-font-family-alt",
         "path": "font-role-alt.usa.font-family.alt",
@@ -15280,5 +14533,757 @@ export const tokens = {
             "mono": "var(--theme-font-size-mono-3xl)",
             "proto": "var(--theme-font-size-proto-3xl)"
         }
+    },
+    "--usa-font-family-proto": {
+        "css": "--usa-font-family-proto",
+        "path": "font-type-proto.usa.font-family.proto",
+        "figma": "!-usa/font-family/proto",
+        "collection": "font-type-proto",
+        "type": "fontFamily",
+        "value": "\"Comic Sans MS\""
+    },
+    "--usa-font-size-proto-1": {
+        "css": "--usa-font-size-proto-1",
+        "path": "font-type-proto.usa.font-size.proto.1",
+        "figma": "!-usa/font-size/proto/1",
+        "collection": "font-type-proto",
+        "type": "dimension",
+        "value": "11.4px"
+    },
+    "--usa-font-size-proto-2": {
+        "css": "--usa-font-size-proto-2",
+        "path": "font-type-proto.usa.font-size.proto.2",
+        "figma": "!-usa/font-size/proto/2",
+        "collection": "font-type-proto",
+        "type": "dimension",
+        "value": "12.4px"
+    },
+    "--usa-font-size-proto-3": {
+        "css": "--usa-font-size-proto-3",
+        "path": "font-type-proto.usa.font-size.proto.3",
+        "figma": "!-usa/font-size/proto/3",
+        "collection": "font-type-proto",
+        "type": "dimension",
+        "value": "13.3px"
+    },
+    "--usa-font-size-proto-4": {
+        "css": "--usa-font-size-proto-4",
+        "path": "font-type-proto.usa.font-size.proto.4",
+        "figma": "!-usa/font-size/proto/4",
+        "collection": "font-type-proto",
+        "type": "dimension",
+        "value": "14.3px"
+    },
+    "--usa-font-size-proto-5": {
+        "css": "--usa-font-size-proto-5",
+        "path": "font-type-proto.usa.font-size.proto.5",
+        "figma": "!-usa/font-size/proto/5",
+        "collection": "font-type-proto",
+        "type": "dimension",
+        "value": "15.2px"
+    },
+    "--usa-font-size-proto-6": {
+        "css": "--usa-font-size-proto-6",
+        "path": "font-type-proto.usa.font-size.proto.6",
+        "figma": "!-usa/font-size/proto/6",
+        "collection": "font-type-proto",
+        "type": "dimension",
+        "value": "16.2px"
+    },
+    "--usa-font-size-proto-7": {
+        "css": "--usa-font-size-proto-7",
+        "path": "font-type-proto.usa.font-size.proto.7",
+        "figma": "!-usa/font-size/proto/7",
+        "collection": "font-type-proto",
+        "type": "dimension",
+        "value": "17.1px"
+    },
+    "--usa-font-size-proto-8": {
+        "css": "--usa-font-size-proto-8",
+        "path": "font-type-proto.usa.font-size.proto.8",
+        "figma": "!-usa/font-size/proto/8",
+        "collection": "font-type-proto",
+        "type": "dimension",
+        "value": "19px"
+    },
+    "--usa-font-size-proto-9": {
+        "css": "--usa-font-size-proto-9",
+        "path": "font-type-proto.usa.font-size.proto.9",
+        "figma": "!-usa/font-size/proto/9",
+        "collection": "font-type-proto",
+        "type": "dimension",
+        "value": "20.9px"
+    },
+    "--usa-font-size-proto-10": {
+        "css": "--usa-font-size-proto-10",
+        "path": "font-type-proto.usa.font-size.proto.10",
+        "figma": "!-usa/font-size/proto/10",
+        "collection": "font-type-proto",
+        "type": "dimension",
+        "value": "22.8px"
+    },
+    "--usa-font-size-proto-11": {
+        "css": "--usa-font-size-proto-11",
+        "path": "font-type-proto.usa.font-size.proto.11",
+        "figma": "!-usa/font-size/proto/11",
+        "collection": "font-type-proto",
+        "type": "dimension",
+        "value": "26.6px"
+    },
+    "--usa-font-size-proto-12": {
+        "css": "--usa-font-size-proto-12",
+        "path": "font-type-proto.usa.font-size.proto.12",
+        "figma": "!-usa/font-size/proto/12",
+        "collection": "font-type-proto",
+        "type": "dimension",
+        "value": "30.4px"
+    },
+    "--usa-font-size-proto-13": {
+        "css": "--usa-font-size-proto-13",
+        "path": "font-type-proto.usa.font-size.proto.13",
+        "figma": "!-usa/font-size/proto/13",
+        "collection": "font-type-proto",
+        "type": "dimension",
+        "value": "34.2px"
+    },
+    "--usa-font-size-proto-14": {
+        "css": "--usa-font-size-proto-14",
+        "path": "font-type-proto.usa.font-size.proto.14",
+        "figma": "!-usa/font-size/proto/14",
+        "collection": "font-type-proto",
+        "type": "dimension",
+        "value": "38px"
+    },
+    "--usa-font-size-proto-15": {
+        "css": "--usa-font-size-proto-15",
+        "path": "font-type-proto.usa.font-size.proto.15",
+        "figma": "!-usa/font-size/proto/15",
+        "collection": "font-type-proto",
+        "type": "dimension",
+        "value": "45.6px"
+    },
+    "--usa-font-size-proto-16": {
+        "css": "--usa-font-size-proto-16",
+        "path": "font-type-proto.usa.font-size.proto.16",
+        "figma": "!-usa/font-size/proto/16",
+        "collection": "font-type-proto",
+        "type": "dimension",
+        "value": "53.2px"
+    },
+    "--usa-font-size-proto-17": {
+        "css": "--usa-font-size-proto-17",
+        "path": "font-type-proto.usa.font-size.proto.17",
+        "figma": "!-usa/font-size/proto/17",
+        "collection": "font-type-proto",
+        "type": "dimension",
+        "value": "60.8px"
+    },
+    "--usa-font-size-proto-18": {
+        "css": "--usa-font-size-proto-18",
+        "path": "font-type-proto.usa.font-size.proto.18",
+        "figma": "!-usa/font-size/proto/18",
+        "collection": "font-type-proto",
+        "type": "dimension",
+        "value": "76px"
+    },
+    "--usa-font-size-proto-19": {
+        "css": "--usa-font-size-proto-19",
+        "path": "font-type-proto.usa.font-size.proto.19",
+        "figma": "!-usa/font-size/proto/19",
+        "collection": "font-type-proto",
+        "type": "dimension",
+        "value": "114px"
+    },
+    "--usa-font-size-proto-20": {
+        "css": "--usa-font-size-proto-20",
+        "path": "font-type-proto.usa.font-size.proto.20",
+        "figma": "!-usa/font-size/proto/20",
+        "collection": "font-type-proto",
+        "type": "dimension",
+        "value": "133px"
+    },
+    "--usa-font-size-proto-micro": {
+        "css": "--usa-font-size-proto-micro",
+        "path": "font-type-proto.usa.font-size.proto.micro",
+        "figma": "!-usa/font-size/proto/micro",
+        "collection": "font-type-proto",
+        "type": "dimension",
+        "value": "9.5px"
+    },
+    "--spacing-usa-spacing-1": {
+        "css": "--spacing-usa-spacing-1",
+        "path": "spacing-2.usa.spacing.1",
+        "figma": "usa/spacing/1",
+        "collection": "spacing-2",
+        "type": "dimension",
+        "value": "8px"
+    },
+    "--spacing-usa-spacing-2": {
+        "css": "--spacing-usa-spacing-2",
+        "path": "spacing-2.usa.spacing.2",
+        "figma": "usa/spacing/2",
+        "collection": "spacing-2",
+        "type": "dimension",
+        "value": "16px"
+    },
+    "--spacing-usa-spacing-4": {
+        "css": "--spacing-usa-spacing-4",
+        "path": "spacing-2.usa.spacing.4",
+        "figma": "usa/spacing/4",
+        "collection": "spacing-2",
+        "type": "dimension",
+        "value": "32px"
+    },
+    "--spacing-usa-spacing-205": {
+        "css": "--spacing-usa-spacing-205",
+        "path": "spacing-2.usa.spacing.205",
+        "figma": "usa/spacing/205",
+        "collection": "spacing-2",
+        "type": "dimension",
+        "value": "20px"
+    },
+    "--spacing-usa-spacing-05": {
+        "css": "--spacing-usa-spacing-05",
+        "path": "spacing-2.usa.spacing.05",
+        "figma": "usa/spacing/05",
+        "collection": "spacing-2",
+        "type": "dimension",
+        "value": "4px"
+    },
+    "--spacing-usa-spacing-desktop": {
+        "css": "--spacing-usa-spacing-desktop",
+        "path": "spacing-2.usa.spacing.desktop",
+        "figma": "usa/spacing/desktop",
+        "collection": "spacing-2",
+        "type": "dimension",
+        "value": "1024px"
+    },
+    "--spacing-usa-spacing-2px": {
+        "css": "--spacing-usa-spacing-2px",
+        "path": "spacing-2.usa.spacing.2px",
+        "figma": "usa/spacing/2px",
+        "collection": "spacing-2",
+        "type": "dimension",
+        "value": "2px"
+    },
+    "--local-xx-spacing-4": {
+        "css": "--local-xx-spacing-4",
+        "path": "xx-system.local.xx.spacing.4",
+        "figma": "local/xx/spacing/4",
+        "collection": "xx-system",
+        "type": "dimension",
+        "value": "32px"
+    },
+    "--general-usa-color-white": {
+        "css": "--general-usa-color-white",
+        "path": "general.usa.color.white",
+        "figma": "usa/color/white",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(255 255 255)"
+    },
+    "--general-usa-color-gray-10": {
+        "css": "--general-usa-color-gray-10",
+        "path": "general.usa.color.gray.10",
+        "figma": "usa/color/gray/10",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(230 230 230)"
+    },
+    "--general-usa-color-gray-30": {
+        "css": "--general-usa-color-gray-30",
+        "path": "general.usa.color.gray.30",
+        "figma": "usa/color/gray/30",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(173 173 173)"
+    },
+    "--general-usa-color-gray-50": {
+        "css": "--general-usa-color-gray-50",
+        "path": "general.usa.color.gray.50",
+        "figma": "usa/color/gray/50",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(117 117 117)"
+    },
+    "--general-usa-color-gray-80": {
+        "css": "--general-usa-color-gray-80",
+        "path": "general.usa.color.gray.80",
+        "figma": "usa/color/gray/80",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(46 46 46)"
+    },
+    "--general-usa-color-none": {
+        "css": "--general-usa-color-none",
+        "path": "general.usa.color.none",
+        "figma": "usa/color/none",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(255 255 255 / 0%)"
+    },
+    "--general-usa-color-blue-warm-5": {
+        "css": "--general-usa-color-blue-warm-5",
+        "path": "general.usa.color.blue-warm.5",
+        "figma": "usa/color/blue-warm/5",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(236 241 247)"
+    },
+    "--general-usa-color-blue-warm-20": {
+        "css": "--general-usa-color-blue-warm-20",
+        "path": "general.usa.color.blue-warm.20",
+        "figma": "usa/color/blue-warm/20",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(187 202 228)"
+    },
+    "--general-usa-color-blue-warm-70": {
+        "css": "--general-usa-color-blue-warm-70",
+        "path": "general.usa.color.blue-warm.70",
+        "figma": "usa/color/blue-warm/70",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(47 70 104)"
+    },
+    "--general-usa-color-blue-warm-80": {
+        "css": "--general-usa-color-blue-warm-80",
+        "path": "general.usa.color.blue-warm.80",
+        "figma": "usa/color/blue-warm/80",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(37 47 62)"
+    },
+    "--general-usa-color-blue-warm-60v": {
+        "css": "--general-usa-color-blue-warm-60v",
+        "path": "general.usa.color.blue-warm.60v",
+        "figma": "usa/color/blue-warm/60v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(0 80 216)"
+    },
+    "--general-usa-color-blue-warm-50v": {
+        "css": "--general-usa-color-blue-warm-50v",
+        "path": "general.usa.color.blue-warm.50v",
+        "figma": "usa/color/blue-warm/50v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(38 114 222)"
+    },
+    "--general-usa-color-blue-warm-70v": {
+        "css": "--general-usa-color-blue-warm-70v",
+        "path": "general.usa.color.blue-warm.70v",
+        "figma": "usa/color/blue-warm/70v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(26 68 128)"
+    },
+    "--general-usa-color-blue-warm-80v": {
+        "css": "--general-usa-color-blue-warm-80v",
+        "path": "general.usa.color.blue-warm.80v",
+        "figma": "usa/color/blue-warm/80v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(22 46 81)"
+    },
+    "--general-usa-color-blue-10": {
+        "css": "--general-usa-color-blue-10",
+        "path": "general.usa.color.blue.10",
+        "figma": "usa/color/blue/10",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(217 232 246)"
+    },
+    "--general-usa-color-blue-30": {
+        "css": "--general-usa-color-blue-30",
+        "path": "general.usa.color.blue.30",
+        "figma": "usa/color/blue/30",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(115 179 231)"
+    },
+    "--general-usa-color-blue-60v": {
+        "css": "--general-usa-color-blue-60v",
+        "path": "general.usa.color.blue.60v",
+        "figma": "usa/color/blue/60v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(0 94 162)"
+    },
+    "--general-usa-color-red-cool-10v": {
+        "css": "--general-usa-color-red-cool-10v",
+        "path": "general.usa.color.red-cool.10v",
+        "figma": "usa/color/red-cool/10v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(248 222 225)"
+    },
+    "--general-usa-color-red-cool-50v": {
+        "css": "--general-usa-color-red-cool-50v",
+        "path": "general.usa.color.red-cool.50v",
+        "figma": "usa/color/red-cool/50v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(228 27 60)"
+    },
+    "--general-usa-color-gold-10": {
+        "css": "--general-usa-color-gold-10",
+        "path": "general.usa.color.gold.10",
+        "figma": "usa/color/gold/10",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(241 229 205)"
+    },
+    "--general-usa-color-gold-60": {
+        "css": "--general-usa-color-gold-60",
+        "path": "general.usa.color.gold.60",
+        "figma": "usa/color/gold/60",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(107 89 71)"
+    },
+    "--general-usa-color-gold-70": {
+        "css": "--general-usa-color-gold-70",
+        "path": "general.usa.color.gold.70",
+        "figma": "usa/color/gold/70",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(77 68 56)"
+    },
+    "--general-usa-color-gold-80": {
+        "css": "--general-usa-color-gold-80",
+        "path": "general.usa.color.gold.80",
+        "figma": "usa/color/gold/80",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(50 45 38)"
+    },
+    "--general-usa-color-gold-20v": {
+        "css": "--general-usa-color-gold-20v",
+        "path": "general.usa.color.gold.20v",
+        "figma": "usa/color/gold/20v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(255 190 46)"
+    },
+    "--general-usa-color-gold-50v": {
+        "css": "--general-usa-color-gold-50v",
+        "path": "general.usa.color.gold.50v",
+        "figma": "usa/color/gold/50v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(147 111 56)"
+    },
+    "--general-usa-color-red-20": {
+        "css": "--general-usa-color-red-20",
+        "path": "general.usa.color.red.20",
+        "figma": "usa/color/red/20",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(247 187 177)"
+    },
+    "--general-usa-color-red-30": {
+        "css": "--general-usa-color-red-30",
+        "path": "general.usa.color.red.30",
+        "figma": "usa/color/red/30",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(242 147 140)"
+    },
+    "--general-usa-color-red-50": {
+        "css": "--general-usa-color-red-50",
+        "path": "general.usa.color.red.50",
+        "figma": "usa/color/red/50",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(216 57 51)"
+    },
+    "--general-usa-color-red-60": {
+        "css": "--general-usa-color-red-60",
+        "path": "general.usa.color.red.60",
+        "figma": "usa/color/red/60",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(162 55 55)"
+    },
+    "--general-usa-color-red-70": {
+        "css": "--general-usa-color-red-70",
+        "path": "general.usa.color.red.70",
+        "figma": "usa/color/red/70",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(111 51 49)"
+    },
+    "--general-usa-color-red-50v": {
+        "css": "--general-usa-color-red-50v",
+        "path": "general.usa.color.red.50v",
+        "figma": "usa/color/red/50v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(229 34 7)"
+    },
+    "--general-usa-color-red-70v": {
+        "css": "--general-usa-color-red-70v",
+        "path": "general.usa.color.red.70v",
+        "figma": "usa/color/red/70v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(139 10 3)"
+    },
+    "--general-usa-color-red-80v": {
+        "css": "--general-usa-color-red-80v",
+        "path": "general.usa.color.red.80v",
+        "figma": "usa/color/red/80v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(92 17 17)"
+    },
+    "--general-usa-color-mint-5v": {
+        "css": "--general-usa-color-mint-5v",
+        "path": "general.usa.color.mint.5v",
+        "figma": "usa/color/mint/5v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(201 251 235)"
+    },
+    "--general-usa-color-blue-cool-5v": {
+        "css": "--general-usa-color-blue-cool-5v",
+        "path": "general.usa.color.blue-cool.5v",
+        "figma": "usa/color/blue-cool/5v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(225 243 248)"
+    },
+    "--general-usa-color-indigo-5": {
+        "css": "--general-usa-color-indigo-5",
+        "path": "general.usa.color.indigo.5",
+        "figma": "usa/color/indigo/5",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(239 239 248)"
+    },
+    "--general-usa-color-indigo-10": {
+        "css": "--general-usa-color-indigo-10",
+        "path": "general.usa.color.indigo.10",
+        "figma": "usa/color/indigo/10",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(229 228 250)"
+    },
+    "--general-usa-color-indigo-80": {
+        "css": "--general-usa-color-indigo-80",
+        "path": "general.usa.color.indigo.80",
+        "figma": "usa/color/indigo/80",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(43 44 64)"
+    },
+    "--general-usa-color-indigo-70v": {
+        "css": "--general-usa-color-indigo-70v",
+        "path": "general.usa.color.indigo.70v",
+        "figma": "usa/color/indigo/70v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(51 51 163)"
+    },
+    "--general-usa-color-orange-10": {
+        "css": "--general-usa-color-orange-10",
+        "path": "general.usa.color.orange.10",
+        "figma": "usa/color/orange/10",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(242 228 212)"
+    },
+    "--general-usa-color-orange-60": {
+        "css": "--general-usa-color-orange-60",
+        "path": "general.usa.color.orange.60",
+        "figma": "usa/color/orange/60",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(119 85 64)"
+    },
+    "--general-usa-color-orange-20v": {
+        "css": "--general-usa-color-orange-20v",
+        "path": "general.usa.color.orange.20v",
+        "figma": "usa/color/orange/20v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(255 188 120)"
+    },
+    "--general-usa-color-orange-30v": {
+        "css": "--general-usa-color-orange-30v",
+        "path": "general.usa.color.orange.30v",
+        "figma": "usa/color/orange/30v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(250 148 65)"
+    },
+    "--general-usa-color-orange-50v": {
+        "css": "--general-usa-color-orange-50v",
+        "path": "general.usa.color.orange.50v",
+        "figma": "usa/color/orange/50v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(192 86 0)"
+    },
+    "--general-usa-color-cyan-20": {
+        "css": "--general-usa-color-cyan-20",
+        "path": "general.usa.color.cyan.20",
+        "figma": "usa/color/cyan/20",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(153 222 234)"
+    },
+    "--general-usa-color-cyan-70": {
+        "css": "--general-usa-color-cyan-70",
+        "path": "general.usa.color.cyan.70",
+        "figma": "usa/color/cyan/70",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(44 74 78)"
+    },
+    "--general-usa-color-cyan-30v": {
+        "css": "--general-usa-color-cyan-30v",
+        "path": "general.usa.color.cyan.30v",
+        "figma": "usa/color/cyan/30v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(0 189 227)"
+    },
+    "--general-usa-color-cyan-60v": {
+        "css": "--general-usa-color-cyan-60v",
+        "path": "general.usa.color.cyan.60v",
+        "figma": "usa/color/cyan/60v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(0 104 125)"
+    },
+    "--general-usa-color-green-cool-5": {
+        "css": "--general-usa-color-green-cool-5",
+        "path": "general.usa.color.green-cool.5",
+        "figma": "usa/color/green-cool/5",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(236 243 236)"
+    },
+    "--general-usa-color-green-cool-20v": {
+        "css": "--general-usa-color-green-cool-20v",
+        "path": "general.usa.color.green-cool.20v",
+        "figma": "usa/color/green-cool/20v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(112 225 123)"
+    },
+    "--general-usa-color-green-cool-40v": {
+        "css": "--general-usa-color-green-cool-40v",
+        "path": "general.usa.color.green-cool.40v",
+        "figma": "usa/color/green-cool/40v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(0 169 28)"
+    },
+    "--general-usa-color-green-cool-60v": {
+        "css": "--general-usa-color-green-cool-60v",
+        "path": "general.usa.color.green-cool.60v",
+        "figma": "usa/color/green-cool/60v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(33 110 31)"
+    },
+    "--general-usa-color-green-cool-70v": {
+        "css": "--general-usa-color-green-cool-70v",
+        "path": "general.usa.color.green-cool.70v",
+        "figma": "usa/color/green-cool/70v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(21 76 33)"
+    },
+    "--general-usa-color-yellow-5": {
+        "css": "--general-usa-color-yellow-5",
+        "path": "general.usa.color.yellow.5",
+        "figma": "usa/color/yellow/5",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(250 243 209)"
+    },
+    "--general-usa-color-yellow-70": {
+        "css": "--general-usa-color-yellow-70",
+        "path": "general.usa.color.yellow.70",
+        "figma": "usa/color/yellow/70",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(80 67 50)"
+    },
+    "--general-usa-color-yellow-80": {
+        "css": "--general-usa-color-yellow-80",
+        "path": "general.usa.color.yellow.80",
+        "figma": "usa/color/yellow/80",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(51 45 39)"
+    },
+    "--general-usa-color-yellow-10v": {
+        "css": "--general-usa-color-yellow-10v",
+        "path": "general.usa.color.yellow.10v",
+        "figma": "usa/color/yellow/10v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(254 230 133)"
+    },
+    "--general-usa-color-yellow-30v": {
+        "css": "--general-usa-color-yellow-30v",
+        "path": "general.usa.color.yellow.30v",
+        "figma": "usa/color/yellow/30v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(221 170 1)"
+    },
+    "--general-usa-color-yellow-50v": {
+        "css": "--general-usa-color-yellow-50v",
+        "path": "general.usa.color.yellow.50v",
+        "figma": "usa/color/yellow/50v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(148 113 0)"
+    },
+    "--general-usa-color-red-warm-60v": {
+        "css": "--general-usa-color-red-warm-60v",
+        "path": "general.usa.color.red-warm.60v",
+        "figma": "usa/color/red-warm/60v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(156 61 16)"
+    },
+    "--general-usa-color-black-transparent-20": {
+        "css": "--general-usa-color-black-transparent-20",
+        "path": "general.usa.color.black-transparent.20",
+        "figma": "usa/color/black-transparent/20",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(0 0 0 / 20%)"
+    },
+    "--general-usa-color-black-transparent-30": {
+        "css": "--general-usa-color-black-transparent-30",
+        "path": "general.usa.color.black-transparent.30",
+        "figma": "usa/color/black-transparent/30",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(0 0 0 / 30%)"
+    },
+    "--general-usa-color-black-transparent-50": {
+        "css": "--general-usa-color-black-transparent-50",
+        "path": "general.usa.color.black-transparent.50",
+        "figma": "usa/color/black-transparent/50",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(0 0 0 / 50%)"
+    },
+    "--card-shadow": {
+        "css": "--card-shadow",
+        "path": "effect-styles.card-shadow",
+        "figma": "card-shadow",
+        "collection": "effect-styles",
+        "type": "shadow",
+        "value": "0px 4px 8px 0px rgb(0 0 0 / 15%)"
     }
 };

@@ -1,6 +1,7 @@
 /*
  * Figma file: USWDS Design Kit Beta (Community)
- * Exported by ptrn Export Tokens on October 4, 2026 at 11:17 PM (UTC-04:00)
+ * Figma file key: muTYpHpVZzjAA3wuqomblA, version 2434039416971904455 (last modified 2026-12-17T18:34:31Z)
+ * Exported by ptrn Export Tokens on December 17, 2026 at 1:28 PM (UTC-05:00)
  * Built from the DTCG token files in tokens/ by @ptrn/styles. Edit the tokens, not this file.
  *
  * The "default" mode of "USWDS Theme" (its default), complete.
@@ -419,10 +420,10 @@
     --component-form-font-size: var(--theme-font-size-ui-sm);
     /* @-component/header/font-family */
     --component-header-font-family: var(--usa-font-family-ui);
-    /* @-component/header/max-width */
-    --component-header-max-width: var(--usa-spacing-desktop);
     /* @-component/header/logo/text-width */
     --component-header-logo-text-width: 33px;
+    /* @-component/header/max-width */
+    --component-header-max-width: var(--usa-spacing-desktop);
     /* @-component/header/min-width */
     --component-header-min-width: var(--usa-spacing-desktop);
     /* @-component/icon-list/font-family */

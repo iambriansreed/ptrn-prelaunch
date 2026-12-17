@@ -1938,15 +1938,6 @@
                         }
                     }
                 },
-                "max-width": {
-                    "$value": "{spacing.usa.spacing.desktop}",
-                    "$extensions": {
-                        "ptrn": {
-                            "css": "--component-header-max-width",
-                            "figma": "@-component/header/max-width"
-                        }
-                    }
-                },
                 "logo": {
                     "text-width": {
                         "$type": "dimension",
@@ -1959,6 +1950,15 @@
                                 "css": "--component-header-logo-text-width",
                                 "figma": "@-component/header/logo/text-width"
                             }
+                        }
+                    }
+                },
+                "max-width": {
+                    "$value": "{spacing.usa.spacing.desktop}",
+                    "$extensions": {
+                        "ptrn": {
+                            "css": "--component-header-max-width",
+                            "figma": "@-component/header/max-width"
                         }
                     }
                 },

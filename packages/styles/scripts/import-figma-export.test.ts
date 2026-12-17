@@ -5,7 +5,7 @@ import path from 'node:path';
 import { beforeEach, describe, it } from 'node:test';
 import zlib from 'node:zlib';
 
-import { figmaFileKey, importFigmaExport, readZip } from './import-figma-export.js';
+import { figmaFileKey, importArgs, importFigmaExport, readZip } from './import-figma-export.js';
 
 const KEY = 'AbCdEf0123456789xyzQrs';
 
@@ -155,6 +155,15 @@ describe('tokens:import', () => {
         fs.writeFileSync(source, zip(files));
         await assert.rejects(importFigmaExport({ source, tokensDir, lookUp, log: quiet }), /theme\/dark\.tokens\.json/);
         assert.equal(fs.readFileSync(path.join(tokensDir, 'color.tokens.json'), 'utf8'), '{"stale":true}');
+    });
+
+    // `npm run tokens:import -- export.zip` printed the usage line: with no --figma-file, the argument at index 0 was
+    // taken for the flag's value and skipped, so the export path itself was never read.
+    it('reads the export path with or without --figma-file', () => {
+        assert.deepEqual(importArgs(['export.zip']), { source: 'export.zip', figmaFile: undefined });
+        assert.deepEqual(importArgs(['export.zip', '--figma-file', KEY]), { source: 'export.zip', figmaFile: KEY });
+        assert.deepEqual(importArgs(['--figma-file', KEY, 'export.zip']), { source: 'export.zip', figmaFile: KEY });
+        assert.deepEqual(importArgs([]), { source: undefined, figmaFile: undefined });
     });
 
     it('reads a file key from every Figma link form', () => {

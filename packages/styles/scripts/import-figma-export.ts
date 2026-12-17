@@ -144,6 +144,7 @@ export async function importFigmaExport({
     if (figmaFile && !figmaFileKey(figmaFile))
         throw new Error(`--figma-file ${figmaFile} is not a Figma file link or key`);
     delete manifest.source.importedBy;
+    delete manifest.source.corrected;
     delete manifest.source.derived;
     if (key) {
         manifest.source.figmaFileKey = key;
@@ -181,12 +182,18 @@ export async function importFigmaExport({
     return { manifest, written: [...tokenFiles.keys()], removed };
 }
 
-const invoked = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename);
-if (invoked) {
-    const args = process.argv.slice(2);
+/** The export path and the optional `--figma-file` value, in either order. */
+export function importArgs(args: string[]): { source?: string; figmaFile?: string } {
     const flag = args.indexOf('--figma-file');
     const figmaFile = flag >= 0 ? args[flag + 1] : undefined;
-    const source = args.find((arg, index) => !arg.startsWith('--') && index !== flag + 1);
+    // Without the flag, `flag + 1` is 0: compare only when there is a flag, or the first argument is skipped.
+    const source = args.find((arg, index) => !arg.startsWith('--') && (flag < 0 || index !== flag + 1));
+    return { source, figmaFile };
+}
+
+const invoked = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename);
+if (invoked) {
+    const { source, figmaFile } = importArgs(process.argv.slice(2));
     if (!source) {
         console.error('usage: npm run tokens:import -- <export.zip | export folder> [--figma-file <link or key>]');
         process.exit(1);

@@ -42,6 +42,8 @@ export type Manifest = {
         figmaVersion?: string;
         figmaLastModified?: string;
         importedBy?: string;
+        /** A token value a script sets over the export's, where the kit has it wrong (scripts/correct-tokens.ts). */
+        corrected?: string;
         /** A mode file that a script writes from another, rather than Figma. */
         derived?: string;
     };

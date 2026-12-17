@@ -110,9 +110,19 @@ works in a property such as `outline-style`; any other string keeps its quotes.
    access tokens**, with read access to file content), it also records the file's version and last-modified time from
    Figma's REST API, so the build can be traced to one version of the file. `--figma-file <link>` supplies the key when
    the export did not record it.
-4. Run `npm run build --workspace @ptrn/styles`. It rebuilds `tokens.css`, `themes/` and `tokens.js` from the token
-   files, with the file, key and version in their headers; the automated checks fail if the built files and the token
-   files disagree.
+4. Run `npm run build --workspace @ptrn/styles`. It applies ptrn's corrections to the kit's values (below), derives
+   ptrn's own themes, and rebuilds `tokens.css`, `themes/` and `tokens.js` from the token files, with the file, key and
+   version in their headers; the automated checks fail if the built files and the token files disagree.
+
+### Some kit values are corrected
+
+A few values in the kit break a component, so the build sets ptrn's own over them after every import, without editing
+the Figma file (`scripts/correct-tokens.ts`, run by `npm run build` through `--correct-tokens`, or alone with
+`npm run tokens:correct`). Today that is the dark end of `project-theme`'s disabled ladder: the kit has transparent
+white at 30, 20 and 10 percent, which disappears on the light page, so the build uses black at 70, 80 and 90 percent,
+continuing the lighter tones. It runs before the themes below are derived, and the manifest lists each correction under
+`source.corrected`. Each one names the value the export has; when the kit changes that token to anything else, the
+build stops so the new value can be checked, and the correction updated or removed.
 
 ### The color themes are derived
 

@@ -28,7 +28,8 @@
         "node": ">=22"
     },
     "scripts": {
-        "build": "tsx build.ts --derive-themes",
+        "build": "tsx build.ts --correct-tokens --derive-themes",
+        "tokens:correct": "tsx scripts/correct-tokens.ts",
         "tokens:derive-colors": "tsx scripts/derive-color-themes.ts",
         "tokens:derive-dark": "tsx scripts/derive-dark-theme.ts",
         "tokens:import": "tsx scripts/import-figma-export.ts",
