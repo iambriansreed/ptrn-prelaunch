@@ -178,7 +178,7 @@ export function Typography() {
     return (
         <Page flow>
             <div data-prose>
-                <h1>Typography</h1>
+                <h1 data-page-title>Typography</h1>
                 <p>
                     ptrn styles long-form content the way the U.S. Web Design System does with <code>usa-prose</code>.
                     Load <code>@ptrn/styles/prose.css</code> after the tokens and a theme, then put{' '}

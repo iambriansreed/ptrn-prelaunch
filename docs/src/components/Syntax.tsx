@@ -50,6 +50,21 @@ export function Syntax({
         if (code && element.current?.dataset.highlighted !== 'yes') hljs.highlightElement(element.current);
     }, [code, preId]);
 
+    // Whether the code is wider than its box, checked when the code or the box changes size.
+    const [scrolls, setScrolls] = useState(false);
+
+    useEffect(() => {
+        const pre = document.getElementById(preId);
+        if (!pre || typeof ResizeObserver === 'undefined') return;
+
+        const measure = () => setScrolls(pre.scrollWidth > pre.clientWidth + 1);
+        const observer = new ResizeObserver(measure);
+        observer.observe(pre);
+        if (pre.firstElementChild) observer.observe(pre.firstElementChild);
+        measure();
+        return () => observer.disconnect();
+    }, [preId, code]);
+
     const DEFAULT_COPY_LABEL = 'Copy';
 
     const [copyLabel, setCopyLabel] = useState(() => DEFAULT_COPY_LABEL);
@@ -72,7 +87,10 @@ export function Syntax({
                 style={{ marginTop: '-10px', marginRight: '-10px' }}
                 variant="neutral"
             />
-            <pre id={preId}>
+            {/* A block wider than its box scrolls sideways; as a tab stop the arrow keys can scroll it (2.1.1). The lint
+                rule has no exception for a scrolling region, which is the one case WCAG asks for it. */}
+            {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
+            <pre id={preId} tabIndex={scrolls ? 0 : undefined}>
                 <code className={`language-${language}`}>{code}</code>
             </pre>
         </div>

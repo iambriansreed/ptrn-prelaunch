@@ -122,5 +122,5 @@ test('the menu opens the navigation on a phone', async ({ page }) => {
     await page.getByRole('button', { name: 'Menu' }).click();
     const navigation = page.getByRole('dialog', { name: 'Navigation' });
     await expect(navigation).toBeVisible();
-    await expect(navigation.getByRole('menuitem').first()).toBeVisible();
+    await expect(navigation.getByRole('link').first()).toBeVisible();
 });

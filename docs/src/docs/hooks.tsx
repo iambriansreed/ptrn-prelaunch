@@ -14,7 +14,7 @@ const hooks = utilitiesMeta
 export function Hooks() {
     return (
         <Page flow>
-            <h1>Hooks</h1>
+            <h1 data-page-title>Hooks</h1>
             <p>
                 <code>@ptrn/react</code> comes with a few hooks to help you build your components and keep them
                 consistent.

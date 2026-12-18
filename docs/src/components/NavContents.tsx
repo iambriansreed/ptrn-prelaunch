@@ -5,7 +5,7 @@ import { Fab } from '@ptrn/react/Fab/Fab';
 import { Portal } from '@ptrn/react/Portal/Portal';
 import { Txt } from '@ptrn/react/Txt';
 import { useFloating } from '@ptrn/react/hooks/useFloating';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { kebabCase } from 'src/utils/kebabCase';
 
@@ -64,32 +64,28 @@ export function NavContents() {
         placement: 'bottom-end',
     });
 
-    const [transitionStyles, setTransitionStyles] = useState<React.CSSProperties>({});
-
-    const previousIsOpen = useRef(isOpen);
-
+    // Escape closes the list wherever focus is, and hands focus back to the button when it was inside the list.
     useEffect(() => {
-        if (previousIsOpen.current !== isOpen) {
-            if (isOpen) {
-                setTransitionStyles({
-                    opacity: 1,
-                    transform: 'translateY(0)',
-                    transition: 'opacity 300ms ease-in, transform 300ms ease-in',
-                });
-            } else {
-                setTransitionStyles({
-                    opacity: 0,
-                    transform: 'translateY(-10px)',
-                    transition: 'opacity 300ms ease-out, transform 300ms ease-out',
-                });
+        if (!isOpen) return;
+
+        const onKeyDown = (event: KeyboardEvent) => {
+            if (event.key !== 'Escape') return;
+            const floating = document.querySelector('[data-nav-contents]');
+            if (floating?.contains(document.activeElement)) {
+                document.querySelector<HTMLElement>('[data-nav-button]')?.focus();
             }
-            previousIsOpen.current = isOpen;
-        }
+            setIsOpen(false);
+        };
+
+        document.addEventListener('keydown', onKeyDown);
+        return () => document.removeEventListener('keydown', onKeyDown);
     }, [isOpen]);
 
     return menuItems.length < 2 ? null : (
         <>
             <Fab
+                aria-controls={isOpen ? 'nav-contents' : undefined}
+                aria-expanded={isOpen}
                 container="page"
                 data-nav-button
                 icon={<SvgMenu />}
@@ -104,14 +100,15 @@ export function NavContents() {
             {isOpen && (
                 <Card
                     data-nav-contents
+                    id="nav-contents"
                     innerRef={elements.setFloating}
                     onMouseLeave={() => setIsOpen(false)}
-                    style={{ ...floatingStyles, ...transitionStyles }}
+                    style={floatingStyles}
                 >
-                    <Txt as="div" variant="body-small">
+                    <Txt as="div" id="nav-contents-title" variant="body-small">
                         On this page
                     </Txt>
-                    <nav>
+                    <nav aria-labelledby="nav-contents-title">
                         {menuItems.flatMap(
                             (link, index) =>
                                 !!link && (
@@ -132,7 +129,8 @@ export function NavContents() {
             )}
             {menuItems.map((link, index) => (
                 <Portal container={link.element} key={index}>
-                    <a aria-label={link.title} data-nav-link href={link.hash}>
+                    {/* Named apart from the heading it sits in, so the heading does not read its own text twice. */}
+                    <a aria-label={`Permalink: ${link.title}`} data-nav-link href={link.hash}>
                         <SvgLink />
                     </a>
                 </Portal>
