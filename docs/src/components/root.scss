@@ -145,15 +145,19 @@ p {
 
 :root {
     --docs-surface: var(--theme-color-base-lightest);
-    --left-nav-width: 260px;
+    --left-nav-width: 272px;
     --nav-contents-width: 200px;
-    --navbar-height: var(--usa-spacing-7);
+    --navbar-height: var(--usa-spacing-8);
+    --docs-hairline: var(--theme-color-base-lighter);
+    --docs-muted: var(--theme-color-base-dark);
 
-    // The vertical rhythm steps (data-flow, above).
+    // The vertical rhythm steps (data-flow, above). Each step is clearly larger than the one before it (16, 24, 40,
+    // 80), so a reader sees which blocks belong together by the space alone: a heading sits close to what it
+    // introduces and a new section opens with the widest gap on the page.
     --docs-space-heading: var(--usa-spacing-2);
     --docs-space-block: var(--usa-spacing-3);
-    --docs-space-subsection: var(--usa-spacing-4);
-    --docs-space-section: var(--usa-spacing-6);
+    --docs-space-subsection: var(--usa-spacing-5);
+    --docs-space-section: var(--usa-spacing-10);
 }
 
 [data-main] {
@@ -164,7 +168,7 @@ p {
 
     // The space for the fixed top bar is padding, not margin: a top margin passed through to the body and made even a
     // short page scroll by that much.
-    padding: calc(var(--usa-spacing-10) + var(--usa-spacing-2)) 0 0;
+    padding: calc(var(--navbar-height) + var(--usa-spacing-8)) 0 0;
 
     // At least the height of the window, as a column, so on a short page the footer's top margin ([data-footer])
     // takes up the slack and the footer sits at the bottom of the window.
@@ -697,8 +701,8 @@ section[data-variants] {
     display: flex;
     justify-content: space-between;
     place-items: center center;
-    padding: 0 var(--usa-spacing-205);
-    box-shadow: 0 2px 8px -2px var(--usa-color-black-transparent-10);
+    padding: 0 var(--usa-spacing-3);
+    border-bottom: var(--usa-spacing-1px) solid var(--docs-hairline);
     height: var(--navbar-height);
     position: fixed;
     width: 100%;
@@ -709,8 +713,8 @@ section[data-variants] {
     [data-backdrop] {
         position: absolute;
         inset: 0;
-        background: var(--docs-surface);
-        opacity: 0.75;
+        background: var(--theme-body-background-color);
+        opacity: 0.9;
         z-index: -1;
     }
 
@@ -843,12 +847,13 @@ section[data-variants] {
 
 [data-navigation] {
     background-color: var(--theme-body-background-color);
-    height: calc(100vh - var(--usa-spacing-8));
+    height: calc(100vh - var(--navbar-height));
     width: var(--left-nav-width);
     position: fixed;
     flex: 0 0 var(--left-nav-width);
-    margin: var(--usa-spacing-8) 0 0;
-    padding: 0;
+    margin: var(--navbar-height) 0 0;
+    padding: var(--usa-spacing-4) 0 0;
+    border-right: var(--usa-spacing-1px) solid var(--docs-hairline);
     overflow: hidden scroll;
     top: 0;
 
@@ -857,20 +862,24 @@ section[data-variants] {
         display: flex;
         flex-direction: column;
         background-color: var(--theme-body-background-color);
-        gap: calc(var(--usa-spacing-05) * 0.5);
+        gap: 0;
 
-        [data-divider] {
-            margin: var(--usa-spacing-1) var(--usa-spacing-105);
-        }
-
+        // Space, not a rule, separates the sections: a label in the monospaced label voice the home page uses, with
+        // the section's links close under it.
         [data-header] {
             display: flex;
             flex-direction: row;
             align-items: center;
-            height: var(--usa-spacing-4);
-            padding: 0 var(--usa-spacing-105);
-            font: 400 var(--usa-font-size-sans-3) / 20px var(--usa-font-family-body);
-            color: var(--theme-color-base-dark);
+            padding: 0 var(--usa-spacing-3);
+            margin: var(--usa-spacing-5) 0 var(--usa-spacing-1);
+            font: 500 var(--usa-font-size-mono-2) / 1.4 var(--usa-font-family-mono);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--docs-muted);
+
+            &:first-child {
+                margin-top: 0;
+            }
         }
 
         a[data-link] {
@@ -881,12 +890,17 @@ section[data-variants] {
             position: relative;
             margin: 0;
             text-decoration: none;
-            font: 500 var(--usa-font-size-sans-3) / 20px var(--usa-font-family-ui);
+            font: 400 var(--usa-font-size-sans-4) / 20px var(--usa-font-family-ui);
             color: var(--theme-body-text-color);
-            padding: 0 var(--usa-spacing-105);
+            padding: 0 var(--usa-spacing-3);
+
+            &:hover {
+                color: var(--theme-color-primary-dark);
+            }
 
             &[data-selected] {
-                color: var(--theme-color-primary-medium);
+                color: var(--theme-color-primary-dark);
+                font-weight: 700;
 
                 &::before {
                     content: '';
@@ -1021,46 +1035,6 @@ body[data-ptrn-code-demo] {
     align-self: stretch;
 }
 
-// The home page title, set like the wordmark but a weight lighter.
-[data-hero-title] {
-    @include wordmark(var(--usa-font-size-sans-15), 700);
-
-    text-align: center;
-    text-wrap: balance;
-
-    @media (width < 640px) {
-        font-size: var(--usa-font-size-sans-12);
-        line-height: 1.1;
-    }
-}
-
-// The line above the home page title, naming what the title's acronym stands for. The title sits right under it.
-[data-hero-eyebrow] {
-    margin: 0 0 var(--usa-spacing-1);
-    color: var(--theme-color-primary-dark);
-    font: 700 var(--usa-font-size-sans-4) / 1.3 var(--usa-font-family-body);
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-
-    + [data-hero-title] {
-        margin-top: 0;
-    }
-}
-
-[data-hero-lede] {
-    max-width: 40rem;
-    margin: var(--usa-spacing-2) 0 var(--usa-spacing-3);
-    font-size: var(--usa-font-size-sans-6);
-    text-wrap: balance;
-
-    // The system's name in the accent color, kept on one line: it fits even a 320px phone.
-    strong {
-        color: var(--theme-color-primary-dark);
-        font-weight: 700;
-        white-space: nowrap;
-    }
-}
-
 // The home page install box (InstallCommand.tsx): the package picker over one npm command and its copy button.
 [data-install] {
     display: flex;
@@ -1091,64 +1065,126 @@ body[data-ptrn-code-demo] {
     }
 }
 
-// The strip under the hero: what ptrn takes from USWDS, as wide as the demo grid below it.
-[data-uswds-facts] {
-    width: 100%;
-    max-width: 1280px;
-    padding: var(--usa-spacing-3) clamp(var(--usa-spacing-2), 4vw, var(--usa-spacing-5)) 0;
-
-    h3 {
-        margin: 0 0 var(--usa-spacing-05);
-    }
-
-    p {
-        margin: 0;
-        color: var(--theme-color-base-dark);
-    }
-}
-
-// The site footer (Footer.tsx), lined up with the page column above it.
+// The site footer (Footer.tsx), lined up with the page column above it: the wordmark set large in the left margin, the
+// link columns beside it, and the license text in small type under both, after a rule.
 [data-footer] {
     // The top margin pushes the footer to the bottom of a short page ([data-main]); the width is as for [data-page].
     width: 100%;
     max-width: 1080px;
     margin: auto auto 0;
-    padding: var(--usa-spacing-4) calc(var(--usa-spacing-10) + var(--usa-spacing-2)) var(--usa-spacing-6);
-    border-top: 1px solid var(--theme-color-base-lighter);
-    color: var(--theme-color-base-dark);
-    font: 400 var(--usa-font-size-sans-3) / 1.5 var(--usa-font-family-body);
+    padding: var(--usa-spacing-8) calc(var(--usa-spacing-10) + var(--usa-spacing-2)) var(--usa-spacing-8);
+    border-top: var(--usa-spacing-2px) solid var(--theme-body-text-color);
+    color: var(--docs-muted);
+    font: 400 var(--usa-font-size-sans-4) / 1.5 var(--usa-font-family-body);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: var(--usa-spacing-6) var(--usa-spacing-5);
+
+    [data-footer-mark] {
+        @include wordmark(var(--usa-font-size-sans-17));
+
+        margin: 0;
+        color: var(--theme-body-text-color);
+    }
 
     [data-footer-columns] {
         display: flex;
         flex-wrap: wrap;
-        gap: var(--usa-spacing-4) var(--usa-spacing-8);
+        gap: var(--usa-spacing-4) var(--usa-spacing-10);
     }
 
     [data-footer-title] {
-        margin: 0 0 var(--usa-spacing-1);
-        font-weight: 700;
-        color: var(--theme-body-text-color);
+        margin: 0 0 var(--usa-spacing-2);
+        font: 500 var(--usa-font-size-mono-2) / 1.4 var(--usa-font-family-mono);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--docs-muted);
     }
 
     ul {
         display: flex;
         flex-direction: column;
-        gap: var(--usa-spacing-1);
+        gap: var(--usa-spacing-105);
         margin: 0;
         padding: 0;
         list-style: none;
     }
 
     [data-footer-legal] {
-        max-width: 72ch;
-        margin: var(--usa-spacing-4) 0 0;
+        grid-column: 1 / -1;
+        max-width: 80ch;
+        margin: 0;
+        padding-top: var(--usa-spacing-3);
+        border-top: var(--usa-spacing-1px) solid var(--docs-hairline);
+        font-size: var(--usa-font-size-sans-3);
     }
 
     @media (width < 1024px) {
-        padding: var(--usa-spacing-3) var(--usa-spacing-4) var(--usa-spacing-5);
+        padding: var(--usa-spacing-6) var(--usa-spacing-4) var(--usa-spacing-6);
     }
 
     @media (width < 640px) {
-        padding: var(--usa-spacing-3) var(--usa-spacing-2) var(--usa-spacing-4);
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--usa-spacing-5) var(--usa-spacing-2) var(--usa-spacing-5);
+
+        [data-footer-mark] {
+            font-size: var(--usa-font-size-sans-14);
+        }
+    }
+}
+
+// On the home page the footer takes the home page's wider measure and gutters.
+[data-main]:has([data-home]) [data-footer] {
+    max-width: 1440px;
+    padding-inline: clamp(var(--usa-spacing-3), 6vw, calc(var(--usa-spacing-10) + var(--usa-spacing-2)));
+}
+
+// Page heads. A docs page opens with its title in the serif, light and large, the way the home page sets its titles,
+// and the sentence after it as a lede. The serif comes from the theme's tokens, so a theme that swaps it swaps it here.
+:is([data-page] [data-prose] > h1:first-child, [data-component-header] > h2, [data-page-title]) {
+    font-family: var(--usa-font-family-serif);
+    font-size: clamp(var(--usa-font-size-serif-14), 4.4vw, var(--usa-font-size-serif-16));
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+[data-page] [data-prose] > h1:first-child + p {
+    max-width: 52ch;
+    color: var(--docs-muted);
+    font-size: var(--usa-font-size-sans-8);
+    line-height: 1.5;
+}
+
+// Sections open on a hairline with the title under it, so a long page reads as a run of chapters, not one column of
+// text. Prose spaces its own blocks (prose.css); this gives its sections the same wide step as the component pages.
+[data-page] [data-prose] > h2 {
+    margin-top: var(--docs-space-section);
+    padding-top: var(--usa-spacing-3);
+    border-top: var(--usa-spacing-1px) solid var(--docs-hairline);
+}
+
+[data-page] [data-prose] > h3 {
+    margin-top: var(--docs-space-subsection);
+}
+
+[data-component-page] article[data-flow] > :is(h3, [data-heading-row]) {
+    padding-top: var(--usa-spacing-3);
+    border-top: var(--usa-spacing-1px) solid var(--docs-hairline);
+}
+
+// The component title row: the title alone on its line, the source link and the status tags under it in a quiet row.
+[data-component-header] {
+    margin-bottom: var(--usa-spacing-3);
+}
+
+@media (width < 640px) {
+    :is([data-page] [data-prose] > h1:first-child, [data-component-header] > h2) {
+        font-size: var(--usa-font-size-serif-13);
+    }
+
+    [data-page] [data-prose] > h1:first-child + p {
+        font-size: var(--usa-font-size-sans-6);
     }
 }

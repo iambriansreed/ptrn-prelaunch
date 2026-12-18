@@ -37,6 +37,9 @@ export function Footer() {
 
     return (
         <footer data-footer>
+            <p aria-hidden data-footer-mark>
+                ptrn
+            </p>
             <div data-footer-columns>
                 {COLUMNS.map((column) => (
                     <div key={column.title}>

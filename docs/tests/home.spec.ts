@@ -12,11 +12,23 @@ const WEB_COMMAND = 'npm install @ptrn/web @ptrn/styles';
 test('the home page names USWDS', async ({ page }) => {
     await gotoUrl(page, '/');
 
-    await expect(page.locator('[data-hero-title]')).toHaveText('The Foundation for your next Project');
+    await expect(page.locator('[data-hero-title]')).toHaveText(
+        'The federal design system, as components you can install.',
+    );
     await expect(page.getByText('Built on the U.S. Web Design System', { exact: true })).toBeVisible();
     for (const heading of ['Design tokens', 'Icons', 'Accessibility']) {
-        await expect(page.locator('[data-uswds-facts]').getByText(heading, { exact: true })).toBeVisible();
+        await expect(page.locator('[data-uswds-facts]').getByRole('heading', { name: heading })).toBeVisible();
     }
+});
+
+// The specimen's theme list sets the site theme, as the header's theme menu does, and keeps light or dark as it was.
+test('the specimen theme list switches the theme', async ({ page }) => {
+    await gotoUrl(page, '/');
+
+    const forest = page.locator('[data-theme-picker]').getByRole('button', { name: 'Forest' });
+    await forest.click();
+    await expect(forest).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('html')).toHaveAttribute('data-uswds-theme', 'forest');
 });
 
 // A search can land on any page, so the footer says on every one that ptrn is not a GSA project.

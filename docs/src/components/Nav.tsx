@@ -13,19 +13,9 @@ import { SearchModal } from 'components/SearchModal';
 import { ThemeModeIcon } from 'components/ThemeModeIcon';
 import { MODE, UI_HASH, BUILD } from 'src/meta';
 import { useGlobalState } from 'src/utils/globalState';
+import { THEME_LABELS } from 'src/utils/themes';
 import useHotkeys from 'src/utils/useHotkeys';
 import { useRouteMeta } from 'src/utils/useRouteMeta';
-
-/** The theme menu's names for the light themes. The dark mode button picks each one's dark version. */
-const THEME_LABELS: Record<LightTheme, string> = {
-    default: 'Default',
-    'project-theme': 'Project',
-    forest: 'Forest',
-    lagoon: 'Lagoon',
-    plum: 'Plum',
-    berry: 'Berry',
-    clay: 'Clay',
-};
 
 export function Nav() {
     const [searchModalOpen, setSearchModalOpen] = useState<boolean>(false);
