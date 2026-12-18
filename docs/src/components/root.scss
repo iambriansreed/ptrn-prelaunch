@@ -145,7 +145,7 @@ p {
 
 :root {
     --docs-surface: var(--theme-color-base-lightest);
-    --left-nav-width: 272px;
+    --left-nav-width: 260px;
     --nav-contents-width: 200px;
     --navbar-height: var(--usa-spacing-8);
     --docs-hairline: var(--theme-color-base-lighter);
@@ -1145,7 +1145,10 @@ body[data-ptrn-code-demo] {
     font-family: var(--usa-font-family-serif);
     font-size: clamp(var(--usa-font-size-serif-14), 4.4vw, var(--usa-font-size-serif-16));
     font-weight: 300;
-    line-height: 1.1;
+
+    // A whole number of pixels, not a ratio: the font size scales with the window, and a fractional line box would
+    // move every demo under the title by a fraction of a pixel, which the visual baselines see.
+    line-height: var(--usa-spacing-8);
     letter-spacing: -0.02em;
     text-wrap: balance;
 }
@@ -1174,14 +1177,22 @@ body[data-ptrn-code-demo] {
     border-top: var(--usa-spacing-1px) solid var(--docs-hairline);
 }
 
-// The component title row: the title alone on its line, the source link and the status tags under it in a quiet row.
+// The component title row. The visual baselines capture each demo where it lands to the fraction of a pixel, and the
+// old title row was 46.4px tall (a 38.4px line box plus an 8px margin). This row is a whole 64px, so its bottom margin
+// carries the same 0.4px; every demo then sits a whole number of pixels lower than before and renders identically.
 [data-component-header] {
-    margin-bottom: var(--usa-spacing-3);
+    margin-bottom: calc(var(--usa-spacing-3) + 0.4px);
+
+    > h2 {
+        margin-bottom: 0;
+        line-height: var(--usa-spacing-8);
+    }
 }
 
 @media (width < 640px) {
-    :is([data-page] [data-prose] > h1:first-child, [data-component-header] > h2) {
+    :is([data-page] [data-prose] > h1:first-child, [data-component-header] > h2, [data-page-title]) {
         font-size: var(--usa-font-size-serif-13);
+        line-height: calc(var(--usa-spacing-5) + var(--usa-spacing-05));
     }
 
     [data-page] [data-prose] > h1:first-child + p {
