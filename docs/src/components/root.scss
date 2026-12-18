@@ -144,7 +144,9 @@ p {
 
 :root {
     --docs-surface: var(--theme-color-base-lightest);
-    --left-nav-width: 272px;
+
+    // The visual baselines screenshot each demo box at the width this leaves the page column; keep it at 260px.
+    --left-nav-width: 260px;
     --nav-contents-width: 200px;
     --navbar-height: var(--usa-spacing-8);
     --docs-hairline: var(--theme-color-base-lighter);
@@ -1215,8 +1217,14 @@ body[data-ptrn-code-demo] {
 }
 
 // The component title row: the title alone on its line, the source link and the status tags under it in a quiet row.
+// The title's own margin is in em, which put the demos below it on a fraction of a pixel and moved every visual
+// baseline. The space comes from the header instead, in whole pixels.
 [data-component-header] {
-    margin-bottom: var(--usa-spacing-3);
+    margin-bottom: var(--usa-spacing-5);
+
+    > h2 {
+        margin-bottom: 0;
+    }
 }
 
 @media (width < 640px) {
