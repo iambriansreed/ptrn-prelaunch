@@ -208,8 +208,7 @@
 
 // 02: the specimen sheet -------------------------------------------------------------------------------------------
 
-// The theme list under the specimen's title: each theme's primary and secondary color, side by side, from the theme
-// itself (the swatch sets data-uswds-theme, so the theme's tokens apply inside it).
+// The theme list under the specimen's title: each theme as a chip of its own colors, from the theme itself (the swatch sets data-uswds-theme, so the theme's tokens apply inside it).
 [data-theme-picker] {
     margin-top: var(--usa-spacing-3);
 
@@ -246,16 +245,16 @@
             color: var(--theme-color-primary-dark);
         }
 
+        // The ring around the chip takes the page's text color, resolved here on the button: inside the chip the
+        // theme's own tokens apply, and a light theme's text color would vanish on a dark page.
         &[aria-pressed='true'] {
+            --chip-ring: var(--theme-body-text-color);
+
             font-weight: 700;
 
-            &::after {
-                content: '';
-                margin-left: auto;
-                width: var(--usa-spacing-1);
-                height: var(--usa-spacing-1);
-                border-radius: 50%;
-                background: currentcolor;
+            [data-swatch] {
+                outline: var(--usa-spacing-2px) solid var(--chip-ring);
+                outline-offset: var(--usa-spacing-2px);
             }
         }
 
@@ -265,15 +264,19 @@
         }
     }
 
+    // A paint chip in the theme's own colors: primary, secondary and the two accents, in four bands. The chip for the
+    // theme in use gets a ring, so the pick reads from the color as well as the weight.
     [data-swatch] {
         flex: none;
-        width: var(--usa-spacing-205);
-        height: var(--usa-spacing-205);
-        border-radius: 50%;
+        width: var(--usa-spacing-6);
+        height: var(--usa-spacing-3);
+        border-radius: var(--theme-border-radius-sm);
         background: linear-gradient(
             90deg,
-            var(--theme-color-primary-medium) 50%,
-            var(--theme-color-secondary-medium) 50%
+            var(--theme-color-primary-medium) 0 40%,
+            var(--theme-color-secondary-medium) 40% 65%,
+            var(--theme-color-accent-cool-medium) 65% 85%,
+            var(--theme-color-accent-warm-medium) 85%
         );
         box-shadow: inset 0 0 0 var(--usa-spacing-1px) var(--usa-color-black-transparent-10);
     }

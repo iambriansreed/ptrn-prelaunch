@@ -311,13 +311,27 @@ const SPECIMENS: Specimen[] = [
 const COLUMN_COUNT = 9;
 
 /**
- * Deals the specimens into columns. Each column starts at a different card and skips through the list, so no two
- * neighbors line up and the repeat is hard to spot, the way a good wrapping paper hides its seam.
+ * Which cards each column prints, left to right. The title sits in the middle of the sheet, so the same card on both
+ * sides of it reads as a mirror image: the columns left of the middle and the columns right of it share no card, and
+ * the middle column, mostly under the title, takes quiet cards from both. Within a side, a card in two neighboring
+ * columns never sits at the same height, and the cards that catch the eye (icons, type, swatches, calendar, team,
+ * stepper, rating) are in two columns at most, never side by side.
  */
+const DEAL: string[][] = [
+    ['calendar', 'team', 'buttons', 'banner', 'rating', 'field', 'search'],
+    ['field', 'chips', 'icons', 'search', 'progress', 'banner', 'buttons'],
+    ['banner', 'search', 'team', 'buttons', 'calendar', 'chips', 'progress'],
+    ['progress', 'rating', 'field', 'chips', 'icons', 'search', 'buttons'],
+    ['buttons', 'settings', 'chips', 'slider', 'search', 'tags', 'field'],
+    ['swatches', 'stepper', 'tags', 'pagination', 'settings', 'slider', 'contact'],
+    ['contact', 'slider', 'type', 'profile', 'tags', 'segmented', 'pagination'],
+    ['pagination', 'profile', 'stepper', 'segmented', 'swatches', 'contact', 'settings'],
+    ['segmented', 'settings', 'contact', 'slider', 'type', 'profile', 'tags'],
+];
+
 function columns(): Specimen[][] {
-    return Array.from({ length: COLUMN_COUNT }, (_column, column) =>
-        Array.from({ length: 7 }, (_, row) => SPECIMENS[(column * 5 + row * 3) % SPECIMENS.length]),
-    );
+    const byKey = new Map(SPECIMENS.map((specimen) => [specimen.key, specimen]));
+    return DEAL.slice(0, COLUMN_COUNT).map((keys) => keys.map((key) => byKey.get(key)!));
 }
 
 const COLUMNS = columns();
