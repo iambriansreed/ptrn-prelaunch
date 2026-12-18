@@ -8,13 +8,18 @@ import { NavContents } from 'components/NavContents';
 import { GlobalStateProvider } from 'src/components/GlobalStateProvider';
 
 import 'src/components/root.scss';
+import 'src/components/editorial.scss';
+import 'src/components/motion.scss';
 
 export function Root() {
     return (
         <UIProvider>
             <GlobalStateProvider>
+                <a data-skip-link href="#main-content">
+                    Skip to main content
+                </a>
                 <Nav />
-                <main data-main>
+                <main data-main id="main-content" tabIndex={-1}>
                     <ErrorBoundary>
                         <Outlet />
                     </ErrorBoundary>

@@ -37,6 +37,23 @@ export function Footer() {
 
     return (
         <footer data-footer>
+            {/* The USWDS footer's "Return to top": back up the page, and focus the main area so the keyboard goes too. */}
+            <p data-footer-return>
+                <a
+                    href="#main-content"
+                    onClick={(event) => {
+                        event.preventDefault();
+                        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                        window.scrollTo({ top: 0, behavior: reduce ? 'instant' : 'smooth' });
+                        document.getElementById('main-content')?.focus({ preventScroll: true });
+                    }}
+                >
+                    Return to top
+                </a>
+            </p>
+            <p aria-hidden data-footer-mark>
+                ptrn
+            </p>
             <div data-footer-columns>
                 {COLUMNS.map((column) => (
                     <div key={column.title}>

@@ -99,7 +99,7 @@ export function Colors() {
 
     return (
         <Page>
-            <h2>Colors</h2>
+            <h2 data-page-title>Colors</h2>
             <p>
                 The U.S. Web Design System colors from <code>@ptrn/styles</code>. Theme colors change with the theme;
                 primitives are the fixed palette they point at. Swatches show the current theme.

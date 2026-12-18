@@ -1,92 +1,100 @@
 /* eslint-disable react/no-multi-comp */
-import { Button } from '@ptrn/react/Button/Button';
-import { Divider } from '@ptrn/react/Divider/Divider';
-import { Flex } from '@ptrn/react/Flex';
-import { Grid } from '@ptrn/react/Grid';
 import { Tooltip } from '@ptrn/react/Tooltip/Tooltip';
 import { COMPONENT_PHASE_COLORS as colors } from '@ptrn/react/constants/phases';
 import { ElementProps } from '@ptrn/react/types/common';
+import { Link } from 'react-router-dom';
 import { Page } from 'components/Page';
 import { componentsMeta } from 'src/meta';
 import { showUtilityComponent } from 'src/routes';
 import { isReleased, phaseLabel } from 'src/utils/phases';
+import { pascalCaseToTitleCase } from 'src/utils/strings';
+
+import 'src/docs/components.scss';
+
+type Entry = (typeof componentsMeta)[number];
+
+/** Components grouped under their first letter, in order, as a book's index groups its entries. */
+function byLetter(entries: Entry[]) {
+    const groups = new Map<string, Entry[]>();
+    [...entries]
+        .sort((a, b) => a.name.localeCompare(b.name))
+        .forEach((entry) => {
+            const letter = entry.name[0].toUpperCase();
+            groups.set(letter, [...(groups.get(letter) || []), entry]);
+        });
+    return [...groups.entries()];
+}
+
+/**
+ * The components overview, set as an index: each letter in the left margin of its group, the names flowing down columns
+ * as wide as the window allows. A name is a link; a dot after it marks a component still in preview.
+ */
+function ComponentIndex({ entries, label, showPhase }: { entries: Entry[]; label: string; showPhase?: boolean }) {
+    return (
+        <nav aria-label={label} data-component-index>
+            {byLetter(entries).map(([letter, group]) => (
+                <div data-index-group key={letter}>
+                    <span aria-hidden data-index-letter>
+                        {letter}
+                    </span>
+                    <ul>
+                        {group.map((component) => (
+                            <li key={component.name}>
+                                <Link to={`/${component.slug}`}>{pascalCaseToTitleCase(component.name)}</Link>
+                                {showPhase && component.phase !== 'Stable' && (
+                                    <Tooltip label={phaseLabel(component.phase)}>
+                                        {(triggerProps) => (
+                                            <Dot
+                                                {...triggerProps}
+                                                aria-label={phaseLabel(component.phase)}
+                                                color={colors[component.phase]}
+                                                role="img"
+                                            />
+                                        )}
+                                    </Tooltip>
+                                )}
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            ))}
+        </nav>
+    );
+}
 
 export function Components() {
+    const standard = componentsMeta.filter((component) => component.phase !== 'Utility' && isReleased(component));
+    const utility = componentsMeta.filter(
+        (component) => component.phase === 'Utility' && showUtilityComponent(component),
+    );
+
     return (
         <Page flow>
-            <h2 id="components">Components</h2>
-            <p>
-                Here you can find all the components available in the library. We are working on adding more components.
+            <h2 data-page-title id="components">
+                Components
+            </h2>
+            <p data-page-lede>
+                {standard.length} components, A to Z. A dot marks one still in preview: usable, but its props may
+                change.
             </p>
-            <Grid columns={3} gap="24" minColumnWidth="200px" style={{ maxWidth: '900px' }}>
-                {componentsMeta
-                    .filter((component) => component.phase !== 'Utility' && isReleased(component))
-                    .map((component) => (
-                        <div key={component.name}>
-                            <Button
-                                as="a"
-                                href={`/${component.slug}`}
-                                label={component.name}
-                                style={{ height: 'auto', padding: 0, minWidth: 'fit-content' }}
-                                variant="tertiary"
-                                width="hug"
-                            >
-                                {component.name}{' '}
-                                <Tooltip label={phaseLabel(component.phase)}>
-                                    {(triggerProps) => <Dot {...triggerProps} color={colors[component.phase]} />}
-                                </Tooltip>
-                            </Button>
-                        </div>
-                    ))}
-            </Grid>
-            <Flex>
-                <span>
-                    Stable <Dot color={colors.Stable} />
-                </span>
-                <span>
-                    Preview <Dot color={colors.UXReview} />
-                </span>
-            </Flex>
-            <Divider />
+            <ComponentIndex entries={standard} label="Components" showPhase />
+            <p data-index-key>
+                <Dot color={colors.UXReview} /> Preview
+            </p>
             <h2>Utility components</h2>
             <p>
                 Utility components are used to build complex components by composing simpler ones. These are not meant
                 to be used directly in applications but can be useful in prototyping and building new components.
             </p>
-            <Grid columns={3} gap="32" minColumnWidth="200px" style={{ maxWidth: '900px' }}>
-                {componentsMeta
-                    .filter((component) => component.phase === 'Utility' && showUtilityComponent(component))
-                    .map((component) => (
-                        <div key={component.name}>
-                            <Button
-                                as="a"
-                                href={`/${component.slug}`}
-                                label={component.name}
-                                style={{ height: 'auto', padding: 0, minWidth: 'fit-content' }}
-                                variant="tertiary"
-                                width="hug"
-                            >
-                                {component.name}
-                            </Button>
-                        </div>
-                    ))}
-            </Grid>
+            <ComponentIndex entries={utility} label="Utility components" />
         </Page>
     );
 }
 
+/**
+ * The phase colors are theme color names ('accent-cool'), not CSS colors, so the dot takes the theme token for the
+ * name. The old overview passed the name straight to background-color, which drew nothing.
+ */
 function Dot({ color, ...props }: ElementProps<{ color: string }, 'span'>) {
-    return (
-        <span
-            {...props}
-            style={{
-                display: 'inline-block',
-                width: '10px',
-                height: '10px',
-                borderRadius: '50%',
-                backgroundColor: color,
-                marginRight: '8px',
-            }}
-        />
-    );
+    return <span {...props} data-phase-dot style={{ backgroundColor: `var(--theme-color-${color}-medium)` }} />;
 }

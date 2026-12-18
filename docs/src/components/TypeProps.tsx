@@ -162,7 +162,9 @@ export function TypeProps({
                     ),
                     default:
                         typeof prop.libraryDefault === 'undefined' ? (
-                            <Tag color="warning" label="None" size="x-small" variant="flat" />
+                            // Base, not warning: a missing default is not a warning, and the warning tag's small text
+                            // is 4.1:1 on its fill, under the 4.5:1 that 12px text needs (1.4.3).
+                            <Tag color="base" label="None" size="x-small" variant="flat" />
                         ) : (
                             <Tag
                                 color="success"
