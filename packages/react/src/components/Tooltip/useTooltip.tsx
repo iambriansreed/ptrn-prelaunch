@@ -1,9 +1,10 @@
 import './tooltip.scss';
-import { ReactElement, useRef, useState } from 'react';
+import { ReactElement, useEffect, useRef, useState } from 'react';
 import { TooltipProps, TooltipTriggerProps } from './Tooltip';
 import { Portal } from '-/components/Portal';
 import { useFloating } from '-/hooks/useFloating';
 import { useId } from '-/hooks/useId';
+import { touchedRecently, watchTouch } from '-/utils/touch';
 
 export type UseTooltipOptions = Omit<TooltipProps, 'children'> & {
     /**
@@ -45,9 +46,14 @@ export function useTooltip({
         refWidth: false,
     });
 
+    useEffect(watchTouch, []);
+
     if (!label || disabled) return { triggerProps: {}, tooltip: null };
 
+    // A tap fires mouseover and focus too, but never the mouseleave that would hide the tooltip, so on touch it would
+    // stay up after the tap and ride along while the page scrolls. Hover help is for pointers that hover.
     const open = () => {
+        if (touchedRecently()) return;
         setMounted(true);
         setShow(true);
     };

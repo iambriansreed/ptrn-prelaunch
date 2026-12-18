@@ -125,6 +125,24 @@ describeBehaviors(spec, {
         await expect(trigger(page)).not.toBeFocused();
         await expect(page.getByText('Example label')).toBeHidden();
     },
+    'hidden-on-touch': async ({ page }) => {
+        await mount(page, PRESETS.Default);
+        // A tap, as iOS Safari fires it: a touch press, then the mouse events and focus it emulates.
+        await trigger(page).evaluate((button) => {
+            for (const type of ['pointerdown', 'pointerup'])
+                button.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerType: 'touch' }));
+            button.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
+            button.focus();
+        });
+        await page.waitForTimeout(300);
+        await expect(floating(page)).toBeHidden();
+
+        // Once the tap is over, hover shows it again.
+        await trigger(page).evaluate((button) => button.blur());
+        await page.waitForTimeout(1000);
+        await trigger(page).hover();
+        await expect(page.getByText('Example label')).toBeVisible();
+    },
     'labels-trigger': async ({ page }) => {
         await mount(page, PRESETS.Default);
         const id = await page.locator('[role="tooltip"]').getAttribute('id');
