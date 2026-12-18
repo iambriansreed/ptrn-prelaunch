@@ -5,7 +5,7 @@ import { Fab } from '@ptrn/react/Fab/Fab';
 import { Portal } from '@ptrn/react/Portal/Portal';
 import { Txt } from '@ptrn/react/Txt';
 import { useFloating } from '@ptrn/react/hooks/useFloating';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { kebabCase } from 'src/utils/kebabCase';
 
@@ -64,29 +64,6 @@ export function NavContents() {
         placement: 'bottom-end',
     });
 
-    const [transitionStyles, setTransitionStyles] = useState<React.CSSProperties>({});
-
-    const previousIsOpen = useRef(isOpen);
-
-    useEffect(() => {
-        if (previousIsOpen.current !== isOpen) {
-            if (isOpen) {
-                setTransitionStyles({
-                    opacity: 1,
-                    transform: 'translateY(0)',
-                    transition: 'opacity 300ms ease-in, transform 300ms ease-in',
-                });
-            } else {
-                setTransitionStyles({
-                    opacity: 0,
-                    transform: 'translateY(-10px)',
-                    transition: 'opacity 300ms ease-out, transform 300ms ease-out',
-                });
-            }
-            previousIsOpen.current = isOpen;
-        }
-    }, [isOpen]);
-
     return menuItems.length < 2 ? null : (
         <>
             <Fab
@@ -106,7 +83,7 @@ export function NavContents() {
                     data-nav-contents
                     innerRef={elements.setFloating}
                     onMouseLeave={() => setIsOpen(false)}
-                    style={{ ...floatingStyles, ...transitionStyles }}
+                    style={floatingStyles}
                 >
                     <Txt as="div" variant="body-small">
                         On this page

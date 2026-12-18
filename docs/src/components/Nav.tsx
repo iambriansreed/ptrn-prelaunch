@@ -6,7 +6,7 @@ import { Link } from '@ptrn/react/Link/Link';
 import { Select } from '@ptrn/react/Select';
 import { useUIContext } from '@ptrn/react/hooks/useUIContext';
 import { LIGHT_THEMES, LightTheme, isDarkTheme, lightThemeOf, withDarkMode } from '@ptrn/react/utils/uiContext';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { NavSide } from 'components/NavSide';
 import { SearchModal } from 'components/SearchModal';
@@ -27,6 +27,9 @@ const THEME_LABELS: Record<LightTheme, string> = {
     clay: 'Clay',
 };
 
+/** How long a heading stays marked after an in-page jump lands on it; the mark's fade in motion.scss ends before this. */
+const ARRIVED_MS = 2300;
+
 export function Nav() {
     const [searchModalOpen, setSearchModalOpen] = useState<boolean>(false);
     const [navModalOpen, setNavModalOpen] = useState<boolean>(false);
@@ -45,15 +48,32 @@ export function Nav() {
         });
     }, [location.pathname]);
 
+    // The page the last hash jump happened on. A jump within that page glides and marks the heading it lands on
+    // (motion.scss); arriving from another page, or loading with a hash, goes straight there.
+    const hashPath = useRef<string | null>(null);
+
     useEffect(() => {
+        const samePage = hashPath.current === location.pathname;
+        hashPath.current = location.pathname;
+
         // By id rather than as a selector: heading ids can start with a digit, which a selector cannot.
         const element = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
         if (!element) return;
+
+        const glide = samePage && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         window.scrollTo({
             top: element.getBoundingClientRect()?.top + window.scrollY - 100,
-            behavior: 'instant',
+            behavior: glide ? 'smooth' : 'instant',
         });
-    }, [location.hash]);
+
+        if (!samePage) return;
+        element.dataset.navArrived = 'true';
+        const arrived = window.setTimeout(() => delete element.dataset.navArrived, ARRIVED_MS);
+        return () => {
+            window.clearTimeout(arrived);
+            delete element.dataset.navArrived;
+        };
+    }, [location.hash, location.pathname]);
 
     const routeMeta = useRouteMeta();
 
