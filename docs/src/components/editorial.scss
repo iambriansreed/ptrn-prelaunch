@@ -1,0 +1,290 @@
+// Editorial typography for the docs: the setting of the site's own words, loaded after root.scss.
+// One display face, used once per page: the page title (and the home page headline) is set in the theme's serif,
+// --usa-font-family-serif, which is Merriweather in the default theme. Every other heading stays in the sans and gets
+// its place from size, weight and space. Body text gets a little more leading, the opening paragraph of a page is a
+// lede, and labels (navigation groups, table heads, the footer) share one small capitalized setting.
+// None of this reaches a component demo. Demos show what ptrn ships, and the visual baselines hold them to it, so
+// every selector here stops at the demo boxes ($demo). The baselines also depend on where a demo sits on its page, to
+// the fraction of a pixel, so the body of a component page (its article) keeps the line heights of root.scss, and the
+// component title grows by a whole number of pixels.
+
+$demo: '[data-example-render], [data-preview], [data-option-render], [data-code-editor], [data-type-props]';
+
+// Prose the docs wrote (a markdown page, a component's description), not prose shown as an example.
+$prose: '[data-page] [data-prose]:not(:is(#{$demo}, article) *, #{$demo})';
+
+// The first heading of a page, whatever its level: markdown pages open with an h1, component pages with an h2.
+$title: '[data-page] > :is(h1, h2, h3):first-child, [data-page] > [data-prose]:first-child > h1:first-child';
+$component-title: '[data-page] > [data-component-header] :is(h1, h2)';
+
+// The paragraph under the title.
+$lede: '[data-page] > :is(h1, h2, h3):first-child + p, [data-page] > [data-prose]:first-child > h1:first-child + p';
+
+:root {
+    --docs-font-display: var(--usa-font-family-serif);
+    --docs-leading: 1.625;
+    --docs-label-tracking: 0.08em;
+}
+
+// A label: small, capitalized and letterspaced, in the quieter text color.
+@mixin label {
+    font-family: var(--usa-font-family-ui);
+    font-size: var(--usa-font-size-sans-1);
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: var(--docs-label-tracking);
+    text-transform: uppercase;
+    color: var(--theme-color-base-dark);
+}
+
+// Page titles
+#{$title},
+#{$component-title} {
+    font-family: var(--docs-font-display);
+    font-size: clamp(2rem, 1.45rem + 2.3vw, 3rem);
+    font-weight: 700;
+    line-height: 1.125;
+    letter-spacing: -0.015em;
+    font-kerning: normal;
+    text-rendering: optimizelegibility;
+    text-wrap: balance;
+}
+
+// A component title's line is the 38.4px of root.scss plus 16px, to the 1/64px the browser lays out in, so the demos
+// below it move by whole pixels.
+#{$component-title} {
+    font-size: var(--usa-font-size-sans-15);
+    line-height: 54.39px;
+
+    @media (width < 640px) {
+        font-size: var(--usa-font-size-sans-12);
+        line-height: 38.4px;
+    }
+}
+
+#{$lede} {
+    max-width: 32em;
+    color: var(--theme-color-base-darker);
+    font-size: var(--usa-font-size-sans-7);
+    line-height: 1.5;
+    text-wrap: pretty;
+}
+
+// The lede sits a step further from the title than a paragraph sits from a heading, and the body a step from it.
+[data-page] > [data-prose]:first-child > h1:first-child + p {
+    margin-top: var(--usa-spacing-3);
+
+    + * {
+        margin-top: var(--usa-spacing-4);
+    }
+}
+
+// Section headings: a clear step down from the title, so the title is the only large thing on the page.
+:is(#{$prose}) > h2,
+[data-page] [data-flow]:not(article, article *) > h2,
+[data-page][data-flow] > h2:not(:first-child) {
+    font-size: var(--usa-font-size-sans-11);
+    line-height: 1.25;
+    letter-spacing: -0.012em;
+}
+
+:is(#{$prose}) > h3,
+[data-page] [data-flow]:not(article, article *) > h3,
+[data-page][data-flow] > h3:not(:first-child) {
+    font-size: var(--usa-font-size-sans-8);
+    line-height: 1.3;
+    letter-spacing: -0.006em;
+}
+
+:is(#{$prose}) > h4 {
+    font-size: var(--usa-font-size-sans-5);
+    line-height: 1.4;
+}
+
+:is(#{$prose}) > :is(h5, h6) {
+    @include label;
+}
+
+// A new section of a markdown page opens under a hairline, with the largest space on the page above it.
+:is(#{$prose}) > * + h2 {
+    margin-top: var(--usa-spacing-7);
+    padding-top: var(--usa-spacing-5);
+    border-top: 1px solid var(--theme-color-base-lighter);
+}
+
+:is(#{$prose}) > * + h3 {
+    margin-top: var(--usa-spacing-5);
+}
+
+:is(#{$prose}) > :is(h2, h3, h4) + * {
+    margin-top: var(--usa-spacing-2);
+}
+
+// Body text
+:is(#{$prose}) > :is(p, ul, ol, dl, blockquote),
+[data-page][data-flow] > p,
+[data-page] [data-flow]:not(article, article *) > p {
+    line-height: var(--docs-leading);
+}
+
+:is(#{$prose}) > :is(ul, ol) {
+    li {
+        margin-bottom: 0.4em;
+    }
+
+    li::marker {
+        color: var(--theme-color-base-dark);
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+:is(#{$prose}) a:not([data-ptrn]) {
+    text-decoration-thickness: from-font;
+    text-underline-offset: 0.2em;
+}
+
+// Code in a sentence: a size down so the mono sits at the sans's x-height, on a tint so it reads as a literal.
+:is(#{$prose}) :is(p, li, td, dd) > code,
+:is(#{$prose}) :is(p, li, td, dd) > :is(a, strong, em) > code,
+[data-page][data-flow] > p > code,
+[data-page] [data-flow]:not(article, article *) > p > code {
+    font-family: var(--usa-font-family-mono);
+    padding: 0.1em 0.35em;
+    border-radius: var(--theme-border-radius-sm);
+    background: var(--docs-surface);
+    font-size: 0.875em;
+    font-variant-ligatures: none;
+}
+
+:is(#{$prose}) > [data-syntax] pre code.hljs {
+    line-height: 1.65;
+}
+
+:is(#{$prose}) > blockquote {
+    padding-left: var(--usa-spacing-3);
+    border-left: 2px solid var(--theme-body-text-color);
+    font-family: var(--docs-font-display);
+    font-size: var(--usa-font-size-sans-7);
+    font-style: italic;
+    line-height: 1.55;
+}
+
+// Tables in a markdown page: rules between rows only, labels for column heads, and figures that line up.
+:is(#{$prose}) > table {
+    margin: var(--usa-spacing-4) 0;
+    font-size: var(--usa-font-size-sans-4);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.5;
+
+    :is(th, td) {
+        padding: var(--usa-spacing-105) var(--usa-spacing-4) var(--usa-spacing-105) 0;
+        border-width: 0 0 1px;
+        border-color: var(--theme-color-base-lighter);
+        background: none;
+        color: inherit;
+    }
+
+    :is(th, td):last-child {
+        padding-right: 0;
+    }
+
+    thead th {
+        @include label;
+
+        padding-top: 0;
+        padding-bottom: var(--usa-spacing-1);
+        border-bottom: 2px solid var(--theme-body-text-color);
+        background: none;
+        vertical-align: bottom;
+    }
+
+    tbody td:first-child {
+        font-weight: 600;
+    }
+}
+
+// Navigation: group names are labels, pages are plain text, and the current page is the one in bold.
+[data-navigation] div[role='menu'] {
+    [data-header] {
+        @include label;
+
+        margin-top: var(--usa-spacing-05);
+    }
+
+    a[data-link] {
+        font-weight: 400;
+
+        &[data-selected] {
+            font-weight: 600;
+        }
+    }
+}
+
+[data-nav-contents] nav a {
+    font-size: var(--usa-font-size-sans-3);
+    line-height: 1.4;
+}
+
+// Home page
+[data-hero-eyebrow] {
+    font-size: var(--usa-font-size-sans-2);
+    letter-spacing: var(--docs-label-tracking);
+    text-wrap: balance;
+
+    @media (width < 640px) {
+        font-size: var(--usa-font-size-sans-1);
+        letter-spacing: 0.06em;
+    }
+}
+
+[data-hero-eyebrow] + [data-hero-title],
+[data-hero-title] {
+    font-family: var(--docs-font-display);
+    font-size: clamp(2.125rem, 1.2rem + 3.4vw, 3.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-kerning: normal;
+    text-rendering: optimizelegibility;
+}
+
+[data-hero-eyebrow] + [data-hero-title] {
+    margin-top: var(--usa-spacing-105);
+}
+
+[data-hero-lede] {
+    margin-top: var(--usa-spacing-3);
+    color: var(--theme-color-base-darker);
+    font-size: var(--usa-font-size-sans-8);
+    line-height: 1.5;
+
+    @media (width < 640px) {
+        font-size: var(--usa-font-size-sans-7);
+    }
+}
+
+[data-uswds-facts] {
+    h3 {
+        font-size: var(--usa-font-size-sans-6);
+        font-weight: 700;
+        line-height: 1.3;
+    }
+
+    p {
+        line-height: 1.5;
+    }
+}
+
+// Footer
+[data-footer] {
+    line-height: 1.6;
+
+    [data-footer-title] {
+        @include label;
+
+        margin-bottom: var(--usa-spacing-105);
+    }
+
+    [data-footer-legal] {
+        max-width: 68ch;
+    }
+}
