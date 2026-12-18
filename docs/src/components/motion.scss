@@ -1,0 +1,52 @@
+// Interaction and motion for the docs chrome. Every transition here answers something the reader just did: a hover, a
+// focus, a jump to an anchor. Nothing runs on page load, so a static screenshot of any page is unchanged, and every
+// effect is switched off for readers who ask for reduced motion (the block at the end).
+
+:root {
+    --docs-motion-fast: 150ms;
+    --docs-motion-base: 220ms;
+
+    // A short ease-out: the thing starts moving at once and settles without a bounce.
+    --docs-motion-ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+// Sidebar and contents links ease their colour and underline in. The underline is drawn by the browser, so only its
+// colour is transitioned, and the text itself never moves.
+[data-navigation] a,
+[data-nav-contents] a {
+    transition:
+        color var(--docs-motion-fast) var(--docs-motion-ease),
+        background-color var(--docs-motion-fast) var(--docs-motion-ease),
+        text-decoration-color var(--docs-motion-fast) var(--docs-motion-ease);
+}
+
+// The copy button on a code block fades in with the hover that reveals it, rather than snapping on.
+[data-copy-code] {
+    transition: opacity var(--docs-motion-fast) var(--docs-motion-ease);
+}
+
+// The search button in the top bar takes its hover fill with the same ease as the theme menu.
+[data-navbar] [data-search-button] {
+    transition: background-color var(--docs-motion-fast) var(--docs-motion-ease);
+}
+
+// Jumps to an in-page anchor (the contents links, the heading links) glide. Heading scroll margins already keep the
+// target clear of the fixed top bar.
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+// Reduced motion: every transition and animation on the docs finishes at once. Durations drop to a sliver rather than
+// zero so that any `transitionend` or `animationend` listener still fires. Smooth scrolling is off here too.
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

@@ -8,6 +8,7 @@ import { NavContents } from 'components/NavContents';
 import { GlobalStateProvider } from 'src/components/GlobalStateProvider';
 
 import 'src/components/root.scss';
+import 'src/components/motion.scss';
 
 export function Root() {
     return (
