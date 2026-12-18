@@ -612,7 +612,8 @@ section[data-variants] {
 [data-nav-target] {
     position: relative;
 
-    &:hover {
+    &:hover,
+    &:focus-within {
         [data-nav-link] {
             opacity: 1;
         }
@@ -627,7 +628,8 @@ section[data-variants] {
         transition: opacity 0.3s ease-in-out;
         text-decoration: none;
 
-        &:focus {
+        &:focus,
+        &:focus-visible {
             opacity: 1;
         }
 
@@ -835,7 +837,7 @@ section[data-variants] {
         }
 
         [data-txt] {
-            color: var(--theme-color-base-medium);
+            color: var(--theme-color-base-dark);
             margin-left: var(--usa-spacing-105);
         }
     }
@@ -1150,5 +1152,102 @@ body[data-ptrn-code-demo] {
 
     @media (width < 640px) {
         padding: var(--usa-spacing-3) var(--usa-spacing-2) var(--usa-spacing-4);
+    }
+}
+
+// Accessibility pass (WCAG 2.2 AA and beyond).
+
+// Skip link (2.4.1): the first stop in the tab order, hidden until it has focus, then a clear button-sized target.
+a[data-skip-link] {
+    position: fixed;
+    top: var(--usa-spacing-1);
+    left: var(--usa-spacing-1);
+    z-index: calc(var(--z-index-fab, 100) + 100);
+    padding: var(--usa-spacing-2) var(--usa-spacing-3);
+    border-radius: var(--theme-border-radius-md);
+    background: var(--theme-color-base-darkest);
+    color: var(--usa-color-white) !important; // beats the link color set by the link styles
+    font: 700 var(--usa-font-size-sans-5) / 1.2 var(--usa-font-family-body);
+    text-decoration: none;
+    transform: translateY(-200%);
+
+    &:focus {
+        transform: none;
+    }
+}
+
+[data-main]:focus {
+    outline: none;
+}
+
+// A focus indicator that holds on any background (2.4.11, 2.4.13): a 3px ring in the theme's focus color with a 2px
+// ring of the page background inside it, so it reads on both a light surface and a dark one, and in every theme.
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: var(--usa-spacing-05) solid var(--theme-global-focus-color);
+    outline-offset: var(--usa-spacing-2px);
+    box-shadow: 0 0 0 var(--usa-spacing-05) var(--theme-body-background-color);
+}
+
+// Pointer targets (2.5.8): the bar's controls and the footer links are at least 44px, the size iOS and Android ask for.
+[data-header] button,
+[data-header] [role='button'],
+[data-footer] a {
+    min-height: 44px;
+    min-width: 44px;
+}
+
+[data-footer] a {
+    display: inline-flex;
+    align-items: center;
+}
+
+// The anchor a link points at (2.4.7): the heading it jumps to is marked, not just scrolled to.
+:where(h1, h2, h3, h4, h5, h6):target {
+    text-decoration: underline;
+    text-decoration-color: var(--theme-global-focus-color);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.2em;
+}
+
+// Text size and spacing (1.4.12): nothing in the docs shell clips when a reader widens line height or letter spacing.
+[data-hero-lede],
+[data-uswds-facts] p {
+    line-height: 1.6;
+}
+
+// Increased contrast (1.4.6, 1.4.11): secondary text and hairlines go to full ink for people who ask for more contrast.
+@media (prefers-contrast: more) {
+    [data-uswds-facts] p,
+    [data-footer],
+    [data-framework-tabs] [data-muted] {
+        color: var(--theme-body-text-color);
+    }
+
+    [data-install-command],
+    [data-footer] {
+        border-color: var(--theme-body-text-color);
+    }
+}
+
+// Windows High Contrast and other forced colors: the system palette replaces ours, so the focus ring and the borders
+// that make a control findable are drawn in system colors rather than dropped with the background.
+@media (forced-colors: active) {
+    :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+        outline: 3px solid Highlight;
+        box-shadow: none;
+    }
+
+    [data-install-command],
+    a[data-skip-link] {
+        border: 1px solid CanvasText;
+    }
+
+    a[data-skip-link] {
+        background: Canvas;
+        color: CanvasText;
+    }
+
+    [data-nav-link] svg {
+        fill: LinkText;
     }
 }

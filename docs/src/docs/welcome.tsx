@@ -112,8 +112,8 @@ export function Welcome() {
                         justifyContent: 'center',
                     }}
                 >
-                    <Button as="a" href="/get-started" label="Get started" size="small" variant="primary" />
-                    <Button as="a" href="/components" label="View components" size="small" variant="secondary" />
+                    <Button as="a" href="/get-started" label="Get started" size="large" variant="primary" />
+                    <Button as="a" href="/components" label="View components" size="large" variant="secondary" />
                 </div>
             </section>
             <section aria-label="What ptrn takes from USWDS" data-uswds-facts>
