@@ -1,5 +1,4 @@
-// The ptrn wordmark: the name in lowercase, extra bold and tightly set. The navigation bar uses it, and the home page
-// title takes the same setting a weight lighter.
+// The ptrn wordmark: the name in lowercase, extra bold and tightly set. The navigation bar uses it.
 @mixin wordmark($size, $weight: 800) {
     font: $weight $size / 1 var(--usa-font-family-heading);
     letter-spacing: -0.045em;
@@ -1021,45 +1020,7 @@ body[data-ptrn-code-demo] {
     align-self: stretch;
 }
 
-// The home page title, set like the wordmark but a weight lighter.
-[data-hero-title] {
-    @include wordmark(var(--usa-font-size-sans-15), 700);
-
-    text-align: center;
-    text-wrap: balance;
-
-    @media (width < 640px) {
-        font-size: var(--usa-font-size-sans-12);
-        line-height: 1.1;
-    }
-}
-
-// The line above the home page title, naming what the title's acronym stands for. The title sits right under it.
-[data-hero-eyebrow] {
-    margin: 0 0 var(--usa-spacing-1);
-    color: var(--theme-color-primary-dark);
-    font: 700 var(--usa-font-size-sans-4) / 1.3 var(--usa-font-family-body);
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-
-    + [data-hero-title] {
-        margin-top: 0;
-    }
-}
-
-[data-hero-lede] {
-    max-width: 40rem;
-    margin: var(--usa-spacing-2) 0 var(--usa-spacing-3);
-    font-size: var(--usa-font-size-sans-6);
-    text-wrap: balance;
-
-    // The system's name in the accent color, kept on one line: it fits even a 320px phone.
-    strong {
-        color: var(--theme-color-primary-dark);
-        font-weight: 700;
-        white-space: nowrap;
-    }
-}
+// The home page hero, its title and the sections under it are styled in home/home.scss.
 
 // The home page install box (InstallCommand.tsx): the package picker over one npm command and its copy button.
 [data-install] {
@@ -1088,22 +1049,6 @@ body[data-ptrn-code-demo] {
         font: 400 var(--usa-font-size-mono-4) / 1.5 var(--usa-font-family-mono);
         text-align: left;
         overflow-wrap: anywhere;
-    }
-}
-
-// The strip under the hero: what ptrn takes from USWDS, as wide as the demo grid below it.
-[data-uswds-facts] {
-    width: 100%;
-    max-width: 1280px;
-    padding: var(--usa-spacing-3) clamp(var(--usa-spacing-2), 4vw, var(--usa-spacing-5)) 0;
-
-    h3 {
-        margin: 0 0 var(--usa-spacing-05);
-    }
-
-    p {
-        margin: 0;
-        color: var(--theme-color-base-dark);
     }
 }
 

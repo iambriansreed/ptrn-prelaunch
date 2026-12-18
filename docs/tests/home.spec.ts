@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { Page, test, expect } from '@playwright/test';
 
 import { gotoUrl } from './utils';
 
@@ -48,4 +48,65 @@ test('the install box copies the command for the package picked', async ({ page,
     await expect(command).toHaveText(WEB_COMMAND);
     await copy.click();
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(WEB_COMMAND);
+});
+
+/**
+ * The hero's backdrop is a wall of live components. It is decoration, so none of it reaches the keyboard or a screen
+ * reader, and its endless drift can be paused (WCAG 2.2.2) or never starts for visitors who ask for reduced motion.
+ */
+test.describe('the hero backdrop', () => {
+    const drifting = (page: Page) =>
+        page.evaluate(
+            () =>
+                document
+                    .getAnimations()
+                    .filter(
+                        (animation) =>
+                            animation instanceof CSSAnimation &&
+                            animation.animationName === 'hero-drift' &&
+                            animation.playState === 'running',
+                    ).length,
+        );
+
+    test('is hidden from assistive technology and out of the tab order', async ({ page }) => {
+        await gotoUrl(page, '/');
+
+        const backdrop = page.locator('[data-hero-backdrop]');
+        await expect(backdrop).toHaveAttribute('aria-hidden', 'true');
+        await expect(backdrop).toHaveAttribute('inert', '');
+        expect(await backdrop.locator('[data-ptrn]').count()).toBeGreaterThan(20);
+    });
+
+    test('drifts until the visitor pauses it, and remembers the choice', async ({ page }) => {
+        await gotoUrl(page, '/');
+        expect(await drifting(page)).toBeGreaterThan(0);
+
+        await page.getByRole('button', { name: 'Pause background' }).click();
+        await expect(page.locator('[data-hero]')).toHaveAttribute('data-motion', 'paused');
+        expect(await drifting(page)).toBe(0);
+
+        await page.reload();
+        await expect(page.getByRole('button', { name: 'Play background' })).toBeVisible();
+        expect(await drifting(page)).toBe(0);
+
+        await page.getByRole('button', { name: 'Play background' }).click();
+        expect(await drifting(page)).toBeGreaterThan(0);
+    });
+
+    test('stays still for reduced motion', async ({ page }) => {
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        await gotoUrl(page, '/');
+
+        expect(await drifting(page)).toBe(0);
+        await expect(page.getByRole('button', { name: 'Pause background' })).toBeHidden();
+    });
+});
+
+test('the theme picker under the hero changes the site theme', async ({ page }) => {
+    await gotoUrl(page, '/');
+
+    await page.locator('[data-home-story]').getByRole('tab', { name: 'Forest' }).click();
+    await expect
+        .poll(() => page.evaluate(() => document.querySelector('[data-uswds-theme]')?.getAttribute('data-uswds-theme')))
+        .toBe('forest');
 });

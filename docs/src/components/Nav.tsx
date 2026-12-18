@@ -17,7 +17,7 @@ import useHotkeys from 'src/utils/useHotkeys';
 import { useRouteMeta } from 'src/utils/useRouteMeta';
 
 /** The theme menu's names for the light themes. The dark mode button picks each one's dark version. */
-const THEME_LABELS: Record<LightTheme, string> = {
+export const THEME_LABELS: Record<LightTheme, string> = {
     default: 'Default',
     'project-theme': 'Project',
     forest: 'Forest',
