@@ -698,7 +698,7 @@ section[data-variants] {
     justify-content: space-between;
     place-items: center center;
     padding: 0 var(--usa-spacing-205);
-    box-shadow: 0 2px 8px -2px var(--usa-color-black-transparent-10);
+    border-bottom: 1px solid var(--theme-color-base-lighter);
     height: var(--navbar-height);
     position: fixed;
     width: 100%;
@@ -709,8 +709,8 @@ section[data-variants] {
     [data-backdrop] {
         position: absolute;
         inset: 0;
-        background: var(--docs-surface);
-        opacity: 0.75;
+        background: var(--theme-body-background-color);
+        opacity: 0.96;
         z-index: -1;
     }
 
@@ -868,8 +868,11 @@ section[data-variants] {
             flex-direction: row;
             align-items: center;
             height: var(--usa-spacing-4);
+            margin-top: var(--usa-spacing-1);
             padding: 0 var(--usa-spacing-105);
-            font: 400 var(--usa-font-size-sans-3) / 20px var(--usa-font-family-body);
+            font: 700 var(--usa-font-size-sans-2) / 20px var(--usa-font-family-body);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
             color: var(--theme-color-base-dark);
         }
 
@@ -885,8 +888,15 @@ section[data-variants] {
             color: var(--theme-body-text-color);
             padding: 0 var(--usa-spacing-105);
 
+            &:hover {
+                background-color: var(--docs-surface);
+                color: var(--theme-color-primary-dark);
+            }
+
             &[data-selected] {
-                color: var(--theme-color-primary-medium);
+                color: var(--theme-color-primary-dark);
+                font-weight: 700;
+                background-color: var(--docs-surface);
 
                 &::before {
                     content: '';
@@ -896,8 +906,6 @@ section[data-variants] {
                     width: var(--usa-spacing-05);
                     height: 100%;
                     background-color: var(--theme-color-primary-medium);
-                    border-top-right-radius: var(--theme-border-radius-md);
-                    border-bottom-right-radius: var(--theme-border-radius-md);
                 }
             }
         }
@@ -1021,11 +1029,53 @@ body[data-ptrn-code-demo] {
     align-self: stretch;
 }
 
+// The home page hero, after the USWDS hero pattern: a full-width band, the message left-aligned in a callout so it reads
+// like the rest of the site, and the install box beside it on a desktop. Text centered across a wide screen is harder to
+// read, so nothing here is centered.
+[data-hero] {
+    width: 100%;
+
+    // Flush under the header: [data-main] pads its top for the fixed bar and a gap, and the band takes the gap.
+    margin-top: calc(var(--navbar-height) - var(--usa-spacing-10) - var(--usa-spacing-2));
+    padding: var(--usa-spacing-8) clamp(var(--usa-spacing-2), 4vw, var(--usa-spacing-5));
+    background: var(--docs-surface);
+    border-bottom: 1px solid var(--theme-color-base-lighter);
+
+    @media (width < 640px) {
+        padding-block: var(--usa-spacing-5);
+    }
+}
+
+[data-hero-inner] {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+    gap: var(--usa-spacing-6);
+    max-width: 1280px;
+    margin: 0 auto;
+
+    @media (width < 1024px) {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--usa-spacing-4);
+    }
+}
+
+// The callout's left rule is the hero's one accent, as on the USWDS hero.
+[data-hero-callout] {
+    padding-left: var(--usa-spacing-3);
+    border-left: var(--usa-spacing-1) solid var(--theme-color-primary-medium);
+
+    @media (width < 640px) {
+        padding-left: var(--usa-spacing-2);
+        border-left-width: var(--usa-spacing-05);
+    }
+}
+
 // The home page title, set like the wordmark but a weight lighter.
 [data-hero-title] {
     @include wordmark(var(--usa-font-size-sans-15), 700);
 
-    text-align: center;
+    max-width: 18ch;
     text-wrap: balance;
 
     @media (width < 640px) {
@@ -1034,12 +1084,12 @@ body[data-ptrn-code-demo] {
     }
 }
 
-// The line above the home page title, naming what the title's acronym stands for. The title sits right under it.
+// The line above the home page title, naming the system it is built on. The title sits right under it.
 [data-hero-eyebrow] {
-    margin: 0 0 var(--usa-spacing-1);
+    margin: 0 0 var(--usa-spacing-105);
     color: var(--theme-color-primary-dark);
-    font: 700 var(--usa-font-size-sans-4) / 1.3 var(--usa-font-family-body);
-    letter-spacing: 0.02em;
+    font: 700 var(--usa-font-size-sans-3) / 1.3 var(--usa-font-family-body);
+    letter-spacing: 0.06em;
     text-transform: uppercase;
 
     + [data-hero-title] {
@@ -1048,16 +1098,63 @@ body[data-ptrn-code-demo] {
 }
 
 [data-hero-lede] {
-    max-width: 40rem;
-    margin: var(--usa-spacing-2) 0 var(--usa-spacing-3);
-    font-size: var(--usa-font-size-sans-6);
-    text-wrap: balance;
+    max-width: 34rem;
+    margin: var(--usa-spacing-3) 0 var(--usa-spacing-4);
+    font-size: var(--usa-font-size-sans-7);
+    line-height: 1.5;
+    text-wrap: pretty;
 
-    // The system's name in the accent color, kept on one line: it fits even a 320px phone.
     strong {
         color: var(--theme-color-primary-dark);
         font-weight: 700;
-        white-space: nowrap;
+    }
+}
+
+[data-hero-actions] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--usa-spacing-2);
+}
+
+// The install box as a card on the band, with a plain label over it.
+[data-hero-install] {
+    padding: var(--usa-spacing-3);
+    border: 1px solid var(--theme-color-base-lighter);
+    border-top: var(--usa-spacing-05) solid var(--theme-color-primary-medium);
+    border-radius: var(--theme-border-radius-md);
+    background: var(--theme-body-background-color);
+
+    [data-install] {
+        align-items: flex-start;
+        max-width: none;
+    }
+
+    @media (width < 640px) {
+        padding: var(--usa-spacing-2);
+    }
+}
+
+[data-hero-install-title] {
+    margin: 0 0 var(--usa-spacing-105);
+    font: 700 var(--usa-font-size-sans-5) / 1.3 var(--usa-font-family-heading);
+}
+
+// A heading that opens a home page section, with the short rule USWDS sites put under section titles.
+[data-section-title] {
+    margin: 0 0 var(--usa-spacing-4);
+    font-size: var(--component-prose-h2-font-size);
+
+    @media (width < 640px) {
+        font-size: var(--usa-font-size-sans-10);
+    }
+
+    &::after {
+        content: '';
+        display: block;
+        width: var(--usa-spacing-6);
+        height: var(--usa-spacing-05);
+        margin-top: var(--usa-spacing-105);
+        background: var(--theme-color-primary-medium);
     }
 }
 
@@ -1091,11 +1188,32 @@ body[data-ptrn-code-demo] {
     }
 }
 
-// The strip under the hero: what ptrn takes from USWDS, as wide as the demo grid below it.
+// The strip under the hero: what ptrn takes from USWDS, as a USWDS graphic list (an icon in a circle over a short
+// heading and one line), as wide as the demo grid below it.
 [data-uswds-facts] {
     width: 100%;
     max-width: 1280px;
-    padding: var(--usa-spacing-3) clamp(var(--usa-spacing-2), 4vw, var(--usa-spacing-5)) 0;
+    margin: 0 auto;
+    padding: var(--usa-spacing-8) clamp(var(--usa-spacing-2), 4vw, var(--usa-spacing-5)) var(--usa-spacing-2);
+
+    @media (width < 640px) {
+        padding-top: var(--usa-spacing-5);
+    }
+}
+
+[data-graphic-list] {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--usa-spacing-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--usa-spacing-2);
+    }
 
     h3 {
         margin: 0 0 var(--usa-spacing-05);
@@ -1107,6 +1225,23 @@ body[data-ptrn-code-demo] {
     }
 }
 
+[data-graphic-list-icon] {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--usa-spacing-6);
+    height: var(--usa-spacing-6);
+    border-radius: 50%;
+    background: var(--theme-color-primary-lighter);
+    color: var(--theme-color-primary-dark);
+
+    svg {
+        width: var(--usa-spacing-3);
+        height: var(--usa-spacing-3);
+        fill: currentcolor;
+    }
+}
+
 // The site footer (Footer.tsx), lined up with the page column above it.
 [data-footer] {
     // The top margin pushes the footer to the bottom of a short page ([data-main]); the width is as for [data-page].
@@ -1114,9 +1249,23 @@ body[data-ptrn-code-demo] {
     max-width: 1080px;
     margin: auto auto 0;
     padding: var(--usa-spacing-4) calc(var(--usa-spacing-10) + var(--usa-spacing-2)) var(--usa-spacing-6);
-    border-top: 1px solid var(--theme-color-base-lighter);
     color: var(--theme-color-base-dark);
     font: 400 var(--usa-font-size-sans-3) / 1.5 var(--usa-font-family-body);
+
+    // The band runs the full width of the main column, as a USWDS footer does, while its text stays in the column.
+    background: var(--docs-surface);
+    box-shadow: 0 0 0 100vmax var(--docs-surface);
+    clip-path: inset(0 -100vmax -100vmax);
+
+    [data-footer-return] {
+        margin: 0 0 var(--usa-spacing-3);
+        font-size: var(--usa-font-size-sans-3);
+
+        a {
+            color: var(--theme-color-primary-medium);
+            text-decoration: underline;
+        }
+    }
 
     [data-footer-columns] {
         display: flex;
@@ -1151,4 +1300,29 @@ body[data-ptrn-code-demo] {
     @media (width < 640px) {
         padding: var(--usa-spacing-3) var(--usa-spacing-2) var(--usa-spacing-4);
     }
+}
+
+// The USWDS skip navigation link: hidden until it has focus, then the first thing on the page.
+[data-skipnav] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: calc(var(--z-index-navbar) + 1);
+    padding: var(--usa-spacing-1) var(--usa-spacing-2);
+    background: var(--theme-body-background-color);
+    color: var(--theme-color-primary-dark);
+    font: 700 var(--usa-font-size-sans-4) / 1.5 var(--usa-font-family-body);
+    text-decoration: underline;
+    transform: translateY(-100%);
+
+    &:focus {
+        transform: none;
+        outline: solid var(--usa-spacing-05) var(--theme-global-focus-color);
+        outline-offset: 0;
+    }
+}
+
+// The main area takes focus from the skip link and Return to top without drawing a ring round the whole page.
+[data-main]:focus {
+    outline: none;
 }

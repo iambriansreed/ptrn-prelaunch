@@ -37,6 +37,18 @@ export function Footer() {
 
     return (
         <footer data-footer>
+            <p data-footer-return>
+                <a
+                    href="#main-content"
+                    onClick={(event) => {
+                        event.preventDefault();
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                        document.getElementById('main-content')?.focus({ preventScroll: true });
+                    }}
+                >
+                    Return to top
+                </a>
+            </p>
             <div data-footer-columns>
                 {COLUMNS.map((column) => (
                     <div key={column.title}>

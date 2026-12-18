@@ -12,7 +12,7 @@ const WEB_COMMAND = 'npm install @ptrn/web @ptrn/styles';
 test('the home page names USWDS', async ({ page }) => {
     await gotoUrl(page, '/');
 
-    await expect(page.locator('[data-hero-title]')).toHaveText('The Foundation for your next Project');
+    await expect(page.locator('[data-hero-title]')).toHaveText('The foundation for your next project');
     await expect(page.getByText('Built on the U.S. Web Design System', { exact: true })).toBeVisible();
     for (const heading of ['Design tokens', 'Icons', 'Accessibility']) {
         await expect(page.locator('[data-uswds-facts]').getByText(heading, { exact: true })).toBeVisible();

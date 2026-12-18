@@ -1,4 +1,7 @@
+import { SvgAccessibilityNew } from '@ptrn/icons/AccessibilityNew';
 import { SvgAccountCircle } from '@ptrn/icons/AccountCircle';
+import { SvgBuild } from '@ptrn/icons/Build';
+import { SvgGridView } from '@ptrn/icons/GridView';
 import { SvgHelp } from '@ptrn/icons/Help';
 import { SvgInfoOutline } from '@ptrn/icons/InfoOutline';
 import { SvgLocalLibrary } from '@ptrn/icons/LocalLibrary';
@@ -42,9 +45,9 @@ type StateType = Date | string[] | boolean | number | string;
 
 /** What ptrn takes from the U.S. Web Design System, under the hero. Each claim is in NOTICE.md or the CI matrix. */
 const USWDS_FACTS = [
-    { title: 'Design tokens', text: 'Exported from the USWDS Design Kit in Figma.' },
-    { title: 'Icons', text: 'The USWDS 3.14.0 icon set, one import each.' },
-    { title: 'Accessibility', text: 'Every component checked with axe in every theme.' },
+    { title: 'Design tokens', text: 'Exported from the USWDS Design Kit in Figma.', Icon: SvgBuild },
+    { title: 'Icons', text: 'The USWDS 3.14.0 icon set, one import each.', Icon: SvgGridView },
+    { title: 'Accessibility', text: 'Every component checked with axe in every theme.', Icon: SvgAccessibilityNew },
 ];
 
 export function Welcome() {
@@ -82,58 +85,67 @@ export function Welcome() {
     }, [state.volume]);
 
     return (
-        <Page style={{ padding: '0' }}>
+        <Page style={{ padding: '0', maxWidth: 'none' }}>
             <audio autoPlay={!!state.volume} controls loop={!!state.volume} ref={audioRef} style={{ display: 'none' }}>
                 <track kind="captions" />
                 <source src="/audio-test.mp3" type="audio/mpeg" />
             </audio>
-            <section
-                style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    padding: 'var(--usa-spacing-5)',
-                    textAlign: 'center',
-                }}
-            >
-                <p data-hero-eyebrow>Built on the U.S. Web Design System</p>
-                <h2 data-hero-title>The Foundation for your next Project</h2>
-                <p data-hero-lede>
-                    Accessible components, design tokens and icons from the <strong>U.S. Web Design System</strong>,
-                    ready to install, with light and dark themes.
-                </p>
-                <InstallCommand />
-                <div
-                    style={{
-                        display: 'flex',
-                        gap: 'var(--usa-spacing-3)',
-                        marginTop: 'var(--usa-spacing-3)',
-                        flexWrap: 'wrap',
-                        justifyContent: 'center',
-                    }}
-                >
-                    <Button as="a" href="/get-started" label="Get started" size="small" variant="primary" />
-                    <Button as="a" href="/components" label="View components" size="small" variant="secondary" />
+            <section aria-labelledby="hero-title" data-hero>
+                <div data-hero-inner>
+                    <div data-hero-callout>
+                        <p data-hero-eyebrow>Built on the U.S. Web Design System</p>
+                        <h2 data-hero-title id="hero-title">
+                            The foundation for your next project
+                        </h2>
+                        <p data-hero-lede>
+                            Accessible components, design tokens and icons from the{' '}
+                            <strong>U.S. Web Design System</strong>, ready to install, with light and dark themes.
+                        </p>
+                        <div data-hero-actions>
+                            <Button as="a" href="/get-started" label="Get started" size="large" variant="primary" />
+                            <Button
+                                as="a"
+                                href="/components"
+                                label="View components"
+                                size="large"
+                                variant="secondary"
+                            />
+                        </div>
+                    </div>
+                    <div data-hero-install>
+                        <p data-hero-install-title>Install</p>
+                        <InstallCommand />
+                    </div>
                 </div>
             </section>
-            <section aria-label="What ptrn takes from USWDS" data-uswds-facts>
-                <Grid columns={3} gap="24" minColumnWidth="220px">
-                    {USWDS_FACTS.map(({ title, text }) => (
-                        <div key={title}>
-                            <Txt as="h3" variant="labels-large">
-                                {title}
-                            </Txt>
-                            <Txt as="p" variant="body-small">
-                                {text}
-                            </Txt>
-                        </div>
+            <section aria-labelledby="uswds-facts-title" data-uswds-facts>
+                <h2 data-section-title id="uswds-facts-title">
+                    What ptrn takes from USWDS
+                </h2>
+                <ul data-graphic-list>
+                    {USWDS_FACTS.map(({ title, text, Icon }) => (
+                        <li key={title}>
+                            <span aria-hidden="true" data-graphic-list-icon>
+                                <Icon />
+                            </span>
+                            <div>
+                                <Txt as="h3" variant="labels-large">
+                                    {title}
+                                </Txt>
+                                <Txt as="p" variant="body-small">
+                                    {text}
+                                </Txt>
+                            </div>
+                        </li>
                     ))}
-                </Grid>
+                </ul>
             </section>
             <section
+                aria-label="Components at work"
                 style={{
                     width: '100%',
                     maxWidth: '1280px',
+                    margin: '0 auto',
                     // 40px around the demo grid on a desktop, 16px on a phone.
                     padding: 'var(--usa-spacing-5) clamp(var(--usa-spacing-2), 4vw, var(--usa-spacing-5))',
                 }}
