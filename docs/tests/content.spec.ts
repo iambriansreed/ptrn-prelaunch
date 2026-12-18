@@ -91,7 +91,7 @@ test('the footer links the project pages that left the side nav', async ({ page 
     for (const name of ['Contributing', 'Governance', 'Changelog']) {
         await expect(footer.getByRole('link', { name, exact: true })).toBeVisible();
     }
-    await expect(page.locator('[data-navigation]').getByRole('menuitem', { name: 'Contributing' })).toHaveCount(0);
+    await expect(page.locator('[data-navigation]').getByRole('link', { name: 'Contributing' })).toHaveCount(0);
 });
 
 // The developer guidelines moved into the contributing page; old links to /guidelines still land on them.

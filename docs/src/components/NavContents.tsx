@@ -68,6 +68,23 @@ export function NavContents() {
 
     const previousIsOpen = useRef(isOpen);
 
+    // Escape closes the list wherever focus is, and hands focus back to the button when it was inside the list.
+    useEffect(() => {
+        if (!isOpen) return;
+
+        const onKeyDown = (event: KeyboardEvent) => {
+            if (event.key !== 'Escape') return;
+            const floating = document.querySelector('[data-nav-contents]');
+            if (floating?.contains(document.activeElement)) {
+                document.querySelector<HTMLElement>('[data-nav-button]')?.focus();
+            }
+            setIsOpen(false);
+        };
+
+        document.addEventListener('keydown', onKeyDown);
+        return () => document.removeEventListener('keydown', onKeyDown);
+    }, [isOpen]);
+
     useEffect(() => {
         if (previousIsOpen.current !== isOpen) {
             if (isOpen) {
@@ -90,6 +107,8 @@ export function NavContents() {
     return menuItems.length < 2 ? null : (
         <>
             <Fab
+                aria-controls={isOpen ? 'nav-contents' : undefined}
+                aria-expanded={isOpen}
                 container="page"
                 data-nav-button
                 icon={<SvgMenu />}
@@ -104,14 +123,15 @@ export function NavContents() {
             {isOpen && (
                 <Card
                     data-nav-contents
+                    id="nav-contents"
                     innerRef={elements.setFloating}
                     onMouseLeave={() => setIsOpen(false)}
                     style={{ ...floatingStyles, ...transitionStyles }}
                 >
-                    <Txt as="div" variant="body-small">
+                    <Txt as="div" id="nav-contents-title" variant="body-small">
                         On this page
                     </Txt>
-                    <nav>
+                    <nav aria-labelledby="nav-contents-title">
                         {menuItems.flatMap(
                             (link, index) =>
                                 !!link && (
@@ -132,7 +152,8 @@ export function NavContents() {
             )}
             {menuItems.map((link, index) => (
                 <Portal container={link.element} key={index}>
-                    <a aria-label={link.title} data-nav-link href={link.hash}>
+                    {/* Named apart from the heading it sits in, so the heading does not read its own text twice. */}
+                    <a aria-label={`Permalink: ${link.title}`} data-nav-link href={link.hash}>
                         <SvgLink />
                     </a>
                 </Portal>

@@ -628,6 +628,13 @@ section[data-variants] {
         transition: opacity 0.3s ease-in-out;
         text-decoration: none;
 
+        // A 24px target (2.5.8) around the 20px icon.
+        display: grid;
+        place-items: center;
+        width: var(--usa-spacing-3);
+        height: var(--usa-spacing-3);
+        line-height: 0;
+
         &:focus,
         &:focus-visible {
             opacity: 1;
@@ -854,7 +861,7 @@ section[data-variants] {
     overflow: hidden scroll;
     top: 0;
 
-    div[role='menu'] {
+    [data-nav-sections] {
         height: auto;
         display: flex;
         flex-direction: column;
@@ -875,6 +882,15 @@ section[data-variants] {
             color: var(--theme-color-base-dark);
         }
 
+        ul {
+            display: flex;
+            flex-direction: column;
+            gap: calc(var(--usa-spacing-05) * 0.5);
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
         a[data-link] {
             display: flex;
             flex-direction: row;
@@ -887,8 +903,11 @@ section[data-variants] {
             color: var(--theme-body-text-color);
             padding: 0 var(--usa-spacing-105);
 
+            // The current page. primary-dark holds 4.5:1 on the page in the light themes and the dark ones, where
+            // primary-medium fell to 2.5:1. Weight and the bar mark it too, so color is not the only sign (1.4.1).
             &[data-selected] {
-                color: var(--theme-color-primary-medium);
+                color: var(--theme-color-primary-dark);
+                font-weight: 700;
 
                 &::before {
                     content: '';
@@ -897,7 +916,7 @@ section[data-variants] {
                     left: 0;
                     width: var(--usa-spacing-05);
                     height: 100%;
-                    background-color: var(--theme-color-primary-medium);
+                    background-color: var(--theme-color-primary-dark);
                     border-top-right-radius: var(--theme-border-radius-md);
                     border-bottom-right-radius: var(--theme-border-radius-md);
                 }
@@ -1132,10 +1151,11 @@ body[data-ptrn-code-demo] {
         color: var(--theme-body-text-color);
     }
 
+    // The links are 44px rows (the accessibility pass, below), so the rows need no gap to keep targets apart.
     ul {
         display: flex;
         flex-direction: column;
-        gap: var(--usa-spacing-1);
+        gap: 0;
         margin: 0;
         padding: 0;
         list-style: none;
@@ -1157,16 +1177,18 @@ body[data-ptrn-code-demo] {
 
 // Accessibility pass (WCAG 2.2 AA and beyond).
 
-// Skip link (2.4.1): the first stop in the tab order, hidden until it has focus, then a clear button-sized target.
+// Skip link (2.4.1): the first stop in the tab order, hidden until it has focus, then a clear button-sized target. It
+// sits above the fixed bar, and takes the text color as its fill and the page color as its text, a pair that inverts
+// with the theme and so reads in dark mode too (base-darkest is near white there).
 a[data-skip-link] {
     position: fixed;
     top: var(--usa-spacing-1);
     left: var(--usa-spacing-1);
-    z-index: calc(var(--z-index-fab, 100) + 100);
+    z-index: calc(var(--z-index-navbar, 100) + 1000);
     padding: var(--usa-spacing-2) var(--usa-spacing-3);
     border-radius: var(--theme-border-radius-md);
-    background: var(--theme-color-base-darkest);
-    color: var(--usa-color-white) !important; // beats the link color set by the link styles
+    background: var(--theme-body-text-color);
+    color: var(--theme-body-background-color) !important; // beats the link color set by the link styles
     font: 700 var(--usa-font-size-sans-5) / 1.2 var(--usa-font-family-body);
     text-decoration: none;
     transform: translateY(-200%);
@@ -1176,7 +1198,14 @@ a[data-skip-link] {
     }
 }
 
+// The main area takes focus from the skip link and after a page change (Nav.tsx). It is the whole page, so it shows no
+// ring of its own.
 [data-main]:focus {
+    outline: none;
+}
+
+// A heading that a link jumped to takes focus without a ring around the whole line; the mark below shows it.
+[data-main] :where(h1, h2, h3, h4, h5, h6)[tabindex='-1']:focus {
     outline: none;
 }
 
@@ -1188,21 +1217,32 @@ a[data-skip-link] {
     box-shadow: 0 0 0 var(--usa-spacing-05) var(--theme-body-background-color);
 }
 
-// Pointer targets (2.5.8): the bar's controls and the footer links are at least 44px, the size iOS and Android ask for.
-[data-header] button,
-[data-header] [role='button'],
-[data-footer] a {
+// Pointer targets (2.5.8, and 2.5.5 where there is room): the bar's controls and the footer's link lists are at least
+// 44px, the size iOS and Android ask for. The menu button in [data-header] is 48px already; the theme menu, the dark
+// mode button and search in [data-navbar-right] were 40px.
+// The links inside the footer's sentence stay inline: a 44px box there pushed the lines apart and stopped a long link
+// from wrapping, and links in a sentence are the exception 2.5.8 makes.
+[data-navbar] [data-navbar-right] :is(button, [role='button'], [role='combobox']) {
     min-height: 44px;
     min-width: 44px;
 }
 
-[data-footer] a {
+[data-footer] ul a {
     display: inline-flex;
     align-items: center;
+    min-height: 44px;
+    min-width: 44px;
 }
 
-// The anchor a link points at (2.4.7): the heading it jumps to is marked, not just scrolled to.
-:where(h1, h2, h3, h4, h5, h6):target {
+// Links in the footer's sentence are told from the text around them by an underline, not by weight alone (1.4.1).
+[data-footer] [data-footer-legal] a {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+// The heading a link points at (2.4.7): it is marked, not just scrolled to. :target covers a plain anchor link, :focus
+// a link the router followed (Nav.tsx moves focus to the heading).
+:where(h1, h2, h3, h4, h5, h6):is(:target, [tabindex='-1']:focus) {
     text-decoration: underline;
     text-decoration-color: var(--theme-global-focus-color);
     text-decoration-thickness: 3px;
@@ -1215,11 +1255,44 @@ a[data-skip-link] {
     line-height: 1.6;
 }
 
+// The side nav's rows grow with their text instead of clipping it at a fixed height (1.4.4, 1.4.12).
+[data-navigation] [data-nav-sections] :is(a[data-link], [data-header]) {
+    height: auto;
+    min-height: var(--usa-spacing-4);
+}
+
+// A code block that scrolls sideways is a tab stop (Syntax.tsx), so the keyboard can scroll it (2.1.1).
+pre[tabindex='0']:focus-visible {
+    outline: var(--usa-spacing-05) solid var(--theme-global-focus-color);
+    outline-offset: var(--usa-spacing-2px);
+}
+
+// Reduced motion (2.3.3): the docs shell's own fades and slides stop. Components follow the setting themselves.
+@media (prefers-reduced-motion: reduce) {
+    #root > *,
+    [data-nav-link],
+    [data-actions-errors] [data-ptrn='inline-alert'] {
+        transition: none;
+    }
+
+    [data-actions-errors] [data-informational] [data-variant='informational']:first-child {
+        animation: none;
+    }
+
+    // The "On this page" list sets its fade inline (NavContents.tsx).
+    [data-nav-contents] {
+        transition: none !important;
+        transform: none !important;
+    }
+}
+
 // Increased contrast (1.4.6, 1.4.11): secondary text and hairlines go to full ink for people who ask for more contrast.
 @media (prefers-contrast: more) {
     [data-uswds-facts] p,
     [data-footer],
-    [data-framework-tabs] [data-muted] {
+    [data-framework-tabs] [data-muted],
+    [data-navigation] [data-nav-sections] [data-header],
+    [data-navbar] [data-search-button] [data-txt] {
         color: var(--theme-body-text-color);
     }
 
@@ -1227,12 +1300,22 @@ a[data-skip-link] {
     [data-footer] {
         border-color: var(--theme-body-text-color);
     }
+
+    // The bar is see-through over the page by default; solid, text never sits on scrolling content.
+    [data-navbar] {
+        backdrop-filter: none;
+
+        [data-backdrop] {
+            opacity: 1;
+        }
+    }
 }
 
 // Windows High Contrast and other forced colors: the system palette replaces ours, so the focus ring and the borders
 // that make a control findable are drawn in system colors rather than dropped with the background.
 @media (forced-colors: active) {
-    :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible,
+    pre[tabindex='0']:focus-visible {
         outline: 3px solid Highlight;
         box-shadow: none;
     }
@@ -1244,10 +1327,20 @@ a[data-skip-link] {
 
     a[data-skip-link] {
         background: Canvas;
-        color: CanvasText;
+        color: CanvasText !important;
     }
 
     [data-nav-link] svg {
         fill: LinkText;
+    }
+
+    // The bar's shadow and the current page's bar are fills, which forced colors drop: draw them as borders.
+    [data-navbar] {
+        border-bottom: 1px solid CanvasText;
+    }
+
+    [data-navigation] a[data-link][data-selected]::before {
+        forced-color-adjust: none;
+        background-color: Highlight;
     }
 }

@@ -21,26 +21,41 @@ export const NavSide = () => {
     const { resetGlobalState } = useGlobalState();
 
     return (
-        <nav data-navigation>
-            <div role="menu">
-                {sections.map((section, index) => (
-                    <Fragment key={section.title}>
-                        {index > 0 && <Divider />}
-                        <div data-header>{section.title}</div>
-                        {section.links.map((r) => (
-                            <Link
-                                data-link
-                                data-selected={location.pathname === r.path || undefined}
-                                data-subtle
-                                key={r.path}
-                                role="menuitem"
-                                to={r.path!}
-                            >
-                                {r.navTitle || r.title}
-                            </Link>
-                        ))}
-                    </Fragment>
-                ))}
+        <nav aria-label="Site" data-navigation>
+            {/* Lists of links, not an ARIA menu: a menu promises arrow-key navigation and hides the links from a screen
+                reader's list of links. Each section is a list named by its title, and the current page is marked. */}
+            <div data-nav-sections>
+                {sections.map((section, index) => {
+                    const titleId = `nav-section-${index}`;
+
+                    return (
+                        <Fragment key={section.title}>
+                            {index > 0 && <Divider />}
+                            <div data-header id={titleId}>
+                                {section.title}
+                            </div>
+                            <ul aria-labelledby={titleId}>
+                                {section.links.map((r) => {
+                                    const current = location.pathname === r.path;
+
+                                    return (
+                                        <li key={r.path}>
+                                            <Link
+                                                aria-current={current ? 'page' : undefined}
+                                                data-link
+                                                data-selected={current || undefined}
+                                                data-subtle
+                                                to={r.path!}
+                                            >
+                                                {r.navTitle || r.title}
+                                            </Link>
+                                        </li>
+                                    );
+                                })}
+                            </ul>
+                        </Fragment>
+                    );
+                })}
             </div>
             <Button
                 destructive

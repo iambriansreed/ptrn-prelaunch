@@ -27,6 +27,9 @@ const THEME_LABELS: Record<LightTheme, string> = {
     clay: 'Clay',
 };
 
+/** The path the last render was on, to tell a page change from the first load. */
+let lastPath: string | null = null;
+
 export function Nav() {
     const [searchModalOpen, setSearchModalOpen] = useState<boolean>(false);
     const [navModalOpen, setNavModalOpen] = useState<boolean>(false);
@@ -38,11 +41,22 @@ export function Nav() {
 
     const location = useLocation();
 
+    // A new page starts at its top, for the eyes and for the keyboard: after a link to another page, focus moves to the
+    // main area, so the next Tab goes into the new page and a screen reader starts reading there instead of staying on
+    // the link that was followed. The first render is the browser's own page load, which needs neither; the path is
+    // kept outside the component so a remount of the bar does not count as a page change.
     useEffect(() => {
         window.scrollTo({
             top: 0,
             behavior: 'instant',
         });
+
+        const previousPath = lastPath;
+        lastPath = location.pathname;
+        if (previousPath === null || previousPath === location.pathname) return;
+        // A link to a heading on another page: the heading takes focus (below), not the main area.
+        if (window.location.hash) return;
+        document.querySelector<HTMLElement>('[data-main]')?.focus({ preventScroll: true });
     }, [location.pathname]);
 
     useEffect(() => {
@@ -53,7 +67,13 @@ export function Nav() {
             top: element.getBoundingClientRect()?.top + window.scrollY - 100,
             behavior: 'instant',
         });
-    }, [location.hash]);
+        // The router follows links to a heading without the browser's own jump, which is what moves the keyboard's
+        // place in the page. Focus the target so the next Tab continues from it, as with a plain anchor link.
+        if (element.matches('[data-main] *') && element !== document.activeElement) {
+            if (!element.hasAttribute('tabindex')) element.tabIndex = -1;
+            element.focus({ preventScroll: true });
+        }
+    }, [location.hash, location.pathname]);
 
     const routeMeta = useRouteMeta();
 
@@ -65,7 +85,7 @@ export function Nav() {
 
     return (
         <>
-            <div data-body-width data-navbar>
+            <header data-body-width data-navbar>
                 <span data-backdrop />
                 <div data-header>
                     {hideSideNav && (
@@ -108,10 +128,8 @@ export function Nav() {
                     <Button
                         data-search-button={true}
                         label="Search... ⌘K"
-                        onClick={(event) => {
-                            (event.target as HTMLInputElement).blur();
-                            setSearchModalOpen(true);
-                        }}
+                        // The button keeps focus while the dialog is open, so the dialog can return focus to it on close.
+                        onClick={() => setSearchModalOpen(true)}
                         variant="secondary"
                     >
                         <SvgSearch />
@@ -119,7 +137,7 @@ export function Nav() {
                     </Button>
                     <SearchModal onClose={() => setSearchModalOpen(false)} open={searchModalOpen} />
                 </div>
-            </div>
+            </header>
             {hideSideNav ? (
                 <Dialog
                     aria-label="Navigation"

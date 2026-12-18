@@ -165,6 +165,7 @@ export function Welcome() {
                                 label="Name on card"
                                 size="small"
                                 {...stateProps<string>('payment-name')}
+                                autoComplete="cc-name"
                                 placeholder="Maya Patel"
                             />
                             <Grid columns={[3, 1]} gap="16" style={{ alignItems: 'end' }}>
@@ -172,13 +173,16 @@ export function Welcome() {
                                     label="Card number"
                                     size="small"
                                     {...stateProps<string>('payment-card-number')}
+                                    autoComplete="cc-number"
+                                    inputProps={{ inputMode: 'numeric' }}
                                     placeholder="1234 5678 9012 3456"
-                                    type="number"
                                 />
                                 <InputField
                                     label="Security code"
                                     size="small"
                                     {...stateProps<string>('payment-cvv')}
+                                    autoComplete="cc-csc"
+                                    inputProps={{ inputMode: 'numeric' }}
                                     placeholder="123"
                                     style={{ maxWidth: '90px' }}
                                 />
@@ -250,7 +254,7 @@ export function Welcome() {
                             <AvatarGroup
                                 items={[
                                     { name: 'Maya Patel', image: '/avatar-01.png' },
-                                    { name: 'Marcus Bell', initials: 'MB', color: 'warning' },
+                                    { name: 'Marcus Bell', initials: 'MB', color: 'primary' },
                                     { name: 'Sofia Martinez', image: '/avatar-03.png' },
                                     { name: 'Daniel Okafor', image: '/avatar-04.png' },
                                     { name: 'Elena Rossi', image: '/avatar-05.png' },
@@ -293,6 +297,7 @@ export function Welcome() {
                                 showClearButton={false}
                                 size="small"
                                 {...stateProps<string>('http')}
+                                aria-label="Website address"
                                 leading="https://"
                                 trailing={
                                     <Tooltip label="The address of your website">
