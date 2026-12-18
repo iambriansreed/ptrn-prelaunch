@@ -92,7 +92,8 @@ export function Welcome() {
                     display: 'flex',
                     flexDirection: 'column',
                     alignItems: 'center',
-                    padding: 'var(--usa-spacing-5)',
+                    // Generous space above the title on a desktop, less on a phone.
+                    padding: 'clamp(var(--usa-spacing-5), 8vw, var(--usa-spacing-10)) var(--usa-spacing-5) 0',
                     textAlign: 'center',
                 }}
             >

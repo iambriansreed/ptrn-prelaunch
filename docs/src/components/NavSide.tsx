@@ -1,6 +1,5 @@
 import { SvgDelete } from '@ptrn/icons/Delete';
 import { Button } from '@ptrn/react/Button';
-import { Divider } from '@ptrn/react/Divider';
 import { Fragment } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { routes } from 'src/routes';
@@ -23,9 +22,8 @@ export const NavSide = () => {
     return (
         <nav data-navigation>
             <div role="menu">
-                {sections.map((section, index) => (
+                {sections.map((section) => (
                     <Fragment key={section.title}>
-                        {index > 0 && <Divider />}
                         <div data-header>{section.title}</div>
                         {section.links.map((r) => (
                             <Link
