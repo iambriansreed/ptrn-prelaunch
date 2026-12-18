@@ -32,12 +32,20 @@ import { Tooltip } from '@ptrn/react/Tooltip/Tooltip';
 import { Txt } from '@ptrn/react/Txt/Txt';
 import { isDarkTheme, withDarkMode } from '@ptrn/react/utils/uiContext';
 import { useEffect, useRef, useState } from 'react';
+import { InstallCommand } from 'src/components/InstallCommand';
 import { Page } from 'src/components/Page';
 import { ThemeModeIcon } from 'src/components/ThemeModeIcon';
 import { action } from 'src/utils/actions';
 import { useGlobalState } from 'src/utils/globalState';
 
 type StateType = Date | string[] | boolean | number | string;
+
+/** What ptrn takes from the U.S. Web Design System, under the hero. Each claim is in NOTICE.md or the CI matrix. */
+const USWDS_FACTS = [
+    { title: 'Design tokens', text: 'Exported from the USWDS Design Kit in Figma.' },
+    { title: 'Icons', text: 'The USWDS 3.14.0 icon set, one import each.' },
+    { title: 'Accessibility', text: 'Every component checked with axe in every theme.' },
+];
 
 export function Welcome() {
     const [state, setState] = useState<{ [key: string]: unknown }>({});
@@ -88,16 +96,18 @@ export function Welcome() {
                     textAlign: 'center',
                 }}
             >
+                <p data-hero-eyebrow>Built on the U.S. Web Design System</p>
                 <h2 data-hero-title>The Foundation for your next Project</h2>
-                <p>
-                    A set of custom-designed components that you can extend and build on. ptrn makes the Pattern Design
-                    System easier to follow. Open source. Open code.
+                <p data-hero-lede>
+                    Accessible components, design tokens and icons from the <strong>U.S. Web Design System</strong>,
+                    ready to install, with light and dark themes.
                 </p>
+                <InstallCommand />
                 <div
                     style={{
                         display: 'flex',
                         gap: 'var(--usa-spacing-3)',
-                        marginTop: 'var(--usa-spacing-1)',
+                        marginTop: 'var(--usa-spacing-3)',
                         flexWrap: 'wrap',
                         justifyContent: 'center',
                     }}
@@ -105,6 +115,20 @@ export function Welcome() {
                     <Button as="a" href="/get-started" label="Get started" size="small" variant="primary" />
                     <Button as="a" href="/components" label="View components" size="small" variant="secondary" />
                 </div>
+            </section>
+            <section aria-label="What ptrn takes from USWDS" data-uswds-facts>
+                <Grid columns={3} gap="24" minColumnWidth="220px">
+                    {USWDS_FACTS.map(({ title, text }) => (
+                        <div key={title}>
+                            <Txt as="h3" variant="labels-large">
+                                {title}
+                            </Txt>
+                            <Txt as="p" variant="body-small">
+                                {text}
+                            </Txt>
+                        </div>
+                    ))}
+                </Grid>
             </section>
             <section
                 style={{

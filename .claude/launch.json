@@ -7,6 +7,12 @@
             "runtimeArgs": ["vite", "preview", "--host", "127.0.0.1", "--port", "8056", "--strictPort"],
             "cwd": "docs",
             "port": 8056
+        },
+        {
+            "name": "ptrn-demo",
+            "runtimeExecutable": "npm",
+            "runtimeArgs": ["--prefix", "../ptrn-demo", "run", "dev"],
+            "port": 5180
         }
     ]
 }

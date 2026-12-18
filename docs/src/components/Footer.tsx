@@ -27,9 +27,10 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
 ];
 
 /**
- * The site footer: the project pages that stay out of the side nav, where the code lives, the license, and the credit
- * the Bespoke Design System's license asks for. Its column titles are not headings, so the "On this page" menu, which
- * lists every heading in the main area, leaves them out.
+ * The site footer: the project pages that stay out of the side nav, where the code lives, the license, the credit the
+ * Bespoke Design System's license asks for, and that ptrn is not a GSA project, on every page a search can land on. Its
+ * column titles are not headings, so the "On this page" menu, which lists every heading in the main area, leaves them
+ * out.
  */
 export function Footer() {
     const navigate = useNavigate();
@@ -95,7 +96,8 @@ export function Footer() {
                     target="_blank"
                     variant="subtle"
                 />
-                . This site documents {DOCUMENTED_PACKAGE.name} {DOCUMENTED_PACKAGE.version}.
+                . ptrn is an independent open source project, not affiliated with or endorsed by the General Services
+                Administration (GSA). This site documents {DOCUMENTED_PACKAGE.name} {DOCUMENTED_PACKAGE.version}.
             </p>
         </footer>
     );

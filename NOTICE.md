@@ -19,6 +19,8 @@ BSPK is **deprecated**. Following the merger of Anywhere Real Estate and Compass
 
 This project keeps the work usable on its own terms. It is not affiliated with, endorsed by, or supported by Anywhere Real Estate or Compass.
 
+ptrn is an independent implementation of the U.S. Web Design System (USWDS). It is not affiliated with, endorsed by, or supported by the General Services Administration (GSA), which maintains USWDS.
+
 ## What changed
 
 - **Consolidated.** The separate repositories are now one npm workspace.
