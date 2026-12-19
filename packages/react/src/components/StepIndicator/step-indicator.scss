@@ -7,11 +7,17 @@
     --step-indicator-counter-size: var(--usa-spacing-5);
     --step-indicator-counter-gap: var(--usa-spacing-05);
     --step-indicator-counter-border: var(--usa-spacing-05);
-    --step-indicator-pending: var(--theme-color-base-light);
-    --step-indicator-complete: var(--theme-color-primary-darker);
-    --step-indicator-current: var(--theme-color-primary-medium);
-    --step-indicator-text-pending: var(--theme-color-base-dark);
-    --step-indicator-background: var(--theme-body-background-color);
+
+    // USWDS's step indicator settings, from the theme's component tokens.
+    --step-indicator-pending: var(--component-step-indicator-segment-color-pending);
+    --step-indicator-complete: var(--component-step-indicator-segment-color-complete);
+    --step-indicator-current: var(--component-step-indicator-segment-color-current);
+    --step-indicator-text-pending: var(--component-step-indicator-text-pending-color);
+    --step-indicator-background: var(--component-step-indicator-background-color);
+
+    // Text in the current step's color: the link color, which each theme keeps readable on its background. In light
+    // themes it is the segment color; dark themes lighten it, where the segment's blue is too dark for text.
+    --step-indicator-current-text: var(--component-link-color);
 
     // How far a counter reaches above and below its segment, and how far a label sits below the segment's middle.
     --step-indicator-counter-offset: calc(
@@ -74,7 +80,7 @@
             }
 
             [data-segment-label] {
-                color: var(--step-indicator-current);
+                color: var(--step-indicator-current-text);
                 font-weight: 700;
             }
         }
@@ -127,7 +133,7 @@
 
     [data-total-steps] {
         margin-right: var(--usa-spacing-1);
-        color: var(--step-indicator-current);
+        color: var(--step-indicator-current-text);
         font-weight: 400;
         font-variant-numeric: tabular-nums;
     }
