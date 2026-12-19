@@ -51,6 +51,11 @@
             "style": "./reset.css",
             "default": "./reset.css"
         },
+        "./prose": {
+            "sass": "./prose.css",
+            "style": "./prose.css",
+            "default": "./prose.css"
+        },
         "./themes/*.css": "./themes/*.css",
         "./tokens": {
             "types": "./tokens.d.ts",

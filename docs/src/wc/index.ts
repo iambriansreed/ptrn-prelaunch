@@ -9,6 +9,7 @@ import { breadcrumbWc } from 'src/wc/breadcrumb';
 import { buttonWc } from 'src/wc/button';
 import { calendarWc } from 'src/wc/calendar';
 import { cardWc } from 'src/wc/card';
+import { cardSummaryWc } from 'src/wc/card-summary';
 import { carouselWc } from 'src/wc/carousel';
 import { checkboxWc } from 'src/wc/checkbox';
 import { checkboxGroupWc } from 'src/wc/checkbox-group';
@@ -28,6 +29,8 @@ import { inputWc } from 'src/wc/input';
 import { inputNumberWc } from 'src/wc/input-number';
 import { inputPhoneWc } from 'src/wc/input-phone';
 import { linkWc } from 'src/wc/link';
+import { listWc } from 'src/wc/list';
+import { listCollectionWc } from 'src/wc/list-collection';
 import { listItemWc } from 'src/wc/list-item';
 import { menuWc } from 'src/wc/menu';
 import { modalWc } from 'src/wc/modal';
@@ -80,6 +83,7 @@ export const webComponents: Partial<Record<MetaComponentName, WebComponentDemo>>
     Button: buttonWc,
     Calendar: calendarWc,
     Card: cardWc,
+    CardSummary: cardSummaryWc,
     Carousel: carouselWc,
     Checkbox: checkboxWc,
     CheckboxGroup: checkboxGroupWc,
@@ -99,6 +103,8 @@ export const webComponents: Partial<Record<MetaComponentName, WebComponentDemo>>
     InputNumber: inputNumberWc,
     InputPhone: inputPhoneWc,
     Link: linkWc,
+    List: listWc,
+    ListCollection: listCollectionWc,
     ListItem: listItemWc,
     Menu: menuWc,
     Modal: modalWc,

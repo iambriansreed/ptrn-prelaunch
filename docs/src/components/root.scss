@@ -76,9 +76,9 @@ p {
     max-width: 90ch;
 }
 
-// Docs text, not the demos inside it: headings break into lines of even length, and paragraphs keep to prose.css's
+// Docs text, not the demos inside it (a Prose demo is data-ptrn as well as data-prose, and keeps its own look): headings break into lines of even length, and paragraphs keep to prose.css's
 // reading measure and avoid a last line of one word.
-:is([data-page][data-flow], [data-page] [data-flow], [data-page] [data-prose]) {
+:is([data-page][data-flow], [data-page] [data-flow], [data-page] [data-prose]:where(:not([data-ptrn]))) {
     > :where(h1, h2, h3, h4, h5, h6) {
         text-wrap: balance;
     }
@@ -1183,7 +1183,11 @@ body[data-ptrn-code-demo] {
 
 // Page heads. A docs page opens with its title in the serif, light and large, the way the home page sets its titles,
 // and the sentence after it as a lede. The serif comes from the theme's tokens, so a theme that swaps it swaps it here.
-:is([data-page] [data-prose] > h1:first-child, [data-component-header] > h2, [data-page-title]) {
+:is(
+    [data-page] [data-prose]:where(:not([data-ptrn])) > h1:first-child,
+    [data-component-header] > h2,
+    [data-page-title]
+) {
     font-family: var(--usa-font-family-serif);
     font-size: clamp(var(--usa-font-size-serif-14), 4.4vw, var(--usa-font-size-serif-16));
     font-weight: 300;
@@ -1192,7 +1196,7 @@ body[data-ptrn-code-demo] {
     text-wrap: balance;
 }
 
-[data-page] [data-prose] > h1:first-child + p {
+[data-page] [data-prose]:where(:not([data-ptrn])) > h1:first-child + p {
     max-width: 52ch;
     color: var(--docs-muted);
     font-size: var(--usa-font-size-sans-8);
@@ -1201,13 +1205,13 @@ body[data-ptrn-code-demo] {
 
 // Sections open on a hairline with the title under it, so a long page reads as a run of chapters, not one column of
 // text. Prose spaces its own blocks (prose.css); this gives its sections the same wide step as the component pages.
-[data-page] [data-prose] > h2 {
+[data-page] [data-prose]:where(:not([data-ptrn])) > h2 {
     margin-top: var(--docs-space-section);
     padding-top: var(--usa-spacing-3);
     border-top: var(--usa-spacing-1px) solid var(--docs-hairline);
 }
 
-[data-page] [data-prose] > h3 {
+[data-page] [data-prose]:where(:not([data-ptrn])) > h3 {
     margin-top: var(--docs-space-subsection);
 }
 
@@ -1228,11 +1232,11 @@ body[data-ptrn-code-demo] {
 }
 
 @media (width < 640px) {
-    :is([data-page] [data-prose] > h1:first-child, [data-component-header] > h2) {
+    :is([data-page] [data-prose]:where(:not([data-ptrn])) > h1:first-child, [data-component-header] > h2) {
         font-size: var(--usa-font-size-serif-13);
     }
 
-    [data-page] [data-prose] > h1:first-child + p {
+    [data-page] [data-prose]:where(:not([data-ptrn])) > h1:first-child + p {
         font-size: var(--usa-font-size-sans-6);
     }
 }
