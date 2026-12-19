@@ -213,6 +213,8 @@
             "types": "./dist/components/ChipGroup/*.d.ts",
             "default": "./dist/components/ChipGroup/*.js"
         },
+        "./ComboBox": "./dist/components/ComboBox/index.js",
+        "./ComboBox/*": "./dist/components/ComboBox/*.js",
         "./DatePicker": {
             "types": "./dist/components/DatePicker/index.d.ts",
             "default": "./dist/components/DatePicker/index.js"
@@ -309,6 +311,8 @@
             "types": "./dist/components/Flex/*.d.ts",
             "default": "./dist/components/Flex/*.js"
         },
+        "./Form": "./dist/components/Form/index.js",
+        "./Form/*": "./dist/components/Form/*.js",
         "./Grid": {
             "types": "./dist/components/Grid/index.d.ts",
             "default": "./dist/components/Grid/index.js"
@@ -349,6 +353,8 @@
             "types": "./dist/components/InputField/*.d.ts",
             "default": "./dist/components/InputField/*.js"
         },
+        "./InputMask": "./dist/components/InputMask/index.js",
+        "./InputMask/*": "./dist/components/InputMask/*.js",
         "./InputNumber": {
             "types": "./dist/components/InputNumber/index.d.ts",
             "default": "./dist/components/InputNumber/index.js"

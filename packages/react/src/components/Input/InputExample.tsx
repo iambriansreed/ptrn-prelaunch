@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Input, InputProps } from '.';
 import { Field } from '-/components/Field';
+import { INPUT_MASKS } from '-/components/InputMask';
 import { ComponentExample } from '-/utils/demo';
 
 export type InputExampleProps = InputProps & { label: string; description?: string };
@@ -20,6 +21,7 @@ export const InputExample: ComponentExample<InputExampleProps> = {
             propState: {
                 value: '',
                 type: 'number',
+                mask: undefined,
                 leading: '$',
                 trailing: undefined,
                 placeholder: '0.00',
@@ -33,6 +35,7 @@ export const InputExample: ComponentExample<InputExampleProps> = {
             propState: {
                 value: '',
                 type: 'number',
+                mask: undefined,
                 leading: undefined,
                 trailing: '%',
                 placeholder: '0',
@@ -46,12 +49,69 @@ export const InputExample: ComponentExample<InputExampleProps> = {
             propState: {
                 value: '',
                 type: 'number',
+                mask: undefined,
                 leading: undefined,
                 placeholder: '0',
                 trailing: 'Acre(s)',
                 name: 'dimension',
                 label: 'Land size',
                 description: 'Round to the nearest tenth of an acre.',
+            },
+        },
+        {
+            label: 'Mask: phone',
+            propState: {
+                value: '',
+                type: 'text',
+                mask: 'phone',
+                leading: undefined,
+                trailing: undefined,
+                placeholder: undefined,
+                name: 'tel',
+                label: 'US telephone number',
+                description: INPUT_MASKS.phone.example,
+            },
+        },
+        {
+            label: 'Mask: SSN',
+            propState: {
+                value: '',
+                type: 'text',
+                mask: 'ssn',
+                leading: undefined,
+                trailing: undefined,
+                placeholder: undefined,
+                name: 'ssn',
+                label: 'Social Security number',
+                description: INPUT_MASKS.ssn.example,
+            },
+        },
+        {
+            label: 'Mask: ZIP code',
+            propState: {
+                value: '',
+                type: 'text',
+                mask: 'zip',
+                leading: undefined,
+                trailing: undefined,
+                placeholder: undefined,
+                name: 'zip',
+                label: 'ZIP code',
+                description: INPUT_MASKS.zip.example,
+            },
+        },
+        {
+            label: 'Mask: alphanumeric',
+            propState: {
+                value: '',
+                type: 'text',
+                mask: 'alphanumeric',
+                leading: undefined,
+                trailing: undefined,
+                placeholder: undefined,
+                name: 'postal-code',
+                label: 'Alphanumeric',
+                description: INPUT_MASKS.alphanumeric.example,
             },
         },
     ],

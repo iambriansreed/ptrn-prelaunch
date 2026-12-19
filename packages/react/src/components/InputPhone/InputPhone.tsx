@@ -5,6 +5,7 @@ import { ReactNode, useMemo, useRef, useState } from 'react';
 import { Button } from '-/components/Button';
 import { useFieldLabelId } from '-/components/Field/context';
 import { Input, InputProps } from '-/components/Input';
+import { InputMaskDefinition } from '-/components/InputMask';
 import { ListItem } from '-/components/ListItem';
 import { Menu } from '-/components/Menu';
 import { useArrowNavigation } from '-/hooks/useArrowNavigation';
@@ -166,17 +167,16 @@ export function InputPhone({
 
     const callingCode = useMemo(() => getCountryCallingCode(countryCode), [countryCode]);
 
-    const handleChange = (newValue?: string) => {
-        const numericChange = value?.replace(/\D/g, '') !== newValue?.replace(/\D/g, '');
-
-        // only format if the numeric value has changed
-        if (!disableFormatting && numericChange) {
-            const formatter = new AsYouType(countryCode);
-            newValue = formatter.input(`${newValue}`);
-        }
-
-        onChange(newValue, countryCode);
-    };
+    // The number is masked with InputMask: digits only, formatted for the country as they are typed. A country's
+    // numbers vary in length, so the mask is a format function rather than a fixed template.
+    const mask = useMemo<InputMaskDefinition>(
+        () => ({
+            format: disableFormatting ? (next) => next : (next) => new AsYouType(countryCode).input(next),
+            accept: /[0-9]/,
+            inputMode: 'tel',
+        }),
+        [countryCode, disableFormatting],
+    );
 
     return (
         <>
@@ -189,17 +189,6 @@ export function InputPhone({
                     containerRef={elements.setReference}
                     disabled={disabled}
                     id={id}
-                    // The input, not the Input container, takes the phone keypad and the digit filter, so the
-                    // country and clear buttons in the field keep their own keys.
-                    inputProps={{
-                        inputMode: 'tel',
-                        onKeyDown: (event) => {
-                            // Ignore keys that would type a non-digit. Shortcuts (Ctrl or Cmd with V, C, X, A, Z) get
-                            // through, so a number can still be pasted, copied and selected.
-                            if (event.ctrlKey || event.metaKey || event.altKey) return;
-                            if (event.key.length === 1 && !/[0-9]/.test(event.key)) event.preventDefault();
-                        },
-                    }}
                     inputRef={(node) => {
                         inputRef?.(node);
                         inputInternalRef.current = node;
@@ -249,8 +238,11 @@ export function InputPhone({
                             <SvgExpandMore />
                         </Button>
                     }
+                    // The mask puts the phone keypad and the digit filter on the input, not the Input container, so
+                    // the country and clear buttons in the field keep their own keys.
+                    mask={mask}
                     name={name}
-                    onChange={handleChange}
+                    onChange={(next) => onChange(next, countryCode)}
                     owner="input-phone"
                     readOnly={readOnly}
                     required={required}

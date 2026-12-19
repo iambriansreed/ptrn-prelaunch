@@ -1,0 +1,37 @@
+// The unfilled part of a masked Input, drawn over the native input. The typed part is invisible and only holds the
+// width of what is typed, so the underscores start where the text ends.
+[data-ptrn='input'] [data-input-mask-shell] {
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    height: var(--field-height);
+    min-width: 0;
+
+    [data-main-input] {
+        font: var(--field-font);
+        color: var(--theme-body-text-color);
+        height: 100%;
+        min-width: 0;
+    }
+}
+
+[data-ptrn-utility='input-mask'] {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    font: var(--field-font);
+    color: var(--theme-color-base-dark);
+    white-space: pre;
+    pointer-events: none;
+    overflow: hidden;
+
+    [data-typed] {
+        visibility: hidden;
+    }
+
+    @media (forced-colors: active) {
+        color: GrayText;
+    }
+}
