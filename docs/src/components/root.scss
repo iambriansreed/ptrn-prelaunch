@@ -750,6 +750,13 @@ section[data-variants] {
         min-width: 0;
     }
 
+    // The name, the menu button and the controls on the right keep their size; only the build label gives way.
+    [data-menu-button],
+    [data-identity],
+    [data-navbar-right] {
+        flex-shrink: 0;
+    }
+
     [data-menu-button] {
         // The button stays 48px for the pointer; only the glyph grows. The margin takes back what the button's own
         // space around the glyph would add to the gap.
@@ -805,12 +812,6 @@ section[data-variants] {
         text-overflow: ellipsis;
     }
 
-    @media (width < 1024px) {
-        [data-build] {
-            display: none;
-        }
-    }
-
     // On phones the search button keeps its icon and its accessible name, not its text.
     @media (width < 640px) {
         padding: 0 var(--usa-spacing-1);
@@ -832,6 +833,11 @@ section[data-variants] {
         }
 
         [data-search-text] {
+            display: none;
+        }
+
+        // A phone has no room for the build label beside the name and the buttons.
+        [data-build] {
             display: none;
         }
     }
