@@ -64,6 +64,10 @@
             "types": "./dist/components/Button/index.d.ts",
             "default": "./dist/components/Button/index.js"
         },
+        "./ButtonGroup": {
+            "types": "./dist/components/ButtonGroup/index.d.ts",
+            "default": "./dist/components/ButtonGroup/index.js"
+        },
         "./Calendar": {
             "types": "./dist/components/Calendar/index.d.ts",
             "default": "./dist/components/Calendar/index.js"
@@ -184,6 +188,10 @@
             "types": "./dist/components/Popover/index.d.ts",
             "default": "./dist/components/Popover/index.js"
         },
+        "./ProcessList": {
+            "types": "./dist/components/ProcessList/index.d.ts",
+            "default": "./dist/components/ProcessList/index.js"
+        },
         "./ProgressBar": {
             "types": "./dist/components/ProgressBar/index.d.ts",
             "default": "./dist/components/ProgressBar/index.js"
@@ -195,10 +203,6 @@
         "./ProgressionStepper": {
             "types": "./dist/components/ProgressionStepper/index.d.ts",
             "default": "./dist/components/ProgressionStepper/index.js"
-        },
-        "./ProgressionStepperBar": {
-            "types": "./dist/components/ProgressionStepperBar/index.d.ts",
-            "default": "./dist/components/ProgressionStepperBar/index.js"
         },
         "./RadioGroup": {
             "types": "./dist/components/RadioGroup/index.d.ts",
@@ -239,6 +243,10 @@
         "./Snackbar": {
             "types": "./dist/components/Snackbar/index.d.ts",
             "default": "./dist/components/Snackbar/index.js"
+        },
+        "./StepIndicator": {
+            "types": "./dist/components/StepIndicator/index.d.ts",
+            "default": "./dist/components/StepIndicator/index.js"
         },
         "./Switch": {
             "types": "./dist/components/Switch/index.d.ts",
@@ -313,7 +321,7 @@
         "test": "playwright test",
         "prepack": "node ../../scripts/copy-license.mjs",
         "postpack": "node ../../scripts/copy-license.mjs --clean",
-        "check:css-vars": "node ../../scripts/check-css-vars.mjs src"
+        "check:css-vars": "node ../../scripts/check-css-vars.mjs src --base src/styles/_inherited.scss"
     },
     "dependencies": {
         "libphonenumber-js": "^1.12.9",

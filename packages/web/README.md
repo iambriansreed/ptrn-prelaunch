@@ -15,6 +15,7 @@ One line per component, in name order:
 - `ptrn-banner-official`
 - `ptrn-breadcrumb`, `ptrn-breadcrumb-item`
 - `ptrn-button`
+- `ptrn-button-group`
 - `ptrn-calendar`
 - `ptrn-card`
 - `ptrn-card-summary`
@@ -49,10 +50,10 @@ One line per component, in name order:
 - `ptrn-pagination`
 - `ptrn-password`
 - `ptrn-popover`
+- `ptrn-process-list`, `ptrn-process-list-item`
 - `ptrn-progress-bar`
 - `ptrn-progress-circle`
 - `ptrn-progression-stepper`, `ptrn-progression-stepper-item`
-- `ptrn-progression-stepper-bar`
 - `ptrn-radio-group`, `ptrn-radio-group-item`
 - `ptrn-rating`
 - `ptrn-search`, `ptrn-search-item`
@@ -63,6 +64,7 @@ One line per component, in name order:
 - `ptrn-skeleton-text`
 - `ptrn-slider`
 - `ptrn-snackbar`, `ptrn-snackbar-manager`
+- `ptrn-step-indicator`, `ptrn-step-indicator-item`
 - `ptrn-switch`
 - `ptrn-switch-option`
 - `ptrn-tab-group`, `ptrn-tab-group-item`

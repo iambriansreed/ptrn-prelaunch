@@ -76,7 +76,7 @@ ul[data-ptrn-utility='tab-list'][data-ptrn='bottom-navigation'] {
         left: 0;
         background: var(--theme-body-background-color);
         box-shadow: 0 -2px 8px -2px var(--usa-color-black-transparent-10);
-        z-index: var(--z-index-button-dock);
+        z-index: var(--z-index-dock);
     }
 }
 

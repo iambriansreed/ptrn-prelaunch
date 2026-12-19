@@ -8,6 +8,7 @@ import { bannerAlertWc } from 'src/wc/banner-alert';
 import { bannerOfficialWc } from 'src/wc/banner-official';
 import { breadcrumbWc } from 'src/wc/breadcrumb';
 import { buttonWc } from 'src/wc/button';
+import { buttonGroupWc } from 'src/wc/button-group';
 import { calendarWc } from 'src/wc/calendar';
 import { cardWc } from 'src/wc/card';
 import { cardSummaryWc } from 'src/wc/card-summary';
@@ -46,10 +47,10 @@ import { pageControlWc } from 'src/wc/page-control';
 import { paginationWc } from 'src/wc/pagination';
 import { passwordWc } from 'src/wc/password';
 import { popoverWc } from 'src/wc/popover';
+import { processListWc } from 'src/wc/process-list';
 import { progressBarWc } from 'src/wc/progress-bar';
 import { progressCircleWc } from 'src/wc/progress-circle';
 import { progressionStepperWc } from 'src/wc/progression-stepper';
-import { progressionStepperBarWc } from 'src/wc/progression-stepper-bar';
 import { radioGroupWc } from 'src/wc/radio-group';
 import { radioGroupFieldWc } from 'src/wc/radio-group-field';
 import { ratingWc } from 'src/wc/rating';
@@ -61,6 +62,7 @@ import { skeletonWc } from 'src/wc/skeleton';
 import { skeletonTextWc } from 'src/wc/skeleton-text';
 import { sliderWc } from 'src/wc/slider';
 import { snackbarWc } from 'src/wc/snackbar';
+import { stepIndicatorWc } from 'src/wc/step-indicator';
 import { switchWc } from 'src/wc/switch';
 import { switchOptionWc } from 'src/wc/switch-option';
 import { tabGroupWc } from 'src/wc/tab-group';
@@ -86,6 +88,7 @@ export const webComponents: Partial<Record<MetaComponentName, WebComponentDemo>>
     BannerOfficial: bannerOfficialWc,
     Breadcrumb: breadcrumbWc,
     Button: buttonWc,
+    ButtonGroup: buttonGroupWc,
     Calendar: calendarWc,
     Card: cardWc,
     CardSummary: cardSummaryWc,
@@ -123,10 +126,10 @@ export const webComponents: Partial<Record<MetaComponentName, WebComponentDemo>>
     Pagination: paginationWc,
     Password: passwordWc,
     Popover: popoverWc,
+    ProcessList: processListWc,
     ProgressBar: progressBarWc,
     ProgressCircle: progressCircleWc,
     ProgressionStepper: progressionStepperWc,
-    ProgressionStepperBar: progressionStepperBarWc,
     RadioGroup: radioGroupWc,
     RadioGroupField: radioGroupFieldWc,
     Rating: ratingWc,
@@ -138,6 +141,7 @@ export const webComponents: Partial<Record<MetaComponentName, WebComponentDemo>>
     SkeletonText: skeletonTextWc,
     Slider: sliderWc,
     Snackbar: snackbarWc,
+    StepIndicator: stepIndicatorWc,
     Switch: switchWc,
     SwitchOption: switchOptionWc,
     TabGroup: tabGroupWc,
