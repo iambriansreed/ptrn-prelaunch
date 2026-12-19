@@ -36,6 +36,13 @@ const inputAttributes = (props: DemoProps): Attributes => ({
     maxlength: typeof props.maxLength === 'number' ? props.maxLength : undefined,
     'show-character-count': flag(props.showCharacterCount),
     'requirements-heading': props.requirements?.length ? props.requirementsHeading || undefined : undefined,
+    // A preset name; a custom template is written as the template itself.
+    mask:
+        typeof props.mask === 'string'
+            ? props.mask
+            : props.mask && 'template' in props.mask
+              ? props.mask.template
+              : undefined,
 });
 
 const slotText = (node: ReactNode) => (typeof node === 'string' || typeof node === 'number' ? String(node) : '');

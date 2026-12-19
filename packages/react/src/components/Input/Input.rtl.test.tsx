@@ -137,6 +137,20 @@ describeBehaviors(spec, {
         expect(items[1]).not.toHaveAttribute('data-met');
         expect(screen.getByRole('list', { name: 'Code requirements' })).toBeInTheDocument();
     },
+    mask: async () => {
+        const user = userEvent.setup();
+        const onChange = jest.fn();
+        render(<Subject mask="phone" onChange={onChange} value="123" />);
+
+        await user.type(input(), 'a');
+        expect(onChange).not.toHaveBeenCalled();
+
+        await user.type(input(), '4');
+        expect(onChange).toHaveBeenLastCalledWith('123-4', expect.anything());
+        const mask = document.querySelector('[data-ptrn-utility="input-mask"]');
+        expect(mask).toHaveAttribute('aria-hidden', 'true');
+        expect(mask).toHaveTextContent('123-___-____');
+    },
     'axe-clean': async () => {
         await hasNoBasicA11yIssues(<Subject />)();
         await hasNoBasicA11yIssues(

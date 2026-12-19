@@ -10,6 +10,11 @@ export const spec: ComponentSpec = {
         },
         { part: 'input', description: 'A native input of type text, number or password.' },
         {
+            part: 'mask',
+            description:
+                'With mask, the unfilled template drawn over the input as underscores, aria-hidden (InputMask).',
+        },
+        {
             part: 'leading and trailing',
             description: 'Optional content on either side: a symbol, an icon or a button.',
         },
@@ -58,6 +63,11 @@ export const spec: ComponentSpec = {
             id: 'validation-checklist',
             description:
                 'With requirements, a checklist under the field describes the input and marks each requirement met as the value meets it.',
+        },
+        {
+            id: 'mask',
+            description:
+                'With mask, typing calls onChange with the value fitted to the template ("123-45" for phone), keys the mask does not take are ignored, and the unfilled template shows as underscores, hidden from assistive technology. See InputMask.',
         },
         { id: 'axe-clean', description: 'A labelled input passes axe-core.' },
     ],

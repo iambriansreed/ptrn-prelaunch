@@ -1,7 +1,7 @@
 import { jest } from '@jest/globals';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
-import { SearchBar, SearchBarProps } from './SearchBar';
+import { Search, SearchProps } from './Search';
 import { spec } from './spec';
 import { hasNoBasicA11yIssues } from '-/rtl/hasNoBasicA11yIssues';
 import { describeBehaviors } from '-/rtl/spec';
@@ -9,11 +9,11 @@ import { render, screen, waitFor, within } from '-/rtl/util';
 
 const ITEMS = [{ label: 'Apple pie' }, { label: 'Apple tart' }, { label: 'Banana split' }, { label: 'Cherry tart' }];
 
-/** A SearchBar that keeps what is typed, as an app would. */
-function Stateful({ onChange, ...props }: Partial<SearchBarProps>) {
+/** A Search that keeps what is typed, as an app would. */
+function Stateful({ onChange, ...props }: Partial<SearchProps>) {
     const [value, setValue] = useState('');
     return (
-        <SearchBar
+        <Search
             aria-label="Desserts"
             items={ITEMS}
             name="dessert"
@@ -34,7 +34,7 @@ const active = () => document.getElementById(field().getAttribute('aria-activede
 const visibleOptions = () =>
     screen.getAllByRole('option', { hidden: true }).filter((option) => !option.hasAttribute('aria-disabled'));
 
-describe('SearchBar (RTL)', () => {
+describe('Search (RTL)', () => {
     it('renders', () => {
         render(<Stateful />);
 
@@ -147,6 +147,38 @@ describeBehaviors(spec, {
         expect(isOpen()).toBe(false);
         expect(field()).not.toHaveAttribute('aria-activedescendant');
         expect(screen.queryByText('No results found')).not.toBeInTheDocument();
+    },
+    landmark: () => {
+        const { rerender } = render(<Stateful />);
+        expect(screen.getByRole('search').tagName).toBe('DIV');
+
+        rerender(<Stateful onSubmit={() => {}} />);
+        expect(screen.getByRole('search').tagName).toBe('FORM');
+        expect(within(screen.getByRole('search')).getByRole('combobox', { name: 'Desserts' })).toBeInTheDocument();
+    },
+    'submit-button': () => {
+        const { rerender } = render(<Stateful />);
+        const button = screen.getByRole('button', { name: 'Search' });
+        expect(button).toHaveAttribute('type', 'submit');
+        expect(button).toHaveTextContent('Search');
+
+        rerender(<Stateful size="small" submitLabel="Find" />);
+        expect(screen.getByRole('button', { name: 'Find' })).not.toHaveTextContent('Find');
+
+        rerender(<Stateful hideSubmitButton />);
+        expect(screen.queryByRole('button', { name: 'Search' })).not.toBeInTheDocument();
+    },
+    submit: async () => {
+        const user = userEvent.setup();
+        const onSubmit = jest.fn();
+        render(<Stateful items={undefined} onSubmit={onSubmit} />);
+
+        await user.type(field(), 'pie');
+        await user.click(screen.getByRole('button', { name: 'Search' }));
+        expect(onSubmit).toHaveBeenLastCalledWith('pie');
+
+        await user.type(field(), 's{Enter}');
+        expect(onSubmit).toHaveBeenLastCalledWith('pies');
     },
     'axe-clean': async () => {
         await hasNoBasicA11yIssues(<Stateful />)();

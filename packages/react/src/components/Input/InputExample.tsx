@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Input, InputProps } from '.';
 import { Field } from '-/components/Field';
+import { INPUT_MASKS } from '-/components/InputMask';
 import { ComponentExample } from '-/utils/demo';
 
 export type InputExampleProps = InputProps & { label: string; description?: string };
@@ -20,6 +21,7 @@ export const InputExample: ComponentExample<InputExampleProps> = {
             propState: {
                 value: '',
                 type: 'number',
+                mask: undefined,
                 leading: '$',
                 trailing: undefined,
                 placeholder: '0.00',
@@ -36,6 +38,7 @@ export const InputExample: ComponentExample<InputExampleProps> = {
             propState: {
                 value: '',
                 type: 'number',
+                mask: undefined,
                 leading: undefined,
                 trailing: '%',
                 placeholder: '0',
@@ -52,6 +55,7 @@ export const InputExample: ComponentExample<InputExampleProps> = {
             propState: {
                 value: '',
                 type: 'number',
+                mask: undefined,
                 leading: undefined,
                 placeholder: '0',
                 trailing: 'Acre(s)',
@@ -77,6 +81,7 @@ export const InputExample: ComponentExample<InputExampleProps> = {
                 maxLength: 25,
                 showCharacterCount: true,
                 requirements: undefined,
+                mask: undefined,
             },
         },
         {
@@ -98,6 +103,75 @@ export const InputExample: ComponentExample<InputExampleProps> = {
                     { label: 'Use at least one number', test: '\\d' },
                     { label: 'Use at least 8 characters', test: '^.{8,}$' },
                 ],
+                mask: undefined,
+            },
+        },
+        {
+            label: 'Mask: phone',
+            propState: {
+                value: '',
+                type: 'text',
+                mask: 'phone',
+                maxLength: undefined,
+                showCharacterCount: false,
+                requirements: undefined,
+                leading: undefined,
+                trailing: undefined,
+                placeholder: undefined,
+                name: 'tel',
+                label: 'US telephone number',
+                description: INPUT_MASKS.phone.example,
+            },
+        },
+        {
+            label: 'Mask: SSN',
+            propState: {
+                value: '',
+                type: 'text',
+                mask: 'ssn',
+                maxLength: undefined,
+                showCharacterCount: false,
+                requirements: undefined,
+                leading: undefined,
+                trailing: undefined,
+                placeholder: undefined,
+                name: 'ssn',
+                label: 'Social Security number',
+                description: INPUT_MASKS.ssn.example,
+            },
+        },
+        {
+            label: 'Mask: ZIP code',
+            propState: {
+                value: '',
+                type: 'text',
+                mask: 'zip',
+                maxLength: undefined,
+                showCharacterCount: false,
+                requirements: undefined,
+                leading: undefined,
+                trailing: undefined,
+                placeholder: undefined,
+                name: 'zip',
+                label: 'ZIP code',
+                description: INPUT_MASKS.zip.example,
+            },
+        },
+        {
+            label: 'Mask: alphanumeric',
+            propState: {
+                value: '',
+                type: 'text',
+                mask: 'alphanumeric',
+                maxLength: undefined,
+                showCharacterCount: false,
+                requirements: undefined,
+                leading: undefined,
+                trailing: undefined,
+                placeholder: undefined,
+                name: 'postal-code',
+                label: 'Alphanumeric',
+                description: INPUT_MASKS.alphanumeric.example,
             },
         },
     ],

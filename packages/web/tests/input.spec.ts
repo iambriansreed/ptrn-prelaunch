@@ -23,6 +23,7 @@ const PRESETS = {
     Percent: `<ptrn-input label="Growth rate" helper-text="The expected change over one year." name="percent" placeholder="0" type="number"><span slot="trailing">%</span></ptrn-input>`,
     Dimension: `<ptrn-input label="Land size" helper-text="Round to the nearest tenth of an acre." name="dimension" placeholder="0" type="number"><span slot="trailing">Acre(s)</span></ptrn-input>`,
     Error: `<ptrn-input label="Email address" error-message="Enter an email address" name="email" required></ptrn-input>`,
+    'Mask: SSN': `<ptrn-input label="Social Security number" helper-text="For example, 123 45 6789" mask="ssn" name="ssn"></ptrn-input>`,
 };
 
 const column = (html: string) => `<div style="width: 320px">${html}</div>`;
@@ -230,6 +231,25 @@ describeBehaviors(spec, {
         await textbox(page).fill('Abc1');
         await expect(items.nth(1)).toHaveAttribute('data-met');
         await expect(items.nth(1)).toHaveText(/One uppercase letter\s*, met/);
+    },
+    mask: async ({ page }) => {
+        await mount(page, column(input('mask="phone" value=""')));
+        const values = await recordChanges(page);
+        const mask = page.locator('ptrn-input [data-ptrn-utility="input-mask"]');
+
+        await expect(mask).toHaveAttribute('aria-hidden', 'true');
+        await expect(mask).toHaveText('___-___-____');
+
+        await textbox(page).pressSequentially('12a34');
+        await expect(textbox(page)).toHaveValue('123-4');
+        expect((await values()).values.at(-1)).toBe('123-4');
+        await expect(textbox(page)).toHaveAttribute('inputmode', 'numeric');
+        await expect(textbox(page)).toHaveAttribute('maxlength', '12');
+        expect(await mask.evaluate((el) => el.textContent)).toBe('123-4__-____');
+
+        await mount(page, column(input('mask="99/99" value=""')));
+        await textbox(page).pressSequentially('1226');
+        await expect(textbox(page)).toHaveValue('12/26');
     },
     'axe-clean': async ({ page }) => {
         for (const html of [...Object.values(PRESETS), input()]) {

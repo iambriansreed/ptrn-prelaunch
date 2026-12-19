@@ -237,6 +237,14 @@
             "types": "./dist/components/ChipGroup/*.d.ts",
             "default": "./dist/components/ChipGroup/*.js"
         },
+        "./ComboBox": {
+            "types": "./dist/components/ComboBox/index.d.ts",
+            "default": "./dist/components/ComboBox/index.js"
+        },
+        "./ComboBox/*": {
+            "types": "./dist/components/ComboBox/*.d.ts",
+            "default": "./dist/components/ComboBox/*.js"
+        },
         "./DateMemorable": {
             "types": "./dist/components/DateMemorable/index.d.ts",
             "default": "./dist/components/DateMemorable/index.js"
@@ -365,6 +373,14 @@
             "types": "./dist/components/Footer/*.d.ts",
             "default": "./dist/components/Footer/*.js"
         },
+        "./Form": {
+            "types": "./dist/components/Form/index.d.ts",
+            "default": "./dist/components/Form/index.js"
+        },
+        "./Form/*": {
+            "types": "./dist/components/Form/*.d.ts",
+            "default": "./dist/components/Form/*.js"
+        },
         "./Grid": {
             "types": "./dist/components/Grid/index.d.ts",
             "default": "./dist/components/Grid/index.js"
@@ -412,6 +428,14 @@
         "./InputField/*": {
             "types": "./dist/components/InputField/*.d.ts",
             "default": "./dist/components/InputField/*.js"
+        },
+        "./InputMask": {
+            "types": "./dist/components/InputMask/index.d.ts",
+            "default": "./dist/components/InputMask/index.js"
+        },
+        "./InputMask/*": {
+            "types": "./dist/components/InputMask/*.d.ts",
+            "default": "./dist/components/InputMask/*.js"
         },
         "./InputNumber": {
             "types": "./dist/components/InputNumber/index.d.ts",
@@ -686,13 +710,13 @@
             "types": "./dist/components/Scrim/*.d.ts",
             "default": "./dist/components/Scrim/*.js"
         },
-        "./SearchBar": {
-            "types": "./dist/components/SearchBar/index.d.ts",
-            "default": "./dist/components/SearchBar/index.js"
+        "./Search": {
+            "types": "./dist/components/Search/index.d.ts",
+            "default": "./dist/components/Search/index.js"
         },
-        "./SearchBar/*": {
-            "types": "./dist/components/SearchBar/*.d.ts",
-            "default": "./dist/components/SearchBar/*.js"
+        "./Search/*": {
+            "types": "./dist/components/Search/*.d.ts",
+            "default": "./dist/components/Search/*.js"
         },
         "./SegmentedControl": {
             "types": "./dist/components/SegmentedControl/index.d.ts",

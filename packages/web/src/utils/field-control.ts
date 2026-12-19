@@ -14,7 +14,7 @@ export const FIELD_IDS = {
 /** The `detail` of `ptrn-change`. */
 export type FieldChangeDetail<Value = string> = { value: Value };
 
-type ValidityAnchor = HTMLInputElement | HTMLTextAreaElement;
+type ValidityAnchor = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 
 const VALIDITY_FLAGS = [
     'badInput',
@@ -175,7 +175,7 @@ export class FieldControl extends LitElement {
 
     /**
      * Fires `ptrn-change` (and `change`, for code that listens the native way) after a user-driven change. `extra` adds
-     * to the detail, as the item a SearchBar result was chosen from.
+     * to the detail, as the item a Search result was chosen from.
      */
     protected _emitChange<Value>(value: Value, extra: Record<string, unknown> = {}) {
         emit<FieldChangeDetail<Value>>(this, 'ptrn-change', { ...extra, value });

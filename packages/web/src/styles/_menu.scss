@@ -1,4 +1,4 @@
-// The floating list a control opens (SearchBar results, InputPhone countries): the React Menu (menu.scss) holding
+// The floating list a control opens (Search results, InputPhone countries): the React Menu (menu.scss) holding
 // ListItem options (list-item.scss), with the "No results found" row. It is a manual popover in the top layer,
 // anchored under the element's Input box (`anchor-name: --ptrn-field`) at its width, and flips above it when there
 // is no room below, as the React floating list does.

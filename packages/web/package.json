@@ -208,9 +208,9 @@
             "types": "./dist/components/Rating/index.d.ts",
             "default": "./dist/components/Rating/index.js"
         },
-        "./SearchBar": {
-            "types": "./dist/components/SearchBar/index.d.ts",
-            "default": "./dist/components/SearchBar/index.js"
+        "./Search": {
+            "types": "./dist/components/Search/index.d.ts",
+            "default": "./dist/components/Search/index.js"
         },
         "./SegmentedControl": {
             "types": "./dist/components/SegmentedControl/index.d.ts",
@@ -299,6 +299,10 @@
         "./DatePickerRange": {
             "types": "./dist/components/DatePickerRange/index.d.ts",
             "default": "./dist/components/DatePickerRange/index.js"
+        },
+        "./ComboBox": {
+            "types": "./dist/components/ComboBox/index.d.ts",
+            "default": "./dist/components/ComboBox/index.js"
         }
     },
     "scripts": {

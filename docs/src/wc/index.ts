@@ -18,6 +18,7 @@ import { checkboxGroupFieldWc } from 'src/wc/checkbox-group-field';
 import { checkboxOptionWc } from 'src/wc/checkbox-option';
 import { chipWc } from 'src/wc/chip';
 import { chipGroupWc } from 'src/wc/chip-group';
+import { comboBoxWc } from 'src/wc/combo-box';
 import { dateMemorableWc } from 'src/wc/date-memorable';
 import { datePickerWc } from 'src/wc/date-picker';
 import { datePickerRangeWc } from 'src/wc/date-picker-range';
@@ -52,7 +53,7 @@ import { progressionStepperBarWc } from 'src/wc/progression-stepper-bar';
 import { radioGroupWc } from 'src/wc/radio-group';
 import { radioGroupFieldWc } from 'src/wc/radio-group-field';
 import { ratingWc } from 'src/wc/rating';
-import { searchBarWc } from 'src/wc/search-bar';
+import { searchWc } from 'src/wc/search';
 import { segmentedControlWc } from 'src/wc/segmented-control';
 import { selectWc } from 'src/wc/select';
 import { siteAlertWc } from 'src/wc/site-alert';
@@ -95,6 +96,7 @@ export const webComponents: Partial<Record<MetaComponentName, WebComponentDemo>>
     CheckboxOption: checkboxOptionWc,
     Chip: chipWc,
     ChipGroup: chipGroupWc,
+    ComboBox: comboBoxWc,
     DateMemorable: dateMemorableWc,
     DatePicker: datePickerWc,
     DatePickerRange: datePickerRangeWc,
@@ -128,7 +130,7 @@ export const webComponents: Partial<Record<MetaComponentName, WebComponentDemo>>
     RadioGroup: radioGroupWc,
     RadioGroupField: radioGroupFieldWc,
     Rating: ratingWc,
-    SearchBar: searchBarWc,
+    Search: searchWc,
     SegmentedControl: segmentedControlWc,
     Select: selectWc,
     SiteAlert: siteAlertWc,

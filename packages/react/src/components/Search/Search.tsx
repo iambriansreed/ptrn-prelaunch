@@ -1,6 +1,7 @@
-import './search-bar.scss';
+import './search.scss';
 import { SvgSearch } from '@ptrn/icons/Search';
-import { useEffect, useMemo, useState } from 'react';
+import { FormEvent, useEffect, useMemo, useState } from 'react';
+import { Button } from '-/components/Button';
 import { InputProps, Input } from '-/components/Input';
 import { ListItem, ListItemProps } from '-/components/ListItem';
 import { Menu } from '-/components/Menu';
@@ -16,13 +17,13 @@ import { sendAriaLiveMessage } from '-/utils/sendAriaLiveMessage';
 import { useIds } from '-/utils/useIds';
 
 /**
- * An option in a SearchBar component.
+ * An option in a Search component.
  *
  * Essentially the props for a ListItem.
  */
-export type SearchBarOption = Pick<ListItemProps, 'label' | 'leading' | 'trailing'>;
+export type SearchOption = Pick<ListItemProps, 'label' | 'leading' | 'trailing'>;
 
-export type SearchBarProps<O extends SearchBarOption = SearchBarOption> = Omit<
+export type SearchProps<O extends SearchOption = SearchOption> = Omit<
     FieldControlProps<string, O>,
     'invalid' | 'readOnly' | 'required'
 > &
@@ -54,7 +55,7 @@ export type SearchBarProps<O extends SearchBarOption = SearchBarOption> = Omit<
          *         { label: 'Jackfruit pudding' },
          *     ];
          *
-         * @type Array<SearchBarOption>
+         * @type Array<SearchOption>
          */
         items?: O[];
         /**
@@ -63,44 +64,57 @@ export type SearchBarProps<O extends SearchBarOption = SearchBarOption> = Omit<
          * @type multiline
          */
         noResultsMessage?: string;
+        /**
+         * Called with the text when the user presses Enter (with no result active) or the submit button. With it, the
+         * search is its own `<form role="search">`, as in USWDS; without it, the search is a `role="search"` region and
+         * the submit button submits the form around it.
+         */
+        onSubmit?: (value: string) => void;
+        /**
+         * The text of the submit button. At `small` the button shows only the search icon and this is its name.
+         *
+         * @default Search
+         */
+        submitLabel?: string;
+        /**
+         * Hides the submit button, for a search that acts as the user types. The field then shows a search icon.
+         *
+         * @default false
+         */
+        hideSubmitButton?: boolean;
     };
 
 /**
- * An input field that allows customers to input search queries and retrieve results.
+ * A search field with a submit button, as the USWDS search component has: the field and the button joined, in three
+ * sizes, the button showing "Search" at medium and large and only the search icon at small. It sits in a search
+ * landmark. Give it `items` and it also filters them into a list of results as the user types.
  *
  * @example
- *     import { SearchBar } from '@ptrn/react/SearchBar';
+ *     import { Search } from '@ptrn/react/Search';
  *
  *     () => {
- *         const [searchText, setSearchText] = useState('');
+ *         const [query, setQuery] = useState('');
+ *         const [submitted, setSubmitted] = useState('');
  *
  *         return (
- *             <SearchBar
- *                 aria-label="Search desserts"
- *                 items={[
- *                     { label: 'Apple pie' },
- *                     { label: 'Banana split' },
- *                     { label: 'Cherry tart' },
- *                     { label: 'Dragonfruit sorbet' },
- *                     { label: 'Elderberry jam' },
- *                     { label: 'Fig crumble' },
- *                     { label: 'Grape soda' },
- *                     { label: 'Honeydew smoothie' },
- *                     { label: 'Ice cream sandwich' },
- *                     { label: 'Jackfruit pudding' },
- *                 ]}
- *                 name="example-name"
- *                 placeholder="Search"
- *                 value={searchText}
- *                 onChange={setSearchText}
- *             />
+ *             <div style={{ maxWidth: 400 }}>
+ *                 <Search
+ *                     aria-label="Search"
+ *                     name="search"
+ *                     onChange={setQuery}
+ *                     onSubmit={setSubmitted}
+ *                     placeholder="Search the site"
+ *                     value={query}
+ *                 />
+ *                 {submitted && <p>{`Searching for ${submitted}`}</p>}
+ *             </div>
  *         );
  *     };
  *
- * @name SearchBar
+ * @name Search
  * @phase Stable
  */
-export function SearchBar<O extends SearchBarOption>({
+export function Search<O extends SearchOption>({
     items: itemsProp,
     noResultsMessage,
     placeholder = 'Search',
@@ -113,13 +127,17 @@ export function SearchBar<O extends SearchBarOption>({
     disabled = false,
     scrollLimit,
     trailing,
+    onSubmit,
+    submitLabel = 'Search',
+    hideSubmitButton = false,
     'aria-label': ariaLabel,
-}: SearchBarProps<O>) {
+}: SearchProps<O>) {
     const id = useId(idProp);
+    const Root = onSubmit ? 'form' : 'div';
     const menuId = `${id}-menu`;
     const noResultsId = `${id}-no-results`;
 
-    const items = useIds(`search-bar-${id}`, itemsProp || []);
+    const items = useIds(`search-${id}`, itemsProp || []);
 
     const [hasFocus, setHasFocus] = useState(false);
 
@@ -179,7 +197,20 @@ export function SearchBar<O extends SearchBarOption>({
 
     return (
         <>
-            <div data-ptrn="search-bar">
+            <Root
+                data-hide-submit={hideSubmitButton || undefined}
+                data-ptrn="search"
+                data-size={size}
+                onSubmit={
+                    onSubmit
+                        ? (event: FormEvent) => {
+                              event.preventDefault();
+                              onSubmit(value ?? '');
+                          }
+                        : undefined
+                }
+                role="search"
+            >
                 <Input
                     aria-label={ariaLabel}
                     autoComplete="off"
@@ -199,7 +230,7 @@ export function SearchBar<O extends SearchBarOption>({
                         if (!node) return;
                         inputRef?.(node);
                     }}
-                    leading={<SvgSearch />}
+                    leading={hideSubmitButton ? <SvgSearch /> : undefined}
                     name={name}
                     onChange={(str) => {
                         setDismissed(false);
@@ -232,13 +263,25 @@ export function SearchBar<O extends SearchBarOption>({
                         },
                         { preventDefault: true, stopPropagation: true },
                     )}
-                    owner="search-bar"
+                    owner="search"
                     placeholder={placeholder}
                     size={size}
                     trailing={trailing}
                     value={value}
                 />
-            </div>
+                {!hideSubmitButton && (
+                    <Button
+                        data-search-submit
+                        disabled={disabled}
+                        icon={size === 'small' ? <SvgSearch /> : undefined}
+                        iconOnly={size === 'small'}
+                        label={submitLabel}
+                        size={size}
+                        type="submit"
+                        variant="primary"
+                    />
+                )}
+            </Root>
             <Menu
                 aria-autocomplete={undefined}
                 as="div"
