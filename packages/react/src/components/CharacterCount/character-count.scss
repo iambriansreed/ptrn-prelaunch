@@ -1,0 +1,10 @@
+[data-ptrn-utility='character-count'] {
+    font: 400 var(--usa-font-size-sans-3) / 20px var(--usa-font-family-body);
+    color: var(--theme-color-base-dark);
+    margin: 0;
+
+    &[data-over] [data-character-count-message] {
+        font-weight: 700;
+        color: var(--theme-color-error-dark);
+    }
+}

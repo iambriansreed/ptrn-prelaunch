@@ -39,6 +39,11 @@ export const spec: ComponentSpec = {
             description:
                 "The input offers the browser's saved password: autocomplete is current-password unless autoComplete says otherwise (new-password on a sign-up form).",
         },
+        {
+            id: 'validation-checklist',
+            description:
+                'With requirements, a checklist under the field describes the password input and marks each requirement met as the value meets it.',
+        },
         { id: 'axe-clean', description: 'A labelled password field passes axe-core.' },
     ],
 };

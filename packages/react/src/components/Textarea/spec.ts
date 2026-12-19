@@ -26,6 +26,11 @@ export const spec: ComponentSpec = {
         },
         { id: 'states', description: 'disabled, readOnly, required and invalid reach the textarea and the container.' },
         { id: 'labelled', description: 'A Field label or aria-label names the textarea.' },
+        {
+            id: 'character-count',
+            description:
+                'With showCharacterCount and maxLength, a count shows under the field and describes the textarea; typing past maxLength is kept and marks it invalid. Without showCharacterCount, maxLength reaches the textarea.',
+        },
         { id: 'axe-clean', description: 'A labelled textarea passes axe-core.' },
     ],
 };

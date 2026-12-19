@@ -8,6 +8,23 @@ export const PasswordExample: ComponentExample<PasswordProps> = {
         'aria-label': 'Password',
     },
     containerStyle: { width: 320, padding: 0 },
+    presets: [
+        {
+            label: 'New password',
+            propState: {
+                'aria-label': 'Create a password',
+                name: 'new-password',
+                autoComplete: 'new-password',
+                requirementsHeading: 'Your password must have',
+                requirements: [
+                    { label: 'At least 12 characters', test: /^.{12,}$/ },
+                    { label: 'One uppercase and one lowercase letter', test: /(?=.*[a-z])(?=.*[A-Z])/ },
+                    { label: 'One number or symbol', test: /[\d\W]/ },
+                ],
+                value: '',
+            },
+        },
+    ],
 };
 
 export const Usage = () => {
