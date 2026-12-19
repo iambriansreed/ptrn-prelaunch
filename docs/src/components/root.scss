@@ -728,13 +728,38 @@ section[data-variants] {
         z-index: -1;
     }
 
+    // The menu button and the wordmark are set as a pair. The menu glyph is drawn as tall as the wordmark's x-height,
+    // and the x-height is lifted onto the bar's middle, so the top of the "p" lines up with the glyph's top bar and its
+    // baseline with the bottom bar. The descender hangs below, as it does in a line of text. The space from the glyph
+    // to the "p" matches the space from the "n" to the build label's rule.
+    // --brand-icon: the menu icon's size; its bars fill 3/4 of it across and 1/2 down (Menu.svg).
+    // --brand-gap: the white space on each side of the wordmark, ink to ink.
+    // --brand-bearing: the wordmark's own space before the "p", about 0.047em.
+    // --brand-lift: how far the wordmark moves up to put its x-height on the bar's middle.
     [data-header] {
+        --brand-icon: 34px;
+        --brand-gap: var(--usa-spacing-2);
+        --brand-bearing: 1.5px;
+        --brand-lift: 3px;
+
         margin-right: var(--usa-spacing-105);
         display: flex;
         flex-direction: row;
         align-items: center;
-        gap: var(--usa-spacing-1);
+        gap: 0;
         min-width: 0;
+    }
+
+    [data-menu-button] {
+        // The button stays 48px for the pointer; only the glyph grows. The margin takes back what the button's own
+        // space around the glyph would add to the gap.
+        margin-right: calc(var(--brand-gap) - (48px - var(--brand-icon) * 0.75) / 2 - var(--brand-bearing));
+
+        // Past the Button's own icon size for its large size.
+        &[data-size] [data-button-icon] svg {
+            width: var(--brand-icon);
+            height: var(--brand-icon);
+        }
     }
 
     > * {
@@ -761,11 +786,15 @@ section[data-variants] {
         // The largest thing in the bar.
         [data-name] {
             @include wordmark(var(--usa-font-size-sans-12));
+
+            position: relative;
+            top: calc(-1 * var(--brand-lift));
         }
     }
 
     // The build label (a local or preview build's branch), after a rule. A branch name can be long, so it gives way.
     [data-build] {
+        margin-left: var(--brand-gap);
         padding-left: var(--usa-spacing-105);
         border-left: solid var(--usa-spacing-1px) var(--theme-color-base-lighter);
         font: 400 var(--usa-font-size-sans-4) / 24px var(--usa-font-family-body);
@@ -786,9 +815,15 @@ section[data-variants] {
     @media (width < 640px) {
         padding: 0 var(--usa-spacing-1);
 
+        // The phone wordmark's x-height is about the 24px glyph's height already, so the glyph keeps its size. The gap
+        // stays 16px: the 48px button already leaves 15px beside its glyph, and a smaller gap would push the button
+        // into the name.
         [data-header] {
+            --brand-icon: 24px;
+            --brand-bearing: 1px;
+            --brand-lift: 2.5px;
+
             margin-right: var(--usa-spacing-05);
-            gap: var(--usa-spacing-05);
         }
 
         [data-brand] [data-name] {
