@@ -16,6 +16,7 @@ import { checkboxGroupFieldWc } from 'src/wc/checkbox-group-field';
 import { checkboxOptionWc } from 'src/wc/checkbox-option';
 import { chipWc } from 'src/wc/chip';
 import { chipGroupWc } from 'src/wc/chip-group';
+import { comboBoxWc } from 'src/wc/combo-box';
 import { datePickerWc } from 'src/wc/date-picker';
 import { dialogWc } from 'src/wc/dialog';
 import { dividerWc } from 'src/wc/divider';
@@ -84,6 +85,7 @@ export const webComponents: Partial<Record<MetaComponentName, WebComponentDemo>>
     CheckboxOption: checkboxOptionWc,
     Chip: chipWc,
     ChipGroup: chipGroupWc,
+    ComboBox: comboBoxWc,
     DatePicker: datePickerWc,
     Dialog: dialogWc,
     Divider: dividerWc,

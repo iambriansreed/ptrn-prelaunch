@@ -31,6 +31,13 @@ const inputAttributes = (props: DemoProps): Attributes => ({
     type: props.type && props.type !== 'text' ? props.type : undefined,
     autocomplete: props.autoComplete && props.autoComplete !== 'off' ? props.autoComplete : undefined,
     'hide-clear-button': flag(props.showClearButton === false),
+    // A preset name; a custom template is written as the template itself.
+    mask:
+        typeof props.mask === 'string'
+            ? props.mask
+            : props.mask && 'template' in props.mask
+              ? props.mask.template
+              : undefined,
 });
 
 const slotText = (node: ReactNode) => (typeof node === 'string' || typeof node === 'number' ? String(node) : '');

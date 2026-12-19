@@ -29,6 +29,8 @@ const searchAttributes = (props: DemoProps): Attributes => ({
     placeholder: props.placeholder && props.placeholder !== 'Search' ? props.placeholder : undefined,
     'no-results-message': text(props.noResultsMessage),
     'scroll-limit': count(props.scrollLimit),
+    'submit-label': props.submitLabel && props.submitLabel !== 'Search' ? props.submitLabel : undefined,
+    'hide-submit-button': props.hideSubmitButton ? '' : undefined,
 });
 
 const labels = (items: unknown) =>
@@ -67,17 +69,20 @@ function searchToHtml(props: Record<string, unknown>) {
 
 const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
-<ptrn-search aria-label="Search desserts" name="example-name" style="width: 320px">
+<form action="/search" method="get">
+    <ptrn-search aria-label="Search" name="query" style="width: 400px"></ptrn-search>
+</form>
+
+<!-- With live results: each result is a child, and the submit button can go. -->
+<ptrn-search aria-label="Search desserts" hide-submit-button name="dessert" style="width: 400px">
     <ptrn-search-item label="Apple pie"></ptrn-search-item>
     <ptrn-search-item label="Banana split"></ptrn-search-item>
     <ptrn-search-item label="Cherry tart"></ptrn-search-item>
-    <ptrn-search-item label="Dragonfruit sorbet"></ptrn-search-item>
-    <ptrn-search-item label="Elderberry jam"></ptrn-search-item>
 </ptrn-search>
 
 <script type="module">
     document
-        .querySelector('ptrn-search')
+        .querySelector('ptrn-search[name="dessert"]')
         .addEventListener('ptrn-change', (event) => console.log(event.detail.value, event.detail.item));
 </script>`;
 

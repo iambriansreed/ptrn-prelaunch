@@ -25,6 +25,8 @@ export type InputBoxOptions = {
     fallbackLabel?: string;
     /** Combobox semantics for an input that controls a list (Search). */
     combobox?: { controls?: string; expanded: boolean; activeDescendant?: string };
+    /** The text the input shows, when it is not `value` (ComboBox shows the label of the option its value names). */
+    text?: string;
     /** `data-ptrn-owner` on the box, as the React Input's `owner`. */
     owner?: string;
     onKeyDown?: (event: KeyboardEvent) => void;
@@ -115,7 +117,7 @@ export class InputBase extends FieldControl {
 
     protected _renderInputBox(options: InputBoxOptions) {
         const disabled = this._isDisabled;
-        const value = String(this.value ?? '');
+        const value = options.text ?? String(this.value ?? '');
         const showClearButton = !!options.clearable && !this.readOnly && !disabled && value.length > 0;
         const aria = this._controlAria;
         const combobox = options.combobox;

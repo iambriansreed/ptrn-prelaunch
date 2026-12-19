@@ -20,6 +20,7 @@ export const webComponents: string[] = [
     'CheckboxOption',
     'Chip',
     'ChipGroup',
+    'ComboBox',
     'DatePicker',
     'Dialog',
     'Divider',
