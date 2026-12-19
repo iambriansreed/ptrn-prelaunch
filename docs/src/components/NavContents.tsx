@@ -39,8 +39,11 @@ export function NavContents() {
             mainElement?.querySelectorAll<HTMLElement>(`h1, h2, h3, h4, h5, h6`) || [],
         )
             .filter((element) => {
-                // element does not exist in code playgrounds
-                return !element.closest('[data-code-editor]') && !element.closest('[data-example]');
+                // Headings inside demos (code playgrounds, examples, the per-option renders) are the component's
+                // content, not the page's: they repeat across renders, so giving them ids would duplicate ids.
+                return !element.closest(
+                    '[data-code-editor], [data-example], [data-example-render], [data-option-render]',
+                );
             })
             .map((element) => {
                 const title = element.title || element.textContent;

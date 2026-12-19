@@ -5,7 +5,6 @@ import { ComponentExample, Preset } from '-/utils/demo';
 export const presets: Preset<ProseProps>[] = [
     {
         label: 'Article',
-        designPattern: 'The mix of elements a help page or policy uses: headings, a list, steps, a quote and a table.',
         propState: {
             as: 'article',
             children: (
