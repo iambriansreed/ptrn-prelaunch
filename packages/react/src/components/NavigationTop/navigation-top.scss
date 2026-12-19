@@ -70,7 +70,7 @@
         padding: 0 var(--usa-spacing-105);
         border: 0;
         border-radius: var(--theme-border-radius-md);
-        background-color: var(--theme-color-primary-medium);
+        background-color: var(--component-link-color);
         color: var(--usa-color-white);
         font: 700 var(--usa-font-size-body-3) / 1 var(--usa-font-family-body);
         cursor: pointer;
@@ -117,12 +117,12 @@
         cursor: pointer;
 
         &:hover {
-            color: var(--theme-color-primary-medium);
+            color: var(--component-link-color);
         }
 
         &[data-current] {
-            box-shadow: inset var(--usa-spacing-05) 0 0 var(--theme-color-primary-medium);
-            color: var(--theme-color-primary-medium);
+            box-shadow: inset var(--usa-spacing-05) 0 0 var(--component-link-color);
+            color: var(--component-link-color);
         }
 
         svg {
@@ -165,12 +165,12 @@
             text-decoration: none;
 
             &:hover {
-                color: var(--theme-color-primary-medium);
+                color: var(--component-link-color);
                 text-decoration: underline;
             }
 
             &[aria-current='page'] {
-                color: var(--theme-color-primary-medium);
+                color: var(--component-link-color);
                 font-weight: 700;
             }
         }
@@ -194,7 +194,7 @@
             text-underline-offset: 0.15em;
 
             &:hover {
-                color: var(--theme-color-primary-medium);
+                color: var(--component-link-color);
             }
         }
     }
@@ -229,7 +229,7 @@
             height: var(--usa-spacing-5);
             border: 0;
             border-radius: 0 var(--theme-border-radius-md) var(--theme-border-radius-md) 0;
-            background-color: var(--theme-color-primary-medium);
+            background-color: var(--component-link-color);
             color: var(--usa-color-white);
             cursor: pointer;
 
@@ -292,7 +292,7 @@
             font-size: var(--usa-font-size-body-3);
 
             &[data-current] {
-                box-shadow: inset 0 calc(var(--usa-spacing-05) * -1) 0 var(--theme-color-primary-medium);
+                box-shadow: inset 0 calc(var(--usa-spacing-05) * -1) 0 var(--component-link-color);
             }
         }
 

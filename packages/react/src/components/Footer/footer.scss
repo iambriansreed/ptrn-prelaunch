@@ -13,7 +13,7 @@
         text-underline-offset: 0.15em;
 
         &:hover {
-            color: var(--theme-color-primary-medium);
+            color: var(--component-link-color);
         }
 
         &:focus-visible {

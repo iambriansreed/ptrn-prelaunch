@@ -31,14 +31,14 @@
         padding: 0;
         border: 0;
         background: none;
-        color: var(--theme-color-primary-medium);
+        color: var(--component-banner-link-color);
         font: inherit;
         text-decoration: underline;
         text-underline-offset: 0.15em;
         cursor: pointer;
 
         &:hover {
-            color: var(--theme-color-primary-dark);
+            color: var(--component-link-hover-color);
         }
 
         &:focus-visible {
@@ -103,7 +103,7 @@
         height: var(--usa-spacing-5);
         border: var(--usa-spacing-2px) solid currentcolor;
         border-radius: 50%;
-        color: var(--theme-color-primary-medium);
+        color: var(--component-banner-link-color);
 
         svg {
             width: var(--usa-spacing-3);
