@@ -77,5 +77,18 @@ describeBehaviors(spec, {
 
         expect(screen.getByRole('textbox', { name: 'Notes' })).toBeInTheDocument();
     },
+    'character-count': () => {
+        const { rerender } = render(<Subject id="bio" maxLength={10} />);
+        expect(field()).toHaveAttribute('maxlength', '10');
+
+        rerender(<Subject id="bio" maxLength={10} showCharacterCount value="hello" />);
+        expect(field()).not.toHaveAttribute('maxlength');
+        expect(field()).toHaveAccessibleDescription('You can enter up to 10 characters');
+        expect(screen.getByText('5 characters left')).toBeInTheDocument();
+
+        rerender(<Subject id="bio" maxLength={10} showCharacterCount value="hello world" />);
+        expect(screen.getByText('1 character over limit')).toBeInTheDocument();
+        expect(field()).toHaveAttribute('aria-invalid', 'true');
+    },
     'axe-clean': hasNoBasicA11yIssues(<Subject />),
 });

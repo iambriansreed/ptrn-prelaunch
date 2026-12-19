@@ -8,6 +8,21 @@ export const TextareaExample: ComponentExample<TextareaProps> = {
         'aria-label': 'Message',
     },
     render: ({ props, Component }) => <Component {...props} />,
+    presets: [
+        {
+            label: 'Character count',
+            propState: {
+                'aria-label': 'Describe the issue',
+                name: 'issue',
+                maxLength: 500,
+                showCharacterCount: true,
+                value: 'The streetlight at the corner of 5th and Main has been out since Tuesday.',
+            },
+        },
+    ],
+    variants: {
+        showCharacterCount: false,
+    },
     containerStyle: {
         width: 320,
         padding: 0,

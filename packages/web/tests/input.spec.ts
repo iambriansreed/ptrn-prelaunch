@@ -196,6 +196,42 @@ describeBehaviors(spec, {
         await mount(page, `<ptrn-input name="unnamed"></ptrn-input>`);
         await expect(textbox(page)).toHaveAccessibleName('');
     },
+    'character-count': async ({ page }) => {
+        await mount(page, input('maxlength="5"'));
+        await expect(textbox(page)).toHaveAttribute('maxlength', '5');
+        await expect(page.locator('ptrn-input [data-ptrn-utility="character-count"]')).toHaveCount(0);
+
+        await mount(page, input('maxlength="5" show-character-count value="abc"'));
+        await expect(textbox(page)).not.toHaveAttribute('maxlength', /.*/);
+        await expect(textbox(page)).toHaveAccessibleDescription('You can enter up to 5 characters');
+        await expect(page.getByText('2 characters left')).toBeVisible();
+        await expect(textbox(page)).not.toHaveAttribute('aria-invalid', /.*/);
+
+        await textbox(page).fill('abcdefg');
+        await expect(page.getByText('2 characters over limit')).toBeVisible();
+        await expect(textbox(page)).toHaveValue('abcdefg');
+        await expect(textbox(page)).toHaveAttribute('aria-invalid', 'true');
+        await expect(container(page)).toHaveAttribute('data-invalid');
+        await expect(page.locator('ptrn-input [data-character-count-status]')).toHaveText('2 characters over limit');
+    },
+    'validation-checklist': async ({ page }) => {
+        await mount(page, input('requirements-heading="Code requirements" value="abc1"'));
+        await page.evaluate(() => {
+            document.querySelector('ptrn-input')!.requirements = [
+                { label: 'One number', test: /\d/ },
+                { label: 'One uppercase letter', test: /[A-Z]/ },
+            ];
+        });
+        await expect(textbox(page)).toHaveAttribute('aria-describedby', /validation-checklist/);
+        await expect(page.getByRole('list', { name: 'Code requirements' })).toBeVisible();
+        const items = page.getByRole('listitem');
+        await expect(items.nth(0)).toHaveAttribute('data-met');
+        await expect(items.nth(1)).not.toHaveAttribute('data-met');
+
+        await textbox(page).fill('Abc1');
+        await expect(items.nth(1)).toHaveAttribute('data-met');
+        await expect(items.nth(1)).toHaveText(/One uppercase letter\s*, met/);
+    },
     mask: async ({ page }) => {
         await mount(page, column(input('mask="phone" value=""')));
         const values = await recordChanges(page);

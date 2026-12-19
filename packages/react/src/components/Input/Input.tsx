@@ -2,6 +2,9 @@ import './input.scss';
 import { SvgCancel } from '@ptrn/icons/Cancel';
 import { HTMLInputAutoCompleteAttribute, HTMLInputTypeAttribute, ReactNode, useMemo, useRef } from 'react';
 import { Button } from '-/components/Button';
+import { CharacterCount, characterCountHintId, isOverCharacterCount } from '-/components/CharacterCount';
+import { ValidationChecklist, ValidationRequirement, validationChecklistId } from '-/components/ValidationChecklist';
+import { useId } from '-/hooks/useId';
 import { filterMaskKey, InputMask, InputMaskValue, nextMaskedValue, resolveInputMask } from '-/components/InputMask';
 import { useTimeout } from '-/hooks/useTimeout';
 import { CommonProps, ElementProps, SetRef, FieldControlProps } from '-/types/common';
@@ -69,6 +72,33 @@ export type InputProps = CommonProps<'owner' | 'size'> &
         mask?: InputMaskValue;
         /** Additional props to pass to the underlying input element. */
         inputProps?: Omit<React.InputHTMLAttributes<HTMLInputElement>, keyof InputProps>;
+        /**
+         * The most characters the field holds. Without showCharacterCount the input enforces it and stops typing at the
+         * limit.
+         *
+         * @minimum 1
+         */
+        maxLength?: number;
+        /**
+         * Shows a CharacterCount under the field: "12 characters left", then "3 characters over limit". Needs
+         * maxLength. The limit becomes soft, as in USWDS: the field keeps text past it, so a paste is never cut off
+         * silently, and is marked invalid while it is over.
+         *
+         * @default false
+         */
+        showCharacterCount?: boolean;
+        /**
+         * Shows a ValidationChecklist under the field that ticks off each requirement as the value meets it.
+         *
+         * @type Array<ValidationRequirement>
+         */
+        requirements?: ValidationRequirement[];
+        /**
+         * The heading of the requirements checklist.
+         *
+         * @default Requirements
+         */
+        requirementsHeading?: string;
     };
 
 /**
@@ -129,8 +159,22 @@ export function Input({
     mask: maskProp,
     'aria-describedby': ariaDescribedBy,
     'aria-errormessage': ariaErrorMessage,
+    maxLength,
+    showCharacterCount = false,
+    requirements,
+    requirementsHeading,
     ...props
 }: ElementProps<InputProps, 'div'>) {
+    const helperId = useId(id);
+    const counting = showCharacterCount && !!maxLength;
+    const checking = !!requirements?.length;
+    const overLimit = counting && isOverCharacterCount(value?.toString(), maxLength);
+    const isInvalid = invalid || overLimit;
+    const describedBy =
+        [ariaDescribedBy, counting && characterCountHintId(helperId), checking && validationChecklistId(helperId)]
+            .filter(Boolean)
+            .join(' ') || undefined;
+
     const showClearButton = useMemo(
         () => showClearButtonProp !== false && !readOnly && !disabled && !!value?.toString().length,
         [showClearButtonProp, readOnly, disabled, value],
@@ -145,16 +189,16 @@ export function Input({
     const inputElement = (
         <input
             {...inputProps}
-            aria-describedby={ariaDescribedBy || undefined}
+            aria-describedby={describedBy}
             aria-errormessage={ariaErrorMessage || undefined}
-            aria-invalid={invalid || undefined}
+            aria-invalid={isInvalid || undefined}
             aria-label={ariaLabel || undefined}
             autoComplete={autoComplete}
             data-main-input
             disabled={disabled || undefined}
             id={id}
             inputMode={mask?.inputMode ?? inputProps?.inputMode}
-            maxLength={mask?.maxLength ?? inputProps?.maxLength}
+            maxLength={mask?.maxLength ?? (counting ? undefined : maxLength)}
             name={name}
             onChange={(event) => {
                 const next = mask
@@ -183,12 +227,12 @@ export function Input({
         />
     );
 
-    return (
+    const field = (
         <div
             {...props}
             data-disabled={disabled || undefined}
             data-empty={!value.toString().length || undefined}
-            data-invalid={invalid || undefined}
+            data-invalid={isInvalid || undefined}
             data-ptrn="input"
             data-ptrn-owner={owner || undefined}
             data-readonly={readOnly || undefined}
@@ -225,5 +269,23 @@ export function Input({
                 />
             )}
         </div>
+    );
+
+    if (!counting && !checking) return field;
+
+    return (
+        <>
+            {field}
+            {counting && <CharacterCount id={helperId} maxLength={maxLength} owner={owner} value={value?.toString()} />}
+            {checking && (
+                <ValidationChecklist
+                    heading={requirementsHeading}
+                    id={helperId}
+                    owner={owner}
+                    requirements={requirements}
+                    value={value?.toString()}
+                />
+            )}
+        </>
     );
 }

@@ -7,6 +7,7 @@ import {
     defined,
     elementHtml,
     fieldAttributes,
+    flag,
     useElementEvent,
     USAGE_DESCRIPTION,
 } from 'src/wc/field-demo';
@@ -23,6 +24,7 @@ const textareaAttributes = (props: Partial<TextareaProps>): Attributes => ({
     value: props.value || undefined,
     placeholder: props.placeholder || undefined,
     maxlength: count(props.maxLength),
+    'show-character-count': flag(props.showCharacterCount),
     'min-rows': count(props.minRows),
     'max-rows': count(props.maxRows),
 });

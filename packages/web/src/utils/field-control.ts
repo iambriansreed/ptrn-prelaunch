@@ -216,11 +216,23 @@ export class FieldControl extends LitElement {
         return this.label ? FIELD_IDS.label : undefined;
     }
 
+    /**
+     * Ids of more text that describes the control, after the helper text: the character count hint and the requirements
+     * checklist of an element that shows them.
+     */
+    protected get _extraDescribedBy(): string[] {
+        return [];
+    }
+
     /** The aria attributes the control carries: its name, description and error state. */
     protected get _controlAria() {
+        const describedBy = [
+            this.helperText && !this.errorMessage ? FIELD_IDS.description : '',
+            ...this._extraDescribedBy,
+        ].filter(Boolean);
         return {
             label: this.ariaLabel || nothing,
-            describedBy: this.helperText && !this.errorMessage ? FIELD_IDS.description : nothing,
+            describedBy: describedBy.length ? describedBy.join(' ') : nothing,
             errorMessage: this.errorMessage ? FIELD_IDS.error : nothing,
             invalid: this._isInvalid ? 'true' : nothing,
         };

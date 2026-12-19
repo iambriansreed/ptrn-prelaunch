@@ -271,6 +271,33 @@ describeBehaviors(spec, {
         expect(title()).toHaveTextContent('January 2025');
         expectSelected('1 January 2025');
     },
+    'min-max-dates': async () => {
+        const user = userEvent.setup();
+        const onChange = jest.fn();
+        const { unmount } = render(
+            <Subject maxDate={new Date(2024, 5, 20)} minDate={new Date(2024, 5, 5)} onChange={onChange} />,
+        );
+        expect(day('4 June 2024')).toHaveAttribute('aria-disabled', 'true');
+        expect(day('4 June 2024')).toHaveAttribute('data-disabled');
+        expect(day('21 June 2024')).toHaveAttribute('aria-disabled', 'true');
+        expect(day('5 June 2024')).not.toHaveAttribute('aria-disabled');
+        await user.click(day('4 June 2024'));
+        expect(onChange).not.toHaveBeenCalled();
+        await user.click(day('20 June 2024'));
+        expect(onChange).toHaveBeenCalledWith(new Date(2024, 5, 20));
+        unmount();
+
+        render(<Subject minDate={new Date(2999, 0, 15)} value={undefined} />);
+        expect(title()).toHaveTextContent('January 2999');
+    },
+    'range-highlight': () => {
+        render(<Subject range={{ start: new Date(2024, 5, 10), end: new Date(2024, 5, 12) }} />);
+        expect(day('9 June 2024')).not.toHaveAttribute('data-in-range');
+        expect(day('10 June 2024')).toHaveAttribute('data-range-start');
+        expect(day('11 June 2024')).toHaveAttribute('data-in-range');
+        expect(day('12 June 2024')).toHaveAttribute('data-range-end');
+        expect(day('13 June 2024')).not.toHaveAttribute('data-in-range');
+    },
     'axe-clean': async () => {
         for (const preset of presets) {
             await hasNoBasicA11yIssues(<Calendar {...preset.propState} onChange={() => {}} />)();

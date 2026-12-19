@@ -136,6 +136,18 @@ describeBehaviors(spec, {
         expect(input()).toHaveAttribute('readonly');
         expect(screen.queryByRole('button', { name: 'Toggle calendar' })).not.toBeInTheDocument();
     },
+    'min-max-dates': async () => {
+        const user = userEvent.setup();
+        render(
+            <Subject maxDate="01/25/2026" minDate="01/10/2026" range={{ start: '01/12/2026', end: '01/21/2026' }} />,
+        );
+        await user.click(toggle());
+        await openCalendar();
+        expect(await day('9 January 2026')).toHaveAttribute('aria-disabled', 'true');
+        expect(await day('26 January 2026')).toHaveAttribute('aria-disabled', 'true');
+        expect(await day('10 January 2026')).not.toHaveAttribute('aria-disabled');
+        expect(await day('15 January 2026')).toHaveAttribute('data-in-range');
+    },
     'axe-clean': async () => {
         const user = userEvent.setup();
         const { container } = render(<Subject />);

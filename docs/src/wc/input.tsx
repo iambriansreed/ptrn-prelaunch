@@ -9,7 +9,9 @@ import {
     escapeHtml,
     fieldAttributes,
     flag,
+    requirementsScript,
     useElementEvent,
+    withRequirements,
     USAGE_DESCRIPTION,
 } from 'src/wc/field-demo';
 import { WebComponentDemo } from 'src/wc/types';
@@ -31,6 +33,9 @@ const inputAttributes = (props: DemoProps): Attributes => ({
     type: props.type && props.type !== 'text' ? props.type : undefined,
     autocomplete: props.autoComplete && props.autoComplete !== 'off' ? props.autoComplete : undefined,
     'hide-clear-button': flag(props.showClearButton === false),
+    maxlength: typeof props.maxLength === 'number' ? props.maxLength : undefined,
+    'show-character-count': flag(props.showCharacterCount),
+    'requirements-heading': props.requirements?.length ? props.requirementsHeading || undefined : undefined,
     // A preset name; a custom template is written as the template itself.
     mask:
         typeof props.mask === 'string'
@@ -48,7 +53,7 @@ function InputWc(props: DemoProps) {
         props.onChange?.(event.detail.value),
     );
     return (
-        <PtrnInput {...defined(inputAttributes(props))} ref={ref}>
+        <PtrnInput {...defined(inputAttributes(props))} ref={withRequirements(ref, props.requirements)}>
             {props.leading ? <span slot="leading">{props.leading}</span> : null}
             {props.trailing ? <span slot="trailing">{props.trailing}</span> : null}
         </PtrnInput>
@@ -64,7 +69,10 @@ function inputToHtml(props: Record<string, unknown>) {
     ]
         .filter(Boolean)
         .join('\n');
-    return elementHtml('ptrn-input', inputAttributes(props as DemoProps), inner);
+    return (
+        elementHtml('ptrn-input', inputAttributes(props as DemoProps), inner) +
+        requirementsScript('ptrn-input', (props as DemoProps).requirements)
+    );
 }
 
 const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>

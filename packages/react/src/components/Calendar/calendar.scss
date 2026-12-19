@@ -83,10 +83,22 @@
                     outline-offset: calc(-1 * var(--usa-spacing-2px));
                 }
 
+                &[data-in-range] {
+                    background: var(--theme-color-primary-lighter);
+                    color: var(--theme-color-ink);
+                }
+
                 &[data-selected] {
                     background: var(--theme-color-primary-medium);
                     color: var(--usa-color-white);
                     outline-offset: var(--usa-spacing-2px);
+                }
+
+                &[data-disabled] {
+                    cursor: not-allowed;
+                    color: var(--theme-color-base-light);
+                    text-decoration: line-through;
+                    background: none;
                 }
             }
         }

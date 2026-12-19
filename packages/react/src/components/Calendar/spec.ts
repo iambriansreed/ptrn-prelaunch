@@ -103,6 +103,16 @@ export const spec: ComponentSpec = {
             description:
                 'A value that changes after mount moves the selection, the active day and the view to it, without moving focus; a new Date of the same day leaves the view where it is.',
         },
+        {
+            id: 'min-max-dates',
+            description:
+                'Days before minDate or after maxDate carry aria-disabled and data-disabled and do nothing when clicked; without a value the calendar opens on minDate when today is earlier.',
+        },
+        {
+            id: 'range-highlight',
+            description:
+                'With range, the days from start to end carry data-in-range, and the two ends carry data-range-start and data-range-end.',
+        },
         { id: 'axe-clean', description: 'Every preset passes axe-core.' },
     ],
 };
