@@ -47,6 +47,7 @@ import { ratingWc } from 'src/wc/rating';
 import { searchBarWc } from 'src/wc/search-bar';
 import { segmentedControlWc } from 'src/wc/segmented-control';
 import { selectWc } from 'src/wc/select';
+import { siteAlertWc } from 'src/wc/site-alert';
 import { skeletonWc } from 'src/wc/skeleton';
 import { skeletonTextWc } from 'src/wc/skeleton-text';
 import { sliderWc } from 'src/wc/slider';
@@ -114,6 +115,7 @@ export const webComponents: Partial<Record<MetaComponentName, WebComponentDemo>>
     SearchBar: searchBarWc,
     SegmentedControl: segmentedControlWc,
     Select: selectWc,
+    SiteAlert: siteAlertWc,
     Skeleton: skeletonWc,
     SkeletonText: skeletonTextWc,
     Slider: sliderWc,

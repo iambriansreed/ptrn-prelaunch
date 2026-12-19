@@ -43,6 +43,7 @@ export * from './components/Rating';
 export * from './components/SearchBar';
 export * from './components/SegmentedControl';
 export * from './components/Select';
+export * from './components/SiteAlert';
 export * from './components/Skeleton';
 export * from './components/SkeletonText';
 export * from './components/Slider';
