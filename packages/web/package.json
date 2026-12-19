@@ -263,6 +263,18 @@
         "./Txt": {
             "types": "./dist/components/Txt/index.d.ts",
             "default": "./dist/components/Txt/index.js"
+        },
+        "./CardSummary": {
+            "types": "./dist/components/CardSummary/index.d.ts",
+            "default": "./dist/components/CardSummary/index.js"
+        },
+        "./List": {
+            "types": "./dist/components/List/index.d.ts",
+            "default": "./dist/components/List/index.js"
+        },
+        "./ListCollection": {
+            "types": "./dist/components/ListCollection/index.d.ts",
+            "default": "./dist/components/ListCollection/index.js"
         }
     },
     "scripts": {
