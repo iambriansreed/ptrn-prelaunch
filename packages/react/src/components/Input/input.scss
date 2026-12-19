@@ -119,6 +119,8 @@
         background-color: transparent !important;
         border: none;
         outline: none;
+        // The container draws the focus ring; a page's own focus ring on inputs would paint over its border.
+        box-shadow: none;
         padding: 0;
         pointer-events: all;
         text-overflow: ellipsis;
@@ -133,6 +135,8 @@
     [data-input-mask-shell] {
         position: relative;
         flex: 1;
+        // Inside the border, not over it: the shell holds the focused input, whose paint would cover the focus ring.
+        height: 100%;
 
         [data-main-input] {
             font: var(--field-font);

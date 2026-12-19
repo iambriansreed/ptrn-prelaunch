@@ -60,7 +60,7 @@ export const presets: Preset<SearchProps>[] = [
 ];
 
 export const SearchExample: ComponentExample<SearchProps> = {
-    containerStyle: { width: 400, padding: 0 },
+    containerStyle: { width: 400, maxWidth: '100%', padding: 0 },
     defaultState: {
         'aria-label': 'Search',
         placeholder: '',

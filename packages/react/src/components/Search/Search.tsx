@@ -97,7 +97,7 @@ export type SearchProps<O extends SearchOption = SearchOption> = Omit<
  *         const [submitted, setSubmitted] = useState('');
  *
  *         return (
- *             <div style={{ width: 400 }}>
+ *             <div style={{ maxWidth: 400 }}>
  *                 <Search
  *                     aria-label="Search"
  *                     name="search"

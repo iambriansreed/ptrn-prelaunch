@@ -22,6 +22,7 @@ One line per component, in name order:
 - `ptrn-checkbox-option`
 - `ptrn-chip`
 - `ptrn-chip-group`
+- `ptrn-combo-box`
 - `ptrn-date-picker`
 - `ptrn-dialog`
 - `ptrn-divider`

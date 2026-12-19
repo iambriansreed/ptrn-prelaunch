@@ -128,6 +128,7 @@
     [data-input-mask-shell] {
         position: relative;
         flex: 1;
+        height: 100%;
 
         [data-main-input] {
             font: var(--field-font);

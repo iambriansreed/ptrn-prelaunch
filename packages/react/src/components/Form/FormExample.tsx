@@ -105,7 +105,7 @@ function Name() {
 const TEMPLATES = { address: Address, name: Name, 'sign-in': SignIn };
 
 export const FormExample: ComponentExample<FormExampleProps> = {
-    containerStyle: { width: '100%', padding: 0 },
+    containerStyle: { width: '100%', padding: '24px 0' },
     defaultState: presets[0].propState,
     presets,
     render: ({ props, Component, preset }) => {

@@ -5,6 +5,12 @@
     min-width: 100px;
     margin: 0;
 
+    // The field gives way to the button in a narrow column.
+    > [data-ptrn='input'] {
+        flex: 1;
+        min-width: 0;
+    }
+
     // The field and the submit button are joined, as in USWDS: the field keeps its left corners, the button its right.
     &:not([data-hide-submit]) {
         [data-ptrn='input'] {
