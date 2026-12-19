@@ -12,6 +12,7 @@ One line per component, in name order:
 - `ptrn-badge`
 - `ptrn-badge-dot`
 - `ptrn-banner-alert`
+- `ptrn-banner-official`
 - `ptrn-breadcrumb`, `ptrn-breadcrumb-item`
 - `ptrn-button`
 - `ptrn-calendar`

@@ -9,6 +9,7 @@ export const webComponents: string[] = [
     'Badge',
     'BadgeDot',
     'BannerAlert',
+    'BannerOfficial',
     'Breadcrumb',
     'Button',
     'Calendar',

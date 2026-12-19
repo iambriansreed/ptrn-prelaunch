@@ -5,6 +5,7 @@ import { avatarGroupWc } from 'src/wc/avatar-group';
 import { badgeWc } from 'src/wc/badge';
 import { badgeDotWc } from 'src/wc/badge-dot';
 import { bannerAlertWc } from 'src/wc/banner-alert';
+import { bannerOfficialWc } from 'src/wc/banner-official';
 import { breadcrumbWc } from 'src/wc/breadcrumb';
 import { buttonWc } from 'src/wc/button';
 import { calendarWc } from 'src/wc/calendar';
@@ -73,6 +74,7 @@ export const webComponents: Partial<Record<MetaComponentName, WebComponentDemo>>
     Badge: badgeWc,
     BadgeDot: badgeDotWc,
     BannerAlert: bannerAlertWc,
+    BannerOfficial: bannerOfficialWc,
     Breadcrumb: breadcrumbWc,
     Button: buttonWc,
     Calendar: calendarWc,

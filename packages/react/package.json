@@ -108,6 +108,14 @@
             "types": "./dist/components/BannerAlert/*.d.ts",
             "default": "./dist/components/BannerAlert/*.js"
         },
+        "./BannerOfficial": {
+            "types": "./dist/components/BannerOfficial/index.d.ts",
+            "default": "./dist/components/BannerOfficial/index.js"
+        },
+        "./BannerOfficial/*": {
+            "types": "./dist/components/BannerOfficial/*.d.ts",
+            "default": "./dist/components/BannerOfficial/*.js"
+        },
         "./BottomNavigation": {
             "types": "./dist/components/BottomNavigation/index.d.ts",
             "default": "./dist/components/BottomNavigation/index.js"
@@ -309,6 +317,14 @@
             "types": "./dist/components/Flex/*.d.ts",
             "default": "./dist/components/Flex/*.js"
         },
+        "./Footer": {
+            "types": "./dist/components/Footer/index.d.ts",
+            "default": "./dist/components/Footer/index.js"
+        },
+        "./Footer/*": {
+            "types": "./dist/components/Footer/*.d.ts",
+            "default": "./dist/components/Footer/*.js"
+        },
         "./Grid": {
             "types": "./dist/components/Grid/index.d.ts",
             "default": "./dist/components/Grid/index.js"
@@ -316,6 +332,14 @@
         "./Grid/*": {
             "types": "./dist/components/Grid/*.d.ts",
             "default": "./dist/components/Grid/*.js"
+        },
+        "./Identifier": {
+            "types": "./dist/components/Identifier/index.d.ts",
+            "default": "./dist/components/Identifier/index.js"
+        },
+        "./Identifier/*": {
+            "types": "./dist/components/Identifier/*.d.ts",
+            "default": "./dist/components/Identifier/*.js"
         },
         "./Img": {
             "types": "./dist/components/Img/index.d.ts",
@@ -420,6 +444,14 @@
         "./Modal/*": {
             "types": "./dist/components/Modal/*.d.ts",
             "default": "./dist/components/Modal/*.js"
+        },
+        "./NavigationTop": {
+            "types": "./dist/components/NavigationTop/index.d.ts",
+            "default": "./dist/components/NavigationTop/index.js"
+        },
+        "./NavigationTop/*": {
+            "types": "./dist/components/NavigationTop/*.d.ts",
+            "default": "./dist/components/NavigationTop/*.js"
         },
         "./OTPInput": {
             "types": "./dist/components/OTPInput/index.d.ts",
@@ -734,14 +766,6 @@
         "./Tooltip/*": {
             "types": "./dist/components/Tooltip/*.d.ts",
             "default": "./dist/components/Tooltip/*.js"
-        },
-        "./TopNavigation": {
-            "types": "./dist/components/TopNavigation/index.d.ts",
-            "default": "./dist/components/TopNavigation/index.js"
-        },
-        "./TopNavigation/*": {
-            "types": "./dist/components/TopNavigation/*.d.ts",
-            "default": "./dist/components/TopNavigation/*.js"
         },
         "./Truncated": {
             "types": "./dist/components/Truncated/index.d.ts",
