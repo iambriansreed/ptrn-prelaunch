@@ -32,7 +32,7 @@ import { ProgressCircle } from '@ptrn/react/ProgressCircle/ProgressCircle';
 import { ProgressionStepper } from '@ptrn/react/ProgressionStepper/ProgressionStepper';
 import { RadioGroupField } from '@ptrn/react/RadioGroupField/RadioGroupField';
 import { Rating } from '@ptrn/react/Rating/Rating';
-import { SearchBar } from '@ptrn/react/SearchBar/SearchBar';
+import { Search } from '@ptrn/react/Search/Search';
 import { SegmentedControl } from '@ptrn/react/SegmentedControl/SegmentedControl';
 import { Slider } from '@ptrn/react/Slider/Slider';
 import { Switch } from '@ptrn/react/Switch/Switch';
@@ -212,7 +212,7 @@ const SPECIMENS: Specimen[] = [
     },
     {
         key: 'search',
-        node: <SearchBar name="hero-search" onChange={noop} placeholder="Search services" size="small" value="" />,
+        node: <Search name="hero-search" onChange={noop} placeholder="Search services" size="small" value="" />,
     },
     {
         key: 'profile',

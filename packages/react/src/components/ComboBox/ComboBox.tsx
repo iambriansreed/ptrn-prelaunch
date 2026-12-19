@@ -156,7 +156,7 @@ export function ComboBox({
         () => (pristine || disableFiltering ? items : filterOptions(items, text)),
         [items, text, pristine, disableFiltering],
     );
-    const choosable = shown.filter((item) => !item.disabled);
+    const selectable = shown.filter((item) => !item.disabled);
 
     const { elements, floatingStyles } = useFloating({ hide: !open, offsetOptions: 4, refWidth: true });
 
@@ -215,24 +215,24 @@ export function ComboBox({
 
     const onKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
         if (disabled || readOnly) return;
-        const index = choosable.findIndex((item) => item.id === activeId);
+        const index = selectable.findIndex((item) => item.id === activeId);
 
         switch (event.key) {
             case 'ArrowDown':
                 event.preventDefault();
                 if (!open) setOpen(true);
-                moveTo(index < 0 ? choosable[0] : (choosable[index + 1] ?? choosable[index]));
+                moveTo(index < 0 ? selectable[0] : (selectable[index + 1] ?? selectable[index]));
                 return;
             case 'ArrowUp':
                 if (!open) return;
                 event.preventDefault();
                 // Up from the first option goes back to the text, and closes the list, as in USWDS.
                 if (index <= 0) hide();
-                else moveTo(choosable[index - 1]);
+                else moveTo(selectable[index - 1]);
                 return;
             case 'Enter': {
                 event.preventDefault();
-                const active = choosable.find((item) => item.id === activeId);
+                const active = selectable.find((item) => item.id === activeId);
                 if (open && active) choose(active);
                 else complete();
                 return;
@@ -244,7 +244,7 @@ export function ComboBox({
                 reset();
                 return;
             case 'Tab': {
-                const active = choosable.find((item) => item.id === activeId);
+                const active = selectable.find((item) => item.id === activeId);
                 if (open && active) choose(active);
                 return;
             }
@@ -253,7 +253,7 @@ export function ComboBox({
 
     useEffect(() => {
         if (disableFiltering && !pristine && open) {
-            const first = filterOptions(choosable, text)[0];
+            const first = filterOptions(selectable, text)[0];
             moveTo(text.trim() ? first : undefined);
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -263,8 +263,8 @@ export function ComboBox({
 
     return (
         <div
-            data-ptrn="combo-box"
             data-open={open || undefined}
+            data-ptrn="combo-box"
             onBlur={(event) => {
                 if (event.currentTarget.contains(event.relatedTarget as Node | null)) return;
                 hide();
@@ -356,7 +356,7 @@ export function ComboBox({
                 tabIndex={-1}
             >
                 {open && !shown.length && (
-                    <div aria-disabled="true" data-ptrn="no-items-found" role="option" aria-selected="false">
+                    <div aria-disabled="true" aria-selected="false" data-ptrn="no-items-found" role="option">
                         <Txt as="div" variant="body-base">
                             No results found
                         </Txt>
@@ -375,7 +375,7 @@ export function ComboBox({
                             key={item.id}
                             label={item.label}
                             onClick={() => choose(item)}
-                            onMouseDown={(event) => event.preventDefault()}
+                            onMouseDown={(event: React.MouseEvent) => event.preventDefault()}
                             onMouseEnter={() => !item.disabled && setActiveId(item.id)}
                             owner="combo-box"
                             role="option"

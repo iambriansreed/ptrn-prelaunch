@@ -40,7 +40,7 @@ export * from './components/ProgressionStepper';
 export * from './components/ProgressionStepperBar';
 export * from './components/RadioGroup';
 export * from './components/Rating';
-export * from './components/SearchBar';
+export * from './components/Search';
 export * from './components/SegmentedControl';
 export * from './components/Select';
 export * from './components/Skeleton';

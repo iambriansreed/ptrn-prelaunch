@@ -47,7 +47,7 @@ export const webComponents: string[] = [
     'RadioGroup',
     'RadioGroupField',
     'Rating',
-    'SearchBar',
+    'Search',
     'SegmentedControl',
     'Select',
     'Skeleton',

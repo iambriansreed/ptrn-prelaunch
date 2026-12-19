@@ -44,7 +44,7 @@ import { progressionStepperBarWc } from 'src/wc/progression-stepper-bar';
 import { radioGroupWc } from 'src/wc/radio-group';
 import { radioGroupFieldWc } from 'src/wc/radio-group-field';
 import { ratingWc } from 'src/wc/rating';
-import { searchBarWc } from 'src/wc/search-bar';
+import { searchWc } from 'src/wc/search';
 import { segmentedControlWc } from 'src/wc/segmented-control';
 import { selectWc } from 'src/wc/select';
 import { skeletonWc } from 'src/wc/skeleton';
@@ -111,7 +111,7 @@ export const webComponents: Partial<Record<MetaComponentName, WebComponentDemo>>
     RadioGroup: radioGroupWc,
     RadioGroupField: radioGroupFieldWc,
     Rating: ratingWc,
-    SearchBar: searchBarWc,
+    Search: searchWc,
     SegmentedControl: segmentedControlWc,
     Select: selectWc,
     Skeleton: skeletonWc,

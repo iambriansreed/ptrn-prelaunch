@@ -1,9 +1,16 @@
 import { ComponentSpec } from '-/types/meta';
 
 export const spec: ComponentSpec = {
-    name: 'SearchBar',
-    summary: 'A search field that filters a list of results as you type and lets you pick one.',
+    name: 'Search',
+    summary:
+        'A search field joined to a submit button, as in USWDS, in a search landmark; with items it also filters a list of results as you type.',
     anatomy: [
+        {
+            part: 'landmark',
+            role: 'search',
+            description:
+                'Wraps the field and the button: a form with role search when onSubmit is given, else a region with role search.',
+        },
         {
             part: 'field',
             role: 'combobox',
@@ -15,6 +22,12 @@ export const spec: ComponentSpec = {
             description: 'The items whose label contains the query, named "Search results".',
         },
         { part: 'result', role: 'option', description: 'One item, aria-selected when its label is the value.' },
+        {
+            part: 'submit button',
+            role: 'button',
+            description:
+                'A primary submit button joined to the field: submitLabel ("Search") as text at medium and large, the search icon named by it at small. Left out with hideSubmitButton, when the field shows a search icon instead.',
+        },
         {
             part: 'no results',
             role: 'option',
@@ -59,6 +72,19 @@ export const spec: ComponentSpec = {
             description:
                 'When items are given and none match the query, the list shows "No results found". Without items it shows no list, as a plain search field.',
         },
-        { id: 'axe-clean', description: 'Closed and open, the search bar passes axe-core.' },
+        {
+            id: 'landmark',
+            description: 'The field and button sit in a search landmark, a form when onSubmit is given.',
+        },
+        {
+            id: 'submit-button',
+            description:
+                'A submit button named "Search" (or submitLabel) follows the field; at small it shows only the icon, still named; hideSubmitButton leaves it out.',
+        },
+        {
+            id: 'submit',
+            description: 'With onSubmit, the button or Enter in the field calls it with the text.',
+        },
+        { id: 'axe-clean', description: 'Closed and open, the search passes axe-core.' },
     ],
 };

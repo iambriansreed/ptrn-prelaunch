@@ -3,7 +3,7 @@ import { Input } from '@ptrn/react/Input';
 import { InputNumber } from '@ptrn/react/InputNumber';
 import { ListItemProps } from '@ptrn/react/ListItem';
 import { RadioGroup, RadioGroupOption } from '@ptrn/react/RadioGroup';
-import { SearchBar } from '@ptrn/react/SearchBar/SearchBar';
+import { Search } from '@ptrn/react/Search/Search';
 import { Select } from '@ptrn/react/Select';
 import { Switch } from '@ptrn/react/Switch';
 import { Textarea } from '@ptrn/react/Textarea';
@@ -156,8 +156,9 @@ function PtrnIconSelect({ onChange, value }: { onChange: (next: string) => void;
     const idPrefix = useId();
 
     return (
-        <SearchBar
+        <Search
             aria-label="icon search"
+            hideSubmitButton
             items={ICONS.filter((icon) => {
                 return !searchValue || icon.name.toLowerCase().includes(searchValue.toLowerCase());
             })

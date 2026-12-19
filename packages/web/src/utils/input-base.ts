@@ -22,7 +22,7 @@ export type InputBoxOptions = {
     inputmode?: string;
     /** The input's name when it has neither `aria-label` nor `label` (InputPhone's "Phone number input"). */
     fallbackLabel?: string;
-    /** Combobox semantics for an input that controls a list (SearchBar). */
+    /** Combobox semantics for an input that controls a list (Search). */
     combobox?: { controls?: string; expanded: boolean; activeDescendant?: string };
     /** `data-ptrn-owner` on the box, as the React Input's `owner`. */
     owner?: string;
@@ -32,7 +32,7 @@ export type InputBoxOptions = {
 
 /**
  * The React Input box (`[data-ptrn='input']`: leading content, the native input, trailing content and the clear button)
- * for the elements that are an Input in React: Input itself, and Password, SearchBar and InputPhone, which wrap one. It
+ * for the elements that are an Input in React: Input itself, and Password, Search and InputPhone, which wrap one. It
  * keeps the string `value`, reports typing with `ptrn-change`, and is a form control through `FieldControl`. Pair it
  * with `src/styles/_input-box.scss`.
  */

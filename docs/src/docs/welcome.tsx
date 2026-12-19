@@ -20,7 +20,7 @@ import { Menu } from '@ptrn/react/Menu/Menu';
 import { ProgressBar } from '@ptrn/react/ProgressBar/ProgressBar';
 import { ProgressCircle } from '@ptrn/react/ProgressCircle/ProgressCircle';
 import { RadioGroupField } from '@ptrn/react/RadioGroupField/RadioGroupField';
-import { SearchBar } from '@ptrn/react/SearchBar/SearchBar';
+import { Search } from '@ptrn/react/Search/Search';
 import { SegmentedControl } from '@ptrn/react/SegmentedControl/SegmentedControl';
 import { SelectField } from '@ptrn/react/SelectField/index';
 import { Slider } from '@ptrn/react/Slider/Slider';
@@ -489,7 +489,7 @@ export function Welcome() {
                                     step={0.1}
                                     value={state.volume as number | undefined}
                                 />
-                                <SearchBar
+                                <Search
                                     size="small"
                                     {...stateProps<string>('search')}
                                     placeholder="Search"

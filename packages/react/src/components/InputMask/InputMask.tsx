@@ -15,11 +15,6 @@ export type InputMaskPreset = 'alphanumeric' | 'card' | 'phone' | 'ssn' | 'zip';
  */
 export type InputMaskDefinition =
     | {
-          template: string;
-          /** The keyboard to offer on touch devices. Defaults to `numeric` when the template takes only digits. */
-          inputMode?: 'numeric' | 'tel' | 'text';
-      }
-    | {
           format: (value: string) => string;
           /**
            * The characters the user can type, one at a time. Defaults to digits.
@@ -28,6 +23,11 @@ export type InputMaskDefinition =
            */
           accept?: RegExp;
           /** The keyboard to offer on touch devices. */
+          inputMode?: 'numeric' | 'tel' | 'text';
+      }
+    | {
+          template: string;
+          /** The keyboard to offer on touch devices. Defaults to `numeric` when the template takes only digits. */
           inputMode?: 'numeric' | 'tel' | 'text';
       };
 

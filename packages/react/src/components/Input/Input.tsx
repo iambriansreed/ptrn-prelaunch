@@ -153,9 +153,9 @@ export function Input({
             data-main-input
             disabled={disabled || undefined}
             id={id}
-            name={name}
             inputMode={mask?.inputMode ?? inputProps?.inputMode}
             maxLength={mask?.maxLength ?? inputProps?.maxLength}
+            name={name}
             onChange={(event) => {
                 const next = mask
                     ? nextMaskedValue(mask, value?.toString() ?? '', event.target.value)

@@ -48,7 +48,7 @@ One line per component, in name order:
 - `ptrn-progression-stepper-bar`
 - `ptrn-radio-group`, `ptrn-radio-group-item`
 - `ptrn-rating`
-- `ptrn-search-bar`, `ptrn-search-bar-item`
+- `ptrn-search`, `ptrn-search-item`
 - `ptrn-segmented-control`, `ptrn-segmented-control-item`
 - `ptrn-select`, `ptrn-select-item`
 - `ptrn-skeleton`

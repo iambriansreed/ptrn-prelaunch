@@ -128,4 +128,21 @@
             display: none;
         }
     }
+
+    // With a mask, the input sits in a shell with the InputMask drawn over it (input-mask.scss).
+    [data-input-mask-shell] {
+        position: relative;
+        flex: 1;
+
+        [data-main-input] {
+            font: var(--field-font);
+            color: var(--theme-body-text-color);
+            height: 100%;
+            min-width: 0;
+        }
+
+        [data-ptrn-utility='input-mask'] {
+            font: var(--field-font);
+        }
+    }
 }

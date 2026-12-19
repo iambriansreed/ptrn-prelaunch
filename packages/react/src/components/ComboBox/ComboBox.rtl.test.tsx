@@ -104,7 +104,7 @@ describeBehaviors(spec, {
         expect(isOpen()).toBe(false);
 
         await user.clear(field());
-        await user.type(field(), 'mang');
+        await user.type(field(), 'mango');
         await user.click(screen.getByRole('button', { name: 'Elsewhere' }));
         expect(field()).toHaveValue('Plum');
         expect(onChange).not.toHaveBeenCalled();

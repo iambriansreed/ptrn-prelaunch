@@ -1,7 +1,6 @@
-import { InputMaskProps } from '.';
 import { Field } from '-/components/Field';
 import { Input } from '-/components/Input';
-import { INPUT_MASKS } from '-/components/InputMask';
+import { INPUT_MASKS, InputMaskProps } from '-/components/InputMask';
 import { ComponentExample, Preset } from '-/utils/demo';
 
 export const presets: Preset<InputMaskProps>[] = [
