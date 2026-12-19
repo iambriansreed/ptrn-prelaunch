@@ -50,6 +50,11 @@ export const spec: ComponentSpec = {
             description:
                 'The name is the label plus the current option or placeholder: the Field label inside a Field, else the aria-label, with no filler when there is neither.',
         },
+        {
+            id: 'native',
+            description:
+                'native renders a real select named name, with the placeholder as an empty first option and each option by label and value; choosing one calls onChange with its value, and disabled, required and invalid reach the select.',
+        },
         { id: 'axe-clean', description: 'Every preset passes axe-core.' },
     ],
 };
