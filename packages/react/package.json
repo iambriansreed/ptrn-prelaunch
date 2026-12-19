@@ -132,13 +132,13 @@
             "types": "./dist/components/Button/*.d.ts",
             "default": "./dist/components/Button/*.js"
         },
-        "./ButtonDock": {
-            "types": "./dist/components/ButtonDock/index.d.ts",
-            "default": "./dist/components/ButtonDock/index.js"
+        "./ButtonGroup": {
+            "types": "./dist/components/ButtonGroup/index.d.ts",
+            "default": "./dist/components/ButtonGroup/index.js"
         },
-        "./ButtonDock/*": {
-            "types": "./dist/components/ButtonDock/*.d.ts",
-            "default": "./dist/components/ButtonDock/*.js"
+        "./ButtonGroup/*": {
+            "types": "./dist/components/ButtonGroup/*.d.ts",
+            "default": "./dist/components/ButtonGroup/*.js"
         },
         "./Calendar": {
             "types": "./dist/components/Calendar/index.d.ts",
@@ -486,6 +486,14 @@
             "types": "./dist/components/Portal/*.d.ts",
             "default": "./dist/components/Portal/*.js"
         },
+        "./ProcessList": {
+            "types": "./dist/components/ProcessList/index.d.ts",
+            "default": "./dist/components/ProcessList/index.js"
+        },
+        "./ProcessList/*": {
+            "types": "./dist/components/ProcessList/*.d.ts",
+            "default": "./dist/components/ProcessList/*.js"
+        },
         "./ProgressBar": {
             "types": "./dist/components/ProgressBar/index.d.ts",
             "default": "./dist/components/ProgressBar/index.js"
@@ -629,6 +637,14 @@
         "./Snackbar/*": {
             "types": "./dist/components/Snackbar/*.d.ts",
             "default": "./dist/components/Snackbar/*.js"
+        },
+        "./StepIndicator": {
+            "types": "./dist/components/StepIndicator/index.d.ts",
+            "default": "./dist/components/StepIndicator/index.js"
+        },
+        "./StepIndicator/*": {
+            "types": "./dist/components/StepIndicator/*.d.ts",
+            "default": "./dist/components/StepIndicator/*.js"
         },
         "./styles/*.css": "./dist/styles/*.css",
         "./StylesProvider": {

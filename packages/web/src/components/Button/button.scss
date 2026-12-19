@@ -6,9 +6,13 @@
 // `--button-border-*` on :root (its base stylesheet); a shadow root cannot count on that, so they are declared here with
 // the same values.
 
+// A ptrn-button-group sets two inherited custom properties on the buttons it holds: --button-group-width to stretch a
+// hugging button (stacked or segmented on a narrow screen) and --button-group-corners to square the inner corners of a
+// segment. Outside a group both are unset and the fallbacks apply.
+
 :host {
     display: block;
-    width: fit-content;
+    width: var(--button-group-width, fit-content);
     max-width: 100%;
 }
 
@@ -22,7 +26,7 @@
 
 [data-ptrn='button'] {
     --button-border-width: var(--usa-spacing-1px);
-    --button-border-radius: var(--theme-border-radius-md);
+    --button-border-radius: var(--button-group-corners, var(--theme-border-radius-md));
 
     display: flex;
     flex-direction: row;
@@ -40,7 +44,7 @@
     }
 
     &[data-width='hug'] {
-        width: fit-content;
+        width: var(--button-group-width, fit-content);
     }
 
     &[data-width='fill'] {

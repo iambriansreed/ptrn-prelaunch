@@ -21,8 +21,8 @@
     --z-index-snackbar: 1200;
     /* The focus ring, above every other layer. */
     --z-index-focus: 9999;
-    /* A ButtonDock pinned to the bottom of the screen. */
-    --z-index-button-dock: 1150;
+    /* A docked ButtonGroup or BottomNavigation pinned to the bottom of the screen. */
+    --z-index-dock: 1150;
     /* Tooltips and popovers. */
     --z-index-tooltip-popover: 1100;
     /* Dialogs and modals, above the scrim. */
