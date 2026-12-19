@@ -237,6 +237,14 @@
             "types": "./dist/components/ChipGroup/*.d.ts",
             "default": "./dist/components/ChipGroup/*.js"
         },
+        "./ComboBox": {
+            "types": "./dist/components/ComboBox/index.d.ts",
+            "default": "./dist/components/ComboBox/index.js"
+        },
+        "./ComboBox/*": {
+            "types": "./dist/components/ComboBox/*.d.ts",
+            "default": "./dist/components/ComboBox/*.js"
+        },
         "./DateMemorable": {
             "types": "./dist/components/DateMemorable/index.d.ts",
             "default": "./dist/components/DateMemorable/index.js"
@@ -252,14 +260,6 @@
         "./DateMemorableField/*": {
             "types": "./dist/components/DateMemorableField/*.d.ts",
             "default": "./dist/components/DateMemorableField/*.js"
-        },
-        "./ComboBox": {
-            "types": "./dist/components/ComboBox/index.d.ts",
-            "default": "./dist/components/ComboBox/index.js"
-        },
-        "./ComboBox/*": {
-            "types": "./dist/components/ComboBox/*.d.ts",
-            "default": "./dist/components/ComboBox/*.js"
         },
         "./DatePicker": {
             "types": "./dist/components/DatePicker/index.d.ts",
