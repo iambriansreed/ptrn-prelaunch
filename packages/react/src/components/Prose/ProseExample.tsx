@@ -60,5 +60,9 @@ export const presets: Preset<ProseProps>[] = [
 
 export const ProseExample: ComponentExample<ProseProps> = {
     presets,
+    defaultState: presets[0].propState,
+    // A Utility shows its main demo only with a render (see the docs' useComponentDemo), and the visual and
+    // accessibility suites test every Utility that has an example file.
+    render: ({ props, Component }) => <Component {...props} />,
     containerStyle: { width: '100%', maxWidth: '720px' },
 };
