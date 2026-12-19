@@ -29,6 +29,8 @@ export * from './components/Link';
 export * from './components/ListItem';
 export * from './components/Menu';
 export * from './components/Modal';
+export * from './components/NavigationInPage';
+export * from './components/NavigationSide';
 export * from './components/OTPInput';
 export * from './components/PageControl';
 export * from './components/Pagination';

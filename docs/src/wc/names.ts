@@ -35,6 +35,8 @@ export const webComponents: string[] = [
     'ListItem',
     'Menu',
     'Modal',
+    'NavigationInPage',
+    'NavigationSide',
     'OTPInput',
     'PageControl',
     'Pagination',
