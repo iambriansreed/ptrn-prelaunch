@@ -12,10 +12,12 @@ One line per component, in name order:
 - `ptrn-badge`
 - `ptrn-badge-dot`
 - `ptrn-banner-alert`
+- `ptrn-banner-official`
 - `ptrn-breadcrumb`, `ptrn-breadcrumb-item`
 - `ptrn-button`
 - `ptrn-calendar`
 - `ptrn-card`
+- `ptrn-card-summary`
 - `ptrn-carousel`
 - `ptrn-checkbox`
 - `ptrn-checkbox-group`, `ptrn-checkbox-group-item`
@@ -34,9 +36,13 @@ One line per component, in name order:
 - `ptrn-input-number`
 - `ptrn-input-phone`
 - `ptrn-link`
+- `ptrn-list`, `ptrn-list-entry`
+- `ptrn-list-collection`, `ptrn-list-collection-item`
 - `ptrn-list-item`
 - `ptrn-menu`
 - `ptrn-modal`
+- `ptrn-navigation-in-page`, `ptrn-navigation-in-page-item`
+- `ptrn-navigation-side`, `ptrn-navigation-side-item`
 - `ptrn-otp-input`
 - `ptrn-page-control`
 - `ptrn-pagination`
@@ -51,6 +57,7 @@ One line per component, in name order:
 - `ptrn-search-bar`, `ptrn-search-bar-item`
 - `ptrn-segmented-control`, `ptrn-segmented-control-item`
 - `ptrn-select`, `ptrn-select-item`
+- `ptrn-site-alert`
 - `ptrn-skeleton`
 - `ptrn-skeleton-text`
 - `ptrn-slider`

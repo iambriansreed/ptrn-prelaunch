@@ -5,10 +5,12 @@ import { avatarGroupWc } from 'src/wc/avatar-group';
 import { badgeWc } from 'src/wc/badge';
 import { badgeDotWc } from 'src/wc/badge-dot';
 import { bannerAlertWc } from 'src/wc/banner-alert';
+import { bannerOfficialWc } from 'src/wc/banner-official';
 import { breadcrumbWc } from 'src/wc/breadcrumb';
 import { buttonWc } from 'src/wc/button';
 import { calendarWc } from 'src/wc/calendar';
 import { cardWc } from 'src/wc/card';
+import { cardSummaryWc } from 'src/wc/card-summary';
 import { carouselWc } from 'src/wc/carousel';
 import { checkboxWc } from 'src/wc/checkbox';
 import { checkboxGroupWc } from 'src/wc/checkbox-group';
@@ -30,10 +32,14 @@ import { inputWc } from 'src/wc/input';
 import { inputNumberWc } from 'src/wc/input-number';
 import { inputPhoneWc } from 'src/wc/input-phone';
 import { linkWc } from 'src/wc/link';
+import { listWc } from 'src/wc/list';
+import { listCollectionWc } from 'src/wc/list-collection';
 import { listItemWc } from 'src/wc/list-item';
 import { menuWc } from 'src/wc/menu';
 import { modalWc } from 'src/wc/modal';
 import { webComponents as webComponentNames } from 'src/wc/names';
+import { navigationInPageWc } from 'src/wc/navigation-in-page';
+import { navigationSideWc } from 'src/wc/navigation-side';
 import { otpInputWc } from 'src/wc/otp-input';
 import { pageControlWc } from 'src/wc/page-control';
 import { paginationWc } from 'src/wc/pagination';
@@ -49,6 +55,7 @@ import { ratingWc } from 'src/wc/rating';
 import { searchBarWc } from 'src/wc/search-bar';
 import { segmentedControlWc } from 'src/wc/segmented-control';
 import { selectWc } from 'src/wc/select';
+import { siteAlertWc } from 'src/wc/site-alert';
 import { skeletonWc } from 'src/wc/skeleton';
 import { skeletonTextWc } from 'src/wc/skeleton-text';
 import { sliderWc } from 'src/wc/slider';
@@ -75,10 +82,12 @@ export const webComponents: Partial<Record<MetaComponentName, WebComponentDemo>>
     Badge: badgeWc,
     BadgeDot: badgeDotWc,
     BannerAlert: bannerAlertWc,
+    BannerOfficial: bannerOfficialWc,
     Breadcrumb: breadcrumbWc,
     Button: buttonWc,
     Calendar: calendarWc,
     Card: cardWc,
+    CardSummary: cardSummaryWc,
     Carousel: carouselWc,
     Checkbox: checkboxWc,
     CheckboxGroup: checkboxGroupWc,
@@ -100,9 +109,13 @@ export const webComponents: Partial<Record<MetaComponentName, WebComponentDemo>>
     InputNumber: inputNumberWc,
     InputPhone: inputPhoneWc,
     Link: linkWc,
+    List: listWc,
+    ListCollection: listCollectionWc,
     ListItem: listItemWc,
     Menu: menuWc,
     Modal: modalWc,
+    NavigationInPage: navigationInPageWc,
+    NavigationSide: navigationSideWc,
     OTPInput: otpInputWc,
     PageControl: pageControlWc,
     Pagination: paginationWc,
@@ -118,6 +131,7 @@ export const webComponents: Partial<Record<MetaComponentName, WebComponentDemo>>
     SearchBar: searchBarWc,
     SegmentedControl: segmentedControlWc,
     Select: selectWc,
+    SiteAlert: siteAlertWc,
     Skeleton: skeletonWc,
     SkeletonText: skeletonTextWc,
     Slider: sliderWc,

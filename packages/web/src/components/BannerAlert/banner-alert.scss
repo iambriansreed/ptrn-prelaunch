@@ -37,6 +37,24 @@
         --on-color: var(--theme-color-ink);
     }
 
+    // USWDS fills the emergency alert with the emergency color and sets the text in white.
+    &[data-variant='emergency'] {
+        --color: var(--theme-color-emergency-medium);
+        --on-color: var(--usa-color-white);
+
+        background-color: var(--color);
+        color: var(--on-color);
+
+        [data-content] [data-header] > [data-heading],
+        [data-content] [data-body] [data-text] {
+            color: var(--on-color);
+        }
+
+        [data-content] ptrn-button::part(button) {
+            color: var(--on-color);
+        }
+    }
+
     &[data-elevated] {
         box-shadow: 0 1px 2px 0 var(--usa-color-black-transparent-20);
     }
@@ -66,8 +84,9 @@
             height: var(--usa-spacing-6);
             align-items: center;
 
-            > span {
+            > [data-heading] {
                 flex: 1;
+                margin: 0;
                 display: flex;
                 align-items: center;
                 color: var(--theme-body-text-color);
@@ -81,7 +100,23 @@
             gap: var(--usa-spacing-1);
             padding: 0 var(--usa-spacing-1) var(--usa-spacing-1) 0;
 
-            > span {
+            [data-body-row] {
+                display: flex;
+                flex-direction: row;
+                align-items: flex-start;
+                gap: var(--usa-spacing-105);
+
+                > [data-text] {
+                    flex: 1;
+                }
+
+                // Centers a line of text on the close button beside it.
+                &:has(ptrn-button) > [data-text] {
+                    padding-top: var(--usa-spacing-05);
+                }
+            }
+
+            [data-text] {
                 font: 400 var(--usa-font-size-sans-5) / 24px var(--usa-font-family-body);
             }
 
@@ -100,5 +135,44 @@
         [data-body] ptrn-button::part(button) {
             font: 400 var(--usa-font-size-sans-5) / 24px var(--usa-font-family-body);
         }
+    }
+
+    // Without a header the body starts at the top, level with the close button.
+    [data-content]:not(:has([data-header])) [data-body] {
+        padding-top: var(--usa-spacing-1);
+    }
+
+    // USWDS's slim alert: less padding and a smaller icon.
+    &[data-slim] {
+        [data-icon-bar] {
+            flex: 0 0 auto;
+            padding: var(--usa-spacing-1) var(--usa-spacing-1);
+
+            svg {
+                width: var(--usa-spacing-205);
+                height: var(--usa-spacing-205);
+            }
+        }
+
+        [data-content] {
+            padding: var(--usa-spacing-05) var(--usa-spacing-05) var(--usa-spacing-05) var(--usa-spacing-105);
+
+            [data-header] {
+                height: var(--usa-spacing-5);
+            }
+
+            [data-body] {
+                padding-bottom: var(--usa-spacing-05);
+            }
+        }
+
+        [data-content]:not(:has([data-header])) [data-body] {
+            padding-top: var(--usa-spacing-05);
+        }
+    }
+
+    // Without the icon the colored edge stays, as a thick left border.
+    &[data-no-icon] {
+        border-left-width: var(--usa-spacing-1);
     }
 }

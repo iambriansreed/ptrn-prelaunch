@@ -108,6 +108,14 @@
             "types": "./dist/components/BannerAlert/*.d.ts",
             "default": "./dist/components/BannerAlert/*.js"
         },
+        "./BannerOfficial": {
+            "types": "./dist/components/BannerOfficial/index.d.ts",
+            "default": "./dist/components/BannerOfficial/index.js"
+        },
+        "./BannerOfficial/*": {
+            "types": "./dist/components/BannerOfficial/*.d.ts",
+            "default": "./dist/components/BannerOfficial/*.js"
+        },
         "./BottomNavigation": {
             "types": "./dist/components/BottomNavigation/index.d.ts",
             "default": "./dist/components/BottomNavigation/index.js"
@@ -155,6 +163,14 @@
         "./Card/*": {
             "types": "./dist/components/Card/*.d.ts",
             "default": "./dist/components/Card/*.js"
+        },
+        "./CardSummary": {
+            "types": "./dist/components/CardSummary/index.d.ts",
+            "default": "./dist/components/CardSummary/index.js"
+        },
+        "./CardSummary/*": {
+            "types": "./dist/components/CardSummary/*.d.ts",
+            "default": "./dist/components/CardSummary/*.js"
         },
         "./Carousel": {
             "types": "./dist/components/Carousel/index.d.ts",
@@ -341,6 +357,14 @@
             "types": "./dist/components/Flex/*.d.ts",
             "default": "./dist/components/Flex/*.js"
         },
+        "./Footer": {
+            "types": "./dist/components/Footer/index.d.ts",
+            "default": "./dist/components/Footer/index.js"
+        },
+        "./Footer/*": {
+            "types": "./dist/components/Footer/*.d.ts",
+            "default": "./dist/components/Footer/*.js"
+        },
         "./Grid": {
             "types": "./dist/components/Grid/index.d.ts",
             "default": "./dist/components/Grid/index.js"
@@ -348,6 +372,14 @@
         "./Grid/*": {
             "types": "./dist/components/Grid/*.d.ts",
             "default": "./dist/components/Grid/*.js"
+        },
+        "./Identifier": {
+            "types": "./dist/components/Identifier/index.d.ts",
+            "default": "./dist/components/Identifier/index.js"
+        },
+        "./Identifier/*": {
+            "types": "./dist/components/Identifier/*.d.ts",
+            "default": "./dist/components/Identifier/*.js"
         },
         "./Img": {
             "types": "./dist/components/Img/index.d.ts",
@@ -421,6 +453,22 @@
             "types": "./dist/components/Link/*.d.ts",
             "default": "./dist/components/Link/*.js"
         },
+        "./List": {
+            "types": "./dist/components/List/index.d.ts",
+            "default": "./dist/components/List/index.js"
+        },
+        "./List/*": {
+            "types": "./dist/components/List/*.d.ts",
+            "default": "./dist/components/List/*.js"
+        },
+        "./ListCollection": {
+            "types": "./dist/components/ListCollection/index.d.ts",
+            "default": "./dist/components/ListCollection/index.js"
+        },
+        "./ListCollection/*": {
+            "types": "./dist/components/ListCollection/*.d.ts",
+            "default": "./dist/components/ListCollection/*.js"
+        },
         "./ListItem": {
             "types": "./dist/components/ListItem/index.d.ts",
             "default": "./dist/components/ListItem/index.js"
@@ -445,6 +493,14 @@
             "types": "./dist/components/MenuButton/*.d.ts",
             "default": "./dist/components/MenuButton/*.js"
         },
+        "./MenuLanguage": {
+            "types": "./dist/components/MenuLanguage/index.d.ts",
+            "default": "./dist/components/MenuLanguage/index.js"
+        },
+        "./MenuLanguage/*": {
+            "types": "./dist/components/MenuLanguage/*.d.ts",
+            "default": "./dist/components/MenuLanguage/*.js"
+        },
         "./Modal": {
             "types": "./dist/components/Modal/index.d.ts",
             "default": "./dist/components/Modal/index.js"
@@ -452,6 +508,30 @@
         "./Modal/*": {
             "types": "./dist/components/Modal/*.d.ts",
             "default": "./dist/components/Modal/*.js"
+        },
+        "./NavigationInPage": {
+            "types": "./dist/components/NavigationInPage/index.d.ts",
+            "default": "./dist/components/NavigationInPage/index.js"
+        },
+        "./NavigationInPage/*": {
+            "types": "./dist/components/NavigationInPage/*.d.ts",
+            "default": "./dist/components/NavigationInPage/*.js"
+        },
+        "./NavigationSide": {
+            "types": "./dist/components/NavigationSide/index.d.ts",
+            "default": "./dist/components/NavigationSide/index.js"
+        },
+        "./NavigationSide/*": {
+            "types": "./dist/components/NavigationSide/*.d.ts",
+            "default": "./dist/components/NavigationSide/*.js"
+        },
+        "./NavigationTop": {
+            "types": "./dist/components/NavigationTop/index.d.ts",
+            "default": "./dist/components/NavigationTop/index.js"
+        },
+        "./NavigationTop/*": {
+            "types": "./dist/components/NavigationTop/*.d.ts",
+            "default": "./dist/components/NavigationTop/*.js"
         },
         "./OTPInput": {
             "types": "./dist/components/OTPInput/index.d.ts",
@@ -550,6 +630,14 @@
             "types": "./dist/components/ProgressionStepperBar/*.d.ts",
             "default": "./dist/components/ProgressionStepperBar/*.js"
         },
+        "./Prose": {
+            "types": "./dist/components/Prose/index.d.ts",
+            "default": "./dist/components/Prose/index.js"
+        },
+        "./Prose/*": {
+            "types": "./dist/components/Prose/*.d.ts",
+            "default": "./dist/components/Prose/*.js"
+        },
         "./Radio": {
             "types": "./dist/components/Radio/index.d.ts",
             "default": "./dist/components/Radio/index.js"
@@ -629,6 +717,14 @@
         "./SelectField/*": {
             "types": "./dist/components/SelectField/*.d.ts",
             "default": "./dist/components/SelectField/*.js"
+        },
+        "./SiteAlert": {
+            "types": "./dist/components/SiteAlert/index.d.ts",
+            "default": "./dist/components/SiteAlert/index.js"
+        },
+        "./SiteAlert/*": {
+            "types": "./dist/components/SiteAlert/*.d.ts",
+            "default": "./dist/components/SiteAlert/*.js"
         },
         "./Skeleton": {
             "types": "./dist/components/Skeleton/index.d.ts",
@@ -766,14 +862,6 @@
         "./Tooltip/*": {
             "types": "./dist/components/Tooltip/*.d.ts",
             "default": "./dist/components/Tooltip/*.js"
-        },
-        "./TopNavigation": {
-            "types": "./dist/components/TopNavigation/index.d.ts",
-            "default": "./dist/components/TopNavigation/index.js"
-        },
-        "./TopNavigation/*": {
-            "types": "./dist/components/TopNavigation/*.d.ts",
-            "default": "./dist/components/TopNavigation/*.js"
         },
         "./Truncated": {
             "types": "./dist/components/Truncated/index.d.ts",
