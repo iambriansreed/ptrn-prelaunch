@@ -59,6 +59,7 @@ export * from './components/Textarea';
 export * from './components/TimePicker';
 export * from './components/Tooltip';
 export * from './components/Txt';
+export * from './components/BannerOfficial';
 export * from './components/CardSummary';
 export * from './components/List';
 export * from './components/ListCollection';

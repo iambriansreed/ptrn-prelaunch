@@ -287,6 +287,10 @@
         "./ListCollection": {
             "types": "./dist/components/ListCollection/index.d.ts",
             "default": "./dist/components/ListCollection/index.js"
+        },
+        "./BannerOfficial": {
+            "types": "./dist/components/BannerOfficial/index.d.ts",
+            "default": "./dist/components/BannerOfficial/index.js"
         }
     },
     "scripts": {
