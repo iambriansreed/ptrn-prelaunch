@@ -598,6 +598,14 @@
             "types": "./dist/components/SelectField/*.d.ts",
             "default": "./dist/components/SelectField/*.js"
         },
+        "./SiteAlert": {
+            "types": "./dist/components/SiteAlert/index.d.ts",
+            "default": "./dist/components/SiteAlert/index.js"
+        },
+        "./SiteAlert/*": {
+            "types": "./dist/components/SiteAlert/*.d.ts",
+            "default": "./dist/components/SiteAlert/*.js"
+        },
         "./Skeleton": {
             "types": "./dist/components/Skeleton/index.d.ts",
             "default": "./dist/components/Skeleton/index.js"

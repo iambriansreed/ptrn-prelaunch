@@ -50,6 +50,7 @@ export const webComponents: string[] = [
     'SearchBar',
     'SegmentedControl',
     'Select',
+    'SiteAlert',
     'Skeleton',
     'SkeletonText',
     'Slider',

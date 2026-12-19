@@ -51,6 +51,7 @@ One line per component, in name order:
 - `ptrn-search-bar`, `ptrn-search-bar-item`
 - `ptrn-segmented-control`, `ptrn-segmented-control-item`
 - `ptrn-select`, `ptrn-select-item`
+- `ptrn-site-alert`
 - `ptrn-skeleton`
 - `ptrn-skeleton-text`
 - `ptrn-slider`
