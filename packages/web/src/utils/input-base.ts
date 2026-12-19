@@ -3,6 +3,7 @@ import { PropertyDeclarations, PropertyValues, TemplateResult, html, nothing } f
 import { live } from 'lit/directives/live.js';
 import { FIELD_IDS, FieldControl } from './field-control';
 import { icon } from './icon';
+import { filterMaskKey, nextMaskedValue, ResolvedInputMask } from './input-mask';
 
 type Content = TemplateResult | typeof nothing;
 
@@ -29,6 +30,8 @@ export type InputBoxOptions = {
     onKeyDown?: (event: KeyboardEvent) => void;
     onFocus?: (event: FocusEvent) => void;
 };
+
+const NO_MASK = undefined as ResolvedInputMask | undefined;
 
 /**
  * The React Input box (`[data-ptrn='input']`: leading content, the native input, trailing content and the clear button)
@@ -83,9 +86,24 @@ export class InputBase extends FieldControl {
         if (this.value === null || this.value === undefined) this.value = '';
     }
 
+    /**
+     * The input mask (InputMask in React) the field formats with: `ptrn-input`'s `mask`, `ptrn-input-phone`'s country
+     * format. It filters keys, sets the keyboard and length, and draws the unfilled template.
+     */
+    protected get _mask() {
+        return NO_MASK;
+    }
+
+    /** The value after the user's edit, formatted by the mask, if any. */
+    protected _nextValue(event: Event) {
+        const next = (event.target as HTMLInputElement).value;
+        const mask = this._mask;
+        return mask ? nextMaskedValue(mask, String(this.value ?? ''), next) : next;
+    }
+
     /** The value the user typed; an element that formats or filters it overrides this. */
     protected _onInput(event: Event) {
-        this.value = (event.target as HTMLInputElement).value;
+        this.value = this._nextValue(event);
         this._emitChange(this.value);
     }
 
@@ -101,6 +119,40 @@ export class InputBase extends FieldControl {
         const showClearButton = !!options.clearable && !this.readOnly && !disabled && value.length > 0;
         const aria = this._controlAria;
         const combobox = options.combobox;
+        const mask = this._mask;
+        const onKeyDown = (event: KeyboardEvent) => {
+            if (mask) filterMaskKey(mask, event);
+            options.onKeyDown?.(event);
+        };
+
+        const input = html`<input
+            aria-activedescendant=${combobox?.activeDescendant ?? nothing}
+            aria-autocomplete=${combobox ? 'list' : nothing}
+            aria-controls=${combobox?.controls ?? nothing}
+            aria-describedby=${aria.describedBy}
+            aria-errormessage=${aria.errorMessage}
+            aria-expanded=${combobox ? String(combobox.expanded) : nothing}
+            aria-haspopup=${combobox ? 'listbox' : nothing}
+            aria-invalid=${aria.invalid}
+            aria-label=${this.ariaLabel || (this.label ? nothing : (options.fallbackLabel ?? nothing))}
+            autocomplete=${options.autocomplete ?? 'off'}
+            data-main-input
+            id=${FIELD_IDS.control}
+            inputmode=${mask?.inputMode ?? options.inputmode ?? nothing}
+            maxlength=${mask?.maxLength ?? nothing}
+            name=${this.name || nothing}
+            placeholder=${(mask?.placeholder ? '' : this.placeholder) || ' '}
+            role=${combobox ? 'combobox' : nothing}
+            spellcheck=${combobox ? 'false' : nothing}
+            type=${options.type}
+            .value=${live(value)}
+            ?disabled=${disabled}
+            ?readonly=${this.readOnly}
+            ?required=${this.required}
+            @focus=${options.onFocus}
+            @input=${this._onInput}
+            @keydown=${onKeyDown}
+        />`;
 
         return html`
             <div
@@ -118,33 +170,16 @@ export class InputBase extends FieldControl {
                         ? nothing
                         : html`<span data-leading ?hidden=${!!options.leadingHidden}>${options.leading}</span>`
                 }
-                <input
-                    aria-activedescendant=${combobox?.activeDescendant ?? nothing}
-                    aria-autocomplete=${combobox ? 'list' : nothing}
-                    aria-controls=${combobox?.controls ?? nothing}
-                    aria-describedby=${aria.describedBy}
-                    aria-errormessage=${aria.errorMessage}
-                    aria-expanded=${combobox ? String(combobox.expanded) : nothing}
-                    aria-haspopup=${combobox ? 'listbox' : nothing}
-                    aria-invalid=${aria.invalid}
-                    aria-label=${this.ariaLabel || (this.label ? nothing : (options.fallbackLabel ?? nothing))}
-                    autocomplete=${options.autocomplete ?? 'off'}
-                    data-main-input
-                    id=${FIELD_IDS.control}
-                    inputmode=${options.inputmode ?? nothing}
-                    name=${this.name || nothing}
-                    placeholder=${this.placeholder || ' '}
-                    role=${combobox ? 'combobox' : nothing}
-                    spellcheck=${combobox ? 'false' : nothing}
-                    type=${options.type}
-                    .value=${live(value)}
-                    ?disabled=${disabled}
-                    ?readonly=${this.readOnly}
-                    ?required=${this.required}
-                    @focus=${options.onFocus}
-                    @input=${this._onInput}
-                    @keydown=${options.onKeyDown}
-                />
+                ${
+                    mask?.placeholder
+                        ? html`<span data-input-mask-shell>
+                              ${input}
+                              <span aria-hidden="true" data-ptrn-utility="input-mask"
+                                  ><span data-typed>${value}</span>${mask.placeholder.slice(value.length)}</span
+                              >
+                          </span>`
+                        : input
+                }
                 ${
                     options.trailing === undefined
                         ? nothing

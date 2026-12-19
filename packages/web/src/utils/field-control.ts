@@ -14,7 +14,7 @@ export const FIELD_IDS = {
 /** The `detail` of `ptrn-change`. */
 export type FieldChangeDetail<Value = string> = { value: Value };
 
-type ValidityAnchor = HTMLInputElement | HTMLTextAreaElement;
+type ValidityAnchor = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 
 const VALIDITY_FLAGS = [
     'badInput',

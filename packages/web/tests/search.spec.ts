@@ -199,6 +199,43 @@ describeBehaviors(spec, {
         await expect(page.getByText('No results found')).toHaveCount(0);
         await expect(page.locator('ptrn-search [aria-live]')).toHaveText('');
     },
+    landmark: async ({ page }) => {
+        await mount(page, search());
+
+        await expect(page.getByRole('search').getByRole('combobox', { name: 'Desserts' })).toBeVisible();
+    },
+    'submit-button': async ({ page }) => {
+        await mount(page, search());
+        await expect(page.getByRole('button', { name: 'Search' })).toHaveText('Search');
+
+        await mount(page, search('size="small" submit-label="Find"'));
+        const small = page.getByRole('button', { name: 'Find' });
+        await expect(small).toBeVisible();
+        await expect(small).toHaveText('');
+
+        await mount(page, search('hide-submit-button'));
+        await expect(page.getByRole('button', { name: 'Search' })).toHaveCount(0);
+    },
+    submit: async ({ page }) => {
+        await mount(page, `<form>${search('', [])}</form>`);
+        await page.evaluate(() => {
+            const seen: string[] = [];
+            (window as unknown as { submits: string[] }).submits = seen;
+            document.addEventListener('ptrn-submit', (event) => seen.push((event as CustomEvent).detail.value));
+            document.querySelector('form')!.addEventListener('submit', (event) => {
+                event.preventDefault();
+                seen.push('form');
+            });
+        });
+        const submits = () => page.evaluate(() => (window as unknown as { submits: string[] }).submits);
+
+        await field(page).fill('pie');
+        await page.getByRole('button', { name: 'Search' }).click();
+        expect(await submits()).toEqual(['pie', 'form']);
+
+        await field(page).press('Enter');
+        expect(await submits()).toEqual(['pie', 'form', 'pie', 'form']);
+    },
     'axe-clean': async ({ page }) => {
         for (const html of Object.values(PRESETS)) {
             await mount(page, html);

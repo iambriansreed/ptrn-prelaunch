@@ -1,6 +1,7 @@
 import { html } from 'lit';
 import { define } from '../../utils/define';
 import { InputBase } from '../../utils/input-base';
+import { maskFromAttribute, resolveInputMask } from '../../utils/input-mask';
 import styles from './input.scss';
 
 /**
@@ -23,6 +24,7 @@ export class PtrnInput extends InputBase {
         type: { type: String },
         autocomplete: { type: String },
         hideClearButton: { type: Boolean, attribute: 'hide-clear-button' },
+        mask: { type: String },
         _hasLeading: { state: true },
         _hasTrailing: { state: true },
     };
@@ -40,6 +42,13 @@ export class PtrnInput extends InputBase {
     declare autocomplete: AutoFill;
     /** Hides the button that clears the field. Keep it unless there is a reason not to. */
     declare hideClearButton: boolean;
+    /**
+     * Formats the value as it is typed, as the USWDS input mask does: a preset (`phone`, `ssn`, `zip`, `alphanumeric`,
+     * `card`) or a template of your own such as `99/99` (`9` a digit, `A` a letter, `*` either). The field writes the
+     * spaces and dashes, ignores keys the mask does not take, and shows what is left to type as underscores in place of
+     * the placeholder. The mask is hidden from assistive technology, so give an example of the format in `helper-text`.
+     */
+    declare mask: string | undefined;
     declare _hasLeading: boolean;
     declare _hasTrailing: boolean;
 
@@ -48,8 +57,14 @@ export class PtrnInput extends InputBase {
         this.type = 'text';
         this.autocomplete = 'off';
         this.hideClearButton = false;
+        this.mask = undefined;
         this._hasLeading = false;
         this._hasTrailing = false;
+    }
+
+    protected get _mask() {
+        const mask = maskFromAttribute(this.mask);
+        return mask ? resolveInputMask(mask) : undefined;
     }
 
     private _onSlotChange(event: Event, key: '_hasLeading' | '_hasTrailing') {

@@ -224,7 +224,40 @@ describeBehaviors(spec, {
         await expect(country).toHaveAccessibleName('Nation Alpha');
         await expect(country).not.toHaveAttribute('aria-labelledby');
     },
+    native: async ({ page }) => {
+        await mount(page, `<form>${select('native required invalid')}</form>`);
+        await page.evaluate(() => {
+            const seen: string[] = [];
+            (window as unknown as { seen: string[] }).seen = seen;
+            document.addEventListener('ptrn-change', (event) => seen.push((event as CustomEvent).detail.value));
+        });
+        const native = page.locator('ptrn-select select');
+
+        await expect(page.getByRole('combobox', { name: 'Letter' })).toHaveJSProperty('tagName', 'SELECT');
+        await expect(native).toHaveAttribute('aria-invalid', 'true');
+        expect(await native.evaluate((el: HTMLSelectElement) => el.required)).toBe(true);
+        expect(
+            await native.evaluate((el: HTMLSelectElement) => [...el.options].map((o) => [o.value, o.text.trim()])),
+        ).toEqual([
+            ['', 'Pick one'],
+            ['a', 'Alpha'],
+            ['b', 'Beta'],
+            ['c', 'Gamma'],
+        ]);
+        expect(await native.evaluate((el: HTMLSelectElement) => el.options[2].disabled)).toBe(true);
+        expect(await page.evaluate(() => document.querySelector('form')!.checkValidity())).toBe(false);
+
+        await native.selectOption('c');
+        expect(await page.evaluate(() => (window as unknown as { seen: string[] }).seen)).toEqual(['c']);
+        expect(await page.evaluate(() => [...new FormData(document.querySelector('form')!).entries()])).toEqual([
+            ['letter', 'c'],
+        ]);
+    },
     'axe-clean': async ({ page }) => {
+        // The Native preset: the browser draws its list, so only the closed control is checked.
+        await mount(page, select('name="demo-select-native" native'));
+        expect((await new AxeBuilder({ page }).include('ptrn-select').analyze()).violations).toEqual([]);
+
         for (const html of Object.values(PRESETS)) {
             await mount(page, html);
             let results = await new AxeBuilder({ page }).include('ptrn-select').analyze();
