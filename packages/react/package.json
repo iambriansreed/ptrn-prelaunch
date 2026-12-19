@@ -156,6 +156,14 @@
             "types": "./dist/components/Card/*.d.ts",
             "default": "./dist/components/Card/*.js"
         },
+        "./CardSummary": {
+            "types": "./dist/components/CardSummary/index.d.ts",
+            "default": "./dist/components/CardSummary/index.js"
+        },
+        "./CardSummary/*": {
+            "types": "./dist/components/CardSummary/*.d.ts",
+            "default": "./dist/components/CardSummary/*.js"
+        },
         "./Carousel": {
             "types": "./dist/components/Carousel/index.d.ts",
             "default": "./dist/components/Carousel/index.js"
@@ -389,6 +397,22 @@
             "types": "./dist/components/Link/*.d.ts",
             "default": "./dist/components/Link/*.js"
         },
+        "./List": {
+            "types": "./dist/components/List/index.d.ts",
+            "default": "./dist/components/List/index.js"
+        },
+        "./List/*": {
+            "types": "./dist/components/List/*.d.ts",
+            "default": "./dist/components/List/*.js"
+        },
+        "./ListCollection": {
+            "types": "./dist/components/ListCollection/index.d.ts",
+            "default": "./dist/components/ListCollection/index.js"
+        },
+        "./ListCollection/*": {
+            "types": "./dist/components/ListCollection/*.d.ts",
+            "default": "./dist/components/ListCollection/*.js"
+        },
         "./ListItem": {
             "types": "./dist/components/ListItem/index.d.ts",
             "default": "./dist/components/ListItem/index.js"
@@ -517,6 +541,14 @@
         "./ProgressionStepperBar/*": {
             "types": "./dist/components/ProgressionStepperBar/*.d.ts",
             "default": "./dist/components/ProgressionStepperBar/*.js"
+        },
+        "./Prose": {
+            "types": "./dist/components/Prose/index.d.ts",
+            "default": "./dist/components/Prose/index.js"
+        },
+        "./Prose/*": {
+            "types": "./dist/components/Prose/*.d.ts",
+            "default": "./dist/components/Prose/*.js"
         },
         "./Radio": {
             "types": "./dist/components/Radio/index.d.ts",
