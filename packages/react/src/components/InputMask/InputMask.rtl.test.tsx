@@ -17,8 +17,8 @@ function Masked({ mask = 'ssn', onValue }: { mask?: InputMaskValue; onValue?: (v
                 mask={mask}
                 name="masked"
                 onChange={(next) => {
-                    setValue(next);
-                    onValue?.(next);
+                    setValue(next ?? '');
+                    onValue?.(next ?? '');
                 }}
                 value={value}
             />
