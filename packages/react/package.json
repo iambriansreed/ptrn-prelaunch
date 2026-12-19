@@ -164,6 +164,14 @@
             "types": "./dist/components/Card/*.d.ts",
             "default": "./dist/components/Card/*.js"
         },
+        "./CardSummary": {
+            "types": "./dist/components/CardSummary/index.d.ts",
+            "default": "./dist/components/CardSummary/index.js"
+        },
+        "./CardSummary/*": {
+            "types": "./dist/components/CardSummary/*.d.ts",
+            "default": "./dist/components/CardSummary/*.js"
+        },
         "./Carousel": {
             "types": "./dist/components/Carousel/index.d.ts",
             "default": "./dist/components/Carousel/index.js"
@@ -413,6 +421,22 @@
             "types": "./dist/components/Link/*.d.ts",
             "default": "./dist/components/Link/*.js"
         },
+        "./List": {
+            "types": "./dist/components/List/index.d.ts",
+            "default": "./dist/components/List/index.js"
+        },
+        "./List/*": {
+            "types": "./dist/components/List/*.d.ts",
+            "default": "./dist/components/List/*.js"
+        },
+        "./ListCollection": {
+            "types": "./dist/components/ListCollection/index.d.ts",
+            "default": "./dist/components/ListCollection/index.js"
+        },
+        "./ListCollection/*": {
+            "types": "./dist/components/ListCollection/*.d.ts",
+            "default": "./dist/components/ListCollection/*.js"
+        },
         "./ListItem": {
             "types": "./dist/components/ListItem/index.d.ts",
             "default": "./dist/components/ListItem/index.js"
@@ -437,6 +461,14 @@
             "types": "./dist/components/MenuButton/*.d.ts",
             "default": "./dist/components/MenuButton/*.js"
         },
+        "./MenuLanguage": {
+            "types": "./dist/components/MenuLanguage/index.d.ts",
+            "default": "./dist/components/MenuLanguage/index.js"
+        },
+        "./MenuLanguage/*": {
+            "types": "./dist/components/MenuLanguage/*.d.ts",
+            "default": "./dist/components/MenuLanguage/*.js"
+        },
         "./Modal": {
             "types": "./dist/components/Modal/index.d.ts",
             "default": "./dist/components/Modal/index.js"
@@ -444,6 +476,22 @@
         "./Modal/*": {
             "types": "./dist/components/Modal/*.d.ts",
             "default": "./dist/components/Modal/*.js"
+        },
+        "./NavigationInPage": {
+            "types": "./dist/components/NavigationInPage/index.d.ts",
+            "default": "./dist/components/NavigationInPage/index.js"
+        },
+        "./NavigationInPage/*": {
+            "types": "./dist/components/NavigationInPage/*.d.ts",
+            "default": "./dist/components/NavigationInPage/*.js"
+        },
+        "./NavigationSide": {
+            "types": "./dist/components/NavigationSide/index.d.ts",
+            "default": "./dist/components/NavigationSide/index.js"
+        },
+        "./NavigationSide/*": {
+            "types": "./dist/components/NavigationSide/*.d.ts",
+            "default": "./dist/components/NavigationSide/*.js"
         },
         "./NavigationTop": {
             "types": "./dist/components/NavigationTop/index.d.ts",
@@ -550,6 +598,14 @@
             "types": "./dist/components/ProgressionStepperBar/*.d.ts",
             "default": "./dist/components/ProgressionStepperBar/*.js"
         },
+        "./Prose": {
+            "types": "./dist/components/Prose/index.d.ts",
+            "default": "./dist/components/Prose/index.js"
+        },
+        "./Prose/*": {
+            "types": "./dist/components/Prose/*.d.ts",
+            "default": "./dist/components/Prose/*.js"
+        },
         "./Radio": {
             "types": "./dist/components/Radio/index.d.ts",
             "default": "./dist/components/Radio/index.js"
@@ -629,6 +685,14 @@
         "./SelectField/*": {
             "types": "./dist/components/SelectField/*.d.ts",
             "default": "./dist/components/SelectField/*.js"
+        },
+        "./SiteAlert": {
+            "types": "./dist/components/SiteAlert/index.d.ts",
+            "default": "./dist/components/SiteAlert/index.js"
+        },
+        "./SiteAlert/*": {
+            "types": "./dist/components/SiteAlert/*.d.ts",
+            "default": "./dist/components/SiteAlert/*.js"
         },
         "./Skeleton": {
             "types": "./dist/components/Skeleton/index.d.ts",
