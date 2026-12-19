@@ -49,6 +49,16 @@ export const spec: ComponentSpec = {
             description:
                 'A Field label names the input; aria-label names it when given, and nothing is invented otherwise.',
         },
+        {
+            id: 'character-count',
+            description:
+                'With showCharacterCount and maxLength, a count shows under the field and describes the input; typing past maxLength is kept and marks the input invalid. Without showCharacterCount, maxLength reaches the input.',
+        },
+        {
+            id: 'validation-checklist',
+            description:
+                'With requirements, a checklist under the field describes the input and marks each requirement met as the value meets it.',
+        },
         { id: 'axe-clean', description: 'A labelled input passes axe-core.' },
     ],
 };

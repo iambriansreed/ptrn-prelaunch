@@ -181,6 +181,14 @@
             "default": "./dist/components/Carousel/*.js"
         },
         "./catalog.json": "./catalog.json",
+        "./CharacterCount": {
+            "types": "./dist/components/CharacterCount/index.d.ts",
+            "default": "./dist/components/CharacterCount/index.js"
+        },
+        "./CharacterCount/*": {
+            "types": "./dist/components/CharacterCount/*.d.ts",
+            "default": "./dist/components/CharacterCount/*.js"
+        },
         "./Checkbox": {
             "types": "./dist/components/Checkbox/index.d.ts",
             "default": "./dist/components/Checkbox/index.js"
@@ -229,6 +237,22 @@
             "types": "./dist/components/ChipGroup/*.d.ts",
             "default": "./dist/components/ChipGroup/*.js"
         },
+        "./DateMemorable": {
+            "types": "./dist/components/DateMemorable/index.d.ts",
+            "default": "./dist/components/DateMemorable/index.js"
+        },
+        "./DateMemorable/*": {
+            "types": "./dist/components/DateMemorable/*.d.ts",
+            "default": "./dist/components/DateMemorable/*.js"
+        },
+        "./DateMemorableField": {
+            "types": "./dist/components/DateMemorableField/index.d.ts",
+            "default": "./dist/components/DateMemorableField/index.js"
+        },
+        "./DateMemorableField/*": {
+            "types": "./dist/components/DateMemorableField/*.d.ts",
+            "default": "./dist/components/DateMemorableField/*.js"
+        },
         "./DatePicker": {
             "types": "./dist/components/DatePicker/index.d.ts",
             "default": "./dist/components/DatePicker/index.js"
@@ -244,6 +268,14 @@
         "./DatePickerField/*": {
             "types": "./dist/components/DatePickerField/*.d.ts",
             "default": "./dist/components/DatePickerField/*.js"
+        },
+        "./DatePickerRange": {
+            "types": "./dist/components/DatePickerRange/index.d.ts",
+            "default": "./dist/components/DatePickerRange/index.js"
+        },
+        "./DatePickerRange/*": {
+            "types": "./dist/components/DatePickerRange/*.d.ts",
+            "default": "./dist/components/DatePickerRange/*.js"
         },
         "./Dialog": {
             "types": "./dist/components/Dialog/index.d.ts",
@@ -854,6 +886,14 @@
         "./UIProvider/*": {
             "types": "./dist/components/UIProvider/*.d.ts",
             "default": "./dist/components/UIProvider/*.js"
+        },
+        "./ValidationChecklist": {
+            "types": "./dist/components/ValidationChecklist/index.d.ts",
+            "default": "./dist/components/ValidationChecklist/index.js"
+        },
+        "./ValidationChecklist/*": {
+            "types": "./dist/components/ValidationChecklist/*.d.ts",
+            "default": "./dist/components/ValidationChecklist/*.js"
         }
     },
     "dependencies": {

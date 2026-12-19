@@ -291,6 +291,14 @@
         "./BannerOfficial": {
             "types": "./dist/components/BannerOfficial/index.d.ts",
             "default": "./dist/components/BannerOfficial/index.js"
+        },
+        "./DateMemorable": {
+            "types": "./dist/components/DateMemorable/index.d.ts",
+            "default": "./dist/components/DateMemorable/index.js"
+        },
+        "./DatePickerRange": {
+            "types": "./dist/components/DatePickerRange/index.d.ts",
+            "default": "./dist/components/DatePickerRange/index.js"
         }
     },
     "scripts": {

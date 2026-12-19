@@ -47,6 +47,11 @@ export const spec: ComponentSpec = {
             id: 'disabled-readonly',
             description: 'Disabled or read-only, the input reflects it and there is no toggle.',
         },
+        {
+            id: 'min-max-dates',
+            description:
+                'minDate and maxDate, as mm/dd/yyyy, mark the calendar days outside them unavailable; range highlights the days between its start and end.',
+        },
         { id: 'axe-clean', description: 'The field with its calendar open passes axe-core.' },
     ],
 };

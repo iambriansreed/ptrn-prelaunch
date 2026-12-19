@@ -1,5 +1,6 @@
 import { html } from 'lit';
 import { define } from '../../utils/define';
+import { ValidationRequirement } from '../../utils/field-helpers';
 import { InputBase } from '../../utils/input-base';
 import styles from './input.scss';
 
@@ -22,7 +23,12 @@ export class PtrnInput extends InputBase {
     static properties = {
         type: { type: String },
         autocomplete: { type: String },
+        inputmode: { type: String },
         hideClearButton: { type: Boolean, attribute: 'hide-clear-button' },
+        maxLength: { type: Number, attribute: 'maxlength' },
+        showCharacterCount: { type: Boolean, attribute: 'show-character-count' },
+        requirements: { attribute: false },
+        requirementsHeading: { type: String, attribute: 'requirements-heading' },
         _hasLeading: { state: true },
         _hasTrailing: { state: true },
     };
@@ -38,8 +44,27 @@ export class PtrnInput extends InputBase {
      * it in and assistive technology can tell what it is for.
      */
     declare autocomplete: AutoFill;
+    /** The `inputmode` of the native input: `numeric` brings up the number keypad on a phone. */
+    declare inputmode: string;
     /** Hides the button that clears the field. Keep it unless there is a reason not to. */
     declare hideClearButton: boolean;
+    /**
+     * The most characters the field holds. Without `show-character-count` the input enforces it and stops typing at the
+     * limit.
+     */
+    declare maxLength: number | undefined;
+    /**
+     * Shows a character count under the field ("12 characters left", then "3 characters over limit"). Needs
+     * `maxlength`, which becomes a soft limit: text past it is kept and marks the field invalid.
+     */
+    declare showCharacterCount: boolean;
+    /**
+     * Requirements to tick off under the field as the value meets them, set as a property: `[{ label, test }]`, where
+     * `test` is a regular expression or a function of the value.
+     */
+    declare requirements: ValidationRequirement[];
+    /** The heading of the requirements checklist, "Requirements" by default. */
+    declare requirementsHeading: string;
     declare _hasLeading: boolean;
     declare _hasTrailing: boolean;
 
@@ -47,7 +72,12 @@ export class PtrnInput extends InputBase {
         super();
         this.type = 'text';
         this.autocomplete = 'off';
+        this.inputmode = '';
         this.hideClearButton = false;
+        this.maxLength = undefined;
+        this.showCharacterCount = false;
+        this.requirements = [];
+        this.requirementsHeading = 'Requirements';
         this._hasLeading = false;
         this._hasTrailing = false;
     }
@@ -56,11 +86,25 @@ export class PtrnInput extends InputBase {
         this[key] = (event.target as HTMLSlotElement).assignedNodes({ flatten: true }).length > 0;
     }
 
+    protected get _characterCountLimit() {
+        return this.showCharacterCount && this.maxLength ? this.maxLength : undefined;
+    }
+
+    protected get _requirementList() {
+        return this.requirements ?? [];
+    }
+
+    protected get _requirementListHeading() {
+        return this.requirementsHeading || 'Requirements';
+    }
+
     render() {
         return this._renderField(
-            this._renderInputBox({
+            html`${this._renderInputBox({
+                maxLength: this._characterCountLimit ? undefined : this.maxLength,
                 type: this.type,
                 autocomplete: this.autocomplete,
+                inputmode: this.inputmode || undefined,
                 clearable: !this.hideClearButton,
                 leading: html`<slot
                     name="leading"
@@ -72,7 +116,7 @@ export class PtrnInput extends InputBase {
                     @slotchange=${(e: Event) => this._onSlotChange(e, '_hasTrailing')}
                 ></slot>`,
                 trailingHidden: !this._hasTrailing,
-            }),
+            })}${this._renderHelpers()}`,
         );
     }
 }

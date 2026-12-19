@@ -69,3 +69,28 @@ export function useElementEvent<E extends Event>(name: string, handler: ((event:
 
 export const USAGE_DESCRIPTION =
     'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. The element is a form control: inside a `<form>` it submits its `name` and value, takes part in validation and resets with the form. Give it a `label` (with `helper-text` or `error-message`), or an `aria-label` when there is no visible label.';
+
+type Requirement = { label: string; test: RegExp | string | ((value: string) => boolean) };
+
+/**
+ * Wraps an element ref so the element also gets `requirements` as a property: an array of objects with functions or
+ * regular expressions in it cannot be an attribute.
+ */
+export function withRequirements(ref: (element: HTMLElement | null) => void, requirements: Requirement[] | undefined) {
+    return (element: HTMLElement | null) => {
+        ref(element);
+        if (element) (element as HTMLElement & { requirements: Requirement[] }).requirements = requirements ?? [];
+    };
+}
+
+/** The script a Web Component user writes to set `requirements`, which has no attribute form. */
+export function requirementsScript(tag: string, requirements: Requirement[] | undefined) {
+    if (!requirements?.length) return '';
+    const items = requirements
+        .map(
+            ({ label, test }) =>
+                `    { label: ${JSON.stringify(label)}, test: ${typeof test === 'string' ? JSON.stringify(test) : String(test)} },`,
+        )
+        .join('\n');
+    return `\n<script type="module">\n    document.querySelector('${tag}').requirements = [\n${items}\n    ];\n</script>`;
+}

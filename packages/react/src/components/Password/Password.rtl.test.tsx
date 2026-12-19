@@ -61,5 +61,19 @@ describeBehaviors(spec, {
         rerender(<Subject autoComplete="new-password" />);
         expect(field()).toHaveAttribute('autocomplete', 'new-password');
     },
+    'validation-checklist': () => {
+        render(
+            <Subject
+                id="new-password"
+                requirements={[
+                    { label: 'At least 8 characters', test: (value) => value.length >= 8 },
+                    { label: 'One number', test: /\d/ },
+                ]}
+                value="secret"
+            />,
+        );
+        expect(field().getAttribute('aria-describedby')).toContain('new-password-validation-checklist');
+        expect(screen.getAllByRole('listitem').map((item) => item.hasAttribute('data-met'))).toEqual([false, false]);
+    },
     'axe-clean': hasNoBasicA11yIssues(<Subject />),
 });
