@@ -518,14 +518,6 @@
             "types": "./dist/components/ProgressionStepper/*.d.ts",
             "default": "./dist/components/ProgressionStepper/*.js"
         },
-        "./ProgressionStepperBar": {
-            "types": "./dist/components/ProgressionStepperBar/index.d.ts",
-            "default": "./dist/components/ProgressionStepperBar/index.js"
-        },
-        "./ProgressionStepperBar/*": {
-            "types": "./dist/components/ProgressionStepperBar/*.d.ts",
-            "default": "./dist/components/ProgressionStepperBar/*.js"
-        },
         "./Radio": {
             "types": "./dist/components/Radio/index.d.ts",
             "default": "./dist/components/Radio/index.js"

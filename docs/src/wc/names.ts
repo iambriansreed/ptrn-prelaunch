@@ -45,7 +45,6 @@ export const webComponents: string[] = [
     'ProgressBar',
     'ProgressCircle',
     'ProgressionStepper',
-    'ProgressionStepperBar',
     'RadioGroup',
     'RadioGroupField',
     'Rating',

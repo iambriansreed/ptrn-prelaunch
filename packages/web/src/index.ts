@@ -39,7 +39,6 @@ export * from './components/ProcessList';
 export * from './components/ProgressBar';
 export * from './components/ProgressCircle';
 export * from './components/ProgressionStepper';
-export * from './components/ProgressionStepperBar';
 export * from './components/RadioGroup';
 export * from './components/Rating';
 export * from './components/SearchBar';

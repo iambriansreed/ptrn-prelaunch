@@ -42,7 +42,6 @@ import { processListWc } from 'src/wc/process-list';
 import { progressBarWc } from 'src/wc/progress-bar';
 import { progressCircleWc } from 'src/wc/progress-circle';
 import { progressionStepperWc } from 'src/wc/progression-stepper';
-import { progressionStepperBarWc } from 'src/wc/progression-stepper-bar';
 import { radioGroupWc } from 'src/wc/radio-group';
 import { radioGroupFieldWc } from 'src/wc/radio-group-field';
 import { ratingWc } from 'src/wc/rating';
@@ -112,7 +111,6 @@ export const webComponents: Partial<Record<MetaComponentName, WebComponentDemo>>
     ProgressBar: progressBarWc,
     ProgressCircle: progressCircleWc,
     ProgressionStepper: progressionStepperWc,
-    ProgressionStepperBar: progressionStepperBarWc,
     RadioGroup: radioGroupWc,
     RadioGroupField: radioGroupFieldWc,
     Rating: ratingWc,
