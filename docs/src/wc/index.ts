@@ -32,6 +32,8 @@ import { listItemWc } from 'src/wc/list-item';
 import { menuWc } from 'src/wc/menu';
 import { modalWc } from 'src/wc/modal';
 import { webComponents as webComponentNames } from 'src/wc/names';
+import { navigationInPageWc } from 'src/wc/navigation-in-page';
+import { navigationSideWc } from 'src/wc/navigation-side';
 import { otpInputWc } from 'src/wc/otp-input';
 import { pageControlWc } from 'src/wc/page-control';
 import { paginationWc } from 'src/wc/pagination';
@@ -100,6 +102,8 @@ export const webComponents: Partial<Record<MetaComponentName, WebComponentDemo>>
     ListItem: listItemWc,
     Menu: menuWc,
     Modal: modalWc,
+    NavigationInPage: navigationInPageWc,
+    NavigationSide: navigationSideWc,
     OTPInput: otpInputWc,
     PageControl: pageControlWc,
     Pagination: paginationWc,

@@ -156,6 +156,14 @@
             "types": "./dist/components/Modal/index.d.ts",
             "default": "./dist/components/Modal/index.js"
         },
+        "./NavigationInPage": {
+            "types": "./dist/components/NavigationInPage/index.d.ts",
+            "default": "./dist/components/NavigationInPage/index.js"
+        },
+        "./NavigationSide": {
+            "types": "./dist/components/NavigationSide/index.d.ts",
+            "default": "./dist/components/NavigationSide/index.js"
+        },
         "./OTPInput": {
             "types": "./dist/components/OTPInput/index.d.ts",
             "default": "./dist/components/OTPInput/index.js"

@@ -37,6 +37,8 @@ One line per component, in name order:
 - `ptrn-list-item`
 - `ptrn-menu`
 - `ptrn-modal`
+- `ptrn-navigation-in-page`, `ptrn-navigation-in-page-item`
+- `ptrn-navigation-side`, `ptrn-navigation-side-item`
 - `ptrn-otp-input`
 - `ptrn-page-control`
 - `ptrn-pagination`
