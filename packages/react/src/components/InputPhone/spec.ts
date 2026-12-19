@@ -19,7 +19,7 @@ export const spec: ComponentSpec = {
         {
             part: 'input',
             description:
-                'A native text input, named by the Field label inside a Field and otherwise "Phone number input" unless aria-label says otherwise, with autocomplete tel-national unless autoComplete says otherwise, inputmode tel and the Input clear button while there is a value. Only digits can be typed; the value shown is formatted for the country unless disableFormatting.',
+                'A native text input, named by the Field label inside a Field and otherwise "Phone number input" unless aria-label says otherwise, with autocomplete tel-national unless autoComplete says otherwise, inputmode tel and the Input clear button while there is a value. An InputMask with a format function: only digits can be typed, and the value shown is formatted for the country unless disableFormatting.',
         },
         {
             part: 'list',

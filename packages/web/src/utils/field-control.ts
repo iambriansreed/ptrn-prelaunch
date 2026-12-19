@@ -14,7 +14,7 @@ export const FIELD_IDS = {
 /** The `detail` of `ptrn-change`. */
 export type FieldChangeDetail<Value = string> = { value: Value };
 
-type ValidityAnchor = HTMLInputElement | HTMLTextAreaElement;
+type ValidityAnchor = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 
 const VALIDITY_FLAGS = [
     'badInput',
@@ -175,7 +175,7 @@ export class FieldControl extends LitElement {
 
     /**
      * Fires `ptrn-change` (and `change`, for code that listens the native way) after a user-driven change. `extra` adds
-     * to the detail, as the item a SearchBar result was chosen from.
+     * to the detail, as the item a Search result was chosen from.
      */
     protected _emitChange<Value>(value: Value, extra: Record<string, unknown> = {}) {
         emit<FieldChangeDetail<Value>>(this, 'ptrn-change', { ...extra, value });
@@ -216,11 +216,23 @@ export class FieldControl extends LitElement {
         return this.label ? FIELD_IDS.label : undefined;
     }
 
+    /**
+     * Ids of more text that describes the control, after the helper text: the character count hint and the requirements
+     * checklist of an element that shows them.
+     */
+    protected get _extraDescribedBy(): string[] {
+        return [];
+    }
+
     /** The aria attributes the control carries: its name, description and error state. */
     protected get _controlAria() {
+        const describedBy = [
+            this.helperText && !this.errorMessage ? FIELD_IDS.description : '',
+            ...this._extraDescribedBy,
+        ].filter(Boolean);
         return {
             label: this.ariaLabel || nothing,
-            describedBy: this.helperText && !this.errorMessage ? FIELD_IDS.description : nothing,
+            describedBy: describedBy.length ? describedBy.join(' ') : nothing,
             errorMessage: this.errorMessage ? FIELD_IDS.error : nothing,
             invalid: this._isInvalid ? 'true' : nothing,
         };

@@ -10,8 +10,11 @@ import {
     endOfMonth,
     endOfWeek,
     format,
+    isAfter,
+    isBefore,
     isSameDay,
     isValid,
+    startOfDay,
     startOfMonth,
     startOfToday,
     startOfWeek,
@@ -42,7 +45,28 @@ export type CalendarProps = {
     focusTrap?: boolean;
     /** The id of the calendar component. */
     id?: string;
+    /**
+     * The earliest day that can be chosen. Earlier days stay in the grid but are marked unavailable and do nothing.
+     *
+     * @type Date
+     */
+    minDate?: Date;
+    /**
+     * The latest day that can be chosen. Later days stay in the grid but are marked unavailable and do nothing.
+     *
+     * @type Date
+     */
+    maxDate?: Date;
+    /**
+     * Highlights a span of days, as DatePickerRange does for the dates between its start and end. Either end can be
+     * left out while the user is still choosing.
+     *
+     * @type {start?: Date; end?: Date}
+     */
+    range?: { start?: Date; end?: Date };
 };
+
+const validDay = (date: Date | undefined) => (date && isValid(date) ? startOfDay(date) : undefined);
 
 /**
  * Allows customers to select the date, month, and year.
@@ -50,7 +74,23 @@ export type CalendarProps = {
  * @name Calendar
  * @phase Stable
  */
-export function Calendar({ id, value: valueProp, onChange, focusTrap = false }: CalendarProps) {
+export function Calendar({
+    id,
+    value: valueProp,
+    onChange,
+    focusTrap = false,
+    minDate: minDateProp,
+    maxDate: maxDateProp,
+    range,
+}: CalendarProps) {
+    const minDate = validDay(minDateProp);
+    const maxDate = validDay(maxDateProp);
+    const rangeStart = validDay(range?.start);
+    const rangeEnd = validDay(range?.end);
+    const isUnavailable = (date: Date) =>
+        (!!minDate && isBefore(date, minDate)) || (!!maxDate && isAfter(date, maxDate));
+    const isInRange = (date: Date) =>
+        !!rangeStart && !!rangeEnd && !isBefore(date, rangeStart) && !isAfter(date, rangeEnd);
     const baseId = useId(id);
     const gridId = `${baseId}-grid`;
     const titleId = `${baseId}-title`;
@@ -63,7 +103,14 @@ export function Calendar({ id, value: valueProp, onChange, focusTrap = false }: 
     const value = valueProp && isValid(valueProp) ? valueProp : undefined;
 
     // The active day is where the keys move and the only day in the Tab order; it is not the selection.
-    const [activeDate, setActiveDate] = useState<Date>(value ?? startOfToday());
+    // Without a value it opens on today, or on the nearest day that can be chosen when today cannot.
+    const [activeDate, setActiveDate] = useState<Date>(() => {
+        if (value) return value;
+        const today = startOfToday();
+        if (minDate && isBefore(today, minDate)) return minDate;
+        if (maxDate && isAfter(today, maxDate)) return maxDate;
+        return today;
+    });
 
     // A value that changes after mount moves the active day, and so the view, to it. A new Date of the same day does
     // not, so a parent that rebuilds the Date on every render does not undo the user's navigation.
@@ -193,14 +240,22 @@ export function Calendar({ id, value: valueProp, onChange, focusTrap = false }: 
                                 const optionId = generateOptionId(date);
                                 const isActive = isSameDay(date, activeDate);
                                 const isSelected = !!value && isSameDay(date, value);
+                                const unavailable = isUnavailable(date);
                                 return (
                                     <td
+                                        aria-disabled={unavailable || undefined}
                                         aria-label={format(date, 'd MMMM yyyy')}
                                         aria-selected={isSelected || undefined}
+                                        data-disabled={unavailable || undefined}
+                                        data-in-range={isInRange(date) || undefined}
+                                        data-range-end={(!!rangeEnd && isSameDay(date, rangeEnd)) || undefined}
+                                        data-range-start={(!!rangeStart && isSameDay(date, rangeStart)) || undefined}
                                         data-selected={isSelected || undefined}
                                         id={optionId}
                                         key={date.toString()}
-                                        onClick={() => onChange(date)}
+                                        onClick={() => {
+                                            if (!unavailable) onChange(date);
+                                        }}
                                         ref={(node) => {
                                             if (!focusDay || !isActive || !node) return;
                                             setTimeout(() => {

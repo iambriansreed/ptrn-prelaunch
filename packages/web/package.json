@@ -160,6 +160,14 @@
             "types": "./dist/components/Modal/index.d.ts",
             "default": "./dist/components/Modal/index.js"
         },
+        "./NavigationInPage": {
+            "types": "./dist/components/NavigationInPage/index.d.ts",
+            "default": "./dist/components/NavigationInPage/index.js"
+        },
+        "./NavigationSide": {
+            "types": "./dist/components/NavigationSide/index.d.ts",
+            "default": "./dist/components/NavigationSide/index.js"
+        },
         "./OTPInput": {
             "types": "./dist/components/OTPInput/index.d.ts",
             "default": "./dist/components/OTPInput/index.js"
@@ -204,9 +212,9 @@
             "types": "./dist/components/Rating/index.d.ts",
             "default": "./dist/components/Rating/index.js"
         },
-        "./SearchBar": {
-            "types": "./dist/components/SearchBar/index.d.ts",
-            "default": "./dist/components/SearchBar/index.js"
+        "./Search": {
+            "types": "./dist/components/Search/index.d.ts",
+            "default": "./dist/components/Search/index.js"
         },
         "./SegmentedControl": {
             "types": "./dist/components/SegmentedControl/index.d.ts",
@@ -215,6 +223,10 @@
         "./Select": {
             "types": "./dist/components/Select/index.d.ts",
             "default": "./dist/components/Select/index.js"
+        },
+        "./SiteAlert": {
+            "types": "./dist/components/SiteAlert/index.d.ts",
+            "default": "./dist/components/SiteAlert/index.js"
         },
         "./Skeleton": {
             "types": "./dist/components/Skeleton/index.d.ts",
@@ -271,6 +283,34 @@
         "./Txt": {
             "types": "./dist/components/Txt/index.d.ts",
             "default": "./dist/components/Txt/index.js"
+        },
+        "./CardSummary": {
+            "types": "./dist/components/CardSummary/index.d.ts",
+            "default": "./dist/components/CardSummary/index.js"
+        },
+        "./List": {
+            "types": "./dist/components/List/index.d.ts",
+            "default": "./dist/components/List/index.js"
+        },
+        "./ListCollection": {
+            "types": "./dist/components/ListCollection/index.d.ts",
+            "default": "./dist/components/ListCollection/index.js"
+        },
+        "./BannerOfficial": {
+            "types": "./dist/components/BannerOfficial/index.d.ts",
+            "default": "./dist/components/BannerOfficial/index.js"
+        },
+        "./DateMemorable": {
+            "types": "./dist/components/DateMemorable/index.d.ts",
+            "default": "./dist/components/DateMemorable/index.js"
+        },
+        "./DatePickerRange": {
+            "types": "./dist/components/DatePickerRange/index.d.ts",
+            "default": "./dist/components/DatePickerRange/index.js"
+        },
+        "./ComboBox": {
+            "types": "./dist/components/ComboBox/index.d.ts",
+            "default": "./dist/components/ComboBox/index.js"
         }
     },
     "scripts": {

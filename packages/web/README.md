@@ -12,17 +12,20 @@ One line per component, in name order:
 - `ptrn-badge`
 - `ptrn-badge-dot`
 - `ptrn-banner-alert`
+- `ptrn-banner-official`
 - `ptrn-breadcrumb`, `ptrn-breadcrumb-item`
 - `ptrn-button`
 - `ptrn-button-group`
 - `ptrn-calendar`
 - `ptrn-card`
+- `ptrn-card-summary`
 - `ptrn-carousel`
 - `ptrn-checkbox`
 - `ptrn-checkbox-group`, `ptrn-checkbox-group-item`
 - `ptrn-checkbox-option`
 - `ptrn-chip`
 - `ptrn-chip-group`
+- `ptrn-combo-box`
 - `ptrn-date-picker`
 - `ptrn-dialog`
 - `ptrn-divider`
@@ -35,9 +38,13 @@ One line per component, in name order:
 - `ptrn-input-number`
 - `ptrn-input-phone`
 - `ptrn-link`
+- `ptrn-list`, `ptrn-list-entry`
+- `ptrn-list-collection`, `ptrn-list-collection-item`
 - `ptrn-list-item`
 - `ptrn-menu`
 - `ptrn-modal`
+- `ptrn-navigation-in-page`, `ptrn-navigation-in-page-item`
+- `ptrn-navigation-side`, `ptrn-navigation-side-item`
 - `ptrn-otp-input`
 - `ptrn-page-control`
 - `ptrn-pagination`
@@ -49,9 +56,10 @@ One line per component, in name order:
 - `ptrn-progression-stepper`, `ptrn-progression-stepper-item`
 - `ptrn-radio-group`, `ptrn-radio-group-item`
 - `ptrn-rating`
-- `ptrn-search-bar`, `ptrn-search-bar-item`
+- `ptrn-search`, `ptrn-search-item`
 - `ptrn-segmented-control`, `ptrn-segmented-control-item`
 - `ptrn-select`, `ptrn-select-item`
+- `ptrn-site-alert`
 - `ptrn-skeleton`
 - `ptrn-skeleton-text`
 - `ptrn-slider`

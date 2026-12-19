@@ -57,6 +57,8 @@ export function parseUsDate(text: string | null | undefined) {
  * | `disabled`, `readOnly`  | `disabled`, `readonly`                  |                                                     |
  * | `invalid`, `required`   | `invalid`, `required`                   |                                                     |
  * | `size`                  | `size` attribute                        |                                                     |
+ * | `minDate`, `maxDate`    | `min-date`, `max-date`                  | mm/dd/yyyy; days outside show as unavailable.       |
+ * | `range`                 | `range-start`, `range-end`              | mm/dd/yyyy; the days between are highlighted.       |
  * | Field around it         | `label`, `helper-text`, `error-message` | As on `ptrn-input`.                                 |
  *
  * @fires {CustomEvent<{ value: string }>} ptrn-change - When the user types or chooses a day, with the text.
@@ -66,6 +68,10 @@ export function parseUsDate(text: string | null | undefined) {
 export class PtrnDatePicker extends InputBase {
     static properties = {
         keepOpen: { type: Boolean, attribute: 'keep-open' },
+        minDate: { type: String, attribute: 'min-date' },
+        maxDate: { type: String, attribute: 'max-date' },
+        rangeStart: { type: String, attribute: 'range-start' },
+        rangeEnd: { type: String, attribute: 'range-end' },
         _open: { state: true },
     };
 
@@ -73,6 +79,17 @@ export class PtrnDatePicker extends InputBase {
 
     /** Keeps the calendar open after a day is chosen. By default choosing a day closes it. */
     declare keepOpen: boolean;
+    /**
+     * The earliest date the calendar lets the user choose, mm/dd/yyyy. Typing is not limited, so check typed dates on
+     * submit.
+     */
+    declare minDate: string;
+    /** The latest date the calendar lets the user choose, mm/dd/yyyy. */
+    declare maxDate: string;
+    /** The first day of a span to highlight in the calendar, mm/dd/yyyy, as `ptrn-date-picker-range` sets it. */
+    declare rangeStart: string;
+    /** The last day of a span to highlight in the calendar, mm/dd/yyyy. */
+    declare rangeEnd: string;
     declare _open: boolean;
 
     private readonly _generatedId = uniqueId('ptrn-date-picker');
@@ -90,6 +107,10 @@ export class PtrnDatePicker extends InputBase {
         super();
         this.placeholder = DEFAULT_PLACEHOLDER;
         this.keepOpen = false;
+        this.minDate = '';
+        this.maxDate = '';
+        this.rangeStart = '';
+        this.rangeEnd = '';
         this._open = false;
     }
 
@@ -163,6 +184,10 @@ export class PtrnDatePicker extends InputBase {
 
     private _popupTemplate() {
         const selected = parseUsDate(this.value);
+        const iso = (text: string) => {
+            const date = parseUsDate(text);
+            return date ? formatIsoDate(date) : nothing;
+        };
         return html`<div
             aria-label="Choose date"
             aria-modal="true"
@@ -179,6 +204,10 @@ export class PtrnDatePicker extends InputBase {
             <ptrn-calendar
                 focus-trap
                 id=${`${this.id || this._generatedId}-calendar`}
+                max=${iso(this.maxDate)}
+                min=${iso(this.minDate)}
+                range-end=${iso(this.rangeEnd)}
+                range-start=${iso(this.rangeStart)}
                 value=${selected ? formatIsoDate(selected) : ''}
             ></ptrn-calendar>
         </div>`;

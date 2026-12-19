@@ -2,7 +2,17 @@ import cancelIcon from '@ptrn/icons/Cancel.svg';
 import { PropertyDeclarations, PropertyValues, TemplateResult, html, nothing } from 'lit';
 import { live } from 'lit/directives/live.js';
 import { FIELD_IDS, FieldControl } from './field-control';
+import {
+    DelayedAnnouncement,
+    HELPER_IDS,
+    ValidationRequirement,
+    checklistSummary,
+    characterCountMessage,
+    renderCharacterCount,
+    renderValidationChecklist,
+} from './field-helpers';
 import { icon } from './icon';
+import { filterMaskKey, nextMaskedValue, ResolvedInputMask } from './input-mask';
 
 type Content = TemplateResult | typeof nothing;
 
@@ -20,19 +30,25 @@ export type InputBoxOptions = {
     clearable?: boolean;
     autocomplete?: string;
     inputmode?: string;
+    /** The native maxlength, which stops typing at the limit. Left out while a character count shows. */
+    maxLength?: number;
     /** The input's name when it has neither `aria-label` nor `label` (InputPhone's "Phone number input"). */
     fallbackLabel?: string;
-    /** Combobox semantics for an input that controls a list (SearchBar). */
+    /** Combobox semantics for an input that controls a list (Search). */
     combobox?: { controls?: string; expanded: boolean; activeDescendant?: string };
+    /** The text the input shows, when it is not `value` (ComboBox shows the label of the option its value names). */
+    text?: string;
     /** `data-ptrn-owner` on the box, as the React Input's `owner`. */
     owner?: string;
     onKeyDown?: (event: KeyboardEvent) => void;
     onFocus?: (event: FocusEvent) => void;
 };
 
+const NO_MASK = undefined as ResolvedInputMask | undefined;
+
 /**
  * The React Input box (`[data-ptrn='input']`: leading content, the native input, trailing content and the clear button)
- * for the elements that are an Input in React: Input itself, and Password, SearchBar and InputPhone, which wrap one. It
+ * for the elements that are an Input in React: Input itself, and Password, Search and InputPhone, which wrap one. It
  * keeps the string `value`, reports typing with `ptrn-change`, and is a form control through `FieldControl`. Pair it
  * with `src/styles/_input-box.scss`.
  */
@@ -55,6 +71,64 @@ export class InputBase extends FieldControl {
         this.value = '';
         this.placeholder = '';
         this.size = 'medium';
+    }
+
+    /** The limit a character count shows under the field, when the element shows one. */
+    protected get _characterCountLimit(): number | undefined {
+        return undefined;
+    }
+
+    /** The requirements a ValidationChecklist ticks off under the field, when the element shows one. */
+    protected get _requirementList(): ValidationRequirement[] {
+        return [];
+    }
+
+    /** The heading of the requirements checklist. */
+    protected get _requirementListHeading() {
+        return 'Requirements';
+    }
+
+    private readonly _countAnnouncement = new DelayedAnnouncement(this);
+    private readonly _checklistAnnouncement = new DelayedAnnouncement(this);
+
+    protected get _extraDescribedBy() {
+        return [
+            ...super._extraDescribedBy,
+            ...(this._characterCountLimit ? [HELPER_IDS.characterCountHint] : []),
+            ...(this._requirementList.length ? [HELPER_IDS.validationChecklist] : []),
+        ];
+    }
+
+    /** Invalid as a field control is, or while the text runs past a character count's limit. */
+    protected get _isInvalid() {
+        const limit = this._characterCountLimit;
+        return super._isInvalid || (!!limit && String(this.value ?? '').length > limit);
+    }
+
+    /** The character count and requirements checklist under the input box, when the element shows them. */
+    protected _renderHelpers() {
+        const value = String(this.value ?? '');
+        const limit = this._characterCountLimit;
+        const requirements = this._requirementList;
+        return html`${limit ? renderCharacterCount(value, limit, this._countAnnouncement.text) : nothing}${
+            requirements.length
+                ? renderValidationChecklist(
+                      value,
+                      requirements,
+                      this._requirementListHeading,
+                      this._checklistAnnouncement.text,
+                  )
+                : nothing
+        }`;
+    }
+
+    /** Announces the count and the checklist once the user pauses. */
+    protected _scheduleHelperAnnouncements() {
+        const limit = this._characterCountLimit;
+        if (limit) this._countAnnouncement.schedule(() => characterCountMessage(String(this.value).length, limit));
+        if (this._requirementList.length) {
+            this._checklistAnnouncement.schedule(() => checklistSummary(String(this.value), this._requirementList));
+        }
     }
 
     /** The native input. */
@@ -83,10 +157,26 @@ export class InputBase extends FieldControl {
         if (this.value === null || this.value === undefined) this.value = '';
     }
 
+    /**
+     * The input mask (InputMask in React) the field formats with: `ptrn-input`'s `mask`, `ptrn-input-phone`'s country
+     * format. It filters keys, sets the keyboard and length, and draws the unfilled template.
+     */
+    protected get _mask() {
+        return NO_MASK;
+    }
+
+    /** The value after the user's edit, formatted by the mask, if any. */
+    protected _nextValue(event: Event) {
+        const next = (event.target as HTMLInputElement).value;
+        const mask = this._mask;
+        return mask ? nextMaskedValue(mask, String(this.value ?? ''), next) : next;
+    }
+
     /** The value the user typed; an element that formats or filters it overrides this. */
     protected _onInput(event: Event) {
-        this.value = (event.target as HTMLInputElement).value;
+        this.value = this._nextValue(event);
         this._emitChange(this.value);
+        this._scheduleHelperAnnouncements();
     }
 
     protected _clear() {
@@ -97,10 +187,44 @@ export class InputBase extends FieldControl {
 
     protected _renderInputBox(options: InputBoxOptions) {
         const disabled = this._isDisabled;
-        const value = String(this.value ?? '');
+        const value = options.text ?? String(this.value ?? '');
         const showClearButton = !!options.clearable && !this.readOnly && !disabled && value.length > 0;
         const aria = this._controlAria;
         const combobox = options.combobox;
+        const mask = this._mask;
+        const onKeyDown = (event: KeyboardEvent) => {
+            if (mask) filterMaskKey(mask, event);
+            options.onKeyDown?.(event);
+        };
+
+        const input = html`<input
+            aria-activedescendant=${combobox?.activeDescendant ?? nothing}
+            aria-autocomplete=${combobox ? 'list' : nothing}
+            aria-controls=${combobox?.controls ?? nothing}
+            aria-describedby=${aria.describedBy}
+            aria-errormessage=${aria.errorMessage}
+            aria-expanded=${combobox ? String(combobox.expanded) : nothing}
+            aria-haspopup=${combobox ? 'listbox' : nothing}
+            aria-invalid=${aria.invalid}
+            aria-label=${this.ariaLabel || (this.label ? nothing : (options.fallbackLabel ?? nothing))}
+            autocomplete=${options.autocomplete ?? 'off'}
+            data-main-input
+            id=${FIELD_IDS.control}
+            inputmode=${mask?.inputMode ?? options.inputmode ?? nothing}
+            maxlength=${mask?.maxLength ?? options.maxLength ?? nothing}
+            name=${this.name || nothing}
+            placeholder=${(mask?.placeholder ? '' : this.placeholder) || ' '}
+            role=${combobox ? 'combobox' : nothing}
+            spellcheck=${combobox ? 'false' : nothing}
+            type=${options.type}
+            .value=${live(value)}
+            ?disabled=${disabled}
+            ?readonly=${this.readOnly}
+            ?required=${this.required}
+            @focus=${options.onFocus}
+            @input=${this._onInput}
+            @keydown=${onKeyDown}
+        />`;
 
         return html`
             <div
@@ -118,33 +242,16 @@ export class InputBase extends FieldControl {
                         ? nothing
                         : html`<span data-leading ?hidden=${!!options.leadingHidden}>${options.leading}</span>`
                 }
-                <input
-                    aria-activedescendant=${combobox?.activeDescendant ?? nothing}
-                    aria-autocomplete=${combobox ? 'list' : nothing}
-                    aria-controls=${combobox?.controls ?? nothing}
-                    aria-describedby=${aria.describedBy}
-                    aria-errormessage=${aria.errorMessage}
-                    aria-expanded=${combobox ? String(combobox.expanded) : nothing}
-                    aria-haspopup=${combobox ? 'listbox' : nothing}
-                    aria-invalid=${aria.invalid}
-                    aria-label=${this.ariaLabel || (this.label ? nothing : (options.fallbackLabel ?? nothing))}
-                    autocomplete=${options.autocomplete ?? 'off'}
-                    data-main-input
-                    id=${FIELD_IDS.control}
-                    inputmode=${options.inputmode ?? nothing}
-                    name=${this.name || nothing}
-                    placeholder=${this.placeholder || ' '}
-                    role=${combobox ? 'combobox' : nothing}
-                    spellcheck=${combobox ? 'false' : nothing}
-                    type=${options.type}
-                    .value=${live(value)}
-                    ?disabled=${disabled}
-                    ?readonly=${this.readOnly}
-                    ?required=${this.required}
-                    @focus=${options.onFocus}
-                    @input=${this._onInput}
-                    @keydown=${options.onKeyDown}
-                />
+                ${
+                    mask?.placeholder
+                        ? html`<span data-input-mask-shell>
+                              ${input}
+                              <span aria-hidden="true" data-ptrn-utility="input-mask"
+                                  ><span data-typed>${value}</span>${mask.placeholder.slice(value.length)}</span
+                              >
+                          </span>`
+                        : input
+                }
                 ${
                     options.trailing === undefined
                         ? nothing

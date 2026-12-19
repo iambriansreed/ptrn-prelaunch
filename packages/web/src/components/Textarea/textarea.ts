@@ -3,6 +3,12 @@ import { live } from 'lit/directives/live.js';
 import { styleMap } from 'lit/directives/style-map.js';
 import { define } from '../../utils/define';
 import { FIELD_IDS, FieldControl } from '../../utils/field-control';
+import {
+    DelayedAnnouncement,
+    HELPER_IDS,
+    characterCountMessage,
+    renderCharacterCount,
+} from '../../utils/field-helpers';
 import styles from './textarea.scss';
 
 /**
@@ -24,6 +30,7 @@ export class PtrnTextarea extends FieldControl {
         placeholder: { type: String },
         size: { type: String, reflect: true },
         maxLength: { type: Number, attribute: 'maxlength' },
+        showCharacterCount: { type: Boolean, attribute: 'show-character-count' },
         minRows: { type: Number, attribute: 'min-rows' },
         maxRows: { type: Number, attribute: 'max-rows' },
     };
@@ -36,8 +43,16 @@ export class PtrnTextarea extends FieldControl {
     declare placeholder: string;
     /** The size of the field. */
     declare size: 'large' | 'medium' | 'small';
-    /** The maximum number of characters the field accepts, enforced by the textarea itself. */
+    /**
+     * The maximum number of characters the field accepts, enforced by the textarea itself unless `show-character-count`
+     * shows a count instead.
+     */
     declare maxLength: number | undefined;
+    /**
+     * Shows a character count under the field ("200 characters left", then "3 characters over limit"). Needs
+     * `maxlength`, which becomes a soft limit: text past it is kept and marks the field invalid.
+     */
+    declare showCharacterCount: boolean;
     /** The minimum number of rows the field shows, 3 to 10. */
     declare minRows: number;
     /** The maximum number of rows the field grows to before it scrolls, 3 to 10. */
@@ -49,8 +64,24 @@ export class PtrnTextarea extends FieldControl {
         this.placeholder = '';
         this.size = 'medium';
         this.maxLength = undefined;
+        this.showCharacterCount = false;
         this.minRows = 4;
         this.maxRows = 10;
+    }
+
+    private readonly _countAnnouncement = new DelayedAnnouncement(this);
+
+    private get _countLimit() {
+        return this.showCharacterCount && this.maxLength ? this.maxLength : undefined;
+    }
+
+    protected get _extraDescribedBy() {
+        return this._countLimit ? [HELPER_IDS.characterCountHint] : [];
+    }
+
+    protected get _isInvalid() {
+        const limit = this._countLimit;
+        return super._isInvalid || (!!limit && String(this.value ?? '').length > limit);
     }
 
     protected get _validityAnchor() {
@@ -77,6 +108,8 @@ export class PtrnTextarea extends FieldControl {
     private _onInput(event: Event) {
         this.value = (event.target as HTMLTextAreaElement).value;
         this._emitChange(this.value);
+        const limit = this._countLimit;
+        if (limit) this._countAnnouncement.schedule(() => characterCountMessage(String(this.value).length, limit));
     }
 
     render() {
@@ -99,7 +132,7 @@ export class PtrnTextarea extends FieldControl {
                     aria-invalid=${aria.invalid}
                     aria-label=${aria.label}
                     id=${FIELD_IDS.control}
-                    maxlength=${this.maxLength ?? nothing}
+                    maxlength=${this._countLimit ? nothing : (this.maxLength ?? nothing)}
                     name=${this.name || nothing}
                     placeholder=${this.placeholder || nothing}
                     wrap="hard"
@@ -113,6 +146,7 @@ export class PtrnTextarea extends FieldControl {
                 <!-- The trailing line break gives an empty last line its height, as in React. -->
                 <div aria-hidden="true" data-replicated-value>${`${value}\n`}</div>
             </div>
+            ${this._countLimit ? renderCharacterCount(value, this._countLimit, this._countAnnouncement.text) : nothing}
         `);
     }
 }

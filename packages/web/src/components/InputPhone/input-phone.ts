@@ -11,13 +11,13 @@ import {
     SupportedCountryCode,
 } from '../../utils/country-codes';
 import { define } from '../../utils/define';
+import { resolveInputMask } from '../../utils/input-mask';
 import { icon } from '../../utils/icon';
 import { InputBase } from '../../utils/input-base';
 import styles from './input-phone.scss';
 
 const MENU_ID = 'menu';
 const optionId = (code: SupportedCountryCode) => `country-${code}`;
-const digits = (value: unknown) => String(value ?? '').replace(/\D/g, '');
 
 /** The `detail` of `ptrn-change`: the number as shown and the country it belongs to. */
 export type InputPhoneChangeDetail = { value: string; countryCode: SupportedCountryCode };
@@ -131,26 +131,28 @@ export class PtrnInputPhone extends InputBase {
         }
     }
 
-    /** Typing: only the digits count, formatted for the country unless formatting is off. */
+    /**
+     * The number is masked like any Input: digits only, formatted for the country as they are typed unless formatting
+     * is off. A country's numbers vary in length, so the mask is a format function rather than a template.
+     */
+    protected get _mask() {
+        const country = this._country;
+        return resolveInputMask({
+            format: this.disableFormatting ? (next) => next : (next) => new AsYouType(country).input(next),
+            accept: /[0-9]/,
+            inputMode: 'tel',
+        });
+    }
+
     protected _onInput(event: Event) {
-        let next = (event.target as HTMLInputElement).value;
-        if (!this.disableFormatting && digits(this.value) !== digits(next)) {
-            next = new AsYouType(this._country).input(next);
-        }
-        this.value = next;
-        this._emitChange(next, { countryCode: this._country });
+        this.value = this._nextValue(event);
+        this._emitChange(this.value, { countryCode: this._country });
     }
 
     protected _clear() {
         this.value = '';
         this._emitChange('', { countryCode: this._country });
         this._input?.focus();
-    }
-
-    /** Ignore keys that would type a non-digit; shortcuts (Ctrl or Cmd with V, C, X, A, Z) get through. */
-    private _onInputKeyDown(event: KeyboardEvent) {
-        if (event.ctrlKey || event.metaKey || event.altKey) return;
-        if (event.key.length === 1 && !/[0-9]/.test(event.key)) event.preventDefault();
     }
 
     private _move(step: 1 | -1) {
@@ -273,12 +275,10 @@ export class PtrnInputPhone extends InputBase {
         const box = this._renderInputBox({
             type: 'text',
             autocomplete: this.autocomplete,
-            inputmode: 'tel',
             clearable: true,
             owner: 'input-phone',
             fallbackLabel: 'Phone number input',
             leading: this._renderCountryButton(),
-            onKeyDown: (event) => this._onInputKeyDown(event),
         });
         return html`<div data-ptrn="input-phone" @focusout=${this._onFocusOut}>
                 ${this._renderField(box)} ${this._renderList()}

@@ -46,6 +46,7 @@ const selectAttributes = (props: DemoProps) => ({
     size: props.size && props.size !== 'medium' ? props.size : undefined,
     'scroll-limit': props.scrollLimit,
     'menu-width': props.menuWidth || undefined,
+    native: !!props.native,
     disabled: !!props.disabled,
     readonly: !!props.readOnly,
     invalid: !!props.invalid,

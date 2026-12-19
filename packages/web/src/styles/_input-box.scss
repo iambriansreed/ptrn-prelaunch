@@ -1,5 +1,5 @@
 // The Input container of @ptrn/react (input.scss): the bordered box with leading content, the native input, trailing
-// content and the clear button. Input draws it, and so do the elements built on it (Password, SearchBar, InputPhone).
+// content and the clear button. Input draws it, and so do the elements built on it (Password, Search, InputPhone).
 
 [data-ptrn='input'] {
     --border-color: var(--theme-color-base-medium);
@@ -121,6 +121,40 @@
         &[type='number']::-webkit-inner-spin-button,
         &[type='number']::-webkit-outer-spin-button {
             display: none;
+        }
+    }
+
+    // With a mask, the input sits in a shell with the unfilled template drawn over it (input-mask.scss in React).
+    [data-input-mask-shell] {
+        position: relative;
+        flex: 1;
+        height: 100%;
+
+        [data-main-input] {
+            font: var(--field-font);
+            color: var(--theme-body-text-color);
+            height: 100%;
+            min-width: 0;
+        }
+    }
+
+    [data-ptrn-utility='input-mask'] {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        font: var(--field-font);
+        color: var(--theme-color-base-dark);
+        white-space: pre;
+        pointer-events: none;
+        overflow: hidden;
+
+        [data-typed] {
+            visibility: hidden;
+        }
+
+        @media (forced-colors: active) {
+            color: GrayText;
         }
     }
 }
