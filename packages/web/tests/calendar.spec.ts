@@ -320,6 +320,33 @@ describeBehaviors(spec, {
         await expect(title(page)).toHaveText('January 2025');
         await expectSelected(page, '1 January 2025');
     },
+    'min-max-dates': async ({ page }) => {
+        await mount(page, calendar('value="2024-06-10" min="2024-06-05" max="2024-06-20"'));
+        const log = await page.evaluateHandle(() => {
+            const values: string[] = [];
+            document.addEventListener('ptrn-change', (event) => values.push((event as CustomEvent).detail.value));
+            return values;
+        });
+        await expect(day(page, '4 June 2024')).toHaveAttribute('aria-disabled', 'true');
+        await expect(day(page, '4 June 2024')).toHaveAttribute('data-disabled');
+        await expect(day(page, '21 June 2024')).toHaveAttribute('aria-disabled', 'true');
+        await expect(day(page, '5 June 2024')).not.toHaveAttribute('aria-disabled');
+        await day(page, '4 June 2024').click({ force: true });
+        expect(await log.evaluate((values) => values.length)).toBe(0);
+        await day(page, '20 June 2024').click();
+        expect(await log.evaluate((values) => values)).toEqual(['2024-06-20']);
+
+        await mount(page, calendar('min="2999-01-15"'));
+        await expect(title(page)).toHaveText('January 2999');
+    },
+    'range-highlight': async ({ page }) => {
+        await mount(page, calendar('value="2024-06-10" range-start="2024-06-10" range-end="2024-06-12"'));
+        await expect(day(page, '9 June 2024')).not.toHaveAttribute('data-in-range');
+        await expect(day(page, '10 June 2024')).toHaveAttribute('data-range-start');
+        await expect(day(page, '11 June 2024')).toHaveAttribute('data-in-range');
+        await expect(day(page, '12 June 2024')).toHaveAttribute('data-range-end');
+        await expect(day(page, '13 June 2024')).not.toHaveAttribute('data-in-range');
+    },
     'axe-clean': async ({ page }) => {
         for (const html of Object.values(PRESETS)) {
             await mount(page, html);

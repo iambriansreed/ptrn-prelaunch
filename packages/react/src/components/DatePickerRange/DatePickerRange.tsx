@@ -70,16 +70,16 @@ export type DatePickerRangeProps = CommonProps<'disabled' | 'id' | 'readOnly' | 
  * error under the end date. Wrap it in a Fieldset to give the pair a visible name, such as "Event dates".
  *
  * @example
- *     import { DatePickerRange, EMPTY_DATE_PICKER_RANGE } from '@ptrn/react/DatePickerRange';
+ *     import { DatePickerRange } from '@ptrn/react/DatePickerRange';
  *
  *     () => {
- *         const [value, setValue] = useState(EMPTY_DATE_PICKER_RANGE);
+ *         const [value, setValue] = useState({ start: '', end: '' });
  *
  *         return (
  *             <div style={{ width: 320 }}>
  *                 <DatePickerRange
  *                     aria-label="Event dates"
- *                     id="example-range"
+ *                     id="event-dates"
  *                     name="event"
  *                     onChange={setValue}
  *                     value={value}

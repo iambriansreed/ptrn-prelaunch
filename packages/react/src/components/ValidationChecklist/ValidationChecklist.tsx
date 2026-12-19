@@ -13,12 +13,12 @@ export type ValidationRequirement = {
      */
     label: string;
     /**
-     * Whether the value meets it: a regular expression the value must match, or a function that returns true when it
-     * does.
+     * Whether the value meets it: a regular expression the value must match (or its source as a string, such as
+     * `'[A-Z]'`), or a function that returns true when it does.
      *
      * @required
      */
-    test: RegExp | ((value: string) => boolean);
+    test: RegExp | string | ((value: string) => boolean);
 };
 
 /** The id of the checklist, for a control's aria-describedby. */
@@ -27,11 +27,14 @@ export const validationChecklistId = (id: string) => `${id}-validation-checklist
 /** Whether the value meets the requirement. */
 export function meetsRequirement(requirement: ValidationRequirement, value: string | undefined) {
     const text = value ?? '';
-    if (requirement.test instanceof RegExp) {
+    const { test } = requirement;
+    if (typeof test === 'function') return test(text);
+    if (typeof test === 'string') return new RegExp(test).test(text);
+    if (test instanceof RegExp) {
         // A global or sticky expression keeps lastIndex between calls, so test against a fresh copy.
-        return new RegExp(requirement.test.source, requirement.test.flags.replace(/[gy]/g, '')).test(text);
+        return new RegExp(test.source, test.flags.replace(/[gy]/g, '')).test(text);
     }
-    return requirement.test(text);
+    return false;
 }
 
 export type ValidationChecklistProps = CommonProps<'owner'> & {
@@ -50,13 +53,6 @@ export type ValidationChecklistProps = CommonProps<'owner'> & {
     value: string | undefined;
     /**
      * The requirements, in the order they show.
-     *
-     * @example
-     *     [
-     *         { label: 'At least 12 characters', test: (value) => value.length >= 12 },
-     *         { label: 'One uppercase letter', test: /[A-Z]/ },
-     *         { label: 'One number', test: /\d/ },
-     *     ];
      *
      * @type Array<ValidationRequirement>
      * @required
@@ -85,7 +81,7 @@ export type ValidationChecklistProps = CommonProps<'owner'> & {
  * user pauses. It never marks the field invalid: that is for the form to decide on submit.
  *
  * @example
- *     import { ValidationChecklist, validationChecklistId } from '@ptrn/react/ValidationChecklist';
+ *     import { ValidationChecklist } from '@ptrn/react/ValidationChecklist';
  *
  *     () => {
  *         const [value, setValue] = useState<string>('');
@@ -94,7 +90,7 @@ export type ValidationChecklistProps = CommonProps<'owner'> & {
  *             <div style={{ width: 320 }}>
  *                 <label htmlFor="example-code">Code</label>
  *                 <input
- *                     aria-describedby={validationChecklistId('example-code')}
+ *                     aria-describedby="example-code-validation-checklist"
  *                     id="example-code"
  *                     onChange={(event) => setValue(event.target.value)}
  *                     value={value}

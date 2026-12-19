@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CharacterCount, CharacterCountProps, characterCountHintId } from '.';
+import { CharacterCount, CharacterCountProps } from '.';
 import { ComponentExample } from '-/utils/demo';
 
 export const CharacterCountExample: ComponentExample<CharacterCountProps> = {
@@ -16,7 +16,7 @@ export const Usage = () => {
         <div style={{ width: 320 }}>
             <label htmlFor="example-count">Event name</label>
             <input
-                aria-describedby={characterCountHintId('example-count')}
+                aria-describedby="example-count-character-count-hint"
                 id="example-count"
                 onChange={(event) => setValue(event.target.value)}
                 value={value}

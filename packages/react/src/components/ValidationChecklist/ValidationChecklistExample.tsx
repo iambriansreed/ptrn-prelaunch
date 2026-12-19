@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ValidationChecklist, ValidationChecklistProps, validationChecklistId } from '.';
+import { ValidationChecklist, ValidationChecklistProps } from '.';
 import { ComponentExample } from '-/utils/demo';
 
 export const ValidationChecklistExample: ComponentExample<ValidationChecklistProps> = {
@@ -9,9 +9,9 @@ export const ValidationChecklistExample: ComponentExample<ValidationChecklistPro
         heading: 'Code requirements',
         value: 'Abc',
         requirements: [
-            { label: 'Use at least one uppercase character', test: /[A-Z]/ },
-            { label: 'Use at least one number', test: /\d/ },
-            { label: 'Use at least 8 characters', test: /^.{8,}$/ },
+            { label: 'Use at least one uppercase character', test: '[A-Z]' },
+            { label: 'Use at least one number', test: '\\d' },
+            { label: 'Use at least 8 characters', test: '^.{8,}$' },
         ],
     },
     disableProps: ['requirements'],
@@ -26,7 +26,7 @@ export const Usage = () => {
         <div style={{ width: 320 }}>
             <label htmlFor="example-code">Code</label>
             <input
-                aria-describedby={validationChecklistId('example-code')}
+                aria-describedby="example-code-validation-checklist"
                 id="example-code"
                 onChange={(event) => setValue(event.target.value)}
                 value={value}

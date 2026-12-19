@@ -10,10 +10,9 @@ export type DateMemorableFieldProps = ComposedFieldProps<DateMemorableProps>;
  *
  * @example
  *     import { DateMemorableField } from '@ptrn/react/DateMemorableField';
- *     import { EMPTY_DATE_MEMORABLE } from '@ptrn/react/DateMemorable';
  *
  *     () => {
- *         const [value, setValue] = useState(EMPTY_DATE_MEMORABLE);
+ *         const [value, setValue] = useState({ month: '', day: '', year: '' });
  *
  *         return (
  *             <DateMemorableField

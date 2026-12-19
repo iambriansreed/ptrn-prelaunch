@@ -119,6 +119,19 @@ describeBehaviors(spec, {
         await mount(page, textarea('aria-label="Comments"'));
         await expect(page.getByRole('textbox', { name: 'Comments' })).toBeVisible();
     },
+    'character-count': async ({ page }) => {
+        await mount(page, textarea('maxlength="10"'));
+        await expect(field(page)).toHaveAttribute('maxlength', '10');
+
+        await mount(page, textarea('maxlength="10" show-character-count value="hello"'));
+        await expect(field(page)).not.toHaveAttribute('maxlength', /.*/);
+        await expect(field(page)).toHaveAccessibleDescription('You can enter up to 10 characters');
+        await expect(page.getByText('5 characters left')).toBeVisible();
+
+        await field(page).fill('hello world');
+        await expect(page.getByText('1 character over limit')).toBeVisible();
+        await expect(field(page)).toHaveAttribute('aria-invalid', 'true');
+    },
     'axe-clean': async ({ page }) => {
         for (const html of Object.values(PRESETS)) {
             await mount(page, html);

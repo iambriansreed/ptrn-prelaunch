@@ -74,10 +74,10 @@ export type DateMemorableProps = CommonProps<'size'> &
  * For a more complete example with a label and an error message, see the DateMemorableField component.
  *
  * @example
- *     import { DateMemorable, EMPTY_DATE_MEMORABLE } from '@ptrn/react/DateMemorable';
+ *     import { DateMemorable } from '@ptrn/react/DateMemorable';
  *
  *     () => {
- *         const [value, setValue] = useState(EMPTY_DATE_MEMORABLE);
+ *         const [value, setValue] = useState({ month: '', day: '', year: '' });
  *
  *         return (
  *             <DateMemorable

@@ -76,12 +76,6 @@ export type InputProps = CommonProps<'owner' | 'size'> &
         /**
          * Shows a ValidationChecklist under the field that ticks off each requirement as the value meets it.
          *
-         * @example
-         *     [
-         *         { label: 'One uppercase letter', test: /[A-Z]/ },
-         *         { label: 'At least 8 characters', test: (value) => value.length >= 8 },
-         *     ];
-         *
          * @type Array<ValidationRequirement>
          */
         requirements?: ValidationRequirement[];

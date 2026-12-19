@@ -63,7 +63,7 @@ export type CharacterCountProps = CommonProps<'owner'> & {
  * hint says the limit, and a polite live region announces the count once the user pauses.
  *
  * @example
- *     import { CharacterCount, characterCountHintId } from '@ptrn/react/CharacterCount';
+ *     import { CharacterCount } from '@ptrn/react/CharacterCount';
  *
  *     () => {
  *         const [value, setValue] = useState<string>('');
@@ -72,7 +72,7 @@ export type CharacterCountProps = CommonProps<'owner'> & {
  *             <div style={{ width: 320 }}>
  *                 <label htmlFor="example-count">Event name</label>
  *                 <input
- *                     aria-describedby={characterCountHintId('example-count')}
+ *                     aria-describedby="example-count-character-count-hint"
  *                     id="example-count"
  *                     onChange={(event) => setValue(event.target.value)}
  *                     value={value}

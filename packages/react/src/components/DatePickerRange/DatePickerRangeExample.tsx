@@ -1,10 +1,9 @@
 import { useState } from 'react';
 import { DatePickerRange, DatePickerRangeProps, EMPTY_DATE_PICKER_RANGE } from '.';
-import { Fieldset } from '-/components/Field';
 import { ComponentExample } from '-/utils/demo';
 
 export const DatePickerRangeExample: ComponentExample<DatePickerRangeProps> = {
-    containerStyle: { width: 320, padding: 0 },
+    containerStyle: { width: 320 },
     defaultState: {
         'aria-label': 'Event dates',
         name: 'event',
@@ -39,13 +38,11 @@ export const DatePickerRangeExample: ComponentExample<DatePickerRangeProps> = {
 };
 
 export const Usage = () => {
-    const [value, setValue] = useState(EMPTY_DATE_PICKER_RANGE);
+    const [value, setValue] = useState({ start: '', end: '' });
 
     return (
         <div style={{ width: 320 }}>
-            <Fieldset controlId="event-dates" label="Event dates">
-                <DatePickerRange id="event-dates" name="event" onChange={setValue} value={value} />
-            </Fieldset>
+            <DatePickerRange aria-label="Event dates" id="event-dates" name="event" onChange={setValue} value={value} />
         </div>
     );
 };

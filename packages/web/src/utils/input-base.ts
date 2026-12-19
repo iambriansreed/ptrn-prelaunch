@@ -2,6 +2,15 @@ import cancelIcon from '@ptrn/icons/Cancel.svg';
 import { PropertyDeclarations, PropertyValues, TemplateResult, html, nothing } from 'lit';
 import { live } from 'lit/directives/live.js';
 import { FIELD_IDS, FieldControl } from './field-control';
+import {
+    DelayedAnnouncement,
+    HELPER_IDS,
+    ValidationRequirement,
+    checklistSummary,
+    characterCountMessage,
+    renderCharacterCount,
+    renderValidationChecklist,
+} from './field-helpers';
 import { icon } from './icon';
 
 type Content = TemplateResult | typeof nothing;
@@ -20,6 +29,8 @@ export type InputBoxOptions = {
     clearable?: boolean;
     autocomplete?: string;
     inputmode?: string;
+    /** The native maxlength, which stops typing at the limit. Left out while a character count shows. */
+    maxLength?: number;
     /** The input's name when it has neither `aria-label` nor `label` (InputPhone's "Phone number input"). */
     fallbackLabel?: string;
     /** Combobox semantics for an input that controls a list (SearchBar). */
@@ -57,6 +68,64 @@ export class InputBase extends FieldControl {
         this.size = 'medium';
     }
 
+    /** The limit a character count shows under the field, when the element shows one. */
+    protected get _characterCountLimit(): number | undefined {
+        return undefined;
+    }
+
+    /** The requirements a ValidationChecklist ticks off under the field, when the element shows one. */
+    protected get _requirementList(): ValidationRequirement[] {
+        return [];
+    }
+
+    /** The heading of the requirements checklist. */
+    protected get _requirementListHeading() {
+        return 'Requirements';
+    }
+
+    private readonly _countAnnouncement = new DelayedAnnouncement(this);
+    private readonly _checklistAnnouncement = new DelayedAnnouncement(this);
+
+    protected get _extraDescribedBy() {
+        return [
+            ...super._extraDescribedBy,
+            ...(this._characterCountLimit ? [HELPER_IDS.characterCountHint] : []),
+            ...(this._requirementList.length ? [HELPER_IDS.validationChecklist] : []),
+        ];
+    }
+
+    /** Invalid as a field control is, or while the text runs past a character count's limit. */
+    protected get _isInvalid() {
+        const limit = this._characterCountLimit;
+        return super._isInvalid || (!!limit && String(this.value ?? '').length > limit);
+    }
+
+    /** The character count and requirements checklist under the input box, when the element shows them. */
+    protected _renderHelpers() {
+        const value = String(this.value ?? '');
+        const limit = this._characterCountLimit;
+        const requirements = this._requirementList;
+        return html`${limit ? renderCharacterCount(value, limit, this._countAnnouncement.text) : nothing}${
+            requirements.length
+                ? renderValidationChecklist(
+                      value,
+                      requirements,
+                      this._requirementListHeading,
+                      this._checklistAnnouncement.text,
+                  )
+                : nothing
+        }`;
+    }
+
+    /** Announces the count and the checklist once the user pauses. */
+    protected _scheduleHelperAnnouncements() {
+        const limit = this._characterCountLimit;
+        if (limit) this._countAnnouncement.schedule(() => characterCountMessage(String(this.value).length, limit));
+        if (this._requirementList.length) {
+            this._checklistAnnouncement.schedule(() => checklistSummary(String(this.value), this._requirementList));
+        }
+    }
+
     /** The native input. */
     protected get _input() {
         return this.renderRoot?.querySelector<HTMLInputElement>('[data-main-input]') ?? null;
@@ -87,6 +156,7 @@ export class InputBase extends FieldControl {
     protected _onInput(event: Event) {
         this.value = (event.target as HTMLInputElement).value;
         this._emitChange(this.value);
+        this._scheduleHelperAnnouncements();
     }
 
     protected _clear() {
@@ -132,6 +202,7 @@ export class InputBase extends FieldControl {
                     data-main-input
                     id=${FIELD_IDS.control}
                     inputmode=${options.inputmode ?? nothing}
+                    maxlength=${options.maxLength ?? nothing}
                     name=${this.name || nothing}
                     placeholder=${this.placeholder || ' '}
                     role=${combobox ? 'combobox' : nothing}

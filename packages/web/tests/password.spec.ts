@@ -107,6 +107,23 @@ describeBehaviors(spec, {
             .evaluate((el) => ((el as HTMLElement & { autocomplete: string }).autocomplete = 'off'));
         await expect(field(page)).toHaveAttribute('autocomplete', 'off');
     },
+    'validation-checklist': async ({ page }) => {
+        await mount(page, password());
+        await page.evaluate(() => {
+            document.querySelector('ptrn-password')!.requirements = [
+                { label: 'At least 8 characters', test: (value: string) => value.length >= 8 },
+                { label: 'One number', test: /\d/ },
+            ];
+        });
+        await expect(field(page)).toHaveAttribute('aria-describedby', /validation-checklist/);
+        const items = page.getByRole('listitem');
+        await expect(items).toHaveCount(2);
+        await expect(items.nth(0)).not.toHaveAttribute('data-met');
+
+        await field(page).fill('secret123');
+        await expect(items.nth(0)).toHaveAttribute('data-met');
+        await expect(items.nth(1)).toHaveAttribute('data-met');
+    },
     'axe-clean': async ({ page }) => {
         for (const html of Object.values(PRESETS)) {
             await mount(page, html);

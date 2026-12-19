@@ -17,9 +17,9 @@ export const PasswordExample: ComponentExample<PasswordProps> = {
                 autoComplete: 'new-password',
                 requirementsHeading: 'Your password must have',
                 requirements: [
-                    { label: 'At least 12 characters', test: /^.{12,}$/ },
-                    { label: 'One uppercase and one lowercase letter', test: /(?=.*[a-z])(?=.*[A-Z])/ },
-                    { label: 'One number or symbol', test: /[\d\W]/ },
+                    { label: 'At least 12 characters', test: '^.{12,}$' },
+                    { label: 'One uppercase and one lowercase letter', test: '(?=.*[a-z])(?=.*[A-Z])' },
+                    { label: 'One number or symbol', test: '[\\d\\W]' },
                 ],
                 value: '',
             },

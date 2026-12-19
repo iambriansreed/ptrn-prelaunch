@@ -51,7 +51,7 @@ export const DateMemorableExample: ComponentExample<DateMemorableExampleProps> =
 };
 
 export const Usage = () => {
-    const [value, setValue] = useState(EMPTY_DATE_MEMORABLE);
+    const [value, setValue] = useState({ month: '', day: '', year: '' });
 
     return (
         <DateMemorableField
