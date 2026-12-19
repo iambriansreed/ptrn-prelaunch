@@ -103,6 +103,7 @@ export type SearchProps<O extends SearchOption = SearchOption> = Omit<
  *                     name="search"
  *                     onChange={setQuery}
  *                     onSubmit={setSubmitted}
+ *                     placeholder="Search the site"
  *                     value={query}
  *                 />
  *                 {submitted && <p>{`Searching for ${submitted}`}</p>}
