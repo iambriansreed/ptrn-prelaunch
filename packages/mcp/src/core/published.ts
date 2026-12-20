@@ -20,11 +20,15 @@ export type Releases = {
 
 type Fetch = typeof fetch;
 
+/** How long one registry request may take before it is abandoned, so a hung registry cannot hang every request. */
+export const REGISTRY_TIMEOUT = 10_000;
+
 /** Every published version of @ptrn/react. Empty before the first release. */
 export async function publishedReleases(fetcher: Fetch = fetch, registry = REGISTRY): Promise<Releases> {
     const response = await fetcher(`${registry}/${REACT_PACKAGE.replace('/', '%2F')}`, {
         // The abbreviated document: versions and dist-tags without every release's readme.
         headers: { accept: 'application/vnd.npm.install-v1+json' },
+        signal: AbortSignal.timeout(REGISTRY_TIMEOUT),
     });
     if (response.status === 404) return { tarballs: {} };
     if (!response.ok) throw new Error(`${REACT_PACKAGE}: the registry answered ${response.status}`);
@@ -47,7 +51,7 @@ export async function publishedReleases(fetcher: Fetch = fetch, registry = REGIS
  * @param tarball The tarball's address, from `publishedReleases`.
  */
 export async function publishedCatalog(tarball: string, fetcher: Fetch = fetch): Promise<Catalog | undefined> {
-    const response = await fetcher(tarball);
+    const response = await fetcher(tarball, { signal: AbortSignal.timeout(REGISTRY_TIMEOUT) });
     if (!response.ok) throw new Error(`${tarball}: the registry answered ${response.status}`);
     const file = readTarEntry(gunzipSync(Buffer.from(await response.arrayBuffer())), 'package/catalog.json');
     return file ? (JSON.parse(file.toString('utf-8')) as Catalog) : undefined;

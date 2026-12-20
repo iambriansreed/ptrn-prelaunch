@@ -3,7 +3,10 @@ import { z } from 'zod';
 
 import { getComponent, getTokens, listComponents, searchComponents, searchIcons } from './tools.js';
 import type { Catalog } from './types.js';
-import { validateCode } from './validate.js';
+import { MAX_ISSUES, validateCode } from './validate.js';
+
+/** The longest `code` that `validate_code` takes: about 2,500 lines, ten times a large page component. */
+export const MAX_CODE_LENGTH = 100_000;
 
 const INSTRUCTIONS =
     'Builds UI with the ptrn design system (@ptrn/react, @ptrn/icons, @ptrn/styles). Look components up with ' +
@@ -39,7 +42,7 @@ export function createServer(catalog: Catalog, guide: string): McpServer {
             description:
                 'Finds ptrn components by name or purpose, best match first. Try this before writing any UI, for ' +
                 'example "date picker", "modal" or "form field".',
-            inputSchema: { query: z.string().describe('What the component does, or part of its name.') },
+            inputSchema: { query: z.string().max(200).describe('What the component does, or part of its name.') },
             annotations: readOnly,
         },
         async ({ query }) => json(searchComponents(catalog, query)),
@@ -54,7 +57,7 @@ export function createServer(catalog: Catalog, guide: string): McpServer {
                 'path, dependencies, a usage example when one exists, and its behavior spec (anatomy, keyboard ' +
                 'model, accessibility requirements, tested behaviors) when it has one. A UXReview phase means a preview: ' +
                 'usable, but the API may still change. Read this before using a component.',
-            inputSchema: { name: z.string().describe('Component name, for example "Button".') },
+            inputSchema: { name: z.string().max(100).describe('Component name, for example "Button".') },
             annotations: readOnly,
         },
         async ({ name }) => json(getComponent(catalog, name)),
@@ -67,7 +70,7 @@ export function createServer(catalog: Catalog, guide: string): McpServer {
             description:
                 'Finds icons by name or meaning ("user", "trash", "arrow"). Returns the import path and the named ' +
                 'export to use. Never invent an icon name.',
-            inputSchema: { query: z.string().describe('What the icon shows or means.') },
+            inputSchema: { query: z.string().max(200).describe('What the icon shows or means.') },
             annotations: readOnly,
         },
         async ({ query }) => json(searchIcons(catalog, query)),
@@ -81,7 +84,9 @@ export function createServer(catalog: Catalog, guide: string): McpServer {
                 'USWDS design tokens as CSS variables, with their value in each theme. Call with no kind to list the groups ' +
                 '(colors, spacing, typography, surface, foreground, radius, shadows and more), then call again with ' +
                 'a kind. Use tokens instead of hardcoded colors and sizes.',
-            inputSchema: { kind: z.string().optional().describe('A group from the list, for example "spacing".') },
+            inputSchema: {
+                kind: z.string().max(50).optional().describe('A group from the list, for example "spacing".'),
+            },
             annotations: readOnly,
         },
         async ({ kind }) => json(getTokens(catalog, kind)),
@@ -106,9 +111,17 @@ export function createServer(catalog: Catalog, guide: string): McpServer {
                 "a prop's allowed set, missing required props, ptrn tokens that do not exist, hardcoded colors and " +
                 'spacing that have a token, and raw HTML that has a ptrn component. With language "css" it checks a ' +
                 'stylesheet (CSS or SCSS) for unknown tokens, hardcoded colors and spacing. Each issue has a ' +
-                'suggested fix. Run this on generated UI and stylesheets and fix every error before answering.',
+                'suggested fix. Run this on generated UI and stylesheets and fix every error before answering. ' +
+                `At most ${MAX_ISSUES} issues are listed; when there are more, the result has truncated: true and ` +
+                'the total, so fix those and run it again.',
             inputSchema: {
-                code: z.string().describe('The code to check. A full file or a snippet.'),
+                code: z
+                    .string()
+                    .max(MAX_CODE_LENGTH)
+                    .describe(
+                        `The code to check. A full file or a snippet, at most ${MAX_CODE_LENGTH.toLocaleString('en-US')} ` +
+                            'characters: split a larger file and check each part.',
+                    ),
                 language: z
                     .enum(['tsx', 'css'])
                     .optional()
@@ -124,7 +137,7 @@ export function createServer(catalog: Catalog, guide: string): McpServer {
         {
             title: 'Build UI with ptrn',
             description: 'Builds the requested UI with ptrn components and tokens, then validates it.',
-            argsSchema: { description: z.string().describe('The UI to build, in plain language.') },
+            argsSchema: { description: z.string().max(4000).describe('The UI to build, in plain language.') },
         },
         ({ description }) => ({
             messages: [

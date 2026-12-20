@@ -16,7 +16,8 @@ exist, a prop the component does not have, a value outside a prop's allowed set,
 that has a token, a raw `<button>` where `Button` exists.
 
 The assistant writes the code; the server supplies the system and checks the result. Nothing on the server calls a
-language model, so there is no key, cost or rate limit on our side.
+language model, so there is no key or cost. The hosted server allows 60 requests a minute from one address, plenty for an
+assistant at work; the npx server has no limit.
 
 Connect it to Claude Code with one command:
 
