@@ -3,6 +3,7 @@ import http from 'node:http';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 
 import { publishedCatalog, publishedReleases, REACT_PACKAGE, type Releases } from './published.js';
+import { clientAddress, createRateLimiter, type RateLimitOptions } from './rate-limit.js';
 import { createServer } from './server.js';
 import type { Catalog } from './types.js';
 
@@ -53,6 +54,13 @@ export function registryCatalogs(fallback: Catalog, fetcher: typeof fetch = fetc
     };
 }
 
+/**
+ * The largest request body the endpoint reads, 256 KiB: a `validate_code` call at its 100,000 character cap after JSON
+ * escaping, with room for the envelope. The SDK answers 413 past it, and refuses a larger `Content-Length` before
+ * reading. It also bounds a JSON-RPC batch, since the whole batch shares it.
+ */
+export const MAX_REQUEST_BODY_SIZE = 256 * 1024;
+
 /** `/mcp` for the latest release, `/v<version>/mcp` for one release. */
 const MCP_PATH = /^\/(?:v(\d[^/]*)\/)?mcp\/?$/;
 
@@ -71,8 +79,20 @@ const CORS_HEADERS = {
  * - `POST /mcp` serves the latest release, `POST /v<version>/mcp` one release (`/v0.0.2/mcp`), so a project can pin the
  *   version it installed. A version with no catalog answers 404.
  * - `GET /health` answers `ok`, for the host's health check.
+ *
+ * MCP requests are rate limited per client address (`rateLimit`, 60 a minute with bursts of 20 by default, `false` for
+ * none) and answer 429 with `Retry-After` past it. The health check and CORS preflights are not counted.
  */
-export function createHttpServer({ catalogs, guide }: { catalogs: CatalogSource; guide: string }): http.Server {
+export function createHttpServer({
+    catalogs,
+    guide,
+    rateLimit = {},
+}: {
+    catalogs: CatalogSource;
+    guide: string;
+    rateLimit?: RateLimitOptions | false;
+}): http.Server {
+    const limiter = rateLimit === false ? undefined : createRateLimiter(rateLimit);
     return http.createServer((request, response) => {
         const url = new URL(request.url ?? '/', 'http://localhost');
         const text = (status: number, body: string, headers: Record<string, string> = {}) => {
@@ -92,6 +112,15 @@ export function createHttpServer({ catalogs, guide }: { catalogs: CatalogSource;
         if (request.method !== 'POST')
             return text(405, 'Method not allowed. Send MCP requests with POST.', { allow: 'POST' });
 
+        const retryAfter = limiter?.take(clientAddress(request)) ?? 0;
+        if (retryAfter > 0) {
+            return text(
+                429,
+                `Too many requests from this address. Try again in ${retryAfter} s, or run \`npx @ptrn/mcp\` for no limit.`,
+                { 'retry-after': String(retryAfter) },
+            );
+        }
+
         const version = match[1];
         catalogs(version)
             .then(async (catalog) => {
@@ -103,6 +132,7 @@ export function createHttpServer({ catalogs, guide }: { catalogs: CatalogSource;
                 const transport = new StreamableHTTPServerTransport({
                     sessionIdGenerator: undefined,
                     enableJsonResponse: true,
+                    maxRequestBodySize: MAX_REQUEST_BODY_SIZE,
                 });
                 response.on('close', () => {
                     void transport.close();

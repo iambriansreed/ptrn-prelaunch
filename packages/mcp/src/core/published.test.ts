@@ -142,3 +142,23 @@ describe('src/core/http.ts - registryCatalogs', () => {
         assert.equal((await catalogs())?.meta.version, '0.0.1');
     });
 });
+
+describe('registry requests time out', () => {
+    test('every registry request carries an abort signal', async () => {
+        const signals: (AbortSignal | null | undefined)[] = [];
+        const fetcher = (async (input: string | URL | Request, init?: RequestInit) => {
+            signals.push(init?.signal);
+            return String(input) === REGISTRY_URL
+                ? Response.json({
+                      'dist-tags': { latest: '1.0.0' },
+                      versions: { '1.0.0': { dist: { tarball: 'https://registry.test/react-1.0.0.tgz' } } },
+                  })
+                : new Response(new Uint8Array(npmTarball({ 'catalog.json': JSON.stringify(catalogOf('1.0.0')) })));
+        }) as typeof fetch;
+
+        const { tarballs } = await publishedReleases(fetcher);
+        await publishedCatalog(tarballs['1.0.0'], fetcher);
+        assert.equal(signals.length, 2);
+        for (const signal of signals) assert.ok(signal instanceof AbortSignal);
+    });
+});

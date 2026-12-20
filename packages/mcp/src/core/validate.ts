@@ -62,7 +62,18 @@ export type Issue = {
     fix?: string;
 };
 
-export type ValidationResult = { version: string; ok: boolean; issues: Issue[] };
+export type ValidationResult = {
+    version: string;
+    ok: boolean;
+    issues: Issue[];
+    /** How many issues were found, when more than `MAX_ISSUES` were and only the first are listed. */
+    total?: number;
+    /** `true` when `issues` stops at `MAX_ISSUES`. Fix those and validate again to see the rest. */
+    truncated?: boolean;
+};
+
+/** The most issues one result lists, so a pathological file cannot produce an unbounded response. */
+export const MAX_ISSUES = 200;
 
 export type ValidateOptions = {
     /** `css` checks a stylesheet (CSS or SCSS): token names, colors and spacing. Default `tsx`. */
@@ -234,8 +245,15 @@ export function validateCode(catalog: Catalog, code: string, options: ValidateOp
 
     const add = (node: ts.Node | number, rule: Rule, message: string, fix?: string) => {
         const position = typeof node === 'number' ? node : node.getStart(source);
-        let line = lineStarts.length - 1;
-        while (lineStarts[line] > position) line--;
+        // The last line that starts at or before `position`, by binary search over the sorted line starts.
+        let low = 0;
+        let high = lineStarts.length - 1;
+        while (low < high) {
+            const middle = (low + high + 1) >> 1;
+            if (lineStarts[middle] <= position) low = middle;
+            else high = middle - 1;
+        }
+        const line = low;
         const issue: Issue = {
             rule,
             severity: RULES[rule].severity,
@@ -249,11 +267,19 @@ export function validateCode(catalog: Catalog, code: string, options: ValidateOp
 
     const finish = (): ValidationResult => {
         issues.sort((a, b) => a.line - b.line || a.column - b.column);
-        return {
+        const result: ValidationResult = {
             version: catalog.meta.version,
+            // Every issue counts toward `ok`, including the ones past the cap.
             ok: !issues.some((i) => i.severity === 'error'),
             issues,
         };
+        if (issues.length > MAX_ISSUES) {
+            // Sorted first, so the listed issues are the first ones in the file.
+            result.issues = issues.slice(0, MAX_ISSUES);
+            result.total = issues.length;
+            result.truncated = true;
+        }
+        return result;
     };
 
     const spacingTokens = catalog.tokens.filter((t) => t.kind === 'spacing');

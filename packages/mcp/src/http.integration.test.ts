@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict';
+import type { Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { after, before, describe, test } from 'node:test';
 
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 
-import { createHttpServer, type CatalogSource } from './core/http.js';
+import { createHttpServer, MAX_REQUEST_BODY_SIZE, type CatalogSource } from './core/http.js';
+import { MAX_CODE_LENGTH } from './core/server.js';
 import { loadGuide } from './core/catalog.js';
 import { fixture } from './core/fixture.js';
 
@@ -18,19 +20,28 @@ const catalogs: CatalogSource = async (version) => {
     return version === '1.2.3' ? fixture : undefined;
 };
 
-describe('src/http.integration.test.ts - the hosted server over HTTP', () => {
-    const server = createHttpServer({ catalogs, guide: loadGuide() });
-    let origin: string;
+const MCP_HEADERS = { 'content-type': 'application/json', accept: 'application/json, text/event-stream' };
+const toolsList = JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list' });
 
+/** Starts `server` on a free port for the suite and stops it after, and answers its origin. */
+function serve(server: Server) {
+    const address = { origin: '' };
     before(async () => {
         await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
-        origin = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+        address.origin = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
     });
-
     after(async () => {
         server.closeAllConnections();
         await new Promise((resolve) => server.close(resolve));
     });
+    return address;
+}
+
+describe('src/http.integration.test.ts - the hosted server over HTTP', () => {
+    const server = createHttpServer({ catalogs, guide: loadGuide(), rateLimit: false });
+    const address = serve(server);
+    let origin: string;
+    before(() => (origin = address.origin));
 
     async function connect(path: string) {
         const client = new Client({ name: 'test', version: '0.0.0' });
@@ -67,8 +78,8 @@ describe('src/http.integration.test.ts - the hosted server over HTTP', () => {
     test('a version that was never published answers 404', async () => {
         const response = await fetch(`${origin}/v9.9.9/mcp`, {
             method: 'POST',
-            headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream' },
-            body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list' }),
+            headers: MCP_HEADERS,
+            body: toolsList,
         });
         assert.equal(response.status, 404);
         assert.match(await response.text(), /@ptrn\/react@9\.9\.9 is not published/);
@@ -87,5 +98,93 @@ describe('src/http.integration.test.ts - the hosted server over HTTP', () => {
         assert.equal(preflight.headers.get('access-control-allow-origin'), '*');
 
         assert.equal((await fetch(`${origin}/nope`)).status, 404);
+    });
+    test('refuses a body over the size cap with 413, before running anything', async () => {
+        const response = await fetch(`${origin}/mcp`, {
+            method: 'POST',
+            headers: MCP_HEADERS,
+            body: JSON.stringify({
+                jsonrpc: '2.0',
+                id: 1,
+                method: 'tools/call',
+                params: { name: 'validate_code', arguments: { code: 'x'.repeat(MAX_REQUEST_BODY_SIZE) } },
+            }),
+        });
+        assert.equal(response.status, 413);
+    });
+
+    test('refuses code over the length cap with a schema error that names the limit', async () => {
+        const client = await connect('/mcp');
+        try {
+            const result = (await client.callTool({
+                name: 'validate_code',
+                arguments: { code: 'x'.repeat(MAX_CODE_LENGTH + 1) },
+            })) as TextResult & { isError?: boolean };
+            assert.equal(result.isError, true);
+            assert.match(result.content[0].text, /100000|100,000|too_big|too big/i);
+        } finally {
+            await client.close();
+        }
+    });
+
+    test('accepts code right at the length cap', async () => {
+        const client = await connect('/mcp');
+        try {
+            const result = await call(client, 'validate_code', { code: 'x'.repeat(MAX_CODE_LENGTH) });
+            assert.equal(typeof result.ok, 'boolean');
+        } finally {
+            await client.close();
+        }
+    });
+});
+
+describe('src/http.integration.test.ts - the rate limit', () => {
+    const server = createHttpServer({ catalogs, guide: loadGuide(), rateLimit: { burst: 2, perMinute: 1 } });
+    const address = serve(server);
+
+    const post = (headers: Record<string, string> = {}) =>
+        fetch(`${address.origin}/mcp`, { method: 'POST', headers: { ...MCP_HEADERS, ...headers }, body: toolsList });
+
+    test('answers 429 with Retry-After past the limit, counting each address apart', async () => {
+        const client = { 'x-real-ip': '203.0.113.1' };
+        assert.equal((await post(client)).status, 200);
+        assert.equal((await post(client)).status, 200);
+
+        const limited = await post(client);
+        assert.equal(limited.status, 429);
+        assert.equal(limited.headers.get('retry-after'), '60');
+        assert.equal(limited.headers.get('access-control-allow-origin'), '*');
+        assert.match(await limited.text(), /npx @ptrn\/mcp/);
+
+        assert.equal((await post({ 'x-real-ip': '203.0.113.2' })).status, 200);
+    });
+
+    test('does not count the health check or CORS preflights', async () => {
+        const client = { 'x-real-ip': '203.0.113.3' };
+        for (let i = 0; i < 5; i++) {
+            assert.equal((await fetch(`${address.origin}/health`, { headers: client })).status, 200);
+            const preflight = await fetch(`${address.origin}/mcp`, { method: 'OPTIONS', headers: client });
+            assert.equal(preflight.status, 204);
+        }
+        assert.equal((await post(client)).status, 200);
+    });
+});
+
+describe('src/http.integration.test.ts - a registry failure', () => {
+    const server = createHttpServer({
+        catalogs: () => Promise.reject(new Error('The operation was aborted due to timeout')),
+        guide: loadGuide(),
+        rateLimit: false,
+    });
+    const address = serve(server);
+
+    test('answers 502 when the catalog cannot be loaded, such as after a registry timeout', async (t) => {
+        t.mock.method(console, 'error', () => {});
+        const response = await fetch(`${address.origin}/mcp`, {
+            method: 'POST',
+            headers: MCP_HEADERS,
+            body: toolsList,
+        });
+        assert.equal(response.status, 502);
     });
 });

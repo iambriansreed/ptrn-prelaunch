@@ -3,7 +3,7 @@ import { describe, test } from 'node:test';
 
 import { fixture } from './fixture.js';
 import type { Catalog } from './types.js';
-import { validateCode } from './validate.js';
+import { MAX_ISSUES, validateCode } from './validate.js';
 
 const catalog: Catalog = {
     ...fixture,
@@ -312,5 +312,59 @@ describe('validateCode: robustness', () => {
 
     test('handles empty input', () => {
         assert.equal(validateCode(catalog, '').ok, true);
+    });
+});
+
+describe('validateCode: positions and the issue cap', () => {
+    const css = (code: string) => validateCode(catalog, code, { language: 'css' });
+
+    test('places issues on the first line, after blank lines and on the last line', () => {
+        const result = css('a { color: #123456; }\n\n\nb { color: #654321; }\nc { color: #abcdef; }');
+        assert.deepEqual(
+            result.issues.map(({ line, column }) => [line, column]),
+            [
+                [1, 12],
+                [4, 12],
+                [5, 12],
+            ],
+        );
+    });
+
+    test('places an issue at the very start of a line and of the file', () => {
+        const result = validateCode(catalog, 'import X from "@ptrn/react/Nope";\nimport Y from "@ptrn/react/Nada";');
+        assert.deepEqual(
+            result.issues.map(({ line, column }) => [line, column]),
+            [
+                [1, 1],
+                [2, 1],
+            ],
+        );
+    });
+
+    test('lists no more than the cap, in file order, and says how many there were', () => {
+        const lines = Array.from({ length: MAX_ISSUES + 50 }, () => 'a { color: #123456; }');
+        const result = css(lines.join('\n'));
+        assert.equal(result.issues.length, MAX_ISSUES);
+        assert.equal(result.total, MAX_ISSUES + 50);
+        assert.equal(result.truncated, true);
+        assert.equal(result.issues[0].line, 1);
+        assert.equal(result.issues.at(-1)?.line, MAX_ISSUES);
+        assert.equal(result.ok, true);
+    });
+
+    test('still fails on an error past the cap', () => {
+        const lines = Array.from({ length: MAX_ISSUES }, () => 'a { color: #123456; }');
+        const result = css([...lines, 'b { color: var(--theme-nope); }'].join('\n'));
+        assert.equal(result.truncated, true);
+        assert.ok(result.issues.every((i) => i.severity === 'warning'));
+        assert.equal(result.ok, false);
+    });
+
+    test('leaves total and truncated out at or under the cap', () => {
+        const lines = Array.from({ length: MAX_ISSUES }, () => 'a { color: #123456; }');
+        const result = css(lines.join('\n'));
+        assert.equal(result.issues.length, MAX_ISSUES);
+        assert.equal('total' in result, false);
+        assert.equal('truncated' in result, false);
     });
 });
