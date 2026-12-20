@@ -19,19 +19,29 @@ import styles from './input-phone.scss';
 const MENU_ID = 'menu';
 const optionId = (code: SupportedCountryCode) => `country-${code}`;
 
+/** The country of the typed number, when libphonenumber can tell it and the element supports it. */
+function numberCountry(text: string, fallback: SupportedCountryCode): SupportedCountryCode | undefined {
+    const formatter = new AsYouType(fallback);
+    formatter.input(text);
+    const country = formatter.getCountry();
+    return isSupportedCountryCode(country) ? country : undefined;
+}
+
 /** The `detail` of `ptrn-change`: the number as shown and the country it belongs to. */
 export type InputPhoneChangeDetail = { value: string; countryCode: SupportedCountryCode };
 
 /**
- * An input that allows users to enter phone numbers and select country codes for the phone number.
+ * An input for a phone number, formatted for its country as it is typed. With `international`, users can also choose
+ * the country from a list or type a whole "+" number.
  *
- * A country button in front of the field shows the calling code and opens the list of countries (Enter, Space or
- * ArrowDown; the arrows move through it and wrap, Enter chooses, Escape closes). Only digits can be typed, and the
- * number is formatted for the country as it is typed, "(937) 555-1060" in the United States, unless
- * `disable-formatting`. The field is "Phone number input" unless `aria-label` or `label` names it. Its `autocomplete`
- * is `tel-national`, so the browser can fill in the user's own number without the country code the button carries. It
- * is a form control: it submits the number under `name` and the country under `<name>-country-code`, and a form reset
- * goes back to the `value` and `country-code` attributes.
+ * Only digits can be typed, and the number is formatted for the country as it is typed, "(937) 555-1060" in the United
+ * States, unless `disable-formatting`. With `international`, a country button in front of the field shows the calling
+ * code and opens the list of countries (Enter, Space or ArrowDown; the arrows move through it and wrap, Enter chooses,
+ * Escape closes), and the input also takes "+": a "+" number is formatted for the country of its calling code, which
+ * becomes the chosen country. The field is "Phone number input" unless `aria-label` or `label` names it. Its
+ * `autocomplete` is `tel-national`, so the browser can fill in the user's own number without the country code the
+ * button carries. It is a form control: it submits the number under `name` and the country under `<name>-country-code`,
+ * and a form reset goes back to the `value` and `country-code` attributes.
  *
  * @fires {CustomEvent<{ value: string; countryCode: string }>} ptrn-change - As the number is typed or cleared:
  *   `detail.value` is the number as shown, `detail.countryCode` its country. Choosing a country fires nothing; the next
@@ -44,6 +54,7 @@ export class PtrnInputPhone extends InputBase {
         autocomplete: { type: String },
         countryCode: { type: String, attribute: 'country-code' },
         disableFormatting: { type: Boolean, attribute: 'disable-formatting' },
+        international: { type: Boolean },
         scrollLimit: { type: Number, attribute: 'scroll-limit' },
         renderFlag: { attribute: false },
         _active: { state: true },
@@ -65,6 +76,13 @@ export class PtrnInputPhone extends InputBase {
     declare countryCode: SupportedCountryCode;
     /** Shows and reports the digits as typed instead of formatting them for the country. */
     declare disableFormatting: boolean;
+    /**
+     * Lets the user choose the country: a country button in front of the input, showing the calling code, opens a list
+     * of every supported country. The input also takes a whole international number, such as "+44 20 7946 0958": a
+     * number that starts with "+" is formatted for the country of its calling code, and that country is chosen once the
+     * code is known. Without it the field takes a national number of `country-code` only, with no country button.
+     */
+    declare international: boolean;
     /** How many countries show before the list scrolls. */
     declare scrollLimit: number;
     /**
@@ -83,6 +101,7 @@ export class PtrnInputPhone extends InputBase {
         this.autocomplete = 'tel-national';
         this.countryCode = guessUserCountryCode();
         this.disableFormatting = false;
+        this.international = false;
         this.scrollLimit = 5;
         this.renderFlag = undefined;
         this._active = null;
@@ -117,7 +136,7 @@ export class PtrnInputPhone extends InputBase {
 
     protected willUpdate(changed: PropertyValues) {
         super.willUpdate(changed);
-        if (this._locked) this._active = null;
+        if (this._locked || !this.international) this._active = null;
     }
 
     protected updated(changed: PropertyValues) {
@@ -139,14 +158,22 @@ export class PtrnInputPhone extends InputBase {
         const country = this._country;
         return resolveInputMask({
             format: this.disableFormatting ? (next) => next : (next) => new AsYouType(country).input(next),
-            accept: /[0-9]/,
+            // An international number starts with "+"; AsYouType drops one anywhere else.
+            accept: this.international ? /[0-9+]/ : /[0-9]/,
             inputMode: 'tel',
         });
     }
 
     protected _onInput(event: Event) {
         this.value = this._nextValue(event);
-        this._emitChange(this.value, { countryCode: this._country });
+        // A "+" number names its own country by its calling code; until the code is known, or for a national number,
+        // the chosen country stands.
+        const typed =
+            this.international && this.value.trim().startsWith('+')
+                ? numberCountry(this.value, this._country)
+                : undefined;
+        if (typed && typed !== this._country) this.countryCode = typed;
+        this._emitChange(this.value, { countryCode: typed ?? this._country });
     }
 
     protected _clear() {
@@ -278,7 +305,7 @@ export class PtrnInputPhone extends InputBase {
             clearable: true,
             owner: 'input-phone',
             fallbackLabel: 'Phone number input',
-            leading: this._renderCountryButton(),
+            leading: this.international ? this._renderCountryButton() : undefined,
         });
         return html`<div data-ptrn="input-phone" @focusout=${this._onFocusOut}>
                 ${this._renderField(box)} ${this._renderList()}

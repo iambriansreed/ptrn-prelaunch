@@ -4,9 +4,12 @@ import { spec } from '../../react/src/components/InputPhone/spec';
 import { mount } from './mount';
 import { describeBehaviors } from './spec';
 
-/** A phone field in the UK, `name="phone"`, plus `attributes`, in a 320px column. */
-const phone = (attributes = '') =>
+/** A national phone field in the UK, `name="phone"`, plus `attributes`, in a 320px column. */
+const national = (attributes = '') =>
     `<div style="width: 320px"><ptrn-input-phone country-code="GB" name="phone" ${attributes}></ptrn-input-phone></div>`;
+
+/** The same field with `international`, so it has the country button and its list. */
+const phone = (attributes = '') => national(`international ${attributes}`);
 
 /** Mirrors `packages/react/src/components/InputPhone/InputPhoneExample.tsx` and its usage example. */
 const PRESETS = {
@@ -64,7 +67,7 @@ test.describe('ptrn-input-phone', () => {
     });
 
     test('without a country it guesses from the locale, and US by default', async ({ page }) => {
-        await mount(page, '<ptrn-input-phone name="phone"></ptrn-input-phone>');
+        await mount(page, '<ptrn-input-phone international name="phone"></ptrn-input-phone>');
         const expected = await page.evaluate(() => Intl.DateTimeFormat().resolvedOptions().locale.split('-')[1]);
         await expect(button(page)).toHaveText(expected === 'GB' ? '+44' : '+1');
     });
@@ -330,6 +333,24 @@ describeBehaviors(spec, {
         const optionFlag = optionFor(page, 'France').locator('[data-test-flag="FR"]');
         await expect(optionFlag).toHaveCount(1);
         expect(await optionFlag.evaluate((el) => el.parentElement!.getAttribute('aria-hidden'))).toBe('true');
+    },
+    international: async ({ page }) => {
+        // Without it: a national number of country-code, no country button and no "+".
+        await mount(page, national());
+        let log = await recordChanges(page);
+        await expect(button(page)).toHaveCount(0);
+        await input(page).pressSequentially('+02079460958');
+        await expect(input(page)).toHaveValue('020 7946 0958');
+        expect((await log()).at(-1)).toEqual({ value: '020 7946 0958', countryCode: 'GB' });
+
+        // With it: a "+" number is formatted for the country of its calling code, which becomes the chosen country.
+        await mount(page, phone().replace('country-code="GB"', 'country-code="US"'));
+        log = await recordChanges(page);
+        await expect(button(page)).toHaveText('+1');
+        await input(page).pressSequentially('+442079460958');
+        await expect(input(page)).toHaveValue('+44 20 7946 0958');
+        expect((await log()).at(-1)).toEqual({ value: '+44 20 7946 0958', countryCode: 'GB' });
+        await expect(button(page)).toHaveText('+44');
     },
     'axe-clean': async ({ page }) => {
         for (const html of Object.values(PRESETS)) {

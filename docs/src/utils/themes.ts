@@ -28,7 +28,10 @@ const SWATCH_STYLES = [
 
 let swatchStylesLoaded = false;
 
-/** Loads the swatch stylesheets, once. Call it when a swatch is about to show, so a visit that never sees one skips them. */
+/**
+ * Loads the swatch stylesheets, once. Call it when a swatch is about to show, so a visit that never sees one skips
+ * them.
+ */
 export function loadSwatchStyles() {
     if (swatchStylesLoaded) return;
     swatchStylesLoaded = true;

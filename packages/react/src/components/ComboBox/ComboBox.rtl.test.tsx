@@ -67,6 +67,9 @@ describeBehaviors(spec, {
         render(<Stateful onChange={onChange} />);
 
         await user.type(field(), 'blu');
+        // The list ignores the pointer until it has faded in (useFloating), so a click right after typing can land
+        // before it takes clicks on a slow machine.
+        await waitFor(() => expect(screen.getByRole('listbox')).toHaveStyle({ pointerEvents: 'auto' }));
         await user.click(screen.getByRole('option', { name: 'Blueberry' }));
 
         expect(onChange).toHaveBeenLastCalledWith('blueberry', expect.objectContaining({ label: 'Blueberry' }));

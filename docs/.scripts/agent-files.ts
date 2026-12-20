@@ -9,8 +9,8 @@
  * site, the server and the packages cannot describe different systems. A build writes them into `dist`; the dev server
  * renders them on each request.
  *
- * `/catalog/versions.json` is written empty here: the deploy fills it, and adds a `/v<version>/catalog/` folder for each
- * published release (`catalog-versions.ts`).
+ * `/catalog/versions.json` is written empty here: the deploy fills it, and adds a `/v<version>/catalog/` folder for
+ * each published release (`catalog-versions.ts`).
  */
 import path from 'path';
 
