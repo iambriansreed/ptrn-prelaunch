@@ -5,8 +5,8 @@
  * dist/<path>/index.html with the page already rendered, so GitHub Pages answers a deep link such as /components with
  * that page (status 200) instead of the 404 fallback. main.tsx hydrates the markup.
  *
- * Left out: the catch-all, and routes marked `hide` (unreleased components, the /guidelines redirect). Those still
- * work through dist/404.html, the unrendered shell, which renders the app in the browser as before.
+ * Left out: the catch-all, and routes marked `hide` (unreleased components, the /guidelines redirect). Those still work
+ * through dist/404.html, the unrendered shell, which renders the app in the browser as before.
  *
  * Component pages used to live at /<slug> and now live at /components/<slug>. GitHub Pages cannot answer with a server
  * redirect, so each old address gets a stub page that sends the browser on at once and names the new page as canonical,
@@ -39,8 +39,8 @@ const escapeHtml = (text: string) =>
     text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 /**
- * The inline script that puts the saved (or ?theme=) theme on <html> before the first paint, so a prerendered page in
- * a dark theme does not flash the default one. It reads what GlobalStateProvider stores through the `store` package,
+ * The inline script that puts the saved (or ?theme=) theme on <html> before the first paint, so a prerendered page in a
+ * dark theme does not flash the default one. It reads what GlobalStateProvider stores through the `store` package,
  * which keeps JSON in localStorage.
  */
 const themeScript = (key: string, themes: readonly string[]) =>
