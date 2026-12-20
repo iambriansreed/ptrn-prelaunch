@@ -7,8 +7,8 @@ import { PACKAGES } from 'src/utils/packages';
 const REPOSITORY = 'https://github.com/iambriansreed/ptrn';
 
 /**
- * The day the monorepo last changed, from its last commit. Formatted in UTC with a fixed locale, so the prerendered page
- * and the browser that hydrates it print the same text.
+ * The day the monorepo last changed, from its last commit. Formatted in UTC with a fixed locale, so the prerendered
+ * page and the browser that hydrates it print the same text.
  */
 const UPDATED = new Date(__REPO_UPDATED__);
 const UPDATED_LABEL = UPDATED.toLocaleDateString('en-US', {
@@ -103,40 +103,40 @@ export function Footer() {
             </div>
             <div data-footer-legal>
                 <div data-footer-about>
-                <p>
-                    <Ptrn /> is an independent open source project, released under the{' '}
-                    <Link
-                        href={`${REPOSITORY}/blob/main/LICENSE`}
-                        label="MIT License"
-                        rel={EXTERNAL_LINK_PROPS.rel}
-                        target="_blank"
-                        variant="subtle"
-                    />
-                    .
-                </p>
-                <p>
-                    It started from the components of the Bespoke Design System, released under the{' '}
-                    <Link
-                        href="https://creativecommons.org/licenses/by/4.0/"
-                        label="Creative Commons Attribution 4.0 license"
-                        rel={EXTERNAL_LINK_PROPS.rel}
-                        target="_blank"
-                        variant="subtle"
-                    />
-                    .
-                </p>
-                <p>
-                    It supports the{' '}
-                    <Link
-                        href="https://designsystem.digital.gov/"
-                        label="U.S. Web Design System"
-                        rel={EXTERNAL_LINK_PROPS.rel}
-                        target="_blank"
-                        variant="subtle"
-                    />
-                    , released into the public domain, and is not affiliated with or endorsed by the General Services
-                    Administration (GSA).
-                </p>
+                    <p>
+                        <Ptrn /> is an independent open source project, released under the{' '}
+                        <Link
+                            href={`${REPOSITORY}/blob/main/LICENSE`}
+                            label="MIT License"
+                            rel={EXTERNAL_LINK_PROPS.rel}
+                            target="_blank"
+                            variant="subtle"
+                        />
+                        .
+                    </p>
+                    <p>
+                        It started from the components of the Bespoke Design System, released under the{' '}
+                        <Link
+                            href="https://creativecommons.org/licenses/by/4.0/"
+                            label="Creative Commons Attribution 4.0 license"
+                            rel={EXTERNAL_LINK_PROPS.rel}
+                            target="_blank"
+                            variant="subtle"
+                        />
+                        .
+                    </p>
+                    <p>
+                        It supports the{' '}
+                        <Link
+                            href="https://designsystem.digital.gov/"
+                            label="U.S. Web Design System"
+                            rel={EXTERNAL_LINK_PROPS.rel}
+                            target="_blank"
+                            variant="subtle"
+                        />
+                        , released into the public domain, and is not affiliated with or endorsed by the General
+                        Services Administration (GSA).
+                    </p>
                 </div>
                 <div data-footer-packages>
                     <ul aria-label="Documented packages">

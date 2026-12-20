@@ -89,8 +89,14 @@ describe('agent docs', () => {
     // The 0.1.0 phase rule: Backlog and Dev are not released, UX Review is offered as a preview.
     test('llms.txt links every released component to its page, with its import path', () => {
         const text = renderLlmsTxt(input);
-        assert.ok(text.includes('- [Button](https://example.test/components/button): `@ptrn/react/Button`. A clickable'));
-        assert.ok(text.includes('- [Flex](https://example.test/components/flex): `@ptrn/react/Flex`. Lays out its children.\n'));
+        assert.ok(
+            text.includes('- [Button](https://example.test/components/button): `@ptrn/react/Button`. A clickable'),
+        );
+        assert.ok(
+            text.includes(
+                '- [Flex](https://example.test/components/flex): `@ptrn/react/Flex`. Lays out its children.\n',
+            ),
+        );
         assert.ok(!text.includes('Flag'));
         assert.ok(!text.includes('ButtonDock'));
         assert.match(text, /## Preview components\n\nPreview: [^\n]+\n\n- \[InputField\]/);

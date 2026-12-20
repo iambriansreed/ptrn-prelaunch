@@ -36,7 +36,8 @@ for (const { file, contentType } of FILES) {
         const missing = stable
             .filter(
                 ({ name, slug }) =>
-                    !text.includes(`[${name}](${site}/components/${slug})`) || !text.includes(`\`@ptrn/react/${name}\``),
+                    !text.includes(`[${name}](${site}/components/${slug})`) ||
+                    !text.includes(`\`@ptrn/react/${name}\``),
             )
             .map(({ name }) => name);
         expect(missing, 'Stable components without a link and an import path').toEqual([]);
