@@ -24,9 +24,7 @@ export default ({ mode, command }: { mode: string; command: 'build' | 'serve' })
         // When the monorepo last changed: the last commit's date, for the footer. Read when the site is built, so the
         // prerendered pages and the hydrated app agree.
         define: {
-            __REPO_UPDATED__: JSON.stringify(
-                execSync('git log -1 --format=%cI', { encoding: 'utf-8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(),
-            ),
+            __REPO_UPDATED__: JSON.stringify(repoUpdated()),
         },
         css: {
             preprocessorOptions: {
@@ -145,4 +143,16 @@ function debounceMetaOnChange() {
             }
         }, 3000);
     };
+}
+
+/**
+ * The last commit's date, or now when there is no git history: Railway builds the MCP server from a snapshot without
+ * `.git`, and its build loads this config through `npm run meta`.
+ */
+function repoUpdated(): string {
+    try {
+        return execSync('git log -1 --format=%cI', { encoding: 'utf-8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    } catch {
+        return new Date().toISOString();
+    }
 }
