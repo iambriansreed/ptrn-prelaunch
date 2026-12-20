@@ -10,6 +10,8 @@ export default defineConfig({
     testDir: './tests',
     fullyParallel: true,
     forbidOnly: !!process.env.CI,
+    // GitHub's runners for a public repository have 4 cores; Playwright's default would use 2.
+    workers: process.env.CI ? 4 : undefined,
     retries: process.env.CI ? 2 : 0,
     reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
     use: {

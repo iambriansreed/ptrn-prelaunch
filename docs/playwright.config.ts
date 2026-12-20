@@ -36,7 +36,8 @@ export default defineConfig({
     forbidOnly: !!process.env.CI,
     // A visual difference is deterministic; retrying it only hides flakes in the baselines.
     retries: process.env.CI && !visual ? 2 : 0,
-    workers: process.env.CI ? 2 : undefined,
+    // GitHub's runners for a public repository have 4 cores.
+    workers: process.env.CI ? 4 : undefined,
     reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'html',
     // One baseline per screenshot name, with no platform or project suffix: CI and the update workflow both render on
     // Linux, which is the only platform the baselines are valid for.

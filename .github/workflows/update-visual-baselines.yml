@@ -1,5 +1,5 @@
 # Renders a fresh set of visual regression baselines on the platform CI compares against (Linux, Playwright's pinned
-# Chromium) and uploads them as an artifact. Download it, replace docs/tests/visual/__screenshots__ with its contents,
+# Chromium) and uploads them as one artifact. Download it, replace docs/tests/visual/__screenshots__ with its contents,
 # review the diff, and commit. Run it after an intended visual change, never to make a red check pass unreviewed.
 
 name: Update visual baselines
@@ -12,8 +12,14 @@ permissions:
 
 jobs:
     render:
-        name: Render baselines
+        name: Render baselines (${{ matrix.theme }})
         runs-on: ubuntu-latest
+        timeout-minutes: 25
+        # One job per theme, as in CI's visual job, so the four render side by side instead of one after another.
+        strategy:
+            fail-fast: true
+            matrix:
+                theme: [default, default-dark, project-theme, project-theme-dark]
         steps:
             - uses: actions/checkout@v4
             - uses: actions/setup-node@v4
@@ -24,9 +30,26 @@ jobs:
             - run: npm run build
             - run: npm run build:docs
             - run: npx playwright install --with-deps chromium
+              timeout-minutes: 10
             - run: npm run test:visual:update --workspace ptrn-docs
+              env:
+                  PTRN_THEME: ${{ matrix.theme }}
             - uses: actions/upload-artifact@v4
               with:
+                  name: visual-baselines-${{ matrix.theme }}
+                  path: docs/tests/visual/__screenshots__/*-${{ matrix.theme }}.png
+                  retention-days: 1
+
+    merge:
+        name: Merge into one artifact
+        needs: render
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            # Every theme's screenshot names end in its theme, so the four sets merge without clashing.
+            - uses: actions/upload-artifact/merge@v4
+              with:
                   name: visual-baselines
-                  path: docs/tests/visual/__screenshots__
+                  pattern: visual-baselines-*
+                  delete-merged: true
                   retention-days: 7
