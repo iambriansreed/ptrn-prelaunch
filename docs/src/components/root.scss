@@ -192,6 +192,20 @@ p {
     padding-left: calc(var(--left-nav-width));
 }
 
+// Below desktop Nav.tsx moves the side navigation into a dialog, but only once React reads the window width. The
+// prerendered page and the first paint still carry the desktop side navigation, which pushed the page 260px right and
+// made a phone scroll sideways until hydration caught up. The CSS uses the same 1024px line as UIProvider's isDesktop,
+// so a phone never lays out with the side navigation at all.
+@media (width < 1024px) {
+    [data-navigation]:not([data-dialog-box] [data-navigation]) {
+        display: none;
+    }
+
+    [data-navigation] + [data-main] {
+        padding-left: 0;
+    }
+}
+
 [data-ptrn='fab'][data-placement][data-nav-button] {
     top: calc(var(--navbar-height) + var(--usa-spacing-105));
 
