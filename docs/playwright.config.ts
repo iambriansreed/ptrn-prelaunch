@@ -36,8 +36,9 @@ export default defineConfig({
     forbidOnly: !!process.env.CI,
     // A visual difference is deterministic; retrying it only hides flakes in the baselines.
     retries: process.env.CI && !visual ? 2 : 0,
-    // GitHub's runners for a public repository have 4 cores.
-    workers: process.env.CI ? 4 : undefined,
+    // GitHub's runners for a public repository have 4 cores. The visual suite uses all 4. The docs suite stays at 2:
+    // at 4, the 320px layout checks measured demos before they had settled and ~25 of them went flaky per run.
+    workers: process.env.CI ? (visual ? 4 : 2) : undefined,
     reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'html',
     // One baseline per screenshot name, with no platform or project suffix: CI and the update workflow both render on
     // Linux, which is the only platform the baselines are valid for.
