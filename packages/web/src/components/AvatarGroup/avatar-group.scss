@@ -123,6 +123,16 @@
         isolation: isolate;
     }
 
+    // As React's ListItem: the row a pointer is over, or the keyboard moved to, is filled.
+    &[data-active],
+    &:hover {
+        background-color: var(--usa-color-black-transparent-10);
+    }
+
+    &:active {
+        background-color: var(--usa-color-black-transparent-20);
+    }
+
     [data-leading],
     [data-item-label] {
         min-height: 100%;

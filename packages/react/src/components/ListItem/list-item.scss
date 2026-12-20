@@ -37,10 +37,7 @@
     &:not([data-disabled], [data-readonly]) {
         &[data-action],
         &:is(label) {
-            // An active menu item also has focus, so its fill follows keyboard focus: a menu opened by a click
-            // shows no stuck highlight. A combo box option keeps focus in the input, so data-active alone fills it.
-            &[data-active]:not([role='menuitem']),
-            &[role='menuitem'][data-active]:focus-visible,
+            &[data-active],
             [data-pseudo='hover'] &,
             &:hover {
                 background-color: var(--usa-color-black-transparent-10);

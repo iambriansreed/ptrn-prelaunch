@@ -1,4 +1,4 @@
-import { CSSProperties, KeyboardEvent, useEffect, useMemo } from 'react';
+import { CSSProperties, KeyboardEvent, MouseEvent, useEffect, useMemo, useState } from 'react';
 import { useArrowNavigation } from '-/hooks/useArrowNavigation';
 import { Placement, useFloating } from '-/hooks/useFloating';
 import { useOutsideClick } from '-/hooks/useOutsideClick';
@@ -54,11 +54,24 @@ export function useMenuButton<Item extends MenuButtonHookItem>({
 
     const { activeElementId, setActiveElementId, arrowKeyCallbacks } = useArrowNavigation({ ids: enabledIds });
 
+    // Whether the keyboard moved focus onto the active item. Only then is the item highlighted: a menu opened by a click
+    // focuses its first item too (so the arrows work from there), and a grey row nobody pointed at looks like a stuck
+    // hover. Tracked here rather than with :focus-visible, which browsers set differently for focus moved by script.
+    const [keyboard, setKeyboard] = useState(false);
+
     const open = Boolean(activeElementId);
     const closeMenu = () => setActiveElementId(null);
-    const openOn = (itemId: string | undefined) => {
-        if (!disabled && itemId) setActiveElementId(itemId);
+    const openOn = (itemId: string | undefined, byKeyboard: boolean) => {
+        if (disabled || !itemId) return;
+        setKeyboard(byKeyboard);
+        setActiveElementId(itemId);
     };
+    const byKeyboard =
+        (callback: ((event: KeyboardEvent) => void) | null | undefined) =>
+        (event: KeyboardEvent) => {
+            setKeyboard(true);
+            callback?.(event);
+        };
 
     const { elements, floatingStyles } = useFloating({ hide: !open, offsetOptions: 4, placement, refWidth: false });
 
@@ -97,11 +110,12 @@ export function useMenuButton<Item extends MenuButtonHookItem>({
             'aria-expanded': open,
             'aria-haspopup': 'menu' as const,
             'data-open': open || undefined,
-            onClick: () => (open ? closeMenu() : openOn(enabledIds[0])),
+            // Enter and Space on a button arrive as a click with no pointer behind it (detail 0).
+            onClick: (event: MouseEvent) => (open ? closeMenu() : openOn(enabledIds[0], event.detail === 0)),
             onKeyDown: handleKeyDown(
                 {
-                    ArrowDown: () => openOn(enabledIds[0]),
-                    ArrowUp: () => openOn(enabledIds[enabledIds.length - 1]),
+                    ArrowDown: () => openOn(enabledIds[0], true),
+                    ArrowUp: () => openOn(enabledIds[enabledIds.length - 1], true),
                 },
                 { preventDefault: true },
             ),
@@ -113,10 +127,10 @@ export function useMenuButton<Item extends MenuButtonHookItem>({
             style: floatingStyles as CSSProperties,
             onKeyDown: handleKeyDown(
                 {
-                    ArrowDown: arrowKeyCallbacks.ArrowDown,
-                    ArrowUp: arrowKeyCallbacks.ArrowUp,
-                    Home: () => setActiveElementId(enabledIds[0]),
-                    End: () => setActiveElementId(enabledIds[enabledIds.length - 1]),
+                    ArrowDown: byKeyboard(arrowKeyCallbacks.ArrowDown),
+                    ArrowUp: byKeyboard(arrowKeyCallbacks.ArrowUp),
+                    Home: byKeyboard(() => setActiveElementId(enabledIds[0])),
+                    End: byKeyboard(() => setActiveElementId(enabledIds[enabledIds.length - 1])),
                     Enter: () => getElementById(activeElementId)?.click(),
                     Space: () => getElementById(activeElementId)?.click(),
                     Escape: closeAndRefocus,
@@ -126,7 +140,7 @@ export function useMenuButton<Item extends MenuButtonHookItem>({
             ) as (event: KeyboardEvent) => void,
         },
         itemProps: (item: Item) => ({
-            active: activeElementId === item.id || undefined,
+            active: (keyboard && activeElementId === item.id) || undefined,
             'aria-disabled': item.disabled || undefined,
             id: item.id,
             onClick: () => choose(item),

@@ -40,6 +40,7 @@ export class MenuButtonElement extends LitElement {
         placement: { type: String },
         _open: { state: true },
         _active: { state: true },
+        _keyboard: { state: true },
     };
 
     /** Which edge of the button the menu lines up with. */
@@ -47,6 +48,12 @@ export class MenuButtonElement extends LitElement {
     declare _open: boolean;
     /** The index of the focused item. */
     declare _active: number;
+    /**
+     * Whether the keyboard moved focus onto the active item. Only then is it highlighted: a menu opened by a click
+     * focuses its first item too, and a grey row nobody pointed at looks like a stuck hover. Tracked here rather than
+     * with :focus-visible, which browsers set differently for focus moved by script.
+     */
+    declare _keyboard: boolean;
 
     protected readonly _menuId = uniqueId('ptrn-menu');
     private _stopUpdates: (() => void) | null = null;
@@ -56,6 +63,7 @@ export class MenuButtonElement extends LitElement {
         this.placement = 'bottom-start';
         this._open = false;
         this._active = 0;
+        this._keyboard = false;
     }
 
     disconnectedCallback() {
@@ -146,16 +154,21 @@ export class MenuButtonElement extends LitElement {
 
     protected _onTriggerClick() {
         if (this._open) this._close();
-        else this._openMenu();
+        else {
+            this._keyboard = false;
+            this._openMenu();
+        }
     }
 
     protected _onTriggerKeyDown(event: KeyboardEvent) {
         if (this._open) return;
         if (event.key === 'ArrowDown' || event.key === 'Enter' || event.key === ' ') {
             event.preventDefault();
+            this._keyboard = true;
             this._openMenu('first');
         } else if (event.key === 'ArrowUp') {
             event.preventDefault();
+            this._keyboard = true;
             this._openMenu('last');
         }
     }
@@ -163,6 +176,7 @@ export class MenuButtonElement extends LitElement {
     protected _onMenuKeyDown(event: KeyboardEvent) {
         const enabled = this._enabledIndexes();
         const position = enabled.indexOf(this._active);
+        if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) this._keyboard = true;
         if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
             const step = event.key === 'ArrowDown' ? 1 : -1;
             this._active = enabled[(position + step + enabled.length) % enabled.length];
@@ -233,6 +247,6 @@ export class MenuButtonElement extends LitElement {
 
     /** The roving tabindex and highlight for the item at `index`. */
     protected _itemState(index: number) {
-        return { active: index === this._active, tabindex: index === this._active ? 0 : -1 };
+        return { active: this._keyboard && index === this._active, tabindex: index === this._active ? 0 : -1 };
     }
 }
