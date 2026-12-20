@@ -6,8 +6,10 @@
 #
 # Publishing is gated behind the PTRN_PUBLISH repository variable so nothing reaches npm until the first public
 # release is deliberate. Set PTRN_PUBLISH=true (Settings > Secrets and variables > Actions > Variables) when that day
-# comes, and give the workflow an NPM_TOKEN secret or npm trusted publishing. The action also needs "Allow GitHub
-# Actions to create and approve pull requests" (Settings > Actions > General) to open the version PR.
+# comes. npm authenticates through trusted publishing (OIDC, hence `id-token: write`), not a token: add this
+# repository and main.yml as the trusted publisher of each @ptrn package on npmjs.com (needs npm 11.5.1 or later). The
+# action also needs "Allow GitHub Actions to create and approve pull requests" (Settings > Actions > General) to open
+# the version PR.
 
 name: Main
 
@@ -93,5 +95,4 @@ jobs:
                   commit: 'chore(release): version packages'
               env:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-                  NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
                   NPM_CONFIG_PROVENANCE: true
