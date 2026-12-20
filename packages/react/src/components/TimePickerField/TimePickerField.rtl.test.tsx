@@ -1,16 +1,20 @@
+import { presets } from './TimePickerFieldExample';
+import { spec } from './spec';
 import { TimePickerField } from '.';
+import { FIELD_LABEL, FIELD_NAME, FieldTestProps, fieldBehaviors } from '-/rtl/fieldBehaviors';
 import { hasNoBasicA11yIssues } from '-/rtl/hasNoBasicA11yIssues';
+import { describeBehaviors } from '-/rtl/spec';
 import { render, screen } from '-/rtl/util';
 
-const TestBed = () => (
-    <TimePickerField label="Example field label" name="example-field-name" onChange={() => {}} value="" />
+const Subject = (props: FieldTestProps) => (
+    <TimePickerField label={FIELD_LABEL} name="example-field-name" onChange={() => {}} value="" {...props} />
 );
 
 describe('TimePickerField (RTL)', () => {
-    it('has no basic a11y issues', hasNoBasicA11yIssues(<TestBed />));
+    it('has no basic a11y issues', hasNoBasicA11yIssues(<Subject />));
 
     it('renders', () => {
-        const { getAllByLabelText } = render(<TestBed />);
+        const { getAllByLabelText } = render(<Subject />);
 
         expect(getAllByLabelText('Example field label')[0]).toBeInTheDocument();
     });
@@ -29,3 +33,15 @@ describe('TimePickerField (RTL)', () => {
         expect(screen.queryByRole('group', { name: 'Time picker' })).not.toBeInTheDocument();
     });
 });
+
+describeBehaviors(
+    spec,
+    fieldBehaviors({
+        renderField: (props) => <Subject {...props} />,
+        control: () => screen.getByRole('group', { name: FIELD_NAME }),
+        presets: presets.map((preset) => (
+            <TimePickerField key={preset.label} onChange={() => {}} {...preset.propState} />
+        )),
+        errorReference: 'aria-describedby',
+    }),
+);

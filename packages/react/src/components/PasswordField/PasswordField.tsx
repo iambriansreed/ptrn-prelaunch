@@ -9,8 +9,28 @@ export type PasswordFieldProps = ComposedFieldProps<PasswordProps>;
  *
  * This component takes properties from the FormField and Password components.
  *
+ * @example
+ *     import { PasswordField } from '@ptrn/react/PasswordField';
+ *
+ *     () => {
+ *         const [value, setValue] = useState<string | undefined>('');
+ *
+ *         return (
+ *             <div style={{ width: 320 }}>
+ *                 <PasswordField
+ *                     autoComplete="new-password"
+ *                     helperText="Use at least 12 characters."
+ *                     label="Password"
+ *                     name="password"
+ *                     onChange={(next) => setValue(next)}
+ *                     value={value}
+ *                 />
+ *             </div>
+ *         );
+ *     };
+ *
  * @name PasswordField
- * @phase UXReview
+ * @phase Stable
  *
  * @generated
  */
@@ -34,7 +54,11 @@ export function PasswordField({
             required={controlProps.required}
             style={style}
         >
-            <Password {...propsWithAria({ id, controlProps, errorMessage, helperText })} />
+            {/* An error marks the control invalid: aria-invalid on what the label names, and the error style. */}
+            <Password
+                {...propsWithAria({ id, controlProps, errorMessage, helperText })}
+                invalid={controlProps.invalid || !!errorMessage}
+            />
         </Field>
     );
 }

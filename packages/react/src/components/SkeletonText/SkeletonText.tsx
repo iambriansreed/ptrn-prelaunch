@@ -43,6 +43,7 @@ export type SkeletonTextProps = {
  *
  * @name SkeletonText
  * @phase Stable
+ * @ptrnOnly
  */
 export function SkeletonText({ lines = 3, variant = 'body-base', children = null }: SkeletonTextProps) {
     return children !== null && children !== undefined && children !== false ? (

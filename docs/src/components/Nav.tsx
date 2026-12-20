@@ -100,6 +100,7 @@ export function Nav() {
                 <div data-header>
                     {hideSideNav && (
                         <Button
+                            data-menu-button
                             icon={<SvgMenu />}
                             iconOnly
                             label="Menu"

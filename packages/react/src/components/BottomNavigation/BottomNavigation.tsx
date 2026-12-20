@@ -9,7 +9,9 @@ export type BottomNavigationProps = Pick<TabListProps, 'label' | 'onChange' | 'o
      */
     variant?: 'elevated' | 'flat';
     /**
-     * If the bottom navigation should render inline or fixed to the bottom of the viewport.
+     * If the bottom navigation should render inline or fixed to the bottom of the viewport. A fixed bar holds its
+     * height where it is placed, so the end of the page can scroll out from under it, and scrolling to a focused
+     * element stops above it.
      *
      * @default inline
      */
@@ -17,7 +19,9 @@ export type BottomNavigationProps = Pick<TabListProps, 'label' | 'onChange' | 'o
 };
 
 /**
- * A bar at the bottom of the screen that shows three to five top-level destinations in a mobile application.
+ * A bar at the bottom of the screen that shows three to five top-level destinations in a mobile application. It is a
+ * tab list, as a native app's tab bar is: the arrow keys move between destinations and the view each one shows is
+ * yours. With fewer than two options it renders nothing.
  *
  * @example
  *     import { BottomNavigation } from '@ptrn/react/BottomNavigation';
@@ -51,10 +55,22 @@ export type BottomNavigationProps = Pick<TabListProps, 'label' | 'onChange' | 'o
  *     };
  *
  * @name BottomNavigation
- * @phase Dev
+ * @phase Stable
+ * @ptrnOnly
  */
 export function BottomNavigation({ mode = 'inline', variant = 'flat', ...tabListProps }: BottomNavigationProps) {
-    return (
+    if (!Array.isArray(tabListProps.options) || tabListProps.options.length < 2) return null;
+
+    const bar = (
         <TabList data-mode={mode} data-ptrn="bottom-navigation" data-variant={variant} size="large" {...tabListProps} />
+    );
+    if (mode !== 'fixed') return bar;
+
+    return (
+        <>
+            {bar}
+            {/* The fixed bar covers the bottom of the screen; this holds its height, so the page ends above it. */}
+            <div aria-hidden="true" data-ptrn-owner="bottom-navigation" data-spacer />
+        </>
     );
 }

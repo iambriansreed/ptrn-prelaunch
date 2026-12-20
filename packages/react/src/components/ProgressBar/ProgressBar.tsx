@@ -57,6 +57,7 @@ export type ProgressBarProps = {
  *
  * @name ProgressBar
  * @phase Stable
+ * @ptrnOnly
  */
 export function ProgressBar({
     size = 'large',

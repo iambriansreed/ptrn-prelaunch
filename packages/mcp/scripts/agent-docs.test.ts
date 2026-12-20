@@ -99,6 +99,18 @@ describe('agent docs', () => {
         assert.ok(text.includes('](https://example.test/catalog/index.json)'), 'the catalog as JSON');
     });
 
+    // Every component left UX Review for Stable, and an empty "Preview components" heading told an agent nothing.
+    test('a phase with no components gets no section', () => {
+        const withoutPreview = {
+            ...input,
+            catalog: { ...catalog, components: catalog.components.filter((c) => c.phase !== 'UXReview') },
+        };
+        for (const text of [renderLlmsTxt(withoutPreview), renderDesignMd(withoutPreview)]) {
+            assert.ok(!text.includes('Preview components'));
+            assert.ok(text.includes('\n## Components\n'));
+        }
+    });
+
     test('DESIGN.md lists every validator rule and every tool the server registers', () => {
         const text = renderDesignMd(input);
         for (const [id, rule] of Object.entries(RULES))

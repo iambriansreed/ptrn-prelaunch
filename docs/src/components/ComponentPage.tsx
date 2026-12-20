@@ -9,6 +9,7 @@ import { ComponentPageExample } from 'components/ComponentPageExample';
 import { ComponentProvider } from 'components/ComponentProvider';
 import { ComponentVariants } from 'components/ComponentVariants';
 import { Markup } from 'components/Markup';
+import { PtrnOnlyMark } from 'components/PtrnOnlyMark';
 import { Syntax } from 'components/Syntax';
 import { TypeProps } from 'components/TypeProps';
 import { WebComponentApi } from 'components/WebComponentApi';
@@ -77,6 +78,7 @@ export function ComponentPage({ componentName }: { componentName: MetaComponentN
                     {meta && isAccessibilityTested(meta, typesMeta) && (
                         <AccessibilityTag name={component.name} slug={meta.slug} />
                     )}
+                    {meta?.ptrnOnly && <PtrnOnlyMark name={component.name} />}
                 </Flex>
             </Flex>
             <FrameworkTabs

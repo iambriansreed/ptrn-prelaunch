@@ -69,6 +69,35 @@ export const presets: Preset<BottomNavigationProps>[] = [
         },
     },
     {
+        label: 'Elevated with a badge',
+        propState: {
+            options: [
+                {
+                    value: '1',
+                    label: 'Item 1',
+                    icon: 'StarOutline',
+                    iconSelected: 'Star',
+                },
+                {
+                    value: '2',
+                    label: 'Item 2',
+                    icon: 'MailOutline',
+                    iconSelected: 'Mail',
+                    badge: 3,
+                },
+                {
+                    value: '3',
+                    label: 'Item 3',
+                    icon: 'NotificationsNone',
+                    iconSelected: 'Notifications',
+                },
+            ],
+            value: '1',
+            label: 'Main navigation',
+            variant: 'elevated',
+        },
+    },
+    {
         label: 'Disabled option',
         propState: {
             options: [

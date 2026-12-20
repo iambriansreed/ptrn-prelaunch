@@ -1,5 +1,9 @@
+import { presets } from './SelectFieldExample';
+import { spec } from './spec';
 import { SelectField } from '.';
+import { FIELD_LABEL, FIELD_NAME, FieldTestProps, fieldBehaviors } from '-/rtl/fieldBehaviors';
 import { hasNoBasicA11yIssues } from '-/rtl/hasNoBasicA11yIssues';
+import { describeBehaviors } from '-/rtl/spec';
 import { render, screen } from '-/rtl/util';
 
 const COUNTRIES = [
@@ -7,15 +11,22 @@ const COUNTRIES = [
     { value: 'mx', label: 'Mexico' },
 ];
 
-const TestBed = () => (
-    <SelectField label="Example field label" name="example-field-name" onChange={() => {}} options={[]} value="" />
+const Subject = (props: FieldTestProps) => (
+    <SelectField
+        label={FIELD_LABEL}
+        name="example-field-name"
+        onChange={() => {}}
+        options={[{ value: 'ca', label: 'Canada' }]}
+        value=""
+        {...props}
+    />
 );
 
 describe('SelectField (RTL)', () => {
-    it('has no basic a11y issues', hasNoBasicA11yIssues(<TestBed />));
+    it('has no basic a11y issues', hasNoBasicA11yIssues(<Subject />));
 
     it('renders', () => {
-        const { getAllByLabelText } = render(<TestBed />);
+        const { getAllByLabelText } = render(<Subject />);
 
         expect(getAllByLabelText('Example field label')[0]).toBeInTheDocument();
     });
@@ -51,3 +62,12 @@ describe('SelectField (RTL)', () => {
         ),
     );
 });
+
+describeBehaviors(
+    spec,
+    fieldBehaviors({
+        renderField: (props) => <Subject {...props} />,
+        control: () => screen.getByRole('combobox', { name: FIELD_NAME }),
+        presets: presets.map((preset) => <SelectField key={preset.label} onChange={() => {}} {...preset.propState} />),
+    }),
+);

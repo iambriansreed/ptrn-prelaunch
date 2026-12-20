@@ -16,7 +16,8 @@ export function propsWithAria<T extends Record<string, unknown>>({
         ...controlProps,
         id,
         'aria-errormessage': errorMessage ? errorMessageId(id) : undefined,
-        'aria-describedby': helperText ? describedById(id) : undefined,
+        // Field shows the error in place of the helper text, so an error leaves no description to point at.
+        'aria-describedby': helperText && !errorMessage ? describedById(id) : undefined,
         'aria-invalid': errorMessage ? true : undefined,
     };
 }

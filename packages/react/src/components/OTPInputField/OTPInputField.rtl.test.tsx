@@ -1,16 +1,27 @@
+import { presets } from './OTPInputFieldExample';
+import { spec } from './spec';
 import { OTPInputField } from '.';
+import { FIELD_LABEL, FieldTestProps, fieldBehaviors } from '-/rtl/fieldBehaviors';
 import { hasNoBasicA11yIssues } from '-/rtl/hasNoBasicA11yIssues';
+import { describeBehaviors } from '-/rtl/spec';
 import { render, screen } from '-/rtl/util';
 
-const TestBed = () => (
-    <OTPInputField defaultValue="" label="Example field label" name="example-field-name" onChange={() => {}} />
+const Subject = (props: FieldTestProps) => (
+    <OTPInputField
+        defaultValue=""
+        label={FIELD_LABEL}
+        length={4}
+        name="example-field-name"
+        onChange={() => {}}
+        {...props}
+    />
 );
 
 describe('OTPInputField (RTL)', () => {
-    it('has no basic a11y issues', hasNoBasicA11yIssues(<TestBed />));
+    it('has no basic a11y issues', hasNoBasicA11yIssues(<Subject />));
 
     it('renders', () => {
-        const { getAllByLabelText } = render(<TestBed />);
+        const { getAllByLabelText } = render(<Subject />);
 
         expect(getAllByLabelText('Example field label')[0]).toBeInTheDocument();
     });
@@ -25,3 +36,14 @@ describe('OTPInputField (RTL)', () => {
         });
     });
 });
+
+describeBehaviors(
+    spec,
+    fieldBehaviors({
+        renderField: (props) => <Subject {...props} />,
+        control: () => screen.getByRole('textbox', { name: new RegExp(`^${FIELD_LABEL}.* digit 1$`) }),
+        presets: presets.map((preset) => (
+            <OTPInputField key={preset.label} onChange={() => {}} {...preset.propState} />
+        )),
+    }),
+);

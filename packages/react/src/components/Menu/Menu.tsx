@@ -52,6 +52,7 @@ export type MenuProps<As extends ElementType = ElementType> = CommonProps<'id' |
  *
  * @name Menu
  * @phase Stable
+ * @ptrnOnly
  */
 export function Menu({ as, innerRef, id: idProp, children, owner, label, ...props }: ElementProps<MenuProps, 'div'>) {
     const menuId = useId(idProp);

@@ -65,7 +65,8 @@ export function ${name}Field({ label, helperText, labelTrailing, errorMessage, s
     const id = useId(idProp);
     return (
         <Field controlId={id} errorMessage={errorMessage} helperText={helperText} label={label} labelTrailing={labelTrailing} style={style} required={controlProps.required}>
-            <${name} {...propsWithAria({ id, controlProps, errorMessage, helperText })} />
+            {/* An error marks the control invalid: aria-invalid on what the label names, and the error style. */}
+            <${name} {...propsWithAria({ id, controlProps, errorMessage, helperText })} invalid={controlProps.invalid || !!errorMessage} />
         </Field>
     );
 }

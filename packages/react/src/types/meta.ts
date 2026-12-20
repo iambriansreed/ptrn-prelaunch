@@ -88,8 +88,18 @@ export type ComponentMeta = BaseMeta & {
     };
     /** Whether the component has an example file (`<Name>Example.tsx`), the only source of a Utility's demo. */
     hasExample?: boolean;
+    /**
+     * Whether the component's docs page renders a live demo: always, unless its example sets `hideDemo`, and for a
+     * Utility only when its example gives a `render`. The accessibility suite checks exactly these components.
+     */
+    hasDemo?: boolean;
     phase: ComponentPhase;
     generated?: boolean;
+    /**
+     * Whether the component has no counterpart in the U.S. Web Design System (USWDS 3.14.0), from its `@ptrnOnly` JSDoc
+     * tag. A generated field wrapper (`<Control>Field`) takes its control's value.
+     */
+    ptrnOnly?: boolean;
     /** The component's behavior specification, from `spec.ts` next to its source. */
     spec?: ComponentSpec;
 };

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 
 import { loadCatalog, loadGuide } from './catalog.js';
+import { UNRELEASED_PHASES } from './types.js';
 import { validateCode } from './validate.js';
 
 // Guards the data build: a metadata shape change upstream must fail here, not silently empty a tool.
@@ -67,7 +68,8 @@ describe('src/core/catalog.test.ts - built catalog stays in sync', () => {
             catalog.components.filter((c) => c.phase === 'Backlog' || c.phase === 'Dev').map((c) => c.name),
             [],
         );
-        assert.ok(catalog.components.some((c) => c.phase === 'UXReview'));
+        // No component is in UX Review today, so the rule is checked on the list itself: UX Review stays released.
+        assert.deepEqual(UNRELEASED_PHASES, ['Backlog', 'Dev']);
     });
 
     test('groups tokens and carries their values in other themes', () => {

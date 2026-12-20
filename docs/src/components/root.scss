@@ -309,6 +309,37 @@ pre {
     }
 }
 
+// The ptrn mark's wrapper holds the mark and its popover, so the pointer can move from one to the other; it adds no box
+// of its own to the header row.
+[data-ptrn-only-mark-wrap] {
+    display: inline-flex;
+}
+
+// The ptrn mark's popover, drawn as ptrn's Popover is (the same border, shadow, radius and padding), since it is one in
+// all but how it opens. The border sets it apart where the shadow cannot, on a dark page.
+[data-ptrn-only-popover] {
+    z-index: var(--z-index-tooltip-popover);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--usa-spacing-1);
+    width: max-content;
+    padding: var(--usa-spacing-2);
+    border: var(--usa-spacing-1px) solid var(--theme-color-base-lighter);
+    border-radius: var(--theme-border-radius-lg);
+    background: var(--theme-body-background-color);
+    box-shadow: var(--card-shadow);
+
+    > p {
+        margin: 0;
+    }
+
+    // The link sits a step below the text it follows.
+    [data-ptrn='link'] {
+        margin-top: var(--usa-spacing-05);
+    }
+}
+
 // The dialog renders outside the page, so the page's vertical rhythm does not reach it: each block sits one step below
 // the last, a heading two steps, and a table close under its heading.
 [data-accessibility-evidence] {
@@ -728,13 +759,45 @@ section[data-variants] {
         z-index: -1;
     }
 
+    // The menu button and the wordmark are set as a pair. The menu glyph is drawn as tall as the wordmark's x-height,
+    // and the x-height is lifted onto the bar's middle, so the top of the "p" lines up with the glyph's top bar and its
+    // baseline with the bottom bar. The descender hangs below, as it does in a line of text. The space from the glyph
+    // to the "p" matches the space from the "n" to the build label's rule.
+    // --brand-icon: the menu icon's size; its bars fill 3/4 of it across and 1/2 down (Menu.svg).
+    // --brand-gap: the white space on each side of the wordmark, ink to ink.
+    // --brand-bearing: the wordmark's own space before the "p", about 0.047em.
+    // --brand-lift: how far the wordmark moves up to put its x-height on the bar's middle.
     [data-header] {
+        --brand-icon: 34px;
+        --brand-gap: var(--usa-spacing-2);
+        --brand-bearing: 1.5px;
+        --brand-lift: 3px;
+
         margin-right: var(--usa-spacing-105);
         display: flex;
         flex-direction: row;
         align-items: center;
-        gap: var(--usa-spacing-1);
+        gap: 0;
         min-width: 0;
+    }
+
+    // The name, the menu button and the controls on the right keep their size; only the build label gives way.
+    [data-menu-button],
+    [data-identity],
+    [data-navbar-right] {
+        flex-shrink: 0;
+    }
+
+    [data-menu-button] {
+        // The button stays 48px for the pointer; only the glyph grows. The margin takes back what the button's own
+        // space around the glyph would add to the gap.
+        margin-right: calc(var(--brand-gap) - (48px - var(--brand-icon) * 0.75) / 2 - var(--brand-bearing));
+
+        // Past the Button's own icon size for its large size.
+        &[data-size] [data-button-icon] svg {
+            width: var(--brand-icon);
+            height: var(--brand-icon);
+        }
     }
 
     > * {
@@ -761,11 +824,15 @@ section[data-variants] {
         // The largest thing in the bar.
         [data-name] {
             @include wordmark(var(--usa-font-size-sans-12));
+
+            position: relative;
+            top: calc(-1 * var(--brand-lift));
         }
     }
 
     // The build label (a local or preview build's branch), after a rule. A branch name can be long, so it gives way.
     [data-build] {
+        margin-left: var(--brand-gap);
         padding-left: var(--usa-spacing-105);
         border-left: solid var(--usa-spacing-1px) var(--theme-color-base-lighter);
         font: 400 var(--usa-font-size-sans-4) / 24px var(--usa-font-family-body);
@@ -776,19 +843,19 @@ section[data-variants] {
         text-overflow: ellipsis;
     }
 
-    @media (width < 1024px) {
-        [data-build] {
-            display: none;
-        }
-    }
-
     // On phones the search button keeps its icon and its accessible name, not its text.
     @media (width < 640px) {
         padding: 0 var(--usa-spacing-1);
 
+        // The phone wordmark's x-height is about the 24px glyph's height already, so the glyph keeps its size. The gap
+        // stays 16px: the 48px button already leaves 15px beside its glyph, and a smaller gap would push the button
+        // into the name.
         [data-header] {
+            --brand-icon: 24px;
+            --brand-bearing: 1px;
+            --brand-lift: 2.5px;
+
             margin-right: var(--usa-spacing-05);
-            gap: var(--usa-spacing-05);
         }
 
         [data-brand] [data-name] {
@@ -797,6 +864,11 @@ section[data-variants] {
         }
 
         [data-search-text] {
+            display: none;
+        }
+
+        // A phone has no room for the build label beside the name and the buttons.
+        [data-build] {
             display: none;
         }
     }

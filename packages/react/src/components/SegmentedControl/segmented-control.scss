@@ -34,16 +34,17 @@ ul[data-ptrn='segmented-control'] {
         --padding: var(--usa-spacing-205);
     }
 
-    /* On a phone the segments give up some side padding before a label has to wrap. */
+    /* On a phone the segments give up a little side padding before a label has to wrap, but never come down to the
+       control's own 4px inset: a selected segment keeps at least twice that around its label, so it doesn't hug it. */
     @media (width < 640px) {
-        --padding: var(--usa-spacing-1);
+        --padding: var(--usa-spacing-105);
 
         &[data-size='small'] {
-            --padding: var(--usa-spacing-05);
+            --padding: var(--usa-spacing-1);
         }
 
         &[data-size='large'] {
-            --padding: var(--usa-spacing-105);
+            --padding: var(--usa-spacing-2);
         }
     }
 

@@ -47,6 +47,7 @@ export type EmptyStateProps = {
  *
  * @name EmptyState
  * @phase Stable
+ * @ptrnOnly
  */
 export function EmptyState({ children, header, body, callToAction, bodyAlign = 'center' }: EmptyStateProps) {
     return (

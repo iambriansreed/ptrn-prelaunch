@@ -73,6 +73,7 @@ export type PopoverProps = CommonProps<'disabled'> &
  *
  * @name Popover
  * @phase Stable
+ * @ptrnOnly
  */
 export function Popover({
     placement = 'top',

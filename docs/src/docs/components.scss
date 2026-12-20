@@ -53,12 +53,41 @@
     border-radius: 50%;
 }
 
+// The key under the index: one entry for each mark the names can carry.
 [data-index-key] {
     display: flex;
-    align-items: center;
-    gap: var(--usa-spacing-1);
+    flex-wrap: wrap;
+    gap: var(--usa-spacing-1) var(--usa-spacing-4);
+    margin: 0;
     color: var(--theme-color-base-dark);
     font-size: var(--usa-font-size-sans-3);
+
+    > div {
+        display: flex;
+        align-items: center;
+        gap: var(--usa-spacing-1);
+    }
+
+    dt {
+        display: flex;
+    }
+
+    dd {
+        margin: 0;
+    }
+}
+
+// The ptrn monogram after a ptrn-only component's name, and in the key. It is set about as tall as the name's capitals,
+// in the muted text color, so the marks down the columns read as an imprint and not as a second list of links.
+[data-ptrn-only-mark='index'] {
+    display: inline-flex;
+    flex: none;
+    color: var(--theme-color-base-dark);
+
+    svg {
+        width: var(--usa-spacing-105);
+        height: var(--usa-spacing-105);
+    }
 }
 
 // The sentence under a page title that is not in prose (prose pages get theirs in root.scss).

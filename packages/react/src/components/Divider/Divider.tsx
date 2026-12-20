@@ -54,6 +54,7 @@ const insetToVariable = (insetProp: number | string) => {
  *
  * @name Divider
  * @phase Stable
+ * @ptrnOnly
  */
 export function Divider({
     padding = true,

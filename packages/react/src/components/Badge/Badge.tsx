@@ -53,6 +53,7 @@ export type BadgeProps = {
  *
  * @name Badge
  * @phase Stable
+ * @ptrnOnly
  */
 export function Badge({ count: countProp, size = 'small', surfaceBorder, children, color = 'primary' }: BadgeProps) {
     const count: number | null = tryIntParse(countProp);

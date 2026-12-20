@@ -181,6 +181,11 @@ function byPhase(catalog: Catalog, phase: ComponentPhase) {
     return catalog.components.filter((c) => c.phase === phase).sort((a, b) => a.name.localeCompare(b.name));
 }
 
+/** The phases that have components, so a phase nothing is in (no component in UX Review) leaves no empty section. */
+function listedPhases(catalog: Catalog) {
+    return PHASES.filter(({ phase }) => byPhase(catalog, phase).length);
+}
+
 /** The guide's sections from `## Imports` on, one heading level down; its setup is covered by DESIGN.md's own. */
 function guideRules(guide: string): string {
     const start = guide.indexOf('\n## Imports');
@@ -216,7 +221,7 @@ export function renderLlmsTxt({ catalog, site, repository }: AgentDocsInput): st
                 'behavior spec), the icons, and each token group with its value in every theme.',
             ...DOCS_PAGES.filter((p) => !p.optional).map(page),
         ].join('\n'),
-        ...PHASES.map(({ phase, title, description }) =>
+        ...listedPhases(catalog).map(({ phase, title, description }) =>
             [`## ${title}`, '', `${description}`, '', ...byPhase(catalog, phase).map(component)].join('\n'),
         ),
         [
@@ -389,7 +394,7 @@ export function renderDesignMd({ catalog, guide, tools, elements, site, reposito
                 '. Theme tokens change with `data-uswds-theme`, so a component that uses them works in every ' +
                 'theme, the dark one included.',
         ].join('\n'),
-        ...PHASES.map(({ phase, title, description }) =>
+        ...listedPhases(catalog).map(({ phase, title, description }) =>
             [`## ${title}`, '', description, '', ...componentTable(phase)].join('\n'),
         ),
         [

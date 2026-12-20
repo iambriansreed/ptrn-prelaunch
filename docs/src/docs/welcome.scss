@@ -138,6 +138,11 @@
         position: static;
         padding-right: 0;
         margin-bottom: var(--usa-spacing-6);
+
+        // The head spans the page here, so the intro takes a full reading measure instead of the margin column's 34ch.
+        [data-home-part-intro] p {
+            max-width: 60ch;
+        }
     }
 
     [data-home-part-body] {
@@ -178,8 +183,11 @@
         font-variant-numeric: tabular-nums;
     }
 
+    // Sized to its own text rather than stretched down both rows, so the permalink icon, which centers on the heading,
+    // sits beside the title instead of dropping into the number's gutter.
     h3 {
         grid-area: title;
+        align-self: start;
         font: 700 var(--usa-font-size-sans-8) / 1.25 var(--usa-font-family-heading);
     }
 
@@ -218,23 +226,36 @@
         margin: 0 0 var(--usa-spacing-1);
     }
 
+    // The themes sit in a grid of equal cells, never fewer than two rows: four across where there's room, two across
+    // on a narrow screen. Seven themes can't split evenly, so the grid keeps the columns lined up and the short row
+    // stays on the left. Three across is skipped on purpose, since it would leave one theme alone on the last row.
+    container-type: inline-size;
+
     ul {
-        display: flex;
-        flex-direction: column;
+        display: grid;
+
+        // Cells stop growing at 120px, so a full-width picker on a tablet doesn't stretch the chips into bars.
+        grid-template-columns: repeat(2, minmax(0, 7.5rem));
+        gap: var(--usa-spacing-2) var(--usa-spacing-105);
         margin: 0;
         padding: 0;
         list-style: none;
     }
 
+    @container (width >= 18rem) {
+        ul {
+            grid-template-columns: repeat(4, minmax(0, 7.5rem));
+        }
+    }
+
     [data-theme-option] {
         display: flex;
-        align-items: center;
-        gap: var(--usa-spacing-105);
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--usa-spacing-1);
         width: 100%;
-        min-height: var(--usa-spacing-5);
         padding: 0;
         border: 0;
-        border-bottom: var(--usa-spacing-1px) solid var(--home-hairline);
         background: none;
         color: var(--theme-body-text-color);
         font: 400 var(--usa-font-size-sans-5) / 1.4 var(--usa-font-family-ui);
@@ -268,8 +289,8 @@
     // theme in use gets a ring, so the pick reads from the color as well as the weight.
     [data-swatch] {
         flex: none;
-        width: var(--usa-spacing-6);
-        height: var(--usa-spacing-3);
+        width: 100%;
+        height: var(--usa-spacing-5);
         border-radius: var(--theme-border-radius-sm);
         background: linear-gradient(
             90deg,
@@ -281,69 +302,23 @@
         box-shadow: inset 0 0 0 var(--usa-spacing-1px) var(--usa-color-black-transparent-10);
     }
 
-    @media (width < 1024px) {
-        ul {
-            flex-flow: row wrap;
-            gap: 0 var(--usa-spacing-3);
-        }
+}
 
-        [data-theme-option] {
-            width: auto;
-            border-bottom: 0;
+// On a wide screen the specimen takes the same shape as part 01: number, title, intro and theme list hang in the left
+// column and stay in view, so a theme can be picked while the sheet beside it scrolls past.
+@media (width >= 1024px) {
+    [data-home-part][data-specimen] [data-theme-picker] {
+        margin-top: var(--usa-spacing-2);
+
+        // Taller chips on a wide screen, where the specimen beside them is big too.
+        [data-swatch] {
+            height: var(--usa-spacing-6);
         }
     }
 }
 
-// The specimen is a spread: its head runs across the top in three parts (title, note, themes) and the sheet takes the
-// full width under it, so the examples get the room a real screen gives them.
-@media (width >= 1024px) {
-    [data-home-part][data-specimen] {
-        row-gap: var(--usa-spacing-6);
-
-        [data-home-part-head] {
-            grid-column: 1 / -1;
-            position: static;
-            display: grid;
-            grid-template-columns: subgrid;
-            align-items: start;
-            padding-right: 0;
-            row-gap: var(--usa-spacing-2);
-
-            [data-home-part-number],
-            h2 {
-                grid-column: 1 / span 4;
-            }
-
-            h2 {
-                grid-row: 2;
-            }
-
-            [data-home-part-intro] {
-                grid-column: 5 / span 4;
-                grid-row: 2;
-            }
-
-            [data-theme-picker] {
-                grid-column: 9 / -1;
-                grid-row: 2;
-                margin-top: 0;
-
-                ul {
-                    flex-flow: row wrap;
-                    gap: 0 var(--usa-spacing-3);
-                }
-
-                [data-theme-option] {
-                    width: auto;
-                    border-bottom: 0;
-                }
-            }
-        }
-
-        [data-home-part-body] {
-            grid-column: 1 / -1;
-        }
-    }
+[data-home-part][data-specimen] [data-home-part-body] {
+    container: specimen / inline-size;
 }
 
 // The sheet: drafting-paper dots behind the plates, so the examples read as specimens pinned to a board rather than
@@ -393,7 +368,9 @@
         grid-area: choice;
     }
 
-    @media (width < 900px) {
+    // Stacked by the sheet's own width rather than the screen's: beside the margin column on a laptop it can be as
+    // narrow as on a tablet.
+    @container specimen (width < 46rem) {
         grid-template-columns: minmax(0, 1fr);
         grid-template-areas: 'form' 'menu' 'team' 'schedule' 'feedback' 'choice';
     }

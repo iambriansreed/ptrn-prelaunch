@@ -70,6 +70,7 @@ export type InputNumberProps = CommonProps<'size'> &
  *
  * @name InputNumber
  * @phase Stable
+ * @ptrnOnly
  */
 export function InputNumber({
     value: valueProp,

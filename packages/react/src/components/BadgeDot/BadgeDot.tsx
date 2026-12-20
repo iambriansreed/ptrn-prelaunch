@@ -52,6 +52,7 @@ export type BadgeDotProps = {
  *
  * @name BadgeDot
  * @phase Stable
+ * @ptrnOnly
  */
 export function BadgeDot({ children, color = 'primary', size: sizeProp = 6, outline = false }: BadgeDotProps) {
     const size = sizeProp in OUTLINE_WIDTHS ? sizeProp : 6;

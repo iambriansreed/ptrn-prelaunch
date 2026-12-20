@@ -99,3 +99,55 @@ test('a component the accessibility suite does not check has no tag', async ({ p
     await expect(page.locator('[data-component-header] [data-ptrn="tag"]')).toHaveText(['Utility']);
     await expect(page.locator('[data-accessibility-tested]')).toHaveCount(0);
 });
+
+// A component USWDS lacks carries ptrn's monogram at the end of its header row: an icon button, not one more status tag.
+// One popover, on hover, says where the component comes from and, where USWDS has something close, links to it. The
+// mark has no tooltip as well, which would repeat the popover's heading on top of it.
+test('a ptrn-only component has the ptrn mark, whose popover says where it comes from', async ({ page }) => {
+    const calendar = components.find((component) => component.name === 'Calendar');
+    expect(calendar?.ptrnOnly, 'Calendar is ptrn only').toBe(true);
+    await gotoUrl(page, `/${calendar!.slug}`);
+
+    const mark = page.getByRole('button', { name: 'A ptrn original, not in USWDS' });
+    const popover = page.locator('[data-ptrn-only-popover]');
+    await mark.hover();
+
+    await expect(popover).toBeVisible();
+    await expect(mark).toHaveAttribute('aria-expanded', 'true');
+    await expect(popover).toContainText('A ptrn original');
+    await expect(popover).toContainText("Calendar is ptrn's own. USWDS 3.14.0 has no equivalent");
+    await expect(popover.getByRole('link', { name: 'See Date picker in USWDS' })).toHaveAttribute(
+        'href',
+        'https://designsystem.digital.gov/components/date-picker/',
+    );
+    // Other buttons on the page keep their tooltips mounted; the mark has none to repeat the popover.
+    expect(await mark.getAttribute('data-tooltip-trigger')).toBeNull();
+
+    // The pointer can move into the popover to reach the link, and Escape hides it where the pointer is.
+    await popover.hover();
+    await expect(popover).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(popover).toHaveCount(0);
+});
+
+// Touch has no hover, so a tap (here a click) pins the popover open until a press somewhere else.
+test("a click pins the ptrn mark's popover open until a click outside", async ({ page }) => {
+    const avatar = components.find((component) => component.name === 'Avatar');
+    await gotoUrl(page, `/${avatar!.slug}`);
+    const popover = page.locator('[data-ptrn-only-popover]');
+
+    await page.getByRole('button', { name: 'A ptrn original, not in USWDS' }).click();
+    await page.mouse.move(0, 0);
+    await page.waitForTimeout(300);
+    await expect(popover).toBeVisible();
+
+    await page.locator('[data-component-header] h2').click();
+    await expect(popover).toHaveCount(0);
+});
+
+test('a component USWDS has carries no ptrn mark', async ({ page }) => {
+    expect(tested!.ptrnOnly, 'Button is in USWDS').toBeFalsy();
+    await gotoUrl(page, `/${tested!.slug}`);
+
+    await expect(page.locator('[data-ptrn-only-mark]')).toHaveCount(0);
+});

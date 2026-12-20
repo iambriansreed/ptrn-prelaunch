@@ -141,6 +141,7 @@ export type ListItemProps<As extends ElementType = ElementType> = CommonProps<'a
  *
  * @name ListItem
  * @phase Stable
+ * @ptrnOnly
  */
 function ListItem<As extends ElementType = ElementType>({
     active,

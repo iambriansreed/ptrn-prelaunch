@@ -67,6 +67,7 @@ export type ChipProps = {
  *
  * @name Chip
  * @phase Stable
+ * @ptrnOnly
  */
 export function Chip({
     flat = false,

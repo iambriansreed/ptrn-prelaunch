@@ -4,9 +4,11 @@ import { COMPONENT_PHASE_COLORS as colors } from '@ptrn/react/constants/phases';
 import { ElementProps } from '@ptrn/react/types/common';
 import { Link } from 'react-router-dom';
 import { Page } from 'components/Page';
+import { PtrnOnlyIndexMark } from 'components/PtrnOnlyIndexMark';
 import { componentsMeta } from 'src/meta';
 import { showUtilityComponent } from 'src/routes';
 import { isReleased, phaseLabel } from 'src/utils/phases';
+import { PTRN_ORIGINAL, USWDS_VERSION } from 'src/utils/ptrnOnly';
 import { pascalCaseToTitleCase } from 'src/utils/strings';
 
 import 'src/docs/components.scss';
@@ -53,6 +55,7 @@ function ComponentIndex({ entries, label, showPhase }: { entries: Entry[]; label
                                         )}
                                     </Tooltip>
                                 )}
+                                {component.ptrnOnly && <PtrnOnlyIndexMark />}
                             </li>
                         ))}
                     </ul>
@@ -67,6 +70,8 @@ export function Components() {
     const utility = componentsMeta.filter(
         (component) => component.phase === 'Utility' && showUtilityComponent(component),
     );
+    // A dot marks a component still in preview. With none in preview, the intro and the key leave the dot out.
+    const inPreview = standard.some((component) => component.phase !== 'Stable');
 
     return (
         <Page flow>
@@ -74,13 +79,27 @@ export function Components() {
                 Components
             </h2>
             <p data-page-lede>
-                {standard.length} components, A to Z. A dot marks one still in preview: usable, but its props may
-                change.
+                {standard.length} components, A to Z.{' '}
+                {inPreview && 'A dot marks one still in preview: usable, but its props may change. '}
+                The ptrn mark flags a ptrn original: a component USWDS {USWDS_VERSION} does not have.
             </p>
             <ComponentIndex entries={standard} label="Components" showPhase />
-            <p data-index-key>
-                <Dot color={colors.UXReview} /> Preview
-            </p>
+            <dl aria-label="Key" data-index-key>
+                {inPreview && (
+                    <div>
+                        <dt>
+                            <Dot color={colors.UXReview} />
+                        </dt>
+                        <dd>Preview</dd>
+                    </div>
+                )}
+                <div>
+                    <dt>
+                        <PtrnOnlyIndexMark decorative />
+                    </dt>
+                    <dd>{PTRN_ORIGINAL}, not in USWDS</dd>
+                </div>
+            </dl>
             <h2>Utility components</h2>
             <p>
                 Utility components are used to build complex components by composing simpler ones. These are not meant

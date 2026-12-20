@@ -64,6 +64,7 @@ export type OTPInputProps = CommonProps<'size'> &
  *
  * @name OTPInput
  * @phase Stable
+ * @ptrnOnly
  */
 export function OTPInput({
     defaultValue = '',

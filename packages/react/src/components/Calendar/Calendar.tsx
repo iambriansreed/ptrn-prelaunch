@@ -73,6 +73,7 @@ const validDay = (date: Date | undefined) => (date && isValid(date) ? startOfDay
  *
  * @name Calendar
  * @phase Stable
+ * @ptrnOnly
  */
 export function Calendar({
     id,

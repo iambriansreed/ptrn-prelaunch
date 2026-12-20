@@ -33,8 +33,8 @@ const components = [...componentsMeta.filter((component) => component.phase !== 
 );
 
 /**
- * The components whose page renders a live demo: they have a usage example and at least one prop to drive the demo
- * with. Utilities such as Portal, StylesProvider or Truncated document themselves without a demo.
+ * The components whose page renders a live demo with at least one prop to drive it (see `isAccessibilityTested`).
+ * Utilities such as Portal, StylesProvider or UIProvider document themselves without a demo.
  */
 const componentsWithDemo = components.filter((component) => isAccessibilityTested(component, typesMeta));
 
