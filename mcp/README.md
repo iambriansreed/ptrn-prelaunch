@@ -12,15 +12,33 @@ claude mcp add --transport http ptrn https://mcp.ptrn.iambrian.com/mcp
 | `/v<version>/mcp` | One release, `/v0.0.2/mcp`, so a project can match the version it installed. |
 | `/health`         | `ok`, for Railway's health check.                                            |
 
+## Limits
+
+The hosted server is shared, so it caps what one caller can ask of it. The `npx @ptrn/mcp` server runs on your machine and has no rate limit; the size caps apply to both.
+
+| Limit                     | Value                       | Past it                                       |
+| ------------------------- | --------------------------- | --------------------------------------------- |
+| Requests from one address | 60 a minute, bursts of 20   | 429 with `Retry-After`                        |
+| Request body              | 256 KiB                     | 413                                           |
+| `validate_code` code      | 100,000 characters          | A tool error that names the limit             |
+| Issues in one result      | 200                         | `truncated: true` and `total`; fix and re-run |
+| Request time              | 30 s (10 s for the headers) | The connection is closed                      |
+
 Each version's data is the `catalog.json` that release ships on npm, fetched once and kept in memory, so the server never needs a redeploy for a new release. Before the first release, `/mcp` serves the catalog built into `@ptrn/mcp`. Everything it serves is public, so it has no sign-in.
 
 ## Deploy
 
-1. In Railway, create a service from this GitHub repository, with the root directory left at the repository root (the build needs the workspace).
-2. Under Settings, set the config file path to `mcp/railway.json`.
+The service is declared in [`.railway/railway.ts`](../.railway/railway.ts), Railway's Infrastructure as Code: build and start commands, the health check, the restart policy, one always-on replica, and 1 vCPU / 512 MB. Preview a change with `railway config plan` and apply it with `railway config apply`, from the repository root with the Railway CLI linked to the project.
+
+To set the service up from scratch:
+
+1. In Railway, create a service from this GitHub repository, with the root directory left at the repository root (the build needs the workspace). Name it `ptrn-mcp`, the name `.railway/railway.ts` declares.
+2. Run `railway config apply` to give it the declared settings.
 3. Under Networking, add the custom domain `mcp.ptrn.iambrian.com`, and add the `CNAME` record Railway shows at the DNS provider for `iambrian.com`.
 
 Railway sets `PORT`; the server listens on it.
+
+`mcp/railway.json` is the old Config as Code file, which Railway stops reading on 2027-01-01. It stays until the live service has been cut over (`railway config migrate cutover`), then goes.
 
 ## Run it locally
 
