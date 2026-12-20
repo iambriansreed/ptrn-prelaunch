@@ -185,6 +185,7 @@ export function useComponentDemo(componentName: MetaComponentName) {
                     if (!referenceMeta || !referenceMeta.properties) return [];
                     return referenceMeta;
                 }) || [],
+            // `hasDemo` in the component's meta (packages/react/meta.ts) mirrors this, for the accessibility suite.
             showExample: componentExample.hideDemo
                 ? false
                 : !!componentExample.render || componentMeta.phase !== 'Utility',

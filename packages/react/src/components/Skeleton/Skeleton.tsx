@@ -64,6 +64,7 @@ export type SkeletonProps = {
  *
  * @name Skeleton
  * @phase Stable
+ * @ptrnOnly
  */
 export function Skeleton({ width = 100, height = 100, variant = 'rectangular', children = null }: SkeletonProps) {
     return children !== null && children !== undefined && children !== false ? (

@@ -110,6 +110,8 @@ export type SnackbarProps = CommonProps<'id'> & {
  *
  * @name Snackbar
  * @phase Stable
+ * @ptrnOnly
+ * @uswdsSimilar Alert
  */
 export function Snackbar({
     id: propId,

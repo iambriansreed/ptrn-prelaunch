@@ -1,5 +1,6 @@
 import { Modal } from '@ptrn/react/Modal';
 import { Tag } from '@ptrn/react/Tag/Tag';
+import { Tooltip } from '@ptrn/react/Tooltip/Tooltip';
 import { useState } from 'react';
 import { AccessibilityEvidence } from 'components/AccessibilityEvidence';
 import { AccessibilityReport, loadAccessibilityReport } from 'src/utils/accessibilityReport';
@@ -22,9 +23,23 @@ export function AccessibilityTag({ name, slug }: { name: string; slug: string })
 
     return (
         <>
-            <button aria-haspopup="dialog" data-accessibility-tested onClick={show} type="button">
-                <Tag color="primary" label="WCAG passed" />
-            </button>
+            {/* The tooltip says what the short tag leaves out: the checks are automated, not a full audit. */}
+            <Tooltip label="Passes WCAG 2.1 Level AA automated tests">
+                {({ 'aria-labelledby': tooltipId, ...triggerProps }) => (
+                    // The tag's own text stays the button's name (2.5.3: "Passed" is not in "Passes ..."); the
+                    // tooltip describes it instead.
+                    <button
+                        {...triggerProps}
+                        aria-describedby={tooltipId}
+                        aria-haspopup="dialog"
+                        data-accessibility-tested
+                        onClick={show}
+                        type="button"
+                    >
+                        <Tag color="primary" label="Passed WCAG 2.1 AA" />
+                    </button>
+                )}
+            </Tooltip>
             <Modal
                 description={`The automated accessibility checks ${name} passed.`}
                 header={`${name} accessibility tests`}

@@ -1,19 +1,30 @@
 import { test, expect } from '@playwright/test';
 
+import iconsPackage from '../../packages/icons/package.json' with { type: 'json' };
+import mcpPackage from '../../packages/mcp/package.json' with { type: 'json' };
 import reactPackage from '../../packages/react/package.json' with { type: 'json' };
+import stylesPackage from '../../packages/styles/package.json' with { type: 'json' };
+import webPackage from '../../packages/web/package.json' with { type: 'json' };
 import { gotoUrl } from './utils';
 
 /**
- * The footer says which version of the library the site documents, read from the package at build time, and links to
- * the changelog. The header holds only the site name and its buttons, and on a phone they do not crowd each other.
+ * The footer names every package the site documents with its version, read from each package at build time, and links
+ * to the changelog. The header holds only the site name and its buttons, and on a phone they do not crowd each other.
  */
-const documented = `@ptrn/react ${reactPackage.version}`;
+const documented = [reactPackage, webPackage, stylesPackage, iconsPackage, mcpPackage].map(
+    (pkg) => `${pkg.name} ${pkg.version}`,
+);
 
-test('the footer names the documented version and links to the changelog', async ({ page }) => {
+test('the footer names every documented package and links to the changelog', async ({ page }) => {
     await gotoUrl(page, '/get-started');
 
-    await expect(page.locator('[data-navbar]')).not.toContainText(documented);
-    await expect(page.locator('[data-footer]')).toContainText(`This site documents ${documented}.`);
+    await expect(page.locator('[data-navbar]')).not.toContainText(documented[0]);
+    await expect(page.locator('[data-footer-packages] li')).toHaveText(documented);
+    await expect(page.locator('[data-footer]').getByRole('link', { name: 'Brian Reed' })).toHaveAttribute(
+        'href',
+        'https://iambrian.com',
+    );
+    await expect(page.locator('[data-footer] time')).toHaveText(/^[A-Z][a-z]+ \d{1,2}, \d{4}$/);
 
     await page.locator('[data-footer]').getByRole('link', { name: 'Changelog' }).click();
 

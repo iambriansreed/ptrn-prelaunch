@@ -108,5 +108,5 @@ test('Up and Down move the highlight and Enter opens the highlighted result', as
 
     await field.press('Enter');
 
-    await expect(page).toHaveURL(/\/checkbox-group$/);
+    await expect(page).toHaveURL(/\/components\/checkbox-group$/);
 });

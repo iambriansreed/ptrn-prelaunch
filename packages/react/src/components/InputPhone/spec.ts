@@ -3,7 +3,7 @@ import { ComponentSpec } from '-/types/meta';
 export const spec: ComponentSpec = {
     name: 'InputPhone',
     summary:
-        'A phone number field: a country button showing the calling code, in front of a digits-only input that formats the number for that country as it is typed.',
+        'A phone number field: a digits-only input that formats the number for its country as it is typed. With international, a country button showing the calling code and flag sits in front of it, and the input also takes a whole "+" number.',
     anatomy: [
         {
             part: 'container',
@@ -14,23 +14,24 @@ export const spec: ComponentSpec = {
             part: 'country button',
             role: 'combobox',
             description:
-                'A tertiary button in the leading slot, labelled "select country code", showing "+" and the calling code of the current country, a flag when renderFlag is given, and an arrow. Opens the list.',
+                'Only with international: a tertiary button in the leading slot, labelled "select country code", showing "+" and the calling code of the current country, its flag, and an arrow. Opens the list.',
         },
         {
             part: 'input',
             description:
-                'A native text input, named by the Field label inside a Field and otherwise "Phone number input" unless aria-label says otherwise, with autocomplete tel-national unless autoComplete says otherwise, inputmode tel and the Input clear button while there is a value. Only digits can be typed; the value shown is formatted for the country unless disableFormatting.',
+                'A native text input, named by the Field label inside a Field and otherwise "Phone number input" unless aria-label says otherwise, with autocomplete tel-national unless autoComplete says otherwise, inputmode tel and the Input clear button while there is a value. An InputMask with a format function: only digits can be typed, and the value shown is formatted for the country unless disableFormatting.',
         },
         {
             part: 'list',
             role: 'listbox',
             description:
-                'Every supported country, labelled "Select country code", floating under the field and as wide as it; present only while open, scrolling past scrollLimit rows.',
+                'Only with international: every supported country, labelled "Select country code", floating under the field and as wide as it; present only while open, scrolling past scrollLimit rows.',
         },
         {
             part: 'option',
             role: 'option',
-            description: 'A country name with its "(+code)" trailing; the current country carries aria-selected.',
+            description:
+                'A country name with its flag leading and its "(+code)" trailing; the current country carries aria-selected.',
         },
     ],
     keyboard: [
@@ -114,7 +115,12 @@ export const spec: ComponentSpec = {
         {
             id: 'render-flag',
             description:
-                'renderFlag draws a decorative flag in the country button and beside each option; none without it.',
+                "A decorative flag, hidden from assistive technology, shows in the country button and beside each option: the country's Flag by default, what a renderFlag function returns, or none when renderFlag is false.",
+        },
+        {
+            id: 'international',
+            description:
+                'Without international the field takes a national number of initialCountryCode, digits only, with no country button or flags. With it the country button and its list appear, the input also takes "+", and a "+" number is formatted for the country of its calling code, which becomes the chosen country and is reported to onChange.',
         },
         { id: 'axe-clean', description: 'The field, in a Field and with its list open, passes axe-core.' },
     ],

@@ -1,5 +1,6 @@
 import { html, ReactiveController, ReactiveControllerHost } from 'lit';
 import { autoUpdate, place, Side } from './floating';
+import { touchedRecently, watchTouch } from './touch';
 
 export type TooltipControllerOptions = {
     /** The floating box, `tooltipTemplate()` rendered in the host's shadow root. */
@@ -36,6 +37,7 @@ export class TooltipController implements ReactiveController {
         this._host = host;
         this._options = options;
         host.addController(this);
+        watchTouch();
     }
 
     hostUpdated() {
@@ -66,7 +68,8 @@ export class TooltipController implements ReactiveController {
 
     readonly show = () => {
         const popover = this._options.popover();
-        if (!this.enabled || !popover || !this._trigger || this._stopUpdates) return;
+        // A tap fires mouseover and focus but no mouseleave, so on touch the tooltip would stick; it is hover help only.
+        if (!this.enabled || !popover || !this._trigger || this._stopUpdates || touchedRecently()) return;
         popover.showPopover();
         this._position();
         this._stopUpdates = autoUpdate(this._trigger, popover, () => this._position());

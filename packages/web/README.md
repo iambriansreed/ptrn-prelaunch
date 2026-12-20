@@ -12,16 +12,21 @@ One line per component, in name order:
 - `ptrn-badge`
 - `ptrn-badge-dot`
 - `ptrn-banner-alert`
+- `ptrn-banner-official`
+- `ptrn-bottom-navigation`, `ptrn-bottom-navigation-item`
 - `ptrn-breadcrumb`, `ptrn-breadcrumb-item`
 - `ptrn-button`
+- `ptrn-button-group`
 - `ptrn-calendar`
 - `ptrn-card`
+- `ptrn-card-summary`
 - `ptrn-carousel`
 - `ptrn-checkbox`
 - `ptrn-checkbox-group`, `ptrn-checkbox-group-item`
 - `ptrn-checkbox-option`
 - `ptrn-chip`
 - `ptrn-chip-group`
+- `ptrn-combo-box`
 - `ptrn-date-picker`
 - `ptrn-dialog`
 - `ptrn-divider`
@@ -29,32 +34,45 @@ One line per component, in name order:
 - `ptrn-fab`
 - `ptrn-file-upload`
 - `ptrn-file-upload-item`
+- `ptrn-footer`, `ptrn-footer-link`, `ptrn-footer-social`
+- `ptrn-form`
+- `ptrn-identifier`, `ptrn-identifier-agency`, `ptrn-identifier-link`
 - `ptrn-inline-alert`
 - `ptrn-input`
 - `ptrn-input-number`
 - `ptrn-input-phone`
 - `ptrn-link`
+- `ptrn-list`, `ptrn-list-entry`
+- `ptrn-list-collection`, `ptrn-list-collection-item`
 - `ptrn-list-item`
 - `ptrn-menu`
+- `ptrn-menu-button`, `ptrn-menu-button-item`
+- `ptrn-menu-language`, `ptrn-menu-language-item`
 - `ptrn-modal`
+- `ptrn-navigation-in-page`, `ptrn-navigation-in-page-item`
+- `ptrn-navigation-side`, `ptrn-navigation-side-item`
+- `ptrn-navigation-top`, `ptrn-navigation-top-item`, `ptrn-navigation-top-link`
 - `ptrn-otp-input`
 - `ptrn-page-control`
 - `ptrn-pagination`
 - `ptrn-password`
 - `ptrn-popover`
+- `ptrn-process-list`, `ptrn-process-list-item`
 - `ptrn-progress-bar`
 - `ptrn-progress-circle`
 - `ptrn-progression-stepper`, `ptrn-progression-stepper-item`
-- `ptrn-progression-stepper-bar`
+- `ptrn-prose`
 - `ptrn-radio-group`, `ptrn-radio-group-item`
 - `ptrn-rating`
-- `ptrn-search-bar`, `ptrn-search-bar-item`
+- `ptrn-search`, `ptrn-search-item`
 - `ptrn-segmented-control`, `ptrn-segmented-control-item`
 - `ptrn-select`, `ptrn-select-item`
+- `ptrn-site-alert`
 - `ptrn-skeleton`
 - `ptrn-skeleton-text`
 - `ptrn-slider`
 - `ptrn-snackbar`, `ptrn-snackbar-manager`
+- `ptrn-step-indicator`, `ptrn-step-indicator-item`
 - `ptrn-switch`
 - `ptrn-switch-option`
 - `ptrn-tab-group`, `ptrn-tab-group-item`

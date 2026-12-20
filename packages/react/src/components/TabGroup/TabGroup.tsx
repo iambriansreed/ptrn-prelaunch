@@ -39,6 +39,7 @@ export type TabGroupProps = Omit<TabListProps<TabOption>, 'iconsOnly'> & {
  *
  * @name TabGroup
  * @phase Stable
+ * @ptrnOnly
  */
 export function TabGroup({
     onChange: onTabChange,

@@ -2,10 +2,9 @@ import { useState } from 'react';
 import { Field, FieldProps } from '.';
 import { Input } from '-/components/Input';
 import { ComponentExample } from '-/utils/demo';
-import { randomString } from '-/utils/random';
 
 export const FieldExample: ComponentExample<FieldProps & { value?: string }> = {
-    render: ({ props, setState }) => {
+    render: ({ props, setState, id }) => {
         return (
             <Field
                 {...props}
@@ -15,7 +14,7 @@ export const FieldExample: ComponentExample<FieldProps & { value?: string }> = {
             >
                 <Input
                     id={props.controlId}
-                    name={`example-${randomString(6)}`}
+                    name={`example-${id}`}
                     onChange={(next: string) => setState({ value: next })}
                     value={props.value}
                 />

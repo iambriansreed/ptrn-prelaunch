@@ -1,5 +1,4 @@
 {
-    "cSpell.words": ["emilefleming", "ptrn", "Olimpic", "CARICOM"],
     "github.experimental.multipleAccounts": true,
     "typescript.tsdk": "node_modules/typescript/lib",
     "editor.defaultFormatter": "esbenp.prettier-vscode",

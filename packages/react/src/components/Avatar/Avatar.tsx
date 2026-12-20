@@ -101,6 +101,7 @@ export type AvatarProps = CommonProps<'disabled'> & {
  *
  * @name Avatar
  * @phase Stable
+ * @ptrnOnly
  */
 export function Avatar({
     initials: initialsProp,

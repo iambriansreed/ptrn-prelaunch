@@ -204,6 +204,18 @@ describeBehaviors(spec, {
         await expect(input(page)).toHaveAttribute('readonly');
         await expect(toggle(page)).toHaveCount(0);
     },
+    'min-max-dates': async ({ page }) => {
+        await mount(
+            page,
+            picker('min-date="01/10/2026" max-date="01/25/2026" range-start="01/12/2026" range-end="01/21/2026"'),
+        );
+        await toggle(page).click();
+        await expect(calendar(page)).toBeVisible();
+        await expect(day(page, '9 January 2026')).toHaveAttribute('aria-disabled', 'true');
+        await expect(day(page, '26 January 2026')).toHaveAttribute('aria-disabled', 'true');
+        await expect(day(page, '10 January 2026')).not.toHaveAttribute('aria-disabled');
+        await expect(day(page, '15 January 2026')).toHaveAttribute('data-in-range');
+    },
     'axe-clean': async ({ page }) => {
         await mount(page, picker());
         await toggle(page).click();

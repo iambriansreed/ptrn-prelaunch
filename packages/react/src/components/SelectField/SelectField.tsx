@@ -9,8 +9,33 @@ export type SelectFieldProps = ComposedFieldProps<SelectProps>;
  *
  * This component takes properties from the FormField and Select components.
  *
+ * @example
+ *     import { SelectField } from '@ptrn/react/SelectField';
+ *
+ *     () => {
+ *         const OPTIONS = [
+ *             { label: 'Email', value: 'email' },
+ *             { label: 'Phone', value: 'phone' },
+ *             { label: 'Mail', value: 'mail' },
+ *         ];
+ *         const [value, setValue] = useState<string | undefined>();
+ *
+ *         return (
+ *             <div style={{ width: 320 }}>
+ *                 <SelectField
+ *                     helperText="You can change this later."
+ *                     label="Contact method"
+ *                     name="contact-method"
+ *                     onChange={setValue}
+ *                     options={OPTIONS}
+ *                     value={value}
+ *                 />
+ *             </div>
+ *         );
+ *     };
+ *
  * @name SelectField
- * @phase UXReview
+ * @phase Stable
  *
  * @generated
  */
@@ -34,7 +59,11 @@ export function SelectField({
             required={controlProps.required}
             style={style}
         >
-            <Select {...propsWithAria({ id, controlProps, errorMessage, helperText })} />
+            {/* An error marks the control invalid: aria-invalid on what the label names, and the error style. */}
+            <Select
+                {...propsWithAria({ id, controlProps, errorMessage, helperText })}
+                invalid={controlProps.invalid || !!errorMessage}
+            />
         </Field>
     );
 }

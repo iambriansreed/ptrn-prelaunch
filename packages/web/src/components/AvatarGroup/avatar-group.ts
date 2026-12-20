@@ -53,6 +53,7 @@ export class PtrnAvatarGroup extends LitElement {
         max: { type: Number },
         variant: { type: String },
         _active: { state: true },
+        _keyboard: { state: true },
     };
 
     static styles = styles;
@@ -66,6 +67,11 @@ export class PtrnAvatarGroup extends LitElement {
     declare variant: 'spread' | 'stacked';
     /** The index of the focused menu item; -1 while the menu is closed. */
     declare _active: number;
+    /**
+     * Whether the keyboard moved focus onto the active item. Only then is it highlighted, as React's: a menu opened by
+     * a click focuses its first item too, and a grey row nobody pointed at looks like a stuck hover.
+     */
+    declare _keyboard: boolean;
 
     private readonly _menuId = uniqueId('ptrn-avatar-overflow-menu');
     private readonly _observer = new MutationObserver(() => this.requestUpdate());
@@ -76,6 +82,7 @@ export class PtrnAvatarGroup extends LitElement {
         this.max = 5;
         this.variant = 'stacked';
         this._active = -1;
+        this._keyboard = false;
     }
 
     connectedCallback() {
@@ -133,14 +140,19 @@ export class PtrnAvatarGroup extends LitElement {
         }, 0);
     };
 
-    private _onButtonClick() {
+    private _onButtonClick(event: MouseEvent) {
         if (this._open) this._close();
-        else this._openMenu();
+        else {
+            // Enter and Space on a button arrive as a click with no pointer behind it (detail 0).
+            this._keyboard = event.detail === 0;
+            this._openMenu();
+        }
     }
 
     private _onButtonKeyDown(event: KeyboardEvent) {
         if (event.key === 'ArrowDown' && !this._open) {
             event.preventDefault();
+            this._keyboard = true;
             this._openMenu();
         }
     }
@@ -148,6 +160,7 @@ export class PtrnAvatarGroup extends LitElement {
     private _onMenuKeyDown(event: KeyboardEvent, count: number) {
         const moves: Record<string, number> = { ArrowDown: 1, ArrowUp: -1 };
         if (event.key in moves) {
+            this._keyboard = true;
             this._active = (this._active + moves[event.key] + count) % count;
         } else if (event.key === 'Escape') {
             this._close();
@@ -237,6 +250,8 @@ export class PtrnAvatarGroup extends LitElement {
                           ${overflow.map(
                               (avatar, index) =>
                                   html`<div
+                                      data-action
+                                      ?data-active=${this._keyboard && this._active === index}
                                       data-index=${index}
                                       data-ptrn="list-item"
                                       role="menuitem"

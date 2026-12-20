@@ -64,6 +64,10 @@
             "types": "./dist/components/Button/index.d.ts",
             "default": "./dist/components/Button/index.js"
         },
+        "./ButtonGroup": {
+            "types": "./dist/components/ButtonGroup/index.d.ts",
+            "default": "./dist/components/ButtonGroup/index.js"
+        },
         "./Calendar": {
             "types": "./dist/components/Calendar/index.d.ts",
             "default": "./dist/components/Calendar/index.js"
@@ -156,6 +160,14 @@
             "types": "./dist/components/Modal/index.d.ts",
             "default": "./dist/components/Modal/index.js"
         },
+        "./NavigationInPage": {
+            "types": "./dist/components/NavigationInPage/index.d.ts",
+            "default": "./dist/components/NavigationInPage/index.js"
+        },
+        "./NavigationSide": {
+            "types": "./dist/components/NavigationSide/index.d.ts",
+            "default": "./dist/components/NavigationSide/index.js"
+        },
         "./OTPInput": {
             "types": "./dist/components/OTPInput/index.d.ts",
             "default": "./dist/components/OTPInput/index.js"
@@ -176,6 +188,10 @@
             "types": "./dist/components/Popover/index.d.ts",
             "default": "./dist/components/Popover/index.js"
         },
+        "./ProcessList": {
+            "types": "./dist/components/ProcessList/index.d.ts",
+            "default": "./dist/components/ProcessList/index.js"
+        },
         "./ProgressBar": {
             "types": "./dist/components/ProgressBar/index.d.ts",
             "default": "./dist/components/ProgressBar/index.js"
@@ -188,10 +204,6 @@
             "types": "./dist/components/ProgressionStepper/index.d.ts",
             "default": "./dist/components/ProgressionStepper/index.js"
         },
-        "./ProgressionStepperBar": {
-            "types": "./dist/components/ProgressionStepperBar/index.d.ts",
-            "default": "./dist/components/ProgressionStepperBar/index.js"
-        },
         "./RadioGroup": {
             "types": "./dist/components/RadioGroup/index.d.ts",
             "default": "./dist/components/RadioGroup/index.js"
@@ -200,9 +212,9 @@
             "types": "./dist/components/Rating/index.d.ts",
             "default": "./dist/components/Rating/index.js"
         },
-        "./SearchBar": {
-            "types": "./dist/components/SearchBar/index.d.ts",
-            "default": "./dist/components/SearchBar/index.js"
+        "./Search": {
+            "types": "./dist/components/Search/index.d.ts",
+            "default": "./dist/components/Search/index.js"
         },
         "./SegmentedControl": {
             "types": "./dist/components/SegmentedControl/index.d.ts",
@@ -211,6 +223,10 @@
         "./Select": {
             "types": "./dist/components/Select/index.d.ts",
             "default": "./dist/components/Select/index.js"
+        },
+        "./SiteAlert": {
+            "types": "./dist/components/SiteAlert/index.d.ts",
+            "default": "./dist/components/SiteAlert/index.js"
         },
         "./Skeleton": {
             "types": "./dist/components/Skeleton/index.d.ts",
@@ -227,6 +243,10 @@
         "./Snackbar": {
             "types": "./dist/components/Snackbar/index.d.ts",
             "default": "./dist/components/Snackbar/index.js"
+        },
+        "./StepIndicator": {
+            "types": "./dist/components/StepIndicator/index.d.ts",
+            "default": "./dist/components/StepIndicator/index.js"
         },
         "./Switch": {
             "types": "./dist/components/Switch/index.d.ts",
@@ -263,6 +283,66 @@
         "./Txt": {
             "types": "./dist/components/Txt/index.d.ts",
             "default": "./dist/components/Txt/index.js"
+        },
+        "./CardSummary": {
+            "types": "./dist/components/CardSummary/index.d.ts",
+            "default": "./dist/components/CardSummary/index.js"
+        },
+        "./List": {
+            "types": "./dist/components/List/index.d.ts",
+            "default": "./dist/components/List/index.js"
+        },
+        "./ListCollection": {
+            "types": "./dist/components/ListCollection/index.d.ts",
+            "default": "./dist/components/ListCollection/index.js"
+        },
+        "./BannerOfficial": {
+            "types": "./dist/components/BannerOfficial/index.d.ts",
+            "default": "./dist/components/BannerOfficial/index.js"
+        },
+        "./DateMemorable": {
+            "types": "./dist/components/DateMemorable/index.d.ts",
+            "default": "./dist/components/DateMemorable/index.js"
+        },
+        "./DatePickerRange": {
+            "types": "./dist/components/DatePickerRange/index.d.ts",
+            "default": "./dist/components/DatePickerRange/index.js"
+        },
+        "./ComboBox": {
+            "types": "./dist/components/ComboBox/index.d.ts",
+            "default": "./dist/components/ComboBox/index.js"
+        },
+        "./Identifier": {
+            "types": "./dist/components/Identifier/index.d.ts",
+            "default": "./dist/components/Identifier/index.js"
+        },
+        "./MenuLanguage": {
+            "types": "./dist/components/MenuLanguage/index.d.ts",
+            "default": "./dist/components/MenuLanguage/index.js"
+        },
+        "./MenuButton": {
+            "types": "./dist/components/MenuButton/index.d.ts",
+            "default": "./dist/components/MenuButton/index.js"
+        },
+        "./Prose": {
+            "types": "./dist/components/Prose/index.d.ts",
+            "default": "./dist/components/Prose/index.js"
+        },
+        "./Form": {
+            "types": "./dist/components/Form/index.d.ts",
+            "default": "./dist/components/Form/index.js"
+        },
+        "./BottomNavigation": {
+            "types": "./dist/components/BottomNavigation/index.d.ts",
+            "default": "./dist/components/BottomNavigation/index.js"
+        },
+        "./Footer": {
+            "types": "./dist/components/Footer/index.d.ts",
+            "default": "./dist/components/Footer/index.js"
+        },
+        "./NavigationTop": {
+            "types": "./dist/components/NavigationTop/index.d.ts",
+            "default": "./dist/components/NavigationTop/index.js"
         }
     },
     "scripts": {
@@ -273,7 +353,7 @@
         "test": "playwright test",
         "prepack": "node ../../scripts/copy-license.mjs",
         "postpack": "node ../../scripts/copy-license.mjs --clean",
-        "check:css-vars": "node ../../scripts/check-css-vars.mjs src"
+        "check:css-vars": "node ../../scripts/check-css-vars.mjs src --base src/styles/_inherited.scss"
     },
     "dependencies": {
         "libphonenumber-js": "^1.12.9",

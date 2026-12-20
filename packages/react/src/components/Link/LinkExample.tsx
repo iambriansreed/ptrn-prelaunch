@@ -18,7 +18,7 @@ export const LinkExample: ComponentExample<LinkProps> = {
                     display: 'flex',
                     width: '100%',
                     justifyContent: 'center',
-                    background: props.variant === 'subtle-inverse' ? 'black' : '',
+                    background: props.variant === 'subtle-inverse' ? 'black' : undefined,
                     minHeight: 'calc(var(--usa-spacing-15) + var(--usa-spacing-3) + var(--usa-spacing-05))',
                 }}
             >
@@ -72,6 +72,7 @@ export function LinkDemo(params: { props?: LinkProps }) {
                         return (
                             <div data-kind={kind} key={`${kind}-${state}`}>
                                 {!params.props ? (
+                                    // eslint-disable-next-line ptrn-demos/no-native-controls -- shows how a plain anchor is styled
                                     <a href={`https://ptrn.iambrian.com/fake-link/${id}+${kind}+${state}`} {...attr}>
                                         Link text
                                     </a>

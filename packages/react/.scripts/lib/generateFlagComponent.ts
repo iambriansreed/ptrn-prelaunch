@@ -3,7 +3,7 @@
  * Generates the Flag data files in packages/react/src/components/Flag.
  *
  * At run time the script downloads the 32px flag sprite (PNG) and its ISO 3166-1 alpha-2 stylesheet from
- * https://github.com/lafeber/world-flags-sprite (MIT, see attribution.md). It reads each flag's sprite offset from the
+ * https://github.com/lafeber/world-flags-sprite (MIT, attributed in the repository's NOTICE.md). It reads each flag's sprite offset from the
  * stylesheet and writes two files: codes.ts, the list of flag codes, and one flag.scss shared by every flag. The
  * stylesheet embeds the sprite as a data URI, so the component needs no separate asset, and holds each flag's sprite
  * offset.

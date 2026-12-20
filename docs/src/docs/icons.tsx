@@ -40,7 +40,7 @@ export function Icons() {
 
     return (
         <Page>
-            <h2>Icons</h2>
+            <h2 data-page-title>Icons</h2>
             <p>
                 The icon set is the {ICONS.length} icons of the United States Web Design System. Select an icon to see
                 it at each size and color and to copy its import code.

@@ -54,7 +54,7 @@ export const DOCS_PAGES: DocsPage[] = [
     { path: '/icons', title: 'Icons', description: 'Every icon in @ptrn/icons.' },
     {
         path: '/ai-readiness',
-        title: 'Coding assistants',
+        title: 'AI & MCP server',
         description:
             'The Model Context Protocol server, the catalog as JSON, llms.txt and DESIGN.md, and where ptrn stands ' +
             'on the Agent-Ready signals.',
@@ -136,13 +136,11 @@ const TOKEN_TIERS = [
 
 const REACT_SETUP = `import '@ptrn/styles/fonts.css';
 import { Button } from '@ptrn/react/Button';
-import { StylesProvider } from '@ptrn/react/StylesProvider';
 import { UIProvider } from '@ptrn/react/UIProvider';
 
 export function App() {
     return (
         <UIProvider>
-            <StylesProvider />
             <Button label="Save" variant="primary" />
         </UIProvider>
     );
@@ -174,11 +172,16 @@ function oneLine(text: string): string {
 }
 
 function pageUrl(site: string, component: Component) {
-    return `${site}/${component.slug}`;
+    return `${site}/components/${component.slug}`;
 }
 
 function byPhase(catalog: Catalog, phase: ComponentPhase) {
     return catalog.components.filter((c) => c.phase === phase).sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/** The phases that have components, so a phase nothing is in (no component in UX Review) leaves no empty section. */
+function listedPhases(catalog: Catalog) {
+    return PHASES.filter(({ phase }) => byPhase(catalog, phase).length);
 }
 
 /** The guide's sections from `## Imports` on, one heading level down; its setup is covered by DESIGN.md's own. */
@@ -216,7 +219,7 @@ export function renderLlmsTxt({ catalog, site, repository }: AgentDocsInput): st
                 'behavior spec), the icons, and each token group with its value in every theme.',
             ...DOCS_PAGES.filter((p) => !p.optional).map(page),
         ].join('\n'),
-        ...PHASES.map(({ phase, title, description }) =>
+        ...listedPhases(catalog).map(({ phase, title, description }) =>
             [`## ${title}`, '', `${description}`, '', ...byPhase(catalog, phase).map(component)].join('\n'),
         ),
         [
@@ -286,17 +289,17 @@ export function renderDesignMd({ catalog, guide, tools, elements, site, reposito
             'npm install @ptrn/react @ptrn/icons @ptrn/styles react react-dom',
             '```',
             '',
-            'Import the fonts once in the entry so the bundler ships them, render `StylesProvider` once to load the ' +
-                'tokens, the themes and the base styles, and wrap the app in `UIProvider`, which holds the theme, ' +
-                'responsive state and live announcements:',
+            'Import the fonts once in the entry so the bundler ships them, and wrap the app in `UIProvider`, which ' +
+                'holds the theme, responsive state and live announcements and loads the tokens, the themes and the ' +
+                'base styles:',
             '',
             '```tsx',
             REACT_SETUP,
             '```',
             '',
-            '`StylesProvider` loads the `default` theme and its dark version at once, and each other theme the first ' +
-                'time `UIProvider` switches to it. A theme that only part of the page sets with its own ' +
-                '`data-uswds-theme` goes in its `themes` prop.',
+            '`UIProvider` loads the `default` theme and its dark version at once, and each other theme the first ' +
+                'time it switches to it. A theme that only part of the page sets with its own `data-uswds-theme` goes ' +
+                'in `styles={{ themes: [...] }}`.',
             '',
             "Put `data-ptrn` on the page's `<body>`. The base styles give the page ptrn's font, background, text " +
                 'color and link styles only there:',
@@ -389,7 +392,7 @@ export function renderDesignMd({ catalog, guide, tools, elements, site, reposito
                 '. Theme tokens change with `data-uswds-theme`, so a component that uses them works in every ' +
                 'theme, the dark one included.',
         ].join('\n'),
-        ...PHASES.map(({ phase, title, description }) =>
+        ...listedPhases(catalog).map(({ phase, title, description }) =>
             [`## ${title}`, '', description, '', ...componentTable(phase)].join('\n'),
         ),
         [

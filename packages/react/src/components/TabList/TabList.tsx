@@ -226,7 +226,6 @@ export function TabList({
                                 // eslint-disable-next-line jsx-a11y/click-events-have-key-events
                                 <li
                                     {...triggerProps}
-                                    aria-controls={id}
                                     aria-disabled={item.disabled || undefined}
                                     aria-selected={isSelected}
                                     data-active={isActive}

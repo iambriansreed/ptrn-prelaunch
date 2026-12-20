@@ -1,4 +1,7 @@
-import { AnchorHTMLAttributes, ComponentType, lazy, LazyExoticComponent, Suspense } from 'react';
+import { SvgChevronRight } from '@ptrn/icons/ChevronRight';
+import { SvgLaunch } from '@ptrn/icons/Launch';
+import { SvgLink } from '@ptrn/icons/Link';
+import { AnchorHTMLAttributes, ComponentType } from 'react';
 import { CommonPropsLibrary, ElementProps } from '-/types/common';
 
 export type LinkProps = Pick<CommonPropsLibrary, 'disabled'> & {
@@ -40,14 +43,13 @@ export type LinkProps = Pick<CommonPropsLibrary, 'disabled'> & {
 };
 
 /**
- * The trailing icons, each loaded the first time a link shows it. Made once here rather than in render: a lazy
- * component made in render is new every time, so every render suspends on it again, and a render inside a transition
- * (React Router 7 wraps every navigation in one) retries forever and never shows.
+ * The trailing icons. Imported with the component rather than lazily: a lazy icon suspends while a server-rendered page
+ * hydrates, and any update above it then throws the hydrated link away and renders it again in the browser.
  */
-const TRAILING_ICONS: Record<NonNullable<LinkProps['trailingIcon']>, LazyExoticComponent<ComponentType<unknown>>> = {
-    external: lazy(() => import('@ptrn/icons/Launch').then((module) => ({ default: module.SvgLaunch }))),
-    chevron: lazy(() => import('@ptrn/icons/ChevronRight').then((module) => ({ default: module.SvgChevronRight }))),
-    link: lazy(() => import('@ptrn/icons/Link').then((module) => ({ default: module.SvgLink }))),
+const TRAILING_ICONS: Record<NonNullable<LinkProps['trailingIcon']>, ComponentType> = {
+    external: SvgLaunch,
+    chevron: SvgChevronRight,
+    link: SvgLink,
 };
 
 /**
@@ -62,7 +64,7 @@ const TRAILING_ICONS: Record<NonNullable<LinkProps['trailingIcon']>, LazyExoticC
  * @phase Stable
  */
 export function Link({ label, trailingIcon, size, variant, target = '_self', ...props }: ElementProps<LinkProps, 'a'>) {
-    const LazyIcon = trailingIcon && TRAILING_ICONS[trailingIcon];
+    const TrailingIcon = trailingIcon && TRAILING_ICONS[trailingIcon];
 
     return (
         <a
@@ -76,11 +78,9 @@ export function Link({ label, trailingIcon, size, variant, target = '_self', ...
         >
             <span>{label}</span>
             {trailingIcon === 'external' && <span data-sr-only> (opens in a new tab)</span>}
-            {LazyIcon && (
+            {TrailingIcon && (
                 <span aria-hidden="true" data-link-icon>
-                    <Suspense fallback={null}>
-                        <LazyIcon />
-                    </Suspense>
+                    <TrailingIcon />
                 </span>
             )}
         </a>

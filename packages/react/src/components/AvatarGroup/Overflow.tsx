@@ -50,7 +50,6 @@ export function AvatarGroupOverflow({ items: itemsProp, overflow, size }: Avatar
                             ...menuProps.style,
                             ...scrollListItemsStyle(5, items.length),
                             '--list-item-height': `var(--usa-spacing-6)`,
-                            paddingRight: 'var(--usa-spacing-2)',
                         }}
                         width="fit-content"
                     >

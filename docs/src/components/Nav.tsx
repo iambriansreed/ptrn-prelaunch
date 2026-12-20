@@ -6,26 +6,22 @@ import { Link } from '@ptrn/react/Link/Link';
 import { Select } from '@ptrn/react/Select';
 import { useUIContext } from '@ptrn/react/hooks/useUIContext';
 import { LIGHT_THEMES, LightTheme, isDarkTheme, lightThemeOf, withDarkMode } from '@ptrn/react/utils/uiContext';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { NavSide } from 'components/NavSide';
 import { SearchModal } from 'components/SearchModal';
 import { ThemeModeIcon } from 'components/ThemeModeIcon';
 import { MODE, UI_HASH, BUILD } from 'src/meta';
 import { useGlobalState } from 'src/utils/globalState';
+import { THEME_LABELS, loadSwatchStyles } from 'src/utils/themes';
 import useHotkeys from 'src/utils/useHotkeys';
 import { useRouteMeta } from 'src/utils/useRouteMeta';
 
-/** The theme menu's names for the light themes. The dark mode button picks each one's dark version. */
-const THEME_LABELS: Record<LightTheme, string> = {
-    default: 'Default',
-    'project-theme': 'Project',
-    forest: 'Forest',
-    lagoon: 'Lagoon',
-    plum: 'Plum',
-    berry: 'Berry',
-    clay: 'Clay',
-};
+/** The path the last render was on, to tell a page change from the first load. */
+let lastPath: string | null = null;
+
+/** How long a heading stays marked after an in-page jump lands on it; the mark's fade in motion.scss ends before this. */
+const ARRIVED_MS = 2300;
 
 export function Nav() {
     const [searchModalOpen, setSearchModalOpen] = useState<boolean>(false);
@@ -38,22 +34,56 @@ export function Nav() {
 
     const location = useLocation();
 
+    // A new page starts at its top, for the eyes and for the keyboard: after a link to another page, focus moves to the
+    // main area, so the next Tab goes into the new page and a screen reader starts reading there instead of staying on
+    // the link that was followed. The first render is the browser's own page load, which needs neither; the path is
+    // kept outside the component so a remount of the bar does not count as a page change.
     useEffect(() => {
         window.scrollTo({
             top: 0,
             behavior: 'instant',
         });
+
+        const previousPath = lastPath;
+        lastPath = location.pathname;
+        if (previousPath === null || previousPath === location.pathname) return;
+        // A link to a heading on another page: the heading takes focus (below), not the main area.
+        if (window.location.hash) return;
+        document.querySelector<HTMLElement>('[data-main]')?.focus({ preventScroll: true });
     }, [location.pathname]);
 
+    // The page the last hash jump happened on. A jump within that page glides and marks the heading it lands on
+    // (motion.scss); arriving from another page, or loading with a hash, goes straight there.
+    const hashPath = useRef<string | null>(null);
+
     useEffect(() => {
+        const samePage = hashPath.current === location.pathname;
+        hashPath.current = location.pathname;
+
         // By id rather than as a selector: heading ids can start with a digit, which a selector cannot.
         const element = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
         if (!element) return;
+
+        const glide = samePage && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         window.scrollTo({
             top: element.getBoundingClientRect()?.top + window.scrollY - 100,
-            behavior: 'instant',
+            behavior: glide ? 'smooth' : 'instant',
         });
-    }, [location.hash]);
+        // The router follows links to a heading without the browser's own jump, which is what moves the keyboard's
+        // place in the page. Focus the target so the next Tab continues from it, as with a plain anchor link.
+        if (element.matches('[data-main] *') && element !== document.activeElement) {
+            if (!element.hasAttribute('tabindex')) element.tabIndex = -1;
+            element.focus({ preventScroll: true });
+        }
+
+        if (!samePage) return;
+        element.dataset.navArrived = 'true';
+        const arrived = window.setTimeout(() => delete element.dataset.navArrived, ARRIVED_MS);
+        return () => {
+            window.clearTimeout(arrived);
+            delete element.dataset.navArrived;
+        };
+    }, [location.hash, location.pathname]);
 
     const routeMeta = useRouteMeta();
 
@@ -65,11 +95,12 @@ export function Nav() {
 
     return (
         <>
-            <div data-body-width data-navbar>
+            <header data-body-width data-navbar>
                 <span data-backdrop />
                 <div data-header>
                     {hideSideNav && (
                         <Button
+                            data-menu-button
                             icon={<SvgMenu />}
                             iconOnly
                             label="Menu"
@@ -90,11 +121,23 @@ export function Nav() {
                     <Select
                         aria-label="Theme"
                         data-theme-menu
+                        // The control shows only the current theme's swatch, so the menu sets its own width: room
+                        // for the chips in rows of two (root.scss).
+                        menuWidth="15rem"
                         name="theme"
                         onChange={(next) => {
                             if (next) setTheme(withDarkMode(next as LightTheme, isDarkTheme(theme)));
                         }}
-                        options={LIGHT_THEMES.map((name) => ({ label: THEME_LABELS[name], value: name }))}
+                        // The swatches need each theme's stylesheet, so load them before the menu can open.
+                        onFocus={loadSwatchStyles}
+                        onPointerEnter={loadSwatchStyles}
+                        // Each option leads with the theme's paint chip, as on the home page. The chip is decorative:
+                        // Select names each option by its label alone.
+                        options={LIGHT_THEMES.map((name) => ({
+                            label: THEME_LABELS[name],
+                            leading: <span aria-hidden data-swatch data-uswds-theme={name} />,
+                            value: name,
+                        }))}
                         size="medium"
                         value={lightThemeOf(theme)}
                     />
@@ -108,10 +151,8 @@ export function Nav() {
                     <Button
                         data-search-button={true}
                         label="Search... ⌘K"
-                        onClick={(event) => {
-                            (event.target as HTMLInputElement).blur();
-                            setSearchModalOpen(true);
-                        }}
+                        // The button keeps focus while the dialog is open, so the dialog can return focus to it on close.
+                        onClick={() => setSearchModalOpen(true)}
                         variant="secondary"
                     >
                         <SvgSearch />
@@ -119,7 +160,7 @@ export function Nav() {
                     </Button>
                     <SearchModal onClose={() => setSearchModalOpen(false)} open={searchModalOpen} />
                 </div>
-            </div>
+            </header>
             {hideSideNav ? (
                 <Dialog
                     aria-label="Navigation"

@@ -497,7 +497,7 @@
     /* @-component/link/active-color */
     --component-link-active-color: var(--theme-color-primary-darker);
     /* @-component/link/visited-color */
-    --component-link-visited-color: var(--usa-color-violet-70v);
+    --component-link-visited-color: var(--theme-color-primary-darker);
     /* @-component/link/reverse-color */
     --component-link-reverse-color: var(--theme-color-base-light);
     /* @-component/link/reverse-hover-color */

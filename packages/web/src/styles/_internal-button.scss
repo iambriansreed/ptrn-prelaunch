@@ -1,4 +1,4 @@
-// @ptrn/react's Button (`[data-ptrn='button']`) at the small and medium sizes, primary, secondary and tertiary, for
+// @ptrn/react's Button (`[data-ptrn='button']`) at every size, primary, secondary and tertiary, for
 // elements that draw their own buttons in their shadow root (Breadcrumb's overflow, Pagination, Popover). Include it in
 // the rule for the `<button>`, which carries data-variant and data-size like the React one and holds
 // [data-button-icon], [data-button-label] and an aria-hidden [data-touch-target].
@@ -15,6 +15,22 @@
     text-decoration: none;
     width: fit-content;
     font-family: var(--usa-font-family-body);
+
+    &[data-size='x-small'] {
+        font-size: var(--usa-font-size-sans-1);
+        line-height: 16px;
+        height: var(--usa-spacing-3);
+        min-width: var(--usa-spacing-3);
+
+        &:has([data-button-label]) {
+            padding: 0 var(--usa-spacing-1);
+        }
+
+        [data-button-icon] svg {
+            width: var(--usa-spacing-2);
+            height: var(--usa-spacing-2);
+        }
+    }
 
     &[data-size='small'] {
         font-size: var(--usa-font-size-sans-3);
@@ -45,6 +61,22 @@
         [data-button-icon] svg {
             width: var(--usa-spacing-205);
             height: var(--usa-spacing-205);
+        }
+    }
+
+    &[data-size='large'] {
+        font-size: var(--usa-font-size-sans-7);
+        line-height: 24px;
+        height: var(--usa-spacing-6);
+        min-width: var(--usa-spacing-6);
+
+        &:has([data-button-label]) {
+            padding: var(--usa-spacing-105) var(--usa-spacing-2);
+        }
+
+        [data-button-icon] svg {
+            width: var(--usa-spacing-3);
+            height: var(--usa-spacing-3);
         }
     }
 

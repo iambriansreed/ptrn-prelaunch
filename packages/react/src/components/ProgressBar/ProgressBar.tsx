@@ -57,6 +57,8 @@ export type ProgressBarProps = {
  *
  * @name ProgressBar
  * @phase Stable
+ * @ptrnOnly
+ * @uswdsSimilar Step indicator
  */
 export function ProgressBar({
     size = 'large',

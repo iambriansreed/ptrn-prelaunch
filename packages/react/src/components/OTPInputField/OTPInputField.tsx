@@ -9,8 +9,28 @@ export type OTPInputFieldProps = ComposedFieldProps<OTPInputProps>;
  *
  * This component takes properties from the FormField and OTPInput components.
  *
+ * @example
+ *     import { OTPInputField } from '@ptrn/react/OTPInputField';
+ *
+ *     () => {
+ *         const [code, setCode] = useState<string>();
+ *
+ *         return (
+ *             <div style={{ width: 320 }}>
+ *                 <OTPInputField
+ *                     defaultValue=""
+ *                     helperText="Enter the 6-digit code we sent to your phone."
+ *                     label="Verification code"
+ *                     length={6}
+ *                     name="verification-code"
+ *                     onChange={setCode}
+ *                 />
+ *             </div>
+ *         );
+ *     };
+ *
  * @name OTPInputField
- * @phase UXReview
+ * @phase Stable
  *
  * @generated
  */
@@ -34,7 +54,11 @@ export function OTPInputField({
             required={controlProps.required}
             style={style}
         >
-            <OTPInput {...propsWithAria({ id, controlProps, errorMessage, helperText })} />
+            {/* An error marks the control invalid: aria-invalid on what the label names, and the error style. */}
+            <OTPInput
+                {...propsWithAria({ id, controlProps, errorMessage, helperText })}
+                invalid={controlProps.invalid || !!errorMessage}
+            />
         </Field>
     );
 }

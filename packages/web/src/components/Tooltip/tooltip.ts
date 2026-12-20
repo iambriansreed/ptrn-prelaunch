@@ -7,9 +7,9 @@ import styles from './tooltip.scss';
 /**
  * Brief message that provides additional guidance and helps users perform an action if needed.
  *
- * Wrap the trigger: `<ptrn-tooltip label="Explains the button"><button>Click me</button></ptrn-tooltip>`. The first
- * child element is the trigger; hovering or focusing it shows the tooltip in a popover in the top layer, and leaving it
- * hides it.
+ * Wrap the trigger: `<ptrn-tooltip label="Explains the button"><ptrn-button>Click me</ptrn-button></ptrn-tooltip>`. The
+ * first child element is the trigger; hovering or focusing it shows the tooltip in a popover in the top layer, and
+ * leaving it hides it.
  *
  * The tooltip names a trigger that has no name of its own (an icon-only button) with `aria-labelledby`. A trigger with
  * text, `aria-label` or `aria-labelledby` keeps its name and gets the tooltip as `aria-describedby` instead, as the

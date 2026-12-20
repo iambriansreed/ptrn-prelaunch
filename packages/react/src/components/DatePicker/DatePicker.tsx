@@ -39,6 +39,22 @@ export type DatePickerProps = Omit<FieldControlProps, 'aria-label' | 'onChange' 
          * @default Enter or choose date
          */
         'aria-label'?: string;
+        /**
+         * The earliest date the calendar lets the user choose, as 'MM/dd/yyyy'. Earlier days show as unavailable.
+         * Typing is not limited, so check typed dates when the form is submitted.
+         */
+        minDate?: string;
+        /**
+         * The latest date the calendar lets the user choose, as 'MM/dd/yyyy'. Later days show as unavailable. Typing is
+         * not limited, so check typed dates when the form is submitted.
+         */
+        maxDate?: string;
+        /**
+         * Highlights the days from start to end in the calendar, each as 'MM/dd/yyyy', as DatePickerRange does.
+         *
+         * @type {start?: string; end?: string}
+         */
+        range?: { start?: string; end?: string };
     };
 
 /**
@@ -83,6 +99,9 @@ export function DatePicker({
     'aria-label': ariaLabelProp,
     'aria-describedby': ariaDescribedBy,
     'aria-errormessage': ariaErrorMessage,
+    minDate,
+    maxDate,
+    range,
 }: DatePickerProps) {
     const [calendarVisible, setCalendarVisible] = useState(false);
 
@@ -156,10 +175,13 @@ export function DatePicker({
                     <Calendar
                         focusTrap
                         id={calendarId}
+                        maxDate={parseDate(maxDate)}
+                        minDate={parseDate(minDate)}
                         onChange={(next) => {
                             if (closeCalendarOnChange) setCalendarVisible(false);
                             onChange(format(next, 'MM/dd/yyyy'));
                         }}
+                        range={range && { start: parseDate(range.start), end: parseDate(range.end) }}
                         value={selectedDate}
                     />
                 </div>

@@ -6,13 +6,15 @@ import { useId } from '-/hooks/useId';
 import { FieldControlProps } from '-/types/common';
 
 export type PasswordProps = FieldControlProps &
-    Pick<InputProps, 'containerRef' | 'inputProps' | 'inputRef' | 'size'> & {
+    Pick<InputProps, 'containerRef' | 'inputProps' | 'inputRef' | 'requirements' | 'requirementsHeading' | 'size'> & {
         /**
-         * The [autocomplete](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete) attribute of
-         * the input, so the browser can offer the user's saved password. Pass `new-password` on a sign-up or
-         * change-password form, where the browser suggests a new one instead.
+         * The autocomplete attribute of the input, so the browser can offer the user's saved password. Pass
+         * `new-password` on a sign-up or change-password form, where the browser suggests a new one instead.
+         *
+         * https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete
          *
          * @default current-password
+         * @type {'current-password' | 'new-password' | 'off' | string}
          */
         autoComplete?: InputProps['autoComplete'];
     };
@@ -20,7 +22,8 @@ export type PasswordProps = FieldControlProps &
 /**
  * An input field for entering a password, with a toggle to show or hide it.
  *
- * For a more complete example with field usage, see the PasswordField component.
+ * For a more complete example with field usage, see the PasswordField component. Pass `requirements` to tick off the
+ * password rules under the field as the user types.
  *
  * @example
  *     import { Password } from '@ptrn/react/Password';
@@ -44,6 +47,8 @@ export type PasswordProps = FieldControlProps &
  *
  * @name Password
  * @phase Stable
+ * @ptrnOnly
+ * @uswdsSimilar Text input
  */
 export function Password({
     inputProps,

@@ -13,11 +13,11 @@ const actionLabel = ({ callToAction }: Partial<BannerAlertProps>) =>
     callToAction?.label && typeof callToAction.onClick === 'function' ? callToAction.label : undefined;
 
 /**
- * The React demo state rendered as the element. The header falls back like the React example's render does, and
- * `onClose` and `callToAction.onClick` listen for the element's events.
+ * The React demo state rendered as the element. An empty header gives the body-only alert, as in React, and `onClose`
+ * and `callToAction.onClick` listen for the element's events.
  */
 function BannerAlertWc(props: Partial<BannerAlertProps>) {
-    const { body, callToAction, elevated, header, onClose, variant } = props;
+    const { body, callToAction, elevated, header, headingLevel, noIcon, onClose, role, slim, variant } = props;
     const ref = useRef<HTMLElement>(null);
 
     useEffect(() => {
@@ -36,11 +36,15 @@ function BannerAlertWc(props: Partial<BannerAlertProps>) {
     return (
         <PtrnBannerAlert
             action-label={actionLabel(props)}
+            alert-role={role}
             body={body}
             closable={flag(typeof onClose === 'function')}
             elevated={flag(elevated)}
-            header={header || 'New features are available'}
+            header={header}
+            heading-level={headingLevel}
+            no-icon={flag(noIcon)}
             ref={ref}
+            slim={flag(slim)}
             variant={variant}
         />
     );
@@ -50,9 +54,13 @@ function BannerAlertWc(props: Partial<BannerAlertProps>) {
 function bannerAlertToHtml(props: Partial<BannerAlertProps>) {
     const attributes = attrs({
         variant: props.variant,
-        header: props.header || 'New features are available',
+        header: props.header,
+        'heading-level': props.headingLevel,
         body: props.body,
         elevated: !!props.elevated,
+        slim: !!props.slim,
+        'no-icon': !!props.noIcon,
+        'alert-role': props.role,
         closable: typeof props.onClose === 'function',
         'action-label': actionLabel(props),
     });

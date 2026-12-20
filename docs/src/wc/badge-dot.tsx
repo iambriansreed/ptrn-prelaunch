@@ -43,7 +43,7 @@ const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web
 
 <!-- The dot is decorative: the element it marks says what it means in its label. -->
 <ptrn-badge-dot color="secondary" size="12" outline>
-    <button type="button" aria-label="Messages, new">Messages</button>
+    <ptrn-button variant="secondary" aria-label="Messages, new">Messages</ptrn-button>
 </ptrn-badge-dot>`;
 
 export const badgeDotWc: WebComponentDemo = {

@@ -2297,7 +2297,7 @@
                     }
                 },
                 "visited-color": {
-                    "$value": "{color.usa.color.violet.30v}",
+                    "$value": "{uswds-theme.theme.color.primary.darker}",
                     "$extensions": {
                         "ptrn": {
                             "css": "--component-link-visited-color",

@@ -9,8 +9,27 @@ export type InputNumberFieldProps = ComposedFieldProps<InputNumberProps>;
  *
  * This component takes properties from the FormField and InputNumber components.
  *
+ * @example
+ *     import { InputNumberField } from '@ptrn/react/InputNumberField';
+ *
+ *     () => {
+ *         const [value, setValue] = useState<number | undefined>();
+ *
+ *         return (
+ *             <div style={{ width: 320 }}>
+ *                 <InputNumberField
+ *                     helperText="Count everyone who needs access."
+ *                     label="Team size"
+ *                     name="team-size"
+ *                     onChange={(next) => setValue(next)}
+ *                     value={value}
+ *                 />
+ *             </div>
+ *         );
+ *     };
+ *
  * @name InputNumberField
- * @phase UXReview
+ * @phase Stable
  *
  * @generated
  */
@@ -34,7 +53,11 @@ export function InputNumberField({
             required={controlProps.required}
             style={style}
         >
-            <InputNumber {...propsWithAria({ id, controlProps, errorMessage, helperText })} />
+            {/* An error marks the control invalid: aria-invalid on what the label names, and the error style. */}
+            <InputNumber
+                {...propsWithAria({ id, controlProps, errorMessage, helperText })}
+                invalid={controlProps.invalid || !!errorMessage}
+            />
         </Field>
     );
 }

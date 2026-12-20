@@ -33,7 +33,6 @@ describe('StylesProvider (RTL)', () => {
     it('loads no other theme while the page is on the default theme or its dark version', () => {
         render(
             <UIProvider>
-                <StylesProvider />
                 <ThemeSetter />
             </UIProvider>,
         );
@@ -44,7 +43,6 @@ describe('StylesProvider (RTL)', () => {
     it('loads a theme when the app first switches to it', () => {
         render(
             <UIProvider>
-                <StylesProvider />
                 <ThemeSetter />
             </UIProvider>,
         );
@@ -54,11 +52,21 @@ describe('StylesProvider (RTL)', () => {
 
     it('loads the themes passed in themes at once, for a part of the page that sets its own data-uswds-theme', () => {
         render(
-            <UIProvider>
-                <StylesProvider themes={['plum', 'clay-dark']} />
+            <UIProvider styles={{ themes: ['plum', 'clay-dark'] }}>
+                <span />
             </UIProvider>,
         );
         expect([...loaded].sort()).toEqual(['clay-dark', 'plum']);
+    });
+
+    it('renders none inside UIProvider with styles={false}, leaving the themes to a StylesProvider of the app', () => {
+        render(
+            <UIProvider styles={false}>
+                <ThemeSetter />
+            </UIProvider>,
+        );
+        act(() => setTheme('forest-dark'));
+        expect(loaded).toEqual([]);
     });
 
     it('works outside UIProvider, loading only the themes passed in themes', () => {
@@ -68,8 +76,8 @@ describe('StylesProvider (RTL)', () => {
 
     it('loads every theme with themes="all"', () => {
         render(
-            <UIProvider>
-                <StylesProvider themes="all" />
+            <UIProvider styles={{ themes: 'all' }}>
+                <span />
             </UIProvider>,
         );
         expect([...loaded].sort()).toEqual(Object.keys(THEME_STYLES).sort());

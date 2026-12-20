@@ -14,7 +14,7 @@ export const FIELD_IDS = {
 /** The `detail` of `ptrn-change`. */
 export type FieldChangeDetail<Value = string> = { value: Value };
 
-type ValidityAnchor = HTMLInputElement | HTMLTextAreaElement;
+type ValidityAnchor = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 
 const VALIDITY_FLAGS = [
     'badInput',
@@ -63,15 +63,35 @@ export class FieldControl extends LitElement {
         _formDisabled: { state: true },
     };
 
-    /** The name the value is submitted under in a form. */
+    /**
+     * The name the value is submitted under in a form.
+     *
+     * https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input#name
+     */
     declare name: string;
-    /** Prevents interaction; the value is not submitted. A disabled `<fieldset>` around the element does the same. */
+    /**
+     * Prevents interaction; the value is not submitted. A disabled `<fieldset>` around the element does the same.
+     *
+     * https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/disabled
+     */
     declare disabled: boolean;
-    /** The value can be read and submitted but not changed. */
+    /**
+     * The value can be read and submitted but not changed.
+     *
+     * https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/readonly
+     */
     declare readOnly: boolean;
-    /** A value is required before the form can be submitted. */
+    /**
+     * A value is required before the form can be submitted.
+     *
+     * https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/required
+     */
     declare required: boolean;
-    /** Shows the error state and sets `aria-invalid`. Pair it with `error-message`. */
+    /**
+     * Shows the error state and sets `aria-invalid`. Pair it with `error-message`.
+     *
+     * https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-invalid
+     */
     declare invalid: boolean;
     /** A visible label above the control, the `Field` label. It names the control. */
     declare label: string;
@@ -81,7 +101,11 @@ export class FieldControl extends LitElement {
     declare errorMessage: string;
     /** Text at the end of the label row, hidden from assistive technology. */
     declare labelTrailing: string;
-    /** Names the control when there is no visible label. It takes precedence over `label`. */
+    /**
+     * Names the control when there is no visible label. It takes precedence over `label`.
+     *
+     * https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label
+     */
     declare ariaLabel: string | null;
     declare _formDisabled: boolean;
 
@@ -175,7 +199,7 @@ export class FieldControl extends LitElement {
 
     /**
      * Fires `ptrn-change` (and `change`, for code that listens the native way) after a user-driven change. `extra` adds
-     * to the detail, as the item a SearchBar result was chosen from.
+     * to the detail, as the item a Search result was chosen from.
      */
     protected _emitChange<Value>(value: Value, extra: Record<string, unknown> = {}) {
         emit<FieldChangeDetail<Value>>(this, 'ptrn-change', { ...extra, value });
@@ -216,11 +240,23 @@ export class FieldControl extends LitElement {
         return this.label ? FIELD_IDS.label : undefined;
     }
 
+    /**
+     * Ids of more text that describes the control, after the helper text: the character count hint and the requirements
+     * checklist of an element that shows them.
+     */
+    protected get _extraDescribedBy(): string[] {
+        return [];
+    }
+
     /** The aria attributes the control carries: its name, description and error state. */
     protected get _controlAria() {
+        const describedBy = [
+            this.helperText && !this.errorMessage ? FIELD_IDS.description : '',
+            ...this._extraDescribedBy,
+        ].filter(Boolean);
         return {
             label: this.ariaLabel || nothing,
-            describedBy: this.helperText && !this.errorMessage ? FIELD_IDS.description : nothing,
+            describedBy: describedBy.length ? describedBy.join(' ') : nothing,
             errorMessage: this.errorMessage ? FIELD_IDS.error : nothing,
             invalid: this._isInvalid ? 'true' : nothing,
         };

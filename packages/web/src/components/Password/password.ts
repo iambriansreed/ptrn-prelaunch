@@ -1,5 +1,6 @@
 import { html } from 'lit';
 import { define } from '../../utils/define';
+import { ValidationRequirement } from '../../utils/field-helpers';
 import { InputBase } from '../../utils/input-base';
 import styles from './password.scss';
 
@@ -19,6 +20,8 @@ import styles from './password.scss';
 export class PtrnPassword extends InputBase {
     static properties = {
         autocomplete: { type: String },
+        requirements: { attribute: false },
+        requirementsHeading: { type: String, attribute: 'requirements-heading' },
         _showing: { state: true },
     };
 
@@ -29,17 +32,34 @@ export class PtrnPassword extends InputBase {
      * input: `current-password` (the default) for signing in, `new-password` for choosing a password, or `off`.
      */
     declare autocomplete: AutoFill;
+    /**
+     * Password rules to tick off under the field as the value meets them, set as a property: `[{ label, test }]`, where
+     * `test` is a regular expression or a function of the value.
+     */
+    declare requirements: ValidationRequirement[];
+    /** The heading of the requirements checklist, "Requirements" by default. */
+    declare requirementsHeading: string;
     declare _showing: boolean;
 
     constructor() {
         super();
         this.autocomplete = 'current-password';
+        this.requirements = [];
+        this.requirementsHeading = 'Requirements';
         this._showing = false;
     }
 
     private _toggle() {
         if (this._isDisabled || this.readOnly) return;
         this._showing = !this._showing;
+    }
+
+    protected get _requirementList() {
+        return this.requirements ?? [];
+    }
+
+    protected get _requirementListHeading() {
+        return this.requirementsHeading || 'Requirements';
     }
 
     render() {
@@ -60,12 +80,12 @@ export class PtrnPassword extends InputBase {
         </button>`;
 
         return this._renderField(
-            this._renderInputBox({
+            html`${this._renderInputBox({
                 type: this._showing ? 'text' : 'password',
                 autocomplete: this.autocomplete,
                 owner: 'password',
                 trailing: locked ? undefined : toggle,
-            }),
+            })}${this._renderHelpers()}`,
         );
     }
 }

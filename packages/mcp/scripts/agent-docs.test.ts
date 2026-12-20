@@ -89,14 +89,26 @@ describe('agent docs', () => {
     // The 0.1.0 phase rule: Backlog and Dev are not released, UX Review is offered as a preview.
     test('llms.txt links every released component to its page, with its import path', () => {
         const text = renderLlmsTxt(input);
-        assert.ok(text.includes('- [Button](https://example.test/button): `@ptrn/react/Button`. A clickable'));
-        assert.ok(text.includes('- [Flex](https://example.test/flex): `@ptrn/react/Flex`. Lays out its children.\n'));
+        assert.ok(text.includes('- [Button](https://example.test/components/button): `@ptrn/react/Button`. A clickable'));
+        assert.ok(text.includes('- [Flex](https://example.test/components/flex): `@ptrn/react/Flex`. Lays out its children.\n'));
         assert.ok(!text.includes('Flag'));
         assert.ok(!text.includes('ButtonDock'));
         assert.match(text, /## Preview components\n\nPreview: [^\n]+\n\n- \[InputField\]/);
         for (const page of DOCS_PAGES) assert.ok(text.includes(`](https://example.test${page.path})`), page.path);
         assert.ok(text.includes('](https://example.test/DESIGN.md)'));
         assert.ok(text.includes('](https://example.test/catalog/index.json)'), 'the catalog as JSON');
+    });
+
+    // Every component left UX Review for Stable, and an empty "Preview components" heading told an agent nothing.
+    test('a phase with no components gets no section', () => {
+        const withoutPreview = {
+            ...input,
+            catalog: { ...catalog, components: catalog.components.filter((c) => c.phase !== 'UXReview') },
+        };
+        for (const text of [renderLlmsTxt(withoutPreview), renderDesignMd(withoutPreview)]) {
+            assert.ok(!text.includes('Preview components'));
+            assert.ok(text.includes('\n## Components\n'));
+        }
     });
 
     test('DESIGN.md lists every validator rule and every tool the server registers', () => {
@@ -128,7 +140,7 @@ describe('agent docs', () => {
         assert.ok(text.includes(`claude mcp add --transport http ptrn ${HOSTED_MCP}/mcp`), 'the hosted server');
         assert.ok(text.includes('https://example.test/catalog/index.json lists every component'), 'the catalog');
         assert.ok(text.includes('- `<ptrn-accordion>`: A vertical stack of collapsible panels.'));
-        assert.ok(text.includes('| [Button](https://example.test/button) | `@ptrn/react/Button` |'));
+        assert.ok(text.includes('| [Button](https://example.test/components/button) | `@ptrn/react/Button` |'));
         assert.ok(!text.includes('Flag'));
     });
 

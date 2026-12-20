@@ -67,10 +67,16 @@ export type CommonPropsLibrary = {
      *
      * If set to true, an accompanying error message should be provided.
      *
+     * https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-invalid
+     *
      * @default false
      */
     invalid?: boolean;
-    /** The id of the element. If not provided one will be generated. */
+    /**
+     * The id of the element. If not provided one will be generated.
+     *
+     * https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/id
+     */
     id?: string;
     /**
      * Marks the element as active and displays active state theme.
@@ -91,25 +97,33 @@ export type CommonPropsLibrary = {
      */
     size?: 'large' | 'medium' | 'small';
     /**
-     * Determines if the element is [required](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/required).
+     * Determines if the element is required.
+     *
+     * https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/required
      *
      * @default false
      */
     required?: boolean;
     /**
-     * Determines if the element is [disabled](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/disabled).
+     * Determines if the element is disabled.
+     *
+     * https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/disabled
      *
      * @default false
      */
     disabled?: boolean;
     /**
-     * Determines if the element is [readonly](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/readonly).
+     * Determines if the element is readonly.
+     *
+     * https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/readonly
      *
      * @default false
      */
     readOnly?: boolean;
     /**
-     * The [name](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#name) of the control.
+     * The name of the control, submitted with its value as part of the form data.
+     *
+     * https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input#name
      *
      * @required
      */
@@ -120,12 +134,18 @@ export type CommonPropsLibrary = {
      * @required
      */
     optionValue?: string;
-    /** The aria-label for the element. */
+    /**
+     * The aria-label for the element.
+     *
+     * https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label
+     */
     'aria-label'?: string;
     /** Identifies the parent component. Helps with styling, debugging and testing. */
     owner?: string;
     /**
      * The role of the element.
+     *
+     * https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles
      *
      * @type string
      */
@@ -134,6 +154,8 @@ export type CommonPropsLibrary = {
      * Inline styles to apply to the element.
      *
      * Custom properties can be passed as well.
+     *
+     * https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/style
      */
     style?: CSSWithVariables;
 };
@@ -159,12 +181,16 @@ export type FieldControlProps<
      * @required
      */
     onChange: (next: ValueType | undefined, event?: ChangeContext) => void;
-    /*
+    /**
      * The aria-describedby attribute for the field control.
+     *
+     * https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-describedby
      */
     'aria-describedby'?: string;
-    /*
+    /**
      * The aria-errormessage attribute for the field control.
+     *
+     * https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-errormessage
      */
     'aria-errormessage'?: string;
 };

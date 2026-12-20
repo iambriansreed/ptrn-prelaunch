@@ -14,7 +14,15 @@ import { fileURLToPath } from 'url';
 
 import * as TJS from 'typescript-json-schema';
 
-import { ComponentMeta, TypeProperty, UtilityMeta, TypeMeta, ComponentPhase, ComponentSpec } from './src/types/meta';
+import {
+    ComponentMeta,
+    TypeProperty,
+    UtilityMeta,
+    TypeMeta,
+    ComponentPhase,
+    ComponentSpec,
+    UswdsComponent,
+} from './src/types/meta';
 
 const COMPONENT_PHASE_ORDER: ComponentPhase[] = [
     'Utility', // Utility components are not tracked in the progress
@@ -68,13 +76,19 @@ function jsDocParse(content: string) {
 
         chunks.forEach((chunk) => {
             if (chunk.startsWith('%%variable%%')) {
-                const chunkMatch = [...(chunk.match(/^%%variable%%([^\s]+)\s(.*)/s) || [])];
+                const chunkMatch = [...(chunk.match(/^%%variable%%([^\s]+)(?:\s(.*))?$/s) || [])];
 
                 if (!chunkMatch) throw new Error(`Unable to process chunk.`);
 
                 const [, key, value] = chunkMatch;
 
-                if (!value) return;
+                if (!key) return;
+
+                // A flag tag (`@generated`, `@ptrnOnly`) has no value; keep its key so `'flag' in doc` finds it.
+                if (!value) {
+                    data[key] = '';
+                    return;
+                }
 
                 data[key] = value
                     .replace(/\n[ ]+\*([ ]*)/g, '\n')
@@ -116,6 +130,23 @@ function kebabCase(str: string): string {
             .replace(/--+/g, '-') // Replace multiple hyphens with a single hyphen
             .toLowerCase()
     ); // Convert to lowercase
+}
+
+/**
+ * Splits a description into its text and its "more info" link: a paragraph that is only a URL (by convention the last
+ * one), such as an MDN reference. The docs show it as a separate link instead of in the text.
+ */
+function splitMoreInfo(description: string | undefined): { description?: string; moreInfo?: string } {
+    if (!description) return { description };
+    const paragraphs = description.split(/\n\s*\n/);
+    const index = paragraphs.findIndex((paragraph) => /^https?:\/\/\S+$/.test(paragraph.trim()));
+    if (index === -1) return { description };
+    const moreInfo = paragraphs[index].trim();
+    const rest = paragraphs
+        .filter((_, i) => i !== index)
+        .join('\n\n')
+        .trim();
+    return { description: rest || undefined, moreInfo };
 }
 
 const ENUM_SIZE_ORDER = [
@@ -227,6 +258,17 @@ function generateComponentMeta({
           }
         : undefined;
 
+    const phase = (
+        COMPONENT_PHASE_ORDER.includes(componentDoc.phase as ComponentPhase) ? componentDoc.phase : 'Backlog'
+    ) as ComponentPhase;
+
+    const examplePath = path.join(dir, `${name}Example.tsx`);
+    const example = fs.existsSync(examplePath) ? fs.readFileSync(examplePath, 'utf-8') : '';
+
+    // Mirrors `showExample` in the docs' useComponentDemo.ts: `hideDemo` hides any demo, and a Utility has one only when
+    // its example gives a `render`. UIProvider's example adds code sections and no render, so its page has no demo.
+    const hasDemo = !/\bhideDemo:\s*true\b/.test(example) && (phase !== 'Utility' || /\brender:/.test(example));
+
     return {
         description: componentDoc.description,
         file: componentFile.split(srcDir)[1],
@@ -234,15 +276,32 @@ function generateComponentMeta({
         slug,
         dependencies,
         usage,
-        hasExample: fs.existsSync(path.join(dir, `${name}Example.tsx`)),
+        hasExample: fs.existsSync(examplePath),
+        hasDemo,
         css,
         hasTouchTarget: css.includes('data-touch-target'),
         element: componentElement(content, name),
-        phase: (COMPONENT_PHASE_ORDER.includes(componentDoc.phase as ComponentPhase)
-            ? componentDoc.phase
-            : 'Backlog') as ComponentPhase,
+        phase,
         generated: 'generated' in componentDoc,
+        ptrnOnly: 'ptrnOnly' in componentDoc,
+        uswdsSimilar: uswdsSimilar(componentDoc.uswdsSimilar),
     } as ComponentMeta;
+}
+
+/**
+ * The `@uswdsSimilar` tag's USWDS component names (`Date picker, Date range picker`) with their pages. Every USWDS
+ * component page lives at its name, lowercased and hyphenated, under /components/.
+ */
+function uswdsSimilar(names: string | undefined): UswdsComponent[] | undefined {
+    const list = names
+        ?.split(',')
+        .map((name) => name.trim())
+        .filter(Boolean)
+        .map((name) => ({
+            name,
+            url: `https://designsystem.digital.gov/components/${name.toLowerCase().replace(/\s+/g, '-')}/`,
+        }));
+    return list?.length ? list : undefined;
 }
 
 async function generateUtilityMeta(utilityFile: string): Promise<UtilityMeta | null> {
@@ -443,19 +502,26 @@ function generateTypes() {
             parent: string;
         },
     ): TypeProperty | undefined => {
-        // the auto-generated types aren't always correct, so we need to fix them
-        const jsDoc = definition.description
-            ? context.componentFile?.jsDocs?.find(({ id }) => id === kebabCase(definition.description!))
+        // The generator keeps a prop's description and @default but drops custom tags (@example, @exampleType,
+        // @options), so they are read back from the JSDoc that carries the same description. A prop merged in from
+        // another component's type (TextareaField's props from Textarea) has that JSDoc in the other component's file,
+        // so every component file is searched after the type's own.
+        const descriptionId = definition.description ? kebabCase(definition.description) : undefined;
+        const jsDoc = descriptionId
+            ? (context.componentFile?.jsDocs?.find(({ id }) => id === descriptionId) ??
+              componentFiles.flatMap((file) => file.jsDocs ?? []).find(({ id }) => id === descriptionId))
             : undefined;
 
-        const type = definition.type?.toString();
+        // A JSDoc @type keeps its braces. A braced union, such as `{'off' | 'on' | string}`, is the short list of common
+        // values a prop with a huge union shows instead (autoComplete), so the braces go; an object type keeps them.
+        const type = definition.type?.toString().replace(/^\{([^:]*\|[^:]*)\}$/, '$1');
 
         const arrayType = type?.match(/Array<(.+)>/)?.[1];
 
         const next: TypeProperty = {
             name,
             required: required?.includes(name),
-            description: jsDoc?.description || definition.description,
+            ...splitMoreInfo(jsDoc?.description || definition.description),
             default: definition.default === 'undefined' ? undefined : definition.default,
             type,
             exampleType: jsDoc?.exampleType,
@@ -611,6 +677,16 @@ async function createMeta() {
     for (const component of componentsMeta) {
         const file = componentFiles.find((f) => f.name === component.name);
         if (file) component.spec = await loadSpec(file.dir, component.name);
+    }
+
+    // A generated field wrapper (OTPInputField) is ptrn only when the control it wraps (OTPInput) is, and is like the same
+    // USWDS components.
+    for (const component of componentsMeta) {
+        if (!component.generated || !component.name.endsWith('Field')) continue;
+        const control = componentsMeta.find((c) => `${c.name}Field` === component.name);
+        if (!control?.ptrnOnly) continue;
+        component.ptrnOnly = true;
+        if (control.uswdsSimilar) component.uswdsSimilar = control.uswdsSimilar;
     }
 
     componentsMeta.sort((a, b) => a.name.localeCompare(b.name));

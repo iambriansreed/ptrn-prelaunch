@@ -41,6 +41,13 @@ describe('Select (RTL)', () => {
 
         expect(screen.getByText('Select an option')).toBeInTheDocument();
     });
+
+    // aria-errormessage is only read when the control is aria-invalid.
+    it('marks the combobox aria-invalid when invalid', () => {
+        render(<Subject invalid />);
+
+        expect(control()).toHaveAttribute('aria-invalid', 'true');
+    });
 });
 
 describeBehaviors(spec, {
@@ -187,6 +194,31 @@ describeBehaviors(spec, {
             </>,
         );
         expect(control()).toHaveAccessibleName('Destination Gamma');
+    },
+    native: async () => {
+        const user = userEvent.setup();
+        const onChange = jest.fn();
+        render(
+            <Field controlId="native-letter" label="Letter">
+                <Subject id="native-letter" invalid native onChange={onChange} required />
+            </Field>,
+        );
+
+        const select = screen.getByRole('combobox', { name: 'Letter' }) as HTMLSelectElement;
+        expect(select.tagName).toBe('SELECT');
+        expect(select).toHaveAttribute('name', 'letter');
+        expect(select).toBeRequired();
+        expect(select).toHaveAttribute('aria-invalid', 'true');
+        expect([...select.options].map((option) => [option.value, option.text])).toEqual([
+            ['', 'Pick one'],
+            ['a', 'Alpha'],
+            ['b', 'Beta'],
+            ['c', 'Gamma'],
+        ]);
+        expect(select.options[2]).toBeDisabled();
+
+        await user.selectOptions(select, 'c');
+        expect(onChange).toHaveBeenCalledWith('c', expect.anything());
     },
     'axe-clean': async () => {
         for (const preset of presets) {

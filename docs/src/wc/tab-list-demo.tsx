@@ -1,19 +1,31 @@
 import checkCircleOutline from '@ptrn/icons/CheckCircleOutline.svg?raw';
 import favorite from '@ptrn/icons/Favorite.svg?raw';
 import favoriteBorder from '@ptrn/icons/FavoriteBorder.svg?raw';
+import help from '@ptrn/icons/Help.svg?raw';
+import helpOutline from '@ptrn/icons/HelpOutline.svg?raw';
+import mail from '@ptrn/icons/Mail.svg?raw';
+import mailOutline from '@ptrn/icons/MailOutline.svg?raw';
+import notifications from '@ptrn/icons/Notifications.svg?raw';
+import notificationsNone from '@ptrn/icons/NotificationsNone.svg?raw';
 import star from '@ptrn/icons/Star.svg?raw';
 import starOutline from '@ptrn/icons/StarOutline.svg?raw';
 import { cloneElement, isValidElement, ReactNode } from 'react';
 
 /**
- * Icon helpers for the demos of the tab lists (TabGroup, SegmentedControl), whose options carry icons. The live demo
- * receives icons as React elements; the markup generator receives icon names and must answer synchronously, so it
- * writes out the raw markup of the icons the presets use and points at the file for any other.
+ * Icon helpers for the demos of the tab lists (TabGroup, SegmentedControl, BottomNavigation), whose options carry
+ * icons. The live demo receives icons as React elements; the markup generator receives icon names and must answer
+ * synchronously, so it writes out the raw markup of the icons the presets use and points at the file for any other.
  */
 const RAW: Record<string, string> = {
     CheckCircleOutline: checkCircleOutline,
     Favorite: favorite,
     FavoriteBorder: favoriteBorder,
+    Help: help,
+    HelpOutline: helpOutline,
+    Mail: mail,
+    MailOutline: mailOutline,
+    Notifications: notifications,
+    NotificationsNone: notificationsNone,
     Star: star,
     StarOutline: starOutline,
 };

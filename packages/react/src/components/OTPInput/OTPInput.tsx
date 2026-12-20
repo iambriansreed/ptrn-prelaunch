@@ -64,6 +64,8 @@ export type OTPInputProps = CommonProps<'size'> &
  *
  * @name OTPInput
  * @phase Stable
+ * @ptrnOnly
+ * @uswdsSimilar Text input, Input mask
  */
 export function OTPInput({
     defaultValue = '',

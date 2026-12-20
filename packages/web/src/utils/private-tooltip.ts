@@ -1,4 +1,5 @@
 import { html } from 'lit';
+import { touchedRecently, watchTouch } from './touch';
 
 /**
  * A private tooltip for the elements here that need one inside their own shadow root: an icon-only button's visible
@@ -35,8 +36,11 @@ function place(trigger: Element, tip: HTMLElement) {
 
 const shown = new Map<HTMLElement, () => void>();
 
+watchTouch();
+
 export function showTooltip(trigger: Element, tip: HTMLElement | null | undefined) {
-    if (!tip || shown.has(tip) || !tip.isConnected) return;
+    // A tap fires mouseover and focus but no mouseleave, so on touch the tooltip would stick; it is hover help only.
+    if (!tip || shown.has(tip) || !tip.isConnected || touchedRecently()) return;
     tip.showPopover();
     place(trigger, tip);
     const follow = () => place(trigger, tip);

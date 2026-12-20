@@ -89,7 +89,7 @@
     position: fixed;
     inset: auto;
     margin: 0;
-    padding: 0 var(--usa-spacing-2) 0 0;
+    padding: 0;
     width: fit-content;
     max-width: 100%;
     max-height: calc(var(--list-item-height) * 5);
@@ -121,6 +121,16 @@
     &:focus-visible {
         outline: solid var(--usa-spacing-2px) var(--theme-global-focus-color);
         isolation: isolate;
+    }
+
+    // As React's ListItem: the row a pointer is over, or the keyboard moved to, is filled.
+    &[data-active],
+    &:hover {
+        background-color: var(--usa-color-black-transparent-10);
+    }
+
+    &:active {
+        background-color: var(--usa-color-black-transparent-20);
     }
 
     [data-leading],

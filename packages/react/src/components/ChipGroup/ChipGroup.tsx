@@ -30,6 +30,8 @@ export type ChipGroupProps = {
  *
  * @name ChipGroup
  * @phase Stable
+ * @ptrnOnly
+ * @uswdsSimilar Button group
  */
 export function ChipGroup({ overflow = 'wrap', items }: ChipGroupProps) {
     return (

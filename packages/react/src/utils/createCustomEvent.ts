@@ -35,7 +35,9 @@ export function createCustomEvent<TDetail extends CustomEventDetail>(
             document.dispatchEvent(new CustomEvent<TDetail>(eventName, { detail }));
         },
         useEventListener(listener: CustomEventHandler<TDetail>) {
-            useEventListener(eventName, (event) => listener((event as CustomEvent<TDetail>).detail), document);
+            // No document while a page renders on the server; the listener is only added in the browser anyway.
+            const target = typeof document === 'undefined' ? undefined : document;
+            useEventListener(eventName, (event) => listener((event as CustomEvent<TDetail>).detail), target);
         },
     };
 }

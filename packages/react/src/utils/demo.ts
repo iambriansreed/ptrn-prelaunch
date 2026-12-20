@@ -1,4 +1,4 @@
-import { CSSProperties, isValidElement, ReactElement, ReactNode } from 'react';
+import { CSSProperties, Fragment, isValidElement, ReactElement, ReactNode } from 'react';
 
 import { AlertVariant, DataProps } from '-/types/common';
 import { ComponentMeta, TypeProperty } from '-/types/meta';
@@ -216,7 +216,13 @@ export function componentToString<Props extends Record<string, any> = Record<str
     propsMeta?: TypePropertyDemo[],
     typesMeta?: { name: string; properties?: TypeProperty[] }[],
 ): string {
+    // Markup children (plain HTML elements, text and fragments, as Prose and CardSummary presets pass) print between
+    // the tags, as someone would write them, rather than as a children prop.
+    const { children } = propState;
+    const childrenJsx = children !== undefined && isMarkup(children) ? markupToJsx(children) : undefined;
+
     const propsString = Object.entries(propState)
+        .filter(([key]) => !(key === 'children' && childrenJsx !== undefined))
         .map(([key, value]) => {
             const propMeta = propsMeta?.find((prop) => prop.name === key);
 
@@ -250,7 +256,53 @@ export function componentToString<Props extends Record<string, any> = Record<str
         .filter(Boolean)
         .join('\n');
 
+    if (childrenJsx !== undefined) return `<${componentName}\n${propsString}\n>\n${childrenJsx}\n</${componentName}>`;
     return `<${componentName}\n${propsString}\n/>`;
+}
+
+/**
+ * Whether a node is only text, plain HTML elements, fragments and named components with plain props (a Link inside a
+ * list, as the CardSummary presets pass), which print exactly as JSX.
+ */
+function isMarkup(node: unknown): boolean {
+    if (node === null || node === undefined || typeof node === 'boolean') return true;
+    if (typeof node === 'string' || typeof node === 'number') return true;
+    if (Array.isArray(node)) return node.every(isMarkup);
+    if (!isValidElement(node)) return false;
+    if (typeof node.type !== 'string' && node.type !== Fragment && !elementName(node.type)) return false;
+    const { children, ...props } = node.props as Record<string, unknown>;
+    return (
+        isMarkup(children) &&
+        Object.values(props).every((value) => ['string', 'number', 'boolean'].includes(typeof value))
+    );
+}
+
+/** Markup (see isMarkup) as JSX source. */
+function markupToJsx(node: unknown): string {
+    if (node === null || node === undefined || typeof node === 'boolean') return '';
+    if (typeof node === 'string') return /[{}<>]/.test(node) ? `{${JSON.stringify(node)}}` : node;
+    if (typeof node === 'number') return String(node);
+    if (Array.isArray(node)) return node.map(markupToJsx).join('');
+    const element = node as React.ReactElement<Record<string, unknown>>;
+    const { children, ...props } = element.props;
+    const inner = markupToJsx(children);
+    if (element.type === Fragment) return `<>${inner}</>`;
+    const tag = typeof element.type === 'string' ? element.type : elementName(element.type);
+    const attributes = Object.entries(props)
+        .filter(([, value]) => value !== undefined)
+        .map(([key, value]) => (typeof value === 'string' ? ` ${key}="${value}"` : ` ${key}={${value}}`))
+        .join('');
+    return inner ? `<${tag}${attributes}>${inner}</${tag}>` : `<${tag}${attributes} />`;
+}
+
+/** A component's name as it is written in JSX: its displayName, or the name of its function or forwardRef render. */
+function elementName(type: unknown): string | undefined {
+    if (typeof type === 'function') return (type as { displayName?: string }).displayName || type.name || undefined;
+    if (type && typeof type === 'object') {
+        const component = type as { displayName?: string; render?: { name?: string } };
+        return component.displayName || component.render?.name || undefined;
+    }
+    return undefined;
 }
 
 /**

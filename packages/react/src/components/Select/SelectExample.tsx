@@ -34,6 +34,24 @@ export const presets: Preset<SelectProps>[] = [
             name: 'demo-select',
             value: '',
             menuWidth: '',
+            native: false,
+        },
+    },
+    {
+        label: 'Native',
+        propState: {
+            options: [
+                { value: 'al', label: 'Alabama' },
+                { value: 'ak', label: 'Alaska' },
+                { value: 'az', label: 'Arizona' },
+                { value: 'ar', label: 'Arkansas' },
+                { value: 'ca', label: 'California' },
+                { value: 'co', label: 'Colorado' },
+            ],
+            name: 'demo-select-native',
+            value: '',
+            menuWidth: '',
+            native: true,
         },
     },
     {
@@ -62,6 +80,7 @@ export const presets: Preset<SelectProps>[] = [
             name: 'demo-select-long',
             value: '',
             menuWidth: '',
+            native: false,
         },
     },
     {
@@ -85,6 +104,7 @@ export const presets: Preset<SelectProps>[] = [
             name: 'demo-select-tags',
             value: 'standard',
             menuWidth: '',
+            native: false,
         },
     },
     {
@@ -103,6 +123,7 @@ export const presets: Preset<SelectProps>[] = [
             name: 'demo-select-trailing',
             value: '',
             menuWidth: '',
+            native: false,
         },
     },
     {
@@ -134,6 +155,7 @@ export const presets: Preset<SelectProps>[] = [
             name: 'demo-select-avatar',
             value: '',
             menuWidth: '',
+            native: false,
         },
     },
 ];

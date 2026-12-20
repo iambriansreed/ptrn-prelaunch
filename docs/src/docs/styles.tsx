@@ -1,4 +1,5 @@
 import { Page } from 'components/Page';
+import { Ptrn } from 'components/Ptrn';
 import { Syntax } from 'components/Syntax';
 import { EXTERNAL_LINK_PROPS } from 'utils/externalLink';
 
@@ -9,11 +10,11 @@ export function Stylesheets() {
             <p>
                 The styles use the U.S. Web Design System design tokens, exported from its Design Kit in Figma as custom
                 properties. There are seven themes: <code>default</code> and <code>project-theme</code> from the kit,
-                and five color themes ptrn derives from <code>default</code> (<code>forest</code>, <code>lagoon</code>,{' '}
-                <code>plum</code>, <code>berry</code> and <code>clay</code>), each with its own palette and corner
-                shape. Every theme also has a dark version, named with <code>-dark</code> (<code>default-dark</code>,{' '}
-                <code>forest-dark</code> and so on). The page uses <code>default</code> until a{' '}
-                <code>data-uswds-theme</code> attribute picks another one, on the <code>html</code> element or on any
+                and five color themes <Ptrn /> derives from <code>default</code> (<code>forest</code>,{' '}
+                <code>lagoon</code>, <code>plum</code>, <code>berry</code> and <code>clay</code>), each with its own
+                palette and corner shape. Every theme also has a dark version, named with <code>-dark</code> (
+                <code>default-dark</code>, <code>forest-dark</code> and so on). The page uses <code>default</code> until
+                a <code>data-uswds-theme</code> attribute picks another one, on the <code>html</code> element or on any
                 other element.
             </p>
             <div>
@@ -22,21 +23,21 @@ export function Stylesheets() {
 
             <h3 title="Style providers">Providers</h3>
             <p>
-                If you are using <strong>@ptrn/react</strong> React components, render the style provider once, inside{' '}
-                <code>UIProvider</code>. It adds the tokens, the <code>default</code> theme and its dark version and the
-                base styles to the page, and loads each other theme the first time <code>UIProvider</code> switches to
-                it, so an app&apos;s bundle does not carry every theme. <code>UIProvider</code> sets{' '}
-                <code>data-uswds-theme</code> on <code>html</code> from its <code>theme</code>. Pass <code>themes</code>{' '}
-                to load a theme at once, for a part of the page that sets its own <code>data-uswds-theme</code>.
+                If you are using <strong>@ptrn/react</strong> React components, <code>UIProvider</code> loads the
+                styles: it renders a <code>StylesProvider</code> that adds the tokens, the <code>default</code> theme
+                and its dark version and the base styles to the page, and loads each other theme the first time{' '}
+                <code>UIProvider</code> switches to it, so an app&apos;s bundle does not carry every theme.{' '}
+                <code>UIProvider</code> sets <code>data-uswds-theme</code> on <code>html</code> from its{' '}
+                <code>theme</code>. Pass <code>{'styles={{ themes: [...] }}'}</code> to load a theme at once, for a part
+                of the page that sets its own <code>data-uswds-theme</code>, or <code>{'styles={false}'}</code> to load
+                the stylesheets yourself.
             </p>
             <Syntax
-                code={`import { StylesProvider } from '@ptrn/react/StylesProvider';
-import { UIProvider } from '@ptrn/react/UIProvider';
+                code={`import { UIProvider } from '@ptrn/react/UIProvider';
 
 createRoot(document.getElementById('root')!).render(
     <StrictMode>
         <UIProvider>
-            <StylesProvider />
             <RouterProvider router={router} />
         </UIProvider>
     </StrictMode>,
@@ -64,7 +65,7 @@ createRoot(document.getElementById('root')!).render(
 
             <h3>Custom properties plugin</h3>
             <p>
-                For ptrn interface work we use the{' '}
+                For <Ptrn /> interface work we use the{' '}
                 <a
                     href="https://marketplace.visualstudio.com/items?itemName=vunguyentuan.vscode-css-variables"
                     {...EXTERNAL_LINK_PROPS}

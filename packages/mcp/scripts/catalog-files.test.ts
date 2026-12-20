@@ -43,7 +43,7 @@ describe('scripts/catalog-files.ts - renderCatalogFiles', () => {
             description: 'A clickable component.',
             phase: 'Stable',
             import: '@ptrn/react/Button',
-            docs: 'https://example.test/button',
+            docs: 'https://example.test/components/button',
             url: 'https://example.test/catalog/components/Button.json',
         });
         assert.equal(index.version, '1.2.3');

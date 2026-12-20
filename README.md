@@ -49,10 +49,10 @@ The styles use the U.S. Web Design System design tokens, exported from its Desig
 @import '@ptrn/styles/themes/default.css';
 ```
 
-Or, in React, render the styles provider, which loads every theme. `UIProvider` picks one with `data-uswds-theme` on `<html>`:
+Or, in React, wrap the app in `UIProvider`, which loads the tokens and themes and picks one with `data-uswds-theme` on `<html>`:
 
 ```tsx
-import { StylesProvider } from '@ptrn/react/StylesProvider';
+import { UIProvider } from '@ptrn/react/UIProvider';
 ```
 
 ## Attribution

@@ -1,5 +1,6 @@
 import arrowDown from '@ptrn/icons/ExpandMore.svg';
 import { PropertyValues, html, nothing } from 'lit';
+import { live } from 'lit/directives/live.js';
 import { styleMap } from 'lit/directives/style-map.js';
 import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import { define } from '../../utils/define';
@@ -56,7 +57,7 @@ const cloneSlot = (item: Element, slot: string) =>
  * The name is a label followed by the current option or the placeholder, so the value is always read: `label` through
  * `aria-labelledby` ("Country Canada"), else `aria-label`, else the option alone.
  *
- * Escape also closes the list.
+ * Escape also closes the list. `native` renders a real `<select>` instead, as USWDS does.
  *
  * @fires {CustomEvent<{ value: string }>} ptrn-change - After the user chooses an option.
  * @element ptrn-select
@@ -69,6 +70,7 @@ export class PtrnSelect extends FieldControl {
         size: { type: String, reflect: true },
         scrollLimit: { type: Number, attribute: 'scroll-limit' },
         menuWidth: { type: String, attribute: 'menu-width' },
+        native: { type: Boolean, reflect: true },
         _options: { state: true },
         _active: { state: true },
     };
@@ -85,6 +87,12 @@ export class PtrnSelect extends FieldControl {
     declare scrollLimit: number | undefined;
     /** The width of the list, as a length. Without it the list is as wide as the control. */
     declare menuWidth: string;
+    /**
+     * Renders a native `<select>`, as USWDS does, instead of the custom list: the browser draws the list, with the
+     * platform picker on phones. Options show their label only (no `sub-text` or slots), and the placeholder is an
+     * empty first option.
+     */
+    declare native: boolean;
     declare _options: Option[];
     /** The id of the active option; the list is open while there is one. */
     declare _active: string | null;
@@ -101,6 +109,7 @@ export class PtrnSelect extends FieldControl {
         this.size = 'medium';
         this.scrollLimit = undefined;
         this.menuWidth = '';
+        this.native = false;
         this._options = [];
         this._active = null;
     }
@@ -316,7 +325,65 @@ export class PtrnSelect extends FieldControl {
         </div>`;
     }
 
+    /** With `native`, the element mirrors the validity of its `<select>`. */
+    protected get _validityAnchor() {
+        return this.native ? (this.renderRoot?.querySelector<HTMLSelectElement>('[data-native-select]') ?? null) : null;
+    }
+
+    private _renderNative() {
+        const aria = this._controlAria;
+        const disabled = this._isDisabled;
+        return this._renderField(
+            html`<span
+                data-native
+                data-ptrn="select"
+                data-size=${this.size || 'medium'}
+                ?data-disabled=${disabled}
+                ?data-empty=${!this._selected}
+                ?data-invalid=${this._isInvalid}
+                ?data-readonly=${this.readOnly}
+            >
+                <select
+                    aria-describedby=${aria.describedBy}
+                    aria-errormessage=${aria.errorMessage}
+                    aria-invalid=${aria.invalid}
+                    aria-label=${this.ariaLabel || nothing}
+                    aria-readonly=${this.readOnly ? 'true' : nothing}
+                    data-native-select
+                    id=${FIELD_IDS.control}
+                    .value=${live(this.value)}
+                    ?disabled=${disabled}
+                    ?required=${this.required}
+                    @change=${(event: Event) => {
+                        const select = event.target as HTMLSelectElement;
+                        // A select has no read-only state, so a read-only one keeps its value.
+                        if (this.readOnly) {
+                            select.value = this.value;
+                            return;
+                        }
+                        this.value = select.value;
+                        this._emitChange(this.value);
+                    }}
+                >
+                    <option value="" ?selected=${!this._selected}>${this.placeholder}</option>
+                    ${this._options.map(
+                        (option) =>
+                            html`<option
+                                value=${option.value}
+                                ?disabled=${option.disabled}
+                                ?selected=${option.value === this.value}
+                            >
+                                ${option.label}
+                            </option>`,
+                    )}
+                </select>
+                ${unsafeSVG(arrowDown)}
+            </span>`,
+        );
+    }
+
     render() {
+        if (this.native) return html`${this._renderNative()}<slot hidden></slot>`;
         const selected = this._selected;
         const disabled = this._isDisabled;
         const aria = this._controlAria;

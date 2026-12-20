@@ -71,7 +71,7 @@ export function ComponentProvider({ children, component }: PropsWithChildren<{ c
     const { name, defaultState, presets, functionProps } = component;
     const key = `ptrn-${VERSION}.${BUILD}-${name}`;
 
-    const [propState, setPropStateBase, resetPropState, hasPropStore] = useStoreState<Record<string, any>>(
+    const [propState, setPropStateBase, resetPropState] = useStoreState<Record<string, any>>(
         `${key}-prop-state`,
         defaultState,
         removeReactNodes,
@@ -91,12 +91,6 @@ export function ComponentProvider({ children, component }: PropsWithChildren<{ c
     }, []);
 
     const [changed, setChanged] = useState(!deepEqualObjects(propState, defaultState));
-
-    useEffect(() => {
-        if (hasPropStore())
-            console.warn('Component property state loaded from store. Reset all state to clear.', propState);
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []);
 
     const resetAllState = useCallback(() => {
         setChanged(false);

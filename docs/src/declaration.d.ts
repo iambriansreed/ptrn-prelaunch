@@ -13,3 +13,6 @@ interface ImportMeta {
         options: { eager: true; import?: string; query?: string },
     ): Record<string, T>;
 }
+
+/** The monorepo's last commit date (ISO 8601), set by `define` in vite.config.ts when the site is built. */
+declare const __REPO_UPDATED__: string;

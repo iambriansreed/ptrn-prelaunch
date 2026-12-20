@@ -29,7 +29,7 @@ const PAGES = [
     '/changelog',
     '/colors',
     '/hooks',
-    ...components.map((component) => `/${component.slug}`),
+    ...components.map((component) => `/components/${component.slug}`),
 ];
 
 test.use({ viewport: { width: 320, height: 720 }, isMobile: true, hasTouch: true });
@@ -122,5 +122,5 @@ test('the menu opens the navigation on a phone', async ({ page }) => {
     await page.getByRole('button', { name: 'Menu' }).click();
     const navigation = page.getByRole('dialog', { name: 'Navigation' });
     await expect(navigation).toBeVisible();
-    await expect(navigation.getByRole('menuitem').first()).toBeVisible();
+    await expect(navigation.getByRole('link').first()).toBeVisible();
 });

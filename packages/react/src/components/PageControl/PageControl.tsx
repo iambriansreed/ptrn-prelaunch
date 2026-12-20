@@ -44,6 +44,8 @@ export type DotSize = 'medium' | 'small' | 'x-small';
  *
  * @name PageControl
  * @phase Stable
+ * @ptrnOnly
+ * @uswdsSimilar Pagination
  */
 export function PageControl({ currentPage: currentProp, numPages: numPagesProp, variant = 'flat' }: PageControlProps) {
     const numPages = Number(numPagesProp);

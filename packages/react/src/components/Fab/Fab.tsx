@@ -56,6 +56,8 @@ export type FabProps<As extends ElementType = ElementType> = Pick<
  *
  * @name Fab
  * @phase Stable
+ * @ptrnOnly
+ * @uswdsSimilar Button
  */
 export function Fab<As extends ElementType = ElementType>(props: AriaAttributes & ElementProps<FabProps<As>, As>) {
     const {

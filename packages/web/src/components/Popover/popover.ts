@@ -15,10 +15,10 @@ export type PopoverActionDetail = { action: 'primary' | 'secondary' };
 /**
  * Brief message that provides additional guidance and helps users perform an action if needed.
  *
- * Wrap the trigger: `<ptrn-popover header="Title" content="Message"><button>Open</button></ptrn-popover>`. The first
- * child element is the trigger; clicking it opens a panel next to it in a popover in the top layer, with an arrow, a
- * close button and up to two actions. Focus moves into the panel and stays there while it is open; the close button and
- * Escape close it and return focus to the trigger, and a click outside closes it.
+ * Wrap the trigger: `<ptrn-popover header="Title" content="Message"><ptrn-button>Open</ptrn-button></ptrn-popover>`.
+ * The first child element is the trigger; clicking it opens a panel next to it in a popover in the top layer, with an
+ * arrow, a close button and up to two actions. Focus moves into the panel and stays there while it is open; the close
+ * button and Escape close it and return focus to the trigger, and a click outside closes it.
  *
  * The trigger's `aria-describedby` names the panel's text, which the element keeps in a hidden `<span
  * slot="description">` child of its own, because the attribute cannot reach into a shadow root.
