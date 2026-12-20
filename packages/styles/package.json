@@ -66,8 +66,8 @@
         "./fonts.google.css": "./fonts.google.css"
     },
     "devDependencies": {
-        "style-dictionary": "^5.7.0",
-        "tsx": "^4.23.15"
+        "style-dictionary": "^5.8.1",
+        "tsx": "^4.23.16"
     },
     "type": "module",
     "types": "./tokens.d.ts",
