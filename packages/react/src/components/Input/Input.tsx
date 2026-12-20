@@ -3,9 +3,9 @@ import { SvgCancel } from '@ptrn/icons/Cancel';
 import { HTMLInputAutoCompleteAttribute, HTMLInputTypeAttribute, ReactNode, useMemo, useRef } from 'react';
 import { Button } from '-/components/Button';
 import { CharacterCount, characterCountHintId, isOverCharacterCount } from '-/components/CharacterCount';
+import { filterMaskKey, InputMask, InputMaskValue, nextMaskedValue, resolveInputMask } from '-/components/InputMask';
 import { ValidationChecklist, ValidationRequirement, validationChecklistId } from '-/components/ValidationChecklist';
 import { useId } from '-/hooks/useId';
-import { filterMaskKey, InputMask, InputMaskValue, nextMaskedValue, resolveInputMask } from '-/components/InputMask';
 import { useTimeout } from '-/hooks/useTimeout';
 import { CommonProps, ElementProps, SetRef, FieldControlProps } from '-/types/common';
 

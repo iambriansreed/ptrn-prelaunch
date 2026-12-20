@@ -1,4 +1,4 @@
-/* eslint-disable @cspell/spellchecker */
+ 
 import { CountryCode } from 'libphonenumber-js';
 
 export type SupportedCountryCode = keyof CountryCodeData;
