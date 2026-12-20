@@ -89,7 +89,7 @@ export type DatePickerRangeProps = CommonProps<'disabled' | 'id' | 'readOnly' | 
  *     };
  *
  * @name DatePickerRange
- * @phase Dev
+ * @phase Stable
  */
 export function DatePickerRange({
     id: idProp,

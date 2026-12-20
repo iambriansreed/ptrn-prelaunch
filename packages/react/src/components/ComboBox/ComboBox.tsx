@@ -110,7 +110,7 @@ function filterOptions(items: Item[], query: string) {
  *     };
  *
  * @name ComboBox
- * @phase Dev
+ * @phase Stable
  */
 export function ComboBox({
     options,

@@ -2,8 +2,8 @@ import { LitElement, PropertyValues, css } from 'lit';
 import { define } from '../../utils/define';
 
 /**
- * One result a `ptrn-search` can offer. It renders nothing itself: the search draws the results that match the
- * query in its own list.
+ * One result a `ptrn-search` can offer. It renders nothing itself: the search draws the results that match the query in
+ * its own list.
  *
  * @element ptrn-search-item
  */

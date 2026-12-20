@@ -38,15 +38,15 @@ const COPY = {
  *
  * How the React props carry over:
  *
- * | React                | Web Component                       | Note                                               |
- * | -------------------- | ----------------------------------- | -------------------------------------------------- |
- * | `domain`, `lang`     | `domain`, `lang` attributes         | `lang` keeps its HTML meaning.                     |
- * | `agencies[]`         | child `<ptrn-identifier-agency>`s   | `name` and `href` on each, parent agency first.    |
- * | `agencies[].logo`    | elements in the `logo` slot         | Decorative: give an `img` an empty `alt`.          |
- * | `links[]`            | child `<ptrn-identifier-link>`s     | `label` and `href` on each.                        |
- * | `usaGov` (true)      | `hide-usa-gov` attribute            | A boolean attribute cannot default to true.        |
- * | `usaGovTarget`       | `usa-gov-target` attribute          | `_blank` adds `rel="noopener noreferrer"`.         |
- * | `taxpayerDisclaimer` | `taxpayer-disclaimer` attribute     |                                                    |
+ * | React                | Web Component                     | Note                                            |
+ * | -------------------- | --------------------------------- | ----------------------------------------------- |
+ * | `domain`, `lang`     | `domain`, `lang` attributes       | `lang` keeps its HTML meaning.                  |
+ * | `agencies[]`         | child `<ptrn-identifier-agency>`s | `name` and `href` on each, parent agency first. |
+ * | `agencies[].logo`    | elements in the `logo` slot       | Decorative: give an `img` an empty `alt`.       |
+ * | `links[]`            | child `<ptrn-identifier-link>`s   | `label` and `href` on each.                     |
+ * | `usaGov` (true)      | `hide-usa-gov` attribute          | A boolean attribute cannot default to true.     |
+ * | `usaGovTarget`       | `usa-gov-target` attribute        | `_blank` adds `rel="noopener noreferrer"`.      |
+ * | `taxpayerDisclaimer` | `taxpayer-disclaimer` attribute   |                                                 |
  *
  * @element ptrn-identifier
  * @slot logo - The agency logos or seals, in the order of the agencies. They are decorative.
@@ -127,9 +127,9 @@ export class PtrnIdentifier extends LitElement {
     private _renderAgencies(text: (typeof COPY)['en' | 'es']) {
         return this._agencies.map(
             (agency, index) =>
-                html`${index > 0 ? ` ${text.and} ` : ''}${agency.href
-                    ? html`<a href=${agency.href}>${agency.name}</a>`
-                    : html`<span>${agency.name}</span>`}`,
+                html`${index > 0 ? ` ${text.and} ` : ''}${
+                    agency.href ? html`<a href=${agency.href}>${agency.name}</a>` : html`<span>${agency.name}</span>`
+                }`,
         );
     }
 
@@ -144,32 +144,37 @@ export class PtrnIdentifier extends LitElement {
                 <div data-identity>
                     <p data-domain>${this.domain}</p>
                     <p data-official>
-                        ${text.officialOf} ${this._renderAgencies(text)}${this.taxpayerDisclaimer
-                            ? html`. <span data-disclaimer>${text.disclaimer}</span>`
-                            : nothing}
+                        ${text.officialOf}
+                        ${this._renderAgencies(text)}${
+                            this.taxpayerDisclaimer ? html`. <span data-disclaimer>${text.disclaimer}</span>` : nothing
+                        }
                     </p>
                 </div>
             </section>
-            ${this._links.length
-                ? html`<nav aria-label=${text.links} data-links>
-                      <ul>
-                          ${this._links.map((link) => html`<li><a href=${link.href}>${link.label}</a></li>`)}
-                      </ul>
-                  </nav>`
-                : nothing}
-            ${this.hideUsaGov
-                ? nothing
-                : html`<section aria-label=${text.usaGovLabel} data-usagov>
-                      <p>
-                          ${text.usaGovText}
-                          <a
-                              href=${text.usaGovHref}
-                              rel=${blank ? 'noopener noreferrer' : nothing}
-                              target=${this.usaGovTarget ?? nothing}
-                              >${text.usaGovLink}</a
-                          >
-                      </p>
-                  </section>`}
+            ${
+                this._links.length
+                    ? html`<nav aria-label=${text.links} data-links>
+                          <ul>
+                              ${this._links.map((link) => html`<li><a href=${link.href}>${link.label}</a></li>`)}
+                          </ul>
+                      </nav>`
+                    : nothing
+            }
+            ${
+                this.hideUsaGov
+                    ? nothing
+                    : html`<section aria-label=${text.usaGovLabel} data-usagov>
+                          <p>
+                              ${text.usaGovText}
+                              <a
+                                  href=${text.usaGovHref}
+                                  rel=${blank ? 'noopener noreferrer' : nothing}
+                                  target=${this.usaGovTarget ?? nothing}
+                                  >${text.usaGovLink}</a
+                              >
+                          </p>
+                      </section>`
+            }
         </div>`;
     }
 }

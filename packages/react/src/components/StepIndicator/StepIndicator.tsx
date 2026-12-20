@@ -68,7 +68,7 @@ type Status = 'complete' | 'current' | 'incomplete';
  *     />;
  *
  * @name StepIndicator
- * @phase Dev
+ * @phase Stable
  */
 export function StepIndicator({
     steps,

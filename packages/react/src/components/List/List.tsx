@@ -96,7 +96,7 @@ export type ListProps = {
  *     />;
  *
  * @name List
- * @phase Dev
+ * @phase Stable
  */
 export function List({
     items,

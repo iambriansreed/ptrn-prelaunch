@@ -51,7 +51,7 @@ export type ProcessListProps = {
  *     />;
  *
  * @name ProcessList
- * @phase Dev
+ * @phase Stable
  */
 export function ProcessList({
     items,

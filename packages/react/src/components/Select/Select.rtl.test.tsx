@@ -41,6 +41,13 @@ describe('Select (RTL)', () => {
 
         expect(screen.getByText('Select an option')).toBeInTheDocument();
     });
+
+    // aria-errormessage is only read when the control is aria-invalid.
+    it('marks the combobox aria-invalid when invalid', () => {
+        render(<Subject invalid />);
+
+        expect(control()).toHaveAttribute('aria-invalid', 'true');
+    });
 });
 
 describeBehaviors(spec, {

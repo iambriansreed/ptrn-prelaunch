@@ -28,8 +28,8 @@ type FlagByCodeComponent = ForwardRefExoticComponent<
 
 /**
  * Names that the code cannot give: an abbreviation read better in full, the sprite's misspelled code, the one retired
- * country code Intl no longer names, and the regions whose Intl name differs between JavaScript engines (Node says "Hong
- * Kong SAR China" where Chrome says "Hong Kong"), so a page rendered on a server names them as the browser does.
+ * country code Intl no longer names, and the regions whose Intl name differs between JavaScript engines (Node says
+ * "Hong Kong SAR China" where Chrome says "Hong Kong"), so a page rendered on a server names them as the browser does.
  */
 const NAMES: Partial<Record<FlagCode, string>> = {
     hk: 'Hong Kong',

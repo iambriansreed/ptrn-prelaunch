@@ -142,7 +142,7 @@ const COPY = {
  *     </div>;
  *
  * @name Identifier
- * @phase Dev
+ * @phase Stable
  */
 export function Identifier({
     domain,

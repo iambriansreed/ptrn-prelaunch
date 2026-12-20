@@ -26,7 +26,7 @@ export type DateMemorableFieldProps = ComposedFieldProps<DateMemorableProps>;
  *     };
  *
  * @name DateMemorableField
- * @phase Dev
+ * @phase Stable
  *
  * @generated
  */

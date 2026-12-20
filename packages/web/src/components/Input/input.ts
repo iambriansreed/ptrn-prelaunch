@@ -71,7 +71,8 @@ export class PtrnInput extends InputBase {
      * Formats the value as it is typed, as the USWDS input mask does: a preset (`phone`, `ssn`, `zip`, `alphanumeric`,
      * `card`) or a template of your own such as `99/99` (`9` a digit, `A` a letter, `*` either). The field writes the
      * spaces and dashes, ignores keys the mask does not take, and shows what is left to type as underscores in place of
-     * the placeholder. The mask is hidden from assistive technology, so give an example of the format in `helper-text`.
+     * the placeholder. The mask is hidden from assistive technology, so give an example of the format in
+     * `helper-text`.
      */
     declare mask: string | undefined;
     declare _hasLeading: boolean;

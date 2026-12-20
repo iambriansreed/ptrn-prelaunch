@@ -17,9 +17,7 @@ function filterOptions(options: Option[], query: string) {
     const q = query.trim().toLowerCase();
     if (!q) return options;
     const startsWith = options.filter((option) => option.label.toLowerCase().startsWith(q));
-    const contains = options.filter(
-        (option) => !startsWith.includes(option) && option.label.toLowerCase().includes(q),
-    );
+    const contains = options.filter((option) => !startsWith.includes(option) && option.label.toLowerCase().includes(q));
     return [...startsWith, ...contains];
 }
 
@@ -284,20 +282,20 @@ export class PtrnComboBox extends InputBase {
         const shown = this._shown;
         const showClear = !!this._text && this._editable;
         const trailing = html`${
-            showClear
-                ? html`<button
-                      aria-label="Clear the select contents"
-                      data-button
-                      data-combo-box-clear
-                      data-size=${this.size}
-                      data-variant="tertiary"
-                      type="button"
-                      @click=${this._clear}
-                  >
-                      <span aria-hidden="true" data-button-icon>${icon(cancelIcon)}</span>
-                  </button>`
-                : nothing
-        }<button
+                showClear
+                    ? html`<button
+                          aria-label="Clear the select contents"
+                          data-button
+                          data-combo-box-clear
+                          data-size=${this.size}
+                          data-variant="tertiary"
+                          type="button"
+                          @click=${this._clear}
+                      >
+                          <span aria-hidden="true" data-button-icon>${icon(cancelIcon)}</span>
+                      </button>`
+                    : nothing
+            }<button
                 aria-label="Toggle the dropdown list"
                 data-button
                 data-combo-box-toggle

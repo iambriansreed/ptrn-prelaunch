@@ -154,7 +154,7 @@ function group(sections: Section[]): Group[] {
  *     </div>;
  *
  * @name NavigationInPage
- * @phase Dev
+ * @phase Stable
  */
 export function NavigationInPage({
     items: itemsProp,

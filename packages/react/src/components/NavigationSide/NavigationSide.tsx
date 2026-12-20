@@ -96,7 +96,7 @@ function holdsCurrent(item: NavigationSideItem): boolean {
  *     </div>;
  *
  * @name NavigationSide
- * @phase Dev
+ * @phase Stable
  */
 export function NavigationSide({
     items,

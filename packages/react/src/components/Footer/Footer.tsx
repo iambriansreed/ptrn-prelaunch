@@ -175,7 +175,7 @@ const SOCIAL: Record<FooterSocialNetwork, { name: string; Icon: ComponentType<SV
  *     </div>;
  *
  * @name Footer
- * @phase Dev
+ * @phase Stable
  */
 export function Footer({
     variant = 'medium',

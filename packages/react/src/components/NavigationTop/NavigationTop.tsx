@@ -165,7 +165,7 @@ export type NavigationTopProps = {
  *     </div>;
  *
  * @name NavigationTop
- * @phase Dev
+ * @phase Stable
  */
 export function NavigationTop({
     title,

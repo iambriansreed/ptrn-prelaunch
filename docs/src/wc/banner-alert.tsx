@@ -38,13 +38,13 @@ function BannerAlertWc(props: Partial<BannerAlertProps>) {
             action-label={actionLabel(props)}
             alert-role={role}
             body={body}
-            heading-level={headingLevel}
-            no-icon={flag(noIcon)}
-            slim={flag(slim)}
             closable={flag(typeof onClose === 'function')}
             elevated={flag(elevated)}
             header={header}
+            heading-level={headingLevel}
+            no-icon={flag(noIcon)}
             ref={ref}
+            slim={flag(slim)}
             variant={variant}
         />
     );
