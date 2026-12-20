@@ -23,14 +23,38 @@ for (const theme of ['default', 'default-dark']) {
 
             const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze();
 
-            // Each node with axe's own summary, such as a contrast failure's colors and ratio, so CI's log says why.
-            expect(
-                violations.flatMap(({ id, nodes }) =>
-                    nodes.map(
-                        (node) => `${id}: ${node.target.join(' ')} (${node.failureSummary?.replace(/\s+/g, ' ')})`,
-                    ),
-                ),
-            ).toEqual([]);
+            // Each node with axe's own summary, such as a contrast failure's colors and ratio, and for a contrast failure
+            // what sits under the text's center, so CI's log says why.
+            const found: string[] = [];
+            for (const { id, nodes } of violations) {
+                for (const node of nodes) {
+                    const target = node.target.join(' ');
+                    const under =
+                        id === 'color-contrast'
+                            ? await page.evaluate((selector) => {
+                                  const element = document.querySelector(selector);
+                                  if (!element) return '';
+                                  element.scrollIntoView({ block: 'center', behavior: 'instant' });
+                                  const box = element.getBoundingClientRect();
+                                  return document
+                                      .elementsFromPoint(box.x + box.width / 2, box.y + box.height / 2)
+                                      .slice(0, 6)
+                                      .map((el) => {
+                                          const data = [...el.attributes]
+                                              .filter((attribute) => attribute.name.startsWith('data-'))
+                                              .map((attribute) => attribute.name)
+                                              .join(',');
+                                          return `${el.tagName.toLowerCase()}[${data}] ${getComputedStyle(el).backgroundColor}`;
+                                      })
+                                      .join(' < ');
+                              }, target)
+                            : '';
+                    found.push(
+                        `${id}: ${target} (${node.failureSummary?.replace(/\s+/g, ' ')})${under ? ` under: ${under}` : ''}`,
+                    );
+                }
+            }
+            expect(found).toEqual([]);
         });
     }
 }
