@@ -146,6 +146,7 @@ export type InputPhoneProps = Omit<FieldControlProps<string, SupportedCountryCod
  *         );
  *     };
  *
+ * @uswds Input mask
  * @name InputPhone
  * @phase Stable
  */

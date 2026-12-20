@@ -43,6 +43,7 @@ export type GridProps = {
  *         <ExamplePlaceholder label="Cell 4" />
  *     </Grid>;
  *
+ * @uswds Grid
  * @name Grid
  * @phase Utility
  */

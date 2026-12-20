@@ -58,6 +58,7 @@ export type CheckboxProps = Omit<FieldControlProps, 'onChange' | 'readOnly' | 'v
  *
  * @element
  *
+ * @uswds Checkbox
  * @name Checkbox
  * @phase Stable
  */

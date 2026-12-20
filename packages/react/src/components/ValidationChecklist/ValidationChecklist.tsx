@@ -121,6 +121,7 @@ export type ValidationChecklistProps = CommonProps<'owner'> & {
  *         );
  *     };
  *
+ * @uswds Validation
  * @name ValidationChecklist
  * @phase Utility
  */

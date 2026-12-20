@@ -61,6 +61,7 @@ export const DEFAULT_REQUIRED_NOTE = 'Fields marked (Required) must be filled in
  *         );
  *     };
  *
+ * @uswds Form
  * @name Form
  * @phase Utility
  */

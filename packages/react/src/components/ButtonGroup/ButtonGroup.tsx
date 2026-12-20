@@ -57,6 +57,7 @@ export type ButtonGroupProps = {
  *         ]}
  *     />;
  *
+ * @uswds Button group
  * @name ButtonGroup
  * @phase Stable
  */

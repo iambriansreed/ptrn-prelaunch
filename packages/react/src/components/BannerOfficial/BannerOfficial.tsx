@@ -130,6 +130,7 @@ function copy(lang: BannerOfficialLang, domain: BannerOfficialDomain): Copy {
  *         <BannerOfficial domain="gov" lang="en" />
  *     </div>;
  *
+ * @uswds Banner
  * @name BannerOfficial
  * @phase Stable
  */

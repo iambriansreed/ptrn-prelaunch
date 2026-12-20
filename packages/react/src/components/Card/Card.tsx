@@ -83,6 +83,7 @@ export type CardProps = {
  *         <p>Coral reefs, state parks and long bridges at the southern tip of the state.</p>
  *     </Card>;
  *
+ * @uswds Card
  * @name Card
  * @phase Stable
  */

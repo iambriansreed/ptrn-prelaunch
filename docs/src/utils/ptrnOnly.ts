@@ -23,3 +23,12 @@ export function ptrnOriginalSentence({ uswdsSimilar }: Pick<ComponentMeta, 'uswd
     if (!uswdsSimilar?.length) return 'This is an original ptrn component.';
     return `This is an original ptrn component, similar to USWDS ${listLinks(uswdsSimilar)}.`;
 }
+
+/**
+ * The sentence a component with a USWDS counterpart (its meta's `uswds`) ends its description with, linking the USWDS
+ * pages, so every component page leads to USWDS: this one, or the ptrn-only sentence above.
+ */
+export function uswdsSentence({ uswds }: Pick<ComponentMeta, 'uswds'>): string | undefined {
+    if (!uswds?.length) return undefined;
+    return `This is ptrn's version of USWDS ${listLinks(uswds)}.`;
+}

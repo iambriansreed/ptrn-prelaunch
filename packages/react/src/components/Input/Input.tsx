@@ -135,6 +135,7 @@ export type InputProps = CommonProps<'owner' | 'size'> &
  *         );
  *     };
  *
+ * @uswds Text input
  * @name Input
  * @phase Stable
  */

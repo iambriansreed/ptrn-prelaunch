@@ -129,6 +129,7 @@ export type BannerAlertProps = {
  *
  *
  *
+ * @uswds Alert
  * @name BannerAlert
  * @phase Stable
  */

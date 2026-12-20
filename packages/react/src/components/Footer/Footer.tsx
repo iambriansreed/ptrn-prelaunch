@@ -174,6 +174,7 @@ const SOCIAL: Record<FooterSocialNetwork, { name: string; Icon: ComponentType<SV
  *         />
  *     </div>;
  *
+ * @uswds Footer
  * @name Footer
  * @phase Stable
  */

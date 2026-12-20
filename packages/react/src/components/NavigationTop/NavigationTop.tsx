@@ -164,6 +164,7 @@ export type NavigationTopProps = {
  *         />
  *     </div>;
  *
+ * @uswds Header
  * @name NavigationTop
  * @phase Stable
  */

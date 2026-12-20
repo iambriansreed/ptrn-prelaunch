@@ -60,6 +60,7 @@ export type CheckboxGroupProps = Omit<FieldControlProps<string[]>, 'readOnly'> &
  *         );
  *     };
  *
+ * @uswds Checkbox
  * @name CheckboxGroup
  * @phase Stable
  */

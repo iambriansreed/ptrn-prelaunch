@@ -60,6 +60,7 @@ const TRAILING_ICONS: Record<NonNullable<LinkProps['trailingIcon']>, ComponentTy
  *
  *     <Link href="https://example.com/help" label="Help center" trailingIcon="external" />;
  *
+ * @uswds Link
  * @name Link
  * @phase Stable
  */

@@ -122,6 +122,7 @@ const resolveReturnFocus = (returnFocus: DialogReturnFocus | undefined) =>
  *         );
  *     };
  *
+ * @uswds Modal
  * @name Dialog
  * @phase Stable
  */

@@ -38,6 +38,7 @@ export type TagProps = {
  *
  *     <Tag label="Draft" variant="flat" color="primary" />;
  *
+ * @uswds Tag
  * @name Tag
  * @phase Stable
  */

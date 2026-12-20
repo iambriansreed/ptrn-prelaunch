@@ -99,6 +99,7 @@ function parseDate(value?: string) {
  *         ]}
  *     />;
  *
+ * @uswds Collection
  * @name ListCollection
  * @phase Stable
  */

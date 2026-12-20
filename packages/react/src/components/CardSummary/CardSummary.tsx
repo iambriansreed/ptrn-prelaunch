@@ -44,6 +44,7 @@ export type CardSummaryProps = {
  *         </ul>
  *     </CardSummary>;
  *
+ * @uswds Summary box
  * @name CardSummary
  * @phase Stable
  */

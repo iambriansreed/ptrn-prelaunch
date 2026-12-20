@@ -95,6 +95,7 @@ function holdsCurrent(item: NavigationSideItem): boolean {
  *         />
  *     </div>;
  *
+ * @uswds Side navigation
  * @name NavigationSide
  * @phase Stable
  */

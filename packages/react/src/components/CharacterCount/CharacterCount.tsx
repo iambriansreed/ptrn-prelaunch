@@ -95,6 +95,7 @@ export type CharacterCountProps = CommonProps<'owner'> & {
  *         );
  *     };
  *
+ * @uswds Character count
  * @name CharacterCount
  * @phase Utility
  */

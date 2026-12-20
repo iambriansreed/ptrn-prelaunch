@@ -88,6 +88,7 @@ export type DatePickerRangeProps = CommonProps<'disabled' | 'id' | 'readOnly' | 
  *         );
  *     };
  *
+ * @uswds Date range picker
  * @name DatePickerRange
  * @phase Stable
  */

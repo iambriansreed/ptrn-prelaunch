@@ -50,6 +50,7 @@ export type TooltipProps = {
  *         {(triggerProps) => <Button {...triggerProps}>Save</Button>}
  *     </Tooltip>;
  *
+ * @uswds Tooltip
  * @name Tooltip
  * @phase Stable
  */

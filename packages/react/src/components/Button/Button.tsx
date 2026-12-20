@@ -117,6 +117,7 @@ export type ButtonProps<As extends ElementType = ElementType> = CommonProps<'ari
  *         );
  *     };
  *
+ * @uswds Button
  * @name Button
  * @phase Stable
  */

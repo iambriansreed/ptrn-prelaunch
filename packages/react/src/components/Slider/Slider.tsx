@@ -87,6 +87,7 @@ export type SliderProps<Value> = Pick<CommonPropsLibrary, 'disabled' | 'readOnly
  *         );
  *     };
  *
+ * @uswds Range slider
  * @name Slider
  * @phase Stable
  */

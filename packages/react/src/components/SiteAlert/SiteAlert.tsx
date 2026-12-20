@@ -79,6 +79,7 @@ export type SiteAlertProps = {
  *     />;
  *
  * @exampleDescription An emergency site alert with a header, rendered as a level 2 heading.
+ * @uswds Site alert
  * @name SiteAlert
  * @phase Stable
  */

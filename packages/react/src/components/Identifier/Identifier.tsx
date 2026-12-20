@@ -141,6 +141,7 @@ const COPY = {
  *         />
  *     </div>;
  *
+ * @uswds Identifier
  * @name Identifier
  * @phase Stable
  */

@@ -90,6 +90,7 @@ export type DateMemorableProps = CommonProps<'size'> &
  *         );
  *     };
  *
+ * @uswds Memorable date
  * @name DateMemorable
  * @phase Stable
  */

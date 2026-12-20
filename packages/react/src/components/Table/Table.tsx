@@ -126,6 +126,7 @@ export type TableProps<R extends TableRow> = {
  *         title="U.S. states: capitals and quick facts"
  *     />;
  *
+ * @uswds Table
  * @name Table
  * @phase Stable
  */

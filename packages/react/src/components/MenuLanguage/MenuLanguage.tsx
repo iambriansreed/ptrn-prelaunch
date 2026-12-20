@@ -86,6 +86,7 @@ export type MenuLanguageProps = CommonProps<'id' | 'owner'> &
  *         onChange={(lang) => action(`Switched to ${lang}`)}
  *     />;
  *
+ * @uswds Language selector
  * @name MenuLanguage
  * @phase Stable
  */

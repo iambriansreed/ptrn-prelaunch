@@ -49,6 +49,7 @@ export type CheckboxOptionProps = CheckboxProps &
  *         );
  *     };
  *
+ * @uswds Checkbox
  * @name CheckboxOption
  * @phase Stable
  */

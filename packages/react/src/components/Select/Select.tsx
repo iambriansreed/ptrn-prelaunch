@@ -114,6 +114,7 @@ export type SelectProps = CommonProps<'size'> &
  *         );
  *     };
  *
+ * @uswds Select
  * @name Select
  * @phase Stable
  */

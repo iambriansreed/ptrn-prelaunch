@@ -13,6 +13,7 @@ export type RadioOptionProps = RadioProps & {
  *
  * If only a radio button is needed, consider using the Radio component directly.
  *
+ * @uswds Radio buttons
  * @name RadioOption
  * @phase Utility
  */

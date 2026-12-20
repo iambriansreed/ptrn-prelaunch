@@ -90,6 +90,7 @@ export type ModalProps = Pick<
  *         );
  *     };
  *
+ * @uswds Modal
  * @name Modal
  * @phase Stable
  */

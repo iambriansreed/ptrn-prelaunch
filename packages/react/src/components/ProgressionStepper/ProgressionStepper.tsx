@@ -62,6 +62,7 @@ export type ProgressionStepperProps = {
  *
  *     <ProgressionStepper steps={[{ name: 'Account' }, { name: 'Address' }, { name: 'Review' }]} />;
  *
+ * @uswds Step indicator
  * @name ProgressionStepper
  * @phase Stable
  */

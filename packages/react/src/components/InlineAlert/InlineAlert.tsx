@@ -33,6 +33,7 @@ export type InlineAlertProps = CommonProps<'owner'> & {
  *
  *     <InlineAlert label="Changes may take a few minutes to appear." variant="informational" />;
  *
+ * @uswds Alert
  * @name InlineAlert
  * @phase Stable
  */
