@@ -247,6 +247,7 @@ export function Select({
                 aria-errormessage={ariaErrorMessage || undefined}
                 aria-expanded={open}
                 aria-haspopup="listbox"
+                aria-invalid={invalid || undefined}
                 aria-label={labelledBy ? currentLabel : [ariaLabel, currentLabel].filter(Boolean).join(' ')}
                 aria-labelledby={labelledBy ? `${labelledBy} ${id}` : undefined}
                 aria-readonly={readOnly || undefined}
