@@ -14,12 +14,47 @@ for (const theme of ['default', 'default-dark']) {
         test(`${path} has no detectable WCAG violations in ${theme}`, async ({ page }) => {
             await gotoUrl(page, `${path}?theme=${theme}`);
             await expect(page.locator('html')).toHaveAttribute('data-uswds-theme', theme);
+            // Contrast is measured on the page as it settles: wait for the web fonts, then let a frame pass so no
+            // theme or hover transition is caught halfway.
+            await page.evaluate(async () => {
+                await document.fonts.ready;
+                await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+            });
 
             const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze();
 
-            expect(violations.map(({ id, nodes }) => `${id}: ${nodes.map((node) => node.target).join(', ')}`)).toEqual(
-                [],
-            );
+            // Each node with axe's own summary, such as a contrast failure's colors and ratio, and for a contrast failure
+            // what sits under the text's center, so CI's log says why.
+            const found: string[] = [];
+            for (const { id, nodes } of violations) {
+                for (const node of nodes) {
+                    const target = node.target.join(' ');
+                    const under =
+                        id === 'color-contrast'
+                            ? await page.evaluate((selector) => {
+                                  const element = document.querySelector(selector);
+                                  if (!element) return '';
+                                  element.scrollIntoView({ block: 'center', behavior: 'instant' });
+                                  const box = element.getBoundingClientRect();
+                                  return document
+                                      .elementsFromPoint(box.x + box.width / 2, box.y + box.height / 2)
+                                      .slice(0, 6)
+                                      .map((el) => {
+                                          const data = [...el.attributes]
+                                              .filter((attribute) => attribute.name.startsWith('data-'))
+                                              .map((attribute) => attribute.name)
+                                              .join(',');
+                                          return `${el.tagName.toLowerCase()}[${data}] ${getComputedStyle(el).backgroundColor}`;
+                                      })
+                                      .join(' < ');
+                              }, target)
+                            : '';
+                    found.push(
+                        `${id}: ${target} (${node.failureSummary?.replace(/\s+/g, ' ')})${under ? ` under: ${under}` : ''}`,
+                    );
+                }
+            }
+            expect(found).toEqual([]);
         });
     }
 }

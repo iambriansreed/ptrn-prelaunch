@@ -67,6 +67,11 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     position: absolute;
     inset: 0;
     z-index: -1;
+
+    // The hero's overflow: clip already cuts the paper off at this edge. axe-core only counts overflow: hidden as
+    // clipping, so it measured text below the hero against a card from the tilted paper. Hidden is the same edge here,
+    // and the backdrop holds nothing that scrolls or sticks.
+    overflow: hidden;
     pointer-events: none;
     user-select: none;
 }
