@@ -14,12 +14,23 @@ for (const theme of ['default', 'default-dark']) {
         test(`${path} has no detectable WCAG violations in ${theme}`, async ({ page }) => {
             await gotoUrl(page, `${path}?theme=${theme}`);
             await expect(page.locator('html')).toHaveAttribute('data-uswds-theme', theme);
+            // Contrast is measured on the page as it settles: wait for the web fonts, then let a frame pass so no
+            // theme or hover transition is caught halfway.
+            await page.evaluate(async () => {
+                await document.fonts.ready;
+                await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+            });
 
             const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze();
 
-            expect(violations.map(({ id, nodes }) => `${id}: ${nodes.map((node) => node.target).join(', ')}`)).toEqual(
-                [],
-            );
+            // Each node with axe's own summary, such as a contrast failure's colors and ratio, so CI's log says why.
+            expect(
+                violations.flatMap(({ id, nodes }) =>
+                    nodes.map(
+                        (node) => `${id}: ${node.target.join(' ')} (${node.failureSummary?.replace(/\s+/g, ' ')})`,
+                    ),
+                ),
+            ).toEqual([]);
         });
     }
 }
