@@ -614,6 +614,43 @@ pre {
     max-width: 300px;
 }
 
+// On a phone the prop and attribute tables give the description its own full-width line under the name and default,
+// so the description isn't squeezed into a narrow middle column. Every row fills its grid rows, so dense placement
+// pulls each default up beside its name. The description and controls headers go, since their cells now span.
+@media (width < 640px) {
+    :is([data-type-props], [data-wc-api] [data-ptrn='table']) table {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-auto-flow: row dense;
+
+        &:not(:has([data-cell='default'])) {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        thead th:is(:nth-child(2), :nth-child(4)) {
+            display: none;
+        }
+
+        td:is([data-cell^='description'], [data-cell='controls']) {
+            grid-column: 1 / -1;
+            border-left: var(--border);
+            padding-top: 0;
+        }
+
+        // One row reads as one block: no rule between the name and its description, or the description and its
+        // controls.
+        td:is([data-cell='name'], [data-cell='default']),
+        td[data-cell^='description']:has(~ [data-cell='controls']) {
+            border-bottom: 0;
+        }
+
+        // The name and default share a line, so no rule runs between them either.
+        td[data-cell='name']:has(~ [data-cell='default']),
+        &:has([data-cell='default']) thead th:first-child {
+            border-right: 0;
+        }
+    }
+}
+
 [data-example-presets] {
     width: 80%;
     margin: var(--usa-spacing-05) auto 0 auto;
