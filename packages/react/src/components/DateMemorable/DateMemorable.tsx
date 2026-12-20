@@ -91,7 +91,7 @@ export type DateMemorableProps = CommonProps<'size'> &
  *     };
  *
  * @name DateMemorable
- * @phase Dev
+ * @phase Stable
  */
 export function DateMemorable({
     id: idProp,

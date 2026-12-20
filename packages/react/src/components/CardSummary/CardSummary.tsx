@@ -45,7 +45,7 @@ export type CardSummaryProps = {
  *     </CardSummary>;
  *
  * @name CardSummary
- * @phase Dev
+ * @phase Stable
  */
 export function CardSummary({
     heading,

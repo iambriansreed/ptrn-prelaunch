@@ -58,7 +58,7 @@ export type ButtonGroupProps = {
  *     />;
  *
  * @name ButtonGroup
- * @phase Dev
+ * @phase Stable
  */
 export function ButtonGroup({
     buttons,

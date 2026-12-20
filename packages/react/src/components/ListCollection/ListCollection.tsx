@@ -100,7 +100,7 @@ function parseDate(value?: string) {
  *     />;
  *
  * @name ListCollection
- * @phase Dev
+ * @phase Stable
  */
 export function ListCollection({
     items,

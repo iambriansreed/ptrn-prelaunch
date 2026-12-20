@@ -87,7 +87,7 @@ export type MenuLanguageProps = CommonProps<'id' | 'owner'> &
  *     />;
  *
  * @name MenuLanguage
- * @phase Dev
+ * @phase Stable
  */
 export function MenuLanguage({
     languages,

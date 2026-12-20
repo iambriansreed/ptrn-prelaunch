@@ -131,7 +131,7 @@ function copy(lang: BannerOfficialLang, domain: BannerOfficialDomain): Copy {
  *     </div>;
  *
  * @name BannerOfficial
- * @phase Dev
+ * @phase Stable
  */
 export function BannerOfficial({
     domain = 'gov',
