@@ -24,6 +24,7 @@ const inputPhoneAttributes = (props: Partial<InputPhoneProps>): Attributes => ({
     value: props.value || undefined,
     'country-code': props.initialCountryCode || undefined,
     'disable-formatting': flag(props.disableFormatting),
+    international: flag(props.international),
     'scroll-limit': typeof props.scrollLimit === 'number' && props.scrollLimit !== 5 ? props.scrollLimit : undefined,
 });
 
@@ -46,6 +47,7 @@ const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web
         label="Phone number"
         helper-text="Include the area code."
         country-code="US"
+        international
         name="example-name"
     ></ptrn-input-phone>
 </form>
