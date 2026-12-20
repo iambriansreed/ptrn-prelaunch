@@ -136,13 +136,11 @@ const TOKEN_TIERS = [
 
 const REACT_SETUP = `import '@ptrn/styles/fonts.css';
 import { Button } from '@ptrn/react/Button';
-import { StylesProvider } from '@ptrn/react/StylesProvider';
 import { UIProvider } from '@ptrn/react/UIProvider';
 
 export function App() {
     return (
         <UIProvider>
-            <StylesProvider />
             <Button label="Save" variant="primary" />
         </UIProvider>
     );
@@ -174,7 +172,7 @@ function oneLine(text: string): string {
 }
 
 function pageUrl(site: string, component: Component) {
-    return `${site}/${component.slug}`;
+    return `${site}/components/${component.slug}`;
 }
 
 function byPhase(catalog: Catalog, phase: ComponentPhase) {
@@ -291,17 +289,17 @@ export function renderDesignMd({ catalog, guide, tools, elements, site, reposito
             'npm install @ptrn/react @ptrn/icons @ptrn/styles react react-dom',
             '```',
             '',
-            'Import the fonts once in the entry so the bundler ships them, render `StylesProvider` once to load the ' +
-                'tokens, the themes and the base styles, and wrap the app in `UIProvider`, which holds the theme, ' +
-                'responsive state and live announcements:',
+            'Import the fonts once in the entry so the bundler ships them, and wrap the app in `UIProvider`, which ' +
+                'holds the theme, responsive state and live announcements and loads the tokens, the themes and the ' +
+                'base styles:',
             '',
             '```tsx',
             REACT_SETUP,
             '```',
             '',
-            '`StylesProvider` loads the `default` theme and its dark version at once, and each other theme the first ' +
-                'time `UIProvider` switches to it. A theme that only part of the page sets with its own ' +
-                '`data-uswds-theme` goes in its `themes` prop.',
+            '`UIProvider` loads the `default` theme and its dark version at once, and each other theme the first ' +
+                'time it switches to it. A theme that only part of the page sets with its own `data-uswds-theme` goes ' +
+                'in `styles={{ themes: [...] }}`.',
             '',
             "Put `data-ptrn` on the page's `<body>`. The base styles give the page ptrn's font, background, text " +
                 'color and link styles only there:',

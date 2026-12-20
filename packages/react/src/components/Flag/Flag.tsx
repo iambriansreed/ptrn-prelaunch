@@ -87,7 +87,7 @@ const flagsByCode = Object.fromEntries(
  *     </Flex>;
  *
  * @name Flag
- * @phase Stable
+ * @phase Utility
  * @ptrnOnly
  */
 export const Flag = Object.assign(

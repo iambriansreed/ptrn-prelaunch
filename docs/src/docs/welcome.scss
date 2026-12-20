@@ -214,17 +214,7 @@
     }
 }
 
-// 02: built for AI coding ------------------------------------------------------------------------------------------
-
-// One big serif sentence over the loop, set like the closing line, so the part reads as a claim before a diagram.
-[data-ai-lead] {
-    max-width: 22ch;
-    margin: 0 0 var(--usa-spacing-8);
-    font: 300 clamp(var(--usa-font-size-serif-10), 3.2vw, var(--usa-font-size-serif-14)) / 1.12
-        var(--usa-font-family-serif);
-    letter-spacing: -0.015em;
-    text-wrap: balance;
-}
+// 02: your assistant looks it up -----------------------------------------------------------------------------------
 
 [data-home-part][data-ai] [data-home-part-body] {
     container: ai / inline-size;
@@ -325,12 +315,12 @@
     }
 }
 
-// The way in, under the lead and over the loop: the command takes the column's full width, so it never truncates.
+// The way in, after the loop: the command takes the part's full width, so it never truncates.
 [data-ai-connect-row] {
     display: flex;
     flex-direction: column;
     gap: var(--usa-spacing-105);
-    margin-bottom: var(--usa-spacing-8);
+    margin-top: var(--usa-spacing-8);
 
     > p {
         margin: 0;
@@ -464,21 +454,11 @@
         }
     }
 
-    // A paint chip in the theme's own colors: primary, secondary and the two accents, in four bands. The chip for the
-    // theme in use gets a ring, so the pick reads from the color as well as the weight.
+    // The paint chip (root.scss) as a band the width of its cell. The chip for the theme in use gets a ring, so the
+    // pick reads from the color as well as the weight.
     [data-swatch] {
-        flex: none;
         width: 100%;
         height: var(--usa-spacing-5);
-        border-radius: var(--theme-border-radius-sm);
-        background: linear-gradient(
-            90deg,
-            var(--theme-color-primary-medium) 0 40%,
-            var(--theme-color-secondary-medium) 40% 65%,
-            var(--theme-color-accent-cool-medium) 65% 85%,
-            var(--theme-color-accent-warm-medium) 85%
-        );
-        box-shadow: inset 0 0 0 var(--usa-spacing-1px) var(--usa-color-black-transparent-10);
     }
 }
 

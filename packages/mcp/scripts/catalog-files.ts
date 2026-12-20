@@ -101,7 +101,7 @@ export function renderCatalogFiles(
             description: summary(component.description),
             phase: component.phase,
             import: component.import,
-            docs: `${site}/${component.slug}`,
+            docs: `${site}/components/${component.slug}`,
             url: `${site}/${componentFile(component)}`,
         })),
         icons: { count: catalog.icons.length, url: `${site}/${iconsFile}` },

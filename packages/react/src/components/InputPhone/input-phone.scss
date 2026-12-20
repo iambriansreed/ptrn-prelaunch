@@ -4,7 +4,11 @@
 }
 
 [data-ptrn-owner='input-phone'][data-ptrn='input'] {
-    padding-left: 0;
+    // Only an international field has the country button, which fills the left edge; a national one keeps the Input's
+    // own padding.
+    &:has([data-ptrn='button'][role='combobox']) {
+        padding-left: 0;
+    }
 
     &:focus-within {
         outline: none;

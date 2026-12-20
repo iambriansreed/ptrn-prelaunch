@@ -1,5 +1,4 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import { StylesProvider } from '@ptrn/react/StylesProvider';
 import { useIsomorphicEffect } from '@ptrn/react/hooks/useIsomorphicEffect';
 import { useUIContext } from '@ptrn/react/hooks/useUIContext';
 import { COLOR_THEMES, ColorTheme, isDarkTheme } from '@ptrn/react/utils/uiContext';
@@ -80,25 +79,22 @@ export function GlobalStateProvider({ children }: PropsWithChildren) {
     }, [theme]);
 
     return (
-        <>
-            <StylesProvider />
-            <globalStateContext.Provider
-                value={useMemo(
-                    () => ({
-                        theme,
-                        showTouchTarget,
-                        setTheme,
-                        setShowTouchTarget: (show: boolean) => setState((prev) => ({ ...prev, showTouchTarget: show })),
-                        resetGlobalState: () => {
-                            store.clearAll();
-                            setState(globalStateDefault);
-                        },
-                    }),
-                    [showTouchTarget, theme],
-                )}
-            >
-                {children}
-            </globalStateContext.Provider>
-        </>
+        <globalStateContext.Provider
+            value={useMemo(
+                () => ({
+                    theme,
+                    showTouchTarget,
+                    setTheme,
+                    setShowTouchTarget: (show: boolean) => setState((prev) => ({ ...prev, showTouchTarget: show })),
+                    resetGlobalState: () => {
+                        store.clearAll();
+                        setState(globalStateDefault);
+                    },
+                }),
+                [showTouchTarget, theme],
+            )}
+        >
+            {children}
+        </globalStateContext.Provider>
     );
 }

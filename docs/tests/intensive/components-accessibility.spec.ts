@@ -32,7 +32,7 @@ for (const theme of themes) {
             test(`${component.name} has no automatically detectable accessibility violations`, async ({
                 page,
             }, testInfo) => {
-                await gotoUrl(page, `/${component.slug}?theme=${theme}`);
+                await gotoUrl(page, `/components/${component.slug}?theme=${theme}`);
 
                 await expect(page.locator('html'), 'the page applied the requested theme').toHaveAttribute(
                     'data-uswds-theme',

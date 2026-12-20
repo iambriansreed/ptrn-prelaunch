@@ -1,8 +1,11 @@
 import { componentsMeta, utilitiesMeta, typesMeta } from 'src/meta';
 import { kebabCase } from 'src/utils/kebabCase';
 
+/** A component's docs page. Component pages live under /components so their names never collide with other pages. */
+export const componentPath = (slug: string) => `/components/${slug}`;
+
 export const LINKS: Record<string, string> = {
-    ...Object.fromEntries(componentsMeta.map((m) => [m.name, `/${kebabCase(m.name)}`])),
+    ...Object.fromEntries(componentsMeta.map((m) => [m.name, componentPath(m.slug)])),
     ...Object.fromEntries(
         utilitiesMeta.filter((u) => u.name.startsWith('use')).map((m) => [m.name, `/hooks/#${kebabCase(m.name)}`]),
     ),

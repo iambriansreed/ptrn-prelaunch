@@ -28,7 +28,13 @@ export function Markdown({ md, idPrefix }: { md: string; idPrefix?: string }) {
                             if (node.lang === 'tsx') language = 'typescript';
                             if (node.lang === 'ts') language = 'typescript';
                             if (node.lang === 'css') language = 'scss';
+                            // Shown as written: run through the TypeScript parser, markup with more than one root
+                            // element is rejected, and a single element gains a trailing semicolon.
+                            if (node.lang === 'html') language = 'html';
                             if (node.lang === 'bash') language = 'bash' as unknown as PrettyParser;
+                            // Not a Prettier parser here, so the block is shown as written instead of being run
+                            // through the TypeScript parser, which rejects a bare object and logs an error.
+                            if (node.lang === 'json') language = 'json' as unknown as PrettyParser;
 
                             return <Syntax code={node.text} key={state.key} language={language} />;
                         }

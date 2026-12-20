@@ -2,6 +2,7 @@ import { componentsMeta, typesMeta, utilitiesMeta } from 'src/meta';
 import { routes } from 'src/routes';
 import { IconName, ICONS } from 'src/utils/icons';
 import { kebabCase } from 'src/utils/kebabCase';
+import { componentPath } from 'src/utils/links';
 import { headingId, markdownText } from 'src/utils/markdownText';
 import { isReleased, phaseLabel } from 'src/utils/phases';
 import { loadTokens, tokenTier, tokenUrl } from 'src/utils/tokens';
@@ -111,7 +112,7 @@ function componentEntries(): SearchEntry[] {
         detail: phaseLabel(component.phase),
         text: plainText(component.description || ''),
         keywords: '',
-        url: `/${component.slug}`,
+        url: componentPath(component.slug),
     }));
 }
 
@@ -127,7 +128,7 @@ function typeEntries(): SearchEntry[] {
             detail: component.name,
             text: plainText(type.description || ''),
             keywords: '',
-            url: `/${component.slug}`,
+            url: componentPath(component.slug),
         };
     });
 }

@@ -18,11 +18,38 @@ that has a token, a raw `<button>` where `Button` exists.
 The assistant writes the code; the server supplies the system and checks the result. Nothing on the server calls a
 language model, so there is no key, cost or rate limit on our side.
 
+Connect it to Claude Code with one command:
+
 ```bash
 claude mcp add ptrn -- npx -y @ptrn/mcp
 ```
 
-Any other assistant takes the same command in its server settings:
+Claude Desktop has no command for this: it reads a config file. Follow the steps in [Claude Desktop](#claude-desktop)
+below. Cursor and other assistants take the same `mcpServers` entry shown there in their own server settings.
+
+Then ask for an interface in plain language: "Build a sign-in form with an email field, a password field and a primary
+submit button." The server's `build_ui` prompt has the assistant search the components, read each one it plans to use,
+write the code, run `validate_code` and fix every issue before it answers.
+
+Until `@ptrn/mcp` is on npm, run it from a clone: `npm run build --workspace @ptrn/mcp`, then give the assistant
+`node packages/mcp/dist/stdio.js` as the command.
+
+Run in a project, the server answers from the `catalog.json` that the installed `@ptrn/react` ships, so it describes
+the version the project uses, whatever version of `@ptrn/mcp` runs it. In a project that has not installed
+`@ptrn/react` yet, it answers from the catalog it was built with.
+
+### Claude Desktop
+
+Claude Desktop starts the server itself from a config file, `claude_desktop_config.json`. It needs Node.js 22 or
+later on the computer, because it runs the server with `npx`.
+
+1. Open Claude Desktop's settings: on macOS, the **Claude** menu in the menu bar, then **Settings…**; on Windows,
+   **File**, then **Settings**. Choose **Developer** in the sidebar, then **Edit Config**. That opens the config file,
+   creating it if needed:
+    - macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`
+    - Windows: `%APPDATA%\Claude\claude_desktop_config.json`
+2. Add `ptrn` to `mcpServers`. In an empty file, paste the whole snippet. If the file already has an `mcpServers`
+   object, add only the `"ptrn"` entry beside the servers already in it.
 
 ```json
 {
@@ -35,16 +62,29 @@ Any other assistant takes the same command in its server settings:
 }
 ```
 
-Then ask for an interface in plain language: "Build a sign-in form with an email field, a password field and a primary
-submit button." The server's `build_ui` prompt has the assistant search the components, read each one it plans to use,
-write the code, run `validate_code` and fix every issue before it answers.
+3. Save the file, then quit Claude Desktop completely (closing the window is not enough) and open it again.
+4. Check that it connected: click **+** at the bottom of the chat box and open **Connectors**. `ptrn` is listed with
+   its tools. If it is missing, Claude Desktop's log for it is `~/Library/Logs/Claude/mcp-server-ptrn.log` on macOS.
 
-Until `@ptrn/mcp` is on npm, run it from a clone: `npm run build --workspace @ptrn/mcp`, then give the assistant
-`node packages/mcp/dist/stdio.js` as the command.
+Until `@ptrn/mcp` is on npm, point Claude Desktop at a clone instead, with the absolute path to the built server:
 
-Run in a project, the server answers from the `catalog.json` that the installed `@ptrn/react` ships, so it describes
-the version the project uses, whatever version of `@ptrn/mcp` runs it. In a project that has not installed
-`@ptrn/react` yet, it answers from the catalog it was built with.
+```json
+{
+    "mcpServers": {
+        "ptrn": {
+            "command": "node",
+            "args": ["/absolute/path/to/ptrn/packages/mcp/dist/stdio.js"]
+        }
+    }
+}
+```
+
+Claude Desktop does not start the server inside a project, so it answers from the catalog the server was built with
+rather than from a project's installed `@ptrn/react`.
+
+To skip Node.js and the config file, add [the hosted server](#the-hosted-server) as a custom connector instead:
+**Settings**, then **Connectors**, then **Add custom connector**, with `https://mcp.ptrn.iambrian.com/mcp` as the URL
+and no sign-in.
 
 ### The hosted server
 

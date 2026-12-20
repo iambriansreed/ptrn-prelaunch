@@ -111,6 +111,86 @@ $prose: '[data-page] [data-prose]:not(:is(#{$demo}, article) *, #{$demo})';
     line-height: 1.55;
 }
 
+// An aside a reader opens when they want the reason (`<details>` in a markdown page): a quiet card whose summary is
+// the row to click, with a chevron that turns when it opens. Its blocks sit inside the details, out of reach of
+// prose.css's spacing for the page's own blocks, so they are spaced here.
+:is(#{$prose}) > details {
+    margin: var(--usa-spacing-3) 0;
+    border: var(--usa-spacing-1px) solid var(--docs-hairline);
+    border-radius: var(--theme-border-radius-md);
+    background: var(--docs-surface);
+
+    > summary {
+        // Block, not flex: the summary's words and code are separate nodes, and a flex gap would space them apart.
+        display: block;
+        padding: var(--usa-spacing-105) var(--usa-spacing-2);
+        border-radius: inherit;
+        font-weight: 600;
+        cursor: pointer;
+        list-style: none;
+
+        &::-webkit-details-marker {
+            display: none;
+        }
+
+        &::before {
+            content: '';
+            display: inline-block;
+            width: 0.45em;
+            height: 0.45em;
+            margin: 0 0.6em 0.15em 0.1em;
+            vertical-align: middle;
+            border-right: 2px solid currentcolor;
+            border-bottom: 2px solid currentcolor;
+            transform: rotate(-45deg);
+            transition: transform var(--docs-motion-fast) var(--docs-motion-ease);
+        }
+
+        > code {
+            font-family: var(--usa-font-family-mono);
+            font-size: 0.875em;
+            font-variant-ligatures: none;
+        }
+    }
+
+    &[open] > summary {
+        border-bottom: var(--usa-spacing-1px) solid var(--docs-hairline);
+        border-radius: var(--theme-border-radius-md) var(--theme-border-radius-md) 0 0;
+
+        &::before {
+            transform: rotate(45deg);
+        }
+    }
+
+    > :not(summary) {
+        margin: var(--usa-spacing-2) var(--usa-spacing-2) 0;
+        line-height: var(--docs-leading);
+    }
+
+    > :last-child {
+        margin-bottom: var(--usa-spacing-2);
+    }
+
+    > :is(ul, ol) {
+        padding-left: var(--usa-spacing-3);
+
+        li + li {
+            margin-top: 0.4em;
+        }
+    }
+
+    // Inside the card, inline code sits on the page color, since the card already has the tint.
+    :is(p, li) > code {
+        background: var(--theme-page-background-color);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :is(#{$prose}) > details > summary::before {
+        transition: none;
+    }
+}
+
 // Tables in a markdown page: rules between rows only, labels for column heads, and figures that line up.
 :is(#{$prose}) > table {
     margin: var(--usa-spacing-4) 0;

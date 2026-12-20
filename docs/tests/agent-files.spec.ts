@@ -36,7 +36,7 @@ for (const { file, contentType } of FILES) {
         const missing = stable
             .filter(
                 ({ name, slug }) =>
-                    !text.includes(`[${name}](${site}/${slug})`) || !text.includes(`\`@ptrn/react/${name}\``),
+                    !text.includes(`[${name}](${site}/components/${slug})`) || !text.includes(`\`@ptrn/react/${name}\``),
             )
             .map(({ name }) => name);
         expect(missing, 'Stable components without a link and an import path').toEqual([]);
@@ -45,7 +45,7 @@ for (const { file, contentType } of FILES) {
 
 test('every docs page llms.txt links to exists', async ({ page, request }) => {
     const text = await (await request.get('/llms.txt')).text();
-    const slugs = new Set(components.map((component) => `/${component.slug}`));
+    const slugs = new Set(components.map((component) => `/components/${component.slug}`));
     const pages = [...text.matchAll(/\]\((https:\/\/[^/)]+)(\/[^)]*)\)/g)]
         .filter(([, origin, pathName]) => origin === site && !slugs.has(pathName) && !/\.(md|txt|json)$/.test(pathName))
         .map(([, , pathName]) => pathName);

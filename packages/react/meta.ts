@@ -512,7 +512,9 @@ function generateTypes() {
               componentFiles.flatMap((file) => file.jsDocs ?? []).find(({ id }) => id === descriptionId))
             : undefined;
 
-        const type = definition.type?.toString();
+        // A JSDoc @type keeps its braces. A braced union, such as `{'off' | 'on' | string}`, is the short list of common
+        // values a prop with a huge union shows instead (autoComplete), so the braces go; an object type keeps them.
+        const type = definition.type?.toString().replace(/^\{([^:]*\|[^:]*)\}$/, '$1');
 
         const arrayType = type?.match(/Array<(.+)>/)?.[1];
 

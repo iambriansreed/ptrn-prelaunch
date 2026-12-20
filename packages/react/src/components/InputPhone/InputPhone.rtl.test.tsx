@@ -11,7 +11,13 @@ import { fireEvent, render, screen, waitFor } from '-/rtl/util';
 import { countryCodes, SupportedCountryCode } from '-/utils/countryCodes';
 
 const TestBed = () => (
-    <InputPhone aria-label="Phone number input" name="example-name" onChange={() => {}} value="2025550142" />
+    <InputPhone
+        aria-label="Phone number input"
+        international
+        name="example-name"
+        onChange={() => {}}
+        value="2025550142"
+    />
 );
 
 const renderWithCountry = (initialCountryCode: SupportedCountryCode) =>
@@ -19,6 +25,7 @@ const renderWithCountry = (initialCountryCode: SupportedCountryCode) =>
         <InputPhone
             aria-label="Phone number input"
             initialCountryCode={initialCountryCode}
+            international
             name="example-name"
             onChange={() => {}}
             value=""
@@ -26,7 +33,7 @@ const renderWithCountry = (initialCountryCode: SupportedCountryCode) =>
     );
 
 const Subject = (props: Partial<InputPhoneProps>) => (
-    <InputPhone initialCountryCode="GB" name="phone" onChange={() => {}} value="" {...props} />
+    <InputPhone initialCountryCode="GB" international name="phone" onChange={() => {}} value="" {...props} />
 );
 
 /** Holds the value, so several digits can be typed into the controlled input. */
@@ -71,14 +78,26 @@ describe('InputPhone (RTL)', () => {
         expect(getAllByLabelText('Phone number input')[0]).toBeInTheDocument();
     });
 
-    it('shows no flags by default', () => {
+    it('shows the Flag of the selected country and of each menu option by default', () => {
         const { getByRole } = renderWithCountry('GB');
 
-        expect(getByRole('combobox', { name: 'select country code' }).querySelector('[data-test-flag]')).toBeNull();
+        const button = getByRole('combobox', { name: 'select country code' });
+        const selected = button.querySelector('[data-ptrn="flag"]');
+        expect(selected).toHaveAttribute('data-flag', 'gb');
+        expect(selected?.parentElement).toHaveAttribute('aria-hidden', 'true');
 
-        fireEvent.click(getByRole('combobox', { name: 'select country code' }));
+        fireEvent.click(button);
 
-        expect(document.querySelector('[data-test-flag]')).toBeNull();
+        expect(optionFor('France').querySelector('[data-ptrn="flag"]')).toHaveAttribute('data-flag', 'fr');
+    });
+
+    // The flag sprite has no flag for a few supported countries; the Flag would fall back to the sprite's first flag.
+    it('leaves an empty space, not a wrong flag, for a country without one in the sprite', () => {
+        const { getByRole } = renderWithCountry('CX');
+
+        const button = getByRole('combobox', { name: 'select country code' });
+        expect(button.querySelector('[data-ptrn="flag"]')).toBeNull();
+        expect(button.querySelector('[aria-hidden] > span')).toBeInTheDocument();
     });
 
     it('renders a hidden flag for the selected country and each menu option with renderFlag', () => {
@@ -86,6 +105,7 @@ describe('InputPhone (RTL)', () => {
             <InputPhone
                 aria-label="Phone number input"
                 initialCountryCode="GB"
+                international
                 name="example-name"
                 onChange={() => {}}
                 renderFlag={(code) => <i data-test-flag={code} />}
@@ -343,10 +363,12 @@ describeBehaviors(spec, {
     'render-flag': async () => {
         const user = userEvent.setup();
         const { unmount } = render(<Subject />);
-        expect(countryButton().querySelector('[data-test-flag]')).toBeNull();
+        const defaultFlag = countryButton().querySelector('[data-ptrn="flag"]');
+        expect(defaultFlag).toHaveAttribute('data-flag', 'gb');
+        expect(defaultFlag?.parentElement).toHaveAttribute('aria-hidden', 'true');
 
         unmount();
-        render(<Subject renderFlag={(code) => <i data-test-flag={code} />} />);
+        const custom = render(<Subject renderFlag={(code) => <i data-test-flag={code} />} />);
         const flag = countryButton().querySelector('[data-test-flag="GB"]');
         expect(flag).toBeInTheDocument();
         expect(flag?.parentElement).toHaveAttribute('aria-hidden', 'true');
@@ -355,6 +377,37 @@ describeBehaviors(spec, {
         const optionFlag = optionFor('France').querySelector('[data-test-flag="FR"]');
         expect(optionFlag).toBeInTheDocument();
         expect(optionFlag?.parentElement).toHaveAttribute('aria-hidden', 'true');
+        expect(document.querySelector('[data-ptrn="flag"]')).toBeNull();
+
+        custom.unmount();
+        render(<Subject renderFlag={false} />);
+        expect(countryButton().querySelector('[aria-hidden] > [data-ptrn="flag"]')).toBeNull();
+        expect(countryButton()).toHaveTextContent('+44');
+        await user.click(countryButton());
+        expect(optionFor('France').querySelector('[data-ptrn="flag"]')).toBeNull();
+    },
+    international: async () => {
+        const user = userEvent.setup();
+        const onChange = jest.fn();
+        const national = render(<Typed international={false} onChange={onChange} />);
+
+        // Without it: a national number of initialCountryCode, no country button, no flags and no "+".
+        expect(screen.queryByRole('combobox')).toBeNull();
+        expect(document.querySelector('[data-ptrn="flag"]')).toBeNull();
+        await user.type(input(), '+02079460958');
+        expect(input()).toHaveValue('020 7946 0958');
+        expect(onChange).toHaveBeenLastCalledWith('020 7946 0958', 'GB');
+
+        national.unmount();
+        onChange.mockClear();
+        render(<Typed initialCountryCode="US" onChange={onChange} />);
+        expect(countryButton()).toHaveTextContent('+1');
+
+        await user.type(input(), '+442079460958');
+        expect(input()).toHaveValue('+44 20 7946 0958');
+        expect(onChange).toHaveBeenLastCalledWith('+44 20 7946 0958', 'GB');
+        expect(countryButton()).toHaveTextContent('+44');
+        expect(countryButton().querySelector('[data-ptrn="flag"]')).toHaveAttribute('data-flag', 'gb');
     },
     'axe-clean': async () => {
         // The open list first, while the document holds a single combobox.
@@ -371,6 +424,7 @@ describeBehaviors(spec, {
                     aria-label="Phone number"
                     id="phone"
                     initialCountryCode="US"
+                    international
                     name="phone"
                     onChange={() => {}}
                     value="(202) 555-0142"

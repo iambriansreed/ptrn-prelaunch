@@ -38,6 +38,33 @@ const sortName = (name: string): [string, number] => {
     return group ? [group[0], group.indexOf(name)] : [name, 0];
 };
 
+/**
+ * A type as tags: one per member of a union, at its top level only so a function's or a generic's own unions stay
+ * whole, with string literals unquoted the way a literal union's options show. `'tel-national' | 'off' | string` is
+ * three tags, where it used to be one tag cut off after a few members.
+ */
+const typeTags = (type: string): string[] => {
+    const members: string[] = [];
+    let depth = 0;
+    let quote = '';
+    let start = 0;
+    for (let i = 0; i < type.length; i += 1) {
+        const char = type[i];
+        if (quote) {
+            if (char === quote) quote = '';
+        } else if (char === "'" || char === '"') quote = char;
+        else if ('([{<'.includes(char)) depth += 1;
+        else if (')]}>'.includes(char) && type[i - 1] !== '=') depth -= 1;
+        else if (char === '|' && depth === 0) {
+            members.push(type.slice(start, i).trim());
+            start = i + 1;
+        }
+    }
+    members.push(type.slice(start).trim());
+    if (members.length < 2) return [type];
+    return members.map((member) => (/^'[^']*'$/.test(member) ? member.slice(1, -1) || '""' : member));
+};
+
 const propsWithControls = (prop: TypePropertyDemo) => {
     const nextProp: TypePropertyDemoWithControls = {
         ...prop,
@@ -49,7 +76,11 @@ const propsWithControls = (prop: TypePropertyDemo) => {
     if (nextProp.type === 'multiline') nextProp.type = 'string';
     if (nextProp.type === 'string,boolean') nextProp.type = ['string', 'boolean'];
 
-    nextProp.typeOptions = nextProp.type ? [nextProp.type].flat() : nextProp.options;
+    nextProp.typeOptions = nextProp.type
+        ? typeof nextProp.type === 'string'
+            ? typeTags(nextProp.type)
+            : nextProp.type
+        : nextProp.options;
 
     return nextProp;
 };

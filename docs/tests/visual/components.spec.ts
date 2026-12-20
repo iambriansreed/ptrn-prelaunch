@@ -42,7 +42,7 @@ for (const theme of themes) {
                 const label = framework === 'react' ? component.name : `${component.name} (Web Component)`;
 
                 test(`${label} looks the same`, async ({ page }) => {
-                    await gotoUrl(page, `/${component.slug}?theme=${theme}&framework=${framework}`);
+                    await gotoUrl(page, `/components/${component.slug}?theme=${theme}&framework=${framework}`);
 
                     await expect(page.locator('html'), 'the page applied the requested theme').toHaveAttribute(
                         'data-uswds-theme',

@@ -1,4 +1,5 @@
 import { startTransition, useEffect, useMemo, useState, useSyncExternalStore, ReactNode } from 'react';
+import { StylesProvider, StylesProviderProps } from '-/components/StylesProvider';
 import { useDebounceState } from '-/hooks/useDebounceState';
 import { useEventListener } from '-/hooks/useEventListener';
 import { useIsomorphicEffect } from '-/hooks/useIsomorphicEffect';
@@ -23,6 +24,13 @@ export type UIProviderProps = {
      * @default default
      */
     defaultTheme?: ColorTheme;
+    /**
+     * The options of the StylesProvider that UIProvider renders to load the design tokens, the themes and the base
+     * styles, such as `{ themes: ['forest'] }`. `false` renders none, for an app that links the stylesheets itself (it
+     * sets `data-ptrn-styles="external"` on `<html>` too) or renders its own StylesProvider. Left out, it renders one
+     * with StylesProvider's defaults.
+     */
+    styles?: StylesProviderProps | false;
 };
 
 /**
@@ -30,12 +38,14 @@ export type UIProviderProps = {
  *
  * That state includes the theme, setTheme, the responsive state and live region messages.
  *
- * This provider should wrap the root of your application so that all components can use this context.
+ * This provider should wrap the root of your application so that all components can use this context. It also renders a
+ * StylesProvider, so the tokens, the themes and the base styles load with it (see `styles`). It does not load the
+ * fonts: import `@ptrn/styles/fonts.css` (or `fonts.latin.css`) once in the app's entry.
  *
  * @name UIProvider
  * @phase Utility
  */
-export function UIProvider({ children, defaultTheme }: UIProviderProps) {
+export function UIProvider({ children, defaultTheme, styles }: UIProviderProps) {
     const [theme, setTheme] = useState<ColorTheme>(defaultTheme ?? 'default');
     // Keep track of device width to determine if we are in mobile, tablet, or desktop mode
 
@@ -87,6 +97,7 @@ export function UIProvider({ children, defaultTheme }: UIProviderProps) {
 
     return (
         <UIContext.Provider data-ptrn-utility="ui-provider" value={value}>
+            {styles !== false && <StylesProvider {...styles} />}
             {children}
         </UIContext.Provider>
     );

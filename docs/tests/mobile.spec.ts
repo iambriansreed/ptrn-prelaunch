@@ -29,7 +29,7 @@ const PAGES = [
     '/changelog',
     '/colors',
     '/hooks',
-    ...components.map((component) => `/${component.slug}`),
+    ...components.map((component) => `/components/${component.slug}`),
 ];
 
 test.use({ viewport: { width: 320, height: 720 }, isMobile: true, hasTouch: true });

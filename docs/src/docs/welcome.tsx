@@ -39,7 +39,7 @@ import { ThemeModeIcon } from 'src/components/ThemeModeIcon';
 import { Hero } from 'src/components/home/Hero';
 import { action } from 'src/utils/actions';
 import { useGlobalState } from 'src/utils/globalState';
-import { THEME_LABELS } from 'src/utils/themes';
+import { THEME_LABELS, loadSwatchStyles } from 'src/utils/themes';
 
 import 'src/components/home/home.scss';
 import 'src/docs/welcome.scss';
@@ -127,20 +127,6 @@ function McpCommand() {
     );
 }
 
-/**
- * The light themes' stylesheets, for the swatches in the specimen's theme list. The site loads a theme only once it is
- * picked (StylesProvider), so without these every swatch would show the default theme's colors. Each sets its tokens on
- * `[data-uswds-theme="name"]`, which is what the swatch carries; the page itself keeps the theme on `<html>`.
- */
-const SWATCH_STYLES = [
-    () => import('@ptrn/styles/themes/project-theme.css'),
-    () => import('@ptrn/styles/themes/forest.css'),
-    () => import('@ptrn/styles/themes/lagoon.css'),
-    () => import('@ptrn/styles/themes/plum.css'),
-    () => import('@ptrn/styles/themes/berry.css'),
-    () => import('@ptrn/styles/themes/clay.css'),
-];
-
 /** Loads the swatch stylesheets once the theme list comes near the screen, so a visit that never scrolls skips them. */
 function useSwatchStyles() {
     const ref = useRef<HTMLDivElement>(null);
@@ -151,7 +137,7 @@ function useSwatchStyles() {
             (entries) => {
                 if (!entries.some((entry) => entry.isIntersecting)) return;
                 observer.disconnect();
-                SWATCH_STYLES.forEach((load) => void load());
+                loadSwatchStyles();
             },
             { rootMargin: '400px' },
         );
@@ -296,26 +282,14 @@ export function Welcome() {
                     data-ai
                     intro={
                         <p>
-                            <Ptrn /> ships its own Model Context Protocol server. Connect it once and your coding
-                            assistant looks the system up instead of guessing.
+                            <Ptrn /> ships its own Model Context Protocol server, so your coding assistant builds from
+                            real components and checks its own work instead of guessing.
                         </p>
                     }
                     label="ptrn's MCP server for AI coding assistants"
                     number="02"
-                    title="Built for AI coding"
+                    title="Your assistant looks it up"
                 >
-                    <p data-ai-lead>
-                        Ask for an interface in plain words. The assistant builds it from real <Ptrn /> components, then
-                        checks its own work before it answers.
-                    </p>
-                    <div data-ai-connect-row>
-                        <p data-ai-label>Connect it to Claude Code</p>
-                        <McpCommand />
-                        <p>
-                            Cursor, Claude Desktop and any other client that speaks the protocol take the same command,
-                            or the hosted server&apos;s address.
-                        </p>
-                    </div>
                     <div data-ai-layout>
                         <figure data-ai-transcript>
                             <figcaption>
@@ -341,7 +315,9 @@ export function Welcome() {
                                     </li>
                                 ))}
                             </ol>
-                            <p data-ai-result>Repeats until the check comes back clean, then replies with the code.</p>
+                            <p data-ai-result>
+                                The prompt has it fix every problem the check finds before it replies with the code.
+                            </p>
                         </figure>
                         <div data-ai-connect>
                             <dl data-ai-facts>
@@ -360,6 +336,15 @@ export function Welcome() {
                                 Set up the MCP server <SvgArrowForward aria-hidden />
                             </Link>
                         </div>
+                    </div>
+                    <div data-ai-connect-row>
+                        <p data-ai-label>Connect it to Claude Code</p>
+                        <McpCommand />
+                        <p>
+                            Using Claude Desktop? It reads a config file instead of a command:{' '}
+                            <Link to="/ai-readiness#claude-desktop">add ptrn to Claude Desktop</Link> in four steps.
+                            Cursor and other clients take the same server entry, or the hosted server&apos;s address.
+                        </p>
                     </div>
                 </Part>
 

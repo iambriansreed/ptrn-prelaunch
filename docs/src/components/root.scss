@@ -4,21 +4,14 @@
     letter-spacing: -0.045em;
 }
 
-// The name ptrn in running text (`<Ptrn />`, and `Markup` in markdown): the wordmark, reversed on a small chip, so it
-// stands apart from the words around it. The padding is uneven on purpose: the line box has room above the "t" and the
-// "p" has room before its stem, so these values leave the ink 0.3em from every edge (measured at 200px), and the
-// x-height as far from the top as the baseline is from the bottom.
+// The name ptrn in running text (`<Ptrn />`, and `Markup` in markdown): the wordmark in the text's own color, with no
+// chip or padding, so it sits on the baseline and never changes the line height, from body text to the home page's
+// display serif. Bold rather than the logo's extra bold, which looks pasted on beside a light serif.
 [data-ptrn-wordmark] {
-    @include wordmark(1em);
+    @include wordmark(1em, 700);
 
     // Looser than the logo's -0.045em: at text size the logo's tight set closes up the letters.
-    letter-spacing: 0;
-    display: inline-block;
-    padding: 0.12em 0.265em 0.32em 0.25em;
-    border-radius: var(--theme-border-radius-sm);
-    background: var(--theme-body-text-color);
-    color: var(--theme-body-background-color);
-    line-height: 1;
+    letter-spacing: -0.03em;
 }
 
 // Surfaces the docs paint themselves. Examples sit on the page background so components are scanned and screenshot in
@@ -296,6 +289,24 @@ p {
 pre {
     max-width: 100%;
     overflow-x: auto;
+}
+
+// A theme's paint chip: primary, secondary and the two accents, in four bands. The chip sets data-uswds-theme, so that
+// theme's tokens apply inside it (see loadSwatchStyles in utils/themes.ts). The theme menu in the header uses this size;
+// the theme list on the home page (welcome.scss) makes the chips wider and taller.
+[data-swatch] {
+    flex: none;
+    width: var(--usa-spacing-4);
+    height: var(--usa-spacing-205);
+    border-radius: var(--theme-border-radius-sm);
+    background: linear-gradient(
+        90deg,
+        var(--theme-color-primary-medium) 0 40%,
+        var(--theme-color-secondary-medium) 40% 65%,
+        var(--theme-color-accent-cool-medium) 65% 85%,
+        var(--theme-color-accent-warm-medium) 85%
+    );
+    box-shadow: inset 0 0 0 var(--usa-spacing-1px) var(--usa-color-black-transparent-10);
 }
 
 [data-show-touch-targets] {
@@ -874,13 +885,29 @@ section[data-variants] {
             color: var(--theme-body-text-color);
         }
 
-        // The theme menu: wide enough for the longest theme name, so the search button keeps its room. A Select fills
-        // with the page color, a darker box on the bar's surface, so it takes the buttons' clear fill and hover shades.
+        // The theme menu: the closed control shows only the current theme's swatch, and the names are in the menu.
+        // The control still reads as "Theme" and the theme's name (its aria-label), so hiding the text loses nothing.
+        // A Select fills with the page color, a darker box on the bar's surface, so it takes the buttons' clear fill
+        // and hover shades.
         // A phone header has no room for it next to the name and version, so there only the dark mode button shows.
         [data-theme-menu] {
             --select-background: transparent;
 
-            width: 9.5rem;
+            width: auto;
+
+            // The chevron's icon box has blank room on each side of the glyph, so half the usual end padding leaves
+            // the same space from the swatch to the glyph and from the glyph to the edge as before the swatch.
+            padding-inline-end: calc(var(--select-padding) / 2);
+
+            // Only the swatch shows, so the item drops its own padding and the control's padding alone spaces it.
+            [data-ptrn='list-item'] {
+                width: auto;
+                padding: 0;
+            }
+
+            [data-item-label] {
+                display: none;
+            }
 
             &:hover {
                 --select-background: var(--usa-color-black-transparent-10);
@@ -892,6 +919,54 @@ section[data-variants] {
 
             @media (width < 640px) {
                 display: none;
+            }
+        }
+
+        // The theme menu's list: the themes as paint chips in rows of two, each with its name under it, like the
+        // theme list on the home page. Two across keeps the menu narrow enough to stay clear of the page's contents
+        // button, which sits above the header. The list stays one list in reading order, so the arrow keys still step
+        // through it one theme at a time. The chip for the theme in use gets a ring, so the pick reads from the color
+        // as well as the weight.
+        [data-theme-menu] + [data-ptrn-utility='menu'] {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: var(--usa-spacing-05);
+            padding: var(--usa-spacing-1);
+
+            [data-ptrn='list-item'] {
+                flex-direction: column;
+                align-items: stretch;
+                gap: var(--usa-spacing-1);
+                height: auto;
+                min-height: 0;
+            }
+
+            // In a row the chip and label each take the row's full height; stacked, each keeps its own.
+            [data-leading],
+            [data-item-label] {
+                flex: none;
+                width: 100%;
+                min-height: 0;
+            }
+
+            [data-swatch] {
+                width: 100%;
+                height: var(--usa-spacing-5);
+            }
+
+            // The ring takes the page's text color, resolved here on the option: inside the chip the theme's own
+            // tokens apply, and a light theme's text color would vanish on a dark page.
+            [aria-selected='true'] {
+                --chip-ring: var(--theme-body-text-color);
+
+                [data-swatch] {
+                    outline: var(--usa-spacing-2px) solid var(--chip-ring);
+                    outline-offset: var(--usa-spacing-2px);
+                }
+
+                [data-text] {
+                    font-weight: 700;
+                }
             }
         }
     }
@@ -1164,9 +1239,9 @@ body[data-ptrn-code-demo] {
 // The site footer (Footer.tsx), lined up with the page column above it: the wordmark set large in the left margin, the
 // link columns beside it, and the license text in small type under both, after a rule.
 [data-footer] {
-    // The top margin pushes the footer to the bottom of a short page ([data-main]); the width is as for [data-page].
+    // The top margin pushes the footer to the bottom of a short page ([data-main]). It runs the full width of the main
+    // area, past the page's measure.
     width: 100%;
-    max-width: 1080px;
     margin: auto auto 0;
     padding: var(--usa-spacing-8) calc(var(--usa-spacing-10) + var(--usa-spacing-2)) var(--usa-spacing-8);
     border-top: var(--usa-spacing-2px) solid var(--theme-body-text-color);
@@ -1201,10 +1276,15 @@ body[data-ptrn-code-demo] {
         color: var(--theme-body-text-color);
     }
 
+    // Two equal columns sharing the row's full width, each left aligned.
     [data-footer-columns] {
-        display: flex;
-        flex-wrap: wrap;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: var(--usa-spacing-4) var(--usa-spacing-10);
+
+        @media (width < 640px) {
+            grid-template-columns: minmax(0, 1fr);
+        }
     }
 
     [data-footer-title] {
@@ -1225,13 +1305,73 @@ body[data-ptrn-code-demo] {
         list-style: none;
     }
 
+    // The legal text, one short paragraph a point, with the documented packages in a column on the right.
     [data-footer-legal] {
         grid-column: 1 / -1;
-        max-width: 80ch;
-        margin: 0;
+        display: grid;
+        grid-template-columns: minmax(0, 80ch) auto;
+        justify-content: space-between;
+        align-items: start;
+        gap: var(--usa-spacing-3) var(--usa-spacing-6);
         padding-top: var(--usa-spacing-3);
         border-top: var(--usa-spacing-1px) solid var(--docs-hairline);
         font-size: var(--usa-font-size-sans-3);
+
+        p {
+            margin: 0;
+        }
+
+        @media (width < 640px) {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    [data-footer-about] {
+        display: flex;
+        flex-direction: column;
+        gap: var(--usa-spacing-1);
+    }
+
+    // Stacked under the legal text on a phone, where it no longer fits beside it, and then left aligned with it.
+    [data-footer-packages] {
+        text-align: right;
+
+        @media (width < 640px) {
+            text-align: left;
+        }
+
+        li {
+            font: 400 var(--usa-font-size-mono-2) / 1.8 var(--usa-font-family-mono);
+            color: var(--theme-body-text-color);
+
+            span {
+                color: var(--docs-muted);
+            }
+        }
+    }
+
+    // Under the legal text, without the grid's row gap between them: the credit on the left, when the monorepo last
+    // changed on the right, stacked when they do not fit on one line.
+    [data-footer-credit] {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0 var(--usa-spacing-4);
+        margin-top: calc(-1 * var(--usa-spacing-4));
+        font-size: var(--usa-font-size-sans-3);
+
+        p {
+            margin: 0;
+            font-size: inherit;
+        }
+    }
+
+    [data-footer-heart] {
+        width: 1em;
+        height: 1em;
+        vertical-align: -0.125em;
+        fill: var(--theme-color-error-medium);
     }
 
     @media (width < 1024px) {
@@ -1248,9 +1388,8 @@ body[data-ptrn-code-demo] {
     }
 }
 
-// On the home page the footer takes the home page's wider measure and gutters.
+// On the home page the footer takes the home page's gutters.
 [data-main]:has([data-home]) [data-footer] {
-    max-width: 1440px;
     padding-inline: clamp(var(--usa-spacing-3), 6vw, calc(var(--usa-spacing-10) + var(--usa-spacing-2)));
 }
 
@@ -1448,7 +1587,7 @@ a[data-skip-link] {
 }
 
 // Links in the footer's sentence are told from the text around them by an underline, not by weight alone (1.4.1).
-[data-footer] [data-footer-legal] a {
+[data-footer] :is([data-footer-legal], [data-footer-credit]) a {
     text-decoration: underline;
     text-underline-offset: 0.15em;
 }

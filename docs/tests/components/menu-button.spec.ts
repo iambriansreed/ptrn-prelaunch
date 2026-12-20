@@ -4,7 +4,7 @@ import { gotoUrl } from '../utils';
 
 // jsdom ignores display, so only a real browser catches focus aimed at the menu while useFloating still hides it.
 test('menu button moves focus into its menu, and Escape brings it back', async ({ page }) => {
-    await gotoUrl(page, '/menu-button');
+    await gotoUrl(page, '/components/menu-button');
 
     const trigger = page.locator('[data-main-example] [data-example] button[aria-haspopup="menu"]').first();
     await trigger.click();
@@ -23,7 +23,7 @@ test('menu button moves focus into its menu, and Escape brings it back', async (
 });
 
 test('breadcrumb overflow menu takes focus when it opens', async ({ page }) => {
-    await gotoUrl(page, '/breadcrumb');
+    await gotoUrl(page, '/components/breadcrumb');
 
     const preset = page.getByRole('button', { name: /6 items/i }).first();
     if (await preset.count()) await preset.click();

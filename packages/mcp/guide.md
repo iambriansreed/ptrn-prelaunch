@@ -6,7 +6,7 @@ Follow this when generating UI. Look components up with `search_components` and 
 
 - Install `@ptrn/react`, `@ptrn/icons` and `@ptrn/styles`. The app imports from all three.
 - Render `<UIProvider>` once at the root of the app. It holds theme, responsive state and aria live messages, and components read from it.
-- Load the styles by rendering `<StylesProvider />` (from `@ptrn/react/StylesProvider`) inside it, or import `@ptrn/styles/tokens.css` and one theme from `@ptrn/styles/themes/` directly. `StylesProvider` loads the `default` theme and its dark version at once and each other theme the first time the app switches to it.
+- `UIProvider` also loads the styles: the `default` theme and its dark version at once and each other theme the first time the app switches to it. To load them yourself, pass `styles={false}` and import `@ptrn/styles/tokens.css` and one theme from `@ptrn/styles/themes/` directly.
 - Put `data-ptrn` on the page's `<body>` (`<body data-ptrn>` in `index.html`). The base styles give the page ptrn's font, background, text color and link styles only there.
 - Import `@ptrn/styles/fonts.css` once in the app's entry so the bundler ships the fonts.
 

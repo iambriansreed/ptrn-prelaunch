@@ -43,7 +43,7 @@ const REPORT: AccessibilityReport = {
 
 test('a component the accessibility suite checks has the tag beside its phase', async ({ page }) => {
     expect(tested, 'Button is in the accessibility suite').toBeDefined();
-    await gotoUrl(page, `/${tested!.slug}`);
+    await gotoUrl(page, `/components/${tested!.slug}`);
 
     await expect(page.locator('[data-component-header] [data-ptrn="tag"]')).toHaveText([
         'Stable',
@@ -58,7 +58,7 @@ test('a component the accessibility suite checks has the tag beside its phase', 
 
 test('the tag opens the checks the component passed', async ({ page }) => {
     await page.route(`**/accessibility/${tested!.slug}.json`, (route) => route.fulfill({ json: REPORT }));
-    await gotoUrl(page, `/${tested!.slug}`);
+    await gotoUrl(page, `/components/${tested!.slug}`);
 
     await page.getByRole('button', { name: 'Passed WCAG 2.1 AA' }).click();
     const dialog = page.getByRole('dialog', { name: 'Button accessibility tests' });
@@ -91,7 +91,7 @@ test('without results, the tag says the build has none', async ({ page }) => {
     await page.route(`**/accessibility/${tested!.slug}.json`, (route) =>
         route.fulfill({ status: 404, contentType: 'text/html', body: '<!doctype html><title>Not found</title>' }),
     );
-    await gotoUrl(page, `/${tested!.slug}`);
+    await gotoUrl(page, `/components/${tested!.slug}`);
 
     await page.getByRole('button', { name: 'Passed WCAG 2.1 AA' }).click();
 
@@ -101,7 +101,7 @@ test('without results, the tag says the build has none', async ({ page }) => {
 test('a component the accessibility suite does not check has no tag', async ({ page }) => {
     expect(untested, 'Portal is documented').toBeDefined();
     expect(componentsWithDemo, 'Portal has no demo to check').not.toContain(untested);
-    await gotoUrl(page, `/${untested!.slug}`);
+    await gotoUrl(page, `/components/${untested!.slug}`);
 
     await expect(page.locator('[data-component-header] [data-ptrn="tag"]')).toHaveText(['Utility']);
     await expect(page.locator('[data-accessibility-tested]')).toHaveCount(0);
@@ -114,7 +114,7 @@ test("a ptrn-only component's description says it is ptrn's own and links the si
 }) => {
     const calendar = components.find((component) => component.name === 'Calendar');
     expect(calendar?.ptrnOnly, 'Calendar is ptrn only').toBe(true);
-    await gotoUrl(page, `/${calendar!.slug}`);
+    await gotoUrl(page, `/components/${calendar!.slug}`);
 
     const sentence = page.locator('[data-component-page] article p', {
         hasText: 'This is an original ptrn component',
@@ -132,7 +132,7 @@ test("a ptrn-only component's description says it is ptrn's own and links the si
 test("a ptrn-only component with nothing similar in USWDS says only that it is ptrn's own", async ({ page }) => {
     const avatar = components.find((component) => component.name === 'Avatar');
     expect(avatar?.uswdsSimilar, 'nothing in USWDS is like Avatar').toBeUndefined();
-    await gotoUrl(page, `/${avatar!.slug}`);
+    await gotoUrl(page, `/components/${avatar!.slug}`);
 
     await expect(
         page.locator('[data-component-page] article p').getByText('This is an original ptrn component.'),
@@ -141,7 +141,7 @@ test("a ptrn-only component with nothing similar in USWDS says only that it is p
 
 test("a component USWDS has does not say it is ptrn's own", async ({ page }) => {
     expect(tested!.ptrnOnly, 'Button is in USWDS').toBeFalsy();
-    await gotoUrl(page, `/${tested!.slug}`);
+    await gotoUrl(page, `/components/${tested!.slug}`);
 
     await expect(page.getByText('This is an original ptrn component')).toHaveCount(0);
 });

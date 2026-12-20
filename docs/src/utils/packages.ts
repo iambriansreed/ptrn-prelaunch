@@ -40,6 +40,3 @@ export const PACKAGES: PackageRelease[] = Object.keys(names)
         const rank = (folder: string) => (ORDER.includes(folder) ? ORDER.indexOf(folder) : ORDER.length);
         return rank(a.folder) - rank(b.folder) || a.folder.localeCompare(b.folder);
     });
-
-/** The package the site header names: the site documents `@ptrn/react` first. */
-export const DOCUMENTED_PACKAGE = PACKAGES.find((pkg) => pkg.folder === 'react') ?? PACKAGES[0];

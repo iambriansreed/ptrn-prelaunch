@@ -30,7 +30,7 @@ test('the specimen theme list switches the theme', async ({ page }) => {
 });
 
 // A search can land on any page, so the footer says on every one that ptrn is not a GSA project.
-for (const path of ['/', '/get-started', '/button']) {
+for (const path of ['/', '/get-started', '/components/button']) {
     test(`${path} says in the footer that ptrn is not affiliated with GSA`, async ({ page }) => {
         await gotoUrl(page, path);
 

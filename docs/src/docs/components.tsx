@@ -8,6 +8,7 @@ import { Ptrn } from 'components/Ptrn';
 import { PtrnOnlyIndexMark } from 'components/PtrnOnlyIndexMark';
 import { componentsMeta } from 'src/meta';
 import { showUtilityComponent } from 'src/routes';
+import { componentPath } from 'src/utils/links';
 import { isReleased, phaseLabel } from 'src/utils/phases';
 import { USWDS_VERSION } from 'src/utils/ptrnOnly';
 import { pascalCaseToTitleCase } from 'src/utils/strings';
@@ -43,7 +44,7 @@ function ComponentIndex({ entries, label, showPhase }: { entries: Entry[]; label
                     <ul>
                         {group.map((component) => (
                             <li key={component.name}>
-                                <Link to={`/${component.slug}`}>{pascalCaseToTitleCase(component.name)}</Link>
+                                <Link to={componentPath(component.slug)}>{pascalCaseToTitleCase(component.name)}</Link>
                                 {showPhase && component.phase !== 'Stable' && (
                                     <Tooltip label={phaseLabel(component.phase)}>
                                         {(triggerProps) => (

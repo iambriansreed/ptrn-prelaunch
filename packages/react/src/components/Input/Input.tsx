@@ -43,12 +43,15 @@ export type InputProps = CommonProps<'owner' | 'size'> &
          */
         type?: Extract<HTMLInputTypeAttribute, 'number' | 'password' | 'text'>;
         /**
-         * The [autocomplete](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete) attribute of
-         * the input: `off`, `on`, or the tokens naming what the field holds, such as `name`, `email`, `tel` or
-         * `shipping postal-code`. Name the purpose of a field that asks for the user's own details, so the browser can
-         * fill it in and assistive technology can tell what it is for.
+         * The autocomplete attribute of the input: `off`, `on`, or the tokens naming what the field holds, such as
+         * `name`, `email`, `tel` or `shipping postal-code`. Name the purpose of a field that asks for the user's own
+         * details, so the browser can fill it in and assistive technology can tell what it is for. The type lists the
+         * common values; More info has every token.
+         *
+         * https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete
          *
          * @default off
+         * @type {'off' | 'on' | 'name' | 'email' | 'tel' | 'street-address' | 'postal-code' | 'username' | string}
          */
         autoComplete?: HTMLInputAutoCompleteAttribute;
         /**

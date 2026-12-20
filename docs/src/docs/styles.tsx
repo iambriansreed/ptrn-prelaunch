@@ -23,21 +23,21 @@ export function Stylesheets() {
 
             <h3 title="Style providers">Providers</h3>
             <p>
-                If you are using <strong>@ptrn/react</strong> React components, render the style provider once, inside{' '}
-                <code>UIProvider</code>. It adds the tokens, the <code>default</code> theme and its dark version and the
-                base styles to the page, and loads each other theme the first time <code>UIProvider</code> switches to
-                it, so an app&apos;s bundle does not carry every theme. <code>UIProvider</code> sets{' '}
-                <code>data-uswds-theme</code> on <code>html</code> from its <code>theme</code>. Pass <code>themes</code>{' '}
-                to load a theme at once, for a part of the page that sets its own <code>data-uswds-theme</code>.
+                If you are using <strong>@ptrn/react</strong> React components, <code>UIProvider</code> loads the
+                styles: it renders a <code>StylesProvider</code> that adds the tokens, the <code>default</code> theme
+                and its dark version and the base styles to the page, and loads each other theme the first time{' '}
+                <code>UIProvider</code> switches to it, so an app&apos;s bundle does not carry every theme.{' '}
+                <code>UIProvider</code> sets <code>data-uswds-theme</code> on <code>html</code> from its{' '}
+                <code>theme</code>. Pass <code>{'styles={{ themes: [...] }}'}</code> to load a theme at once, for a part
+                of the page that sets its own <code>data-uswds-theme</code>, or <code>{'styles={false}'}</code> to load
+                the stylesheets yourself.
             </p>
             <Syntax
-                code={`import { StylesProvider } from '@ptrn/react/StylesProvider';
-import { UIProvider } from '@ptrn/react/UIProvider';
+                code={`import { UIProvider } from '@ptrn/react/UIProvider';
 
 createRoot(document.getElementById('root')!).render(
     <StrictMode>
         <UIProvider>
-            <StylesProvider />
             <RouterProvider router={router} />
         </UIProvider>
     </StrictMode>,

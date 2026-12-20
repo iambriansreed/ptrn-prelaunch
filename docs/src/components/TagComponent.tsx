@@ -2,6 +2,7 @@ import { Tag } from '@ptrn/react/Tag/Tag';
 import { COMPONENT_PHASE_COLORS as color } from '@ptrn/react/constants/phases';
 import { Link } from 'react-router-dom';
 import { ComponentMeta } from 'src/meta';
+import { componentPath } from 'src/utils/links';
 import { isReleased } from 'src/utils/phases';
 
 export function TagComponent({
@@ -16,7 +17,7 @@ export function TagComponent({
         <Link
             title={name}
             to={{
-                pathname: `/${slug}`,
+                pathname: componentPath(slug),
             }}
         >
             <Tag color={color[phase]} label={name} />

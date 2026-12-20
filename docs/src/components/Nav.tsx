@@ -13,7 +13,7 @@ import { SearchModal } from 'components/SearchModal';
 import { ThemeModeIcon } from 'components/ThemeModeIcon';
 import { MODE, UI_HASH, BUILD } from 'src/meta';
 import { useGlobalState } from 'src/utils/globalState';
-import { THEME_LABELS } from 'src/utils/themes';
+import { THEME_LABELS, loadSwatchStyles } from 'src/utils/themes';
 import useHotkeys from 'src/utils/useHotkeys';
 import { useRouteMeta } from 'src/utils/useRouteMeta';
 
@@ -121,11 +121,23 @@ export function Nav() {
                     <Select
                         aria-label="Theme"
                         data-theme-menu
+                        // The control shows only the current theme's swatch, so the menu sets its own width: room
+                        // for the chips in rows of two (root.scss).
+                        menuWidth="15rem"
                         name="theme"
                         onChange={(next) => {
                             if (next) setTheme(withDarkMode(next as LightTheme, isDarkTheme(theme)));
                         }}
-                        options={LIGHT_THEMES.map((name) => ({ label: THEME_LABELS[name], value: name }))}
+                        // The swatches need each theme's stylesheet, so load them before the menu can open.
+                        onFocus={loadSwatchStyles}
+                        onPointerEnter={loadSwatchStyles}
+                        // Each option leads with the theme's paint chip, as on the home page. The chip is decorative:
+                        // Select names each option by its label alone.
+                        options={LIGHT_THEMES.map((name) => ({
+                            label: THEME_LABELS[name],
+                            leading: <span aria-hidden data-swatch data-uswds-theme={name} />,
+                            value: name,
+                        }))}
                         size="medium"
                         value={lightThemeOf(theme)}
                     />

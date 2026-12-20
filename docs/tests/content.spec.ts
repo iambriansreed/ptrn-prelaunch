@@ -26,7 +26,7 @@ const PAGES = [
     '/governance',
     '/changelog',
     '/hooks',
-    ...components.map((component) => `/${component.slug}`),
+    ...components.map((component) => `/components/${component.slug}`),
 ];
 
 async function objectObjectText(page: Page) {
@@ -99,4 +99,11 @@ test('/guidelines lands on the code guidelines', async ({ page }) => {
     await gotoUrl(page, '/guidelines');
     await expect(page).toHaveURL(/\/contributing#code-guidelines$/);
     await expect(page.getByRole('heading', { name: 'Code guidelines' })).toBeVisible();
+});
+
+// Component pages moved from /<slug> to /components/<slug>; old links still land on them, query and hash included.
+test('/button lands on /components/button', async ({ page }) => {
+    await gotoUrl(page, '/button?theme=default-dark#examples');
+    await expect(page).toHaveURL(/\/components\/button\?theme=default-dark#examples$/);
+    await expect(page.getByRole('heading', { level: 2, name: /^Button\b/ }).first()).toBeVisible();
 });

@@ -25,7 +25,7 @@ for (const component of components) {
     test(`${component.name} page has no console errors`, async ({ page }) => {
         const errors = collectConsoleErrors(page);
 
-        await gotoUrl(page, `/${component.slug}`);
+        await gotoUrl(page, `/components/${component.slug}`);
 
         expect(errors).toEqual([]);
     });
@@ -33,7 +33,7 @@ for (const component of components) {
 
 for (const component of componentsWithDemo) {
     test(`${component.name} page renders its demo`, async ({ page }) => {
-        await gotoUrl(page, `/${component.slug}`);
+        await gotoUrl(page, `/components/${component.slug}`);
 
         await expect(page.locator('[data-main-example] [data-example-render]').first()).toBeAttached();
     });

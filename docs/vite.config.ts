@@ -21,6 +21,13 @@ export default ({ mode, command }: { mode: string; command: 'build' | 'serve' })
     const proxyHost = process.env.VITE_DEV_HOST;
 
     return defineConfig({
+        // When the monorepo last changed: the last commit's date, for the footer. Read when the site is built, so the
+        // prerendered pages and the hydrated app agree.
+        define: {
+            __REPO_UPDATED__: JSON.stringify(
+                execSync('git log -1 --format=%cI', { encoding: 'utf-8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(),
+            ),
+        },
         css: {
             preprocessorOptions: {
                 scss: {

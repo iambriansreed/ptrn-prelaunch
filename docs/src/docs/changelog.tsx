@@ -13,6 +13,9 @@ const versionTable = [
 
 const intro = `# Changelog
 
+Every package follows [semantic versioning](https://semver.org/): a major version for a breaking change, a minor one
+for a new feature and a patch for a fix.
+
 This site was built from these package versions. It is rebuilt from \`main\` on every push, so between releases it can
 show changes that are not on npm yet.
 
