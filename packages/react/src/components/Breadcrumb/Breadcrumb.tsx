@@ -62,6 +62,7 @@ export type BreadcrumbProps = CommonProps<'id'> &
  *         />
  *     </div>;
  *
+ * @uswds Breadcrumb
  * @name Breadcrumb
  * @phase Stable
  */

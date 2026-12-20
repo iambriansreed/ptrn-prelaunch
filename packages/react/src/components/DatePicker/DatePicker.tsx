@@ -81,6 +81,7 @@ export type DatePickerProps = Omit<FieldControlProps, 'aria-label' | 'onChange' 
  *         );
  *     };
  *
+ * @uswds Date picker
  * @name DatePicker
  * @phase Stable
  */

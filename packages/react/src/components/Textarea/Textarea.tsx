@@ -72,6 +72,7 @@ export type TextareaProps = CommonProps<'size'> &
  *
  * @element
  *
+ * @uswds Text input
  * @name Textarea
  * @phase Stable
  */

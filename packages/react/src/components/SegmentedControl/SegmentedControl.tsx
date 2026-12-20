@@ -28,6 +28,7 @@ export type SegmentedControlProps = TabListProps<SegmentedControlOption>;
  *         );
  *     };
  *
+ * @uswds Button group
  * @name SegmentedControl
  * @phase Stable
  */

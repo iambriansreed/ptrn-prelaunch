@@ -39,6 +39,7 @@ export type FileUploadItemProps = FileEntry & {
  *         onCancel={() => sendSnackbar('Upload cancelled.')}
  *     />;
  *
+ * @uswds File input
  * @name FileUploadItem
  * @phase Stable
  */

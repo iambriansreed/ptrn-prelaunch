@@ -95,6 +95,7 @@ export type ListProps = {
  *         ]}
  *     />;
  *
+ * @uswds List, Icon list
  * @name List
  * @phase Stable
  */

@@ -153,6 +153,7 @@ function group(sections: Section[]): Group[] {
  *         </div>
  *     </div>;
  *
+ * @uswds In-page navigation
  * @name NavigationInPage
  * @phase Stable
  */

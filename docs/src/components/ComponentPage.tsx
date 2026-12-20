@@ -27,7 +27,7 @@ import { GitHubIcon } from 'src/utils/githubIcon';
 import { useGlobalState } from 'src/utils/globalState';
 import { kebabCase } from 'src/utils/kebabCase';
 import { phaseLabel } from 'src/utils/phases';
-import { ptrnOriginalSentence } from 'src/utils/ptrnOnly';
+import { ptrnOriginalSentence, uswdsSentence } from 'src/utils/ptrnOnly';
 import { useComponentDemo } from 'src/utils/useComponentDemo';
 import { useFramework } from 'src/utils/useFramework';
 import { webComponents } from 'src/wc';
@@ -90,11 +90,15 @@ export function ComponentPage({ componentName }: { componentName: MetaComponentN
             />
             <ComponentProvider component={component}>
                 <article data-flow ref={articleRef}>
-                    {/* A ptrn-only component's description ends by saying so, and names the USWDS components it is like. */}
+                    {/* The description ends by linking USWDS: the component it is ptrn's version of, or, for a ptrn-only
+                        component, the USWDS components it is like. */}
                     <Markup>
-                        {meta?.ptrnOnly
-                            ? `${component.description}\n\n${ptrnOriginalSentence(meta)}`
-                            : component.description}
+                        {[
+                            component.description,
+                            meta && (meta.ptrnOnly ? ptrnOriginalSentence(meta) : uswdsSentence(meta)),
+                        ]
+                            .filter(Boolean)
+                            .join('\n\n')}
                     </Markup>
                     {isWebComponent && webComponent && (
                         <>

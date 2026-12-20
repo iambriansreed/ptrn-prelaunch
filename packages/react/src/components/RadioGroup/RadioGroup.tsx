@@ -60,6 +60,7 @@ export type RadioGroupProps = Omit<FieldControlProps, 'readOnly'> & {
  *         );
  *     };
  *
+ * @uswds Radio buttons
  * @name RadioGroup
  * @phase Stable
  */

@@ -182,6 +182,7 @@ export type InputMaskProps = {
  *         );
  *     };
  *
+ * @uswds Input mask
  * @name InputMask
  * @phase Utility
  */

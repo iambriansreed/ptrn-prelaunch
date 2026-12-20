@@ -39,6 +39,7 @@ export type ProseProps = {
  *         </ul>
  *     </Prose>;
  *
+ * @uswds Prose
  * @name Prose
  * @phase Utility
  */

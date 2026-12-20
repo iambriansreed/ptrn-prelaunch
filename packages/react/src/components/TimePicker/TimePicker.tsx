@@ -45,6 +45,7 @@ export type TimePickerProps = FieldControlProps & Pick<InputProps, 'size'>;
  *         );
  *     };
  *
+ * @uswds Time picker
  * @name TimePicker
  * @phase Stable
  */

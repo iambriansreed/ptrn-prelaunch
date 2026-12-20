@@ -106,6 +106,12 @@ export type ComponentMeta = BaseMeta & {
      */
     ptrnOnly?: boolean;
     /**
+     * The USWDS components this one is ptrn's version of, with their pages on the USWDS site, from its `@uswds` JSDoc
+     * tag (USWDS names, comma-separated). The component page links to them. A generated field wrapper takes its
+     * control's list.
+     */
+    uswds?: UswdsComponent[];
+    /**
      * For a ptrn-only component, the USWDS components that do a similar job, with their pages on the USWDS site, from
      * its `@uswdsSimilar` JSDoc tag (USWDS names, comma-separated). Absent when nothing in USWDS comes close. A
      * generated field wrapper takes its control's list.

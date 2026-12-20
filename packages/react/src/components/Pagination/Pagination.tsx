@@ -42,6 +42,7 @@ export type PaginationProps = {
  *         return <Pagination value={currentPage} onChange={setCurrentPage} numPages={10} />;
  *     }
  *
+ * @uswds Pagination
  * @name Pagination
  * @phase Stable
  */

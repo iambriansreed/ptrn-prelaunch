@@ -90,6 +90,7 @@ export type AccordionProps = {
  *         />
  *     </div>;
  *
+ * @uswds Accordion
  * @name Accordion
  * @phase Stable
  */

@@ -145,3 +145,39 @@ test("a component USWDS has does not say it is ptrn's own", async ({ page }) => 
 
     await expect(page.getByText('This is an original ptrn component')).toHaveCount(0);
 });
+
+test("a component USWDS has ends its description by linking the USWDS page it is ptrn's version of", async ({
+    page,
+}) => {
+    expect(tested!.uswds, 'Button is USWDS Button').toEqual([
+        { name: 'Button', url: 'https://designsystem.digital.gov/components/button/' },
+    ]);
+    await gotoUrl(page, `/components/${tested!.slug}`);
+
+    const sentence = page.locator('[data-component-page] article p', { hasText: "This is ptrn's version of USWDS" });
+    await expect(sentence).toHaveText("This is ptrn's version of USWDS Button.");
+    await expect(sentence.getByRole('link', { name: 'Button', exact: true })).toHaveAttribute(
+        'href',
+        'https://designsystem.digital.gov/components/button/',
+    );
+});
+
+test('a generated field wrapper links the USWDS page of the control it wraps', async ({ page }) => {
+    const inputField = components.find((component) => component.name === 'InputField');
+    expect(inputField?.uswds?.map(({ name }) => name)).toEqual(['Text input']);
+    await gotoUrl(page, `/components/${inputField!.slug}`);
+
+    await expect(page.getByRole('link', { name: 'Text input', exact: true })).toHaveAttribute(
+        'href',
+        'https://designsystem.digital.gov/components/text-input/',
+    );
+});
+
+// Every component page leads to USWDS: a ptrn-only one through its description's "original ptrn component" sentence,
+// every other non-utility through the USWDS page it is ptrn's version of.
+test('every component that is not ptrn only or a utility names its USWDS counterpart', () => {
+    const missing = components
+        .filter((component) => !component.ptrnOnly && component.phase !== 'Utility' && !component.uswds?.length)
+        .map((component) => component.name);
+    expect(missing).toEqual([]);
+});

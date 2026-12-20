@@ -67,6 +67,7 @@ type Status = 'complete' | 'current' | 'incomplete';
  *         ]}
  *     />;
  *
+ * @uswds Step indicator
  * @name StepIndicator
  * @phase Stable
  */

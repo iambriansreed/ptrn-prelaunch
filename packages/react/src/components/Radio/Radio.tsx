@@ -23,6 +23,7 @@ export type RadioProps = Omit<FieldControlProps<string, ChangeEvent<HTMLInputEle
  *
  * @element
  *
+ * @uswds Radio buttons
  * @name Radio
  * @phase Utility
  */

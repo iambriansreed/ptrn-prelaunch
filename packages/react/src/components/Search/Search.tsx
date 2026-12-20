@@ -111,6 +111,7 @@ export type SearchProps<O extends SearchOption = SearchOption> = Omit<
  *         );
  *     };
  *
+ * @uswds Search
  * @name Search
  * @phase Stable
  */

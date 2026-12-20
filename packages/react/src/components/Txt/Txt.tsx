@@ -51,6 +51,7 @@ export type TxtProps<As extends ElementType = ElementType> = {
  *
  *     <Txt>Example text</Txt>;
  *
+ * @uswds Typography
  * @name Txt
  * @phase Stable
  */

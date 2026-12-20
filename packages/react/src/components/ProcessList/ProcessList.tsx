@@ -50,6 +50,7 @@ export type ProcessListProps = {
  *         ]}
  *     />;
  *
+ * @uswds Process list
  * @name ProcessList
  * @phase Stable
  */

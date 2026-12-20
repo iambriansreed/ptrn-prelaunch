@@ -91,6 +91,7 @@ export type FileUploadProps = Pick<FileUploadItemProps, 'cancelButtonLabel' | 'o
  *         );
  *     };
  *
+ * @uswds File input
  * @name FileUpload
  * @phase Stable
  */

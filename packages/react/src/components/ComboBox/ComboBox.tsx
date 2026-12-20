@@ -109,6 +109,7 @@ function filterOptions(items: Item[], query: string) {
  *         );
  *     };
  *
+ * @uswds Combo box
  * @name ComboBox
  * @phase Stable
  */
