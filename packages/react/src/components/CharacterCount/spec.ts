@@ -23,8 +23,7 @@ export const spec: ComponentSpec = {
     ],
     keyboard: [],
     accessibility: {
-        roles:
-            'Text only. The status is aria-live polite and repeats the count once the user pauses typing, so it waits for the screen reader to finish and is not heard on every keystroke.',
+        roles: 'Text only. The status is aria-live polite and repeats the count once the user pauses typing, so it waits for the screen reader to finish and is not heard on every keystroke.',
         labels: 'The control is described by the hint, so the limit is heard when the field takes focus. The visible message is aria-hidden so it is not read twice.',
         focus: 'Never takes focus.',
     },

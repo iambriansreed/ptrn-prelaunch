@@ -327,7 +327,7 @@ export class PtrnSelect extends FieldControl {
 
     /** With `native`, the element mirrors the validity of its `<select>`. */
     protected get _validityAnchor() {
-        return this.native ? this.renderRoot?.querySelector<HTMLSelectElement>('[data-native-select]') ?? null : null;
+        return this.native ? (this.renderRoot?.querySelector<HTMLSelectElement>('[data-native-select]') ?? null) : null;
     }
 
     private _renderNative() {

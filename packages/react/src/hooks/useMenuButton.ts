@@ -66,12 +66,10 @@ export function useMenuButton<Item extends MenuButtonHookItem>({
         setKeyboard(byKeyboard);
         setActiveElementId(itemId);
     };
-    const byKeyboard =
-        (callback: ((event: KeyboardEvent) => void) | null | undefined) =>
-        (event: KeyboardEvent) => {
-            setKeyboard(true);
-            callback?.(event);
-        };
+    const byKeyboard = (callback: ((event: KeyboardEvent) => void) | null | undefined) => (event: KeyboardEvent) => {
+        setKeyboard(true);
+        callback?.(event);
+    };
 
     const { elements, floatingStyles } = useFloating({ hide: !open, offsetOptions: 4, placement, refWidth: false });
 

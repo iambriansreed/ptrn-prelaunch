@@ -9,8 +9,8 @@ export type ImgProps = {
      */
     src: string;
     /**
-     * The alternative text: what the image shows, for someone who cannot see it. Pass an empty string for an image
-     * that only decorates, so assistive technology skips it.
+     * The alternative text: what the image shows, for someone who cannot see it. Pass an empty string for an image that
+     * only decorates, so assistive technology skips it.
      *
      * @required
      */
