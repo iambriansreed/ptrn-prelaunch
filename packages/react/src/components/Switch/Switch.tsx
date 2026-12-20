@@ -41,6 +41,7 @@ export type SwitchProps = CommonProps<'aria-label' | 'disabled' | 'id' | 'name'>
  * @name Switch
  * @phase Stable
  * @ptrnOnly
+ * @uswdsSimilar Checkbox
  */
 export function Switch({ checked = false, disabled = false, ...props }: SwitchProps) {
     return (

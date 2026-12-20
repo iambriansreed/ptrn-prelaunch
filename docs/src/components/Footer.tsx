@@ -1,5 +1,6 @@
 import { Link } from '@ptrn/react/Link/Link';
 import { useNavigate } from 'react-router-dom';
+import { Ptrn } from 'components/Ptrn';
 import { EXTERNAL_LINK_PROPS } from 'src/utils/externalLink';
 import { DOCUMENTED_PACKAGE } from 'src/utils/packages';
 
@@ -89,7 +90,7 @@ export function Footer() {
                 ))}
             </div>
             <p data-footer-legal>
-                ptrn is released under the{' '}
+                <Ptrn /> is released under the{' '}
                 <Link
                     href={`${REPOSITORY}/blob/main/LICENSE`}
                     label="MIT License"
@@ -113,8 +114,9 @@ export function Footer() {
                     target="_blank"
                     variant="subtle"
                 />
-                . ptrn is an independent open source project, not affiliated with or endorsed by the General Services
-                Administration (GSA). This site documents {DOCUMENTED_PACKAGE.name} {DOCUMENTED_PACKAGE.version}.
+                . <Ptrn /> is an independent open source project, not affiliated with or endorsed by the General
+                Services Administration (GSA). This site documents {DOCUMENTED_PACKAGE.name}{' '}
+                {DOCUMENTED_PACKAGE.version}.
             </p>
         </footer>
     );

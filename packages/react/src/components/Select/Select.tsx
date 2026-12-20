@@ -19,7 +19,14 @@ import { scrollListItemsStyle, ScrollListItemsStyleProps } from '-/utils/scrollL
  * Essentially the props of ListItemProps.
  */
 export type SelectOption = CommonProps<'disabled'> &
-    Omit<ListItemProps, 'id' | 'onClick' | 'value'> & { value: string };
+    Omit<ListItemProps, 'id' | 'onClick' | 'value'> & {
+        /**
+         * The value the select reports when this option is chosen.
+         *
+         * @required
+         */
+        value: string;
+    };
 
 export type SelectItem = SelectOption & { id: string };
 

@@ -54,7 +54,7 @@ export const DOCS_PAGES: DocsPage[] = [
     { path: '/icons', title: 'Icons', description: 'Every icon in @ptrn/icons.' },
     {
         path: '/ai-readiness',
-        title: 'Coding assistants',
+        title: 'AI & MCP server',
         description:
             'The Model Context Protocol server, the catalog as JSON, llms.txt and DESIGN.md, and where ptrn stands ' +
             'on the Agent-Ready signals.',

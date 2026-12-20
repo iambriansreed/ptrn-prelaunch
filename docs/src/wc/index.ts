@@ -6,6 +6,7 @@ import { badgeWc } from 'src/wc/badge';
 import { badgeDotWc } from 'src/wc/badge-dot';
 import { bannerAlertWc } from 'src/wc/banner-alert';
 import { bannerOfficialWc } from 'src/wc/banner-official';
+import { bottomNavigationWc } from 'src/wc/bottom-navigation';
 import { breadcrumbWc } from 'src/wc/breadcrumb';
 import { buttonWc } from 'src/wc/button';
 import { buttonGroupWc } from 'src/wc/button-group';
@@ -13,6 +14,7 @@ import { calendarWc } from 'src/wc/calendar';
 import { cardWc } from 'src/wc/card';
 import { cardSummaryWc } from 'src/wc/card-summary';
 import { carouselWc } from 'src/wc/carousel';
+import { characterCountWc } from 'src/wc/character-count';
 import { checkboxWc } from 'src/wc/checkbox';
 import { checkboxGroupWc } from 'src/wc/checkbox-group';
 import { checkboxGroupFieldWc } from 'src/wc/checkbox-group-field';
@@ -27,10 +29,27 @@ import { dialogWc } from 'src/wc/dialog';
 import { dividerWc } from 'src/wc/divider';
 import { emptyStateWc } from 'src/wc/empty-state';
 import { fabWc } from 'src/wc/fab';
+import { fieldWc } from 'src/wc/field';
+import {
+    dateMemorableFieldWc,
+    datePickerFieldWc,
+    inputFieldWc,
+    inputNumberFieldWc,
+    inputPhoneFieldWc,
+    otpInputFieldWc,
+    passwordFieldWc,
+    selectFieldWc,
+    textareaFieldWc,
+    timePickerFieldWc,
+} from 'src/wc/field-wrappers';
 import { fileUploadWc } from 'src/wc/file-upload';
 import { fileUploadItemWc } from 'src/wc/file-upload-item';
+import { footerWc } from 'src/wc/footer';
+import { formWc } from 'src/wc/form';
+import { identifierWc } from 'src/wc/identifier';
 import { inlineAlertWc } from 'src/wc/inline-alert';
 import { inputWc } from 'src/wc/input';
+import { inputMaskWc } from 'src/wc/input-mask';
 import { inputNumberWc } from 'src/wc/input-number';
 import { inputPhoneWc } from 'src/wc/input-phone';
 import { linkWc } from 'src/wc/link';
@@ -38,10 +57,13 @@ import { listWc } from 'src/wc/list';
 import { listCollectionWc } from 'src/wc/list-collection';
 import { listItemWc } from 'src/wc/list-item';
 import { menuWc } from 'src/wc/menu';
+import { menuButtonWc } from 'src/wc/menu-button';
+import { menuLanguageWc } from 'src/wc/menu-language';
 import { modalWc } from 'src/wc/modal';
 import { webComponents as webComponentNames } from 'src/wc/names';
 import { navigationInPageWc } from 'src/wc/navigation-in-page';
 import { navigationSideWc } from 'src/wc/navigation-side';
+import { navigationTopWc } from 'src/wc/navigation-top';
 import { otpInputWc } from 'src/wc/otp-input';
 import { pageControlWc } from 'src/wc/page-control';
 import { paginationWc } from 'src/wc/pagination';
@@ -51,6 +73,7 @@ import { processListWc } from 'src/wc/process-list';
 import { progressBarWc } from 'src/wc/progress-bar';
 import { progressCircleWc } from 'src/wc/progress-circle';
 import { progressionStepperWc } from 'src/wc/progression-stepper';
+import { proseWc } from 'src/wc/prose';
 import { radioGroupWc } from 'src/wc/radio-group';
 import { radioGroupFieldWc } from 'src/wc/radio-group-field';
 import { ratingWc } from 'src/wc/rating';
@@ -73,6 +96,7 @@ import { timePickerWc } from 'src/wc/time-picker';
 import { tooltipWc } from 'src/wc/tooltip';
 import { txtWc } from 'src/wc/txt';
 import { WebComponentDemo } from 'src/wc/types';
+import { validationChecklistWc } from 'src/wc/validation-checklist';
 
 /**
  * The components that have a Web Component version. Adding an entry here enables the Web Component tab on that
@@ -86,6 +110,7 @@ export const webComponents: Partial<Record<MetaComponentName, WebComponentDemo>>
     BadgeDot: badgeDotWc,
     BannerAlert: bannerAlertWc,
     BannerOfficial: bannerOfficialWc,
+    BottomNavigation: bottomNavigationWc,
     Breadcrumb: breadcrumbWc,
     Button: buttonWc,
     ButtonGroup: buttonGroupWc,
@@ -93,6 +118,7 @@ export const webComponents: Partial<Record<MetaComponentName, WebComponentDemo>>
     Card: cardWc,
     CardSummary: cardSummaryWc,
     Carousel: carouselWc,
+    CharacterCount: characterCountWc,
     Checkbox: checkboxWc,
     CheckboxGroup: checkboxGroupWc,
     CheckboxGroupField: checkboxGroupFieldWc,
@@ -101,41 +127,58 @@ export const webComponents: Partial<Record<MetaComponentName, WebComponentDemo>>
     ChipGroup: chipGroupWc,
     ComboBox: comboBoxWc,
     DateMemorable: dateMemorableWc,
+    DateMemorableField: dateMemorableFieldWc,
     DatePicker: datePickerWc,
+    DatePickerField: datePickerFieldWc,
     DatePickerRange: datePickerRangeWc,
     Dialog: dialogWc,
     Divider: dividerWc,
     EmptyState: emptyStateWc,
     Fab: fabWc,
+    Field: fieldWc,
     FileUpload: fileUploadWc,
     FileUploadItem: fileUploadItemWc,
+    Footer: footerWc,
+    Form: formWc,
+    Identifier: identifierWc,
     InlineAlert: inlineAlertWc,
     Input: inputWc,
+    InputField: inputFieldWc,
+    InputMask: inputMaskWc,
     InputNumber: inputNumberWc,
+    InputNumberField: inputNumberFieldWc,
     InputPhone: inputPhoneWc,
+    InputPhoneField: inputPhoneFieldWc,
     Link: linkWc,
     List: listWc,
     ListCollection: listCollectionWc,
     ListItem: listItemWc,
     Menu: menuWc,
+    MenuButton: menuButtonWc,
+    MenuLanguage: menuLanguageWc,
     Modal: modalWc,
     NavigationInPage: navigationInPageWc,
     NavigationSide: navigationSideWc,
+    NavigationTop: navigationTopWc,
     OTPInput: otpInputWc,
+    OTPInputField: otpInputFieldWc,
     PageControl: pageControlWc,
     Pagination: paginationWc,
     Password: passwordWc,
+    PasswordField: passwordFieldWc,
     Popover: popoverWc,
     ProcessList: processListWc,
     ProgressBar: progressBarWc,
     ProgressCircle: progressCircleWc,
     ProgressionStepper: progressionStepperWc,
+    Prose: proseWc,
     RadioGroup: radioGroupWc,
     RadioGroupField: radioGroupFieldWc,
     Rating: ratingWc,
     Search: searchWc,
     SegmentedControl: segmentedControlWc,
     Select: selectWc,
+    SelectField: selectFieldWc,
     SiteAlert: siteAlertWc,
     Skeleton: skeletonWc,
     SkeletonText: skeletonTextWc,
@@ -148,9 +191,12 @@ export const webComponents: Partial<Record<MetaComponentName, WebComponentDemo>>
     Table: tableWc,
     Tag: tagWc,
     Textarea: textareaWc,
+    TextareaField: textareaFieldWc,
     TimePicker: timePickerWc,
+    TimePickerField: timePickerFieldWc,
     Tooltip: tooltipWc,
     Txt: txtWc,
+    ValidationChecklist: validationChecklistWc,
 };
 
 const listed = [...webComponentNames].sort().join(',');

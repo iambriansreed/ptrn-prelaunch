@@ -1,6 +1,7 @@
 import { CodeExample } from 'components/CodeExample';
 import { Markup } from 'components/Markup';
 import { Page } from 'components/Page';
+import { Ptrn } from 'components/Ptrn';
 import { Syntax } from 'components/Syntax';
 
 type Section = {
@@ -103,7 +104,7 @@ const SECTIONS: Section[] = [
     {
         title: 'Links',
         guidance:
-            'Links inside text are underlined and use the `--component-link-*` colors: `--component-link-color`, darker on hover and press, violet once visited. For a link that stands on its own, use the Link component.',
+            'Links inside text are underlined and use the `--component-link-*` colors: `--component-link-color`, darker on hover and press, and a stronger shade of the primary color once visited. For a link that stands on its own, use the Link component.',
         html: `
 <p>
   Read the <a href="#links">zoning code</a> before you draw the site plan, and check the
@@ -180,9 +181,9 @@ export function Typography() {
             <div data-prose>
                 <h1 data-page-title>Typography</h1>
                 <p>
-                    ptrn styles long-form content the way the U.S. Web Design System does with <code>usa-prose</code>.
-                    Load <code>@ptrn/styles/prose.css</code> after the tokens and a theme, then put{' '}
-                    <code>data-prose</code> on the element that holds your content. The headings, paragraphs, lists,
+                    <Ptrn /> styles long-form content the way the U.S. Web Design System does with{' '}
+                    <code>usa-prose</code>. Load <code>@ptrn/styles/prose.css</code> after the tokens and a theme, then
+                    put <code>data-prose</code> on the element that holds your content. The headings, paragraphs, lists,
                     quotes, rules and tables directly inside it get the system&apos;s type scale, spacing and reading
                     measure. Only direct children are styled, so a component placed in the content keeps its own styles.
                 </p>

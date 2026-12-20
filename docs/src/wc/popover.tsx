@@ -1,19 +1,19 @@
+import '@ptrn/web/Button';
 import '@ptrn/web/Popover';
-import { Button } from '@ptrn/react/Button';
 import { PopoverProps } from '@ptrn/react/Popover';
 import { Txt } from '@ptrn/react/Txt';
 import { ComponentType, useEffect, useRef } from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
 import { version as webVersion } from '../../../packages/web/package.json';
 import { WebComponentDemo } from 'src/wc/types';
 
 /** The element as a React component for the demo. A boolean attribute is '' for on and undefined for off. */
 const PtrnPopover = 'ptrn-popover' as unknown as ComponentType<any>;
+const PtrnButton = 'ptrn-button' as unknown as ComponentType<any>;
 
 const escapeAttr = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
-/** The trigger the React demo renders: a secondary Button labelled with the placement. */
-const trigger = (placement: PopoverProps['placement']) => <Button label={`${placement}`} variant="secondary" />;
+/** The trigger, as the React demo renders it: a secondary button labelled with the placement. */
+const trigger = (placement: PopoverProps['placement']) => <PtrnButton label={placement ?? 'top'} variant="secondary" />;
 
 /**
  * The React demo state rendered as the element, under the same caption as the React demo. The calls to action become
@@ -79,13 +79,13 @@ function popoverToHtml({
         refWidth && 'ref-width',
         disabled && 'disabled',
     ].filter(Boolean);
-    return `<ptrn-popover ${attrs.join(' ')}>\n${renderToStaticMarkup(trigger(placement))}\n</ptrn-popover>`;
+    return `<ptrn-popover ${attrs.join(' ')}>\n<ptrn-button label="${placement ?? 'top'}" variant="secondary"></ptrn-button>\n</ptrn-popover>`;
 }
 
 const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
 <ptrn-popover placement="bottom" header="Saved searches" content="Save a search to run it again later from the sidebar." action-label="Got it">
-    <button type="button">Toggle popover</button>
+    <ptrn-button variant="secondary">Toggle popover</ptrn-button>
 </ptrn-popover>
 
 <script>

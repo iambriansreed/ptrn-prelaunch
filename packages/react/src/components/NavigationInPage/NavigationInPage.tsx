@@ -65,7 +65,10 @@ export type NavigationInPageProps = CommonProps<'id' | 'owner'> & {
 };
 
 type Section = Required<NavigationInPageItem>;
-type Group = Section & { children: Section[] };
+type Group = Section & {
+    /** The sections listed under this group. */
+    children: Section[];
+};
 
 const slugify = (text: string) =>
     text

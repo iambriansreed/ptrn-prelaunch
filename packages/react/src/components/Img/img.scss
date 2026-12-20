@@ -1,0 +1,6 @@
+// An image never grows wider than its container, so a page with one still reflows at 320px (WCAG 1.4.10), and it keeps
+// its proportions as it shrinks. Its width and height attributes still reserve the space before it loads.
+img[data-ptrn='img'] {
+    max-width: 100%;
+    height: auto;
+}

@@ -27,6 +27,42 @@ export const TextareaExample: ComponentExample<TextareaProps> = {
         width: 320,
         padding: 0,
     },
+    sections: [
+        {
+            title: 'Character count',
+            description:
+                'With `showCharacterCount` and `maxLength` the field shows a CharacterCount under it. The limit is soft: the field keeps text past it and is marked invalid.',
+            location: 'beforeDemo',
+            content: ({ CodePlayground }) => (
+                <CodePlayground
+                    defaultCode={`import { Textarea } from '@ptrn/react/Textarea';
+
+() => {
+    const [value, setValue] = useState<string>();
+
+    return (
+        <div style={{ width: 320 }}>
+            <Field
+                controlId="textarea-character-count"
+                helperText="Include as much detail as you can."
+                label="Describe the issue"
+            >
+                <Textarea
+                    id="textarea-character-count"
+                    maxLength={500}
+                    name="issue"
+                    onChange={setValue}
+                    showCharacterCount
+                    value={value}
+                />
+            </Field>
+        </div>
+    );
+};`}
+                />
+            ),
+        },
+    ],
 };
 
 export const Usage = () => {

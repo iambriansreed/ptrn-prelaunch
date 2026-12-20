@@ -59,6 +59,11 @@ export type TypeMeta = BaseMeta & {
 export type TypeProperty = {
     name: string;
     description?: string;
+    /**
+     * A page with more about the prop, such as its MDN reference: a JSDoc paragraph that is only a URL, which the
+     * description leaves out.
+     */
+    moreInfo?: string;
     type?: string[] | string;
     exampleType?: string;
     default?: unknown;
@@ -100,8 +105,20 @@ export type ComponentMeta = BaseMeta & {
      * tag. A generated field wrapper (`<Control>Field`) takes its control's value.
      */
     ptrnOnly?: boolean;
+    /**
+     * For a ptrn-only component, the USWDS components that do a similar job, with their pages on the USWDS site, from
+     * its `@uswdsSimilar` JSDoc tag (USWDS names, comma-separated). Absent when nothing in USWDS comes close. A
+     * generated field wrapper takes its control's list.
+     */
+    uswdsSimilar?: UswdsComponent[];
     /** The component's behavior specification, from `spec.ts` next to its source. */
     spec?: ComponentSpec;
+};
+
+/** A USWDS component and its page on the USWDS site. */
+export type UswdsComponent = {
+    name: string;
+    url: string;
 };
 
 /** A named piece of a component and the role it plays. */

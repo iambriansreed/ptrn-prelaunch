@@ -16,7 +16,7 @@ import { RESULTS_DIR } from './results';
  *
  * A component that passes leaves a record of every check axe-core ran on it and passed, or could not decide, in
  * `accessibility-results/<theme>/<slug>.json`. `npm run accessibility:report` merges them into the evidence the
- * component's page shows behind its "WCAG passed" tag; see `.scripts/accessibility-report.ts`.
+ * component's page shows behind its "Passed WCAG 2.1 AA" tag; see `.scripts/accessibility-report.ts`.
  */
 const requested = process.env.PTRN_THEME?.split(',').filter(Boolean);
 const unknown = requested?.filter((theme) => !(COLOR_THEMES as readonly string[]).includes(theme)) ?? [];

@@ -74,6 +74,7 @@ const validDay = (date: Date | undefined) => (date && isValid(date) ? startOfDay
  * @name Calendar
  * @phase Stable
  * @ptrnOnly
+ * @uswdsSimilar Date picker, Date range picker
  */
 export function Calendar({
     id,

@@ -179,9 +179,30 @@ import {
 } from 'react';
 import type { IconName } from '../meta';
 
-const icons: Record<IconName, LazyExoticComponent<ComponentType>> = {
-  ${iconData.map(({ name }) => `'${name}': lazy(() => import('../${name}').then(({ Svg${name} }) => ({ default: Svg${name} }))),`).join('\n')}
+/** Each icon's module, imported the first time the icon is asked for. */
+const imports: Record<IconName, () => Promise<Record<string, ComponentType>>> = {
+  ${iconData.map(({ name }) => `'${name}': () => import('../${name}'),`).join('\n')}
 };
+
+/** The icons already loaded, which SvgIcon renders at once instead of through React.lazy. */
+const loaded: Partial<Record<IconName, ComponentType>> = {};
+
+/**
+ * Loads an icon so SvgIcon renders it without suspending. A page rendered on the server can load the icons it shows
+ * before it hydrates: an icon still loading then would suspend, and the first update above it would throw away its
+ * server markup.
+ *
+ * @param name - The name of the icon to load.
+ */
+function loadIcon(name: IconName): Promise<ComponentType> {
+  const icon = loaded[name];
+  if (icon) return Promise.resolve(icon);
+  return imports[name]().then((module) => (loaded[name] = module[\`Svg\${name}\`]));
+}
+
+const icons = Object.fromEntries(
+  (Object.keys(imports) as IconName[]).map((name) => [name, lazy(() => loadIcon(name).then((icon) => ({ default: icon })))]),
+) as Record<IconName, LazyExoticComponent<ComponentType>>;
 
 /**
  * Do not use in a production setting. This is for development and demo purposes only.
@@ -197,7 +218,9 @@ function SvgIcon({
 }: {
   name: IconName;
 } & Omit<SVGProps<SVGSVGElement>, 'height'>) {
-  const Svg = icons[name];
+  // An icon loaded already renders as itself; one still loading renders through React.lazy. Both sit in the Suspense
+  // boundary, so the markup is the same either way.
+  const Svg = loaded[name] ?? icons[name];
   props.width = props.width || 24;
 
 if(!Svg) {
@@ -211,7 +234,7 @@ if(!Svg) {
 
 SvgIcon.ptrnName = 'Icon';
 
-export { SvgIcon };
+export { SvgIcon, loadIcon };
 `,
     );
 

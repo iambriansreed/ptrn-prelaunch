@@ -8,7 +8,7 @@ export const source = {
     "pluginVersion": "0.0.1",
     "figmaVersion": "2434039416971904455",
     "figmaLastModified": "2026-12-17T18:34:31Z",
-    "corrected": "--theme-color-disabled-dark in uswds-theme/project-theme.tokens.json by scripts/correct-tokens.ts; --theme-color-disabled-darker in uswds-theme/project-theme.tokens.json by scripts/correct-tokens.ts; --theme-color-disabled-darkest in uswds-theme/project-theme.tokens.json by scripts/correct-tokens.ts",
+    "corrected": "--theme-color-disabled-dark in uswds-theme/project-theme.tokens.json by scripts/correct-tokens.ts; --theme-color-disabled-darker in uswds-theme/project-theme.tokens.json by scripts/correct-tokens.ts; --theme-color-disabled-darkest in uswds-theme/project-theme.tokens.json by scripts/correct-tokens.ts; --component-link-visited-color in uswds-theme/default.tokens.json by scripts/correct-tokens.ts; --component-link-visited-color in uswds-theme/project-theme.tokens.json by scripts/correct-tokens.ts",
     "derived": "uswds-theme/forest.tokens.json by scripts/derive-color-themes.ts from uswds-theme/default.tokens.json; uswds-theme/lagoon.tokens.json by scripts/derive-color-themes.ts from uswds-theme/default.tokens.json; uswds-theme/plum.tokens.json by scripts/derive-color-themes.ts from uswds-theme/default.tokens.json; uswds-theme/berry.tokens.json by scripts/derive-color-themes.ts from uswds-theme/default.tokens.json; uswds-theme/clay.tokens.json by scripts/derive-color-themes.ts from uswds-theme/default.tokens.json; uswds-theme/default-dark.tokens.json by scripts/derive-dark-theme.ts from uswds-theme/default.tokens.json; uswds-theme/project-theme-dark.tokens.json by scripts/derive-dark-theme.ts from uswds-theme/project-theme.tokens.json; uswds-theme/forest-dark.tokens.json by scripts/derive-dark-theme.ts from uswds-theme/forest.tokens.json; uswds-theme/lagoon-dark.tokens.json by scripts/derive-dark-theme.ts from uswds-theme/lagoon.tokens.json; uswds-theme/plum-dark.tokens.json by scripts/derive-dark-theme.ts from uswds-theme/plum.tokens.json; uswds-theme/berry-dark.tokens.json by scripts/derive-dark-theme.ts from uswds-theme/berry.tokens.json; uswds-theme/clay-dark.tokens.json by scripts/derive-dark-theme.ts from uswds-theme/clay.tokens.json"
 };
 
@@ -5778,21 +5778,21 @@ export const tokens = {
         "figma": "@-component/link/visited-color",
         "collection": "uswds-theme",
         "type": "color",
-        "value": "var(--usa-color-violet-70v)",
+        "value": "var(--theme-color-primary-darker)",
         "modes": {
-            "default-dark": "var(--usa-color-violet-30v)",
-            "project-theme": "var(--usa-color-violet-70v)",
-            "project-theme-dark": "var(--usa-color-violet-30v)",
-            "forest": "var(--usa-color-violet-70v)",
-            "forest-dark": "var(--usa-color-violet-30v)",
-            "lagoon": "var(--usa-color-violet-70v)",
-            "lagoon-dark": "var(--usa-color-violet-30v)",
-            "plum": "var(--usa-color-violet-70v)",
-            "plum-dark": "var(--usa-color-violet-30v)",
-            "berry": "var(--usa-color-violet-70v)",
-            "berry-dark": "var(--usa-color-violet-30v)",
-            "clay": "var(--usa-color-violet-70v)",
-            "clay-dark": "var(--usa-color-violet-30v)"
+            "default-dark": "var(--theme-color-primary-darker)",
+            "project-theme": "var(--theme-color-primary-darkest)",
+            "project-theme-dark": "var(--theme-color-primary-darkest)",
+            "forest": "var(--theme-color-primary-darker)",
+            "forest-dark": "var(--theme-color-primary-darker)",
+            "lagoon": "var(--theme-color-primary-darker)",
+            "lagoon-dark": "var(--theme-color-primary-darker)",
+            "plum": "var(--theme-color-primary-darker)",
+            "plum-dark": "var(--theme-color-primary-darker)",
+            "berry": "var(--theme-color-primary-darker)",
+            "berry-dark": "var(--theme-color-primary-darker)",
+            "clay": "var(--theme-color-primary-darker)",
+            "clay-dark": "var(--theme-color-primary-darker)"
         }
     },
     "--component-link-reverse-color": {

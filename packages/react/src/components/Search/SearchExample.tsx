@@ -1,6 +1,5 @@
 import { SearchProps } from '.';
 import { ComponentExample, Preset } from '-/utils/demo';
-import { randomString } from '-/utils/random';
 
 const DESSERTS = [
     { label: 'Apple pie' },
@@ -66,7 +65,7 @@ export const SearchExample: ComponentExample<SearchProps> = {
         placeholder: '',
     },
     presets,
-    render: ({ props, Component }) => {
-        return <Component {...props} id={`search-${randomString(8)}`} />;
+    render: ({ props, Component, id }) => {
+        return <Component {...props} id={`search-${id}`} />;
     },
 };

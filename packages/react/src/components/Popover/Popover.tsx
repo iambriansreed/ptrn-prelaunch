@@ -74,6 +74,7 @@ export type PopoverProps = CommonProps<'disabled'> &
  * @name Popover
  * @phase Stable
  * @ptrnOnly
+ * @uswdsSimilar Tooltip, Modal
  */
 export function Popover({
     placement = 'top',

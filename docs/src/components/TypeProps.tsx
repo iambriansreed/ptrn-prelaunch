@@ -4,6 +4,7 @@ import { Txt } from '@ptrn/react/Txt';
 import { TypePropertyDemo, TypePropertyDemoWithControls } from '@ptrn/react/utils/demo';
 import { useMemo } from 'react';
 import { Markup } from 'components/Markup';
+import { MoreInfoLink } from 'components/MoreInfoLink';
 import { TypePropControl } from 'components/TypePropControl';
 import { PROPERTY_NAME_CUSTOM_SORT } from 'src/config';
 
@@ -20,6 +21,21 @@ const hasPropTypeControl = (prop: TypePropertyDemo) => {
         (Array.isArray(type) && type.join() === 'string,boolean') ||
         prop.options,
     );
+};
+
+/**
+ * Where a prop name sorts: a name in PROPERTY_NAME_CUSTOM_SORT sorts at its group's first name, in the group's order,
+ * and any other name alphabetically. Keeping the group together is what makes this a strict order: comparing a group's
+ * names by the group and every other pair alphabetically went in a circle (variant before width before height, but
+ * height before label before width), so the result hung on the order the rows came in, which differed between the
+ * prerender and the browser.
+ *
+ * @param name - The prop name.
+ * @returns The name to sort by, and the position within its group.
+ */
+const sortName = (name: string): [string, number] => {
+    const group = PROPERTY_NAME_CUSTOM_SORT.find((names) => names.includes(name));
+    return group ? [group[0], group.indexOf(name)] : [name, 0];
 };
 
 const propsWithControls = (prop: TypePropertyDemo) => {
@@ -47,33 +63,28 @@ export function TypeProps({
     state?: Record<string, any>;
     onChange?: (nextState: Record<string, any>) => void;
 }) {
-    const propsWithControl = useMemo(() => props.map(propsWithControls), [props]);
+    // Sorted from a fresh copy, so a render never sorts rows an earlier render already sorted.
+    const propsWithControl = useMemo(() => {
+        // Sort props by
+        // 1. whether they are editable (have a control)
+        // 2. whether they are required
+        // 3. alphabetically
+        return props.map(propsWithControls).sort((a, b) => {
+            if (!a.haveControl !== !b.haveControl) return !a.haveControl > !b.haveControl ? 1 : -1;
 
-    // Sort props by
-    // 1. whether they are editable (have a control)
-    // 2. whether they are required
-    // 3. alphabetically
-    propsWithControl.sort((a, b) => {
-        if (!a.haveControl !== !b.haveControl) return !a.haveControl > !b.haveControl ? 1 : -1;
+            if (!a.required !== !b.required) return !a.required > !b.required ? 1 : -1;
 
-        if (!a.required !== !b.required) return !a.required > !b.required ? 1 : -1;
+            if (!a.disabled !== !b.disabled) return !a.disabled < !b.disabled ? 1 : -1;
 
-        if (!a.disabled !== !b.disabled) return !a.disabled < !b.disabled ? 1 : -1;
+            // ensure value props are always first
+            if (a.name === 'value') return -1;
+            if (b.name === 'value') return 1;
 
-        // ensure value props are always first
-        if (a.name === 'value') return -1;
-        if (b.name === 'value') return 1;
-
-        const propertyNameSort = PROPERTY_NAME_CUSTOM_SORT.find((arr) => arr.includes(a.name) && arr.includes(b.name));
-
-        if (propertyNameSort) {
-            const aIndex = propertyNameSort.indexOf(a.name);
-            const bIndex = propertyNameSort.indexOf(b.name);
-            return aIndex - bIndex;
-        }
-
-        return a.name.localeCompare(b.name);
-    });
+            const [aName, aIndex] = sortName(a.name);
+            const [bName, bIndex] = sortName(b.name);
+            return aName === bName ? aIndex - bIndex : aName.localeCompare(bName);
+        });
+    }, [props]);
 
     return (
         <Table
@@ -127,6 +138,7 @@ export function TypeProps({
                     'description-type': (
                         <>
                             <Markup data-description>{prop.description}</Markup>
+                            <MoreInfoLink href={prop.moreInfo} name={prop.name} />
                             <div data-type-options>
                                 {prop.typeOptions?.map((o) => (
                                     <Tag

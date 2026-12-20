@@ -38,27 +38,30 @@ export function App({ children }: { children: ReactNode }) {
                 <div style={{}}>
                     <Syntax
                         code={`// A theme menu and a dark mode button. Every theme has a dark version, so the button keeps the colors.
+import { Button } from '@ptrn/react/Button';
 import { useUIContext } from '@ptrn/react/hooks/useUIContext';
+import { Select } from '@ptrn/react/Select';
 import { LIGHT_THEMES, LightTheme, isDarkTheme, lightThemeOf, withDarkMode } from '@ptrn/react/utils/uiContext';
+
+const THEME_OPTIONS = LIGHT_THEMES.map((name) => ({ id: name, label: name, value: name }));
 
 export function ThemeSwitcher() {
     const { theme, setTheme } = useUIContext();
     const dark = isDarkTheme(theme);
 
     return (
-        <div>
-            <select
+        <div style={{ display: 'flex', gap: 8 }}>
+            <Select
                 aria-label="Theme"
-                onChange={(event) => setTheme(withDarkMode(event.target.value as LightTheme, dark))}
+                onChange={(value) => setTheme(withDarkMode(value as LightTheme, dark))}
+                options={THEME_OPTIONS}
                 value={lightThemeOf(theme)}
-            >
-                {LIGHT_THEMES.map((name) => (
-                    <option key={name}>{name}</option>
-                ))}
-            </select>
-            <button onClick={() => setTheme(withDarkMode(theme, !dark))}>
-                {dark ? 'Light mode' : 'Dark mode'}
-            </button>
+            />
+            <Button
+                label={dark ? 'Light mode' : 'Dark mode'}
+                onClick={() => setTheme(withDarkMode(theme, !dark))}
+                variant="secondary"
+            />
         </div>
     );
 }`}

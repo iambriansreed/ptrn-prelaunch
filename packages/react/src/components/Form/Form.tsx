@@ -4,7 +4,8 @@ import { ElementProps } from '-/types/common';
 
 export type FormProps = {
     /**
-     * The fields and buttons of the form: Field, Fieldset and the *Field components, then a Button of type submit.
+     * The fields and buttons of the form: Field, Fieldset or field components such as InputField, then a Button of type
+     * submit.
      *
      * @required
      */
@@ -34,8 +35,8 @@ export const DEFAULT_REQUIRED_NOTE = 'Fields marked (Required) must be filled in
 /**
  * The layout of a form, after USWDS's `usa-form`: one column 320px wide (480px with `large`), even spacing between
  * fields, room above the submit button, and an optional legend and note on required fields. It is a native `<form>` and
- * takes its attributes (`onSubmit`, `action`, `noValidate`). It draws no fields itself: put Field and Fieldset, or the
- * *Field components, inside.
+ * takes its attributes (`onSubmit`, `action`, `noValidate`). It draws no fields itself: put Field and Fieldset, or
+ * field components such as InputField and PasswordField, inside.
  *
  * @example
  *     import { Form } from '@ptrn/react/Form';

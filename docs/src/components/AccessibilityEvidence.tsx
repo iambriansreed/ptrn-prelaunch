@@ -24,7 +24,7 @@ const guideline = (check: AccessibilityCheck) =>
         : 'Best practice';
 
 /**
- * The evidence behind a component's "WCAG passed" tag: every check axe-core ran on the main example, the success
+ * The evidence behind a component's "Passed WCAG 2.1 AA" tag: every check axe-core ran on the main example, the success
  * criteria each one tests and the themes it passed in, from the report `.scripts/accessibility-report.ts` merged out of
  * the test run that deployed the site. Without a report, it says this build has none.
  */

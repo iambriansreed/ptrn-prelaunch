@@ -90,6 +90,7 @@ export type MenuButtonProps = CommonProps<'aria-label' | 'disabled' | 'id' | 'ow
  * @name MenuButton
  * @phase Stable
  * @ptrnOnly
+ * @uswdsSimilar Language selector
  */
 export function MenuButton({
     items: itemsProp,

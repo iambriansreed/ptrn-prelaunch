@@ -24,7 +24,7 @@ export const spec: ComponentSpec = {
     ],
     keyboard: [],
     accessibility: {
-        roles: 'A native list named by its heading through aria-labelledby. The icons are aria-hidden; each item says met or not met in text, so state is never carried by color or shape alone.',
+        roles: 'A native list named by its heading through aria-labelledby. The icons are aria-hidden; each item says met or not met in text, so state is never carried by color or shape alone. A polite live region says "2 of 3 requirements met" once the user pauses typing.',
         labels: 'The control is described by the list. Each requirement is a visible label the user can read before typing.',
         focus: 'Never takes focus. It never marks the control invalid: the form decides that on submit.',
     },

@@ -27,8 +27,9 @@
         font-weight: 700;
     }
 
+    // base-dark, not base-medium: on the highlighted row base-medium falls under 4.5:1.
     [data-description] {
-        color: var(--theme-color-base-medium);
+        color: var(--theme-color-base-dark);
         font-size: var(--usa-font-size-sans-3);
     }
 }

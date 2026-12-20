@@ -6,9 +6,9 @@
  * its demo alone, is checked like any other.
  *
  * The suite blocks continuous integration, and the docs deploy waits for it, so every component this names has passed
- * in every theme on the published site. Its page shows a "WCAG passed" tag beside its phase, which opens what the suite
- * recorded (`components/AccessibilityTag.tsx`). The suite and the page both ask this function, so the tag cannot claim
- * a check the suite does not run.
+ * in every theme on the published site. Its page shows a "Passed WCAG 2.1 AA" tag beside its phase, which opens what
+ * the suite recorded (`components/AccessibilityTag.tsx`). The suite and the page both ask this function, so the tag
+ * cannot claim a check the suite does not run.
  */
 export function isAccessibilityTested(
     component: { name: string; hasDemo?: boolean },

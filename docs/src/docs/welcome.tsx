@@ -1,6 +1,7 @@
 /* eslint-disable react/no-multi-comp */
 import { SvgAccountCircle } from '@ptrn/icons/AccountCircle';
 import { SvgArrowForward } from '@ptrn/icons/ArrowForward';
+import { SvgContentCopy } from '@ptrn/icons/ContentCopy';
 import { SvgHelp } from '@ptrn/icons/Help';
 import { SvgInfoOutline } from '@ptrn/icons/InfoOutline';
 import { SvgLocalLibrary } from '@ptrn/icons/LocalLibrary';
@@ -28,9 +29,11 @@ import { Switch } from '@ptrn/react/Switch/Switch';
 import { TextareaField } from '@ptrn/react/TextareaField/TextareaField';
 import { TimePickerField } from '@ptrn/react/TimePickerField/TimePickerField';
 import { Tooltip } from '@ptrn/react/Tooltip/Tooltip';
+import { useTimeout } from '@ptrn/react/hooks/useTimeout';
 import { LIGHT_THEMES, isDarkTheme, lightThemeOf, withDarkMode } from '@ptrn/react/utils/uiContext';
 import { ReactNode, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Ptrn } from 'components/Ptrn';
 import { Page } from 'src/components/Page';
 import { ThemeModeIcon } from 'src/components/ThemeModeIcon';
 import { Hero } from 'src/components/home/Hero';
@@ -74,8 +77,55 @@ const PACKAGES = [
     { name: '@ptrn/web', holds: 'The same components as framework-free custom elements.', to: '/components' },
     { name: '@ptrn/styles', holds: 'Tokens, themes, the shared reset and USWDS prose styles.', to: '/styles' },
     { name: '@ptrn/icons', holds: 'The USWDS icon set as React components.', to: '/icons' },
-    { name: '@ptrn/mcp', holds: 'A Model Context Protocol server for coding assistants.', to: '/ai-readiness' },
+    {
+        name: '@ptrn/mcp',
+        holds: 'An MCP server that gives coding assistants the whole system and checks their code.',
+        to: '/ai-readiness',
+    },
 ];
+
+/** The command that connects the MCP server to Claude Code, as packages/mcp/README.md and the AI page give it. */
+const MCP_COMMAND = 'claude mcp add ptrn -- npx -y @ptrn/mcp';
+
+/**
+ * What the server's build_ui prompt has the assistant do, in order (packages/mcp/src/core/server.ts). Each step is a
+ * real tool on the server, so the list is a transcript of the loop rather than a list of selling points.
+ */
+const MCP_STEPS = [
+    { tool: 'search_components', text: 'Finds the components that fit the request, by name or by purpose.' },
+    {
+        tool: 'get_component',
+        text: 'Reads each one it plans to use: props with their types, allowed values and defaults, the import and an example.',
+    },
+    { tool: 'get_tokens', text: 'Takes color, size and spacing from the tokens instead of hardcoding them.' },
+    {
+        tool: 'validate_code',
+        text: 'Checks what it wrote: imports that do not exist, props a component does not have, hardcoded colors, a raw <button> where Button exists.',
+    },
+];
+
+/** The connect command with a copy button, as the hero's install box has for npm. */
+function McpCommand() {
+    const [copied, setCopied] = useState(false);
+    const copiedTimeout = useTimeout();
+    return (
+        <div data-ai-command>
+            <code>{MCP_COMMAND}</code>
+            <Button
+                icon={<SvgContentCopy />}
+                label={copied ? 'Copied' : 'Copy'}
+                onClick={() => {
+                    if (!navigator?.clipboard?.writeText) return;
+                    navigator.clipboard.writeText(MCP_COMMAND);
+                    setCopied(true);
+                    copiedTimeout.set(() => setCopied(false), 2000);
+                }}
+                size="small"
+                variant="tertiary"
+            />
+        </div>
+    );
+}
 
 /**
  * The light themes' stylesheets, for the swatches in the specimen's theme list. The site loads a theme only once it is
@@ -218,7 +268,7 @@ export function Welcome() {
                     data-uswds-facts
                     intro={
                         <p>
-                            ptrn does not invent a visual language. It packages the one the U.S. government already
+                            <Ptrn /> does not invent a visual language. It packages the one the U.S. government already
                             tested with the public, and keeps it in step with the Figma kit.
                         </p>
                     }
@@ -240,6 +290,77 @@ export function Welcome() {
                             </li>
                         ))}
                     </ol>
+                </Part>
+
+                <Part
+                    data-ai
+                    intro={
+                        <p>
+                            <Ptrn /> ships its own Model Context Protocol server. Connect it once and your coding
+                            assistant looks the system up instead of guessing.
+                        </p>
+                    }
+                    label="ptrn's MCP server for AI coding assistants"
+                    number="02"
+                    title="Built for AI coding"
+                >
+                    <p data-ai-lead>
+                        Ask for an interface in plain words. The assistant builds it from real <Ptrn /> components, then
+                        checks its own work before it answers.
+                    </p>
+                    <div data-ai-connect-row>
+                        <p data-ai-label>Connect it to Claude Code</p>
+                        <McpCommand />
+                        <p>
+                            Cursor, Claude Desktop and any other client that speaks the protocol take the same command,
+                            or the hosted server&apos;s address.
+                        </p>
+                    </div>
+                    <div data-ai-layout>
+                        <figure data-ai-transcript>
+                            <figcaption>
+                                The <code>build_ui</code> loop
+                            </figcaption>
+                            <p data-ai-request>
+                                <span aria-hidden data-ai-step>
+                                    You
+                                </span>
+                                <q>
+                                    Build a sign-in form with an email field, a password field and a primary submit
+                                    button.
+                                </q>
+                            </p>
+                            <ol>
+                                {MCP_STEPS.map(({ tool, text }, index) => (
+                                    <li key={tool}>
+                                        <span aria-hidden data-ai-step>
+                                            {String(index + 1).padStart(2, '0')}
+                                        </span>
+                                        <code>{tool}</code>
+                                        <p>{text}</p>
+                                    </li>
+                                ))}
+                            </ol>
+                            <p data-ai-result>Repeats until the check comes back clean, then replies with the code.</p>
+                        </figure>
+                        <div data-ai-connect>
+                            <dl data-ai-facts>
+                                <div>
+                                    <dt>No model on our side</dt>
+                                    <dd>
+                                        The assistant you already use writes the code. No key, no cost, no rate limit.
+                                    </dd>
+                                </div>
+                                <div>
+                                    <dt>Your version</dt>
+                                    <dd>Answers from the @ptrn/react your project installed.</dd>
+                                </div>
+                            </dl>
+                            <Link data-ledger-link to="/ai-readiness">
+                                Set up the MCP server <SvgArrowForward aria-hidden />
+                            </Link>
+                        </div>
+                    </div>
                 </Part>
 
                 <Part
@@ -271,11 +392,11 @@ export function Welcome() {
                     data-specimen
                     intro={
                         <p>
-                            Everything on this sheet is a live ptrn component. Pick a theme and the tokens repaint it;
-                            the sun and moon in the header switch it to dark.
+                            Everything on this sheet is a live <Ptrn /> component. Pick a theme and the tokens repaint
+                            it; the sun and moon in the header switch it to dark.
                         </p>
                     }
-                    number="02"
+                    number="03"
                     title="Specimen"
                 >
                     <div data-specimen-sheet>
@@ -545,7 +666,7 @@ export function Welcome() {
                     intro={
                         <p>Install the ones you need. They share one set of tokens, so they look the same together.</p>
                     }
-                    number="03"
+                    number="04"
                     title="Packages"
                 >
                     <table data-packages-table>

@@ -5,6 +5,7 @@ import { Button } from '@ptrn/react/Button/Button';
 import { Card } from '@ptrn/react/Card';
 import { ExamplePlaceholder } from '@ptrn/react/ExamplePlaceholder';
 import { Input } from '@ptrn/react/Input';
+import { INPUT_MASKS } from '@ptrn/react/InputMask';
 import { sendSnackbar } from '@ptrn/react/Snackbar';
 import { CodePlaygroundProps, DemoAction } from '@ptrn/react/utils/demo';
 import { isDarkTheme } from '@ptrn/react/utils/uiContext';
@@ -58,6 +59,8 @@ export function CodePlayground({ defaultCode, defaultShowCode }: CodePlaygroundP
                         sendSnackbar,
                         SvgIcon,
                         Input,
+                        // Masked-field examples name each preset's format in their helper text.
+                        INPUT_MASKS,
                         Slot: ExamplePlaceholder,
                     }}
                 >

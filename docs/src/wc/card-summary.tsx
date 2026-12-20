@@ -1,6 +1,8 @@
 import '@ptrn/web/CardSummary';
+import '@ptrn/web/Link';
 import { CardSummaryProps } from '@ptrn/react/CardSummary';
-import { ComponentType, ReactElement } from 'react';
+import { Link } from '@ptrn/react/Link';
+import { Children, cloneElement, ComponentType, createElement, isValidElement, ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { version as webVersion } from '../../../packages/web/package.json';
 import { WebComponentDemo } from 'src/wc/types';
@@ -10,11 +12,21 @@ const PtrnCardSummary = 'ptrn-card-summary' as unknown as ComponentType<any>;
 
 const escapeAttr = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
+/** The React demo's body with each Link swapped for `ptrn-link`, so the preview and the markup use the element. */
+function asElements(node: ReactNode): ReactNode {
+    return Children.map(node, (child) => {
+        if (!isValidElement(child)) return child;
+        const props = child.props as { children?: ReactNode; href?: string; label?: string };
+        if (child.type === Link) return createElement('ptrn-link', { href: props.href, label: props.label });
+        return props.children === undefined ? child : cloneElement(child, undefined, asElements(props.children));
+    });
+}
+
 /** The React demo state rendered as the element, with the same body markup. */
 function CardSummaryWc({ heading, headingLevel, children }: Partial<CardSummaryProps>) {
     return (
         <PtrnCardSummary heading={heading} heading-level={headingLevel}>
-            {children}
+            {asElements(children)}
         </PtrnCardSummary>
     );
 }
@@ -26,7 +38,7 @@ function cardSummaryToHtml({ heading, headingLevel, children }: Partial<CardSumm
         headingLevel && headingLevel !== 2 ? `heading-level="${headingLevel}"` : '',
     ].filter(Boolean);
     const inner =
-        typeof children === 'string' ? children : children ? renderToStaticMarkup(children as ReactElement) : '';
+        typeof children === 'string' ? children : children ? renderToStaticMarkup(<>{asElements(children)}</>) : '';
     return `<ptrn-card-summary ${attrs.join(' ')}>\n${inner}\n</ptrn-card-summary>`;
 }
 

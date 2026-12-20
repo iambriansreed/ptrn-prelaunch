@@ -76,35 +76,47 @@ export type ValidationChecklistProps = CommonProps<'owner'> & {
 /**
  * A checklist under a field that ticks off each requirement as the value meets it.
  *
- * Input and Password show it with `requirements`; use it on its own only for a custom control. Each item reads its
- * state to assistive technology ("One number, met"), and a polite live region says "2 of 3 requirements met" once the
- * user pauses. It never marks the field invalid: that is for the form to decide on submit.
+ * Input and Password show it with `requirements`. Use it on its own only for a custom control.
+ *
+ * It never marks the field invalid: that is for the form to decide on submit.
  *
  * @example
  *     import { ValidationChecklist } from '@ptrn/react/ValidationChecklist';
  *
  *     () => {
- *         const [value, setValue] = useState<string>('');
+ *         const [code, setCode] = useState<string>();
+ *         const [password, setPassword] = useState<string>();
  *
  *         return (
- *             <div style={{ width: 320 }}>
- *                 <label htmlFor="example-code">Code</label>
- *                 <input
- *                     aria-describedby="example-code-validation-checklist"
- *                     id="example-code"
- *                     onChange={(event) => setValue(event.target.value)}
- *                     value={value}
- *                 />
- *                 <ValidationChecklist
- *                     heading="Code requirements"
- *                     id="example-code"
- *                     requirements={[
- *                         { label: 'Use at least one uppercase character', test: /[A-Z]/ },
- *                         { label: 'Use at least one number', test: /\d/ },
- *                         { label: 'Use at least 8 characters', test: (next) => next.length >= 8 },
- *                     ]}
- *                     value={value}
- *                 />
+ *             <div style={{ width: 320, display: 'grid', gap: 24 }}>
+ *                 <Field controlId="example-checklist-input" label="Code">
+ *                     <Input
+ *                         id="example-checklist-input"
+ *                         name="code"
+ *                         onChange={setCode}
+ *                         requirements={[
+ *                             { label: 'Use at least one uppercase character', test: '[A-Z]' },
+ *                             { label: 'Use at least one number', test: '\\d' },
+ *                             { label: 'Use at least 8 characters', test: '^.{8,}$' },
+ *                         ]}
+ *                         requirementsHeading="Code requirements"
+ *                         value={code}
+ *                     />
+ *                 </Field>
+ *                 <Field controlId="example-checklist-password" label="Create a password">
+ *                     <Password
+ *                         autoComplete="new-password"
+ *                         id="example-checklist-password"
+ *                         name="new-password"
+ *                         onChange={setPassword}
+ *                         requirements={[
+ *                             { label: 'At least 12 characters', test: '^.{12,}$' },
+ *                             { label: 'One uppercase and one lowercase letter', test: '(?=.*[a-z])(?=.*[A-Z])' },
+ *                         ]}
+ *                         requirementsHeading="Your password must have"
+ *                         value={password}
+ *                     />
+ *                 </Field>
  *             </div>
  *         );
  *     };

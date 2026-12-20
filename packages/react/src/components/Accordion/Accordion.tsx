@@ -2,7 +2,7 @@ import './accordion.scss';
 import { SvgExpandLess } from '@ptrn/icons/ExpandLess';
 import { SvgExpandMore } from '@ptrn/icons/ExpandMore';
 import { ReactNode, useEffect, useMemo, useState } from 'react';
-import { randomString } from '-/utils/random';
+import { useId } from '-/hooks/useId';
 
 export type AccordionSection = {
     /**
@@ -94,14 +94,16 @@ export type AccordionProps = {
  * @phase Stable
  */
 export function Accordion({ items: itemsProp, singleOpen = true }: AccordionProps) {
+    // From useId rather than a random string, so the ids match when a server-rendered page hydrates.
+    const baseId = useId();
     const items = useMemo(
         () =>
-            itemsProp.map((item) => ({
+            itemsProp.map((item, index) => ({
                 ...item,
-                id: item.id || `accordion-item-${randomString(8)}`,
+                id: item.id || `accordion-item-${baseId}-${index}`,
                 isOpen: item.disabled ? false : item.isOpen || false,
             })),
-        [itemsProp],
+        [itemsProp, baseId],
     );
 
     const [openSections, setOpenSections] = useState<string[]>(() => {

@@ -13,6 +13,7 @@ One line per component, in name order:
 - `ptrn-badge-dot`
 - `ptrn-banner-alert`
 - `ptrn-banner-official`
+- `ptrn-bottom-navigation`, `ptrn-bottom-navigation-item`
 - `ptrn-breadcrumb`, `ptrn-breadcrumb-item`
 - `ptrn-button`
 - `ptrn-button-group`
@@ -33,6 +34,9 @@ One line per component, in name order:
 - `ptrn-fab`
 - `ptrn-file-upload`
 - `ptrn-file-upload-item`
+- `ptrn-footer`, `ptrn-footer-link`, `ptrn-footer-social`
+- `ptrn-form`
+- `ptrn-identifier`, `ptrn-identifier-agency`, `ptrn-identifier-link`
 - `ptrn-inline-alert`
 - `ptrn-input`
 - `ptrn-input-number`
@@ -42,9 +46,12 @@ One line per component, in name order:
 - `ptrn-list-collection`, `ptrn-list-collection-item`
 - `ptrn-list-item`
 - `ptrn-menu`
+- `ptrn-menu-button`, `ptrn-menu-button-item`
+- `ptrn-menu-language`, `ptrn-menu-language-item`
 - `ptrn-modal`
 - `ptrn-navigation-in-page`, `ptrn-navigation-in-page-item`
 - `ptrn-navigation-side`, `ptrn-navigation-side-item`
+- `ptrn-navigation-top`, `ptrn-navigation-top-item`, `ptrn-navigation-top-link`
 - `ptrn-otp-input`
 - `ptrn-page-control`
 - `ptrn-pagination`
@@ -54,6 +61,7 @@ One line per component, in name order:
 - `ptrn-progress-bar`
 - `ptrn-progress-circle`
 - `ptrn-progression-stepper`, `ptrn-progression-stepper-item`
+- `ptrn-prose`
 - `ptrn-radio-group`, `ptrn-radio-group-item`
 - `ptrn-rating`
 - `ptrn-search`, `ptrn-search-item`

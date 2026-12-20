@@ -71,6 +71,7 @@ export type InputNumberProps = CommonProps<'size'> &
  * @name InputNumber
  * @phase Stable
  * @ptrnOnly
+ * @uswdsSimilar Text input, Range slider
  */
 export function InputNumber({
     value: valueProp,

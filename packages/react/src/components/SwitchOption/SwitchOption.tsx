@@ -26,6 +26,7 @@ export type SwitchOptionProps = CommonProps<'style'> &
  * @name SwitchOption
  * @phase Stable
  * @ptrnOnly
+ * @uswdsSimilar Checkbox
  */
 export function SwitchOption({ label: labelProp, description, disabled, style, ...switchProps }: SwitchOptionProps) {
     const ariaLabel = description ? `${labelProp} - ${description}` : labelProp;

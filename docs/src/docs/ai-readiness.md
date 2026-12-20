@@ -1,4 +1,4 @@
-# Coding assistants
+# AI & MCP server
 
 A coding assistant that builds an interface with ptrn should do what a person reading these docs does: reach for a
 real component, pass only the props it takes, import icons by their real names, and style with tokens. ptrn gives

@@ -63,15 +63,35 @@ export class FieldControl extends LitElement {
         _formDisabled: { state: true },
     };
 
-    /** The name the value is submitted under in a form. */
+    /**
+     * The name the value is submitted under in a form.
+     *
+     * https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input#name
+     */
     declare name: string;
-    /** Prevents interaction; the value is not submitted. A disabled `<fieldset>` around the element does the same. */
+    /**
+     * Prevents interaction; the value is not submitted. A disabled `<fieldset>` around the element does the same.
+     *
+     * https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/disabled
+     */
     declare disabled: boolean;
-    /** The value can be read and submitted but not changed. */
+    /**
+     * The value can be read and submitted but not changed.
+     *
+     * https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/readonly
+     */
     declare readOnly: boolean;
-    /** A value is required before the form can be submitted. */
+    /**
+     * A value is required before the form can be submitted.
+     *
+     * https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/required
+     */
     declare required: boolean;
-    /** Shows the error state and sets `aria-invalid`. Pair it with `error-message`. */
+    /**
+     * Shows the error state and sets `aria-invalid`. Pair it with `error-message`.
+     *
+     * https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-invalid
+     */
     declare invalid: boolean;
     /** A visible label above the control, the `Field` label. It names the control. */
     declare label: string;
@@ -81,7 +101,11 @@ export class FieldControl extends LitElement {
     declare errorMessage: string;
     /** Text at the end of the label row, hidden from assistive technology. */
     declare labelTrailing: string;
-    /** Names the control when there is no visible label. It takes precedence over `label`. */
+    /**
+     * Names the control when there is no visible label. It takes precedence over `label`.
+     *
+     * https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label
+     */
     declare ariaLabel: string | null;
     declare _formDisabled: boolean;
 

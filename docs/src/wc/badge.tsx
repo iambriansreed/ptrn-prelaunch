@@ -1,5 +1,6 @@
 import '@ptrn/web/Avatar';
 import '@ptrn/web/Badge';
+import '@ptrn/web/Button';
 import { BadgeProps } from '@ptrn/react/Badge';
 import { ComponentType } from 'react';
 import { version as webVersion } from '../../../packages/web/package.json';
@@ -38,7 +39,7 @@ const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web
 
 <!-- Assistive technology reads the number alone: the element it is attached to says what it counts. -->
 <ptrn-badge count="5" surface-border>
-    <button type="button" aria-label="Messages, 5 unread">Messages</button>
+    <ptrn-button variant="secondary" aria-label="Messages, 5 unread">Messages</ptrn-button>
 </ptrn-badge>`;
 
 export const badgeWc: WebComponentDemo = {

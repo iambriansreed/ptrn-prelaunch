@@ -68,6 +68,7 @@ export type ChipProps = {
  * @name Chip
  * @phase Stable
  * @ptrnOnly
+ * @uswdsSimilar Tag, Button
  */
 export function Chip({
     flat = false,

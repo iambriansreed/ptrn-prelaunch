@@ -214,7 +214,186 @@
     }
 }
 
-// 02: the specimen sheet -------------------------------------------------------------------------------------------
+// 02: built for AI coding ------------------------------------------------------------------------------------------
+
+// One big serif sentence over the loop, set like the closing line, so the part reads as a claim before a diagram.
+[data-ai-lead] {
+    max-width: 22ch;
+    margin: 0 0 var(--usa-spacing-8);
+    font: 300 clamp(var(--usa-font-size-serif-10), 3.2vw, var(--usa-font-size-serif-14)) / 1.12
+        var(--usa-font-family-serif);
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+}
+
+[data-home-part][data-ai] [data-home-part-body] {
+    container: ai / inline-size;
+}
+
+// The loop and the way in, in two unequal columns: the transcript carries the weight, the command sits beside it.
+[data-ai-layout] {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--usa-spacing-8) var(--home-column-gap);
+    align-items: start;
+
+    @container ai (width < 46rem) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+// The transcript is the one inverted plate on the page: the page's text color as its ground, in light and dark alike,
+// so it reads as a terminal pinned into the manual.
+[data-ai-transcript] {
+    --ai-ink: var(--theme-body-background-color);
+    --ai-muted: color-mix(in srgb, var(--ai-ink) 68%, transparent);
+    --ai-rule: color-mix(in srgb, var(--ai-ink) 18%, transparent);
+
+    margin: 0;
+    padding: clamp(var(--usa-spacing-3), 3.5vw, var(--usa-spacing-6));
+    border-radius: var(--theme-border-radius-md);
+    background: var(--theme-body-text-color);
+    color: var(--ai-ink);
+
+    figcaption {
+        @include label;
+
+        margin-bottom: var(--usa-spacing-4);
+        color: var(--ai-muted);
+
+        code {
+            font: inherit;
+            text-transform: none;
+            letter-spacing: 0;
+            color: var(--ai-ink);
+        }
+    }
+
+    [data-ai-step] {
+        font: 500 var(--usa-font-size-mono-2) / 1.9 var(--usa-font-family-mono);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ai-muted);
+        font-variant-numeric: tabular-nums;
+    }
+
+    [data-ai-request],
+    li {
+        display: grid;
+        grid-template-columns: var(--usa-spacing-6) minmax(0, 1fr);
+        column-gap: var(--usa-spacing-2);
+        margin: 0;
+    }
+
+    [data-ai-request] {
+        padding-bottom: var(--usa-spacing-3);
+        border-bottom: var(--usa-spacing-1px) solid var(--ai-rule);
+
+        q {
+            font: 400 var(--usa-font-size-serif-7) / 1.4 var(--usa-font-family-serif);
+        }
+    }
+
+    ol {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    li {
+        padding: var(--usa-spacing-205) 0;
+        border-bottom: var(--usa-spacing-1px) solid var(--ai-rule);
+
+        code {
+            font: 700 var(--usa-font-size-mono-5) / 1.5 var(--usa-font-family-mono);
+            color: var(--ai-ink);
+        }
+
+        p {
+            grid-column: 2;
+            margin: var(--usa-spacing-05) 0 0;
+            max-width: 52ch;
+            color: var(--ai-muted);
+            font: 400 var(--usa-font-size-sans-4) / 1.5 var(--usa-font-family-body);
+        }
+    }
+
+    [data-ai-result] {
+        margin: var(--usa-spacing-3) 0 0;
+        padding-left: calc(var(--usa-spacing-6) + var(--usa-spacing-2));
+        font: 600 var(--usa-font-size-sans-5) / 1.4 var(--usa-font-family-ui);
+    }
+}
+
+// The way in, under the lead and over the loop: the command takes the column's full width, so it never truncates.
+[data-ai-connect-row] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--usa-spacing-105);
+    margin-bottom: var(--usa-spacing-8);
+
+    > p {
+        margin: 0;
+        max-width: 60ch;
+        color: var(--home-muted);
+        font: 400 var(--usa-font-size-sans-5) / 1.55 var(--usa-font-family-body);
+    }
+
+    [data-ai-label] {
+        @include label;
+    }
+}
+
+[data-ai-connect] {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--usa-spacing-2);
+
+    [data-ai-facts] {
+        width: 100%;
+        margin: 0 0 var(--usa-spacing-2);
+        border-top: var(--usa-spacing-2px) solid var(--home-rule);
+
+        > div {
+            padding: var(--usa-spacing-3) 0;
+            border-bottom: var(--usa-spacing-1px) solid var(--home-hairline);
+        }
+
+        dt {
+            font: 700 var(--usa-font-size-sans-6) / 1.3 var(--usa-font-family-heading);
+        }
+
+        dd {
+            margin: var(--usa-spacing-05) 0 0;
+            color: var(--home-muted);
+            font: 400 var(--usa-font-size-sans-5) / 1.5 var(--usa-font-family-body);
+        }
+    }
+}
+
+// The command box: the hero's install box (home/home.scss), set on the page ground.
+[data-ai-command] {
+    display: flex;
+    align-items: center;
+    gap: var(--usa-spacing-1);
+    width: 100%;
+    max-width: 40rem;
+    padding: var(--usa-spacing-1) var(--usa-spacing-1) var(--usa-spacing-1) var(--usa-spacing-2);
+    border: var(--usa-spacing-1px) solid var(--theme-color-base-light);
+    border-radius: var(--theme-border-radius-md);
+    background: var(--theme-color-base-lightest);
+
+    code {
+        flex: 1;
+        min-width: 0;
+        overflow-x: auto;
+        white-space: nowrap;
+        font: 500 var(--usa-font-size-mono-4) / 1.5 var(--usa-font-family-mono);
+    }
+}
+
+// 03: the specimen sheet -------------------------------------------------------------------------------------------
 
 // The theme list under the specimen's title: each theme as a chip of its own colors, from the theme itself (the swatch sets data-uswds-theme, so the theme's tokens apply inside it).
 [data-theme-picker] {
@@ -301,7 +480,6 @@
         );
         box-shadow: inset 0 0 0 var(--usa-spacing-1px) var(--usa-color-black-transparent-10);
     }
-
 }
 
 // On a wide screen the specimen takes the same shape as part 01: number, title, intro and theme list hang in the left
@@ -490,7 +668,7 @@
     }
 }
 
-// 03: packages -----------------------------------------------------------------------------------------------------
+// 04: packages -----------------------------------------------------------------------------------------------------
 
 [data-packages-table] {
     width: 100%;

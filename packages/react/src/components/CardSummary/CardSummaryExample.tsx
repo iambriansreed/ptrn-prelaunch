@@ -1,4 +1,5 @@
 import { CardSummaryProps } from '.';
+import { Link } from '-/components/Link';
 import { ComponentExample, Preset } from '-/utils/demo';
 
 // Presets follow the USWDS summary box demos: key facts as a list, and links that jump to the sections below.
@@ -24,13 +25,13 @@ export const presets: Preset<CardSummaryProps>[] = [
             children: (
                 <ul>
                     <li>
-                        <a href="#check-eligibility">Check if you qualify</a>
+                        <Link href="#check-eligibility" label="Check if you qualify" />
                     </li>
                     <li>
-                        <a href="#gather-documents">Gather your documents</a>
+                        <Link href="#gather-documents" label="Gather your documents" />
                     </li>
                     <li>
-                        <a href="#apply">Apply online or in person</a>
+                        <Link href="#apply" label="Apply online or in person" />
                     </li>
                 </ul>
             ),
@@ -53,4 +54,6 @@ export const presets: Preset<CardSummaryProps>[] = [
 export const CardSummaryExample: ComponentExample<CardSummaryProps> = {
     presets,
     containerStyle: { width: '100%', maxWidth: '560px' },
+    // Starts on the first preset, so the demo shows a summary rather than a heading over an empty box.
+    defaultState: presets[0].propState,
 };

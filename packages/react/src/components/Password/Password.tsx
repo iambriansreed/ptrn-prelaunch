@@ -46,6 +46,7 @@ export type PasswordProps = FieldControlProps &
  * @name Password
  * @phase Stable
  * @ptrnOnly
+ * @uswdsSimilar Text input
  */
 export function Password({
     inputProps,

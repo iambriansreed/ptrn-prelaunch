@@ -57,27 +57,40 @@ export type CharacterCountProps = CommonProps<'owner'> & {
 /**
  * A live count of the characters left under a text field.
  *
- * Input and Textarea show it with `showCharacterCount` and `maxLength`; use it on its own only for a custom control.
+ * Input and Textarea show it with `showCharacterCount` and `maxLength`. Use it on its own only for a custom control.
+ *
  * The limit is soft, as in USWDS: the field keeps what the user types or pastes, the message turns into "3 characters
- * over limit", and the control is marked invalid. The visible message is hidden from assistive technology; a hidden
- * hint says the limit, and a polite live region announces the count once the user pauses.
+ * over limit", and the control is marked invalid.
  *
  * @example
  *     import { CharacterCount } from '@ptrn/react/CharacterCount';
  *
  *     () => {
- *         const [value, setValue] = useState<string>('');
+ *         const [name, setName] = useState<string>();
+ *         const [details, setDetails] = useState<string>();
  *
  *         return (
- *             <div style={{ width: 320 }}>
- *                 <label htmlFor="example-count">Event name</label>
- *                 <input
- *                     aria-describedby="example-count-character-count-hint"
- *                     id="example-count"
- *                     onChange={(event) => setValue(event.target.value)}
- *                     value={value}
- *                 />
- *                 <CharacterCount id="example-count" maxLength={25} value={value} />
+ *             <div style={{ width: 320, display: 'grid', gap: 24 }}>
+ *                 <Field controlId="example-count-input" helperText="Shown on the public calendar." label="Event name">
+ *                     <Input
+ *                         id="example-count-input"
+ *                         maxLength={25}
+ *                         name="event-name"
+ *                         onChange={setName}
+ *                         showCharacterCount
+ *                         value={name}
+ *                     />
+ *                 </Field>
+ *                 <Field controlId="example-count-textarea" label="Event details">
+ *                     <Textarea
+ *                         id="example-count-textarea"
+ *                         maxLength={200}
+ *                         name="event-details"
+ *                         onChange={setDetails}
+ *                         showCharacterCount
+ *                         value={details}
+ *                     />
+ *                 </Field>
  *             </div>
  *         );
  *     };

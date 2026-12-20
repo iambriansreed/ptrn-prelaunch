@@ -1,5 +1,6 @@
 import { execSync } from 'child_process';
-import { resolve } from 'path';
+import { existsSync } from 'fs';
+import { extname, resolve } from 'path';
 
 import react from '@vitejs/plugin-react';
 import { NodePackageImporter } from 'sass-embedded';
@@ -47,6 +48,24 @@ export default ({ mode, command }: { mode: string; command: 'build' | 'serve' })
                     },
                 },
             ]),
+            {
+                // Serve a built site the way GitHub Pages does: /components is the page the prerender wrote to
+                // components/index.html, and an address with no page gets 404.html, the plain shell. `vite preview` on
+                // its own answers both with index.html, the prerendered home page, which the app cannot hydrate.
+                name: 'prerendered-pages',
+                configurePreviewServer(server) {
+                    const dist = resolve(__dirname, 'dist');
+                    server.middlewares.use((req, _res, next) => {
+                        const [path, query] = (req.url ?? '/').split('?');
+                        if (path !== '/' && !extname(path)) {
+                            const page = `${path.replace(/\/+$/, '')}/index.html`;
+                            const file = existsSync(resolve(dist, `.${page}`)) ? page : '/404.html';
+                            req.url = query ? `${file}?${query}` : file;
+                        }
+                        next();
+                    });
+                },
+            },
             {
                 name: 'custom-dev-events',
                 configureServer(server) {

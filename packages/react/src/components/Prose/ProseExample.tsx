@@ -10,10 +10,12 @@ export const presets: Preset<ProseProps>[] = [
             children: (
                 <>
                     <h2>Renew your permit online</h2>
+                    {/* eslint-disable ptrn-demos/no-native-controls -- Prose styles plain HTML, links included */}
                     <p>
                         Most permits can be renewed online in about ten minutes. You’ll need your permit number, which
                         is printed in the top right corner of the card, and a <a href="#payment">payment method</a>.
                     </p>
+                    {/* eslint-enable ptrn-demos/no-native-controls */}
                     <h3>Before you start</h3>
                     <ul>
                         <li>Check that your mailing address is current.</li>

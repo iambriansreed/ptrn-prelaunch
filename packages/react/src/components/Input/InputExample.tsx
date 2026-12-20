@@ -179,7 +179,95 @@ export const InputExample: ComponentExample<InputExampleProps> = {
         type: false,
         showCharacterCount: false,
     },
-    sections: [],
+    sections: [
+        {
+            title: 'Character count',
+            description:
+                'With `showCharacterCount` and `maxLength` the field shows a CharacterCount under it. The limit is soft: the field keeps text past it and is marked invalid.',
+            location: 'beforeDemo',
+            content: ({ CodePlayground }) => (
+                <CodePlayground
+                    defaultCode={`import { Input } from '@ptrn/react/Input';
+
+() => {
+    const [value, setValue] = useState<string>();
+
+    return (
+        <div style={{ width: 320 }}>
+            <Field controlId="input-character-count" helperText="Shown on the public calendar." label="Event name">
+                <Input
+                    id="input-character-count"
+                    maxLength={25}
+                    name="event-name"
+                    onChange={setValue}
+                    showCharacterCount
+                    value={value}
+                />
+            </Field>
+        </div>
+    );
+};`}
+                />
+            ),
+        },
+        {
+            title: 'Validation checklist',
+            description:
+                'With `requirements` the field shows a ValidationChecklist that ticks off each rule as the user types.',
+            location: 'beforeDemo',
+            content: ({ CodePlayground }) => (
+                <CodePlayground
+                    defaultCode={`import { Input } from '@ptrn/react/Input';
+
+() => {
+    const [value, setValue] = useState<string>();
+
+    return (
+        <div style={{ width: 320 }}>
+            <Field controlId="input-requirements" label="Code">
+                <Input
+                    id="input-requirements"
+                    name="code"
+                    onChange={setValue}
+                    requirements={[
+                        { label: 'Use at least one uppercase character', test: '[A-Z]' },
+                        { label: 'Use at least one number', test: '\\\\d' },
+                        { label: 'Use at least 8 characters', test: '^.{8,}$' },
+                    ]}
+                    requirementsHeading="Code requirements"
+                    value={value}
+                />
+            </Field>
+        </div>
+    );
+};`}
+                />
+            ),
+        },
+        {
+            title: 'Input mask',
+            description:
+                'With `mask` the field formats the value as it is typed, through InputMask. Put an example of the format in the helper text, since the mask is hidden from assistive technology.',
+            location: 'beforeDemo',
+            content: ({ CodePlayground }) => (
+                <CodePlayground
+                    defaultCode={`import { Input } from '@ptrn/react/Input';
+
+() => {
+    const [value, setValue] = useState<string>();
+
+    return (
+        <div style={{ width: 320 }}>
+            <Field controlId="input-mask" helperText="For example, 123 45 6789" label="Social Security number">
+                <Input id="input-mask" mask="ssn" name="ssn" onChange={setValue} value={value} />
+            </Field>
+        </div>
+    );
+};`}
+                />
+            ),
+        },
+    ],
 };
 
 export const Usage = () => {

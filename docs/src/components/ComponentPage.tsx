@@ -2,14 +2,13 @@ import { Button } from '@ptrn/react/Button/Button';
 import { Flex } from '@ptrn/react/Flex/Flex';
 import { SwitchOption } from '@ptrn/react/SwitchOption';
 import { ComponentPageSection, componentToString } from '@ptrn/react/utils/demo';
-import { Fragment } from 'react';
+import { Fragment, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { AccessibilityTag } from 'components/AccessibilityTag';
 import { ComponentPageExample } from 'components/ComponentPageExample';
 import { ComponentProvider } from 'components/ComponentProvider';
 import { ComponentVariants } from 'components/ComponentVariants';
 import { Markup } from 'components/Markup';
-import { PtrnOnlyMark } from 'components/PtrnOnlyMark';
 import { Syntax } from 'components/Syntax';
 import { TypeProps } from 'components/TypeProps';
 import { WebComponentApi } from 'components/WebComponentApi';
@@ -18,6 +17,7 @@ import { CodePlayground } from 'src/components/CodePlayground';
 import { FrameworkTabs } from 'src/components/FrameworkTabs';
 import { HtmlPlayground } from 'src/components/HtmlPlayground';
 import { Page } from 'src/components/Page';
+import { PageRail } from 'src/components/PageRail';
 import { SpecSection } from 'src/components/SpecSection';
 import { TagComponent } from 'src/components/TagComponent';
 import { components, componentsMeta, MetaComponentName, typesMeta } from 'src/meta';
@@ -27,6 +27,7 @@ import { GitHubIcon } from 'src/utils/githubIcon';
 import { useGlobalState } from 'src/utils/globalState';
 import { kebabCase } from 'src/utils/kebabCase';
 import { phaseLabel } from 'src/utils/phases';
+import { ptrnOriginalSentence } from 'src/utils/ptrnOnly';
 import { useComponentDemo } from 'src/utils/useComponentDemo';
 import { useFramework } from 'src/utils/useFramework';
 import { webComponents } from 'src/wc';
@@ -40,6 +41,7 @@ export function ComponentPage({ componentName }: { componentName: MetaComponentN
     // sections, variants) is hidden on the Web Component tab.
     const webComponent = webComponents[componentName];
     const isWebComponent = framework === 'web-component' && !!webComponent;
+    const articleRef = useRef<HTMLElement>(null);
 
     if (!component) return <h3>Component not available.</h3>;
 
@@ -78,17 +80,22 @@ export function ComponentPage({ componentName }: { componentName: MetaComponentN
                     {meta && isAccessibilityTested(meta, typesMeta) && (
                         <AccessibilityTag name={component.name} slug={meta.slug} />
                     )}
-                    {meta?.ptrnOnly && <PtrnOnlyMark name={component.name} />}
                 </Flex>
             </Flex>
             <FrameworkTabs
                 framework={isWebComponent ? 'web-component' : 'react'}
                 hasWebComponent={!!webComponent}
                 onChange={setFramework}
+                reactOnly={component.phase === 'Utility'}
             />
             <ComponentProvider component={component}>
-                <article data-flow>
-                    <Markup>{component.description}</Markup>
+                <article data-flow ref={articleRef}>
+                    {/* A ptrn-only component's description ends by saying so, and names the USWDS components it is like. */}
+                    <Markup>
+                        {meta?.ptrnOnly
+                            ? `${component.description}\n\n${ptrnOriginalSentence(meta)}`
+                            : component.description}
+                    </Markup>
                     {isWebComponent && webComponent && (
                         <>
                             <h3>Basic usage</h3>
@@ -123,11 +130,12 @@ export function ComponentPage({ componentName }: { componentName: MetaComponentN
 
                     {(isWebComponent ? [] : component.sections)
                         ?.filter((s) => s.location === 'beforeDemo')
-                        .map(({ content: Content, title }, index) => (
+                        .map(({ content: Content, title, description }, index) => (
                             <Section
                                 Component={Component}
                                 component={component}
                                 content={Content}
+                                description={description}
                                 key={index}
                                 title={title}
                             />
@@ -165,11 +173,12 @@ export function ComponentPage({ componentName }: { componentName: MetaComponentN
                     {component.spec && <SpecSection name={component.name} spec={component.spec} />}
                     {(isWebComponent ? [] : component.sections)
                         ?.filter((s) => !s.location || s.location === 'afterDemo')
-                        .map(({ content: Content, title }, index) => (
+                        .map(({ content: Content, title, description }, index) => (
                             <Section
                                 Component={Component}
                                 component={component}
                                 content={Content}
+                                description={description}
                                 key={index}
                                 title={title}
                             />
@@ -231,6 +240,7 @@ export function ComponentPage({ componentName }: { componentName: MetaComponentN
                     )}
                 </article>
             </ComponentProvider>
+            <PageRail articleRef={articleRef} />
         </Page>
     );
 }
@@ -239,6 +249,7 @@ export function ComponentPage({ componentName }: { componentName: MetaComponentN
 function Section({
     content,
     title,
+    description,
     component,
     Component,
 }: ComponentPageSection & { component: DemoComponent; Component?: React.ComponentType<any> }) {
@@ -249,6 +260,7 @@ function Section({
     return (
         <section data-flow>
             {title && <h3 id={kebabCase(`section-${title}`)}>{title}</h3>}
+            {description && <Markup>{description}</Markup>}
             <div>
                 <Content
                     CodeExample={CodeExample}

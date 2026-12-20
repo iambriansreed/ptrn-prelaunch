@@ -1,21 +1,27 @@
+import '@ptrn/web/Button';
 import '@ptrn/web/Tooltip';
 import { TooltipProps } from '@ptrn/react/Tooltip';
-import { ComponentType, ReactElement } from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
+import { ComponentType } from 'react';
 import { version as webVersion } from '../../../packages/web/package.json';
 import { WebComponentDemo } from 'src/wc/types';
 
 /** The element as a React component for the demo. A boolean attribute is '' for on and undefined for off. */
 const PtrnTooltip = 'ptrn-tooltip' as unknown as ComponentType<any>;
+const PtrnButton = 'ptrn-button' as unknown as ComponentType<any>;
 
 const escapeAttr = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+const escapeText = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 /**
- * The React demo renders its trigger with a render function given the trigger props. The element wires the trigger
- * itself, so the demo calls the function with none and slots what it returns.
+ * The trigger's label. The React demo renders its trigger with a render function that returns a Button; the element
+ * wires the trigger itself, so the demo calls the function with no trigger props and slots a `ptrn-button` with the
+ * same label.
  */
-const trigger = (children: TooltipProps['children'] | undefined): ReactElement =>
-    typeof children === 'function' ? children({}) : <span>No hover</span>;
+const triggerLabel = (children: TooltipProps['children'] | undefined): string => {
+    if (typeof children !== 'function') return 'No hover';
+    const { label, children: text } = children({}).props as { children?: unknown; label?: unknown };
+    return String(label ?? text ?? '');
+};
 
 /** The React demo state (the props table) rendered as the element. */
 function TooltipWc({ children, label, placement, disabled, showTail = true }: Partial<TooltipProps>) {
@@ -26,7 +32,7 @@ function TooltipWc({ children, label, placement, disabled, showTail = true }: Pa
             label={label}
             placement={placement}
         >
-            {trigger(children)}
+            <PtrnButton variant="secondary">{triggerLabel(children)}</PtrnButton>
         </PtrnTooltip>
     );
 }
@@ -39,13 +45,13 @@ function tooltipToHtml({ children, label, placement, disabled, showTail = true }
         disabled && 'disabled',
         !showTail && 'hide-tail',
     ].filter(Boolean);
-    return `<ptrn-tooltip ${attrs.join(' ')}>\n${renderToStaticMarkup(trigger(children))}\n</ptrn-tooltip>`;
+    return `<ptrn-tooltip ${attrs.join(' ')}>\n<ptrn-button variant="secondary">${escapeText(triggerLabel(children))}</ptrn-button>\n</ptrn-tooltip>`;
 }
 
 const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web@${webVersion}/dist/cdn/ptrn-web.min.js"></script>
 
 <ptrn-tooltip label="Saves your work" placement="top">
-    <button type="button">Save</button>
+    <ptrn-button variant="secondary">Save</ptrn-button>
 </ptrn-tooltip>`;
 
 export const tooltipWc: WebComponentDemo = {

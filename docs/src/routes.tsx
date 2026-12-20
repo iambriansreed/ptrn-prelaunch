@@ -83,7 +83,7 @@ export const routes: RouteLink[] = [
                         <Markdown md={AiReadiness} />
                     </Page>
                 ),
-                title: 'Coding assistants',
+                title: 'AI & MCP server',
                 markdown: AiReadiness,
             },
         ],

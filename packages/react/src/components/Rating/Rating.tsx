@@ -47,6 +47,7 @@ const iconWidths: Record<RatingSize, number> = {
  * @name Rating
  * @phase Stable
  * @ptrnOnly
+ * @uswdsSimilar Radio buttons
  */
 export function Rating({ size = 'medium', value: valueProp, onChange: onChangeProp }: RatingProps) {
     const [value, onChange] = useControlledState(valueProp, onChangeProp);

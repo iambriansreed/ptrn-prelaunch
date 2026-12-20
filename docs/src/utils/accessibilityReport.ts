@@ -1,6 +1,6 @@
 /**
- * The evidence behind a component's "WCAG passed" tag: every check axe-core ran on the component's main example, merged
- * across themes by `.scripts/accessibility-report.ts` from the accessibility suite's records, and served at
+ * The evidence behind a component's "Passed WCAG 2.1 AA" tag: every check axe-core ran on the component's main example,
+ * merged across themes by `.scripts/accessibility-report.ts` from the accessibility suite's records, and served at
  * `accessibility/<slug>.json`.
  */
 export type AccessibilityReport = {

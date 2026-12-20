@@ -1,7 +1,12 @@
 import { Table } from '@ptrn/react/Table';
+import { Tag } from '@ptrn/react/Tag';
+import { Txt } from '@ptrn/react/Txt';
 import manifest from '@ptrn/web/custom-elements.json';
+import { ReactNode } from 'react';
 import { Markup } from 'components/Markup';
+import { MoreInfoLink } from 'components/MoreInfoLink';
 import { webComponents } from 'src/wc';
+import { splitMoreInfo } from 'utils/moreInfo';
 
 type Typed = { name: string; type?: { text: string }; default?: string; description?: string };
 type Named = { name?: string; description?: string };
@@ -31,14 +36,60 @@ const ownerTag = (tagName: string) =>
         .filter((tag) => tagName === tag || tagName.startsWith(`${tag}-`))
         .sort((a, b) => b.length - a.length)[0];
 
-// Every table names the member in a column of the same width, so the tables of one element line up; values take what
-// they need and the description takes the rest.
+// Every table names the member in a column of the same width, so the tables of one element line up; the default takes
+// what it needs and the description takes the rest. The cells match the React props table (TypeProps).
 const NAME_WIDTH = '11rem';
-const VALUE_WIDTH = 'max-content';
 
 const column = (key: string, label: string, width = '1fr') => ({ key, label, width, valign: 'top' as const });
-const code = (text?: string) => (text ? <code>{text}</code> : '');
-const markup = (text?: string) => (text ? <Markup>{text}</Markup> : '');
+
+const stack = (children: ReactNode) => (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--usa-spacing-1)' }}>{children}</div>
+);
+
+const name = (text?: string) => (
+    <Txt as="div" variant="labels-small">
+        {text}
+    </Txt>
+);
+
+/** A type's tags: one per value of a union of string literals (`'large' | 'small'`), else one for the whole type. */
+const typeTags = (text?: string) => {
+    if (!text) return null;
+    // An attribute that can be absent is optional, which the table says by having no default; the type need not.
+    const members = text
+        .split('|')
+        .map((member) => member.trim())
+        .filter((member) => member !== 'undefined' && member !== 'null');
+    const literals = members.every((member) => /^'[^']*'$/.test(member));
+    const labels = literals ? members.map((member) => member.slice(1, -1)) : [members.join(' | ')];
+    return (
+        <div data-type-options>
+            {labels.map((label) => (
+                <Tag color="info" key={label} label={label} size="x-small" variant="flat" />
+            ))}
+        </div>
+    );
+};
+
+/** The described member: its description, then its "More info" link when it names a reference page. */
+const described = (member: string, text?: string, type?: string) => {
+    const { description, moreInfo } = splitMoreInfo(text);
+    return stack(
+        <>
+            {description && <Markup>{description}</Markup>}
+            <MoreInfoLink href={moreInfo} name={member} />
+            {typeTags(type)}
+        </>,
+    );
+};
+
+/** A default as the React table shows it: the value in a success tag, or None. */
+const defaultTag = (value?: string) => {
+    if (value === undefined || value === 'undefined' || value === 'null')
+        return <Tag color="base" label="None" size="x-small" variant="flat" />;
+    const label = /^'.*'$/.test(value) ? value.slice(1, -1) || '""' : value;
+    return <Tag color="success" label={label} size="x-small" variant="flat" />;
+};
 
 /**
  * The elements behind one component (its tag and any `<tag>-*` children) as the Custom Elements Manifest describes
@@ -65,42 +116,35 @@ export function WebComponentApi({ tag }: { tag: string }) {
                     <h4 id={element.tagName}>
                         <code>{`<${element.tagName}>`}</code>
                     </h4>
-                    {markup(element.summary || element.description)}
+                    {(element.summary || element.description) && (
+                        <Markup>{element.summary || element.description}</Markup>
+                    )}
                     {!!element.attributes?.length && (
                         <Table
                             columns={[
                                 column('name', 'Attribute', NAME_WIDTH),
-                                column('type', 'Type', VALUE_WIDTH),
-                                column('default', 'Default', VALUE_WIDTH),
-                                column('description', 'Description'),
+                                column('description', 'Description / Type'),
+                                column('default', 'Default', 'auto'),
                             ]}
                             data={element.attributes.map((attribute) => ({
                                 id: attribute.name,
-                                name: code(attribute.name),
-                                type: code(attribute.type?.text),
-                                default: code(attribute.default),
-                                description: markup(attribute.description),
+                                name: name(attribute.name),
+                                description: described(attribute.name, attribute.description, attribute.type?.text),
+                                default: defaultTag(attribute.default),
                             }))}
                             pageSize={100}
-                            size="small"
                             title="Attributes"
                         />
                     )}
                     {!!element.events?.length && (
                         <Table
-                            columns={[
-                                column('name', 'Event', NAME_WIDTH),
-                                column('type', 'Detail', VALUE_WIDTH),
-                                column('description', 'Fires'),
-                            ]}
+                            columns={[column('name', 'Event', NAME_WIDTH), column('description', 'Fires / Detail')]}
                             data={element.events.map((event) => ({
                                 id: event.name,
-                                name: code(event.name),
-                                type: code(event.type?.text),
-                                description: markup(event.description),
+                                name: name(event.name),
+                                description: described(event.name, event.description, event.type?.text),
                             }))}
                             pageSize={100}
-                            size="small"
                             title="Events"
                         />
                     )}
@@ -109,11 +153,10 @@ export function WebComponentApi({ tag }: { tag: string }) {
                             columns={[column('name', 'Slot', NAME_WIDTH), column('description', 'Takes')]}
                             data={element.slots.map((slot) => ({
                                 id: slot.name || 'default',
-                                name: code(slot.name || '(default)'),
-                                description: markup(slot.description),
+                                name: name(slot.name || '(default)'),
+                                description: described(slot.name || 'the default slot', slot.description),
                             }))}
                             pageSize={100}
-                            size="small"
                             title="Slots"
                         />
                     )}
@@ -122,11 +165,10 @@ export function WebComponentApi({ tag }: { tag: string }) {
                             columns={[column('name', 'Part', NAME_WIDTH), column('description', 'Styles')]}
                             data={element.cssParts.map((part) => ({
                                 id: part.name || '',
-                                name: code(part.name),
-                                description: markup(part.description),
+                                name: name(part.name),
+                                description: described(part.name || 'the part', part.description),
                             }))}
                             pageSize={100}
-                            size="small"
                             title="Parts"
                         />
                     )}

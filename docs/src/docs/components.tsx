@@ -4,11 +4,12 @@ import { COMPONENT_PHASE_COLORS as colors } from '@ptrn/react/constants/phases';
 import { ElementProps } from '@ptrn/react/types/common';
 import { Link } from 'react-router-dom';
 import { Page } from 'components/Page';
+import { Ptrn } from 'components/Ptrn';
 import { PtrnOnlyIndexMark } from 'components/PtrnOnlyIndexMark';
 import { componentsMeta } from 'src/meta';
 import { showUtilityComponent } from 'src/routes';
 import { isReleased, phaseLabel } from 'src/utils/phases';
-import { PTRN_ORIGINAL, USWDS_VERSION } from 'src/utils/ptrnOnly';
+import { USWDS_VERSION } from 'src/utils/ptrnOnly';
 import { pascalCaseToTitleCase } from 'src/utils/strings';
 
 import 'src/docs/components.scss';
@@ -80,8 +81,7 @@ export function Components() {
             </h2>
             <p data-page-lede>
                 {standard.length} components, A to Z.{' '}
-                {inPreview && 'A dot marks one still in preview: usable, but its props may change. '}
-                The ptrn mark flags a ptrn original: a component USWDS {USWDS_VERSION} does not have.
+                {inPreview && 'A dot marks one still in preview: usable, but its props may change.'}
             </p>
             <ComponentIndex entries={standard} label="Components" showPhase />
             <dl aria-label="Key" data-index-key>
@@ -97,7 +97,9 @@ export function Components() {
                     <dt>
                         <PtrnOnlyIndexMark decorative />
                     </dt>
-                    <dd>{PTRN_ORIGINAL}, not in USWDS</dd>
+                    <dd>
+                        <Ptrn /> original: a component not in USWDS {USWDS_VERSION}
+                    </dd>
                 </div>
             </dl>
             <h2>Utility components</h2>

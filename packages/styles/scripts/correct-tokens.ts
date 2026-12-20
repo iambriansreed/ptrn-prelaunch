@@ -56,6 +56,22 @@ export const TOKEN_CORRECTIONS: Correction[] = [
         figma: '{color.usa.color.white-transparent.10}',
         value: '{color.usa.color.black-transparent.90}',
     },
+    // The kit colors a visited link violet in every theme, so it ignores the theme that colors every other link state.
+    // Visited takes the primary tone two grades past the link's instead: grade 80 against the grade 60 link (default's
+    // medium, project-theme's dark). The color themes alias it through primary, and the dark rule mirrors that tone to
+    // grade 10 or 5, still apart from the grade 30 link and past 4.5:1 on the dark page.
+    {
+        mode: 'default',
+        css: '--component-link-visited-color',
+        figma: '{color.usa.color.violet.70v}',
+        value: '{uswds-theme.theme.color.primary.darker}',
+    },
+    {
+        mode: 'project-theme',
+        css: '--component-link-visited-color',
+        figma: '{color.usa.color.violet.70v}',
+        value: '{uswds-theme.theme.color.primary.darkest}',
+    },
 ];
 
 const isLeaf = (node: Group | Leaf): node is Leaf => '$value' in node;

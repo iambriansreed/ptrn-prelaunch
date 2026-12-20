@@ -1,6 +1,9 @@
+import { useState } from 'react';
+
 import { FooterLink, FooterProps, FooterSocialLink } from '.';
 import { Button } from '-/components/Button';
 import { ExampleSeal } from '-/components/ExamplePlaceholder';
+import { InputField } from '-/components/InputField';
 import { ComponentExampleFn, Preset } from '-/utils/demo';
 
 const href = (label: string) => `#${label.toLowerCase().replace(/[^a-z]+/g, '-')}`;
@@ -35,6 +38,8 @@ export const presets: Preset<FooterProps>[] = [
 
 /** The big footer's sign-up form: the kind of thing `children` is for. */
 function SignUp() {
+    const [email, setEmail] = useState<string>();
+
     return (
         <form
             aria-labelledby="footer-sign-up"
@@ -44,17 +49,12 @@ function SignUp() {
             <h2 id="footer-sign-up" style={{ margin: 0, font: 'inherit', fontWeight: 700 }}>
                 Sign up for email updates
             </h2>
-            <label htmlFor="footer-sign-up-email">Your email address</label>
-            <input
-                id="footer-sign-up-email"
-                style={{
-                    height: 40,
-                    padding: '0 var(--usa-spacing-1)',
-                    border: '1px solid var(--theme-color-base-dark)',
-                    borderRadius: 'var(--theme-border-radius-md)',
-                    font: 'inherit',
-                }}
-                type="email"
+            <InputField
+                autoComplete="email"
+                label="Your email address"
+                name="email"
+                onChange={setEmail}
+                value={email}
             />
             <div>
                 <Button label="Sign up" type="submit" />

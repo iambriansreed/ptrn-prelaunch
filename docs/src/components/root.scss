@@ -4,6 +4,23 @@
     letter-spacing: -0.045em;
 }
 
+// The name ptrn in running text (`<Ptrn />`, and `Markup` in markdown): the wordmark, reversed on a small chip, so it
+// stands apart from the words around it. The padding is uneven on purpose: the line box has room above the "t" and the
+// "p" has room before its stem, so these values leave the ink 0.3em from every edge (measured at 200px), and the
+// x-height as far from the top as the baseline is from the bottom.
+[data-ptrn-wordmark] {
+    @include wordmark(1em);
+
+    // Looser than the logo's -0.045em: at text size the logo's tight set closes up the letters.
+    letter-spacing: 0;
+    display: inline-block;
+    padding: 0.12em 0.265em 0.32em 0.25em;
+    border-radius: var(--theme-border-radius-sm);
+    background: var(--theme-body-text-color);
+    color: var(--theme-body-background-color);
+    line-height: 1;
+}
+
 // Surfaces the docs paint themselves. Examples sit on the page background so components are scanned and screenshot in
 // the context they ship into; secondary surfaces (code, quotes, backdrops, the header) use base-lightest, one step toward
 // ink from the page. The derived dark theme mirrors the base ladder, so the same token is the dark surface there.
@@ -290,7 +307,7 @@ pre {
     }
 }
 
-// The "WCAG passed" tag is a button that opens the test results; it keeps the tag's look and the site's focus ring.
+// The "Passed WCAG 2.1 AA" tag is a button that opens the test results; it keeps the tag's look and the site's focus ring.
 [data-accessibility-tested] {
     padding: 0;
     border: none;
@@ -306,37 +323,6 @@ pre {
     &:focus-visible {
         outline: solid var(--usa-spacing-2px) var(--theme-global-focus-color);
         outline-offset: var(--usa-spacing-2px);
-    }
-}
-
-// The ptrn mark's wrapper holds the mark and its popover, so the pointer can move from one to the other; it adds no box
-// of its own to the header row.
-[data-ptrn-only-mark-wrap] {
-    display: inline-flex;
-}
-
-// The ptrn mark's popover, drawn as ptrn's Popover is (the same border, shadow, radius and padding), since it is one in
-// all but how it opens. The border sets it apart where the shadow cannot, on a dark page.
-[data-ptrn-only-popover] {
-    z-index: var(--z-index-tooltip-popover);
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--usa-spacing-1);
-    width: max-content;
-    padding: var(--usa-spacing-2);
-    border: var(--usa-spacing-1px) solid var(--theme-color-base-lighter);
-    border-radius: var(--theme-border-radius-lg);
-    background: var(--theme-body-background-color);
-    box-shadow: var(--card-shadow);
-
-    > p {
-        margin: 0;
-    }
-
-    // The link sits a step below the text it follows.
-    [data-ptrn='link'] {
-        margin-top: var(--usa-spacing-05);
     }
 }
 
@@ -607,13 +593,14 @@ pre {
             display: none;
         }
     }
+}
 
-    [data-type-options] {
-        display: flex;
-        flex-flow: row wrap;
-        gap: 0.5rem;
-        max-width: 300px;
-    }
+// A type's value tags, in the React props table and the Web Component attribute tables.
+:is([data-type-props], [data-wc-api]) [data-type-options] {
+    display: flex;
+    flex-flow: row wrap;
+    gap: 0.5rem;
+    max-width: 300px;
 }
 
 [data-example-presets] {
@@ -655,11 +642,14 @@ section[data-variants] {
         }
     }
 
+    // Centered on the heading's (last) line of text, not on its box: a section heading has a hairline and padding above
+    // its text, so the box's middle sits above the words. The link inherits the heading's line height, so 0.5lh is half
+    // a line of it, measured up from the bottom of the text.
     [data-nav-link] {
         position: absolute;
-        top: 50%;
+        bottom: 0.5lh;
         right: calc(100% + var(--usa-spacing-1));
-        transform: translateY(-50%);
+        transform: translateY(50%);
         opacity: 0;
         transition: opacity 0.3s ease-in-out;
         text-decoration: none;
@@ -669,7 +659,6 @@ section[data-variants] {
         place-items: center;
         width: var(--usa-spacing-3);
         height: var(--usa-spacing-3);
-        line-height: 0;
 
         &:focus,
         &:focus-visible {
@@ -1112,9 +1101,21 @@ body[data-ptrn-code-demo] {
     flex-wrap: wrap;
     gap: var(--usa-spacing-2);
     margin-bottom: var(--usa-spacing-2);
+    position: relative;
 
+    // The note explains the disabled Web Component tab, so it sits at the end of the tab row beside that tab rather than
+    // on a line of its own under the React tab. On a phone there is no room, so it wraps under the row.
     [data-muted] {
         color: var(--theme-color-base-dark);
+        position: absolute;
+        inset-block: 0;
+        right: 0;
+        display: flex;
+        align-items: center;
+
+        @media (width < 640px) {
+            position: static;
+        }
     }
 }
 
@@ -1300,6 +1301,80 @@ body[data-ptrn-code-demo] {
 
     > h2 {
         margin-bottom: 0;
+    }
+}
+
+// "On this page" on a component page (PageRail.tsx). Only on wide screens, where it takes the right side of the page:
+// the article narrows to the column beside it, so the text, the rules and the demos end where the rail begins and the
+// space to the right of a paragraph reads as a margin. Narrower screens keep the "On this page" button. The visual
+// baselines render at 1280px, below the breakpoint, so the rail never moves a demo there.
+[data-page-rail] {
+    display: none;
+}
+
+@media (width >= 1440px) {
+    [data-component-page]:has(> [data-page-rail]) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) var(--nav-contents-width);
+        column-gap: var(--usa-spacing-8);
+
+        > * {
+            grid-column: 1;
+        }
+
+        > [data-component-header] {
+            grid-column: 1 / -1;
+        }
+
+        > [data-page-rail] {
+            display: block;
+            grid-column: 2;
+            grid-row: 2 / span 2;
+            align-self: start;
+            position: sticky;
+            top: calc(var(--navbar-height) + var(--usa-spacing-4));
+            max-height: calc(100dvh - var(--navbar-height) - var(--usa-spacing-8));
+            overflow-y: auto;
+        }
+    }
+
+    // The rail is the same list, so the floating button would only repeat it.
+    [data-main]:has([data-page-rail]) [data-ptrn='fab'][data-nav-button] {
+        display: none;
+    }
+}
+
+// The same monospaced label voice as the home page's part numbers and the side navigation's group titles.
+[data-page-rail-title] {
+    font: 500 var(--usa-font-size-mono-2) / 1.4 var(--usa-font-family-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--docs-muted);
+}
+
+[data-page] [data-page-rail] ol {
+    margin: var(--usa-spacing-2) 0 0;
+    padding: 0;
+    list-style: none;
+    border-left: var(--usa-spacing-1px) solid var(--docs-hairline);
+
+    a {
+        display: block;
+        margin-left: calc(var(--usa-spacing-1px) * -1);
+        padding: var(--usa-spacing-05) 0 var(--usa-spacing-05) var(--usa-spacing-2);
+        border-left: var(--usa-spacing-1px) solid transparent;
+        font: 400 var(--usa-font-size-sans-3) / 20px var(--usa-font-family-body);
+        color: var(--docs-muted);
+        text-decoration: none;
+
+        &:hover {
+            color: var(--theme-body-text-color);
+        }
+
+        &[aria-current] {
+            border-left-color: var(--theme-body-text-color);
+            color: var(--theme-body-text-color);
+        }
     }
 }
 

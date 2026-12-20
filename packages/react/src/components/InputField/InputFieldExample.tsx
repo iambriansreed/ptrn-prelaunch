@@ -14,4 +14,35 @@ export const InputFieldExample: ComponentExample<InputFieldProps> = {
     containerStyle: { width: 320, padding: 0 },
     defaultState: { ...base, helperText: 'We send the receipt to this address.' },
     presets,
+    sections: [
+        {
+            title: 'Character count',
+            description:
+                'With `showCharacterCount` and `maxLength` the field shows a CharacterCount under it. The limit is soft: the field keeps text past it and is marked invalid.',
+            location: 'beforeDemo',
+            content: ({ CodePlayground }) => (
+                <CodePlayground
+                    defaultCode={`import { InputField } from '@ptrn/react/InputField';
+
+() => {
+    const [value, setValue] = useState<string>();
+
+    return (
+        <div style={{ width: 320 }}>
+            <InputField
+                helperText="Shown on the public calendar."
+                label="Event name"
+                maxLength={25}
+                name="event-name"
+                onChange={setValue}
+                showCharacterCount
+                value={value}
+            />
+        </div>
+    );
+};`}
+                />
+            ),
+        },
+    ],
 };
