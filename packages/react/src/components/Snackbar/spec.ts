@@ -8,10 +8,10 @@ export const spec: ComponentSpec = {
         {
             part: 'content',
             role: 'alert',
-            description: 'The icon, the text and the dismiss button. Holds focus while open.',
+            description: 'The icon, the text and the dismiss button. Holds focus while open when focusTrap is set.',
         },
         { part: 'icon', description: 'Optional, decorative.' },
-        { part: 'text', description: 'The message, truncated to its line.' },
+        { part: 'text', description: 'The message, wrapping onto more lines when it does not fit.' },
         {
             part: 'dismiss button',
             role: 'button',
@@ -19,13 +19,16 @@ export const spec: ComponentSpec = {
         },
     ],
     keyboard: [
-        { keys: ['Tab', 'Shift+Tab'], description: 'Stay within the snackbar while it is open.' },
+        {
+            keys: ['Tab', 'Shift+Tab'],
+            description: 'With focusTrap, stay within the snackbar while it is open.',
+        },
         { keys: ['Enter', 'Space'], description: 'On the dismiss button, dismiss the snackbar.' },
     ],
     accessibility: {
         roles: 'The content is role alert, so the text is announced when it appears. The icon is aria-hidden.',
         labels: 'The text is the message. The dismiss button has a visible label.',
-        focus: 'Focus moves into the snackbar when it opens and is held there; a snackbar with no dismiss button and no timeout cannot be dismissed, so give it one of the two.',
+        focus: 'Focus stays where it was when the snackbar opens: the text is announced through the alert role, as a status message should be, without taking focus. focusTrap moves focus into the snackbar and holds it there, for a message that asks for a decision or carries an action the user should not miss. A snackbar with no dismiss button and no timeout cannot be dismissed, so give it one of the two.',
         targetSize: 44,
     },
     behaviors: [
@@ -33,9 +36,17 @@ export const spec: ComponentSpec = {
         { id: 'shows-text', description: 'With open true, the text renders in an alert.' },
         { id: 'dismiss-button', description: 'The dismiss button calls onClose, and closeButtonLabel renames it.' },
         { id: 'no-dismiss-button', description: 'closeButton false renders no button.' },
-        { id: 'auto-dismiss', description: 'With a timeout, onClose is called after that many milliseconds.' },
+        {
+            id: 'auto-dismiss',
+            description:
+                'With a timeout, onClose is called once that many milliseconds after the snackbar opens; re-rendering while it is open does not restart the wait.',
+        },
         { id: 'icon-decorative', description: 'The icon renders aria-hidden.' },
-        { id: 'focus-moves-in', description: 'Focus moves into the snackbar when it opens.' },
+        { id: 'focus-moves-in', description: 'With focusTrap, focus moves into the snackbar when it opens.' },
+        {
+            id: 'focus-stays',
+            description: 'By default, focus stays where it was and the text is still announced as an alert.',
+        },
         {
             id: 'managed',
             description:

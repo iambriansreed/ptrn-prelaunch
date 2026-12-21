@@ -5,7 +5,7 @@
  * This script generates the meta file which contains the information about the component, hooks, and utilities. This
  * file scrapes from the JSdoc and also the Typescript types.
  *
- * The output file should not be included in this repo. ⚡️
+ * The output file should not be included in this repo.
  */
 import { execSync } from 'child_process';
 import fs from 'fs';
@@ -20,8 +20,8 @@ import {
     UtilityMeta,
     TypeMeta,
     ComponentPhase,
-    BlockConfig,
     ComponentSpec,
+    UswdsComponent,
 } from './src/types/meta';
 
 const COMPONENT_PHASE_ORDER: ComponentPhase[] = [
@@ -76,13 +76,19 @@ function jsDocParse(content: string) {
 
         chunks.forEach((chunk) => {
             if (chunk.startsWith('%%variable%%')) {
-                const chunkMatch = [...(chunk.match(/^%%variable%%([^\s]+)\s(.*)/s) || [])];
+                const chunkMatch = [...(chunk.match(/^%%variable%%([^\s]+)(?:\s(.*))?$/s) || [])];
 
                 if (!chunkMatch) throw new Error(`Unable to process chunk.`);
 
                 const [, key, value] = chunkMatch;
 
-                if (!value) return;
+                if (!key) return;
+
+                // A flag tag (`@generated`, `@ptrnOnly`) has no value; keep its key so `'flag' in doc` finds it.
+                if (!value) {
+                    data[key] = '';
+                    return;
+                }
 
                 data[key] = value
                     .replace(/\n[ ]+\*([ ]*)/g, '\n')
@@ -124,6 +130,23 @@ function kebabCase(str: string): string {
             .replace(/--+/g, '-') // Replace multiple hyphens with a single hyphen
             .toLowerCase()
     ); // Convert to lowercase
+}
+
+/**
+ * Splits a description into its text and its "more info" link: a paragraph that is only a URL (by convention the last
+ * one), such as an MDN reference. The docs show it as a separate link instead of in the text.
+ */
+function splitMoreInfo(description: string | undefined): { description?: string; moreInfo?: string } {
+    if (!description) return { description };
+    const paragraphs = description.split(/\n\s*\n/);
+    const index = paragraphs.findIndex((paragraph) => /^https?:\/\/\S+$/.test(paragraph.trim()));
+    if (index === -1) return { description };
+    const moreInfo = paragraphs[index].trim();
+    const rest = paragraphs
+        .filter((_, i) => i !== index)
+        .join('\n\n')
+        .trim();
+    return { description: rest || undefined, moreInfo };
 }
 
 const ENUM_SIZE_ORDER = [
@@ -176,6 +199,21 @@ async function loadSpec(dir: string, name: string): Promise<ComponentSpec | unde
     return module.spec;
 }
 
+/**
+ * The element a component passes the rest of its props on to: the tag in `ElementProps<NameProps, 'tag'>`, or, when
+ * that is the `As` of an `as` prop, the default it gives `as`.
+ */
+function componentElement(content: string, name: string): string | undefined {
+    const match = content.match(new RegExp(`ElementProps<${name}Props(?:<[^>]*>)?,\\s*(?:'(\\w+)'|(\\w+))`));
+    if (!match) return undefined;
+    if (match[1]) return match[1];
+    const generic = match[2];
+    const fallback =
+        content.match(new RegExp(`\\bas(?::\\s*${generic})?\\s*=\\s*'(\\w+)'`)) ??
+        content.match(new RegExp(`\\b${generic}\\s+extends[^=>,]+=\\s*'(\\w+)'`));
+    return fallback?.[1];
+}
+
 function generateComponentMeta({
     filePath: componentFile,
     content,
@@ -220,14 +258,16 @@ function generateComponentMeta({
           }
         : undefined;
 
-    const blockFilePath =
-        //
-        path.join(srcDir, 'components', name, `${name}BlockConfigs.tsx`);
+    const phase = (
+        COMPONENT_PHASE_ORDER.includes(componentDoc.phase as ComponentPhase) ? componentDoc.phase : 'Backlog'
+    ) as ComponentPhase;
 
-    let blockConfigs: BlockConfig[] | undefined;
-    if (fs.existsSync(blockFilePath)) {
-        blockConfigs = generateBlocksMeta(blockFilePath);
-    }
+    const examplePath = path.join(dir, `${name}Example.tsx`);
+    const example = fs.existsSync(examplePath) ? fs.readFileSync(examplePath, 'utf-8') : '';
+
+    // Mirrors `showExample` in the docs' useComponentDemo.ts: `hideDemo` hides any demo, and a Utility has one only when
+    // its example gives a `render`. UIProvider's example adds code sections and no render, so its page has no demo.
+    const hasDemo = !/\bhideDemo:\s*true\b/.test(example) && (phase !== 'Utility' || /\brender:/.test(example));
 
     return {
         description: componentDoc.description,
@@ -236,14 +276,92 @@ function generateComponentMeta({
         slug,
         dependencies,
         usage,
+        hasExample: fs.existsSync(examplePath),
+        hasDemo,
         css,
         hasTouchTarget: css.includes('data-touch-target'),
-        phase: (COMPONENT_PHASE_ORDER.includes(componentDoc.phase as ComponentPhase)
-            ? componentDoc.phase
-            : 'Backlog') as ComponentPhase,
+        element: componentElement(content, name),
+        phase,
         generated: 'generated' in componentDoc,
-        blockConfigs,
+        ptrnOnly: 'ptrnOnly' in componentDoc,
+        uswds: uswdsComponents(componentDoc.uswds, name),
+        uswdsSimilar: uswdsComponents(componentDoc.uswdsSimilar, name),
     } as ComponentMeta;
+}
+
+/**
+ * The USWDS 3.14.0 components and their pages, as https://designsystem.digital.gov/components/overview/ lists them.
+ * Most pages live at the name, lowercased and hyphenated, under /components/; Grid and Input prefix/suffix do not, so
+ * every page is listed rather than built from its name.
+ */
+const USWDS_PAGES: Record<string, string> = Object.fromEntries(
+    Object.entries({
+        Accordion: 'components/accordion',
+        Alert: 'components/alert',
+        Banner: 'components/banner',
+        Breadcrumb: 'components/breadcrumb',
+        Button: 'components/button',
+        'Button group': 'components/button-group',
+        Card: 'components/card',
+        'Character count': 'components/character-count',
+        Checkbox: 'components/checkbox',
+        Collection: 'components/collection',
+        'Combo box': 'components/combo-box',
+        'Data visualizations': 'components/data-visualizations',
+        'Date picker': 'components/date-picker',
+        'Date range picker': 'components/date-range-picker',
+        'File input': 'components/file-input',
+        Footer: 'components/footer',
+        Form: 'components/form',
+        Grid: 'utilities/layout-grid',
+        Header: 'components/header',
+        Icon: 'components/icon',
+        'Icon list': 'components/icon-list',
+        Identifier: 'components/identifier',
+        'In-page navigation': 'components/in-page-navigation',
+        'Input mask': 'components/input-mask',
+        'Input prefix/suffix': 'components/input-prefix-suffix',
+        'Language selector': 'components/language-selector',
+        Link: 'components/link',
+        List: 'components/list',
+        'Memorable date': 'components/memorable-date',
+        Modal: 'components/modal',
+        Pagination: 'components/pagination',
+        'Process list': 'components/process-list',
+        Prose: 'components/prose',
+        'Radio buttons': 'components/radio-buttons',
+        'Range slider': 'components/range-slider',
+        Search: 'components/search',
+        Select: 'components/select',
+        'Side navigation': 'components/side-navigation',
+        'Site alert': 'components/site-alert',
+        'Step indicator': 'components/step-indicator',
+        'Summary box': 'components/summary-box',
+        Table: 'components/table',
+        Tag: 'components/tag',
+        'Text input': 'components/text-input',
+        'Time picker': 'components/time-picker',
+        Tooltip: 'components/tooltip',
+        Typography: 'components/typography',
+        Validation: 'components/validation',
+    }).map(([name, path]) => [name, `https://designsystem.digital.gov/${path}/`]),
+);
+
+/**
+ * A `@uswds` or `@uswdsSimilar` tag's USWDS component names (`Date picker, Date range picker`) with their pages. A name
+ * USWDS does not have fails the build, so a typo can't ship a dead link.
+ */
+function uswdsComponents(names: string | undefined, component: string): UswdsComponent[] | undefined {
+    const list = names
+        ?.split(',')
+        .map((name) => name.trim())
+        .filter(Boolean)
+        .map((name) => {
+            const url = USWDS_PAGES[name];
+            if (!url) throw new Error(`${component}: "${name}" is not a USWDS 3.14.0 component.`);
+            return { name, url };
+        });
+    return list?.length ? list : undefined;
 }
 
 async function generateUtilityMeta(utilityFile: string): Promise<UtilityMeta | null> {
@@ -294,8 +412,10 @@ function generateTypes() {
             : [];
     });
 
+    // global.d.ts declares the stylesheet modules. It exports no type, so the filter above leaves it out, and without it
+    // a component that imports a stylesheet dynamically (StylesProvider's themes) fails to type-check here.
     const program = TJS.getProgramFromFiles(
-        files,
+        [...files, path.resolve('src/global.d.ts')],
         {
             module: 'ES2020',
             target: 'ES2020',
@@ -351,6 +471,88 @@ function generateTypes() {
         return defEnum;
     };
 
+    /** `string & {}` or `number & {}`: the type it widens to, or undefined for any other definition. */
+    const widenedHint = (def: TJS.Definition): string | undefined => {
+        const parts = def.allOf?.filter((part): part is TJS.Definition => typeof part === 'object');
+        if (parts?.length !== 2) return undefined;
+        const empty = parts.find((part) => part.type === 'object' && !Object.keys(part.properties ?? {}).length);
+        const widened = parts.find((part) => part !== empty && typeof part.type === 'string' && !part.enum);
+        return empty && widened ? (widened.type as string) : undefined;
+    };
+
+    const typeName = (def: TJS.Definition): string => {
+        if (def.$ref) return def.$ref.split('/').pop() as string;
+        if (def.type === 'array' && def.items && typeof def.items === 'object' && !Array.isArray(def.items)) {
+            const item = typeName(def.items);
+            return item.includes(' ') ? `(${item})[]` : `${item}[]`;
+        }
+        if (Array.isArray(def.type)) return def.type.join(' | ');
+        if (def.allOf) {
+            return def.allOf.flatMap((part) => (typeof part === 'object' ? typeName(part) : [])).join(' & ');
+        }
+        return def.type ?? 'unknown';
+    };
+
+    /**
+     * Reads a union the generator leaves as `anyOf`, such as `SizingPixels | SizingPixels[]` or
+     * `CSSProperties['alignItems']`. Its literal members become the options, the same as a plain literal union, and
+     * every other member is named in the type. An array of literals takes the options of one literal.
+     *
+     * Csstype and React's `AriaRole` add `string & {}` to their keyword unions only so editors keep suggesting the
+     * keywords while accepting any string. Next to literals it is read as that hint, not as "any string", so the docs
+     * and the MCP validator list and check the keywords. A member that intersects another member (`A | (A & B)`, as in
+     * `style`) adds nothing to the description and is left out.
+     */
+    const describeUnion = (members: TJS.DefinitionOrBoolean[]): Pick<TypeProperty, 'options' | 'type'> => {
+        const definitionsOnly = members.filter((member): member is TJS.Definition => typeof member === 'object');
+        const literals = new Set<boolean | number | string>();
+        const names: string[] = [];
+        const hints: string[] = [];
+        const intersections: TJS.Definition[] = [];
+
+        for (const member of definitionsOnly) {
+            const referenced =
+                member.$ref && definitions?.[typeName(member)] && typeof definitions[typeName(member)] === 'object'
+                    ? (definitions[typeName(member)] as TJS.Definition)
+                    : undefined;
+            const item =
+                member.type === 'array' &&
+                member.items &&
+                typeof member.items === 'object' &&
+                !Array.isArray(member.items)
+                    ? member.items
+                    : undefined;
+            const values = member.enum ?? referenced?.enum ?? item?.enum;
+            const hint = widenedHint(member);
+
+            if (values) {
+                for (const value of values) if (value !== null && typeof value !== 'object') literals.add(value);
+            } else if (hint) hints.push(hint);
+            else if (member.allOf) intersections.push(member);
+            else if (Array.isArray(member.type)) names.push(...member.type);
+            else names.push(typeName(member));
+        }
+
+        for (const intersection of intersections) {
+            const parts = intersection.allOf!.flatMap((part) => (typeof part === 'object' ? typeName(part) : []));
+            if (!parts.some((part) => names.includes(part))) names.push(typeName(intersection));
+        }
+
+        const options = literals.size ? cleanUpDefinitionEnums({ enum: [...literals] }) : undefined;
+        // A widening hint stands for its type only when there are no literals for it to keep suggesting.
+        if (!options) names.push(...hints);
+        const unique = names.filter((name, index) => names.indexOf(name) === index);
+
+        if (!options) return { type: unique.join(' | ') || undefined };
+        if (!unique.length) return { type: options.map((option) => option.toString()), options };
+
+        return {
+            type: [...options.map((option) => `'${option}'`), ...unique].join(' | '),
+            // A plain string member accepts any value, so there is no closed set to check.
+            options: unique.includes('string') ? undefined : options,
+        };
+    };
+
     const defineProperty = (
         name: string,
         definition: TJS.Definition,
@@ -360,19 +562,26 @@ function generateTypes() {
             parent: string;
         },
     ): TypeProperty | undefined => {
-        // the auto-generated types aren't always correct, so we need to fix them
-        const jsDoc = definition.description
-            ? context.componentFile?.jsDocs?.find(({ id }) => id === kebabCase(definition.description!))
+        // The generator keeps a prop's description and @default but drops custom tags (@example, @exampleType,
+        // @options), so they are read back from the JSDoc that carries the same description. A prop merged in from
+        // another component's type (TextareaField's props from Textarea) has that JSDoc in the other component's file,
+        // so every component file is searched after the type's own.
+        const descriptionId = definition.description ? kebabCase(definition.description) : undefined;
+        const jsDoc = descriptionId
+            ? (context.componentFile?.jsDocs?.find(({ id }) => id === descriptionId) ??
+              componentFiles.flatMap((file) => file.jsDocs ?? []).find(({ id }) => id === descriptionId))
             : undefined;
 
-        const type = definition.type?.toString();
+        // A JSDoc @type keeps its braces. A braced union, such as `{'off' | 'on' | string}`, is the short list of common
+        // values a prop with a huge union shows instead (autoComplete), so the braces go; an object type keeps them.
+        const type = definition.type?.toString().replace(/^\{([^:]*\|[^:]*)\}$/, '$1');
 
         const arrayType = type?.match(/Array<(.+)>/)?.[1];
 
         const next: TypeProperty = {
             name,
             required: required?.includes(name),
-            description: jsDoc?.description || definition.description,
+            ...splitMoreInfo(jsDoc?.description || definition.description),
             default: definition.default === 'undefined' ? undefined : definition.default,
             type,
             exampleType: jsDoc?.exampleType,
@@ -398,6 +607,12 @@ function generateTypes() {
             if (definitions && definitions[next.type] && typeof definitions[next.type] !== 'boolean') {
                 next.options = cleanUpDefinitionEnums(definitions[next.type] as TJS.Definition) || next.options;
             }
+        }
+
+        if (next.type === undefined && definition.anyOf) {
+            const union = describeUnion(definition.anyOf);
+            next.type = union.type;
+            if (union.options) next.options = union.options;
         }
 
         return next;
@@ -524,6 +739,17 @@ async function createMeta() {
         if (file) component.spec = await loadSpec(file.dir, component.name);
     }
 
+    // A generated field wrapper (OTPInputField) is ptrn only when the control it wraps (OTPInput) is, and is like the same
+    // USWDS components. One wrapping a USWDS component (InputField) shares its USWDS page.
+    for (const component of componentsMeta) {
+        if (!component.generated || !component.name.endsWith('Field')) continue;
+        const control = componentsMeta.find((c) => `${c.name}Field` === component.name);
+        if (control?.uswds && !component.uswds) component.uswds = control.uswds;
+        if (!control?.ptrnOnly) continue;
+        component.ptrnOnly = true;
+        if (control.uswdsSimilar) component.uswdsSimilar = control.uswdsSimilar;
+    }
+
     componentsMeta.sort((a, b) => a.name.localeCompare(b.name));
 
     const hookFiles = fs.readdirSync(hooksDir).flatMap((f) => {
@@ -637,42 +863,14 @@ ${componentsWithExamples.map(({ name }) => `    ${name},`).join('\n')}
 }
 
 async function main() {
-    console.log(`${BLUE}Building pttrn UI meta...${RESET}`);
+    console.log(`${BLUE}Building ptrn UI meta...${RESET}`);
 
     await createMeta();
 
     createExamples();
 
-    console.log(`${GREEN}pttrn UI meta build completed successfully${RESET}`);
+    console.log(`${GREEN}ptrn UI meta build completed successfully${RESET}`);
     process.exit(0);
 }
 
-function generateBlocksMeta(blockFilePath: string) {
-    const blockFileContent = fs.readFileSync(path.resolve(blockFilePath), 'utf-8');
-
-    const exampleContent = blockFileContent.matchAll(/<BlockExample\s([\s\S]*?)<\/BlockExample>/g);
-
-    const blocks: BlockConfig[] = [...exampleContent].map((match) => {
-        const blockString = match[1];
-
-        const nameMatch = blockString.match(/name=["|'](.*?)["|']/);
-        const name = nameMatch ? nameMatch[1] : 'Unnamed Block';
-
-        const componentMatch = blockString.match(
-            /<BlockExample\.Component>\s*([\s\S]*?)\s*<\/BlockExample\.Component>/,
-        );
-        const component = componentMatch ? componentMatch[1].trim() : '';
-
-        const patternMatch = blockString.match(/<BlockExample\.Pattern>\s*([\s\S]*?)\s*<\/BlockExample\.Pattern>/);
-        const pattern = patternMatch ? patternMatch[1].trim() : '';
-
-        return {
-            name,
-            component,
-            pattern,
-        };
-    });
-
-    return blocks;
-}
 main();

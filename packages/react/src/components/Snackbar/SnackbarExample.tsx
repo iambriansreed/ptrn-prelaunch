@@ -14,14 +14,14 @@ export const SnackbarExample: ComponentExample<SnackbarProps> = {
             <>
                 <Snackbar {...props} onClose={() => setState({ open: false })} />
                 <Button
-                    label="Launch Inline Snackbar"
+                    label="Launch inline snackbar"
                     onClick={() => setState({ open: true })}
                     size="medium"
                     title="Snackbar"
                 />
                 <br />
                 <Button
-                    label="Launch Managed Snackbar"
+                    label="Launch managed snackbar"
                     onClick={() =>
                         sendSnackbar({
                             ...props,
@@ -34,7 +34,7 @@ export const SnackbarExample: ComponentExample<SnackbarProps> = {
                     }
                 />
                 <br />
-                <Button label="Clear Managed Snackbar" onClick={() => clearSnackbar()} />
+                <Button label="Clear managed snackbar" onClick={() => clearSnackbar()} />
             </>
         );
     },

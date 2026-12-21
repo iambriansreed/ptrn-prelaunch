@@ -1,11 +1,11 @@
 import { SvgAccountCircle } from '@ptrn/icons/AccountCircle';
-import { SvgDarkMode } from '@ptrn/icons/DarkMode';
-import { SvgDarkModeFill } from '@ptrn/icons/DarkModeFill';
 import { SvgHelp } from '@ptrn/icons/Help';
-import { SvgLicense } from '@ptrn/icons/License';
+import { SvgLightbulb } from '@ptrn/icons/Lightbulb';
+import { SvgLightbulbOutline } from '@ptrn/icons/LightbulbOutline';
+import { SvgLocalLibrary } from '@ptrn/icons/LocalLibrary';
 import { SvgLogout } from '@ptrn/icons/Logout';
-import { SvgMenuBook } from '@ptrn/icons/MenuBook';
 import { SvgSettings } from '@ptrn/icons/Settings';
+import { SvgVerified } from '@ptrn/icons/Verified';
 
 import { MenuProps } from '.';
 import { Avatar } from '-/components/Avatar';
@@ -21,9 +21,9 @@ export const MenuExample: ComponentExampleFn<MenuProps & { style?: unknown; 'dat
         return (
             <Component {...props} style={{ padding: 'var(--usa-spacing-1) var(--usa-spacing-1)' }}>
                 <ListItem
-                    label="Michael Scott"
-                    leading={<Avatar image="/avatar-01.png" name="Michael Scott" />}
-                    subText="michael.scott@email.com"
+                    label="Maya Patel"
+                    leading={<Avatar image="/avatar-01.png" name="Maya Patel" />}
+                    subText="maya.patel@example.com"
                 />
                 <Divider inset={2} padding />
                 <ListItem href="#/my-profile" label="My profile" leading={<SvgAccountCircle />} />
@@ -31,7 +31,7 @@ export const MenuExample: ComponentExampleFn<MenuProps & { style?: unknown; 'dat
                 <ListItem
                     as="label"
                     label="Dark mode"
-                    leading={props['data-dark-mode'] ? <SvgDarkModeFill /> : <SvgDarkMode />}
+                    leading={props['data-dark-mode'] ? <SvgLightbulbOutline /> : <SvgLightbulb />}
                     trailing={
                         <Switch
                             aria-label="Toggle dark mode"
@@ -46,10 +46,10 @@ export const MenuExample: ComponentExampleFn<MenuProps & { style?: unknown; 'dat
                     }
                 />
                 <Divider inset={2} padding={false} thickness="light" />
-                <ListItem href="#/guide-tutorial" label="Guide and tutorial" leading={<SvgMenuBook />} />
+                <ListItem href="#/guide-tutorial" label="Guide and tutorial" leading={<SvgLocalLibrary />} />
                 <ListItem href="#/help-center" label="Help center" leading={<SvgHelp />} />
                 <Divider inset={2} padding />
-                <ListItem href="#/go-premium" label="Go premium" leading={<SvgLicense />} />
+                <ListItem href="#/go-premium" label="Go premium" leading={<SvgVerified />} />
                 <ListItem
                     label="Log out"
                     leading={<SvgLogout />}

@@ -5,7 +5,7 @@ import { hasNoBasicA11yIssues } from '-/rtl/hasNoBasicA11yIssues';
 import { describeBehaviors } from '-/rtl/spec';
 import { render, screen } from '-/rtl/util';
 
-const menu = () => document.querySelector('[data-pttrn-utility="menu"]') as HTMLElement;
+const menu = () => document.querySelector('[data-ptrn-utility="menu"]') as HTMLElement;
 
 describe('Menu (RTL)', () => {
     it('renders', () => {

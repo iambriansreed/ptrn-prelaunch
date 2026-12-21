@@ -22,9 +22,9 @@ export const SliderExample: ComponentExample<SliderProps<number | [number, numbe
     },
     presets: [
         {
-            label: 'Formatted Number',
+            label: 'Formatted number',
             propState: {
-                label: 'Price option',
+                label: 'Maximum price',
                 min: 0,
                 max: 100,
                 step: 5,
@@ -34,11 +34,11 @@ export const SliderExample: ComponentExample<SliderProps<number | [number, numbe
             },
         },
         {
-            label: 'Range Slider',
+            label: 'Range slider',
             designPattern:
                 'A control element that allows customers to select a value or adjust a setting by moving the handle along a horizontal track.',
             propState: {
-                label: 'Range option',
+                label: 'Discount range',
                 min: 0,
                 max: 100,
                 step: 1,
@@ -50,13 +50,13 @@ export const SliderExample: ComponentExample<SliderProps<number | [number, numbe
             },
         },
         {
-            label: 'Continuous Slider',
+            label: 'Continuous slider',
             designPattern: 'Continuous sliders allow users to select a value along a subjective range.',
             propState: {
-                label: 'What is the purpose of life?',
+                label: 'Volume',
                 min: 0,
                 max: 100,
-                value: 42,
+                value: 60,
                 step: 1,
                 formatNumber: (num) => num.toFixed(0),
                 name: 'continuous-slider',
@@ -64,11 +64,11 @@ export const SliderExample: ComponentExample<SliderProps<number | [number, numbe
             },
         },
         {
-            label: 'Discrete Slider',
+            label: 'Discrete slider',
             designPattern:
-                'Discrete sliders can be adjusted to a specific value by referencing its value indicator. You can generate a mark for each step with marks={true}.',
+                'Discrete sliders can be set to a specific value by using their value indicator. You can show a mark for each step with marks={true}.',
             propState: {
-                label: 'Discrete option',
+                label: 'Brightness',
                 min: 0,
                 max: 100,
                 step: 10,
@@ -80,7 +80,7 @@ export const SliderExample: ComponentExample<SliderProps<number | [number, numbe
         },
     ],
     defaultState: {
-        label: 'Basic option',
+        label: 'Budget',
         min: 20,
         max: 80,
         step: 1,
@@ -95,10 +95,10 @@ export const Usage = () => {
 
     return (
         <div style={{ width: '100%' }}>
-            <Slider label="Slider Example" max={100} min={0} name="slider-example" onChange={setValue} value={value} />
+            <Slider label="Volume" max={100} min={0} name="volume" onChange={setValue} value={value} />
             <p>
                 <br />
-                Current Value: {value}
+                Current value: {value}
             </p>
         </div>
     );

@@ -6,7 +6,7 @@ export type SegmentedControlOption = Omit<TabOption, 'badge'>;
 export type SegmentedControlProps = TabListProps<SegmentedControlOption>;
 
 /**
- * Navigation tool that organizes content across different screens and views.
+ * A navigation tool that organizes content across different screens and views.
  *
  * @example
  *     import { SegmentedControl } from '@ptrn/react/SegmentedControl';
@@ -16,6 +16,7 @@ export type SegmentedControlProps = TabListProps<SegmentedControlOption>;
  *
  *         return (
  *             <SegmentedControl
+ *                 label="Example segmented control"
  *                 onChange={setSelectedOption}
  *                 options={[
  *                     { value: '1', label: 'Option 1' },
@@ -27,6 +28,7 @@ export type SegmentedControlProps = TabListProps<SegmentedControlOption>;
  *         );
  *     };
  *
+ * @uswds Button group
  * @name SegmentedControl
  * @phase Stable
  */
@@ -42,7 +44,7 @@ export function SegmentedControl({
     return (
         <TabList
             {...containerProps}
-            data-pttrn="segmented-control"
+            data-ptrn="segmented-control"
             iconsOnly={iconsOnly}
             onChange={onChange}
             options={options}

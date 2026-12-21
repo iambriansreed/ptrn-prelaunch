@@ -24,31 +24,31 @@ export const CarouselExample: ComponentExampleFn<CarouselProps & { slideCount: n
                 },
             },
             {
-                label: '300px Width',
+                label: '300px width',
                 propState: { style: { width: '100%' }, slideCount: 7, itemWidth: '300px' } as CarouselProps & {
                     slideCount: number;
                 },
             },
             {
-                label: 'Full Width',
+                label: 'Full width',
                 propState: { style: { width: '100%' }, slideCount: 7, itemWidth: '100%' } as CarouselProps & {
                     slideCount: number;
                 },
             },
             {
-                label: '3/4 Width',
+                label: '3/4 width',
                 propState: { style: { width: '100%' }, slideCount: 7, itemWidth: '75%' } as CarouselProps & {
                     slideCount: number;
                 },
             },
             {
-                label: '1/2 Width',
+                label: '1/2 width',
                 propState: { style: { width: '100%' }, slideCount: 7, itemWidth: '50%' } as CarouselProps & {
                     slideCount: number;
                 },
             },
             {
-                label: '1/4 Width',
+                label: '1/4 width',
                 propState: { style: { width: '100%' }, slideCount: 7, itemWidth: '25%' } as CarouselProps & {
                     slideCount: number;
                 },
@@ -75,7 +75,7 @@ function SlidePlaceholder({ number, onClick }: { number: number; onClick?: (mess
         >
             Slide {number}
             {onClick && (
-                <Button label="Click me" onClick={() => onClick(`Slide ${number} clicked`)} variant="tertiary" />
+                <Button label="View details" onClick={() => onClick(`Slide ${number} clicked`)} variant="tertiary" />
             )}
         </div>
     );

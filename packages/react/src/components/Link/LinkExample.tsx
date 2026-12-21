@@ -18,7 +18,7 @@ export const LinkExample: ComponentExample<LinkProps> = {
                     display: 'flex',
                     width: '100%',
                     justifyContent: 'center',
-                    background: props.variant === 'subtle-inverse' ? 'black' : '',
+                    background: props.variant === 'subtle-inverse' ? 'black' : undefined,
                     minHeight: 'calc(var(--usa-spacing-15) + var(--usa-spacing-3) + var(--usa-spacing-05))',
                 }}
             >
@@ -28,7 +28,7 @@ export const LinkExample: ComponentExample<LinkProps> = {
     },
     sections: [
         {
-            title: 'Variants with Pseudo States',
+            title: 'Variants with pseudo states',
             content: ({ props }) => <LinkDemo props={props} />,
         },
     ],
@@ -38,7 +38,7 @@ export const LinkExample: ComponentExample<LinkProps> = {
 /**
  * This component demonstrates the different pseudo states of the Link component.
  *
- * It is used in the LinkExample preset "Pseudo States", and also the Typography page.
+ * It is used in the LinkExample section "Variants with pseudo states", and also the Typography page.
  */
 export function LinkDemo(params: { props?: LinkProps }) {
     const states = ['default', 'hover', 'active', 'disabled', 'visited', 'focus'];
@@ -72,13 +72,14 @@ export function LinkDemo(params: { props?: LinkProps }) {
                         return (
                             <div data-kind={kind} key={`${kind}-${state}`}>
                                 {!params.props ? (
-                                    <a href={`https://pttrn.iambrian.com/fake-link/${id}+${kind}+${state}`} {...attr}>
-                                        Link Text
+                                    // eslint-disable-next-line ptrn-demos/no-native-controls -- shows how a plain anchor is styled
+                                    <a href={`https://ptrn.iambrian.com/fake-link/${id}+${kind}+${state}`} {...attr}>
+                                        Link text
                                     </a>
                                 ) : (
                                     <Link
                                         {...params.props}
-                                        label="Link Text"
+                                        label="Link text"
                                         {...attr}
                                         variant={kind as LinkProps['variant']}
                                     />

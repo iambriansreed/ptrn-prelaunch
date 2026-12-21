@@ -12,7 +12,7 @@ const ITEMS = [
     { label: 'suggestion 2', onClick: () => {} },
     { label: 'suggestion 3', onClick: () => {} },
 ];
-const group = () => document.querySelector('[data-pttrn="chip-group"]') as HTMLElement;
+const group = () => document.querySelector('[data-ptrn="chip-group"]') as HTMLElement;
 
 describe('ChipGroup (RTL)', () => {
     it('renders', () => {

@@ -22,15 +22,16 @@ export type ProgressCircleProps = {
 };
 
 /**
- * Rotating circle or pill that indicates the status or state of completion for a process that’s part of a user flow.
+ * A rotating circle or pill that shows the status or completion of a process that is part of a user flow.
  *
  * @example
  *     import { ProgressCircle } from '@ptrn/react/ProgressCircle';
  *
- *     <ProgressCircle label="Example label" />;
+ *     <ProgressCircle label="Loading results" />;
  *
  * @name ProgressCircle
  * @phase Stable
+ * @ptrnOnly
  */
 function ProgressCircle({ label, labelPosition, size = 'medium' }: ProgressCircleProps) {
     let variant: TxtVariant = 'labels-base';
@@ -44,7 +45,7 @@ function ProgressCircle({ label, labelPosition, size = 'medium' }: ProgressCircl
         <div
             aria-labelledby={labelId}
             data-label-position={labelPosition}
-            data-pttrn="progress-circle"
+            data-ptrn="progress-circle"
             data-size={size}
             role="progressbar"
         >

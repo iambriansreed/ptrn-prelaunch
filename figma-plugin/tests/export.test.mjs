@@ -51,6 +51,11 @@ describe('exporting the fixture with the kit theme collection', () => {
         assert.equal(blocks[':root']['--usa-font-weight-bold'], '700', 'a FONT_WEIGHT float stays unitless');
         assert.equal(blocks[':root']['--usa-font-family-sans'], '"Public Sans"');
         assert.equal(
+            blocks[':root']['--general-focus-label'],
+            '"Focus ring"',
+            'a string that is no keyword keeps quotes',
+        );
+        assert.equal(
             blocks[':root']['--spacing-usa-spacing-1'],
             '8px',
             'a clashing name takes its collection as prefix',
@@ -80,7 +85,8 @@ describe('exporting the fixture with the kit theme collection', () => {
             '--theme-color-ink': 'var(--usa-color-white)',
             '--theme-color-primary': 'var(--usa-color-blue-60v)',
             '--theme-spacing-gap': 'var(--usa-spacing-05)',
-            '--theme-focus-style': '"outline"',
+            '--theme-focus-style': 'outline',
+            '--theme-font-weight-bold': '800',
             '--general-border-color': 'var(--theme-color-ink)',
         });
         const light = declarations(file(result, 'themes/default.css'));
@@ -88,6 +94,7 @@ describe('exporting the fixture with the kit theme collection', () => {
             light[':where(:root), [data-uswds-theme="default"]']['--theme-color-ink'],
             'var(--usa-color-gray-90)',
         );
+        assert.equal(light[':where(:root), [data-uswds-theme="default"]']['--theme-font-weight-bold'], '700');
         assert.match(
             file(result, 'themes/default.css'),
             /The "default" mode of "USWDS Theme" \(its default\), complete\./,
@@ -97,7 +104,7 @@ describe('exporting the fixture with the kit theme collection', () => {
     it('writes a manifest with provenance and every collection', () => {
         const manifest = tokenFile(result, 'manifest.json');
         assert.equal(manifest.source.figmaFile, fixture.name);
-        assert.equal(manifest.source.exporter, 'pttrn Export Tokens');
+        assert.equal(manifest.source.exporter, 'ptrn Export Tokens');
         assert.equal(manifest.source.pluginVersion, version);
         assert.match(manifest.source.exportedAt, /^[A-Z][a-z]+ \d{1,2}, \d{4} at /);
 
@@ -141,12 +148,12 @@ describe('exporting the fixture with the kit theme collection', () => {
         assert.equal(result.tokenFiles.length, listed.length + 1);
     });
 
-    it('writes DTCG tokens with types, aliases and the pttrn extension', () => {
+    it('writes DTCG tokens with types, aliases and the ptrn extension', () => {
         const color = tokensOf(tokenFile(result, 'color.tokens.json'));
         assert.deepEqual(color['color.usa.color.red.50'], {
             $type: 'color',
             $value: { colorSpace: 'srgb', components: [0.8471, 0.2235, 0.2], alpha: 1, hex: '#d83933' },
-            $extensions: { pttrn: { css: '--usa-color-red-50', figma: '!-usa/color/red/50' } },
+            $extensions: { ptrn: { css: '--usa-color-red-50', figma: '!-usa/color/red/50' } },
         });
         assert.equal(color['color.usa.color.black-transparent.10'].$value.alpha, 0.1);
 
@@ -154,13 +161,13 @@ describe('exporting the fixture with the kit theme collection', () => {
         assert.deepEqual(spacing['spacing.usa.spacing.1'].$value, { value: 8, unit: 'px' });
         assert.equal(spacing['spacing.usa.spacing.1'].$type, 'dimension');
         const spacing2 = tokensOf(tokenFile(result, 'spacing-2.tokens.json'));
-        assert.equal(spacing2['spacing-2.usa.spacing.1'].$extensions.pttrn.css, '--spacing-usa-spacing-1');
+        assert.equal(spacing2['spacing-2.usa.spacing.1'].$extensions.ptrn.css, '--spacing-usa-spacing-1');
 
         const font = tokensOf(tokenFile(result, 'font.tokens.json'));
         assert.deepEqual(font['font.usa.font-weight.bold'], {
-            $type: 'number',
+            $type: 'fontWeight',
             $value: 700,
-            $extensions: { pttrn: { css: '--usa-font-weight-bold', figma: '!-usa/font-weight/bold' } },
+            $extensions: { ptrn: { css: '--usa-font-weight-bold', figma: '!-usa/font-weight/bold' } },
         });
         assert.equal(font['font.usa.font-family.sans'].$type, 'fontFamily');
         assert.equal(font['font.usa.font-family.sans'].$value, 'Public Sans');
@@ -172,14 +179,26 @@ describe('exporting the fixture with the kit theme collection', () => {
         assert.deepEqual(dark['uswds-theme.theme.focus.style'], {
             $type: 'string',
             $value: 'outline',
-            $extensions: { pttrn: { css: '--theme-focus-style', figma: '#-theme/focus/style' } },
+            $extensions: { ptrn: { css: '--theme-focus-style', figma: '#-theme/focus/style' } },
         });
+        assert.deepEqual(
+            dark['uswds-theme.theme.font-weight.bold'],
+            {
+                $type: 'fontWeight',
+                $value: 'extra bold',
+                $extensions: { ptrn: { css: '--theme-font-weight-bold', figma: '#-theme/font-weight/bold' } },
+            },
+            'a weight name stays as Figma has it in the token files',
+        );
         const light = tokensOf(tokenFile(result, 'uswds-theme/default.tokens.json'));
         assert.equal(light['uswds-theme.theme.color.ink'].$value, '{color.usa.color.gray.90}');
+        assert.equal(light['uswds-theme.theme.font-weight.bold'].$value, 'bold');
 
         const general = tokensOf(tokenFile(result, 'general.tokens.json'));
         assert.equal(general['general.general.border.color'].$value, '{uswds-theme.theme.color.ink}');
         assert.equal(general['general.general.row.gap'].$value, '{density.density.gap}');
+        assert.equal(general['general.general.focus.label'].$type, 'string');
+        assert.equal(general['general.general.focus.label'].$value, 'Focus ring');
 
         const paints = tokensOf(tokenFile(result, 'paint-styles.tokens.json'));
         assert.equal(paints['paint-styles.brand.primary'].$value, '{color.usa.color.blue.60v}');
@@ -198,6 +217,7 @@ describe('exporting the fixture with the kit theme collection', () => {
         const text = tokensOf(tokenFile(result, 'text-styles.tokens.json'));
         assert.equal(text['text-styles.heading.xl-font-family'].$type, 'fontFamily');
         assert.deepEqual(text['text-styles.heading.xl-font-size'].$value, { value: 32, unit: 'px' });
+        assert.equal(text['text-styles.heading.xl-font-weight'].$type, 'fontWeight');
         assert.equal(text['text-styles.heading.xl-font-weight'].$value, 700);
         assert.deepEqual(text['text-styles.body-letter-spacing'].$value, { value: 0, unit: 'px' });
     });
@@ -235,6 +255,23 @@ describe('exporting the fixture with the kit theme collection', () => {
             ),
         );
         assert.ok(css.includes(`\np {${indent}font: var(--body);`));
+    });
+});
+
+describe('a font weight variable whose name is not a weight', () => {
+    it('is left out with a note instead of writing an invalid weight', async () => {
+        const doc = structuredClone(fixture);
+        doc.collections
+            .find((c) => c.name === 'USWDS Theme')
+            .variables.push({ name: '#-theme/font-weight/chunky', type: 'STRING', value: 'chunky' });
+        const result = await loadPlugin(doc).exportTokens();
+        assert.deepEqual(result.skipped, ['#-theme/font-weight/chunky: unknown font weight "chunky"']);
+        for (const { name, css } of result.files) {
+            assert.ok(!css.includes('--theme-font-weight-chunky'), `${name} leaves it out`);
+        }
+        const dark = tokensOf(tokenFile(result, 'uswds-theme/project-theme-dark.tokens.json'));
+        assert.equal(dark['uswds-theme.theme.font-weight.chunky'], undefined);
+        assert.equal(dark['uswds-theme.theme.font-weight.bold'].$value, 'extra bold');
     });
 });
 
@@ -292,6 +329,59 @@ describe('choosing the theme collection', () => {
         const result = await plugin.exportTokens({ themeCollection: plugin.collectionId('Color') });
         assert.equal(result.themeCollection, null);
         assert.equal(plugin.pluginData.themeCollection, 'none');
+    });
+});
+
+describe('recording which Figma file the tokens came from', () => {
+    const KEY = 'AbCdEf0123456789xyzQrs';
+    const manifestOf = (result) => JSON.parse(result.tokenFiles.find((f) => f.name === 'tokens/manifest.json').text);
+
+    it('records no key until the file link is known', async () => {
+        const result = await loadPlugin().exportTokens();
+        assert.equal(manifestOf(result).source.figmaFileKey, undefined);
+        assert.equal(result.figmaFileKey, null);
+        assert.equal(result.fileKeyFromApi, false);
+        assert.doesNotMatch(result.files[0].css, /Figma file key/);
+    });
+
+    it('records the key from a pasted link, remembers the link in the file, and clears it', async () => {
+        const plugin = loadPlugin();
+        const link = `https://www.figma.com/design/${KEY}/USWDS-Design-Kit?node-id=0-1&t=abc`;
+
+        const linked = await plugin.exportTokens({ fileLink: `  ${link} ` });
+        const { source } = manifestOf(linked);
+        assert.equal(source.figmaFileKey, KEY);
+        assert.equal(source.figmaFileUrl, `https://www.figma.com/design/${KEY}`);
+        assert.equal(source.figmaFile, fixture.name);
+        assert.match(linked.files[0].css, new RegExp(`Figma file key: ${KEY}`));
+        assert.equal(linked.fileLink, link);
+        assert.equal(plugin.pluginData.fileLink, link);
+
+        const remembered = await plugin.exportTokens();
+        assert.equal(manifestOf(remembered).source.figmaFileKey, KEY, 'an export without a link uses the saved one');
+
+        const cleared = await plugin.exportTokens({ fileLink: '' });
+        assert.equal(manifestOf(cleared).source.figmaFileKey, undefined);
+        assert.equal(plugin.pluginData.fileLink, '');
+    });
+
+    it('accepts the older /file/ links and a bare key, and ignores anything else', async () => {
+        const plugin = loadPlugin();
+        const old = await plugin.exportTokens({ fileLink: `https://www.figma.com/file/${KEY}/Kit` });
+        assert.equal(manifestOf(old).source.figmaFileKey, KEY);
+        const bare = await plugin.exportTokens({ fileLink: KEY });
+        assert.equal(manifestOf(bare).source.figmaFileKey, KEY);
+        const other = await plugin.exportTokens({ fileLink: 'https://example.com/design/not-figma' });
+        assert.equal(manifestOf(other).source.figmaFileKey, undefined);
+        assert.equal(other.figmaFileKey, null);
+    });
+
+    it('prefers the key the plugin API gives a private plugin', async () => {
+        const plugin = loadPlugin();
+        plugin.figma.fileKey = KEY;
+        const result = await plugin.exportTokens({ fileLink: 'https://www.figma.com/design/SomeOtherKey123/x' });
+        assert.equal(manifestOf(result).source.figmaFileKey, KEY);
+        assert.equal(result.fileKeyFromApi, true);
     });
 });
 

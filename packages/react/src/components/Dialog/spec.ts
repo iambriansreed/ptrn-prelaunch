@@ -31,7 +31,7 @@ export const spec: ComponentSpec = {
     accessibility: {
         roles: 'The box is role dialog with aria-modal true; the positioning container is presentational. The scrim is aria-hidden.',
         labels: 'The consumer names the dialog: aria-labelledby with the id of its heading, or aria-label. Modal passes its header.',
-        focus: 'Focus moves into the dialog when it opens, is held there while it is open, and returns to the element that opened it when it closes. Page scrolling is locked while open.',
+        focus: 'Focus moves into the dialog when it opens, to its first control other than a close button marked data-dialog-close, or to the dialog itself when there is no other. It is held there while the dialog is open and returns to the element that opened it when it closes, or to the returnFocus element when one is given. Page scrolling is locked while open.',
     },
     behaviors: [
         { id: 'closed-by-default', description: 'Nothing renders until open is true.' },
@@ -48,6 +48,16 @@ export const spec: ComponentSpec = {
         {
             id: 'focus-moves-in',
             description: 'Focus moves into the dialog when it opens and returns to the opener when it closes.',
+        },
+        {
+            id: 'return-focus',
+            description:
+                'On close, focus goes to the returnFocus element when one is given, instead of back to the opener (for an opener the action disabled or removed).',
+        },
+        {
+            id: 'skips-close-button',
+            description:
+                'On open, focus passes over a close button marked data-dialog-close to the next control, or goes to the dialog itself when the close button is the only one.',
         },
         {
             id: 'scroll-lock',

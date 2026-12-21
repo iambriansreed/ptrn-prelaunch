@@ -46,6 +46,10 @@ export const spec: ComponentSpec = {
             id: 'as-element',
             description: 'Rendered as another element, the button keeps role button and drops the type attribute.',
         },
+        {
+            id: 'submit-type',
+            description: "type sets the button's type, button by default, so a Button can submit or reset its form.",
+        },
         { id: 'children-label', description: 'String children are the label.' },
         { id: 'axe-clean', description: 'Every preset passes axe-core.' },
     ],

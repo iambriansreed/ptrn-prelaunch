@@ -13,7 +13,7 @@ export type BreadcrumbProps = CommonProps<'id'> &
         /**
          * The array of breadcrumb items.
          *
-         * If **less than 2** items are provided, the component will not render.
+         * If **fewer than 2** items are provided, the component does not render.
          *
          * @example
          *     [
@@ -40,7 +40,7 @@ export type BreadcrumbProps = CommonProps<'id'> &
  * Used to indicate the current page's location within a navigational hierarchy.
  *
  * @example
- *     import { Breadcrumb } from '@ptrn/react/breadcrumb';
+ *     import { Breadcrumb } from '@ptrn/react/Breadcrumb';
  *
  *     <div style={{ padding: '0px 20px', width: '100%' }}>
  *         <Breadcrumb
@@ -48,7 +48,7 @@ export type BreadcrumbProps = CommonProps<'id'> &
  *             scrollLimit={5}
  *             items={[
  *                 { label: 'Brioche', href: '#brioche' },
- *                 { label: 'Whole Wheat', href: '#whole-wheat' },
+ *                 { label: 'Whole wheat', href: '#whole-wheat' },
  *                 { label: 'Sourdough', href: '#sourdough' },
  *                 { label: 'Rye', href: '#rye' },
  *                 { label: 'Multigrain', href: '#multigrain' },
@@ -62,6 +62,7 @@ export type BreadcrumbProps = CommonProps<'id'> &
  *         />
  *     </div>;
  *
+ * @uswds Breadcrumb
  * @name Breadcrumb
  * @phase Stable
  */
@@ -71,7 +72,7 @@ export function Breadcrumb({ id: propId, items = [], scrollLimit, variant }: Bre
     if (items.length < 2) return null;
 
     return (
-        <nav aria-label="Breadcrumb" data-pttrn="breadcrumb" id={id}>
+        <nav aria-label="Breadcrumb" data-ptrn="breadcrumb" id={id}>
             <ol>
                 <li>
                     <Link href={items[0].href} label={items[0].label} size="small" variant={variant} />

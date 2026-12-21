@@ -25,7 +25,7 @@ export const spec: ComponentSpec = {
     ],
     accessibility: {
         roles: 'A region with aria-roledescription carousel; each slide is a group with aria-roledescription slide. The page indicator is an image labelled "Page N of M".',
-        labels: 'label names the region; slides are "Slide N of M"; the buttons are "Previous Slide" and "Next Slide".',
+        labels: 'label names the region; slides are "Slide N of M"; the buttons are "Previous slide" and "Next slide".',
         focus: 'Moving to a slide focuses it; inactive slides are out of the tab order.',
         motion: "Slides scroll into view smoothly; the scroll follows the user's reduced-motion setting through the browser.",
         targetSize: 44,

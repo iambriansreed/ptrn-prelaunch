@@ -3,44 +3,44 @@ import { ComponentExample, Preset } from '-/utils/demo';
 
 export const presets: Preset<AvatarProps>[] = [
     {
-        label: 'Name Only',
+        label: 'Name only',
         propState: {
-            name: 'Andre Giant',
+            name: 'Maya Patel',
             image: undefined, // Ensure no image is set
             initials: undefined, // Ensure no initials are set
             showIcon: false,
         },
     },
     {
-        label: 'One Word Name',
+        label: 'One word name',
         propState: {
-            name: 'Andre',
+            name: 'Maya',
             image: undefined, // Ensure no image is set
             initials: undefined, // Ensure no initials are set
             showIcon: false,
         },
     },
     {
-        label: 'With Initials',
+        label: 'With initials',
         propState: {
-            name: 'Andre The Giant',
-            initials: 'AG',
+            name: 'Maya Rose Patel',
+            initials: 'MP',
             image: undefined, // Ensure no image is set
             showIcon: false,
         },
     },
     {
-        label: 'With Icon',
+        label: 'With icon',
         propState: {
-            name: 'Andre Giant',
+            name: 'Maya Patel',
             showIcon: true,
             image: undefined, // Ensure no image is set
         },
     },
     {
-        label: 'With Image',
+        label: 'With image',
         propState: {
-            name: 'Andre Giant',
+            name: 'Maya Patel',
             image: '/avatar-01.png',
             showIcon: false,
         },

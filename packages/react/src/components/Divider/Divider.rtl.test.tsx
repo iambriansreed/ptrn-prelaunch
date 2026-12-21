@@ -4,7 +4,7 @@ import { hasNoBasicA11yIssues } from '-/rtl/hasNoBasicA11yIssues';
 import { describeBehaviors } from '-/rtl/spec';
 import { render } from '-/rtl/util';
 
-const divider = () => document.querySelector('[data-pttrn="divider"]') as HTMLElement;
+const divider = () => document.querySelector('[data-ptrn="divider"]') as HTMLElement;
 
 describe('Divider (RTL)', () => {
     it('is hidden from assistive technology', () => {

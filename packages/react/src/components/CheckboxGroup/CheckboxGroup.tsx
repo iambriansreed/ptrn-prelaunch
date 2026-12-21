@@ -33,7 +33,7 @@ export type CheckboxGroupProps = Omit<FieldControlProps<string[]>, 'readOnly'> &
 };
 
 /**
- * A group of checkboxes that allows users to choose one or more items from a list or turn an feature on or off.
+ * A group of checkboxes that allows users to choose one or more items from a list or turn a feature on or off.
  *
  * For a more complete example with field usage, see the CheckboxGroupField component.
  *
@@ -45,8 +45,8 @@ export type CheckboxGroupProps = Omit<FieldControlProps<string[]>, 'readOnly'> &
  *
  *         return (
  *             <CheckboxGroup
- *                 aria-label="Example Checkbox Group"
- *                 name="example-checkbox-group"
+ *                 aria-label="Options"
+ *                 name="options"
  *                 options={[
  *                     { label: 'Option 1', value: 'option1' },
  *                     { label: 'Option 2', value: 'option2' },
@@ -60,6 +60,7 @@ export type CheckboxGroupProps = Omit<FieldControlProps<string[]>, 'readOnly'> &
  *         );
  *     };
  *
+ * @uswds Checkbox
  * @name CheckboxGroup
  * @phase Stable
  */
@@ -82,13 +83,7 @@ export function CheckboxGroup({
     const availableOptions = options.filter((o) => !o.disabled);
 
     return (
-        <div
-            {...props}
-            aria-describedby={ariaDescribedBy || undefined}
-            data-pttrn="checkbox-group"
-            id={id}
-            role="group"
-        >
+        <div {...props} aria-describedby={ariaDescribedBy || undefined} data-ptrn="checkbox-group" id={id} role="group">
             {selectAll && (
                 <CheckboxOption
                     aria-label={ALL_LABEL}

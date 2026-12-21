@@ -3,7 +3,7 @@ import { ComponentExample, Preset } from '-/utils/demo';
 
 export const presets: Preset<BreadcrumbProps>[] = [
     {
-        label: '1 Item (nothing visible)',
+        label: '1 item (nothing visible)',
         propState: {
             items: [
                 {
@@ -14,7 +14,7 @@ export const presets: Preset<BreadcrumbProps>[] = [
         },
     },
     {
-        label: '2 Items (minimum)',
+        label: '2 items (minimum)',
         propState: {
             items: [
                 {
@@ -29,7 +29,7 @@ export const presets: Preset<BreadcrumbProps>[] = [
         },
     },
     {
-        label: '5 Items',
+        label: '5 items',
         propState: {
             items: [
                 {
@@ -56,7 +56,7 @@ export const presets: Preset<BreadcrumbProps>[] = [
         },
     },
     {
-        label: '6 Items',
+        label: '6 items',
         propState: {
             items: [
                 {
@@ -87,7 +87,7 @@ export const presets: Preset<BreadcrumbProps>[] = [
         },
     },
     {
-        label: 'NOT recommended',
+        label: 'Not recommended',
         propState: {
             items: [
                 {

@@ -1,7 +1,7 @@
 import './inline-alert.scss';
-import { SvgCheckCircleFill } from '@ptrn/icons/CheckCircleFill';
-import { SvgErrorFill } from '@ptrn/icons/ErrorFill';
-import { SvgInfoFill } from '@ptrn/icons/InfoFill';
+import { SvgCheckCircle } from '@ptrn/icons/CheckCircle';
+import { SvgError } from '@ptrn/icons/Error';
+import { SvgInfo } from '@ptrn/icons/Info';
 import { ReactNode } from 'react';
 import { SvgWarningTwoTone } from './SvgWarningTwoTone';
 import { Txt } from '-/components/Txt';
@@ -26,26 +26,20 @@ export type InlineAlertProps = CommonProps<'owner'> & {
 };
 
 /**
- * Inline alerts provide contextual feedback messages for typical user actions with a handful of available and flexible
- * alert messages.
+ * Inline alerts give short, contextual feedback messages for typical user actions.
  *
  * @example
  *     import { InlineAlert } from '@ptrn/react/InlineAlert';
  *
- *     <InlineAlert variant="informational">Example informational inline alert</InlineAlert>;
+ *     <InlineAlert label="Changes may take a few minutes to appear." variant="informational" />;
  *
+ * @uswds Alert
  * @name InlineAlert
  * @phase Stable
  */
 export function InlineAlert({ label, variant = 'informational', id, owner }: InlineAlertProps) {
     return (
-        <div
-            data-pttrn="inline-alert"
-            data-pttrn-owner={owner || undefined}
-            data-variant={variant}
-            id={id}
-            role="alert"
-        >
+        <div data-ptrn="inline-alert" data-ptrn-owner={owner || undefined} data-variant={variant} id={id} role="alert">
             {VARIANT_ICON[variant]}
             <Txt variant="body-small">{label}</Txt>
         </div>
@@ -53,8 +47,8 @@ export function InlineAlert({ label, variant = 'informational', id, owner }: Inl
 }
 
 const VARIANT_ICON: Record<AlertVariant, ReactNode> = {
-    error: <SvgErrorFill aria-hidden />,
-    informational: <SvgInfoFill aria-hidden />,
-    success: <SvgCheckCircleFill aria-hidden />,
+    error: <SvgError aria-hidden />,
+    informational: <SvgInfo aria-hidden />,
+    success: <SvgCheckCircle aria-hidden />,
     warning: <SvgWarningTwoTone aria-hidden />,
 };

@@ -1,12 +1,12 @@
-import { ReactElement, useState } from 'react';
+import { ReactElement, useRef, useState } from 'react';
 import { SnackbarProps, Snackbar } from './Snackbar';
 import { createCustomEvent } from '-/utils/createCustomEvent';
 
-const CLEAR_EVENT = 'pttrn-snackbar-clear' as const;
+const CLEAR_EVENT = 'ptrn-snackbar-clear' as const;
 
 /**
  * The props `sendSnackbar` takes: a Snackbar without the ref, `onClose` optional, and the icon as a rendered element
- * (`<SvgCheck />`), because the props travel through a DOM custom event.
+ * (`<SvgCheck />`), because the props travel through a custom event.
  */
 export type SendSnackbarProps = Omit<SnackbarProps, 'icon' | 'innerRef' | 'onClose'> & {
     icon?: ReactElement;
@@ -22,7 +22,7 @@ export type SnackbarManagerProps = {
     defaultTimeout?: number;
 };
 
-const SnackbarEvent = createCustomEvent<SendSnackbarProps | string | typeof CLEAR_EVENT>('pttrn-snackbar-event');
+const SnackbarEvent = createCustomEvent<SendSnackbarProps | string | typeof CLEAR_EVENT>('ptrn-snackbar-event');
 
 /**
  * SnackbarManager is a single use component that listens for snackbar events and displays them to the user.
@@ -36,25 +36,36 @@ const SnackbarEvent = createCustomEvent<SendSnackbarProps | string | typeof CLEA
  * @phase Stable
  */
 export function SnackbarManager({ defaultTimeout = 5000 }: SnackbarManagerProps) {
-    const [snackbarProps, setSnackbarProps] = useState<SendSnackbarProps | undefined>();
+    // Each message gets its own key, so a new one replaces the one showing as a new Snackbar and starts its own timeout.
+    const [message, setMessage] = useState<{ key: number; props: SendSnackbarProps } | undefined>();
+    const sent = useRef(0);
     const { useEventListener } = SnackbarEvent;
 
     useEventListener((detail) => {
-        if (detail === CLEAR_EVENT || !detail) return setSnackbarProps(undefined);
+        if (detail === CLEAR_EVENT || !detail) return setMessage(undefined);
 
-        setSnackbarProps(typeof detail === 'string' ? { text: detail, timeout: defaultTimeout } : detail);
+        sent.current += 1;
+        setMessage({
+            key: sent.current,
+            props: typeof detail === 'string' ? { text: detail, timeout: defaultTimeout } : detail,
+        });
     });
 
-    return snackbarProps ? (
+    if (!message) return null;
+
+    const { key, props: snackbarProps } = message;
+
+    return (
         <Snackbar
+            key={key}
             {...snackbarProps}
             onClose={() => {
-                setSnackbarProps(undefined);
-                snackbarProps?.onClose?.();
+                setMessage(undefined);
+                snackbarProps.onClose?.();
             }}
             open={true}
         />
-    ) : null;
+    );
 }
 
 export const sendSnackbar = (props: SendSnackbarProps | string) => SnackbarEvent.send(props);

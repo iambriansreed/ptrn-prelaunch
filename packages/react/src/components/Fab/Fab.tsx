@@ -40,22 +40,24 @@ export type FabProps<As extends ElementType = ElementType> = Pick<
     };
 
 /**
- * A button that highlights a primary action that is elevated above the body content of a page; normally fixed to the
- * bottom right of a screen.
+ * A button that highlights a primary action and is elevated above the body content of a page. It is usually fixed to
+ * the bottom right of the screen.
  *
  * @example
- *     import { Fab } from '-/components/Fab';
+ *     import { Fab } from '@ptrn/react/Fab';
  *
  *     () => {
  *         return (
  *             <div style={{ width: '100%', height: 100 }}>
- *                 <Fab icon={<SvgBolt />} label="Example label" placement="bottom-right" variant="neutral" />
+ *                 <Fab icon={<SvgAdd />} label="Quick action" placement="bottom-right" variant="neutral" />
  *             </div>
  *         );
  *     };
  *
  * @name Fab
  * @phase Stable
+ * @ptrnOnly
+ * @uswdsSimilar Button
  */
 export function Fab<As extends ElementType = ElementType>(props: AriaAttributes & ElementProps<FabProps<As>, As>) {
     const {
@@ -88,7 +90,7 @@ export function Fab<As extends ElementType = ElementType>(props: AriaAttributes 
             data-container={container}
             data-placement={placement}
             data-position={container === 'page' ? 'fixed' : 'absolute'}
-            data-pttrn="fab"
+            data-ptrn="fab"
             data-round={iconOnly || undefined}
             data-size={size}
             data-variant={variant}

@@ -19,9 +19,11 @@ export type FlexProps<As extends ElementType = ElementType> = {
      */
     as?: As;
     /**
-     * The align-items style to apply to the Flex.
+     * The align-items style to apply to the Flex. Left unset, CSS stretches the children across the cross axis (to the
+     * full width of a column, the full height of a row); pass `flex-start` (or `start`) to keep each child at its own
+     * size.
      *
-     * @default flex-start
+     * @default stretch
      */
     align?: CSSProperties['alignItems'] | 'end' | 'start';
     /**
@@ -34,7 +36,10 @@ export type FlexProps<As extends ElementType = ElementType> = {
     wrap?: CSSProperties['flexWrap'];
     /** The flex-direction style to apply to the Flex. */
     direction?: 'column-reverse' | 'column' | 'row-reverse' | 'row';
-    /** The padding to apply to the Flex. */
+    /**
+     * The padding to apply to the Flex: one spacing value, or an array of up to four in shorthand order (top, right,
+     * bottom, left).
+     */
     padding?: SizingPixels | SizingPixels[];
     /** If true the Flex will take up the full width of its container. */
     full?: boolean;
@@ -44,14 +49,14 @@ export type FlexProps<As extends ElementType = ElementType> = {
  * Utility component used within other components for layout purposes.
  *
  * @example
- *     import { Flex } from '-/components/Flex';
+ *     import { Flex } from '@ptrn/react/Flex';
  *
  *     () => {
  *         return (
  *             <Flex gap="24" justify="center" style={{ width: '100%' }}>
- *                 <div>Alpha</div>
- *                 <div>Beta</div>
- *                 <div>Gamma</div>
+ *                 <div>Item 1</div>
+ *                 <div>Item 2</div>
+ *                 <div>Item 3</div>
  *             </Flex>
  *         );
  *     };
@@ -64,7 +69,7 @@ export function Flex<As extends ElementType = ElementType>({
     gap,
     style,
     as,
-    align = 'flex-start',
+    align,
     justify = 'flex-start',
     wrap,
     direction = 'row',
@@ -81,7 +86,7 @@ export function Flex<As extends ElementType = ElementType>({
     return (
         <As
             {...props}
-            data-pttrn-utility="flex"
+            data-ptrn-utility="flex"
             style={{
                 display: 'flex',
                 flexDirection: direction,

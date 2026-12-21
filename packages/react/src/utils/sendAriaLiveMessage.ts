@@ -7,11 +7,11 @@
  */
 export function sendAriaLiveMessage(message: string, live: 'assertive' | 'polite' = 'polite') {
     // remove existing AriaLiveMessage element from dom
-    document.querySelectorAll('[data-pttrn-aria-live]').forEach((el) => el.remove());
+    document.querySelectorAll('[data-ptrn-aria-live]').forEach((el) => el.remove());
 
     // add new AriaLiveMessage element to dom
     document.body.insertAdjacentHTML(
         'beforeend',
-        `<div data-pttrn-aria-live aria-live=${live || 'polite'} data-sr-only role="alert">${message}</div>`,
+        `<div data-ptrn-aria-live aria-live=${live || 'polite'} data-sr-only role="alert">${message}</div>`,
     );
 }

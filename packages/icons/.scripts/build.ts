@@ -1,24 +1,22 @@
 /**
- * This script generates the SVG icons and React components from the material-design-icons repository and custom icons
- * from the Pattern Design System. The script is run by executing the command `npm run build` and `npm run build f` to
- * force the generation of the icon data.
+ * This script generates the SVG icons and React components from the USWDS icons in `assets/uswds`. The script is run by
+ * executing the command `npm run build`.
  *
  * The script:
  *
- * 1. Reads the material folder to get the list of material icons to include.
- * 2. Reads the nowhere folder to get the list of custom icons to include.
- * 3. Cleans up and optimizes the SVG code for each icon.
- * 4. Generates the SVG files for each icon.
- * 5. Generates the React components for each icon.
- * 6. Generates the SvgIcon component which is a lazy loaded component that renders the icon.
- * 7. Generates the meta/index.ts file which contains the icon metadata.
- * 8. Generates the index.ts file which exports the IconType and IconMeta types.
- * 9. Runs prettier on the generated files.
- * 10. Compiles the TypeScript files.
- * 11. Copies the generated JavaScript and TypeScript files to the root directory.
- * 12. Removes the src directory.
- * 13. Creates a placeholder file in the src directory.
- * 14. Outputs the completion message.
+ * 1. Reads the uswds folder to get the list of icons to include.
+ * 2. Cleans up and optimizes the SVG code for each icon.
+ * 3. Generates the SVG files for each icon.
+ * 4. Generates the React components for each icon.
+ * 5. Generates the SvgIcon component which is a lazy loaded component that renders the icon.
+ * 6. Generates the meta/index.ts file which contains the icon metadata.
+ * 7. Generates the index.ts file which exports the IconName and IconMeta types.
+ * 8. Runs prettier on the generated files.
+ * 9. Compiles the TypeScript files.
+ * 10. Copies the generated JavaScript and TypeScript files to the root directory.
+ * 11. Removes the src directory.
+ * 12. Creates a placeholder file in the src directory.
+ * 13. Outputs the completion message.
  *
  * $ npx tsx .scripts/build.ts
  */
@@ -27,8 +25,8 @@ import fs from 'fs';
 import path from 'path';
 import { optimize } from 'svgo';
 import { transform } from '@svgr/core';
-import { ICON_SIZE, NOWHERE_PATH, MATERIAL_PATH } from './build-config';
-import { IconMeta, IconType } from './build-types';
+import { USWDS_PATH } from './build-config';
+import { IconMeta } from './build-types';
 import { addJsExtensions } from '../../../scripts/add-js-extensions.mjs';
 
 const exec = (...commands: string[]) =>
@@ -38,8 +36,6 @@ export const makeComponentName = (fileName: string) => {
     return fileName
         .normalize('NFD')
         .replace(/[\u0300-\u036f]/g, '')
-        .replace('_fill1', 'Fill')
-        .replace(new RegExp(`_${ICON_SIZE}px.svg$`), '')
         .replace(/.svg$/, '')
         .replace(/[^a-zA-Z0-9]/g, ' ')
         .replace(/(^\w{1})|(\s+\w{1})/g, (l) => l.toUpperCase())
@@ -47,65 +43,31 @@ export const makeComponentName = (fileName: string) => {
 };
 
 export const makeTitle = (name: string) => {
-    return name
-        .replace('AZ', 'A-Z')
-        .replace(/([a-z])([A-Z])/g, '$1 $2')
-        .replace(/([A-Z])([A-Z][a-z])/g, '$1 $2');
+    return name.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/([A-Z])([A-Z][a-z])/g, '$1 $2');
 };
 
 type IconData = {
     name: string;
     code?: string;
-    filled: boolean;
-    type: IconType;
     optimized?: string;
     svg?: string;
     fileSize: number;
 };
 
-const config: {
-    path: string;
-    type: IconType;
-    nameFromFileName: (fileName: string) => string;
-}[] = [
-    {
-        path: MATERIAL_PATH,
-        type: 'material',
-        nameFromFileName: makeComponentName,
-    },
-    {
-        path: NOWHERE_PATH,
-        type: 'nowhere',
-        nameFromFileName: makeComponentName,
-    },
-];
-
 function getIconData(): IconData[] {
-    let iconData = config.flatMap(({ path, nameFromFileName, type }) => {
-        return fs.readdirSync(path).flatMap((file): IconData[] => {
-            if (!file.endsWith('.svg')) return [];
+    const iconData = fs.readdirSync(USWDS_PATH).flatMap((file): IconData[] => {
+        if (!file.endsWith('.svg')) return [];
 
-            const code = fs.readFileSync(path + '/' + file, 'utf-8');
-            const name = nameFromFileName(file);
-            const filled = file.endsWith(' filled.svg') || file.endsWith(' fill.svg') || file.endsWith('_fill.svg');
-
-            return [
-                {
-                    name,
-                    code,
-                    filled,
-                    type,
-                    fileSize: fs.statSync(path + '/' + file).size,
-                },
-            ];
-        });
+        return [
+            {
+                name: makeComponentName(file),
+                code: fs.readFileSync(path.join(USWDS_PATH, file), 'utf-8'),
+                fileSize: fs.statSync(path.join(USWDS_PATH, file)).size,
+            },
+        ];
     });
 
     iconData.sort((a, b) => a.name.localeCompare(b.name));
-
-    iconData = iconData.filter((icon, index, arr) => {
-        return !icon.filled || icon.code !== arr[index - 1]?.code;
-    });
 
     return iconData;
 }
@@ -144,14 +106,11 @@ function optimizeIcons(iconData: IconData[]) {
             ],
         }).data;
 
-        if (icon.type === 'material') icon.optimized = icon.optimized?.replace('<svg', '<svg fill="currentColor"');
-
+        // The USWDS files leave the fill to the page; the icons take the text color.
         icon.optimized = icon.optimized?.replace(
             '<svg ',
-            `<svg data-pttrn-name="${icon.name}"${icon.filled ? ' data-filled="true" ' : ' '}data-type="${icon.type}" xmlns="http://www.w3.org/2000/svg" `,
+            `<svg data-ptrn-name="${icon.name}" fill="currentColor" xmlns="http://www.w3.org/2000/svg" `,
         );
-
-        //
     });
 }
 
@@ -160,7 +119,7 @@ function createSvgs(iconData: IconData[]) {
 
     iconData.forEach((icon) => {
         if (!icon.optimized) {
-            console.log('no optimized code for', icon.type, icon.name);
+            console.log('no optimized code for', icon.name);
             return;
         }
 
@@ -177,7 +136,7 @@ function generateComponent(iconData: IconData[]) {
 
     iconData.forEach((icon) => {
         if (!icon.optimized) {
-            console.log('no optimized code for', icon.type, icon.name);
+            console.log('no optimized code for', icon.name);
             return;
         }
         const namedExport = `Svg${icon.name}`;
@@ -197,7 +156,7 @@ function generateComponent(iconData: IconData[]) {
             path.join('src', icon.name + '.tsx'),
             svgrOutput
                 .replace('import * as React from "react";\n', '')
-                .replace('export {', `${namedExport}.pttrnName = 'Icon';\nexport {`)
+                .replace('export {', `${namedExport}.ptrnName = 'Icon';\nexport {`)
                 .replace('{...props}', '{...props} width={width}')
                 .replace(
                     'props: SVGProps<SVGSVGElement>',
@@ -220,9 +179,30 @@ import {
 } from 'react';
 import type { IconName } from '../meta';
 
-const icons: Record<IconName, LazyExoticComponent<ComponentType>> = {
-  ${iconData.map(({ name }) => `'${name}': lazy(() => import('../${name}').then(({ Svg${name} }) => ({ default: Svg${name} }))),`).join('\n')}
+/** Each icon's module, imported the first time the icon is asked for. */
+const imports: Record<IconName, () => Promise<Record<string, ComponentType>>> = {
+  ${iconData.map(({ name }) => `'${name}': () => import('../${name}'),`).join('\n')}
 };
+
+/** The icons already loaded, which SvgIcon renders at once instead of through React.lazy. */
+const loaded: Partial<Record<IconName, ComponentType>> = {};
+
+/**
+ * Loads an icon so SvgIcon renders it without suspending. A page rendered on the server can load the icons it shows
+ * before it hydrates: an icon still loading then would suspend, and the first update above it would throw away its
+ * server markup.
+ *
+ * @param name - The name of the icon to load.
+ */
+function loadIcon(name: IconName): Promise<ComponentType> {
+  const icon = loaded[name];
+  if (icon) return Promise.resolve(icon);
+  return imports[name]().then((module) => (loaded[name] = module[\`Svg\${name}\`]));
+}
+
+const icons = Object.fromEntries(
+  (Object.keys(imports) as IconName[]).map((name) => [name, lazy(() => loadIcon(name).then((icon) => ({ default: icon })))]),
+) as Record<IconName, LazyExoticComponent<ComponentType>>;
 
 /**
  * Do not use in a production setting. This is for development and demo purposes only.
@@ -238,7 +218,9 @@ function SvgIcon({
 }: {
   name: IconName;
 } & Omit<SVGProps<SVGSVGElement>, 'height'>) {
-  const Svg = icons[name];
+  // An icon loaded already renders as itself; one still loading renders through React.lazy. Both sit in the Suspense
+  // boundary, so the markup is the same either way.
+  const Svg = loaded[name] ?? icons[name];
   props.width = props.width || 24;
 
 if(!Svg) {
@@ -250,9 +232,9 @@ if(!Svg) {
     </Suspense>);
 }
 
-SvgIcon.pttrnName = 'Icon';
+SvgIcon.ptrnName = 'Icon';
 
-export { SvgIcon };
+export { SvgIcon, loadIcon };
 `,
     );
 
@@ -260,37 +242,16 @@ export { SvgIcon };
 
     execSync(`mkdir -p ./src/meta`);
 
-    const iconNames = iconData.map((icon) => icon.name);
-
     const previousMeta: IconMeta[] = fs.existsSync(path.join('icon-aliases.json'))
         ? JSON.parse(fs.readFileSync(path.join('icon-aliases.json'), 'utf-8'))
         : [];
 
-    const nextMeta = iconData.map((icon): IconMeta => {
-        const title = makeTitle(icon.name);
-
-        const variantFill =
-            !icon.name.endsWith('Fill') && iconNames.includes(icon.name + 'Fill') ? icon.name + 'Fill' : undefined;
-
-        const variantUnfilled =
-            icon.name.endsWith('Fill') && iconNames.includes(icon.name.replace(/Fill$/, ''))
-                ? icon.name.replace(/Fill$/, '')
-                : undefined;
-
-        const nextIcon: IconMeta = {
-            name: icon.name,
-            title,
-            type: icon.type,
-            variantFill,
-            variantUnfilled,
-        };
-
-        if (nextIcon.variantUnfilled) return nextIcon;
-
-        nextIcon.alias = previousMeta.find((previousIcon) => previousIcon.name === icon.name)?.alias || ''; // leave empty if not found
-
-        return nextIcon;
-    });
+    const nextMeta = iconData.map((icon): IconMeta => ({
+        name: icon.name,
+        title: makeTitle(icon.name),
+        // leave empty if not found
+        alias: previousMeta.find((previousIcon) => previousIcon.name === icon.name)?.alias || '',
+    }));
 
     // icons without aliases
     const missingAliases = nextMeta.filter((icon) => !icon.alias);
@@ -326,11 +287,7 @@ export const meta: IconMeta[] = ${JSON.stringify(nextMeta)} as const;`,
     execSync('rm -rf ./src/* && mkdir -p ./src');
 
     // path checks
-    [MATERIAL_PATH, NOWHERE_PATH].forEach((path) => {
-        if (!fs.existsSync(path)) {
-            throw new Error(`path does not exist: ${path}`);
-        }
-    });
+    if (!fs.existsSync(USWDS_PATH)) throw new Error(`path does not exist: ${USWDS_PATH}`);
 
     const iconData = getIconData();
 

@@ -9,8 +9,29 @@ export type InputPhoneFieldProps = ComposedFieldProps<InputPhoneProps>;
  *
  * This component takes properties from the FormField and InputPhone components.
  *
+ * @example
+ *     import { InputPhoneField } from '@ptrn/react/InputPhoneField';
+ *
+ *     () => {
+ *         const [value, setValue] = useState<string | undefined>();
+ *
+ *         return (
+ *             <div style={{ width: 320 }}>
+ *                 <InputPhoneField
+ *                     autoComplete="tel"
+ *                     helperText="Include the area code."
+ *                     initialCountryCode="US"
+ *                     label="Phone number"
+ *                     name="phone"
+ *                     onChange={setValue}
+ *                     value={value}
+ *                 />
+ *             </div>
+ *         );
+ *     };
+ *
  * @name InputPhoneField
- * @phase UXReview
+ * @phase Stable
  *
  * @generated
  */
@@ -34,7 +55,11 @@ export function InputPhoneField({
             required={controlProps.required}
             style={style}
         >
-            <InputPhone {...propsWithAria({ id, controlProps, errorMessage, helperText })} />
+            {/* An error marks the control invalid: aria-invalid on what the label names, and the error style. */}
+            <InputPhone
+                {...propsWithAria({ id, controlProps, errorMessage, helperText })}
+                invalid={controlProps.invalid || !!errorMessage}
+            />
         </Field>
     );
 }

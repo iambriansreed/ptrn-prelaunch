@@ -19,7 +19,7 @@ export type BadgeDotProps = {
      */
     color?: 'primary' | 'secondary';
     /**
-     * The context for which the badge-dot is applied.
+     * The element the badge-dot is attached to.
      *
      * Could be a button, link, or any other element that the badge-dot is associated with.
      */
@@ -45,13 +45,14 @@ export type BadgeDotProps = {
  *     import { BadgeDot } from '@ptrn/react/BadgeDot';
  *
  *     <BadgeDot color="secondary" size={12} outline={true}>
- *         <Button>Messages</Button>
+ *         <Button label="Messages" />
  *     </BadgeDot>;
  *
- * @exampleDescription This example shows a badge-dot with a count of 5, size small, and primary variant.
+ * @exampleDescription This example attaches a size 12, secondary badge-dot with an outline to a button.
  *
  * @name BadgeDot
  * @phase Stable
+ * @ptrnOnly
  */
 export function BadgeDot({ children, color = 'primary', size: sizeProp = 6, outline = false }: BadgeDotProps) {
     const size = sizeProp in OUTLINE_WIDTHS ? sizeProp : 6;
@@ -61,7 +62,7 @@ export function BadgeDot({ children, color = 'primary', size: sizeProp = 6, outl
             data-attachment={!!children || undefined}
             data-color={color}
             data-outline={outline || undefined}
-            data-pttrn="badge-dot"
+            data-ptrn="badge-dot"
             style={cssWithVars({
                 '--size': `${size}px`,
                 '--outline-width': `${OUTLINE_WIDTHS[size]}px`,

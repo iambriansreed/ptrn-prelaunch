@@ -20,7 +20,7 @@ export type ErrorDetail = {
     exists: boolean;
 };
 
-export const pttrnErrorType = (contextId: string) => `pttrn-error-${contextId}`;
+export const ptrnErrorType = (contextId: string) => `ptrn-error-${contextId}`;
 
 export type LogError = (exists: boolean, message: string, data?: unknown) => boolean;
 
@@ -58,7 +58,7 @@ export function logError(detail: Pick<ErrorDetail, 'contextId' | 'data' | 'exist
         logBuffer = {};
 
         Object.entries(contextErrors).forEach(([contextId, errors]) => {
-            globalThis.dispatchEvent(new CustomEvent(pttrnErrorType(contextId), { detail: errors }));
+            globalThis.dispatchEvent(new CustomEvent(ptrnErrorType(contextId), { detail: errors }));
         });
     }, 500);
 
@@ -91,7 +91,7 @@ export function useErrorLog() {
             setErrors(event.detail);
         };
 
-        const errorType = pttrnErrorType(contextId);
+        const errorType = ptrnErrorType(contextId);
 
         globalThis.addEventListener(errorType, listener);
         return () => {

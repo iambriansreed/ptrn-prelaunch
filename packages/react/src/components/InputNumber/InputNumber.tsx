@@ -2,6 +2,7 @@ import './input-number.scss';
 import { SvgAdd } from '@ptrn/icons/Add';
 import { SvgRemove } from '@ptrn/icons/Remove';
 import { useEffect, useRef } from 'react';
+import { useFieldLabelId } from '-/components/Field/context';
 import { useId } from '-/hooks/useId';
 import { useLongPress } from '-/hooks/useLongPress';
 import { CommonProps, FieldControlProps } from '-/types/common';
@@ -36,15 +37,15 @@ export type InputNumberProps = CommonProps<'size'> &
     };
 
 /**
- * A input element that allows users to either input a numerical value or singularly increase or decrease the values by
- * pressing the (+) or (-).
+ * An input that allows users to type a number, or to increase or decrease the value one step at a time with the (+) and
+ * (-) buttons.
  *
  * The value of the input is a number. The value is clamped to the min and max values if they are provided.
  *
  * For a more complete example with field usage, see the InputNumberField component.
  *
  * @example
- *     import { InputNumber } from '-/components/InputNumber';
+ *     import { InputNumber } from '@ptrn/react/InputNumber';
  *
  *     () => {
  *         const [value, setValue] = useState<number | undefined>();
@@ -53,11 +54,10 @@ export type InputNumberProps = CommonProps<'size'> &
  *             <div style={{ width: 320 }}>
  *                 <Field
  *                     controlId="example-input-number"
- *                     helperText="The input number allows you to increment or decrement a value."
- *                     label="Example Input Number"
+ *                     helperText="Count everyone who needs access."
+ *                     label="Team size"
  *                 >
  *                     <InputNumber
- *                         aria-label="Example aria-label"
  *                         id="example-input-number"
  *                         name="example-name"
  *                         onChange={(nextValue) => setValue(nextValue)}
@@ -70,6 +70,8 @@ export type InputNumberProps = CommonProps<'size'> &
  *
  * @name InputNumber
  * @phase Stable
+ * @ptrnOnly
+ * @uswdsSimilar Text input, Range slider
  */
 export function InputNumber({
     value: valueProp,
@@ -80,7 +82,7 @@ export function InputNumber({
     readOnly = false,
     name,
     id: idProp,
-    'aria-label': ariaLabel = 'Input number',
+    'aria-label': ariaLabelProp,
     max: maxProp,
     min: minProp,
     invalid = false,
@@ -91,6 +93,10 @@ export function InputNumber({
     ...inputElementProps
 }: InputNumberProps) {
     const inputId = useId(idProp);
+
+    // aria-label would win over the Field label, so the default is only for an InputNumber without one.
+    const fieldLabelId = useFieldLabelId(inputId);
+    const ariaLabel = ariaLabelProp ?? (fieldLabelId ? undefined : 'Input number');
 
     const [min, max] = setMinMax(minProp, maxProp);
 
@@ -131,7 +137,7 @@ export function InputNumber({
             data-centered={centered || undefined}
             data-disabled={disabled || undefined}
             data-invalid={invalid || undefined}
-            data-pttrn="input-number"
+            data-ptrn="input-number"
             data-readonly={readOnly || undefined}
             data-size={size}
             data-stepper-input

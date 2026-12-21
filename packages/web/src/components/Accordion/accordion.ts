@@ -1,16 +1,16 @@
 import { LitElement, html } from 'lit';
 import { define } from '../../utils/define';
-import { AccordionToggleDetail, PttrnAccordionItem } from './accordion-item';
+import { AccordionToggleDetail, PtrnAccordionItem } from './accordion-item';
 import styles from './accordion.scss';
 
 /**
  * A vertical stack of collapsible panels that allows customers to expand or collapse each panel individually to reveal
  * or hide their content.
  *
- * @element pttrn-accordion
- * @slot - `pttrn-accordion-item` elements.
+ * @element ptrn-accordion
+ * @slot - `ptrn-accordion-item` elements.
  */
-export class PttrnAccordion extends LitElement {
+export class PtrnAccordion extends LitElement {
     static properties = {
         multiple: { type: Boolean, reflect: true },
     };
@@ -23,13 +23,13 @@ export class PttrnAccordion extends LitElement {
     constructor() {
         super();
         this.multiple = false;
-        this.addEventListener('pttrn-toggle', (event) => this._onToggle(event as CustomEvent<AccordionToggleDetail>));
+        this.addEventListener('ptrn-toggle', (event) => this._onToggle(event as CustomEvent<AccordionToggleDetail>));
     }
 
     private _onToggle(event: CustomEvent<AccordionToggleDetail>) {
-        const item = event.target as PttrnAccordionItem;
+        const item = event.target as PtrnAccordionItem;
         if (this.multiple || !event.detail.open || item.parentElement !== this) return;
-        this.querySelectorAll<PttrnAccordionItem>(':scope > pttrn-accordion-item').forEach((other) => {
+        this.querySelectorAll<PtrnAccordionItem>(':scope > ptrn-accordion-item').forEach((other) => {
             if (other !== item) other.open = false;
         });
     }
@@ -39,10 +39,10 @@ export class PttrnAccordion extends LitElement {
     }
 }
 
-define('pttrn-accordion', PttrnAccordion);
+define('ptrn-accordion', PtrnAccordion);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-accordion': PttrnAccordion;
+        'ptrn-accordion': PtrnAccordion;
     }
 }

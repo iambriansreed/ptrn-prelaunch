@@ -21,6 +21,7 @@ public
 src/.*
 !.examples
 *.css
+!tests/visual/screenshot.css
 eslint.output.txt
 .examples
 .scripts/symbols.json
@@ -32,6 +33,9 @@ eslint.output.txt
 /playwright/.cache/
 tests-examples
 src/accessibility-violations
+# The accessibility suite's records and the evidence merged from them (.scripts/accessibility-report.ts)
+/accessibility-results/
+/assets/accessibility/
 .scripts/commits.json
 node_modules
 

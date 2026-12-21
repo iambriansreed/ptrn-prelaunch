@@ -9,7 +9,7 @@ interface ComponentFileData {
 }
 
 /**
- * Generates a list of pttrn components
+ * Generates a list of ptrn components
  *
  * @param componentsDirectory - Optional path to the components directory. Defaults to the value returned from
  *   getComponentsDir.

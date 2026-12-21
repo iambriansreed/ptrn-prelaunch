@@ -1,6 +1,6 @@
 import './otp-input.scss';
-import { SvgCircleFill } from '@ptrn/icons/CircleFill';
 import { useState } from 'react';
+import { useFieldLabelId } from '-/components/Field/context';
 import { useId } from '-/hooks/useId';
 import { CommonProps, FieldControlProps } from '-/types/common';
 import { handleKeyDown } from '-/utils/handleKeyDown';
@@ -8,7 +8,7 @@ import { handleKeyDown } from '-/utils/handleKeyDown';
 export type OTPInputProps = CommonProps<'size'> &
     Omit<FieldControlProps, 'onChange' | 'value'> & {
         /**
-         * The required length of the otp-input.
+         * The required length of the code.
          *
          * @default 6
          * @maximum 10
@@ -30,17 +30,17 @@ export type OTPInputProps = CommonProps<'size'> &
          * The default value of the input.
          *
          * @remarks
-         *   This prop is used to set the initial value of the OTP input fields when the component is first rendered. It
-         *   should be a string containing characters that match the expected input type (numeric or alphanumeric) and
-         *   should not exceed the specified length of the OTP input.
+         *   This prop sets the initial value of the input fields when the component first renders. It should be a string
+         *   of characters that match the expected input type (numeric or alphanumeric) and should not be longer than
+         *   the specified length.
          */
         defaultValue?: string;
-        /** Callback function that is called when the value of the OTP input has reached the complete length. */
+        /** Callback function that is called when the value reaches the full length. */
         onChange?: (value: string) => void;
     };
 
 /**
- * A row of input fields that are used to input a temporary secure pin code sent to the customer.
+ * A row of input fields for entering a temporary security code sent to the customer.
  *
  * For a more complete example with field usage, see the OTPInputField component.
  *
@@ -50,12 +50,12 @@ export type OTPInputProps = CommonProps<'size'> &
  *     () => {
  *         return (
  *             <OTPInput
- *                 name="2-auth"
- *                 maxLength={6}
- *                 defaultValue="8675"
+ *                 name="verification-code"
+ *                 length={6}
+ *                 defaultValue="4821"
  *                 onChange={(value) => {
- *                     // add a debounced API call to verify the OTP here
- *                     console.log('OTP value:', value);
+ *                     // Check the code here, for example with a debounced request to your server.
+ *                     console.log('Code:', value);
  *                 }}
  *                 alphanumeric={false}
  *             />
@@ -64,6 +64,8 @@ export type OTPInputProps = CommonProps<'size'> &
  *
  * @name OTPInput
  * @phase Stable
+ * @ptrnOnly
+ * @uswdsSimilar Text input, Input mask
  */
 export function OTPInput({
     defaultValue = '',
@@ -74,7 +76,7 @@ export function OTPInput({
     size = 'medium',
     invalid = false,
     alphanumeric = false,
-    'aria-label': ariaLabel = 'OTP input',
+    'aria-label': ariaLabelProp,
     'aria-describedby': ariaDescribedBy,
     'aria-errormessage': ariaErrorMessage,
     disabled = false,
@@ -83,6 +85,15 @@ export function OTPInput({
     secure = false,
 }: OTPInputProps) {
     const id = useId(idProp);
+
+    // Inside a Field the group and the cells are named by its label, through aria-labelledby: aria-label would win over
+    // it, so the default is only for an OTPInput without one. A cell lists itself after the label, and reads as its own
+    // aria-label in that walk, so a cell is "<label> digit N" either way. Only then do the other cells need an id.
+    const fieldLabelId = useFieldLabelId(id);
+    const ariaLabel = ariaLabelProp ?? (fieldLabelId ? undefined : 'OTP input');
+    const labelledBy = ariaLabel ? undefined : fieldLabelId;
+    const cellId = (index: number) => (index === 0 ? id : labelledBy && `${id}-digit-${index + 1}`);
+
     const [values, setValuesState] = useState<string[]>(defaultValue?.split('') || []);
 
     const setValues = (newValues: string[] | ((prevValues: string[]) => string[])) => {
@@ -96,6 +107,10 @@ export function OTPInput({
 
     const onChangeInput = (index: number) => (event: React.ChangeEvent<HTMLInputElement>) => {
         const digitAdded = event.target.value;
+
+        // The keydown filter cannot see every character: a virtual keyboard or an IME sends no readable key. The cell
+        // is controlled, so ignoring the change puts its value back.
+        if (digitAdded && !alphanumeric && !/^[0-9]$/.test(digitAdded)) return;
 
         setValues((prev) => {
             const newValues = [...prev];
@@ -171,17 +186,16 @@ export function OTPInput({
         'aria-describedby': ariaDescribedBy || undefined,
         'aria-errormessage': ariaErrorMessage || undefined,
         'aria-invalid': invalid || undefined,
-        'aria-label': ariaLabel,
-        id,
         name,
     };
 
     return (
         <div
             aria-label={ariaLabel}
+            aria-labelledby={labelledBy}
             data-disabled={disabled || undefined}
             data-invalid={invalid || undefined}
-            data-pttrn="otp-input"
+            data-ptrn="otp-input"
             data-readonly={readOnly || undefined}
             data-secure={secure || undefined}
             data-size={size || 'medium'}
@@ -207,12 +221,14 @@ export function OTPInput({
                             : {
                                   name: `${name}-${index}`,
                               })}
-                        aria-label={`${ariaLabel} digit ${index + 1}`}
+                        aria-label={ariaLabel ? `${ariaLabel} digit ${index + 1}` : `digit ${index + 1}`}
+                        aria-labelledby={labelledBy && `${labelledBy} ${cellId(index)}`}
                         autoComplete="off"
                         data-index={index}
                         data-main-input={true}
                         data-not-selectable={canBeFocused(index) ? undefined : true}
                         disabled={disabled || undefined}
+                        id={cellId(index) || undefined}
                         inputMode={alphanumeric ? 'text' : 'numeric'}
                         maxLength={1}
                         onChange={onChangeInput(index)}
@@ -221,12 +237,12 @@ export function OTPInput({
                         }}
                         onKeyDown={(event) => {
                             if (
-                                // is a single key that doesn't have ctrl/meta/alt modifiers
+                                // is a single character typed without ctrl/meta/alt, so shortcuts like paste get
+                                // through. Shift is not exempt: Shift+A types "A", and some layouts type digits with it.
                                 event.key.length === 1 &&
                                 !event.ctrlKey &&
                                 !event.metaKey &&
                                 !event.altKey &&
-                                !event.shiftKey &&
                                 // only accepts numbers
                                 !alphanumeric &&
                                 // is not a number 0-9
@@ -260,7 +276,11 @@ export function OTPInput({
                             event.preventDefault();
                         }}
                         onPaste={(event) => {
-                            const pastedData = event.clipboardData.getData('text').trim();
+                            // Codes are often copied with spaces or dashes ("123-456"); keep only the characters the
+                            // input accepts, so a numeric input never takes a letter from the clipboard.
+                            const pastedData = event.clipboardData
+                                .getData('text')
+                                .replace(alphanumeric ? /[^0-9a-z]/gi : /[^0-9]/g, '');
                             // add pasted data from this index onward into the inputs and send to onChange
                             setValues((prev) => {
                                 const newValues = [...prev];
@@ -296,7 +316,7 @@ export function OTPInput({
                 <span data-digits data-secure-dots>
                     {Array.from({ length: requiredLength }, (_, index) => (
                         <span data-dot key={index}>
-                            {!!values[index]?.trim() && <SvgCircleFill />}
+                            {!!values[index]?.trim() && <span data-dot-fill />}
                         </span>
                     ))}
                 </span>

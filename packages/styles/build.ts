@@ -7,7 +7,7 @@
  * Both default to this package: the token files in `tokens/` and the built files in the package root. The Figma
  * plugin's tests point them at a temporary export to prove the plugin's token files build into its own stylesheets.
  *
- * Style Dictionary loads and validates the token files and resolves every reference; the formats below are pttrn's own,
+ * Style Dictionary loads and validates the token files and resolves every reference; the formats below are ptrn's own,
  * because the stylesheets encode Figma's collections and modes as attribute-scoped blocks that no stock format
  * produces:
  *
@@ -24,8 +24,10 @@ import path from 'node:path';
 
 import StyleDictionary from 'style-dictionary';
 
+import { correctTokens } from './scripts/correct-tokens.js';
 import { Collection, Manifest, valueToCss } from './scripts/dtcg.js';
-import { deriveDarkTheme } from './scripts/derive-dark-theme.js';
+import { deriveColorThemes } from './scripts/derive-color-themes.js';
+import { deriveDarkThemes } from './scripts/derive-dark-theme.js';
 
 const args = process.argv.slice(2);
 const option = (name: string, fallback: string) => {
@@ -35,10 +37,16 @@ const option = (name: string, fallback: string) => {
 const root = import.meta.dirname;
 const tokensDir = path.resolve(root, option('--tokens', 'tokens'));
 const outDir = path.resolve(root, option('--out', '.'));
-// The package build derives the dark theme from the light one first (see scripts/derive-dark-theme.ts). A plain
-// `tsx build.ts` leaves every mode as exported, which is what the Figma plugin's round-trip test checks.
-if (args.includes('--derive-dark') && !deriveDarkTheme(tokensDir)) {
-    throw new Error(`--derive-dark needs the project-theme and project-theme-dark files under ${tokensDir}`);
+// The package build first sets the values ptrn corrects over the kit's (scripts/correct-tokens.ts), then derives its own
+// themes from the corrected ones: the color themes from `default` (scripts/derive-color-themes.ts), then a dark version
+// of every light theme (scripts/derive-dark-theme.ts). A plain `tsx build.ts` leaves every mode as exported, which is
+// what the Figma plugin's round-trip test checks.
+if (args.includes('--correct-tokens')) correctTokens(tokensDir);
+if (args.includes('--derive-themes')) {
+    if (!deriveColorThemes(tokensDir)?.length)
+        throw new Error(`--derive-themes found no default theme under ${tokensDir}`);
+    if (!deriveDarkThemes(tokensDir)?.length)
+        throw new Error(`--derive-themes found no light theme under ${tokensDir}`);
 }
 const manifest: Manifest = JSON.parse(fs.readFileSync(path.join(tokensDir, 'manifest.json'), 'utf8'));
 
@@ -58,7 +66,7 @@ type SdToken = {
     $type?: string;
     $value: unknown;
     original: { $value: unknown; $type?: string };
-    $extensions?: { pttrn?: { css: string; figma: string } };
+    $extensions?: { ptrn?: { css: string; figma: string } };
 };
 
 const defaultFile = (collection: Collection) =>
@@ -86,8 +94,8 @@ function main() {
 
         const cssOf = (tokenPath: string) => {
             const target = byPath.get(tokenPath);
-            if (!target?.$extensions?.pttrn) throw new Error(`reference to unknown token {${tokenPath}}`);
-            return target.$extensions.pttrn.css;
+            if (!target?.$extensions?.ptrn) throw new Error(`reference to unknown token {${tokenPath}}`);
+            return target.$extensions.ptrn.css;
         };
         const typeOf = (token: SdToken): string | undefined => {
             if (token.$type) return token.$type;
@@ -100,7 +108,12 @@ function main() {
                 const css = cssOf(raw.slice(1, -1));
                 return { text: `var(${css})`, refs: [css] };
             }
-            return { text: valueToCss({ $value: raw }, typeOf(token), cssOf), refs: [] };
+            try {
+                return { text: valueToCss({ $value: raw }, typeOf(token), cssOf), refs: [] };
+            } catch (error) {
+                // An unknown font weight name, say, names the token it is in.
+                throw new Error(`${token.path.join('.')}: ${error instanceof Error ? error.message : error}`);
+            }
         };
 
         const props: Prop[] = [];
@@ -108,8 +121,8 @@ function main() {
         for (const collection of manifest.collections) {
             for (const token of defaults) {
                 if (token.path[0] !== collection.slug) continue;
-                const meta = token.$extensions?.pttrn;
-                if (!meta) throw new Error(`${token.path.join('.')} has no $extensions.pttrn`);
+                const meta = token.$extensions?.ptrn;
+                if (!meta) throw new Error(`${token.path.join('.')} has no $extensions.ptrn`);
                 const prop: Prop = {
                     collection,
                     path: token.path.join('.'),
@@ -136,7 +149,7 @@ function main() {
                 const modeTokens = await loadTokens(files);
                 for (const token of modeTokens) {
                     if (token.path[0] !== collection.slug) continue;
-                    const prop = propByName.get(token.$extensions!.pttrn!.css);
+                    const prop = propByName.get(token.$extensions!.ptrn!.css);
                     if (prop) prop.modes.set(mode, valueOf(token));
                 }
             }
@@ -234,6 +247,14 @@ function main() {
         const { source } = manifest;
         const generated = [
             `Figma file: ${source.figmaFile}`,
+            ...(source.figmaFileKey
+                ? [
+                      `Figma file key: ${source.figmaFileKey}` +
+                          (source.figmaVersion
+                              ? `, version ${source.figmaVersion} (last modified ${source.figmaLastModified})`
+                              : ''),
+                  ]
+                : []),
             `Exported by ${source.exporter} on ${source.exportedAt}`,
             'Built from the DTCG token files in tokens/ by @ptrn/styles. Edit the tokens, not this file.',
         ];
@@ -359,7 +380,7 @@ function main() {
                 `export type TokenType = 'color' | 'dimension' | 'number' | 'fontFamily' | 'fontWeight' | 'shadow' | 'string';\n\n` +
                 `export interface TokenInfo {\n    /** The custom property, as \`--name\`. */\n    css: TokenName;\n    /** The token's path in the DTCG files, \`collection.group.name\`. */\n    path: string;\n    /** The variable or style name in Figma. */\n    figma: string;\n    collection: string;\n    type: TokenType | null;\n    /** The default value as CSS text; an alias is \`var(--other)\`. */\n    value: string;\n    /** Values in the collection's other modes, when they differ. */\n    modes?: Record<string, string>;\n}\n\n` +
                 `export interface CollectionInfo {\n    name: string;\n    slug: string;\n    kind: 'variables' | 'styles';\n    attribute?: string;\n    modes?: string[];\n    defaultMode?: string;\n    theme?: true;\n}\n\n` +
-                `export declare const source: { figmaFile: string; exportedAt: string; exporter: string; pluginVersion?: string; importedBy?: string };\n` +
+                `export declare const source: { figmaFile: string; exportedAt: string; exporter: string; pluginVersion?: string; figmaFileKey?: string; figmaFileUrl?: string; figmaVersion?: string; figmaLastModified?: string; importedBy?: string; corrected?: string; derived?: string };\n` +
                 `export declare const collections: readonly CollectionInfo[];\n` +
                 `export declare const tokens: Readonly<Record<TokenName, TokenInfo>>;\n`,
         );

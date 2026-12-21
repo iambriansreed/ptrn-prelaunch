@@ -80,8 +80,8 @@ describeBehaviors(spec, {
         render(<Pagination numPages={4} onChange={() => {}} value={1} />);
 
         await user.click(button('Page 3'));
-        expect(document.querySelector('[data-pttrn-aria-live]')).toHaveTextContent('Page 3 of 4');
-        expect(document.querySelector('[data-pttrn-aria-live]')).toHaveAttribute('aria-live', 'polite');
+        expect(document.querySelector('[data-ptrn-aria-live]')).toHaveTextContent('Page 3 of 4');
+        expect(document.querySelector('[data-ptrn-aria-live]')).toHaveAttribute('aria-live', 'polite');
     },
     'single-page': () => {
         const { container } = render(<Pagination numPages={1} onChange={() => {}} value={1} />);

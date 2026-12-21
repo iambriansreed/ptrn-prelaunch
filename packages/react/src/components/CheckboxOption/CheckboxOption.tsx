@@ -7,11 +7,17 @@ export type CheckboxOptionProps = CheckboxProps &
         /**
          * The label of the option. Also used as the aria-label of the control.
          *
+         * @example
+         *     Subscribe to the newsletter
+         *
          * @required
          */
         label: string;
         /**
          * The description of the option.
+         *
+         * @example
+         *     One email a week. You can unsubscribe at any time.
          *
          * @type multiline
          */
@@ -19,7 +25,7 @@ export type CheckboxOptionProps = CheckboxProps &
     };
 
 /**
- * A control that allows users to choose one or more items from a list or turn an feature on or off.
+ * A control that allows users to choose one or more items from a list or turn a feature on or off.
  *
  * If only a Checkbox is needed, consider using the Checkbox component directly.
  *
@@ -32,17 +38,18 @@ export type CheckboxOptionProps = CheckboxProps &
  *         return (
  *             <CheckboxOption
  *                 checked={checked}
- *                 description="This is an example checkbox option."
- *                 label="Example Checkbox"
- *                 name="example-checkbox-name"
+ *                 description="One email a week. You can unsubscribe at any time."
+ *                 label="Subscribe to the newsletter"
+ *                 name="newsletter"
  *                 onChange={(nextChecked, event) => {
  *                     setChecked(nextChecked);
  *                 }}
- *                 value="example-checkbox-value"
+ *                 value="subscribed"
  *             />
  *         );
  *     };
  *
+ * @uswds Checkbox
  * @name CheckboxOption
  * @phase Stable
  */
@@ -63,6 +70,7 @@ export function CheckboxOption({
             owner="checkbox-option"
             style={style}
             subText={description}
+            truncate={false}
             width="hug"
         />
     );

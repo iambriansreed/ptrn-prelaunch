@@ -8,7 +8,7 @@ export const presets: Preset<InputPhoneProps>[] = [];
 export const InputPhoneExample: ComponentExample<InputPhoneProps> = {
     containerStyle: { width: 320, padding: 0 },
     defaultState: {
-        'aria-label': 'input phone aria-label',
+        'aria-label': 'Phone number',
     },
     render: ({ props, Component }) => <Component {...props} />,
     variants: true,
@@ -19,13 +19,8 @@ export const Usage = () => {
 
     return (
         <div style={{ width: 320 }}>
-            <Field
-                controlId="example-input-phone"
-                helperText="The phone input allows you to enter a phone number with country code."
-                label="Example Input Phone"
-            >
+            <Field controlId="example-input-phone" helperText="Include the area code." label="Phone number">
                 <InputPhone
-                    aria-label="Phone Number"
                     id="example-input-phone"
                     initialCountryCode="US"
                     name="example-name"

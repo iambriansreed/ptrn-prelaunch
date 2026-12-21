@@ -10,7 +10,7 @@ import { render, screen } from '-/rtl/util';
 const Subject = (props: Partial<EmptyStateProps>) => (
     <EmptyState body="Try changing your search." header="No results" {...props} />
 );
-const container = () => document.querySelector('[data-pttrn="empty-state"]') as HTMLElement;
+const container = () => document.querySelector('[data-ptrn="empty-state"]') as HTMLElement;
 
 describe('EmptyState (RTL)', () => {
     it('renders', () => {

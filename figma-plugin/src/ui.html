@@ -215,7 +215,13 @@
         color: var(--muted);
     }
 
-    select {
+    .setting small {
+        color: var(--muted);
+        overflow-wrap: anywhere;
+    }
+
+    select,
+    input {
         height: 32px;
         padding: 0 8px;
         border-radius: var(--radius);
@@ -379,6 +385,12 @@
         <label class="setting" data-theme-setting hidden>
             <span>Theme collection, exported as one file per mode</span>
             <select data-theme-select></select>
+        </label>
+
+        <label class="setting" data-link-setting>
+            <span>Link to this Figma file</span>
+            <input type="url" data-link-input placeholder="https://www.figma.com/design/…" spellcheck="false" />
+            <small data-link-hint></small>
         </label>
 
         <div class="actions">

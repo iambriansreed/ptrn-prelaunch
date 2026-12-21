@@ -28,12 +28,12 @@ export type SkeletonTextProps = {
 };
 
 /**
- * A visual placeholder for an text while it is in a loading state.
+ * A visual placeholder for text while it is in a loading state.
  *
  * @example
  *     import { SkeletonText } from '@ptrn/react/SkeletonText';
  *
- *     <SkeletonText textLines={1} textVariant="body-base">
+ *     <SkeletonText lines={1} variant="body-base">
  *         <Txt as="p" variant="body-base">
  *             {'This is the loaded text content that was previously loading.'}
  *         </Txt>
@@ -43,6 +43,7 @@ export type SkeletonTextProps = {
  *
  * @name SkeletonText
  * @phase Stable
+ * @ptrnOnly
  */
 export function SkeletonText({ lines = 3, variant = 'body-base', children = null }: SkeletonTextProps) {
     return children !== null && children !== undefined && children !== false ? (
@@ -51,7 +52,7 @@ export function SkeletonText({ lines = 3, variant = 'body-base', children = null
         <div
             aria-busy="true"
             aria-label="Loading"
-            data-pttrn="skeleton-text"
+            data-ptrn="skeleton-text"
             role="status"
             style={cssWithVars({
                 '--text-height': TXT_STYLES[variant].size,

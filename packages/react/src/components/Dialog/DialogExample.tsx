@@ -7,7 +7,7 @@ import { ComponentExample } from '-/utils/demo';
 
 export const DialogExample: ComponentExample<DialogProps> = {
     render: ({ props, setState, Component }) => {
-        const label = 'Open Dialog';
+        const label = 'Open dialog';
         return (
             <>
                 <Button label={label} onClick={() => setState({ open: true })} />
@@ -29,6 +29,7 @@ export const DialogExample: ComponentExample<DialogProps> = {
                         >
                             <h4 id="exampleId-title">Dialog</h4>
                             <Button
+                                data-dialog-close
                                 icon={<SvgClose />}
                                 iconOnly
                                 label="Close dialog"
@@ -36,7 +37,7 @@ export const DialogExample: ComponentExample<DialogProps> = {
                                 variant="tertiary"
                             />
                         </Flex>
-                        <p>Hello, I am a ({props.placement}) dialog!</p>
+                        <p>This dialog uses the {props.placement} placement.</p>
                     </div>
                 </Component>
             </>
@@ -45,7 +46,7 @@ export const DialogExample: ComponentExample<DialogProps> = {
     variants: false,
     sections: [
         {
-            title: 'Contained Dialog',
+            title: 'Contained dialog',
             location: 'beforeDemo',
             content: function ContainedDialog() {
                 const [open, setOpen] = useState(false);
@@ -63,7 +64,7 @@ export const DialogExample: ComponentExample<DialogProps> = {
                             overflow: 'hidden',
                         }}
                     >
-                        <Button label="Open Dialog" onClick={() => setOpen(true)} />
+                        <Button label="Open dialog" onClick={() => setOpen(true)} />
                         <Dialog
                             aria-labelledby="contained-dialog-title"
                             container={container.current}
@@ -81,6 +82,7 @@ export const DialogExample: ComponentExample<DialogProps> = {
                                 >
                                     <h4 id="contained-dialog-title">Contained</h4>
                                     <Button
+                                        data-dialog-close
                                         icon={<SvgClose />}
                                         iconOnly
                                         label="Close dialog"
@@ -88,7 +90,7 @@ export const DialogExample: ComponentExample<DialogProps> = {
                                         variant="tertiary"
                                     />
                                 </Flex>
-                                <p>Hello, I am a contained dialog!</p>
+                                <p>This dialog stays inside its container.</p>
                             </div>
                         </Dialog>
                     </div>
@@ -104,12 +106,13 @@ export const Usage = () => {
 
     return (
         <>
-            <Button label="Open Dialog" onClick={() => setOpen(true)} />
+            <Button label="Open dialog" onClick={() => setOpen(true)} />
             <Dialog aria-labelledby="dialog-title" onClose={() => setOpen(false)} open={open}>
                 <div style={{ padding: 'var(--usa-spacing-2)' }}>
                     <Flex align="center" justify="space-between">
-                        <h1 id="dialog-title">Dialog Title</h1>
+                        <h1 id="dialog-title">Dialog title</h1>
                         <Button
+                            data-dialog-close
                             icon={<SvgClose />}
                             iconOnly
                             label="Close dialog"

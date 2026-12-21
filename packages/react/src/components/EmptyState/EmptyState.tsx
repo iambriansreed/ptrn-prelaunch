@@ -36,21 +36,22 @@ export type EmptyStateProps = {
 };
 
 /**
- * A design pattern component that indicates to users that system has no content to display.
+ * A design pattern component that tells users the system has no content to display.
  *
  * @example
  *     import { EmptyState } from '@ptrn/react/EmptyState';
  *
- *     <EmptyState body="Example body" header="Example header">
+ *     <EmptyState body="Try changing your search." header="No results found">
  *         <ExamplePlaceholder height="200px" width="200px" label="Illustration slot or icon slot" />
  *     </EmptyState>;
  *
  * @name EmptyState
  * @phase Stable
+ * @ptrnOnly
  */
 export function EmptyState({ children, header, body, callToAction, bodyAlign = 'center' }: EmptyStateProps) {
     return (
-        <Flex align="center" data-pttrn="empty-state" direction="column" gap="16">
+        <Flex align="center" data-ptrn="empty-state" direction="column" gap="16">
             {children}
             <Flex
                 align={bodyAlign === 'left' ? 'flex-start' : 'center'}

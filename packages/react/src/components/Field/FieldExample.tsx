@@ -2,20 +2,19 @@ import { useState } from 'react';
 import { Field, FieldProps } from '.';
 import { Input } from '-/components/Input';
 import { ComponentExample } from '-/utils/demo';
-import { randomString } from '-/utils/random';
 
 export const FieldExample: ComponentExample<FieldProps & { value?: string }> = {
-    render: ({ props, setState }) => {
+    render: ({ props, setState, id }) => {
         return (
             <Field
                 {...props}
-                errorMessage="This is an error message."
-                helperText="This is an example description."
-                label="Example label"
+                errorMessage="Enter a project name."
+                helperText="Use a short name your team will recognize."
+                label="Project name"
             >
                 <Input
                     id={props.controlId}
-                    name={`example-${randomString(6)}`}
+                    name={`example-${id}`}
                     onChange={(next: string) => setState({ value: next })}
                     value={props.value}
                 />
@@ -28,9 +27,12 @@ export const Usage = () => {
     const [state, setState] = useState<string | undefined>(undefined);
 
     return (
-        <Field controlId="example-control-id" helperText="This is an example description." label="Example label">
+        <Field
+            controlId="example-control-id"
+            helperText="Use a short name your team will recognize."
+            label="Project name"
+        >
             <Input
-                aria-label="example aria-label"
                 id="example-control-id"
                 name="example-text"
                 onChange={(next) => {

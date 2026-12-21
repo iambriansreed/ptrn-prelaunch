@@ -19,12 +19,14 @@ export type SwitchOptionProps = CommonProps<'style'> &
     };
 
 /**
- * A control that allows users to choose one or more items from a list or turn an feature on or off.
+ * A control that allows users to choose one or more items from a list or turn a feature on or off.
  *
  * If only a switch is needed, consider using the Switch component directly.
  *
  * @name SwitchOption
  * @phase Stable
+ * @ptrnOnly
+ * @uswdsSimilar Checkbox
  */
 export function SwitchOption({ label: labelProp, description, disabled, style, ...switchProps }: SwitchOptionProps) {
     const ariaLabel = description ? `${labelProp} - ${description}` : labelProp;

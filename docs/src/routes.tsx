@@ -1,22 +1,29 @@
 /* eslint-disable react/no-multi-comp */
+import { Navigate } from 'react-router-dom';
 import Contributing from '../../CONTRIBUTING.md?raw';
-import Guidelines from '../../GUIDELINES.md?raw';
+import Governance from '../../GOVERNANCE.md?raw';
 import FigmaPlugin from '../../figma-plugin/README.md?raw';
 import { ComponentPage } from 'components/ComponentPage';
 import { Markdown } from 'components/Markdown.tsx';
 import { Page } from 'components/Page';
 import { Page404 } from 'components/Page404.tsx';
+import { About, aboutMarkdown } from 'src/docs/about';
+import AiReadiness from 'src/docs/ai-readiness.md?raw';
+import { Changelog } from 'src/docs/changelog';
 import { Colors } from 'src/docs/colors';
 import { Components } from 'src/docs/components';
 import { Hooks } from 'src/docs/hooks';
 import { Icons } from 'src/docs/icons';
 import Intro from 'src/docs/intro.md?raw';
 import { Stylesheets } from 'src/docs/styles';
+import { TokenCatalog } from 'src/docs/tokenCatalog';
 import Tokens from 'src/docs/tokens.md?raw';
 import { Typography } from 'src/docs/typography.tsx';
 import { Welcome } from 'src/docs/welcome';
 import { componentsMeta, MetaComponentName, typesMeta } from 'src/meta';
 import { RouteLink } from 'src/types';
+import { componentPath } from 'src/utils/links';
+import { isReleased } from 'src/utils/phases';
 import { pascalCaseToTitleCase } from 'src/utils/strings';
 
 const componentRoutes = componentsMeta.reduce(
@@ -24,22 +31,21 @@ const componentRoutes = componentsMeta.reduce(
         acc,
         component,
     ): {
-        block: RouteLink[];
         standard: RouteLink[];
         utility: RouteLink[];
     } => {
-        const kind = component.blockConfigs ? 'block' : component.phase === 'Utility' ? 'utility' : 'standard';
-        acc[kind].push({
-            path: `/${component.slug}`,
+        acc[component.phase === 'Utility' ? 'utility' : 'standard'].push({
+            path: componentPath(component.slug),
             id: component.slug,
             title: pascalCaseToTitleCase(component.name),
             Component: () => <ComponentPage componentName={component.name as MetaComponentName} />,
-            hide: !!component.generated,
+            hide: !!component.generated || !isReleased(component),
         });
         return acc;
     },
-    { block: [], standard: [], utility: [] },
+    { standard: [], utility: [] },
 );
+
 export const routes: RouteLink[] = [
     {
         title: '',
@@ -49,8 +55,7 @@ export const routes: RouteLink[] = [
         hideSideNav: true,
     },
     {
-        title: 'Sections',
-        hideTitle: true,
+        title: 'Get started',
         children: [
             {
                 path: '/get-started',
@@ -59,21 +64,10 @@ export const routes: RouteLink[] = [
                         <Markdown md={Intro} />
                     </Page>
                 ),
-                title: 'Get Started',
+                title: 'Get started',
+                navTitle: 'Overview',
+                markdown: Intro,
             },
-            { path: '/components', Component: Components, title: 'Components' },
-            { path: '/icons', Component: Icons, title: 'Icons', noIndex: true },
-            {
-                path: '/tokens',
-                Component: () => (
-                    <Page>
-                        <Markdown md={Tokens} />
-                    </Page>
-                ),
-                title: 'Design Tokens',
-            },
-            { path: '/styles', Component: Stylesheets, title: 'Styles' },
-            { path: '/typography', Component: Typography, title: 'Typography' },
             {
                 path: '/figma-plugin',
                 Component: () => (
@@ -81,49 +75,47 @@ export const routes: RouteLink[] = [
                         <Markdown md={FigmaPlugin} />
                     </Page>
                 ),
-                title: 'Figma Plugin',
+                title: 'Figma plugin',
+                markdown: FigmaPlugin,
             },
             {
-                path: '/contributing',
+                path: '/ai-readiness',
                 Component: () => (
                     <Page>
-                        <Markdown md={Contributing} />
+                        <Markdown md={AiReadiness} />
                     </Page>
                 ),
-                title: 'Contributing',
-            },
-            {
-                path: '/guidelines',
-                Component: () => (
-                    <Page>
-                        <Markdown md={Guidelines} />
-                    </Page>
-                ),
-                title: 'Guidelines',
-            },
-            {
-                path: '/colors',
-                Component: Colors,
-                title: 'Colors',
-                hideSideNav: true,
+                title: 'AI & MCP server',
+                markdown: AiReadiness,
             },
         ],
     },
     {
-        title: 'Blocks',
-        children: componentRoutes.block,
+        title: 'Foundations',
+        children: [
+            {
+                path: '/tokens',
+                Component: () => (
+                    <Page>
+                        <Markdown md={Tokens} />
+                        <TokenCatalog />
+                    </Page>
+                ),
+                title: 'Design tokens',
+                markdown: Tokens,
+            },
+            { path: '/colors', Component: Colors, title: 'Colors', hideSideNav: true },
+            { path: '/typography', Component: Typography, title: 'Typography' },
+            { path: '/icons', Component: Icons, title: 'Icons', noIndex: true },
+            { path: '/styles', Component: Stylesheets, title: 'Styles' },
+        ],
     },
-
     {
         title: 'Components',
-        children: componentRoutes.standard,
-    },
-    {
-        path: '*',
-        title: 'Not Found',
-        hide: true,
-        Component: Page404,
-        noIndex: true,
+        children: [
+            { path: '/components', Component: Components, title: 'Components', navTitle: 'Overview' },
+            ...componentRoutes.standard,
+        ],
     },
     {
         title: 'Utilities',
@@ -136,6 +128,56 @@ export const routes: RouteLink[] = [
             },
             ...componentRoutes.utility,
         ],
+    },
+    {
+        // Linked from the footer rather than the side nav, as most design system sites do with their project pages.
+        title: 'Community',
+        children: [
+            {
+                path: '/about',
+                Component: About,
+                title: 'About',
+                markdown: aboutMarkdown,
+                footerOnly: true,
+            },
+            {
+                path: '/contributing',
+                Component: () => (
+                    <Page>
+                        <Markdown md={Contributing} />
+                    </Page>
+                ),
+                title: 'Contributing',
+                markdown: Contributing,
+                footerOnly: true,
+            },
+            {
+                path: '/governance',
+                Component: () => (
+                    <Page>
+                        <Markdown md={Governance} />
+                    </Page>
+                ),
+                title: 'Governance',
+                markdown: Governance,
+                footerOnly: true,
+            },
+            { path: '/changelog', Component: Changelog, title: 'Changelog', footerOnly: true },
+            // The guidelines are a section of the contributing page now; the old address still lands there.
+            {
+                path: '/guidelines',
+                Component: () => <Navigate replace to="/contributing#code-guidelines" />,
+                title: 'Guidelines',
+                hide: true,
+            },
+        ],
+    },
+    {
+        path: '*',
+        title: 'Not found',
+        hide: true,
+        Component: Page404,
+        noIndex: true,
     },
 ];
 

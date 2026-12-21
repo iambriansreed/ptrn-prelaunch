@@ -3,7 +3,7 @@ import { ComponentExample, Preset } from '-/utils/demo';
 
 export const presets: Preset<ButtonProps>[] = [
     {
-        label: 'Icon & Text',
+        label: 'Icon and text',
         propState: {
             icon: 'Add',
             label: 'Add',

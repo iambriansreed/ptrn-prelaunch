@@ -2,7 +2,7 @@
     "name": "@ptrn/styles",
     "version": "0.0.1",
     "license": "MIT",
-    "description": "pttrn design tokens: the DTCG token source exported from the USWDS Design Kit in Figma, the stylesheets built from it, and the reset shared by @ptrn/react and @ptrn/web.",
+    "description": "ptrn design tokens: the DTCG token source exported from the USWDS Design Kit in Figma, the stylesheets built from it, the reset shared by @ptrn/react and @ptrn/web, and USWDS prose styles.",
     "files": [
         "*.css",
         "themes",
@@ -21,17 +21,21 @@
     },
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/pttrn/pttrn",
+        "url": "git+https://github.com/iambriansreed/ptrn",
         "directory": "packages/styles"
     },
     "engines": {
         "node": ">=22"
     },
     "scripts": {
-        "build": "tsx build.ts --derive-dark",
+        "build": "tsx build.ts --correct-tokens --derive-themes",
+        "tokens:correct": "tsx scripts/correct-tokens.ts",
+        "tokens:derive-colors": "tsx scripts/derive-color-themes.ts",
         "tokens:derive-dark": "tsx scripts/derive-dark-theme.ts",
-        "tokens:import": "tsx scripts/css-to-dtcg.ts",
+        "tokens:import": "tsx scripts/import-figma-export.ts",
+        "tokens:import-css": "tsx scripts/css-to-dtcg.ts",
         "lint": "tsc --noEmit -p tsconfig.json",
+        "test": "tsx --test \"scripts/**/*.test.ts\"",
         "prepack": "node ../../scripts/copy-license.mjs",
         "postpack": "node ../../scripts/copy-license.mjs --clean",
         "tokens:check-uswds": "tsx scripts/uswds-check.ts"
@@ -39,11 +43,18 @@
     "exports": {
         "./tokens.css": "./tokens.css",
         "./fonts.css": "./fonts.css",
+        "./fonts.latin.css": "./fonts.latin.css",
         "./reset.css": "./reset.css",
+        "./prose.css": "./prose.css",
         "./reset": {
             "sass": "./reset.css",
             "style": "./reset.css",
             "default": "./reset.css"
+        },
+        "./prose": {
+            "sass": "./prose.css",
+            "style": "./prose.css",
+            "default": "./prose.css"
         },
         "./themes/*.css": "./themes/*.css",
         "./tokens": {
@@ -55,8 +66,8 @@
         "./fonts.google.css": "./fonts.google.css"
     },
     "devDependencies": {
-        "style-dictionary": "^5.7.0",
-        "tsx": "^4.23.15"
+        "style-dictionary": "^5.8.1",
+        "tsx": "^4.23.16"
     },
     "type": "module",
     "types": "./tokens.d.ts",

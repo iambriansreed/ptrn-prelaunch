@@ -25,6 +25,11 @@ export const spec: ComponentSpec = {
         { id: 'hidden-by-default', description: 'The tooltip is hidden until the trigger is hovered or focused.' },
         { id: 'shows-on-hover', description: 'Hovering the trigger shows the tooltip, and leaving it hides it.' },
         { id: 'shows-on-focus', description: 'Focusing the trigger shows the tooltip, and blurring it hides it.' },
+        {
+            id: 'hidden-on-touch',
+            description:
+                'A tap does not show the tooltip, though the browser fires mouseover and focus for it, so it never sticks after a tap.',
+        },
         { id: 'labels-trigger', description: "The trigger's aria-labelledby names the tooltip." },
         { id: 'no-label', description: 'Without a label the trigger renders with no tooltip wiring.' },
         { id: 'disabled', description: 'When disabled the trigger renders with no tooltip wiring.' },

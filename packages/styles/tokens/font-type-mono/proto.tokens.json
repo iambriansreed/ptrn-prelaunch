@@ -6,7 +6,7 @@
                     "$type": "fontFamily",
                     "$value": "Comic Sans MS",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--usa-font-family-mono",
                             "figma": "!-usa/font-family/mono"
                         }
@@ -22,7 +22,7 @@
                             "unit": "px"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-font-size-mono-1",
                                 "figma": "!-usa/font-size/mono/1"
                             }
@@ -35,7 +35,7 @@
                             "unit": "px"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-font-size-mono-2",
                                 "figma": "!-usa/font-size/mono/2"
                             }
@@ -48,7 +48,7 @@
                             "unit": "px"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-font-size-mono-3",
                                 "figma": "!-usa/font-size/mono/3"
                             }
@@ -61,7 +61,7 @@
                             "unit": "px"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-font-size-mono-4",
                                 "figma": "!-usa/font-size/mono/4"
                             }
@@ -74,7 +74,7 @@
                             "unit": "px"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-font-size-mono-5",
                                 "figma": "!-usa/font-size/mono/5"
                             }
@@ -87,7 +87,7 @@
                             "unit": "px"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-font-size-mono-6",
                                 "figma": "!-usa/font-size/mono/6"
                             }
@@ -100,7 +100,7 @@
                             "unit": "px"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-font-size-mono-7",
                                 "figma": "!-usa/font-size/mono/7"
                             }
@@ -113,7 +113,7 @@
                             "unit": "px"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-font-size-mono-8",
                                 "figma": "!-usa/font-size/mono/8"
                             }
@@ -126,7 +126,7 @@
                             "unit": "px"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-font-size-mono-9",
                                 "figma": "!-usa/font-size/mono/9"
                             }
@@ -139,7 +139,7 @@
                             "unit": "px"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-font-size-mono-10",
                                 "figma": "!-usa/font-size/mono/10"
                             }
@@ -152,7 +152,7 @@
                             "unit": "px"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-font-size-mono-11",
                                 "figma": "!-usa/font-size/mono/11"
                             }
@@ -165,7 +165,7 @@
                             "unit": "px"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-font-size-mono-12",
                                 "figma": "!-usa/font-size/mono/12"
                             }
@@ -178,7 +178,7 @@
                             "unit": "px"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-font-size-mono-13",
                                 "figma": "!-usa/font-size/mono/13"
                             }
@@ -191,7 +191,7 @@
                             "unit": "px"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-font-size-mono-14",
                                 "figma": "!-usa/font-size/mono/14"
                             }
@@ -204,7 +204,7 @@
                             "unit": "px"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-font-size-mono-15",
                                 "figma": "!-usa/font-size/mono/15"
                             }
@@ -217,7 +217,7 @@
                             "unit": "px"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-font-size-mono-16",
                                 "figma": "!-usa/font-size/mono/16"
                             }
@@ -230,7 +230,7 @@
                             "unit": "px"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-font-size-mono-17",
                                 "figma": "!-usa/font-size/mono/17"
                             }
@@ -243,7 +243,7 @@
                             "unit": "px"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-font-size-mono-18",
                                 "figma": "!-usa/font-size/mono/18"
                             }
@@ -256,7 +256,7 @@
                             "unit": "px"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-font-size-mono-19",
                                 "figma": "!-usa/font-size/mono/19"
                             }
@@ -269,7 +269,7 @@
                             "unit": "px"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-font-size-mono-20",
                                 "figma": "!-usa/font-size/mono/20"
                             }
@@ -282,7 +282,7 @@
                             "unit": "px"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-font-size-mono-micro",
                                 "figma": "!-usa/font-size/mono/micro"
                             }

@@ -15,7 +15,7 @@ export type ButtonProps<As extends ElementType = ElementType> = CommonProps<'ari
     /**
      * The icon of the button.
      *
-     * @type PttrnIcon
+     * @type PtrnIcon
      */
     icon?: ReactNode;
     /**
@@ -68,12 +68,19 @@ export type ButtonProps<As extends ElementType = ElementType> = CommonProps<'ari
      * If `ReactNode` is passed, it will override the default button content. (Not recommended)
      */
     children?: ReactNode;
-    /** The tool tip text that appears when hovered. */
+    /** The tooltip text that appears on hover. */
     tooltip?: string;
     /** The function to call when the button is clicked. */
     onClick?: (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void;
     /** A ref to the Button element. */
     innerRef?: SetRef<HTMLButtonElement>;
+    /**
+     * The type of the button. `submit` submits the form the button is in and `reset` resets it; the default, `button`,
+     * does neither. Applies only when the Button renders a native button.
+     *
+     * @default button
+     */
+    type?: 'button' | 'reset' | 'submit';
 };
 
 /**
@@ -81,20 +88,20 @@ export type ButtonProps<As extends ElementType = ElementType> = CommonProps<'ari
  *
  * @example
  *     import { Button } from '@ptrn/react/Button';
- *     import { SvgPerson } from '@ptrn/icons/Person';
+ *     import { SvgAdd } from '@ptrn/icons/Add';
  *
  *     () => {
  *         return (
  *             <div>
  *                 <p>Standard usage</p>
- *                 <Button label="Click Me" onClick={() => action('Button clicked')} icon={<SvgPerson />} />
+ *                 <Button label="Add item" onClick={() => action('Button clicked')} icon={<SvgAdd />} />
  *                 <p style={{ marginTop: '20px' }}>Custom usage</p>
  *                 <Button
- *                     aria-label="Hello world example"
- *                     label="Custom Icon"
+ *                     aria-label="Language"
+ *                     label="Language"
  *                     onClick={() => action('Button clicked')}
  *                     variant="secondary"
- *                     tooltip="Hello world"
+ *                     tooltip="Change language"
  *                 >
  *                     <svg
  *                         focusable="false"
@@ -110,6 +117,7 @@ export type ButtonProps<As extends ElementType = ElementType> = CommonProps<'ari
  *         );
  *     };
  *
+ * @uswds Button
  * @name Button
  * @phase Stable
  */
@@ -131,6 +139,7 @@ export function Button<As extends ElementType = ElementType>(
         innerRef,
         owner,
         role,
+        type,
         'aria-label': ariaLabel,
         ...containerProps
     } = props;
@@ -144,7 +153,6 @@ export function Button<As extends ElementType = ElementType>(
 
     const button = ({ 'aria-labelledby': tooltipId, ...triggerProps }: TooltipTriggerProps) => (
         <As
-            type={As === 'button' ? 'button' : undefined}
             {...containerProps}
             {...triggerProps}
             // The tooltip names an icon-only button (its text is the label) unless the consumer gave an aria-label, and
@@ -153,8 +161,8 @@ export function Button<As extends ElementType = ElementType>(
             aria-label={ariaLabel || label}
             aria-labelledby={iconOnly && !ariaLabel ? tooltipId : undefined}
             data-destructive={destructive || undefined}
-            data-pttrn="button"
-            data-pttrn-owner={owner || undefined}
+            data-ptrn="button"
+            data-ptrn-owner={owner || undefined}
             data-size={size}
             data-touch-target-parent
             data-variant={variant}
@@ -178,6 +186,7 @@ export function Button<As extends ElementType = ElementType>(
             }}
             ref={innerRef}
             role={role || (As !== 'button' ? 'button' : undefined)}
+            type={As === 'button' ? (type ?? 'button') : undefined}
         >
             {children && typeof children !== 'string' ? (
                 children

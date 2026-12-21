@@ -14,8 +14,8 @@ const Subject = ({ count = 3 }: { count?: number }) => (
 );
 
 const slide = (n: number, total = 3) => screen.getByRole('group', { name: `Slide ${n} of ${total}` });
-const next = () => screen.getByRole('button', { name: 'Next Slide' });
-const previous = () => screen.getByRole('button', { name: 'Previous Slide' });
+const next = () => screen.getByRole('button', { name: 'Next slide' });
+const previous = () => screen.getByRole('button', { name: 'Previous slide' });
 const live = () => document.querySelector('[aria-live="polite"]');
 
 describe('Carousel (RTL)', () => {

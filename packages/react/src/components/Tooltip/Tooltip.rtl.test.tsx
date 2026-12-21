@@ -3,7 +3,7 @@ import { Tooltip, TooltipProps } from './Tooltip';
 import { spec } from './spec';
 import { hasNoBasicA11yIssues } from '-/rtl/hasNoBasicA11yIssues';
 import { describeBehaviors } from '-/rtl/spec';
-import { render, screen, waitFor } from '-/rtl/util';
+import { fireEvent, render, screen, waitFor } from '-/rtl/util';
 
 const base: TooltipProps = {
     label: 'Example label',
@@ -58,6 +58,28 @@ describeBehaviors(spec, {
 
         await user.tab();
         await waitFor(() => expect(isShown()).toBe(false));
+    },
+    'hidden-on-touch': async () => {
+        render(<Tooltip {...base} />);
+        // A tap, as iOS Safari fires it: a touch press, then the mouse events and focus it emulates.
+        const press = (type: string, pointerType = 'touch') => {
+            const event = new Event(type, { bubbles: true });
+            Object.defineProperty(event, 'pointerType', { value: pointerType });
+            trigger().dispatchEvent(event);
+        };
+        press('pointerdown');
+        press('pointerup');
+        fireEvent.mouseOver(trigger());
+        fireEvent.focus(trigger());
+
+        await new Promise((resolve) => setTimeout(resolve, 400));
+        expect(isShown()).toBe(false);
+
+        // A mouse afterwards still gets the tooltip.
+        fireEvent.blur(trigger());
+        press('pointerdown', 'mouse');
+        fireEvent.mouseOver(trigger());
+        await waitFor(() => expect(isShown()).toBe(true));
     },
     'labels-trigger': () => {
         render(<Tooltip {...base} />);

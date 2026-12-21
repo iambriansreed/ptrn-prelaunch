@@ -1,6 +1,7 @@
 import './field.scss';
 import { ReactNode } from 'react';
 
+import { FieldControlIdContext } from './context';
 import { labelledById, errorMessageId, describedById } from './utils';
 import { InlineAlert } from '-/components/InlineAlert';
 import { CommonProps } from '-/types/common';
@@ -40,8 +41,12 @@ export type FieldProps = CommonProps<'style'> & {
      */
     children: ReactNode;
     /**
-     * The id attribute of the form control rendered in children (e.g., Input, Select, Textarea). Used to associate the
-     * label (htmlFor) with the control for accessibility. Must exactly match the control's id.
+     * The id attribute of the form control rendered in children (for example Input, Select or Textarea). Used to
+     * associate the label (htmlFor) with the control for accessibility. Must exactly match the control's id.
+     *
+     * The control with this id is then named by the label: through htmlFor for a native input, and through
+     * aria-labelledby for Select, TimePicker and OTPInput. A default aria-label (DatePicker, InputNumber, InputPhone)
+     * is left out; an aria-label passed to the control still wins over the label.
      *
      * @required
      */
@@ -62,9 +67,12 @@ export type FieldProps = CommonProps<'style'> & {
  *         const [state, setState] = useState<string | undefined>(undefined);
  *
  *         return (
- *             <Field controlId="example-control-id" helperText="This is an example description." label="Example label">
+ *             <Field
+ *                 controlId="example-control-id"
+ *                 helperText="Use a short name your team will recognize."
+ *                 label="Project name"
+ *             >
  *                 <Input
- *                     aria-label="example aria-label"
  *                     id="example-control-id"
  *                     name="example-text"
  *                     onChange={(next) => {
@@ -76,6 +84,7 @@ export type FieldProps = CommonProps<'style'> & {
  *         );
  *     };
  *
+ * @uswds Form
  * @name Field
  * @phase Utility
  */
@@ -90,7 +99,7 @@ export function Field({
     ...props
 }: FieldProps) {
     return (
-        <div {...props} data-pttrn-utility="field" role="group">
+        <div {...props} data-ptrn-utility="field" role="group">
             <label data-field-label htmlFor={id} id={labelledById(id)}>
                 <span>{label}</span>
                 {required && <span data-required>{' (Required)'}</span>}
@@ -100,7 +109,7 @@ export function Field({
                     </span>
                 )}
             </label>
-            {children}
+            <FieldControlIdContext.Provider value={id}>{children}</FieldControlIdContext.Provider>
             {errorMessage ? (
                 <InlineAlert id={errorMessageId(id)} label={errorMessage} owner="field-error" variant="error" />
             ) : (

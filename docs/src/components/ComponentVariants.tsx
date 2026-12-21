@@ -51,7 +51,7 @@ export function ComponentVariants() {
                     options = variantStateOverrides.propOptions;
 
                 return (
-                    <section data-variants key={prop.name}>
+                    <section data-flow data-variants key={prop.name}>
                         <h3 id={kebabCase(`Variant-${prop.name}`)}>{prop.name}</h3>
                         <Markup data-description>{prop.description}</Markup>
 

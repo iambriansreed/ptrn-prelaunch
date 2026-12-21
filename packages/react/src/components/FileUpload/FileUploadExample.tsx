@@ -6,14 +6,14 @@ import { randomNumber } from '-/utils/random';
 
 export const presets: Preset<FileUploadProps>[] = [
     {
-        label: 'multiple files',
+        label: 'Multiple files',
         propState: {
             dragAndDrop: false,
             multipleFiles: true,
         },
     },
     {
-        label: 'Drag and Drop Multiple Files',
+        label: 'Drag and drop multiple files',
         propState: {
             dragAndDrop: true,
             multipleFiles: true,
@@ -87,7 +87,7 @@ function FileUploadExampleMockUpload({
                 action(`Error occurred during file upload: ${filesWithErrors.map((f) => f.fileName).join(', ')}`);
             }}
             onUpload={handleUpload}
-            uploadSubtitle="SVG, PNG, JPG or GIF (max. 1MB)"
+            uploadSubtitle="SVG, PNG, JPG or GIF (up to 1MB)"
         />
     );
 }

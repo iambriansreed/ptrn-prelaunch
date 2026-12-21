@@ -31,8 +31,7 @@ export type PaginationProps = {
 };
 
 /**
- * A navigation component that allows customers to move between a range of listed content within a page into smaller
- * multiple micro pages.
+ * A navigation component that splits a long list of content into smaller pages and lets customers move between them.
  *
  * @example
  *     import { Pagination } from '@ptrn/react/Pagination';
@@ -43,6 +42,7 @@ export type PaginationProps = {
  *         return <Pagination value={currentPage} onChange={setCurrentPage} numPages={10} />;
  *     }
  *
+ * @uswds Pagination
  * @name Pagination
  * @phase Stable
  */
@@ -86,7 +86,7 @@ export function Pagination({
     if (numPages <= 1) return null;
 
     return (
-        <span data-pttrn="pagination" role="group" {...ariaProps}>
+        <span data-ptrn="pagination" role="group" {...ariaProps}>
             <Button
                 disabled={!inBounds(value - 1)}
                 icon={<SvgChevronLeft />}
