@@ -50,6 +50,26 @@ export function Syntax({
         if (code && element.current?.dataset.highlighted !== 'yes') hljs.highlightElement(element.current);
     }, [code, preId]);
 
+    // Which box scrolls sideways, checked when the code or the box changes size. Both can: the pre scrolls, and so does
+    // the code once highlight.js's theme makes it a block with its own overflow, so each one is measured.
+    const [scrolls, setScrolls] = useState({ pre: false, code: false });
+
+    useEffect(() => {
+        const pre = document.getElementById(preId);
+        if (!pre || typeof ResizeObserver === 'undefined') return;
+
+        const overflows = (box: Element | null) => !!box && box.scrollWidth > box.clientWidth + 1;
+        const measure = () => {
+            const next = { pre: overflows(pre), code: overflows(pre.firstElementChild) };
+            setScrolls((last) => (last.pre === next.pre && last.code === next.code ? last : next));
+        };
+        const observer = new ResizeObserver(measure);
+        observer.observe(pre);
+        if (pre.firstElementChild) observer.observe(pre.firstElementChild);
+        measure();
+        return () => observer.disconnect();
+    }, [preId, code]);
+
     const DEFAULT_COPY_LABEL = 'Copy';
 
     const [copyLabel, setCopyLabel] = useState(() => DEFAULT_COPY_LABEL);
@@ -72,8 +92,14 @@ export function Syntax({
                 style={{ marginTop: '-10px', marginRight: '-10px' }}
                 variant="neutral"
             />
-            <pre id={preId}>
-                <code className={`language-${language}`}>{code}</code>
+            {/* A block wider than its box scrolls sideways; as a tab stop the arrow keys can scroll it (2.1.1). The tab stop
+                goes on the box that scrolls, the code when it does, else the pre. The lint rule has no exception for a
+                scrolling region, which is the one case WCAG asks for it. */}
+            <pre id={preId} tabIndex={scrolls.pre && !scrolls.code ? 0 : undefined}>
+                {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
+                <code className={`language-${language}`} tabIndex={scrolls.code ? 0 : undefined}>
+                    {code}
+                </code>
             </pre>
         </div>
     );

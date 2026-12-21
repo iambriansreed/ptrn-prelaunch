@@ -6,13 +6,13 @@ export type BadgeItem = Pick<BadgeProps, 'count' | 'size' | 'surfaceBorder'>;
 
 export type ChipProps = {
     /**
-     * Is the chip disabled.
+     * Whether the chip is disabled.
      *
      * @default false
      */
     disabled?: boolean;
     /**
-     * Is the chip elevated or flat. If flat the drop shadow is removed.
+     * Whether the chip is flat instead of elevated. If flat, the drop shadow is removed.
      *
      * @default false
      */
@@ -21,7 +21,7 @@ export type ChipProps = {
      * The label of the chip.
      *
      * @example
-     *     Hello I am Chip
+     *     Chip 1
      *
      * @required
      */
@@ -37,22 +37,22 @@ export type ChipProps = {
     /**
      * The leading icon of the chip.
      *
-     * @type PttrnIcon
+     * @type PtrnIcon
      */
     leadingIcon?: ReactNode;
     /**
      * The trailing icon of the chip.
      *
-     * You can only have one of the trailing options, trailingIcon **or** trailingBadge. If both are present the
-     * trailingIcon will be visible.
+     * You can only have one of the trailing options, trailingIcon **or** trailingBadge. If both are present, the
+     * trailingIcon is shown.
      *
-     * @type PttrnIcon
+     * @type PtrnIcon
      */
     trailingIcon?: ReactNode;
     /**
      * The trailing Badge for use in the ChipFilter.
      *
-     * If a trailingIcon is provided the Badge will **not** be visible.
+     * If a trailingIcon is provided, the Badge is **not** shown.
      */
     trailingBadge?: BadgeItem;
 };
@@ -63,12 +63,12 @@ export type ChipProps = {
  * @example
  *     import { Chip } from '@ptrn/react/Chip';
  *
- *     <Chip label="Label" onClick={() => sendSnackbar('Chip clicked!')}>
- *         Example Chip
- *     </Chip>;
+ *     <Chip label="Chip 1" onClick={() => sendSnackbar('Chip clicked')} />;
  *
  * @name Chip
  * @phase Stable
+ * @ptrnOnly
+ * @uswdsSimilar Tag, Button
  */
 export function Chip({
     flat = false,
@@ -86,7 +86,7 @@ export function Chip({
             aria-pressed={selected === undefined ? undefined : selected}
             data-disabled={disabled || undefined}
             data-flat={flat || undefined}
-            data-pttrn="chip"
+            data-ptrn="chip"
             data-selected={selected || undefined}
             data-touch-target-parent
             disabled={disabled}

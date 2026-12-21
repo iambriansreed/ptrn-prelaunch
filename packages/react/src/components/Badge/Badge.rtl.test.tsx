@@ -4,7 +4,7 @@ import { hasNoBasicA11yIssues } from '-/rtl/hasNoBasicA11yIssues';
 import { describeBehaviors } from '-/rtl/spec';
 import { render, screen } from '-/rtl/util';
 
-const badge = () => document.querySelector('[data-pttrn="badge"]') as HTMLElement;
+const badge = () => document.querySelector('[data-ptrn="badge"]') as HTMLElement;
 
 describe('Badge (RTL)', () => {
     it('renders', () => {
@@ -29,7 +29,7 @@ describeBehaviors(spec, {
         );
 
         expect(screen.getByText('Messages')).toBeInTheDocument();
-        expect(container.querySelector('[data-pttrn="badge"]')).toBeNull();
+        expect(container.querySelector('[data-ptrn="badge"]')).toBeNull();
         expect(container.querySelector('[data-attachment-wrapper]')).toBeNull();
     },
     'caps-at-99': () => {

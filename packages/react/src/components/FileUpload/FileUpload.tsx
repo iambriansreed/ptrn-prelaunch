@@ -1,10 +1,11 @@
 import './file-upload.scss';
-import { SvgCloudUpload } from '@ptrn/icons/CloudUpload';
+import { SvgUploadFile } from '@ptrn/icons/UploadFile';
 import { useRef, ChangeEvent, useState, useEffect } from 'react';
 import { Button } from '-/components/Button';
 import { FileUploadItem, FileUploadItemProps } from '-/components/FileUploadItem';
 import { InlineAlert } from '-/components/InlineAlert';
 import { Txt } from '-/components/Txt';
+import { useId } from '-/hooks/useId';
 import { DEFAULT_ERROR_MESSAGE, FileEntry, FileUploadStatus, MimeType } from '-/utils/fileUploads';
 import { randomString } from '-/utils/random';
 
@@ -14,25 +15,25 @@ export type FileEntryUpload = FileEntry & { file: File };
 
 export type FileUploadProps = Pick<FileUploadItemProps, 'cancelButtonLabel' | 'onCancel'> & {
     /**
-     * Whether to enable drag and drop functionality
+     * Whether to enable drag and drop.
      *
      * @default false
      */
     dragAndDrop?: boolean;
     /**
-     * The subtitle for the upload area
+     * The subtitle for the upload area.
      *
      * It is recommended to include the accepted file types and maximum file size in the subtitle.
      */
     uploadSubtitle?: string;
     /**
-     * Whether to allow multiple file uploads
+     * Whether to allow uploading more than one file.
      *
      * @default false
      */
     multipleFiles?: boolean;
     /**
-     * The accepted file types for upload, e.g. ['image/png', 'image/gif', 'image/svg+xml']
+     * The accepted file types for upload, for example ['image/png', 'image/gif', 'image/svg+xml'].
      *
      * If not provided, all file types are accepted.
      *
@@ -48,19 +49,19 @@ export type FileUploadProps = Pick<FileUploadItemProps, 'cancelButtonLabel' | 'o
     /**
      * The files currently being uploaded. This is updated as files are being uploaded.
      *
-     * If not provided, the component will not display any files upload items.
+     * If not provided, the component does not show any file upload items.
      *
      * @type FileEntry[]
      */
     files?: FileEntry[];
     /**
-     * The function called when the upload starts
+     * The function called when the upload starts.
      *
      * @required
      */
     onUpload: (files: FileEntryUpload[]) => void;
     /**
-     * The function called when an error occurs during upload
+     * The function called when an error occurs during upload.
      *
      * @required
      */
@@ -82,13 +83,15 @@ export type FileUploadProps = Pick<FileUploadItemProps, 'cancelButtonLabel' | 'o
  *                 acceptedFileTypes={['image/png', 'image/gif', 'image/svg+xml']}
  *                 files={files}
  *                 maxFileSize={5}
- *                 onError={(errorFiles) => sendSnackbar('Upload error:', errorFiles)}
+ *                 onCancel={({ fileName }) => sendSnackbar(`Upload of ${fileName} cancelled.`)}
+ *                 onError={(errorFiles) => sendSnackbar(`${errorFiles.length} files could not be uploaded.`)}
  *                 onUpload={(uploadFiles) => setFiles(uploadFiles)}
- *                 uploadSubtitle="SVG, PNG, JPG or GIF (max. 5MB)"
+ *                 uploadSubtitle="SVG, PNG or GIF (max. 5MB)"
  *             />
  *         );
  *     };
  *
+ * @uswds File input
  * @name FileUpload
  * @phase Stable
  */
@@ -105,6 +108,7 @@ export function FileUpload({
     cancelButtonLabel = 'Cancel',
 }: FileUploadProps) {
     const fileInputRef = useRef<HTMLInputElement>(null);
+    const inputId = useId();
     const maxFileSizeMB = maxFileSize * MB;
     const [fileEntries, setFileEntries] = useState<FileEntry[]>(files || []);
 
@@ -179,25 +183,25 @@ export function FileUpload({
         setIsDragOver(action === 'over');
     };
 
-    let title = 'Drag and Drop';
-    if (!dragAndDrop) title = multipleFiles ? 'Upload Files' : 'Upload a File';
+    let title = 'Drag and drop';
+    if (!dragAndDrop) title = multipleFiles ? 'Upload files' : 'Upload a file';
 
     return (
         <>
             <div
                 className={isDragOver ? 'drag-over' : ''}
-                data-pttrn="file-upload"
+                data-ptrn="file-upload"
                 onDragLeave={dragAndDrop ? handleDrag('leave') : undefined}
                 onDragOver={dragAndDrop ? handleDrag('over') : undefined}
                 onDrop={dragAndDrop ? handleDrop : undefined}
             >
-                <SvgCloudUpload />
+                <SvgUploadFile aria-hidden />
                 <Txt variant="body-large">{title}</Txt>
                 <Txt variant="body-small">{uploadSubtitle}</Txt>
                 <input
                     accept={acceptedFileTypes?.join(', ')}
                     hidden
-                    id="temp-id"
+                    id={inputId}
                     multiple={multipleFiles}
                     onChange={handleFileChange}
                     ref={fileInputRef}
@@ -208,7 +212,7 @@ export function FileUpload({
                     <InlineAlert label={files[0].errorMessage || DEFAULT_ERROR_MESSAGE} variant="error" />
                 )}
             </div>
-            <div data-file-entries data-pttrn-owner="file-upload">
+            <div data-file-entries data-ptrn-owner="file-upload">
                 {fileEntries
                     .sort(
                         // files with errors last
@@ -246,37 +250,36 @@ function useMergedFileEntries({
     fileEntries: FileEntry[];
 }) {
     useEffect(() => {
-        // merge new files with existing ones
-        const nextFileEntries: (FileEntry & { updated?: boolean })[] = [...fileEntries];
+        // Merge the files prop into the entries. The change is tracked here, not on the entries: a flag stored on an
+        // entry would survive into the next pass and set state forever.
+        const nextFileEntries: FileEntry[] = [...fileEntries];
+        let changed = false;
 
-        // first check if there are any changes to existing file entries
         files.forEach((file) => {
             const existingEntryIndex = fileEntries.findIndex((entry) => entry.id === file.id);
 
             if (existingEntryIndex !== -1) {
-                const updated =
-                    fileEntries[existingEntryIndex].status !== file.status ||
-                    fileEntries[existingEntryIndex].progress !== file.progress ||
-                    fileEntries[existingEntryIndex].errorMessage !== file.errorMessage;
-
-                if (updated)
+                const existing = fileEntries[existingEntryIndex];
+                if (
+                    existing.status !== file.status ||
+                    existing.progress !== file.progress ||
+                    existing.errorMessage !== file.errorMessage
+                ) {
                     nextFileEntries[existingEntryIndex] = {
-                        ...fileEntries[existingEntryIndex],
+                        ...existing,
                         status: file.status,
                         progress: file.progress || 0,
                         errorMessage: file.errorMessage,
-                        updated,
                     };
-
+                    changed = true;
+                }
                 return;
             }
 
-            nextFileEntries.push({
-                ...file,
-                updated: true,
-            });
+            nextFileEntries.push({ ...file });
+            changed = true;
         });
 
-        if (nextFileEntries.some((entry) => entry.updated)) setFileEntries(nextFileEntries);
+        if (changed) setFileEntries(nextFileEntries);
     }, [fileEntries, files, setFileEntries]);
 }

@@ -1,4 +1,4 @@
-[data-pttrn='file-upload'] {
+[data-ptrn='file-upload'] {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -11,7 +11,7 @@
     background-color: var(--theme-color-base-lightest);
 }
 
-[data-pttrn-owner='file-upload'][data-file-entries] {
+[data-ptrn-owner='file-upload'][data-file-entries] {
     display: flex;
     flex-direction: column;
     width: 100%;

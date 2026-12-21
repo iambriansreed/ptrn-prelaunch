@@ -1,5 +1,5 @@
 #!/usr/bin/env npx tsx
-/* eslint-disable @cspell/spellchecker */
+
 /* eslint-disable no-console */
 /**
  * A simple CLI script to run development tasks.

@@ -11,16 +11,31 @@
 
 @use 'pkg:@ptrn/styles/reset';
 
+/*
+ * The stacking layers, highest first. They are tokens (get_tokens kind "z-index"), so an app can stack its own layers
+ * between them: a sticky header at --z-index-navbar sits above page content and below menus and dialogs. Each comment
+ * is the token's description in the catalog.
+ */
 :root {
+    /* Snackbars, above everything but the focus ring. */
     --z-index-snackbar: 1200;
+    /* The focus ring, above every other layer. */
     --z-index-focus: 9999;
-    --z-index-button-dock: 1150;
+    /* A docked ButtonGroup or BottomNavigation pinned to the bottom of the screen. */
+    --z-index-dock: 1150;
+    /* Tooltips and popovers. */
     --z-index-tooltip-popover: 1100;
+    /* Dialogs and modals, above the scrim. */
     --z-index-dialog: 1000;
+    /* Menus and the lists of Select, Search and other dropdowns. */
     --z-index-dropdown: 1000;
+    /* The scrim behind a dialog or sheet. */
     --z-index-scrim: 900;
+    /* Floating action buttons. */
     --z-index-fab: 800;
+    /* Sticky app headers and navigation bars, above page content and below menus and dialogs. */
     --z-index-navbar: 700;
+    /* Sticky page footers. */
     --z-index-footer: 600;
     --list-item-height: calc(var(--usa-spacing-6) + var(--usa-spacing-05));
     --button-border-width: 1px;
@@ -28,7 +43,7 @@
     --button-border-radius: var(--theme-border-radius-md);
 }
 
-html:has(body[data-pttrn]) {
+html:has(body[data-ptrn]) {
     height: 100%;
     scrollbar-gutter: stable;
     overflow: hidden auto;
@@ -36,19 +51,18 @@ html:has(body[data-pttrn]) {
 }
 
 /* --scrollbar-width: defined inline in UIProvider */
-html:has([data-pttrn='scrim']) {
+html:has([data-ptrn='scrim']) {
     overflow: hidden;
     padding-right: var(--scrollbar-width);
 }
 
-body[data-pttrn] {
+body[data-ptrn] {
     height: 100%;
     font: 400 var(--usa-font-size-sans-5) / 24px var(--usa-font-family-body);
     background-color: var(--theme-page-background-color);
     color: var(--theme-body-text-color);
-    min-width: 343px;
 
-    a:not([data-pttrn], [data-no-link]) {
+    a:not([data-ptrn], [data-no-link]) {
         @extend %link;
 
         font: inherit;
@@ -119,7 +133,7 @@ body[data-pttrn] {
     }
 }
 
-[data-pttrn='skeleton-text'] {
+[data-ptrn='skeleton-text'] {
     /*! 
     --text-margin: is set via inline style
     --text-height: is set via inline style
@@ -147,7 +161,7 @@ body[data-pttrn] {
     }
 }
 
-[data-pttrn='skeleton'] {
+[data-ptrn='skeleton'] {
     /*! 
     --height: is set via inline style
     --width: is set via inline style
@@ -204,7 +218,7 @@ body[data-pttrn] {
     }
 }
 
-[data-pttrn='link'] {
+[data-ptrn='link'] {
     @extend %link;
 
     font: 500 var(--usa-font-size-sans-5) / 24px var(--usa-font-family-ui);

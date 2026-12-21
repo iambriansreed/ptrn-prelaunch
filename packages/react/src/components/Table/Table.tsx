@@ -123,9 +123,10 @@ export type TableProps<R extends TableRow> = {
  *                 nickname: 'The Last Frontier',
  *             },
  *         ]}
- *         title="U.S. States — Capitals & Quick Facts"
+ *         title="U.S. states: capitals and quick facts"
  *     />;
  *
+ * @uswds Table
  * @name Table
  * @phase Stable
  */
@@ -158,14 +159,14 @@ export function Table<R extends TableRow>({
         <div
             {...props}
             data-has-pagination={hasPagination || undefined}
-            data-pttrn="table"
+            data-ptrn="table"
             data-size={size || 'medium'}
             id={tableId}
-            style={props.style}
         >
+            {/* Only the table scrolls sideways. The footer sits under it at the width of the box, so the paging
+                controls stay in view on a narrow screen however wide the table is. */}
             <div data-scroll-container>
                 <table
-                    {...props}
                     aria-colcount={totalColumns}
                     aria-rowcount={data.length}
                     style={cssWithVars({
@@ -215,6 +216,9 @@ export function Table<R extends TableRow>({
                                     <td
                                         data-align={column.align || 'left'}
                                         data-cell={column.key}
+                                        data-sorted={
+                                            (column.sort && sorting.some((s) => s.key === column.key)) || undefined
+                                        }
                                         data-valign={column.valign || 'center'}
                                         key={`${row.id}-${column.key}`}
                                     >
@@ -225,17 +229,17 @@ export function Table<R extends TableRow>({
                         ))}
                     </tbody>
                 </table>
-                {hasPagination && (
-                    <TableFooter
-                        id={tableId}
-                        pageIndex={pageIndex}
-                        pageSize={pageSize}
-                        setPageIndex={setPageIndex}
-                        totalPages={totalPages}
-                        totalRows={data.length}
-                    />
-                )}
             </div>
+            {hasPagination && (
+                <TableFooter
+                    id={tableId}
+                    pageIndex={pageIndex}
+                    pageSize={pageSize}
+                    setPageIndex={setPageIndex}
+                    totalPages={totalPages}
+                    totalRows={data.length}
+                />
+            )}
         </div>
     );
 }

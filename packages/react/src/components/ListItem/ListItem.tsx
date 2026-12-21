@@ -25,10 +25,10 @@ export type ListItemProps<As extends ElementType = ElementType> = CommonProps<'a
         /**
          * The leading element to display in the ListItem.
          *
-         * Leading elements should only be one of the following [Icon](/icons), Img, Avatar.
+         * Leading elements should only be one of the following: [Icon](/icons), an image or Avatar.
          *
          * @exampleType select
-         * @options Icon, Img, Avatar
+         * @options Icon, Avatar
          */
         leading?: ReactNode;
         /** Props to pass to the leading element wrapper span. */
@@ -46,7 +46,7 @@ export type ListItemProps<As extends ElementType = ElementType> = CommonProps<'a
         /**
          * The trailing element to display in the ListItem.
          *
-         * Trailing elements should only be one of the following [Icon](/icons), Checkbox, Button, Radio, Switch, Tag,
+         * Trailing elements should only be one of the following: [Icon](/icons), Checkbox, Button, Radio, Switch, Tag,
          * Txt.
          *
          * @exampleType select
@@ -58,27 +58,27 @@ export type ListItemProps<As extends ElementType = ElementType> = CommonProps<'a
         /**
          * The [href](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a#href) of the list item.
          *
-         * If the href is provided, the ListItem will render as an anchor element (`<a>`).
+         * If the href is provided, the ListItem renders as a link (`<a>`).
          */
         href?: AnchorHTMLAttributes<unknown>['href'];
         /** A ref to the list item div element. */
         innerRef?: SetRef<HTMLElement>;
         /**
-         * The ARIA role of the list item.
+         * The role of the list item.
          *
-         * The role will be set to 'button' automatically if the ListItem has an onClick prop and is not a button,
-         * label, or anchor element.
+         * The role is set to 'button' automatically if the ListItem has an onClick prop and is not a button, label or
+         * link.
          *
-         * If including other focusable elements (e.g. buttons, links) in the leading or trailing slots, the role should
-         * be set explicitly to something other than 'button'.
+         * If the leading or trailing slots hold other focusable elements, such as buttons or links, set the role
+         * explicitly to something other than 'button'.
          */
         role?: AriaRole;
         /** Callback function that is called when the ListItem is clicked. */
         onClick?: (event: MouseEvent<HTMLElement>) => void;
         /**
-         * The unique ID of the list item.
+         * The unique id of the list item.
          *
-         * If not provided, a unique ID will be generated. This is useful for accessibility and testing purposes.
+         * If not provided, a unique id is generated. This is useful for accessibility and testing.
          */
         id?: string;
         /**
@@ -96,44 +96,53 @@ export type ListItemProps<As extends ElementType = ElementType> = CommonProps<'a
          * @default fill
          */
         width?: 'fill' | 'hug';
+        /**
+         * Cuts the label to one line, with the full text in a tooltip when it does not fit. False lets the label wrap
+         * onto more lines instead of cutting it short with a tooltip, as checkbox and radio labels do.
+         *
+         * @default true
+         */
+        truncate?: boolean;
     };
 
 /**
- * A hybrid interactive component that is used frequently to organize content and offers a wide range of control and
- * navigation in most experiences.
+ * An interactive component that is often used to organize content, and offers a wide range of controls and navigation.
  *
- * With its flexible and simple structure, the list item element is core and can meet the needs of many uses cases.
+ * Its simple, flexible structure meets the needs of many use cases.
  *
- * The ListItem has three main elements: leading element, label, and trailing element.
+ * The ListItem has three main elements: the leading element, the label and the trailing element.
  *
- * Leading elements should be one of the following [Icon](/icons), Img, Avatar.
+ * Leading elements should be one of the following: [Icon](/icons), an image or Avatar.
  *
- * Trailing elements should be one of the following [Icon](/icons), Checkbox, Button, Radio, Switch, Tag, Txt.
+ * Trailing elements should be one of the following: [Icon](/icons), Checkbox, Button, Radio, Switch, Tag, Txt.
  *
  * @example
- *     import { SvgFolder } from '@ptrn/icons/Folder';
  *     import { SvgChevronRight } from '@ptrn/icons/ChevronRight';
+ *     import { SvgFilePresent } from '@ptrn/icons/FilePresent';
+ *     import { SvgFolder } from '@ptrn/icons/Folder';
  *     import { ListItem } from '@ptrn/react/ListItem';
  *
  *     <div style={{ width: 300 }}>
  *         <ListItem
- *             leading={<SvgDelete />}
- *             label="File 13"
- *             subText="Last modified: Jan 21, 2024"
+ *             leading={<SvgFolder />}
+ *             label="Project files"
+ *             subText="Last modified: Jan 21, 2026"
  *             trailing={<SvgChevronRight />}
- *             onClick={() => sendSnackbar('Clicked Open Folder button')}
+ *             onClick={() => sendSnackbar('Opening Project files')}
  *         />
  *         <ListItem
- *             leading={<SvgFolder />}
- *             label="Death Star Plans"
- *             subText="Last modified: May 25, 1977"
+ *             leading={<SvgFilePresent />}
+ *             label="project-report.pdf"
+ *             subText="Last modified: Jan 14, 2026"
  *             trailing={<SvgChevronRight />}
- *             onClick={() => sendSnackbar('Downloading blueprints...')}
+ *             onClick={() => sendSnackbar('Downloading project-report.pdf...')}
  *         />
  *     </div>;
  *
  * @name ListItem
  * @phase Stable
+ * @ptrnOnly
+ * @uswdsSimilar List, Icon list, Collection
  */
 function ListItem<As extends ElementType = ElementType>({
     active,
@@ -154,6 +163,7 @@ function ListItem<As extends ElementType = ElementType>({
     'aria-disabled': ariaDisabled,
     'aria-readonly': ariaReadonly,
     width,
+    truncate = true,
     ...props
 }: ElementProps<ListItemProps<As>, As>) {
     const id = useId(idProp);
@@ -172,13 +182,17 @@ function ListItem<As extends ElementType = ElementType>({
     return (
         <As
             {...props}
+            // aria-disabled and aria-readonly are read above to style and disable the item, and passed on as given so
+            // assistive technology hears them too (a disabled menuitem or option says so).
+            aria-disabled={ariaDisabled || undefined}
             aria-label={ariaLabel || undefined}
+            aria-readonly={ariaReadonly || undefined}
             aria-selected={ariaSelected}
             data-action={actionable || undefined}
             data-active={active || undefined}
             data-disabled={isDisabled || undefined}
-            data-pttrn="list-item"
-            data-pttrn-owner={owner || undefined}
+            data-ptrn="list-item"
+            data-ptrn-owner={owner || undefined}
             data-readonly={isReadOnly || undefined}
             data-width={width === 'hug' ? 'hug' : undefined}
             id={id}
@@ -202,7 +216,7 @@ function ListItem<As extends ElementType = ElementType>({
                 </span>
             )}
             <span {...labelProps} data-item-label>
-                <Truncated data-text>{label}</Truncated>
+                {truncate ? <Truncated data-text>{label}</Truncated> : <span data-text>{label}</span>}
                 {subText && <span data-sub-text>{subText}</span>}
             </span>
             {trailing && (

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import store from 'store';
+import { useHydrating } from 'src/utils/useHydrating';
 
 /**
  * This hook is used to manage a state that is also stored in a key-value store.
@@ -23,8 +24,11 @@ export function useStoreState<S = Record<string, unknown> | number | string>(
 
     const [state, setState] = useState(store.get(key) || defaultValue);
 
+    // The server has no store: until the page has hydrated, show what the server rendered.
+    const hydrating = useHydrating();
+
     return [
-        state,
+        hydrating ? defaultValue : state,
         (nextState: Partial<S> | ((prev: S) => Partial<S>), complete?: boolean) => {
             const nextStatePartial = typeof nextState === 'function' ? nextState(state) : nextState;
 

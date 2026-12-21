@@ -22,18 +22,20 @@ export type ChipGroupProps = {
  *     <ChipGroup
  *         overflow="scroll"
  *         items={[
- *             { label: 'chip 1', leadingIcon: <SvgLightbulb />, onClick: () => {}, trailingIcon: <SvgChevronRight /> },
- *             { label: 'chip 2', leadingIcon: <SvgIcecream />, onClick: () => {}, trailingIcon: <SvgChevronRight /> },
- *             { label: 'chip 3', leadingIcon: <SvgSignLanguage />, onClick: () => {}, trailingIcon: <SvgClose /> },
+ *             { label: 'Chip 1', leadingIcon: <SvgLightbulb />, onClick: () => {}, trailingIcon: <SvgChevronRight /> },
+ *             { label: 'Chip 2', leadingIcon: <SvgLocalCafe />, onClick: () => {}, trailingIcon: <SvgChevronRight /> },
+ *             { label: 'Chip 3', leadingIcon: <SvgHearing />, onClick: () => {}, trailingIcon: <SvgClose /> },
  *         ]}
  *     />;
  *
  * @name ChipGroup
  * @phase Stable
+ * @ptrnOnly
+ * @uswdsSimilar Button group
  */
 export function ChipGroup({ overflow = 'wrap', items }: ChipGroupProps) {
     return (
-        <div data-pttrn="chip-group" data-scroll={overflow === 'scroll' || undefined}>
+        <div data-ptrn="chip-group" data-scroll={overflow === 'scroll' || undefined}>
             {items?.length ? items.map((item, idx) => <Chip {...item} key={item.label ?? idx} />) : null}
         </div>
     );

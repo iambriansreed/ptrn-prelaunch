@@ -1,37 +1,56 @@
 import { Page } from 'components/Page';
+import { Ptrn } from 'components/Ptrn';
 import { Syntax } from 'components/Syntax';
+import { EXTERNAL_LINK_PROPS } from 'utils/externalLink';
 
 export function Stylesheets() {
     return (
-        <Page>
+        <Page flow>
             <h3>Style</h3>
             <p>
-                The styles use the USWDS design tokens, exported from the USWDS Design Kit in Figma as CSS variables.
-                There are three USWDS themes: <code>default</code>, <code>project-theme</code> and{' '}
-                <code>project-theme-dark</code>. The page uses <code>default</code> until a{' '}
-                <code>data-uswds-theme</code> attribute picks another one, on the html tag or on any element.
+                The styles use the U.S. Web Design System design tokens, exported from its Design Kit in Figma as custom
+                properties. There are seven themes: <code>default</code> and <code>project-theme</code> from the kit,
+                and five color themes <Ptrn /> derives from <code>default</code> (<code>forest</code>,{' '}
+                <code>lagoon</code>, <code>plum</code>, <code>berry</code> and <code>clay</code>), each with its own
+                palette and corner shape. Every theme also has a dark version, named with <code>-dark</code> (
+                <code>default-dark</code>, <code>forest-dark</code> and so on). The page uses <code>default</code> until
+                a <code>data-uswds-theme</code> attribute picks another one, on the <code>html</code> element or on any
+                other element.
             </p>
             <div>
                 <Syntax code='<html data-uswds-theme="project-theme-dark">' language="html" />
             </div>
 
-            <h3 title="Style Providers">Providers</h3>
+            <h3 title="Style providers">Providers</h3>
             <p>
-                If you are using <strong>@ptrn/react</strong> React components, render the style provider once. It adds
-                the tokens, every theme and the base styles to the page. <code>UIProvider</code> sets{' '}
-                <code>data-uswds-theme</code> from its <code>theme</code>.
+                If you are using <strong>@ptrn/react</strong> React components, <code>UIProvider</code> loads the
+                styles: it renders a <code>StylesProvider</code> that adds the tokens, the <code>default</code> theme
+                and its dark version and the base styles to the page, and loads each other theme the first time{' '}
+                <code>UIProvider</code> switches to it, so an app&apos;s bundle does not carry every theme.{' '}
+                <code>UIProvider</code> sets <code>data-uswds-theme</code> on <code>html</code> from its{' '}
+                <code>theme</code>. Pass <code>{'styles={{ themes: [...] }}'}</code> to load a theme at once, for a part
+                of the page that sets its own <code>data-uswds-theme</code>, or <code>{'styles={false}'}</code> to load
+                the stylesheets yourself.
             </p>
             <Syntax
-                code={`import { StylesProvider } from '@ptrn/react/StylesProvider';
+                code={`import { UIProvider } from '@ptrn/react/UIProvider';
 
 createRoot(document.getElementById('root')!).render(
     <StrictMode>
-        <StylesProvider />
-        <RouterProvider router={router} />
+        <UIProvider>
+            <RouterProvider router={router} />
+        </UIProvider>
     </StrictMode>,
 );`}
                 language="typescript"
             />
+            <p>
+                The base styles give the page its font, background, text color and link styles on a <code>body</code>{' '}
+                with the <code>data-ptrn</code> attribute, so add it to the page:
+            </p>
+            <div>
+                <Syntax code="<body data-ptrn>" language="html" />
+            </div>
 
             <h3>Stylesheets</h3>
             <p>
@@ -44,17 +63,17 @@ createRoot(document.getElementById('root')!).render(
                 language="typescript"
             />
 
-            <h3>CSS Variables Plugin</h3>
+            <h3>Custom properties plugin</h3>
             <p>
-                For pttrn UI development we use{' '}
-                <a href="https://marketplace.visualstudio.com/items?itemName=vunguyentuan.vscode-css-variables">
+                For <Ptrn /> interface work we use the{' '}
+                <a
+                    href="https://marketplace.visualstudio.com/items?itemName=vunguyentuan.vscode-css-variables"
+                    {...EXTERNAL_LINK_PROPS}
+                >
                     CSS Variable Autocomplete
                 </a>{' '}
-                extension to help with CSS variable autocompletion.
-            </p>
-            <p>
-                It&apos;s super helpful when you&apos;re working with CSS variables and need to include the exact name
-                of the variable.
+                extension, which completes custom property names as you type. It helps when you need the exact name of a
+                custom property.
             </p>
         </Page>
     );

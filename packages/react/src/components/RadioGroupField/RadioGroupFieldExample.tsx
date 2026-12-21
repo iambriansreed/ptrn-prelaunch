@@ -5,7 +5,7 @@ import { ComponentExample, Preset } from '-/utils/demo';
 export const presets: Preset<RadioGroupFieldProps>[] = radioGroupExample.presets!.map((preset) => ({
     ...preset,
     propState: {
-        label: 'Radio Group Field',
+        label: 'Choose an option',
         ...preset.propState,
     },
 }));

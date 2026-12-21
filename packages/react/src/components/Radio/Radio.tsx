@@ -18,11 +18,12 @@ export type RadioProps = Omit<FieldControlProps<string, ChangeEvent<HTMLInputEle
 };
 
 /**
- * A round control that allows user to choose one option from a set. This is the base element and if used directly you
- * must wrap it with a label. This will more often be used in the RadioOption or RadioGroup component.
+ * A round control that allows users to choose one option from a set. This is the base element: if you use it directly,
+ * wrap it in a label. It is more often used inside the RadioOption or RadioGroup component.
  *
  * @element
  *
+ * @uswds Radio buttons
  * @name Radio
  * @phase Utility
  */
@@ -30,7 +31,7 @@ export function Radio(props: ElementProps<RadioProps, 'input'>) {
     const { checked = false, invalid, disabled, onChange, ...otherProps } = props;
 
     return (
-        <span data-pttrn="radio">
+        <span data-ptrn="radio">
             <input
                 {...otherProps}
                 checked={!!checked}

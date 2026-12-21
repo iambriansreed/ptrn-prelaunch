@@ -3,10 +3,10 @@
  * Generates the Flag data files in packages/react/src/components/Flag.
  *
  * At run time the script downloads the 32px flag sprite (PNG) and its ISO 3166-1 alpha-2 stylesheet from
- * https://github.com/lafeber/world-flags-sprite (MIT, see attribution.md). It reads each flag's sprite offset from the
- * stylesheet and writes two files: codes.ts, the list of flag codes, and one flag.scss shared by every flag. The
- * stylesheet embeds the sprite as a data URI, so the component needs no separate asset, and holds each flag's sprite
- * offset.
+ * https://github.com/lafeber/world-flags-sprite (MIT, attributed in the repository's NOTICE.md). It reads each flag's
+ * sprite offset from the stylesheet and writes two files: codes.ts, the list of flag codes, and one flag.scss shared by
+ * every flag. The stylesheet embeds the sprite as a data URI, so the component needs no separate asset, and holds each
+ * flag's sprite offset.
  *
  * The country codes are ISO 3166-1 alpha-2: http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2
  *
@@ -81,7 +81,7 @@ function parseOffsets(css: string) {
 
 function generateStylesFile(spriteBase64: string, offsets: Record<string, number>) {
     const rules = Object.entries(offsets)
-        .map(([code, offset]) => `[data-pttrn='flag'][data-flag='${code}'] { --flag-offset: ${offset}; }`)
+        .map(([code, offset]) => `[data-ptrn='flag'][data-flag='${code}'] { --flag-offset: ${offset}; }`)
         .join('\n');
 
     return `/* stylelint-disable */
@@ -89,7 +89,7 @@ function generateStylesFile(spriteBase64: string, offsets: Record<string, number
 // Flag sprite and offsets: https://github.com/lafeber/world-flags-sprite
 
 // --flag-size is set by the component, --flag-offset is the flag's row in the sprite.
-[data-pttrn='flag'] {
+[data-ptrn='flag'] {
     --flag-size: 32;
     --flag-offset: 0;
 

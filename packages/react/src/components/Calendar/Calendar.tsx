@@ -1,8 +1,8 @@
 import './calendar.scss';
 import { SvgChevronLeft } from '@ptrn/icons/ChevronLeft';
 import { SvgChevronRight } from '@ptrn/icons/ChevronRight';
-import { SvgKeyboardDoubleArrowLeft } from '@ptrn/icons/KeyboardDoubleArrowLeft';
-import { SvgKeyboardDoubleArrowRight } from '@ptrn/icons/KeyboardDoubleArrowRight';
+import { SvgNavigateFarBefore } from '@ptrn/icons/NavigateFarBefore';
+import { SvgNavigateFarNext } from '@ptrn/icons/NavigateFarNext';
 import {
     addMonths,
     addYears,
@@ -10,8 +10,11 @@ import {
     endOfMonth,
     endOfWeek,
     format,
+    isAfter,
+    isBefore,
     isSameDay,
     isValid,
+    startOfDay,
     startOfMonth,
     startOfToday,
     startOfWeek,
@@ -24,7 +27,8 @@ import { getEventCode } from '-/utils/handleKeyDown';
 
 export type CalendarProps = {
     /**
-     * The currently selected date
+     * The currently selected date. The calendar opens on its month and moves there when it changes; without a valid
+     * date nothing is selected and the calendar opens on today.
      *
      * @type Date
      */
@@ -41,24 +45,82 @@ export type CalendarProps = {
     focusTrap?: boolean;
     /** The id of the calendar component. */
     id?: string;
+    /**
+     * The earliest day that can be chosen. Earlier days stay in the grid but are marked unavailable and do nothing.
+     *
+     * @type Date
+     */
+    minDate?: Date;
+    /**
+     * The latest day that can be chosen. Later days stay in the grid but are marked unavailable and do nothing.
+     *
+     * @type Date
+     */
+    maxDate?: Date;
+    /**
+     * Highlights a span of days, as DatePickerRange does for the dates between its start and end. Either end can be
+     * left out while the user is still choosing.
+     *
+     * @type {start?: Date; end?: Date}
+     */
+    range?: { start?: Date; end?: Date };
 };
+
+const validDay = (date: Date | undefined) => (date && isValid(date) ? startOfDay(date) : undefined);
 
 /**
  * Allows customers to select the date, month, and year.
  *
  * @name Calendar
  * @phase Stable
+ * @ptrnOnly
+ * @uswdsSimilar Date picker, Date range picker
  */
-export function Calendar({ id, value: valueProp, onChange, focusTrap = false }: CalendarProps) {
+export function Calendar({
+    id,
+    value: valueProp,
+    onChange,
+    focusTrap = false,
+    minDate: minDateProp,
+    maxDate: maxDateProp,
+    range,
+}: CalendarProps) {
+    const minDate = validDay(minDateProp);
+    const maxDate = validDay(maxDateProp);
+    const rangeStart = validDay(range?.start);
+    const rangeEnd = validDay(range?.end);
+    const isUnavailable = (date: Date) =>
+        (!!minDate && isBefore(date, minDate)) || (!!maxDate && isAfter(date, maxDate));
+    const isInRange = (date: Date) =>
+        !!rangeStart && !!rangeEnd && !isBefore(date, rangeStart) && !isAfter(date, rangeEnd);
     const baseId = useId(id);
     const gridId = `${baseId}-grid`;
+    const titleId = `${baseId}-title`;
     const generateOptionId = useMemo(() => optionIdGenerator(baseId), [baseId]);
 
     const firstButtonRef = useRef<HTMLButtonElement | null>(null);
     const lastButtonRef = useRef<HTMLButtonElement | null>(null);
     const gridRef = useRef<HTMLTableSectionElement | null>(null);
 
-    const [activeDate, setActiveDate] = useState<Date>(valueProp && isValid(valueProp) ? valueProp : startOfToday());
+    const value = valueProp && isValid(valueProp) ? valueProp : undefined;
+
+    // The active day is where the keys move and the only day in the Tab order; it is not the selection.
+    // Without a value it opens on today, or on the nearest day that can be chosen when today cannot.
+    const [activeDate, setActiveDate] = useState<Date>(() => {
+        if (value) return value;
+        const today = startOfToday();
+        if (minDate && isBefore(today, minDate)) return minDate;
+        if (maxDate && isAfter(today, maxDate)) return maxDate;
+        return today;
+    });
+
+    // A value that changes after mount moves the active day, and so the view, to it. A new Date of the same day does
+    // not, so a parent that rebuilds the Date on every render does not undo the user's navigation.
+    const [shownValue, setShownValue] = useState(value);
+    if (!isSameDate(value, shownValue)) {
+        setShownValue(value);
+        if (value) setActiveDate(value);
+    }
 
     const rows = useMemo(
         () =>
@@ -87,13 +149,13 @@ export function Calendar({ id, value: valueProp, onChange, focusTrap = false }: 
     });
 
     return (
-        <div data-pttrn="calendar" id={baseId}>
+        <div data-ptrn="calendar" id={baseId}>
             <div data-header>
                 <Button
-                    icon={<SvgKeyboardDoubleArrowLeft />}
+                    icon={<SvgNavigateFarBefore />}
                     iconOnly={true}
                     innerRef={(node) => (firstButtonRef.current = node)}
-                    label="Previous Year"
+                    label="Previous year"
                     onClick={() => setActiveDate(addYears(activeDate, -1))}
                     onKeyDown={(event: React.KeyboardEvent) => {
                         if (focusTrap && getEventCode(event) === 'Shift+Tab') {
@@ -108,31 +170,34 @@ export function Calendar({ id, value: valueProp, onChange, focusTrap = false }: 
                 <Button
                     icon={<SvgChevronLeft />}
                     iconOnly={true}
-                    label="Previous Month"
+                    label="Previous month"
                     onClick={() => setActiveDate(addMonths(activeDate, -1))}
                     size="large"
                     variant="tertiary"
                 />
-                <span data-title>{format(activeDate, 'MMMM yyyy')}</span>
+                <span data-title id={titleId}>
+                    {format(activeDate, 'MMMM yyyy')}
+                </span>
                 <Button
                     icon={<SvgChevronRight />}
                     iconOnly={true}
-                    label="Next Month"
+                    label="Next month"
                     onClick={() => setActiveDate(addMonths(activeDate, 1))}
                     size="large"
                     variant="tertiary"
                 />
                 <Button
-                    icon={<SvgKeyboardDoubleArrowRight />}
+                    icon={<SvgNavigateFarNext />}
                     iconOnly={true}
                     innerRef={(node) => (lastButtonRef.current = node)}
-                    label="Next Year"
+                    label="Next year"
                     onClick={() => setActiveDate(addYears(activeDate, 1))}
                     size="large"
                     variant="tertiary"
                 />
             </div>
-            <table role="grid">
+            {/* The month title names the grid, so assistive technology reads the month before the days. */}
+            <table aria-labelledby={titleId} role="grid">
                 <thead>
                     <tr>
                         <th abbr="Sunday" scope="col">
@@ -176,13 +241,23 @@ export function Calendar({ id, value: valueProp, onChange, focusTrap = false }: 
                                 const label = format(date, 'd');
                                 const optionId = generateOptionId(date);
                                 const isActive = isSameDay(date, activeDate);
+                                const isSelected = !!value && isSameDay(date, value);
+                                const unavailable = isUnavailable(date);
                                 return (
                                     <td
-                                        aria-label={format(date, 'do MMMM yyyy')}
-                                        data-selected={isActive || undefined}
+                                        aria-disabled={unavailable || undefined}
+                                        aria-label={format(date, 'd MMMM yyyy')}
+                                        aria-selected={isSelected || undefined}
+                                        data-disabled={unavailable || undefined}
+                                        data-in-range={isInRange(date) || undefined}
+                                        data-range-end={(!!rangeEnd && isSameDay(date, rangeEnd)) || undefined}
+                                        data-range-start={(!!rangeStart && isSameDay(date, rangeStart)) || undefined}
+                                        data-selected={isSelected || undefined}
                                         id={optionId}
                                         key={date.toString()}
-                                        onClick={() => onChange(date)}
+                                        onClick={() => {
+                                            if (!unavailable) onChange(date);
+                                        }}
                                         ref={(node) => {
                                             if (!focusDay || !isActive || !node) return;
                                             setTimeout(() => {
@@ -204,3 +279,5 @@ export function Calendar({ id, value: valueProp, onChange, focusTrap = false }: 
         </div>
     );
 }
+
+const isSameDate = (a: Date | undefined, b: Date | undefined) => (a && b ? isSameDay(a, b) : a === b);

@@ -1,6 +1,7 @@
 import './select.scss';
-import { SvgKeyboardArrowDown } from '@ptrn/icons/KeyboardArrowDown';
-import { useMemo, KeyboardEvent, MouseEvent } from 'react';
+import { SvgExpandMore } from '@ptrn/icons/ExpandMore';
+import { useMemo, ChangeEvent, KeyboardEvent, MouseEvent } from 'react';
+import { useFieldLabelId } from '-/components/Field/context';
 import { ListItem, ListItemProps } from '-/components/ListItem';
 import { Menu, MenuProps } from '-/components/Menu';
 import { useArrowNavigation } from '-/hooks/useArrowNavigation';
@@ -18,12 +19,19 @@ import { scrollListItemsStyle, ScrollListItemsStyleProps } from '-/utils/scrollL
  * Essentially the props of ListItemProps.
  */
 export type SelectOption = CommonProps<'disabled'> &
-    Omit<ListItemProps, 'id' | 'onClick' | 'value'> & { value: string };
+    Omit<ListItemProps, 'id' | 'onClick' | 'value'> & {
+        /**
+         * The value the select reports when this option is chosen.
+         *
+         * @required
+         */
+        value: string;
+    };
 
 export type SelectItem = SelectOption & { id: string };
 
 export type SelectProps = CommonProps<'size'> &
-    FieldControlProps<string, KeyboardEvent | MouseEvent> &
+    FieldControlProps<string, ChangeEvent<HTMLSelectElement> | KeyboardEvent | MouseEvent> &
     ScrollListItemsStyleProps & {
         /**
          * Array of options to display in the select
@@ -58,6 +66,14 @@ export type SelectProps = CommonProps<'size'> &
          * If not provided, the menu will match the width of the select control.
          */
         menuWidth?: MenuProps['width'];
+        /**
+         * Renders a native `<select>`, as USWDS does, instead of the custom list. The browser draws the list: the
+         * platform picker on phones, type-to-find and every screen reader's own select handling. Options show their
+         * label only (no leading, trailing or subText), and the placeholder is an empty first option.
+         *
+         * @default false
+         */
+        native?: boolean;
     };
 
 /**
@@ -82,11 +98,7 @@ export type SelectProps = CommonProps<'size'> &
  *
  *         return (
  *             <div style={{ width: 320 }}>
- *                 <Field
- *                     controlId="example-select"
- *                     helperText="The select allows you to choose one option from a list of options."
- *                     label="Select an option"
- *                 >
+ *                 <Field controlId="example-select" helperText="You can change this later." label="Select an option">
  *                     <Select
  *                         id="example-select"
  *                         name="example-select"
@@ -102,6 +114,7 @@ export type SelectProps = CommonProps<'size'> &
  *         );
  *     };
  *
+ * @uswds Select
  * @name Select
  * @phase Stable
  */
@@ -119,7 +132,9 @@ export function Select({
     scrollLimit,
     required = false,
     'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledBy,
     menuWidth,
+    native = false,
     'aria-describedby': ariaDescribedBy,
     'aria-errormessage': ariaErrorMessage,
     ...elementProps
@@ -140,6 +155,14 @@ export function Select({
     }, [optionsProp, id, value]);
 
     const selectedItem = useMemo((): SelectItem | undefined => items.find((o) => o.value === value), [items, value]);
+
+    // The name is a label followed by the current option or placeholder, so the value is always read. The label is the
+    // consumer's aria-labelledby, else the consumer's aria-label, else the visible label of a Field around the select.
+    // aria-labelledby names the button itself last: in that walk the button reads as its aria-label, the current
+    // option, so "Country" and "Canada" make "Country Canada".
+    const fieldLabelId = useFieldLabelId(id);
+    const currentLabel = selectedItem?.label || placeholder;
+    const labelledBy = ariaLabelledBy || (ariaLabel ? undefined : fieldLabelId);
 
     const { activeElementId, setActiveElementId, arrowKeyCallbacks } = useArrowNavigation({
         ids: availableItems.map((i) => i.id),
@@ -169,11 +192,53 @@ export function Select({
         if (activeElementId) getElementById(activeElementId)?.click();
     };
 
+    if (native) {
+        return (
+            <span
+                data-disabled={disabled || undefined}
+                data-empty={!selectedItem || undefined}
+                data-invalid={invalid || undefined}
+                data-native
+                data-ptrn="select"
+                data-readonly={readOnly || undefined}
+                data-size={size}
+            >
+                <select
+                    {...(elementProps as Record<string, unknown>)}
+                    aria-describedby={ariaDescribedBy || undefined}
+                    aria-errormessage={ariaErrorMessage || undefined}
+                    aria-invalid={invalid || undefined}
+                    aria-label={ariaLabel || undefined}
+                    aria-labelledby={ariaLabelledBy || undefined}
+                    aria-readonly={readOnly || undefined}
+                    data-native-select
+                    disabled={disabled || undefined}
+                    id={id}
+                    name={name}
+                    onChange={(event) => {
+                        // A select has no read-only state, so a read-only one keeps its value.
+                        if (readOnly) return;
+                        onChange(event.target.value, event);
+                    }}
+                    required={required || undefined}
+                    value={value}
+                >
+                    <option value="">{placeholder}</option>
+                    {optionsProp.map((option) => (
+                        <option disabled={option.disabled || undefined} key={option.value} value={option.value}>
+                            {option.label}
+                        </option>
+                    ))}
+                </select>
+                <SvgExpandMore aria-hidden />
+            </span>
+        );
+    }
+
     return (
         <>
             <input name={name} type="hidden" value={value} />
             <button
-                aria-label={[ariaLabel, selectedItem?.label || placeholder].filter(Boolean).join(' ')}
                 {...elementProps}
                 aria-activedescendant={activeElementId || undefined}
                 aria-autocomplete="list"
@@ -183,11 +248,14 @@ export function Select({
                 aria-errormessage={ariaErrorMessage || undefined}
                 aria-expanded={open}
                 aria-haspopup="listbox"
+                aria-invalid={invalid || undefined}
+                aria-label={labelledBy ? currentLabel : [ariaLabel, currentLabel].filter(Boolean).join(' ')}
+                aria-labelledby={labelledBy ? `${labelledBy} ${id}` : undefined}
                 aria-readonly={readOnly || undefined}
                 aria-required={required || undefined}
                 data-invalid={invalid || undefined}
                 data-open={open || undefined}
-                data-pttrn="select"
+                data-ptrn="select"
                 data-size={size}
                 id={id}
                 onBlur={(event) => {
@@ -227,15 +295,15 @@ export function Select({
                 <ListItem
                     as="span"
                     data-placeholder={!selectedItem || undefined}
-                    data-pttrn-owner="select"
+                    data-ptrn-owner="select"
                     id={`${id}-selected-value`}
-                    label={selectedItem?.label || placeholder}
+                    label={currentLabel}
                     leading={selectedItem?.leading}
                     onClick={undefined}
                     owner="select"
                     trailing={selectedItem?.trailing}
                 />
-                <SvgKeyboardArrowDown />
+                <SvgExpandMore />
             </button>
             <Menu
                 aria-autocomplete={undefined}

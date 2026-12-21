@@ -1,11 +1,10 @@
 import { SvgContentCopy } from '@ptrn/icons/ContentCopy';
-import { SvgDiamond } from '@ptrn/icons/Diamond';
+import { SvgStarOutline } from '@ptrn/icons/StarOutline';
 import { ReactElement } from 'react';
 import { DemoAction, DemoSetState } from './demo';
 import { Avatar } from '-/components/Avatar';
 import { Button } from '-/components/Button';
 import { Checkbox } from '-/components/Checkbox';
-import { Img } from '-/components/Img';
 import { Radio } from '-/components/Radio';
 import { Switch } from '-/components/Switch';
 import { Tag } from '-/components/Tag';
@@ -58,14 +57,12 @@ export function createExampleChildElement({ exampleState, name, setState, action
     if (componentName === 'Button')
         return {
             element: (
-                <Button icon={<SvgContentCopy />} label="LI Button" onClick={() => action('ListItem button clicked')} />
+                <Button icon={<SvgContentCopy />} label="Copy" onClick={() => action('ListItem button clicked')} />
             ),
             componentName,
         };
 
-    if (componentName === 'Img') return { element: <Img alt="placeholder" src="/placeholder.svg" /> };
-
-    if (componentName === 'Avatar') return { element: <Avatar hideTooltip={false} name="List Item" /> };
+    if (componentName === 'Avatar') return { element: <Avatar hideTooltip={false} name="Maya Patel" /> };
 
     if (componentName === 'Tag') {
         return { element: <Tag label="Tag" /> };
@@ -73,7 +70,7 @@ export function createExampleChildElement({ exampleState, name, setState, action
 
     if (componentName === 'Txt') return { element: <Txt>Text</Txt> };
 
-    if (componentName === 'Icon') return { element: <SvgDiamond /> };
+    if (componentName === 'Icon') return { element: <SvgStarOutline /> };
 
     return { element: null };
 }

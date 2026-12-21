@@ -1,6 +1,5 @@
-import { ElementType } from 'react';
-import { Tooltip, TooltipTriggerProps } from '-/components/Tooltip';
-import { useTruncatedText } from '-/hooks/useTruncatedText';
+import { ElementType, SyntheticEvent } from 'react';
+import { useTooltip } from '-/components/Tooltip/useTooltip';
 import { ElementConstructorProps } from '-/types/common';
 
 export type TruncatedProps<As extends ElementType = ElementType> = {
@@ -29,7 +28,7 @@ export type TruncatedProps<As extends ElementType = ElementType> = {
 };
 
 /**
- * A utility component that displays a tooltip with the full text when hovered when text is truncated.
+ * A utility component that shows the full text in a tooltip on hover when the text is truncated.
  *
  * @name Truncated
  * @phase Utility
@@ -39,19 +38,29 @@ export function Truncated<As extends ElementType = ElementType>({
     label,
     ...props
 }: ElementConstructorProps<As, 'children'> & TruncatedProps<As>) {
-    const { setElement, isTruncated } = useTruncatedText();
+    const { triggerProps, tooltip } = useTooltip({ label: label || children, labelsTrigger: false });
 
-    const span = (triggerProps: TooltipTriggerProps) => (
-        <span
-            {...props}
-            data-truncated
-            ref={(node) => setElement(node)}
-            {...triggerProps}
-            role={isTruncated ? 'note' : props.role}
-        >
-            {children}
-        </span>
+    // Measured when the pointer or focus arrives, as the web components and Fluent UI's overflow tooltips do, not
+    // watched: the text stays the same element whether or not it is cut short, and a box that narrowed after the text
+    // rendered (a menu reaching its width, a resized window) is measured as it is now. The text in the page is already
+    // the full text, so the tooltip only shows it and does not name the text.
+    const ifCutShort = (show?: () => void) => (event: SyntheticEvent<HTMLElement>) => {
+        const { scrollWidth, clientWidth } = event.currentTarget;
+        if (scrollWidth > clientWidth) show?.();
+    };
+
+    return (
+        <>
+            <span
+                {...props}
+                data-truncated
+                {...triggerProps}
+                onFocus={ifCutShort(triggerProps.onFocus)}
+                onMouseOver={ifCutShort(triggerProps.onMouseOver)}
+            >
+                {children}
+            </span>
+            {tooltip}
+        </>
     );
-
-    return isTruncated ? <Tooltip label={label || children}>{span}</Tooltip> : span({});
 }

@@ -1,5 +1,4 @@
 import { DemoPreset } from '@ptrn/react/utils/demo';
-import { AxeResults } from 'axe-core';
 import { createContext, PropsWithChildren, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { BUILD, VERSION } from 'src/meta';
 import { DemoComponent } from 'src/types';
@@ -12,8 +11,6 @@ type ComponentContext<Props = Record<string, any>> = {
     setPropState: (propState: Partial<Props>) => void;
     resetAllState: () => void;
     changed: boolean;
-    axeResults: Record<string, AxeResults>;
-    setAxeResults: (param: { [html: string]: AxeResults | undefined }) => void;
     setPreset: (presetValue?: string | null | undefined) => void;
     preset?: DemoPreset;
     component: DemoComponent;
@@ -24,8 +21,6 @@ const componentContext = createContext<ComponentContext>({
     setPropState: () => {},
     resetAllState: () => {},
     changed: false,
-    axeResults: {},
-    setAxeResults: () => {},
     setPreset: () => {},
     component: undefined as unknown as DemoComponent,
 });
@@ -74,9 +69,9 @@ function deepEqualObjects(obj1: Record<string, any>, obj2: Record<string, any>, 
 
 export function ComponentProvider({ children, component }: PropsWithChildren<{ component: DemoComponent }>) {
     const { name, defaultState, presets, functionProps } = component;
-    const key = `pttrn-${VERSION}.${BUILD}-${name}`;
+    const key = `ptrn-${VERSION}.${BUILD}-${name}`;
 
-    const [propState, setPropStateBase, resetPropState, hasPropStore] = useStoreState<Record<string, any>>(
+    const [propState, setPropStateBase, resetPropState] = useStoreState<Record<string, any>>(
         `${key}-prop-state`,
         defaultState,
         removeReactNodes,
@@ -95,22 +90,13 @@ export function ComponentProvider({ children, component }: PropsWithChildren<{ c
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
-    const [axeResults, setAxeResults, resetAxeResults] = useStoreState<Record<string, any>>(`${key}-axe-results`, {});
-
     const [changed, setChanged] = useState(!deepEqualObjects(propState, defaultState));
-
-    useEffect(() => {
-        if (hasPropStore())
-            console.warn('Component property state loaded from store. Reset all state to clear.', propState);
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []);
 
     const resetAllState = useCallback(() => {
         setChanged(false);
         resetPropState();
         resetPreset();
-        resetAxeResults();
-    }, [resetPropState, resetPreset, resetAxeResults]);
+    }, [resetPropState, resetPreset]);
 
     const setPropState = useCallback(
         (update: StateUpdate | null, presetUpdate?: boolean) => {
@@ -142,7 +128,7 @@ export function ComponentProvider({ children, component }: PropsWithChildren<{ c
                     ));
 
             if (presetStateValueUpdated)
-                // hear we reset the preset to custom if the update overlaps with the preset state
+                // here we reset the preset to custom if the update overlaps with the preset state
                 setPreset(undefined);
         },
         [propState, setPropStateBase, preset?.propState, setPreset, resetPropState],
@@ -164,8 +150,6 @@ export function ComponentProvider({ children, component }: PropsWithChildren<{ c
                 setPropState,
                 resetAllState,
                 changed,
-                axeResults,
-                setAxeResults,
                 setPreset: (nextPresetValue) => {
                     const nextPreset = presets?.find((p) => p.value === nextPresetValue);
                     setPreset(nextPreset?.value);

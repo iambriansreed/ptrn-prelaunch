@@ -1,6 +1,7 @@
 /*
  * Figma file: USWDS Design Kit Beta (Community)
- * Exported by pttrn Export Tokens on October 4, 2026 at 11:17 PM (UTC-04:00)
+ * Figma file key: muTYpHpVZzjAA3wuqomblA, version 2434039416971904455 (last modified 2026-12-17T18:34:31Z)
+ * Exported by ptrn Export Tokens on December 17, 2026 at 1:28 PM (UTC-05:00)
  * Built from the DTCG token files in tokens/ by @ptrn/styles. Edit the tokens, not this file.
  *
  * Every Figma variable and style is a CSS custom property. The comment above each one
@@ -11,7 +12,9 @@
  * element, such as <html> or a <div>, and that collection changes for everything inside it.
  * The first value listed for each attribute is its default.
  *
- *   [data-uswds-theme]        default (default), project-theme, project-theme-dark
+ *   [data-uswds-theme]        default (default), default-dark, project-theme, project-theme-dark,
+ *                             forest, forest-dark, lagoon, lagoon-dark, plum, plum-dark, berry,
+ *                             berry-dark, clay, clay-dark
  *   [data-font-type-serif]    merriweather (default), georgia, garamond, proto
  *   [data-font-type-mono]     roboto-mono (default), ibm-plex-mono, proto
  *   [data-font-type-sans]     public-sans (default), source-sans-pro, system, proto
@@ -24,7 +27,7 @@
  * Some tokens depend on more than one collection: a token in one collection can point at a
  * token in another. Put both attributes on the same element so they apply together, for example:
  *
- *   <div data-uswds-theme="project-theme" data-font-type-serif="georgia">
+ *   <div data-uswds-theme="default-dark" data-font-type-serif="georgia">
  *
  * If they are on different nested elements, those tokens can keep the outer element's value.
  *
@@ -33,8 +36,19 @@
  * stylesheet of its own. Load this file first, then one of:
  *
  *   themes/default.css
+ *   themes/default-dark.css
  *   themes/project-theme.css
  *   themes/project-theme-dark.css
+ *   themes/forest.css
+ *   themes/forest-dark.css
+ *   themes/lagoon.css
+ *   themes/lagoon-dark.css
+ *   themes/plum.css
+ *   themes/plum-dark.css
+ *   themes/berry.css
+ *   themes/berry-dark.css
+ *   themes/clay.css
+ *   themes/clay-dark.css
  *
  * Each theme file also sets :root, so with several loaded the last one is the page default. A
  * data-uswds-theme attribute always wins over that, on <html> or on any element inside it.

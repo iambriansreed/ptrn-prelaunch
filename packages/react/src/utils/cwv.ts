@@ -1,6 +1,6 @@
 import { CSSProperties } from 'react';
 
-export type CSSWithVariables = CSSProperties & Record<`--${string}`, unknown>;
+type CSSWithVariables = CSSProperties & Record<`--${string}`, unknown>;
 
 /**
  * Ensures that the styles with custom properties (variables) are properly typed.

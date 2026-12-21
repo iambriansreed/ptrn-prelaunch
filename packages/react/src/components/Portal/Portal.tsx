@@ -15,7 +15,7 @@ export type PortalProps = {
 /**
  * Utility component to render children in the portals container provided by the BaseProvider.
  *
- * Initial SRR is supported.
+ * Server rendering is supported for the initial render.
  *
  * @name Portal
  * @phase Utility
@@ -29,6 +29,6 @@ export function Portal({ children, container }: PortalProps) {
 
     if (!portalContainer) return null;
 
-    // data-pttrn="portal" can't be used here
+    // data-ptrn="portal" can't be used here
     return <>{createPortal(children, portalContainer)}</>;
 }

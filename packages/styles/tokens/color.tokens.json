@@ -16,7 +16,7 @@
                             "hex": "#f9eeee"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-5",
                                 "figma": "!-usa/color/red/5"
                             }
@@ -35,7 +35,7 @@
                             "hex": "#f8e1de"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-10",
                                 "figma": "!-usa/color/red/10"
                             }
@@ -54,7 +54,7 @@
                             "hex": "#f7bbb1"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-20",
                                 "figma": "!-usa/color/red/20"
                             }
@@ -73,7 +73,7 @@
                             "hex": "#f2938c"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-30",
                                 "figma": "!-usa/color/red/30"
                             }
@@ -92,7 +92,7 @@
                             "hex": "#e9695f"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-40",
                                 "figma": "!-usa/color/red/40"
                             }
@@ -111,7 +111,7 @@
                             "hex": "#d83933"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-50",
                                 "figma": "!-usa/color/red/50"
                             }
@@ -130,7 +130,7 @@
                             "hex": "#a23737"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-60",
                                 "figma": "!-usa/color/red/60"
                             }
@@ -149,7 +149,7 @@
                             "hex": "#6f3331"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-70",
                                 "figma": "!-usa/color/red/70"
                             }
@@ -168,7 +168,7 @@
                             "hex": "#3e2927"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-80",
                                 "figma": "!-usa/color/red/80"
                             }
@@ -187,7 +187,7 @@
                             "hex": "#1b1616"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-90",
                                 "figma": "!-usa/color/red/90"
                             }
@@ -206,7 +206,7 @@
                             "hex": "#fff3f2"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-5v",
                                 "figma": "!-usa/color/red/5v"
                             }
@@ -225,7 +225,7 @@
                             "hex": "#fde0db"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-10v",
                                 "figma": "!-usa/color/red/10v"
                             }
@@ -244,7 +244,7 @@
                             "hex": "#fdb8ae"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-20v",
                                 "figma": "!-usa/color/red/20v"
                             }
@@ -263,7 +263,7 @@
                             "hex": "#ff8d7b"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-30v",
                                 "figma": "!-usa/color/red/30v"
                             }
@@ -282,7 +282,7 @@
                             "hex": "#fb5a47"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-40v",
                                 "figma": "!-usa/color/red/40v"
                             }
@@ -301,7 +301,7 @@
                             "hex": "#e52207"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-50v",
                                 "figma": "!-usa/color/red/50v"
                             }
@@ -320,7 +320,7 @@
                             "hex": "#b50909"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-60v",
                                 "figma": "!-usa/color/red/60v"
                             }
@@ -339,7 +339,7 @@
                             "hex": "#8b0a03"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-70v",
                                 "figma": "!-usa/color/red/70v"
                             }
@@ -358,7 +358,7 @@
                             "hex": "#5c1111"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-80v",
                                 "figma": "!-usa/color/red/80v"
                             }
@@ -379,7 +379,7 @@
                             "hex": "#f8eff1"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-cool-5",
                                 "figma": "!-usa/color/red-cool/5"
                             }
@@ -398,7 +398,7 @@
                             "hex": "#f3e1e4"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-cool-10",
                                 "figma": "!-usa/color/red-cool/10"
                             }
@@ -417,7 +417,7 @@
                             "hex": "#ecbec6"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-cool-20",
                                 "figma": "!-usa/color/red-cool/20"
                             }
@@ -436,7 +436,7 @@
                             "hex": "#e09aa6"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-cool-30",
                                 "figma": "!-usa/color/red-cool/30"
                             }
@@ -455,7 +455,7 @@
                             "hex": "#e16b80"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-cool-40",
                                 "figma": "!-usa/color/red-cool/40"
                             }
@@ -474,7 +474,7 @@
                             "hex": "#cd425b"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-cool-50",
                                 "figma": "!-usa/color/red-cool/50"
                             }
@@ -493,7 +493,7 @@
                             "hex": "#9e394b"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-cool-60",
                                 "figma": "!-usa/color/red-cool/60"
                             }
@@ -512,7 +512,7 @@
                             "hex": "#68363f"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-cool-70",
                                 "figma": "!-usa/color/red-cool/70"
                             }
@@ -531,7 +531,7 @@
                             "hex": "#40282c"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-cool-80",
                                 "figma": "!-usa/color/red-cool/80"
                             }
@@ -550,7 +550,7 @@
                             "hex": "#1e1517"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-cool-90",
                                 "figma": "!-usa/color/red-cool/90"
                             }
@@ -569,7 +569,7 @@
                             "hex": "#fff0f3"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-cool-5v",
                                 "figma": "!-usa/color/red-cool/5v"
                             }
@@ -588,7 +588,7 @@
                             "hex": "#f8dee1"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-cool-10v",
                                 "figma": "!-usa/color/red-cool/10v"
                             }
@@ -607,7 +607,7 @@
                             "hex": "#f8b9c5"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-cool-20v",
                                 "figma": "!-usa/color/red-cool/20v"
                             }
@@ -626,7 +626,7 @@
                             "hex": "#fd8ba0"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-cool-30v",
                                 "figma": "!-usa/color/red-cool/30v"
                             }
@@ -645,7 +645,7 @@
                             "hex": "#f45d79"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-cool-40v",
                                 "figma": "!-usa/color/red-cool/40v"
                             }
@@ -664,7 +664,7 @@
                             "hex": "#e41b3c"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-cool-50v",
                                 "figma": "!-usa/color/red-cool/50v"
                             }
@@ -683,7 +683,7 @@
                             "hex": "#b41d39"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-cool-60v",
                                 "figma": "!-usa/color/red-cool/60v"
                             }
@@ -702,7 +702,7 @@
                             "hex": "#832133"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-cool-70v",
                                 "figma": "!-usa/color/red-cool/70v"
                             }
@@ -721,7 +721,7 @@
                             "hex": "#4f1c24"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-cool-80v",
                                 "figma": "!-usa/color/red-cool/80v"
                             }
@@ -742,7 +742,7 @@
                             "hex": "#f6efea"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-warm-5",
                                 "figma": "!-usa/color/red-warm/5"
                             }
@@ -761,7 +761,7 @@
                             "hex": "#f4e3db"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-warm-10",
                                 "figma": "!-usa/color/red-warm/10"
                             }
@@ -780,7 +780,7 @@
                             "hex": "#ecc0a7"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-warm-20",
                                 "figma": "!-usa/color/red-warm/20"
                             }
@@ -799,7 +799,7 @@
                             "hex": "#dca081"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-warm-30",
                                 "figma": "!-usa/color/red-warm/30"
                             }
@@ -818,7 +818,7 @@
                             "hex": "#d27a56"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-warm-40",
                                 "figma": "!-usa/color/red-warm/40"
                             }
@@ -837,7 +837,7 @@
                             "hex": "#c3512c"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-warm-50",
                                 "figma": "!-usa/color/red-warm/50"
                             }
@@ -856,7 +856,7 @@
                             "hex": "#805039"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-warm-60",
                                 "figma": "!-usa/color/red-warm/60"
                             }
@@ -875,7 +875,7 @@
                             "hex": "#524236"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-warm-70",
                                 "figma": "!-usa/color/red-warm/70"
                             }
@@ -894,7 +894,7 @@
                             "hex": "#332d29"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-warm-80",
                                 "figma": "!-usa/color/red-warm/80"
                             }
@@ -913,7 +913,7 @@
                             "hex": "#1f1c18"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-warm-90",
                                 "figma": "!-usa/color/red-warm/90"
                             }
@@ -932,7 +932,7 @@
                             "hex": "#fff5ee"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-warm-5v",
                                 "figma": "!-usa/color/red-warm/5v"
                             }
@@ -951,7 +951,7 @@
                             "hex": "#fce1d4"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-warm-10v",
                                 "figma": "!-usa/color/red-warm/10v"
                             }
@@ -970,7 +970,7 @@
                             "hex": "#f6bd9c"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-warm-20v",
                                 "figma": "!-usa/color/red-warm/20v"
                             }
@@ -989,7 +989,7 @@
                             "hex": "#f39268"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-warm-30v",
                                 "figma": "!-usa/color/red-warm/30v"
                             }
@@ -1008,7 +1008,7 @@
                             "hex": "#ef5e25"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-warm-40v",
                                 "figma": "!-usa/color/red-warm/40v"
                             }
@@ -1027,7 +1027,7 @@
                             "hex": "#d54309"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-warm-50v",
                                 "figma": "!-usa/color/red-warm/50v"
                             }
@@ -1046,7 +1046,7 @@
                             "hex": "#9c3d10"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-warm-60v",
                                 "figma": "!-usa/color/red-warm/60v"
                             }
@@ -1065,7 +1065,7 @@
                             "hex": "#63340f"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-warm-70v",
                                 "figma": "!-usa/color/red-warm/70v"
                             }
@@ -1084,7 +1084,7 @@
                             "hex": "#3e2a1e"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-red-warm-80v",
                                 "figma": "!-usa/color/red-warm/80v"
                             }
@@ -1105,7 +1105,7 @@
                             "hex": "#f6efe9"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-orange-5",
                                 "figma": "!-usa/color/orange/5"
                             }
@@ -1124,7 +1124,7 @@
                             "hex": "#f2e4d4"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-orange-10",
                                 "figma": "!-usa/color/orange/10"
                             }
@@ -1143,7 +1143,7 @@
                             "hex": "#f3bf90"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-orange-20",
                                 "figma": "!-usa/color/orange/20"
                             }
@@ -1162,7 +1162,7 @@
                             "hex": "#f09860"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-orange-30",
                                 "figma": "!-usa/color/orange/30"
                             }
@@ -1181,7 +1181,7 @@
                             "hex": "#dd7533"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-orange-40",
                                 "figma": "!-usa/color/orange/40"
                             }
@@ -1200,7 +1200,7 @@
                             "hex": "#a86437"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-orange-50",
                                 "figma": "!-usa/color/orange/50"
                             }
@@ -1219,7 +1219,7 @@
                             "hex": "#775540"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-orange-60",
                                 "figma": "!-usa/color/orange/60"
                             }
@@ -1238,7 +1238,7 @@
                             "hex": "#524236"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-orange-70",
                                 "figma": "!-usa/color/orange/70"
                             }
@@ -1257,7 +1257,7 @@
                             "hex": "#332d27"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-orange-80",
                                 "figma": "!-usa/color/orange/80"
                             }
@@ -1276,7 +1276,7 @@
                             "hex": "#1b1614"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-orange-90",
                                 "figma": "!-usa/color/orange/90"
                             }
@@ -1295,7 +1295,7 @@
                             "hex": "#fef2e4"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-orange-5v",
                                 "figma": "!-usa/color/orange/5v"
                             }
@@ -1314,7 +1314,7 @@
                             "hex": "#fce2c5"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-orange-10v",
                                 "figma": "!-usa/color/orange/10v"
                             }
@@ -1333,7 +1333,7 @@
                             "hex": "#ffbc78"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-orange-20v",
                                 "figma": "!-usa/color/orange/20v"
                             }
@@ -1352,7 +1352,7 @@
                             "hex": "#fa9441"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-orange-30v",
                                 "figma": "!-usa/color/orange/30v"
                             }
@@ -1371,7 +1371,7 @@
                             "hex": "#e66f0e"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-orange-40v",
                                 "figma": "!-usa/color/orange/40v"
                             }
@@ -1390,7 +1390,7 @@
                             "hex": "#c05600"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-orange-50v",
                                 "figma": "!-usa/color/orange/50v"
                             }
@@ -1409,7 +1409,7 @@
                             "hex": "#8c471c"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-orange-60v",
                                 "figma": "!-usa/color/orange/60v"
                             }
@@ -1428,7 +1428,7 @@
                             "hex": "#5f3617"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-orange-70v",
                                 "figma": "!-usa/color/orange/70v"
                             }
@@ -1447,7 +1447,7 @@
                             "hex": "#352313"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-orange-80v",
                                 "figma": "!-usa/color/orange/80v"
                             }
@@ -1468,7 +1468,7 @@
                             "hex": "#faeee5"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-orange-warm-5",
                                 "figma": "!-usa/color/orange-warm/5"
                             }
@@ -1487,7 +1487,7 @@
                             "hex": "#fbe0d0"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-orange-warm-10",
                                 "figma": "!-usa/color/orange-warm/10"
                             }
@@ -1506,7 +1506,7 @@
                             "hex": "#f7bca2"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-orange-warm-20",
                                 "figma": "!-usa/color/orange-warm/20"
                             }
@@ -1525,7 +1525,7 @@
                             "hex": "#f3966d"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-orange-warm-30",
                                 "figma": "!-usa/color/orange-warm/30"
                             }
@@ -1544,7 +1544,7 @@
                             "hex": "#e17141"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-orange-warm-40",
                                 "figma": "!-usa/color/orange-warm/40"
                             }
@@ -1563,7 +1563,7 @@
                             "hex": "#bd5727"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-orange-warm-50",
                                 "figma": "!-usa/color/orange-warm/50"
                             }
@@ -1582,7 +1582,7 @@
                             "hex": "#914734"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-orange-warm-60",
                                 "figma": "!-usa/color/orange-warm/60"
                             }
@@ -1601,7 +1601,7 @@
                             "hex": "#633a32"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-orange-warm-70",
                                 "figma": "!-usa/color/orange-warm/70"
                             }
@@ -1620,7 +1620,7 @@
                             "hex": "#3d2925"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-orange-warm-80",
                                 "figma": "!-usa/color/orange-warm/80"
                             }
@@ -1639,7 +1639,7 @@
                             "hex": "#1c1615"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-orange-warm-90",
                                 "figma": "!-usa/color/orange-warm/90"
                             }
@@ -1658,7 +1658,7 @@
                             "hex": "#fff3ea"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-orange-warm-5v",
                                 "figma": "!-usa/color/orange-warm/5v"
                             }
@@ -1677,7 +1677,7 @@
                             "hex": "#ffe2d1"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-orange-warm-10v",
                                 "figma": "!-usa/color/orange-warm/10v"
                             }
@@ -1696,7 +1696,7 @@
                             "hex": "#fbbaa7"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-orange-warm-20v",
                                 "figma": "!-usa/color/orange-warm/20v"
                             }
@@ -1715,7 +1715,7 @@
                             "hex": "#fc906d"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-orange-warm-30v",
                                 "figma": "!-usa/color/orange-warm/30v"
                             }
@@ -1734,7 +1734,7 @@
                             "hex": "#ff580a"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-orange-warm-40v",
                                 "figma": "!-usa/color/orange-warm/40v"
                             }
@@ -1753,7 +1753,7 @@
                             "hex": "#cf4900"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-orange-warm-50v",
                                 "figma": "!-usa/color/orange-warm/50v"
                             }
@@ -1772,7 +1772,7 @@
                             "hex": "#a72f10"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-orange-warm-60v",
                                 "figma": "!-usa/color/orange-warm/60v"
                             }
@@ -1791,7 +1791,7 @@
                             "hex": "#782312"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-orange-warm-70v",
                                 "figma": "!-usa/color/orange-warm/70v"
                             }
@@ -1810,7 +1810,7 @@
                             "hex": "#3d231d"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-orange-warm-80v",
                                 "figma": "!-usa/color/orange-warm/80v"
                             }
@@ -1831,7 +1831,7 @@
                             "hex": "#f5f0e6"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gold-5",
                                 "figma": "!-usa/color/gold/5"
                             }
@@ -1850,7 +1850,7 @@
                             "hex": "#f1e5cd"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gold-10",
                                 "figma": "!-usa/color/gold/10"
                             }
@@ -1869,7 +1869,7 @@
                             "hex": "#dec69a"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gold-20",
                                 "figma": "!-usa/color/gold/20"
                             }
@@ -1888,7 +1888,7 @@
                             "hex": "#c7a97b"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gold-30",
                                 "figma": "!-usa/color/gold/30"
                             }
@@ -1907,7 +1907,7 @@
                             "hex": "#ad8b65"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gold-40",
                                 "figma": "!-usa/color/gold/40"
                             }
@@ -1926,7 +1926,7 @@
                             "hex": "#8e704f"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gold-50",
                                 "figma": "!-usa/color/gold/50"
                             }
@@ -1945,7 +1945,7 @@
                             "hex": "#6b5947"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gold-60",
                                 "figma": "!-usa/color/gold/60"
                             }
@@ -1964,7 +1964,7 @@
                             "hex": "#4d4438"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gold-70",
                                 "figma": "!-usa/color/gold/70"
                             }
@@ -1983,7 +1983,7 @@
                             "hex": "#322d26"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gold-80",
                                 "figma": "!-usa/color/gold/80"
                             }
@@ -2002,7 +2002,7 @@
                             "hex": "#191714"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gold-90",
                                 "figma": "!-usa/color/gold/90"
                             }
@@ -2021,7 +2021,7 @@
                             "hex": "#fef0c8"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gold-5v",
                                 "figma": "!-usa/color/gold/5v"
                             }
@@ -2040,7 +2040,7 @@
                             "hex": "#ffe396"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gold-10v",
                                 "figma": "!-usa/color/gold/10v"
                             }
@@ -2059,7 +2059,7 @@
                             "hex": "#ffbe2e"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gold-20v",
                                 "figma": "!-usa/color/gold/20v"
                             }
@@ -2078,7 +2078,7 @@
                             "hex": "#e5a000"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gold-30v",
                                 "figma": "!-usa/color/gold/30v"
                             }
@@ -2097,7 +2097,7 @@
                             "hex": "#c2850c"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gold-40v",
                                 "figma": "!-usa/color/gold/40v"
                             }
@@ -2116,7 +2116,7 @@
                             "hex": "#936f38"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gold-50v",
                                 "figma": "!-usa/color/gold/50v"
                             }
@@ -2135,7 +2135,7 @@
                             "hex": "#7a591a"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gold-60v",
                                 "figma": "!-usa/color/gold/60v"
                             }
@@ -2154,7 +2154,7 @@
                             "hex": "#5c410a"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gold-70v",
                                 "figma": "!-usa/color/gold/70v"
                             }
@@ -2173,7 +2173,7 @@
                             "hex": "#3b2b15"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gold-80v",
                                 "figma": "!-usa/color/gold/80v"
                             }
@@ -2194,7 +2194,7 @@
                             "hex": "#faf3d1"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-yellow-5",
                                 "figma": "!-usa/color/yellow/5"
                             }
@@ -2213,7 +2213,7 @@
                             "hex": "#f5e6af"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-yellow-10",
                                 "figma": "!-usa/color/yellow/10"
                             }
@@ -2232,7 +2232,7 @@
                             "hex": "#e6c74c"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-yellow-20",
                                 "figma": "!-usa/color/yellow/20"
                             }
@@ -2251,7 +2251,7 @@
                             "hex": "#c9ab48"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-yellow-30",
                                 "figma": "!-usa/color/yellow/30"
                             }
@@ -2270,7 +2270,7 @@
                             "hex": "#a88f48"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-yellow-40",
                                 "figma": "!-usa/color/yellow/40"
                             }
@@ -2289,7 +2289,7 @@
                             "hex": "#8a7237"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-yellow-50",
                                 "figma": "!-usa/color/yellow/50"
                             }
@@ -2308,7 +2308,7 @@
                             "hex": "#6b5a39"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-yellow-60",
                                 "figma": "!-usa/color/yellow/60"
                             }
@@ -2327,7 +2327,7 @@
                             "hex": "#504332"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-yellow-70",
                                 "figma": "!-usa/color/yellow/70"
                             }
@@ -2346,7 +2346,7 @@
                             "hex": "#332d27"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-yellow-80",
                                 "figma": "!-usa/color/yellow/80"
                             }
@@ -2365,7 +2365,7 @@
                             "hex": "#1a1614"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-yellow-90",
                                 "figma": "!-usa/color/yellow/90"
                             }
@@ -2384,7 +2384,7 @@
                             "hex": "#fff5c2"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-yellow-5v",
                                 "figma": "!-usa/color/yellow/5v"
                             }
@@ -2403,7 +2403,7 @@
                             "hex": "#fee685"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-yellow-10v",
                                 "figma": "!-usa/color/yellow/10v"
                             }
@@ -2422,7 +2422,7 @@
                             "hex": "#face00"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-yellow-20v",
                                 "figma": "!-usa/color/yellow/20v"
                             }
@@ -2441,7 +2441,7 @@
                             "hex": "#ddaa01"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-yellow-30v",
                                 "figma": "!-usa/color/yellow/30v"
                             }
@@ -2460,7 +2460,7 @@
                             "hex": "#b38c00"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-yellow-40v",
                                 "figma": "!-usa/color/yellow/40v"
                             }
@@ -2479,7 +2479,7 @@
                             "hex": "#947100"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-yellow-50v",
                                 "figma": "!-usa/color/yellow/50v"
                             }
@@ -2498,7 +2498,7 @@
                             "hex": "#776017"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-yellow-60v",
                                 "figma": "!-usa/color/yellow/60v"
                             }
@@ -2517,7 +2517,7 @@
                             "hex": "#5c4809"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-yellow-70v",
                                 "figma": "!-usa/color/yellow/70v"
                             }
@@ -2536,7 +2536,7 @@
                             "hex": "#422d19"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-yellow-80v",
                                 "figma": "!-usa/color/yellow/80v"
                             }
@@ -2557,7 +2557,7 @@
                             "hex": "#eaf4dd"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-5",
                                 "figma": "!-usa/color/green/5"
                             }
@@ -2576,7 +2576,7 @@
                             "hex": "#dfeacd"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-10",
                                 "figma": "!-usa/color/green/10"
                             }
@@ -2595,7 +2595,7 @@
                             "hex": "#b8d293"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-20",
                                 "figma": "!-usa/color/green/20"
                             }
@@ -2614,7 +2614,7 @@
                             "hex": "#9bb672"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-30",
                                 "figma": "!-usa/color/green/30"
                             }
@@ -2633,7 +2633,7 @@
                             "hex": "#7d9b4e"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-40",
                                 "figma": "!-usa/color/green/40"
                             }
@@ -2652,7 +2652,7 @@
                             "hex": "#607f35"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-50",
                                 "figma": "!-usa/color/green/50"
                             }
@@ -2671,7 +2671,7 @@
                             "hex": "#4c6424"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-60",
                                 "figma": "!-usa/color/green/60"
                             }
@@ -2690,7 +2690,7 @@
                             "hex": "#3c4a29"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-70",
                                 "figma": "!-usa/color/green/70"
                             }
@@ -2709,7 +2709,7 @@
                             "hex": "#293021"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-80",
                                 "figma": "!-usa/color/green/80"
                             }
@@ -2728,7 +2728,7 @@
                             "hex": "#161814"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-90",
                                 "figma": "!-usa/color/green/90"
                             }
@@ -2747,7 +2747,7 @@
                             "hex": "#ddf9c7"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-5v",
                                 "figma": "!-usa/color/green/5v"
                             }
@@ -2766,7 +2766,7 @@
                             "hex": "#c5ee93"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-10v",
                                 "figma": "!-usa/color/green/10v"
                             }
@@ -2785,7 +2785,7 @@
                             "hex": "#98d035"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-20v",
                                 "figma": "!-usa/color/green/20v"
                             }
@@ -2804,7 +2804,7 @@
                             "hex": "#7fb135"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-30v",
                                 "figma": "!-usa/color/green/30v"
                             }
@@ -2823,7 +2823,7 @@
                             "hex": "#719f2a"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-40v",
                                 "figma": "!-usa/color/green/40v"
                             }
@@ -2842,7 +2842,7 @@
                             "hex": "#538200"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-50v",
                                 "figma": "!-usa/color/green/50v"
                             }
@@ -2861,7 +2861,7 @@
                             "hex": "#466c04"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-60v",
                                 "figma": "!-usa/color/green/60v"
                             }
@@ -2880,7 +2880,7 @@
                             "hex": "#2f4a0b"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-70v",
                                 "figma": "!-usa/color/green/70v"
                             }
@@ -2899,7 +2899,7 @@
                             "hex": "#243413"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-80v",
                                 "figma": "!-usa/color/green/80v"
                             }
@@ -2920,7 +2920,7 @@
                             "hex": "#ecf3ec"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-cool-5",
                                 "figma": "!-usa/color/green-cool/5"
                             }
@@ -2939,7 +2939,7 @@
                             "hex": "#dbebde"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-cool-10",
                                 "figma": "!-usa/color/green-cool/10"
                             }
@@ -2958,7 +2958,7 @@
                             "hex": "#b4d0b9"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-cool-20",
                                 "figma": "!-usa/color/green-cool/20"
                             }
@@ -2977,7 +2977,7 @@
                             "hex": "#86b98e"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-cool-30",
                                 "figma": "!-usa/color/green-cool/30"
                             }
@@ -2996,7 +2996,7 @@
                             "hex": "#5e9f69"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-cool-40",
                                 "figma": "!-usa/color/green-cool/40"
                             }
@@ -3015,7 +3015,7 @@
                             "hex": "#4d8055"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-cool-50",
                                 "figma": "!-usa/color/green-cool/50"
                             }
@@ -3034,7 +3034,7 @@
                             "hex": "#446443"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-cool-60",
                                 "figma": "!-usa/color/green-cool/60"
                             }
@@ -3053,7 +3053,7 @@
                             "hex": "#37493b"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-cool-70",
                                 "figma": "!-usa/color/green-cool/70"
                             }
@@ -3072,7 +3072,7 @@
                             "hex": "#28312a"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-cool-80",
                                 "figma": "!-usa/color/green-cool/80"
                             }
@@ -3091,7 +3091,7 @@
                             "hex": "#1a1f1a"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-cool-90",
                                 "figma": "!-usa/color/green-cool/90"
                             }
@@ -3110,7 +3110,7 @@
                             "hex": "#e3f5e1"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-cool-5v",
                                 "figma": "!-usa/color/green-cool/5v"
                             }
@@ -3129,7 +3129,7 @@
                             "hex": "#b7f5bd"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-cool-10v",
                                 "figma": "!-usa/color/green-cool/10v"
                             }
@@ -3148,7 +3148,7 @@
                             "hex": "#70e17b"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-cool-20v",
                                 "figma": "!-usa/color/green-cool/20v"
                             }
@@ -3167,7 +3167,7 @@
                             "hex": "#21c834"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-cool-30v",
                                 "figma": "!-usa/color/green-cool/30v"
                             }
@@ -3186,7 +3186,7 @@
                             "hex": "#00a91c"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-cool-40v",
                                 "figma": "!-usa/color/green-cool/40v"
                             }
@@ -3205,7 +3205,7 @@
                             "hex": "#008817"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-cool-50v",
                                 "figma": "!-usa/color/green-cool/50v"
                             }
@@ -3224,7 +3224,7 @@
                             "hex": "#216e1f"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-cool-60v",
                                 "figma": "!-usa/color/green-cool/60v"
                             }
@@ -3243,7 +3243,7 @@
                             "hex": "#154c21"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-cool-70v",
                                 "figma": "!-usa/color/green-cool/70v"
                             }
@@ -3262,7 +3262,7 @@
                             "hex": "#19311e"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-cool-80v",
                                 "figma": "!-usa/color/green-cool/80v"
                             }
@@ -3283,7 +3283,7 @@
                             "hex": "#f1f4d7"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-warm-5",
                                 "figma": "!-usa/color/green-warm/5"
                             }
@@ -3302,7 +3302,7 @@
                             "hex": "#e7eab7"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-warm-10",
                                 "figma": "!-usa/color/green-warm/10"
                             }
@@ -3321,7 +3321,7 @@
                             "hex": "#cbd17a"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-warm-20",
                                 "figma": "!-usa/color/green-warm/20"
                             }
@@ -3340,7 +3340,7 @@
                             "hex": "#a6b557"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-warm-30",
                                 "figma": "!-usa/color/green-warm/30"
                             }
@@ -3359,7 +3359,7 @@
                             "hex": "#8a984b"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-warm-40",
                                 "figma": "!-usa/color/green-warm/40"
                             }
@@ -3378,7 +3378,7 @@
                             "hex": "#6f7a41"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-warm-50",
                                 "figma": "!-usa/color/green-warm/50"
                             }
@@ -3397,7 +3397,7 @@
                             "hex": "#5a5f38"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-warm-60",
                                 "figma": "!-usa/color/green-warm/60"
                             }
@@ -3416,7 +3416,7 @@
                             "hex": "#45472f"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-warm-70",
                                 "figma": "!-usa/color/green-warm/70"
                             }
@@ -3435,7 +3435,7 @@
                             "hex": "#2d2f21"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-warm-80",
                                 "figma": "!-usa/color/green-warm/80"
                             }
@@ -3454,7 +3454,7 @@
                             "hex": "#171712"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-warm-90",
                                 "figma": "!-usa/color/green-warm/90"
                             }
@@ -3473,7 +3473,7 @@
                             "hex": "#f5fbc1"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-warm-5v",
                                 "figma": "!-usa/color/green-warm/5v"
                             }
@@ -3492,7 +3492,7 @@
                             "hex": "#e7f434"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-warm-10v",
                                 "figma": "!-usa/color/green-warm/10v"
                             }
@@ -3511,7 +3511,7 @@
                             "hex": "#c5d30a"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-warm-20v",
                                 "figma": "!-usa/color/green-warm/20v"
                             }
@@ -3530,7 +3530,7 @@
                             "hex": "#a3b72c"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-warm-30v",
                                 "figma": "!-usa/color/green-warm/30v"
                             }
@@ -3549,7 +3549,7 @@
                             "hex": "#7e9c1d"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-warm-40v",
                                 "figma": "!-usa/color/green-warm/40v"
                             }
@@ -3568,7 +3568,7 @@
                             "hex": "#6a7d00"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-warm-50v",
                                 "figma": "!-usa/color/green-warm/50v"
                             }
@@ -3587,7 +3587,7 @@
                             "hex": "#5a6613"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-warm-60v",
                                 "figma": "!-usa/color/green-warm/60v"
                             }
@@ -3606,7 +3606,7 @@
                             "hex": "#4b4e10"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-warm-70v",
                                 "figma": "!-usa/color/green-warm/70v"
                             }
@@ -3625,7 +3625,7 @@
                             "hex": "#38380b"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-green-warm-80v",
                                 "figma": "!-usa/color/green-warm/80v"
                             }
@@ -3646,7 +3646,7 @@
                             "hex": "#dbf6ed"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-mint-5",
                                 "figma": "!-usa/color/mint/5"
                             }
@@ -3665,7 +3665,7 @@
                             "hex": "#c7efe2"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-mint-10",
                                 "figma": "!-usa/color/mint/10"
                             }
@@ -3684,7 +3684,7 @@
                             "hex": "#92d9bb"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-mint-20",
                                 "figma": "!-usa/color/mint/20"
                             }
@@ -3703,7 +3703,7 @@
                             "hex": "#5abf95"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-mint-30",
                                 "figma": "!-usa/color/mint/30"
                             }
@@ -3722,7 +3722,7 @@
                             "hex": "#34a37e"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-mint-40",
                                 "figma": "!-usa/color/mint/40"
                             }
@@ -3741,7 +3741,7 @@
                             "hex": "#2e8367"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-mint-50",
                                 "figma": "!-usa/color/mint/50"
                             }
@@ -3760,7 +3760,7 @@
                             "hex": "#286846"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-mint-60",
                                 "figma": "!-usa/color/mint/60"
                             }
@@ -3779,7 +3779,7 @@
                             "hex": "#204e34"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-mint-70",
                                 "figma": "!-usa/color/mint/70"
                             }
@@ -3798,7 +3798,7 @@
                             "hex": "#193324"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-mint-80",
                                 "figma": "!-usa/color/mint/80"
                             }
@@ -3817,7 +3817,7 @@
                             "hex": "#0d1a12"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-mint-90",
                                 "figma": "!-usa/color/mint/90"
                             }
@@ -3836,7 +3836,7 @@
                             "hex": "#c9fbeb"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-mint-5v",
                                 "figma": "!-usa/color/mint/5v"
                             }
@@ -3855,7 +3855,7 @@
                             "hex": "#83fcd4"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-mint-10v",
                                 "figma": "!-usa/color/mint/10v"
                             }
@@ -3874,7 +3874,7 @@
                             "hex": "#0ceda6"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-mint-20v",
                                 "figma": "!-usa/color/mint/20v"
                             }
@@ -3893,7 +3893,7 @@
                             "hex": "#04c585"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-mint-30v",
                                 "figma": "!-usa/color/mint/30v"
                             }
@@ -3912,7 +3912,7 @@
                             "hex": "#00a871"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-mint-40v",
                                 "figma": "!-usa/color/mint/40v"
                             }
@@ -3931,7 +3931,7 @@
                             "hex": "#008659"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-mint-50v",
                                 "figma": "!-usa/color/mint/50v"
                             }
@@ -3950,7 +3950,7 @@
                             "hex": "#146947"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-mint-60v",
                                 "figma": "!-usa/color/mint/60v"
                             }
@@ -3969,7 +3969,7 @@
                             "hex": "#0c4e29"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-mint-70v",
                                 "figma": "!-usa/color/mint/70v"
                             }
@@ -3988,7 +3988,7 @@
                             "hex": "#0d351e"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-mint-80v",
                                 "figma": "!-usa/color/mint/80v"
                             }
@@ -4009,7 +4009,7 @@
                             "hex": "#e0f7f6"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-mint-cool-5",
                                 "figma": "!-usa/color/mint-cool/5"
                             }
@@ -4028,7 +4028,7 @@
                             "hex": "#c4eeeb"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-mint-cool-10",
                                 "figma": "!-usa/color/mint-cool/10"
                             }
@@ -4047,7 +4047,7 @@
                             "hex": "#9bd4cf"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-mint-cool-20",
                                 "figma": "!-usa/color/mint-cool/20"
                             }
@@ -4066,7 +4066,7 @@
                             "hex": "#6fbab3"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-mint-cool-30",
                                 "figma": "!-usa/color/mint-cool/30"
                             }
@@ -4085,7 +4085,7 @@
                             "hex": "#4f9e99"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-mint-cool-40",
                                 "figma": "!-usa/color/mint-cool/40"
                             }
@@ -4104,7 +4104,7 @@
                             "hex": "#40807e"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-mint-cool-50",
                                 "figma": "!-usa/color/mint-cool/50"
                             }
@@ -4123,7 +4123,7 @@
                             "hex": "#376462"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-mint-cool-60",
                                 "figma": "!-usa/color/mint-cool/60"
                             }
@@ -4142,7 +4142,7 @@
                             "hex": "#2a4b45"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-mint-cool-70",
                                 "figma": "!-usa/color/mint-cool/70"
                             }
@@ -4161,7 +4161,7 @@
                             "hex": "#203131"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-mint-cool-80",
                                 "figma": "!-usa/color/mint-cool/80"
                             }
@@ -4180,7 +4180,7 @@
                             "hex": "#111818"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-mint-cool-90",
                                 "figma": "!-usa/color/mint-cool/90"
                             }
@@ -4199,7 +4199,7 @@
                             "hex": "#d5fbf3"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-mint-cool-5v",
                                 "figma": "!-usa/color/mint-cool/5v"
                             }
@@ -4218,7 +4218,7 @@
                             "hex": "#7efbe1"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-mint-cool-10v",
                                 "figma": "!-usa/color/mint-cool/10v"
                             }
@@ -4237,7 +4237,7 @@
                             "hex": "#29e1cb"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-mint-cool-20v",
                                 "figma": "!-usa/color/mint-cool/20v"
                             }
@@ -4256,7 +4256,7 @@
                             "hex": "#1dc2ae"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-mint-cool-30v",
                                 "figma": "!-usa/color/mint-cool/30v"
                             }
@@ -4275,7 +4275,7 @@
                             "hex": "#00a398"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-mint-cool-40v",
                                 "figma": "!-usa/color/mint-cool/40v"
                             }
@@ -4294,7 +4294,7 @@
                             "hex": "#008480"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-mint-cool-50v",
                                 "figma": "!-usa/color/mint-cool/50v"
                             }
@@ -4313,7 +4313,7 @@
                             "hex": "#0f6460"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-mint-cool-60v",
                                 "figma": "!-usa/color/mint-cool/60v"
                             }
@@ -4332,7 +4332,7 @@
                             "hex": "#0b4b3f"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-mint-cool-70v",
                                 "figma": "!-usa/color/mint-cool/70v"
                             }
@@ -4351,7 +4351,7 @@
                             "hex": "#123131"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-mint-cool-80v",
                                 "figma": "!-usa/color/mint-cool/80v"
                             }
@@ -4372,7 +4372,7 @@
                             "hex": "#e7f6f8"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-cyan-5",
                                 "figma": "!-usa/color/cyan/5"
                             }
@@ -4391,7 +4391,7 @@
                             "hex": "#ccecf2"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-cyan-10",
                                 "figma": "!-usa/color/cyan/10"
                             }
@@ -4410,7 +4410,7 @@
                             "hex": "#99deea"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-cyan-20",
                                 "figma": "!-usa/color/cyan/20"
                             }
@@ -4429,7 +4429,7 @@
                             "hex": "#5dc0d1"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-cyan-30",
                                 "figma": "!-usa/color/cyan/30"
                             }
@@ -4448,7 +4448,7 @@
                             "hex": "#449dac"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-cyan-40",
                                 "figma": "!-usa/color/cyan/40"
                             }
@@ -4467,7 +4467,7 @@
                             "hex": "#168092"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-cyan-50",
                                 "figma": "!-usa/color/cyan/50"
                             }
@@ -4486,7 +4486,7 @@
                             "hex": "#2a646d"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-cyan-60",
                                 "figma": "!-usa/color/cyan/60"
                             }
@@ -4505,7 +4505,7 @@
                             "hex": "#2c4a4e"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-cyan-70",
                                 "figma": "!-usa/color/cyan/70"
                             }
@@ -4524,7 +4524,7 @@
                             "hex": "#203133"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-cyan-80",
                                 "figma": "!-usa/color/cyan/80"
                             }
@@ -4543,7 +4543,7 @@
                             "hex": "#111819"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-cyan-90",
                                 "figma": "!-usa/color/cyan/90"
                             }
@@ -4562,7 +4562,7 @@
                             "hex": "#e5faff"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-cyan-5v",
                                 "figma": "!-usa/color/cyan/5v"
                             }
@@ -4581,7 +4581,7 @@
                             "hex": "#a8f2ff"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-cyan-10v",
                                 "figma": "!-usa/color/cyan/10v"
                             }
@@ -4600,7 +4600,7 @@
                             "hex": "#52daf2"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-cyan-20v",
                                 "figma": "!-usa/color/cyan/20v"
                             }
@@ -4619,7 +4619,7 @@
                             "hex": "#00bde3"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-cyan-30v",
                                 "figma": "!-usa/color/cyan/30v"
                             }
@@ -4638,7 +4638,7 @@
                             "hex": "#009ec1"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-cyan-40v",
                                 "figma": "!-usa/color/cyan/40v"
                             }
@@ -4657,7 +4657,7 @@
                             "hex": "#0081a1"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-cyan-50v",
                                 "figma": "!-usa/color/cyan/50v"
                             }
@@ -4676,7 +4676,7 @@
                             "hex": "#00687d"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-cyan-60v",
                                 "figma": "!-usa/color/cyan/60v"
                             }
@@ -4695,7 +4695,7 @@
                             "hex": "#0e4f5c"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-cyan-70v",
                                 "figma": "!-usa/color/cyan/70v"
                             }
@@ -4714,7 +4714,7 @@
                             "hex": "#093b44"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-cyan-80v",
                                 "figma": "!-usa/color/cyan/80v"
                             }
@@ -4735,7 +4735,7 @@
                             "hex": "#eff6fb"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-5",
                                 "figma": "!-usa/color/blue/5"
                             }
@@ -4754,7 +4754,7 @@
                             "hex": "#d9e8f6"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-10",
                                 "figma": "!-usa/color/blue/10"
                             }
@@ -4773,7 +4773,7 @@
                             "hex": "#aacdec"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-20",
                                 "figma": "!-usa/color/blue/20"
                             }
@@ -4792,7 +4792,7 @@
                             "hex": "#73b3e7"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-30",
                                 "figma": "!-usa/color/blue/30"
                             }
@@ -4811,7 +4811,7 @@
                             "hex": "#4f97d1"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-40",
                                 "figma": "!-usa/color/blue/40"
                             }
@@ -4830,7 +4830,7 @@
                             "hex": "#2378c3"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-50",
                                 "figma": "!-usa/color/blue/50"
                             }
@@ -4849,7 +4849,7 @@
                             "hex": "#2c608a"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-60",
                                 "figma": "!-usa/color/blue/60"
                             }
@@ -4868,7 +4868,7 @@
                             "hex": "#274863"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-70",
                                 "figma": "!-usa/color/blue/70"
                             }
@@ -4887,7 +4887,7 @@
                             "hex": "#1f303e"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-80",
                                 "figma": "!-usa/color/blue/80"
                             }
@@ -4906,7 +4906,7 @@
                             "hex": "#11181d"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-90",
                                 "figma": "!-usa/color/blue/90"
                             }
@@ -4925,7 +4925,7 @@
                             "hex": "#e8f5ff"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-5v",
                                 "figma": "!-usa/color/blue/5v"
                             }
@@ -4944,7 +4944,7 @@
                             "hex": "#cfe8ff"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-10v",
                                 "figma": "!-usa/color/blue/10v"
                             }
@@ -4963,7 +4963,7 @@
                             "hex": "#a1d3ff"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-20v",
                                 "figma": "!-usa/color/blue/20v"
                             }
@@ -4982,7 +4982,7 @@
                             "hex": "#58b4ff"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-30v",
                                 "figma": "!-usa/color/blue/30v"
                             }
@@ -5001,7 +5001,7 @@
                             "hex": "#2491ff"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-40v",
                                 "figma": "!-usa/color/blue/40v"
                             }
@@ -5020,7 +5020,7 @@
                             "hex": "#0076d6"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-50v",
                                 "figma": "!-usa/color/blue/50v"
                             }
@@ -5039,7 +5039,7 @@
                             "hex": "#005ea2"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-60v",
                                 "figma": "!-usa/color/blue/60v"
                             }
@@ -5058,7 +5058,7 @@
                             "hex": "#0b4778"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-70v",
                                 "figma": "!-usa/color/blue/70v"
                             }
@@ -5077,7 +5077,7 @@
                             "hex": "#112f4e"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-80v",
                                 "figma": "!-usa/color/blue/80v"
                             }
@@ -5098,7 +5098,7 @@
                             "hex": "#e7f2f5"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-cool-5",
                                 "figma": "!-usa/color/blue-cool/5"
                             }
@@ -5117,7 +5117,7 @@
                             "hex": "#dae9ee"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-cool-10",
                                 "figma": "!-usa/color/blue-cool/10"
                             }
@@ -5136,7 +5136,7 @@
                             "hex": "#adcfdc"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-cool-20",
                                 "figma": "!-usa/color/blue-cool/20"
                             }
@@ -5155,7 +5155,7 @@
                             "hex": "#82b4c9"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-cool-30",
                                 "figma": "!-usa/color/blue-cool/30"
                             }
@@ -5174,7 +5174,7 @@
                             "hex": "#6499af"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-cool-40",
                                 "figma": "!-usa/color/blue-cool/40"
                             }
@@ -5193,7 +5193,7 @@
                             "hex": "#3a7d95"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-cool-50",
                                 "figma": "!-usa/color/blue-cool/50"
                             }
@@ -5212,7 +5212,7 @@
                             "hex": "#2e6276"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-cool-60",
                                 "figma": "!-usa/color/blue-cool/60"
                             }
@@ -5231,7 +5231,7 @@
                             "hex": "#224a58"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-cool-70",
                                 "figma": "!-usa/color/blue-cool/70"
                             }
@@ -5250,7 +5250,7 @@
                             "hex": "#14333d"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-cool-80",
                                 "figma": "!-usa/color/blue-cool/80"
                             }
@@ -5269,7 +5269,7 @@
                             "hex": "#0f191c"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-cool-90",
                                 "figma": "!-usa/color/blue-cool/90"
                             }
@@ -5288,7 +5288,7 @@
                             "hex": "#e1f3f8"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-cool-5v",
                                 "figma": "!-usa/color/blue-cool/5v"
                             }
@@ -5307,7 +5307,7 @@
                             "hex": "#c3ebfa"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-cool-10v",
                                 "figma": "!-usa/color/blue-cool/10v"
                             }
@@ -5326,7 +5326,7 @@
                             "hex": "#97d4ea"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-cool-20v",
                                 "figma": "!-usa/color/blue-cool/20v"
                             }
@@ -5345,7 +5345,7 @@
                             "hex": "#59b9de"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-cool-30v",
                                 "figma": "!-usa/color/blue-cool/30v"
                             }
@@ -5364,7 +5364,7 @@
                             "hex": "#28a0cb"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-cool-40v",
                                 "figma": "!-usa/color/blue-cool/40v"
                             }
@@ -5383,7 +5383,7 @@
                             "hex": "#0d7ea2"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-cool-50v",
                                 "figma": "!-usa/color/blue-cool/50v"
                             }
@@ -5402,7 +5402,7 @@
                             "hex": "#07648d"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-cool-60v",
                                 "figma": "!-usa/color/blue-cool/60v"
                             }
@@ -5421,7 +5421,7 @@
                             "hex": "#074b69"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-cool-70v",
                                 "figma": "!-usa/color/blue-cool/70v"
                             }
@@ -5440,7 +5440,7 @@
                             "hex": "#002d3f"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-cool-80v",
                                 "figma": "!-usa/color/blue-cool/80v"
                             }
@@ -5461,7 +5461,7 @@
                             "hex": "#ecf1f7"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-warm-5",
                                 "figma": "!-usa/color/blue-warm/5"
                             }
@@ -5480,7 +5480,7 @@
                             "hex": "#e1e7f1"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-warm-10",
                                 "figma": "!-usa/color/blue-warm/10"
                             }
@@ -5499,7 +5499,7 @@
                             "hex": "#bbcae4"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-warm-20",
                                 "figma": "!-usa/color/blue-warm/20"
                             }
@@ -5518,7 +5518,7 @@
                             "hex": "#98afd2"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-warm-30",
                                 "figma": "!-usa/color/blue-warm/30"
                             }
@@ -5537,7 +5537,7 @@
                             "hex": "#7292c7"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-warm-40",
                                 "figma": "!-usa/color/blue-warm/40"
                             }
@@ -5556,7 +5556,7 @@
                             "hex": "#4a77b4"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-warm-50",
                                 "figma": "!-usa/color/blue-warm/50"
                             }
@@ -5575,7 +5575,7 @@
                             "hex": "#345d96"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-warm-60",
                                 "figma": "!-usa/color/blue-warm/60"
                             }
@@ -5594,7 +5594,7 @@
                             "hex": "#2f4668"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-warm-70",
                                 "figma": "!-usa/color/blue-warm/70"
                             }
@@ -5613,7 +5613,7 @@
                             "hex": "#252f3e"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-warm-80",
                                 "figma": "!-usa/color/blue-warm/80"
                             }
@@ -5632,7 +5632,7 @@
                             "hex": "#13171f"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-warm-90",
                                 "figma": "!-usa/color/blue-warm/90"
                             }
@@ -5651,7 +5651,7 @@
                             "hex": "#edf5ff"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-warm-5v",
                                 "figma": "!-usa/color/blue-warm/5v"
                             }
@@ -5670,7 +5670,7 @@
                             "hex": "#d4e5ff"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-warm-10v",
                                 "figma": "!-usa/color/blue-warm/10v"
                             }
@@ -5689,7 +5689,7 @@
                             "hex": "#adcdff"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-warm-20v",
                                 "figma": "!-usa/color/blue-warm/20v"
                             }
@@ -5708,7 +5708,7 @@
                             "hex": "#81aefc"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-warm-30v",
                                 "figma": "!-usa/color/blue-warm/30v"
                             }
@@ -5727,7 +5727,7 @@
                             "hex": "#5994f6"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-warm-40v",
                                 "figma": "!-usa/color/blue-warm/40v"
                             }
@@ -5746,7 +5746,7 @@
                             "hex": "#2672de"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-warm-50v",
                                 "figma": "!-usa/color/blue-warm/50v"
                             }
@@ -5765,7 +5765,7 @@
                             "hex": "#0050d8"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-warm-60v",
                                 "figma": "!-usa/color/blue-warm/60v"
                             }
@@ -5784,7 +5784,7 @@
                             "hex": "#1a4480"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-warm-70v",
                                 "figma": "!-usa/color/blue-warm/70v"
                             }
@@ -5803,7 +5803,7 @@
                             "hex": "#162e51"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-blue-warm-80v",
                                 "figma": "!-usa/color/blue-warm/80v"
                             }
@@ -5824,7 +5824,7 @@
                             "hex": "#efeff8"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-5",
                                 "figma": "!-usa/color/indigo/5"
                             }
@@ -5843,7 +5843,7 @@
                             "hex": "#e5e4fa"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-10",
                                 "figma": "!-usa/color/indigo/10"
                             }
@@ -5862,7 +5862,7 @@
                             "hex": "#c5c5f3"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-20",
                                 "figma": "!-usa/color/indigo/20"
                             }
@@ -5881,7 +5881,7 @@
                             "hex": "#a5a8eb"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-30",
                                 "figma": "!-usa/color/indigo/30"
                             }
@@ -5900,7 +5900,7 @@
                             "hex": "#8889db"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-40",
                                 "figma": "!-usa/color/indigo/40"
                             }
@@ -5919,7 +5919,7 @@
                             "hex": "#676cc8"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-50",
                                 "figma": "!-usa/color/indigo/50"
                             }
@@ -5938,7 +5938,7 @@
                             "hex": "#4d52af"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-60",
                                 "figma": "!-usa/color/indigo/60"
                             }
@@ -5957,7 +5957,7 @@
                             "hex": "#3d4076"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-70",
                                 "figma": "!-usa/color/indigo/70"
                             }
@@ -5976,7 +5976,7 @@
                             "hex": "#2b2c40"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-80",
                                 "figma": "!-usa/color/indigo/80"
                             }
@@ -5995,7 +5995,7 @@
                             "hex": "#16171f"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-90",
                                 "figma": "!-usa/color/indigo/90"
                             }
@@ -6014,7 +6014,7 @@
                             "hex": "#f0f0ff"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-5v",
                                 "figma": "!-usa/color/indigo/5v"
                             }
@@ -6033,7 +6033,7 @@
                             "hex": "#e0e0ff"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-10v",
                                 "figma": "!-usa/color/indigo/10v"
                             }
@@ -6052,7 +6052,7 @@
                             "hex": "#ccceff"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-20v",
                                 "figma": "!-usa/color/indigo/20v"
                             }
@@ -6071,7 +6071,7 @@
                             "hex": "#a3a7fa"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-30v",
                                 "figma": "!-usa/color/indigo/30v"
                             }
@@ -6090,7 +6090,7 @@
                             "hex": "#8289ff"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-40v",
                                 "figma": "!-usa/color/indigo/40v"
                             }
@@ -6109,7 +6109,7 @@
                             "hex": "#656bd7"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-50v",
                                 "figma": "!-usa/color/indigo/50v"
                             }
@@ -6128,7 +6128,7 @@
                             "hex": "#4a50c4"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-60v",
                                 "figma": "!-usa/color/indigo/60v"
                             }
@@ -6147,7 +6147,7 @@
                             "hex": "#3333a3"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-70v",
                                 "figma": "!-usa/color/indigo/70v"
                             }
@@ -6166,7 +6166,7 @@
                             "hex": "#212463"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-80v",
                                 "figma": "!-usa/color/indigo/80v"
                             }
@@ -6187,7 +6187,7 @@
                             "hex": "#eef0f9"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-cool-5",
                                 "figma": "!-usa/color/indigo-cool/5"
                             }
@@ -6206,7 +6206,7 @@
                             "hex": "#e1e6f9"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-cool-10",
                                 "figma": "!-usa/color/indigo-cool/10"
                             }
@@ -6225,7 +6225,7 @@
                             "hex": "#bbc8f5"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-cool-20",
                                 "figma": "!-usa/color/indigo-cool/20"
                             }
@@ -6244,7 +6244,7 @@
                             "hex": "#96abee"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-cool-30",
                                 "figma": "!-usa/color/indigo-cool/30"
                             }
@@ -6263,7 +6263,7 @@
                             "hex": "#6b8ee8"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-cool-40",
                                 "figma": "!-usa/color/indigo-cool/40"
                             }
@@ -6282,7 +6282,7 @@
                             "hex": "#496fd8"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-cool-50",
                                 "figma": "!-usa/color/indigo-cool/50"
                             }
@@ -6301,7 +6301,7 @@
                             "hex": "#3f57a6"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-cool-60",
                                 "figma": "!-usa/color/indigo-cool/60"
                             }
@@ -6320,7 +6320,7 @@
                             "hex": "#374274"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-cool-70",
                                 "figma": "!-usa/color/indigo-cool/70"
                             }
@@ -6339,7 +6339,7 @@
                             "hex": "#292d42"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-cool-80",
                                 "figma": "!-usa/color/indigo-cool/80"
                             }
@@ -6358,7 +6358,7 @@
                             "hex": "#151622"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-cool-90",
                                 "figma": "!-usa/color/indigo-cool/90"
                             }
@@ -6377,7 +6377,7 @@
                             "hex": "#edf0ff"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-cool-5v",
                                 "figma": "!-usa/color/indigo-cool/5v"
                             }
@@ -6396,7 +6396,7 @@
                             "hex": "#dee5ff"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-cool-10v",
                                 "figma": "!-usa/color/indigo-cool/10v"
                             }
@@ -6415,7 +6415,7 @@
                             "hex": "#b8c8ff"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-cool-20v",
                                 "figma": "!-usa/color/indigo-cool/20v"
                             }
@@ -6434,7 +6434,7 @@
                             "hex": "#94adff"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-cool-30v",
                                 "figma": "!-usa/color/indigo-cool/30v"
                             }
@@ -6453,7 +6453,7 @@
                             "hex": "#628ef4"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-cool-40v",
                                 "figma": "!-usa/color/indigo-cool/40v"
                             }
@@ -6472,7 +6472,7 @@
                             "hex": "#4866ff"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-cool-50v",
                                 "figma": "!-usa/color/indigo-cool/50v"
                             }
@@ -6491,7 +6491,7 @@
                             "hex": "#3e4ded"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-cool-60v",
                                 "figma": "!-usa/color/indigo-cool/60v"
                             }
@@ -6510,7 +6510,7 @@
                             "hex": "#222fbf"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-cool-70v",
                                 "figma": "!-usa/color/indigo-cool/70v"
                             }
@@ -6529,7 +6529,7 @@
                             "hex": "#1b2b85"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-cool-80v",
                                 "figma": "!-usa/color/indigo-cool/80v"
                             }
@@ -6550,7 +6550,7 @@
                             "hex": "#f1eff7"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-warm-5",
                                 "figma": "!-usa/color/indigo-warm/5"
                             }
@@ -6569,7 +6569,7 @@
                             "hex": "#e7e3fa"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-warm-10",
                                 "figma": "!-usa/color/indigo-warm/10"
                             }
@@ -6588,7 +6588,7 @@
                             "hex": "#cbc4f2"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-warm-20",
                                 "figma": "!-usa/color/indigo-warm/20"
                             }
@@ -6607,7 +6607,7 @@
                             "hex": "#afa5e8"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-warm-30",
                                 "figma": "!-usa/color/indigo-warm/30"
                             }
@@ -6626,7 +6626,7 @@
                             "hex": "#9287d8"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-warm-40",
                                 "figma": "!-usa/color/indigo-warm/40"
                             }
@@ -6645,7 +6645,7 @@
                             "hex": "#7665d1"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-warm-50",
                                 "figma": "!-usa/color/indigo-warm/50"
                             }
@@ -6664,7 +6664,7 @@
                             "hex": "#5e519e"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-warm-60",
                                 "figma": "!-usa/color/indigo-warm/60"
                             }
@@ -6683,7 +6683,7 @@
                             "hex": "#453c7b"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-warm-70",
                                 "figma": "!-usa/color/indigo-warm/70"
                             }
@@ -6702,7 +6702,7 @@
                             "hex": "#2e2c40"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-warm-80",
                                 "figma": "!-usa/color/indigo-warm/80"
                             }
@@ -6721,7 +6721,7 @@
                             "hex": "#18161d"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-warm-90",
                                 "figma": "!-usa/color/indigo-warm/90"
                             }
@@ -6740,7 +6740,7 @@
                             "hex": "#f5f2ff"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-warm-5v",
                                 "figma": "!-usa/color/indigo-warm/5v"
                             }
@@ -6759,7 +6759,7 @@
                             "hex": "#e4deff"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-warm-10v",
                                 "figma": "!-usa/color/indigo-warm/10v"
                             }
@@ -6778,7 +6778,7 @@
                             "hex": "#cfc4fd"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-warm-20v",
                                 "figma": "!-usa/color/indigo-warm/20v"
                             }
@@ -6797,7 +6797,7 @@
                             "hex": "#b69fff"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-warm-30v",
                                 "figma": "!-usa/color/indigo-warm/30v"
                             }
@@ -6816,7 +6816,7 @@
                             "hex": "#967efb"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-warm-40v",
                                 "figma": "!-usa/color/indigo-warm/40v"
                             }
@@ -6835,7 +6835,7 @@
                             "hex": "#745fe9"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-warm-50v",
                                 "figma": "!-usa/color/indigo-warm/50v"
                             }
@@ -6854,7 +6854,7 @@
                             "hex": "#5942d2"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-warm-60v",
                                 "figma": "!-usa/color/indigo-warm/60v"
                             }
@@ -6873,7 +6873,7 @@
                             "hex": "#3d2c9d"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-warm-70v",
                                 "figma": "!-usa/color/indigo-warm/70v"
                             }
@@ -6892,7 +6892,7 @@
                             "hex": "#261f5b"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-indigo-warm-80v",
                                 "figma": "!-usa/color/indigo-warm/80v"
                             }
@@ -6913,7 +6913,7 @@
                             "hex": "#f4f1f9"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-violet-5",
                                 "figma": "!-usa/color/violet/5"
                             }
@@ -6932,7 +6932,7 @@
                             "hex": "#ebe3f9"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-violet-10",
                                 "figma": "!-usa/color/violet/10"
                             }
@@ -6951,7 +6951,7 @@
                             "hex": "#d0c3e9"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-violet-20",
                                 "figma": "!-usa/color/violet/20"
                             }
@@ -6970,7 +6970,7 @@
                             "hex": "#b8a2e3"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-violet-30",
                                 "figma": "!-usa/color/violet/30"
                             }
@@ -6989,7 +6989,7 @@
                             "hex": "#9d84d2"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-violet-40",
                                 "figma": "!-usa/color/violet/40"
                             }
@@ -7008,7 +7008,7 @@
                             "hex": "#8168b3"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-violet-50",
                                 "figma": "!-usa/color/violet/50"
                             }
@@ -7027,7 +7027,7 @@
                             "hex": "#665190"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-violet-60",
                                 "figma": "!-usa/color/violet/60"
                             }
@@ -7046,7 +7046,7 @@
                             "hex": "#4c3d69"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-violet-70",
                                 "figma": "!-usa/color/violet/70"
                             }
@@ -7065,7 +7065,7 @@
                             "hex": "#312b3f"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-violet-80",
                                 "figma": "!-usa/color/violet/80"
                             }
@@ -7084,7 +7084,7 @@
                             "hex": "#18161d"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-violet-90",
                                 "figma": "!-usa/color/violet/90"
                             }
@@ -7103,7 +7103,7 @@
                             "hex": "#f7f2ff"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-violet-5v",
                                 "figma": "!-usa/color/violet/5v"
                             }
@@ -7122,7 +7122,7 @@
                             "hex": "#ede3ff"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-violet-10v",
                                 "figma": "!-usa/color/violet/10v"
                             }
@@ -7141,7 +7141,7 @@
                             "hex": "#d5bfff"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-violet-20v",
                                 "figma": "!-usa/color/violet/20v"
                             }
@@ -7160,7 +7160,7 @@
                             "hex": "#c39deb"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-violet-30v",
                                 "figma": "!-usa/color/violet/30v"
                             }
@@ -7179,7 +7179,7 @@
                             "hex": "#ad79e9"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-violet-40v",
                                 "figma": "!-usa/color/violet/40v"
                             }
@@ -7198,7 +7198,7 @@
                             "hex": "#9355dc"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-violet-50v",
                                 "figma": "!-usa/color/violet/50v"
                             }
@@ -7217,7 +7217,7 @@
                             "hex": "#783cb9"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-violet-60v",
                                 "figma": "!-usa/color/violet/60v"
                             }
@@ -7236,7 +7236,7 @@
                             "hex": "#54278f"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-violet-70v",
                                 "figma": "!-usa/color/violet/70v"
                             }
@@ -7255,7 +7255,7 @@
                             "hex": "#39215e"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-violet-80v",
                                 "figma": "!-usa/color/violet/80v"
                             }
@@ -7276,7 +7276,7 @@
                             "hex": "#f8f0f9"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-violet-warm-5",
                                 "figma": "!-usa/color/violet-warm/5"
                             }
@@ -7295,7 +7295,7 @@
                             "hex": "#f6dff8"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-violet-warm-10",
                                 "figma": "!-usa/color/violet-warm/10"
                             }
@@ -7314,7 +7314,7 @@
                             "hex": "#e2bee4"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-violet-warm-20",
                                 "figma": "!-usa/color/violet-warm/20"
                             }
@@ -7333,7 +7333,7 @@
                             "hex": "#d29ad8"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-violet-warm-30",
                                 "figma": "!-usa/color/violet-warm/30"
                             }
@@ -7352,7 +7352,7 @@
                             "hex": "#bf77c8"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-violet-warm-40",
                                 "figma": "!-usa/color/violet-warm/40"
                             }
@@ -7371,7 +7371,7 @@
                             "hex": "#b04abd"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-violet-warm-50",
                                 "figma": "!-usa/color/violet-warm/50"
                             }
@@ -7390,7 +7390,7 @@
                             "hex": "#864381"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-violet-warm-60",
                                 "figma": "!-usa/color/violet-warm/60"
                             }
@@ -7409,7 +7409,7 @@
                             "hex": "#5c395a"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-violet-warm-70",
                                 "figma": "!-usa/color/violet-warm/70"
                             }
@@ -7428,7 +7428,7 @@
                             "hex": "#382936"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-violet-warm-80",
                                 "figma": "!-usa/color/violet-warm/80"
                             }
@@ -7447,7 +7447,7 @@
                             "hex": "#1b151b"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-violet-warm-90",
                                 "figma": "!-usa/color/violet-warm/90"
                             }
@@ -7466,7 +7466,7 @@
                             "hex": "#fef2ff"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-violet-warm-5v",
                                 "figma": "!-usa/color/violet-warm/5v"
                             }
@@ -7485,7 +7485,7 @@
                             "hex": "#fbdcff"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-violet-warm-10v",
                                 "figma": "!-usa/color/violet-warm/10v"
                             }
@@ -7504,7 +7504,7 @@
                             "hex": "#f4b2ff"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-violet-warm-20v",
                                 "figma": "!-usa/color/violet-warm/20v"
                             }
@@ -7523,7 +7523,7 @@
                             "hex": "#ee83ff"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-violet-warm-30v",
                                 "figma": "!-usa/color/violet-warm/30v"
                             }
@@ -7542,7 +7542,7 @@
                             "hex": "#d85bef"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-violet-warm-40v",
                                 "figma": "!-usa/color/violet-warm/40v"
                             }
@@ -7561,7 +7561,7 @@
                             "hex": "#be32d0"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-violet-warm-50v",
                                 "figma": "!-usa/color/violet-warm/50v"
                             }
@@ -7580,7 +7580,7 @@
                             "hex": "#93348c"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-violet-warm-60v",
                                 "figma": "!-usa/color/violet-warm/60v"
                             }
@@ -7599,7 +7599,7 @@
                             "hex": "#711e6c"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-violet-warm-70v",
                                 "figma": "!-usa/color/violet-warm/70v"
                             }
@@ -7618,7 +7618,7 @@
                             "hex": "#481441"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-violet-warm-80v",
                                 "figma": "!-usa/color/violet-warm/80v"
                             }
@@ -7639,7 +7639,7 @@
                             "hex": "#f9f0f2"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-magenta-5",
                                 "figma": "!-usa/color/magenta/5"
                             }
@@ -7658,7 +7658,7 @@
                             "hex": "#f6e1e8"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-magenta-10",
                                 "figma": "!-usa/color/magenta/10"
                             }
@@ -7677,7 +7677,7 @@
                             "hex": "#f0bbcc"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-magenta-20",
                                 "figma": "!-usa/color/magenta/20"
                             }
@@ -7696,7 +7696,7 @@
                             "hex": "#e895b3"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-magenta-30",
                                 "figma": "!-usa/color/magenta/30"
                             }
@@ -7715,7 +7715,7 @@
                             "hex": "#e0699f"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-magenta-40",
                                 "figma": "!-usa/color/magenta/40"
                             }
@@ -7734,7 +7734,7 @@
                             "hex": "#c84281"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-magenta-50",
                                 "figma": "!-usa/color/magenta/50"
                             }
@@ -7753,7 +7753,7 @@
                             "hex": "#8b4566"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-magenta-60",
                                 "figma": "!-usa/color/magenta/60"
                             }
@@ -7772,7 +7772,7 @@
                             "hex": "#66364b"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-magenta-70",
                                 "figma": "!-usa/color/magenta/70"
                             }
@@ -7791,7 +7791,7 @@
                             "hex": "#402731"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-magenta-80",
                                 "figma": "!-usa/color/magenta/80"
                             }
@@ -7810,7 +7810,7 @@
                             "hex": "#1b1617"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-magenta-90",
                                 "figma": "!-usa/color/magenta/90"
                             }
@@ -7829,7 +7829,7 @@
                             "hex": "#fff2f5"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-magenta-5v",
                                 "figma": "!-usa/color/magenta/5v"
                             }
@@ -7848,7 +7848,7 @@
                             "hex": "#ffddea"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-magenta-10v",
                                 "figma": "!-usa/color/magenta/10v"
                             }
@@ -7867,7 +7867,7 @@
                             "hex": "#ffb4cf"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-magenta-20v",
                                 "figma": "!-usa/color/magenta/20v"
                             }
@@ -7886,7 +7886,7 @@
                             "hex": "#ff87b2"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-magenta-30v",
                                 "figma": "!-usa/color/magenta/30v"
                             }
@@ -7905,7 +7905,7 @@
                             "hex": "#fd4496"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-magenta-40v",
                                 "figma": "!-usa/color/magenta/40v"
                             }
@@ -7924,7 +7924,7 @@
                             "hex": "#d72d79"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-magenta-50v",
                                 "figma": "!-usa/color/magenta/50v"
                             }
@@ -7943,7 +7943,7 @@
                             "hex": "#ab2165"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-magenta-60v",
                                 "figma": "!-usa/color/magenta/60v"
                             }
@@ -7962,7 +7962,7 @@
                             "hex": "#731f44"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-magenta-70v",
                                 "figma": "!-usa/color/magenta/70v"
                             }
@@ -7981,7 +7981,7 @@
                             "hex": "#4f172e"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-magenta-80v",
                                 "figma": "!-usa/color/magenta/80v"
                             }
@@ -8002,7 +8002,7 @@
                             "hex": "#fcfcfc"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gray-1",
                                 "figma": "!-usa/color/gray/1"
                             }
@@ -8021,7 +8021,7 @@
                             "hex": "#f9f9f9"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gray-2",
                                 "figma": "!-usa/color/gray/2"
                             }
@@ -8040,7 +8040,7 @@
                             "hex": "#f6f6f6"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gray-3",
                                 "figma": "!-usa/color/gray/3"
                             }
@@ -8059,7 +8059,7 @@
                             "hex": "#f3f3f3"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gray-4",
                                 "figma": "!-usa/color/gray/4"
                             }
@@ -8078,7 +8078,7 @@
                             "hex": "#f0f0f0"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gray-5",
                                 "figma": "!-usa/color/gray/5"
                             }
@@ -8097,7 +8097,7 @@
                             "hex": "#e6e6e6"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gray-10",
                                 "figma": "!-usa/color/gray/10"
                             }
@@ -8116,7 +8116,7 @@
                             "hex": "#c9c9c9"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gray-20",
                                 "figma": "!-usa/color/gray/20"
                             }
@@ -8135,7 +8135,7 @@
                             "hex": "#adadad"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gray-30",
                                 "figma": "!-usa/color/gray/30"
                             }
@@ -8154,7 +8154,7 @@
                             "hex": "#919191"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gray-40",
                                 "figma": "!-usa/color/gray/40"
                             }
@@ -8173,7 +8173,7 @@
                             "hex": "#757575"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gray-50",
                                 "figma": "!-usa/color/gray/50"
                             }
@@ -8192,7 +8192,7 @@
                             "hex": "#5c5c5c"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gray-60",
                                 "figma": "!-usa/color/gray/60"
                             }
@@ -8211,7 +8211,7 @@
                             "hex": "#454545"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gray-70",
                                 "figma": "!-usa/color/gray/70"
                             }
@@ -8230,7 +8230,7 @@
                             "hex": "#2e2e2e"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gray-80",
                                 "figma": "!-usa/color/gray/80"
                             }
@@ -8249,7 +8249,7 @@
                             "hex": "#1b1b1b"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gray-90",
                                 "figma": "!-usa/color/gray/90"
                             }
@@ -8270,7 +8270,7 @@
                             "hex": "#fbfcfd"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gray-cool-1",
                                 "figma": "!-usa/color/gray-cool/1"
                             }
@@ -8289,7 +8289,7 @@
                             "hex": "#f7f9fa"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gray-cool-2",
                                 "figma": "!-usa/color/gray-cool/2"
                             }
@@ -8308,7 +8308,7 @@
                             "hex": "#f5f6f7"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gray-cool-3",
                                 "figma": "!-usa/color/gray-cool/3"
                             }
@@ -8327,7 +8327,7 @@
                             "hex": "#f1f3f6"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gray-cool-4",
                                 "figma": "!-usa/color/gray-cool/4"
                             }
@@ -8346,7 +8346,7 @@
                             "hex": "#edeff0"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gray-cool-5",
                                 "figma": "!-usa/color/gray-cool/5"
                             }
@@ -8365,7 +8365,7 @@
                             "hex": "#dfe1e2"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gray-cool-10",
                                 "figma": "!-usa/color/gray-cool/10"
                             }
@@ -8384,7 +8384,7 @@
                             "hex": "#c6cace"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gray-cool-20",
                                 "figma": "!-usa/color/gray-cool/20"
                             }
@@ -8403,7 +8403,7 @@
                             "hex": "#a9aeb1"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gray-cool-30",
                                 "figma": "!-usa/color/gray-cool/30"
                             }
@@ -8422,7 +8422,7 @@
                             "hex": "#8d9297"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gray-cool-40",
                                 "figma": "!-usa/color/gray-cool/40"
                             }
@@ -8441,7 +8441,7 @@
                             "hex": "#71767a"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gray-cool-50",
                                 "figma": "!-usa/color/gray-cool/50"
                             }
@@ -8460,7 +8460,7 @@
                             "hex": "#565c65"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gray-cool-60",
                                 "figma": "!-usa/color/gray-cool/60"
                             }
@@ -8479,7 +8479,7 @@
                             "hex": "#3d4551"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gray-cool-70",
                                 "figma": "!-usa/color/gray-cool/70"
                             }
@@ -8498,7 +8498,7 @@
                             "hex": "#2d2e2f"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gray-cool-80",
                                 "figma": "!-usa/color/gray-cool/80"
                             }
@@ -8517,7 +8517,7 @@
                             "hex": "#1c1d1f"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gray-cool-90",
                                 "figma": "!-usa/color/gray-cool/90"
                             }
@@ -8538,7 +8538,7 @@
                             "hex": "#fcfcfb"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gray-warm-1",
                                 "figma": "!-usa/color/gray-warm/1"
                             }
@@ -8557,7 +8557,7 @@
                             "hex": "#f9f9f7"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gray-warm-2",
                                 "figma": "!-usa/color/gray-warm/2"
                             }
@@ -8576,7 +8576,7 @@
                             "hex": "#f6f6f2"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gray-warm-3",
                                 "figma": "!-usa/color/gray-warm/3"
                             }
@@ -8595,7 +8595,7 @@
                             "hex": "#f5f5f0"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gray-warm-4",
                                 "figma": "!-usa/color/gray-warm/4"
                             }
@@ -8614,7 +8614,7 @@
                             "hex": "#f0f0ec"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gray-warm-5",
                                 "figma": "!-usa/color/gray-warm/5"
                             }
@@ -8633,7 +8633,7 @@
                             "hex": "#e6e6e2"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gray-warm-10",
                                 "figma": "!-usa/color/gray-warm/10"
                             }
@@ -8652,7 +8652,7 @@
                             "hex": "#cac9c0"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gray-warm-20",
                                 "figma": "!-usa/color/gray-warm/20"
                             }
@@ -8671,7 +8671,7 @@
                             "hex": "#afaea2"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gray-warm-30",
                                 "figma": "!-usa/color/gray-warm/30"
                             }
@@ -8690,7 +8690,7 @@
                             "hex": "#929285"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gray-warm-40",
                                 "figma": "!-usa/color/gray-warm/40"
                             }
@@ -8709,7 +8709,7 @@
                             "hex": "#76766a"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gray-warm-50",
                                 "figma": "!-usa/color/gray-warm/50"
                             }
@@ -8728,7 +8728,7 @@
                             "hex": "#5d5d52"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gray-warm-60",
                                 "figma": "!-usa/color/gray-warm/60"
                             }
@@ -8747,7 +8747,7 @@
                             "hex": "#454540"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gray-warm-70",
                                 "figma": "!-usa/color/gray-warm/70"
                             }
@@ -8766,7 +8766,7 @@
                             "hex": "#2e2e2a"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gray-warm-80",
                                 "figma": "!-usa/color/gray-warm/80"
                             }
@@ -8785,7 +8785,7 @@
                             "hex": "#171716"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-gray-warm-90",
                                 "figma": "!-usa/color/gray-warm/90"
                             }
@@ -8805,7 +8805,7 @@
                         "hex": "#ffffff"
                     },
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--usa-color-white",
                             "figma": "!-usa/color/white"
                         }
@@ -8824,7 +8824,7 @@
                         "hex": "#000000"
                     },
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--usa-color-black",
                             "figma": "!-usa/color/black"
                         }
@@ -8844,7 +8844,7 @@
                             "hex": "#ffffff"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-white-transparent-5",
                                 "figma": "!-usa/color/white-transparent/5"
                             }
@@ -8863,7 +8863,7 @@
                             "hex": "#ffffff"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-white-transparent-10",
                                 "figma": "!-usa/color/white-transparent/10"
                             }
@@ -8882,7 +8882,7 @@
                             "hex": "#ffffff"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-white-transparent-20",
                                 "figma": "!-usa/color/white-transparent/20"
                             }
@@ -8901,7 +8901,7 @@
                             "hex": "#ffffff"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-white-transparent-30",
                                 "figma": "!-usa/color/white-transparent/30"
                             }
@@ -8920,7 +8920,7 @@
                             "hex": "#ffffff"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-white-transparent-40",
                                 "figma": "!-usa/color/white-transparent/40"
                             }
@@ -8939,7 +8939,7 @@
                             "hex": "#ffffff"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-white-transparent-50",
                                 "figma": "!-usa/color/white-transparent/50"
                             }
@@ -8958,7 +8958,7 @@
                             "hex": "#ffffff"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-white-transparent-60",
                                 "figma": "!-usa/color/white-transparent/60"
                             }
@@ -8977,7 +8977,7 @@
                             "hex": "#ffffff"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-white-transparent-70",
                                 "figma": "!-usa/color/white-transparent/70"
                             }
@@ -8996,7 +8996,7 @@
                             "hex": "#ffffff"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-white-transparent-80",
                                 "figma": "!-usa/color/white-transparent/80"
                             }
@@ -9015,7 +9015,7 @@
                             "hex": "#ffffff"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-white-transparent-90",
                                 "figma": "!-usa/color/white-transparent/90"
                             }
@@ -9036,7 +9036,7 @@
                             "hex": "#000000"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-black-transparent-5",
                                 "figma": "!-usa/color/black-transparent/5"
                             }
@@ -9055,7 +9055,7 @@
                             "hex": "#000000"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-black-transparent-10",
                                 "figma": "!-usa/color/black-transparent/10"
                             }
@@ -9074,7 +9074,7 @@
                             "hex": "#000000"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-black-transparent-20",
                                 "figma": "!-usa/color/black-transparent/20"
                             }
@@ -9093,7 +9093,7 @@
                             "hex": "#000000"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-black-transparent-30",
                                 "figma": "!-usa/color/black-transparent/30"
                             }
@@ -9112,7 +9112,7 @@
                             "hex": "#000000"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-black-transparent-40",
                                 "figma": "!-usa/color/black-transparent/40"
                             }
@@ -9131,7 +9131,7 @@
                             "hex": "#000000"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-black-transparent-50",
                                 "figma": "!-usa/color/black-transparent/50"
                             }
@@ -9150,7 +9150,7 @@
                             "hex": "#000000"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-black-transparent-60",
                                 "figma": "!-usa/color/black-transparent/60"
                             }
@@ -9169,7 +9169,7 @@
                             "hex": "#000000"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-black-transparent-70",
                                 "figma": "!-usa/color/black-transparent/70"
                             }
@@ -9188,7 +9188,7 @@
                             "hex": "#000000"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-black-transparent-80",
                                 "figma": "!-usa/color/black-transparent/80"
                             }
@@ -9207,7 +9207,7 @@
                             "hex": "#000000"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-color-black-transparent-90",
                                 "figma": "!-usa/color/black-transparent/90"
                             }
@@ -9227,7 +9227,7 @@
                         "hex": "#ffffff"
                     },
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--usa-color-none",
                             "figma": "!-usa/color/none"
                         }

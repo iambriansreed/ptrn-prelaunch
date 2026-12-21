@@ -31,7 +31,7 @@
                 }
             },
             "$extensions": {
-                "pttrn": {
+                "ptrn": {
                     "css": "--card-shadow",
                     "figma": "card-shadow"
                 }

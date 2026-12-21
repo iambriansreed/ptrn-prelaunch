@@ -15,7 +15,7 @@ export type TabGroupProps = Omit<TabListProps<TabOption>, 'iconsOnly'> & {
 };
 
 /**
- * Navigation tool that organizes content across different screens and views.
+ * A navigation tool that organizes content across different screens and views.
  *
  * @example
  *     import { TabGroup } from '@ptrn/react/TabGroup';
@@ -25,6 +25,7 @@ export type TabGroupProps = Omit<TabListProps<TabOption>, 'iconsOnly'> & {
  *
  *         return (
  *             <TabGroup
+ *                 label="Example tab group"
  *                 onChange={setSelectedTab}
  *                 options={[
  *                     { value: '1', label: 'Option 1' },
@@ -38,6 +39,7 @@ export type TabGroupProps = Omit<TabListProps<TabOption>, 'iconsOnly'> & {
  *
  * @name TabGroup
  * @phase Stable
+ * @ptrnOnly
  */
 export function TabGroup({
     onChange: onTabChange,
@@ -51,7 +53,7 @@ export function TabGroup({
     if (!Array.isArray(options) || options.length < 2) return null;
     return (
         <TabList
-            data-pttrn="tab-group"
+            data-ptrn="tab-group"
             data-show-trail={showTrail || undefined}
             onChange={onTabChange}
             options={options}

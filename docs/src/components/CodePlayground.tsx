@@ -1,10 +1,11 @@
+import { SvgAutorenew } from '@ptrn/icons/Autorenew';
 import { SvgContentCopy } from '@ptrn/icons/ContentCopy';
-import { SvgRefresh } from '@ptrn/icons/Refresh';
 import { SvgIcon } from '@ptrn/icons/SvgIcon';
 import { Button } from '@ptrn/react/Button/Button';
 import { Card } from '@ptrn/react/Card';
 import { ExamplePlaceholder } from '@ptrn/react/ExamplePlaceholder';
 import { Input } from '@ptrn/react/Input';
+import { INPUT_MASKS } from '@ptrn/react/InputMask';
 import { sendSnackbar } from '@ptrn/react/Snackbar';
 import { CodePlaygroundProps, DemoAction } from '@ptrn/react/utils/demo';
 import { isDarkTheme } from '@ptrn/react/utils/uiContext';
@@ -25,7 +26,7 @@ const action: DemoAction = (message: string) => {
 /**
  * A code playground component that provides an editor and live preview for code snippets.
  *
- * 1. Initial previewCode and editorCode is set from externalCode
+ * 1. Initial previewCode and editorCode are set from externalCode
  * 2. OnChange editorCode updates immediately
  * 3. PreviewCode updated with debounced editorCode updates
  * 4. If no errors in preview, previewCode is saved to lastValidCodeRef
@@ -58,6 +59,8 @@ export function CodePlayground({ defaultCode, defaultShowCode }: CodePlaygroundP
                         sendSnackbar,
                         SvgIcon,
                         Input,
+                        // Masked-field examples name each preset's format in their helper text.
+                        INPUT_MASKS,
                         Slot: ExamplePlaceholder,
                     }}
                 >
@@ -95,7 +98,7 @@ export function CodePlayground({ defaultCode, defaultShowCode }: CodePlaygroundP
                         variant="tertiary"
                     />
                     <Button
-                        icon={<SvgRefresh />}
+                        icon={<SvgAutorenew />}
                         iconOnly
                         label="Reset"
                         onClick={() => {
@@ -128,7 +131,7 @@ function transformPreviewCode(code: string | undefined) {
     const next = code
         // Remove import statements
         ?.replace(/import [^;]+;?\n/g, '')
-        // Replace individual SVG imports with SvgIcon usage
+        // Replace individual icon imports with SvgIcon usage
         .replace(/<Svg([^ ]+) \/>/g, '<SvgIcon name="$1" />')
         //replace comment lines
         .replace(/\n[\s]+\/\/.*/g, '')

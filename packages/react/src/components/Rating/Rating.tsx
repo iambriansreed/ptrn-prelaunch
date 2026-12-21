@@ -1,5 +1,5 @@
 import './rating.scss';
-import { SvgStarFill } from '@ptrn/icons/StarFill';
+import { SvgStar } from '@ptrn/icons/Star';
 import { useRef } from 'react';
 import { useControlledState } from '-/hooks/useControlledState';
 import { handleKeyDown } from '-/utils/handleKeyDown';
@@ -46,6 +46,8 @@ const iconWidths: Record<RatingSize, number> = {
  *
  * @name Rating
  * @phase Stable
+ * @ptrnOnly
+ * @uswdsSimilar Radio buttons
  */
 export function Rating({ size = 'medium', value: valueProp, onChange: onChangeProp }: RatingProps) {
     const [value, onChange] = useControlledState(valueProp, onChangeProp);
@@ -62,7 +64,7 @@ export function Rating({ size = 'medium', value: valueProp, onChange: onChangePr
         return (
             <div
                 aria-label={value ? `${value} out of ${MAX_STARS} stars` : 'Rating'}
-                data-pttrn="rating"
+                data-ptrn="rating"
                 data-size={size}
                 role="img"
             >
@@ -70,11 +72,11 @@ export function Rating({ size = 'medium', value: valueProp, onChange: onChangePr
                     const fill = getFill(index + 1, value);
                     return (
                         <div data-fill={fill} data-star key={index} role="presentation" tabIndex={-1}>
-                            <SvgStarFill width={iconWidths[size]} />
+                            <SvgStar width={iconWidths[size]} />
                             {fill === 'half' && (
                                 <div data-fill-half>
                                     <div data-star>
-                                        <SvgStarFill width={iconWidths[size]} />
+                                        <SvgStar width={iconWidths[size]} />
                                     </div>
                                 </div>
                             )}
@@ -87,7 +89,7 @@ export function Rating({ size = 'medium', value: valueProp, onChange: onChangePr
     return (
         <div
             aria-label={value ? `${value} out of ${MAX_STARS} stars` : 'Select a star rating'}
-            data-pttrn="rating"
+            data-ptrn="rating"
             data-size={size}
             ref={group}
             role="radiogroup"
@@ -117,11 +119,11 @@ export function Rating({ size = 'medium', value: valueProp, onChange: onChangePr
                         tabIndex={(chosenStar ? selected : index === 0) ? 0 : -1}
                         type="button"
                     >
-                        <SvgStarFill width={iconWidths[size]} />
+                        <SvgStar width={iconWidths[size]} />
                         {fill === 'half' && (
                             <div data-fill-half>
                                 <div data-star>
-                                    <SvgStarFill width={iconWidths[size]} />
+                                    <SvgStar width={iconWidths[size]} />
                                 </div>
                             </div>
                         )}

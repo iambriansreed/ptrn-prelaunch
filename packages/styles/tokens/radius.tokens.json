@@ -9,7 +9,7 @@
                         "unit": "px"
                     },
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--usa-radius-none",
                             "figma": "!-usa/radius/none"
                         }
@@ -22,7 +22,7 @@
                         "unit": "px"
                     },
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--usa-radius-pill",
                             "figma": "!-usa/radius/pill"
                         }

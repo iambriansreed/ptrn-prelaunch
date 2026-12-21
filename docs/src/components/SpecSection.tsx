@@ -1,6 +1,5 @@
 import { Table } from '@ptrn/react/Table';
 import { Tag } from '@ptrn/react/Tag';
-import { Txt } from '@ptrn/react/Txt';
 import { Fragment } from 'react';
 import { Markup } from 'components/Markup';
 import { ComponentSpec } from 'src/meta';
@@ -16,19 +15,17 @@ const column = (key: string, label: string, width = 'auto') => ({
 /**
  * The component's behavior specification, from `spec.ts` next to its source: anatomy, keyboard model, accessibility
  * requirements and the behaviors every implementation is tested against. The same data drives the React and Web
- * Component suites and is served by the MCP server.
+ * Component suites and is served by the Model Context Protocol server.
  */
 export function SpecSection({ name, spec }: { name: string; spec: ComponentSpec }) {
     const hasWebComponent = name in webComponents;
 
     return (
-        <section data-spec>
+        <section data-flow data-spec>
             <h3 id="specification">Specification</h3>
             <p>{spec.summary}</p>
 
-            <Txt as="h4" id="anatomy" variant="heading-h5">
-                Anatomy
-            </Txt>
+            <h4 id="anatomy">Anatomy</h4>
             <Table
                 columns={[column('part', 'Part'), column('role', 'Role'), column('description', 'Description', '1fr')]}
                 data={spec.anatomy.map((part) => ({
@@ -41,9 +38,7 @@ export function SpecSection({ name, spec }: { name: string; spec: ComponentSpec 
                 size="small"
             />
 
-            <Txt as="h4" id="keyboard" variant="heading-h5">
-                Keyboard
-            </Txt>
+            <h4 id="keyboard">Keyboard</h4>
             {spec.keyboard.length === 0 ? (
                 <p>The keyboard does not operate this component.</p>
             ) : (
@@ -68,9 +63,7 @@ export function SpecSection({ name, spec }: { name: string; spec: ComponentSpec 
                 />
             )}
 
-            <Txt as="h4" id="accessibility-requirements" variant="heading-h5">
-                Accessibility
-            </Txt>
+            <h4 id="accessibility-requirements">Accessibility</h4>
             <Table
                 columns={[column('topic', 'Requirement'), column('text', 'Detail', '1fr')]}
                 data={[
@@ -82,7 +75,7 @@ export function SpecSection({ name, spec }: { name: string; spec: ComponentSpec 
                               {
                                   id: 'target',
                                   topic: 'Target size',
-                                  text: `Each pointer target is at least ${spec.accessibility.targetSize} by ${spec.accessibility.targetSize} CSS pixels.`,
+                                  text: `Each pointer target is at least ${spec.accessibility.targetSize} by ${spec.accessibility.targetSize} pixels.`,
                               },
                           ]
                         : []),
@@ -94,9 +87,7 @@ export function SpecSection({ name, spec }: { name: string; spec: ComponentSpec 
                 size="small"
             />
 
-            <Txt as="h4" id="behaviors" variant="heading-h5">
-                Behaviors
-            </Txt>
+            <h4 id="behaviors">Behaviors</h4>
             <p>
                 Each behavior is a test in the React suite{hasWebComponent && ' and in the Web Component suite'}. A
                 suite that misses one fails, so this list is what both implementations are held to.

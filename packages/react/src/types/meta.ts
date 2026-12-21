@@ -59,6 +59,11 @@ export type TypeMeta = BaseMeta & {
 export type TypeProperty = {
     name: string;
     description?: string;
+    /**
+     * A page with more about the prop, such as its MDN reference: a JSDoc paragraph that is only a URL, which the
+     * description leaves out.
+     */
+    moreInfo?: string;
     type?: string[] | string;
     exampleType?: string;
     default?: unknown;
@@ -72,26 +77,54 @@ export type TypeProperty = {
     arrayType?: string;
 };
 
-export type BlockConfig = {
-    name: string;
-    component: string;
-    pattern: string;
-};
-
 export type ComponentMeta = BaseMeta & {
     slug: string;
     dependencies: string[];
     css: string;
     hasTouchTarget: boolean;
+    /**
+     * The HTML element the component passes the rest of its props on to, from `ElementProps<Props, 'tag'>` in its
+     * signature, or the default of its `as` prop. Absent when it passes nothing on.
+     */
+    element?: string;
     usage?: {
         code: string;
         description?: string;
     };
+    /** Whether the component has an example file (`<Name>Example.tsx`), the only source of a Utility's demo. */
+    hasExample?: boolean;
+    /**
+     * Whether the component's docs page renders a live demo: always, unless its example sets `hideDemo`, and for a
+     * Utility only when its example gives a `render`. The accessibility suite checks exactly these components.
+     */
+    hasDemo?: boolean;
     phase: ComponentPhase;
     generated?: boolean;
-    blockConfigs?: BlockConfig[];
+    /**
+     * Whether the component has no counterpart in the U.S. Web Design System (USWDS 3.14.0), from its `@ptrnOnly` JSDoc
+     * tag. A generated field wrapper (`<Control>Field`) takes its control's value.
+     */
+    ptrnOnly?: boolean;
+    /**
+     * The USWDS components this one is ptrn's version of, with their pages on the USWDS site, from its `@uswds` JSDoc
+     * tag (USWDS names, comma-separated). The component page links to them. A generated field wrapper takes its
+     * control's list.
+     */
+    uswds?: UswdsComponent[];
+    /**
+     * For a ptrn-only component, the USWDS components that do a similar job, with their pages on the USWDS site, from
+     * its `@uswdsSimilar` JSDoc tag (USWDS names, comma-separated). Absent when nothing in USWDS comes close. A
+     * generated field wrapper takes its control's list.
+     */
+    uswdsSimilar?: UswdsComponent[];
     /** The component's behavior specification, from `spec.ts` next to its source. */
     spec?: ComponentSpec;
+};
+
+/** A USWDS component and its page on the USWDS site. */
+export type UswdsComponent = {
+    name: string;
+    url: string;
 };
 
 /** A named piece of a component and the role it plays. */

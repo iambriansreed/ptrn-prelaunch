@@ -1,10 +1,9 @@
 import { RadioGroupProps } from '.';
 import { ComponentExample, Preset } from '-/utils/demo';
-import { randomString } from '-/utils/random';
 
 export const presets: Preset<RadioGroupProps>[] = [
     {
-        label: 'With Descriptions',
+        label: 'With descriptions',
         propState: {
             value: 'option2',
             disabled: false,
@@ -47,7 +46,7 @@ export const presets: Preset<RadioGroupProps>[] = [
             disabled: false,
             options: [
                 { label: 'This is a very long label for option 1 that never seems to end', value: 'option1' },
-                { label: 'This is a very long label for option 2 that never seems to end.', value: 'option2' },
+                { label: 'This is a very long label for option 2 that never seems to end', value: 'option2' },
                 { label: 'This is a very long label for option 3', value: 'option3' },
             ],
             ['aria-label']: 'Radio group',
@@ -55,26 +54,26 @@ export const presets: Preset<RadioGroupProps>[] = [
         },
     },
     {
-        label: 'Long labels + long descriptions',
+        label: 'Long labels and descriptions',
         propState: {
             value: 'option2',
             disabled: false,
             options: [
                 {
                     label: 'This is a very long label for option 1 that never seems to end',
-                    description: 'This is a very long label for option 1 that never seems to end.',
+                    description: 'This is a very long description for option 1 that never seems to end.',
                     value: 'option1',
                 },
                 {
                     label: 'This is a very long label for option 2 that never seems to end',
                     description:
-                        'This is a very long label for option 1 that never seems to end. This is a very long label for option 2 that never seems to end. This is a very long label for option 2 that never seems to end',
+                        'This is a very long description for option 2 that never seems to end. It wraps onto more lines under the label. It keeps going so the text has to wrap again.',
                     value: 'option2',
                 },
                 {
                     label: 'This is a very long label for option 3',
                     description:
-                        'This is a very long label for option 1 that never seems to end. This is a very long label for option 2 that never seems to end. This is a very long label for option 2 that never seems to end',
+                        'This is a very long description for option 3 that never seems to end. It wraps onto more lines under the label. It keeps going so the text has to wrap again.',
                     value: 'option3',
                 },
             ],
@@ -86,8 +85,7 @@ export const presets: Preset<RadioGroupProps>[] = [
 
 export const RadioGroupExample: ComponentExample<RadioGroupProps> = {
     presets,
-    render: ({ props, Component }) => {
-        const id = randomString();
+    render: ({ props, Component, id }) => {
         return <Component {...props} id={id} name={props.name + id} />;
     },
     defaultState: {

@@ -34,32 +34,34 @@ export const presets: Preset<SelectProps>[] = [
             name: 'demo-select',
             value: '',
             menuWidth: '',
+            native: false,
         },
     },
     {
-        label: 'SubText',
+        label: 'Native',
         propState: {
             options: [
-                {
-                    value: 'Claude 3.7 Sonnet',
-                    label: 'Claude 3.7 Sonnet',
-                    subText: 'bedrock • us.anthropic.claude-3-7-sonnet-20250219-v1:0',
-                },
-                {
-                    value: 'Claude 4 Sonnet',
-                    label: 'Claude 4 Sonnet',
-                    subText: 'bedrock • us.anthropic.claude-sonnet-4-20250514-v1:0',
-                },
-                {
-                    value: 'Claude 4.5 Sonnet',
-                    label: 'Claude 4.5 Sonnet',
-                    subText: 'bedrock • us.anthropic.claude-sonnet-4-5-20250929-v1:0',
-                },
-                {
-                    value: 'GPT 4.1',
-                    label: 'GPT 4.1',
-                    subText: 'azure • gpt-41',
-                },
+                { value: 'al', label: 'Alabama' },
+                { value: 'ak', label: 'Alaska' },
+                { value: 'az', label: 'Arizona' },
+                { value: 'ar', label: 'Arkansas' },
+                { value: 'ca', label: 'California' },
+                { value: 'co', label: 'Colorado' },
+            ],
+            name: 'demo-select-native',
+            value: '',
+            menuWidth: '',
+            native: true,
+        },
+    },
+    {
+        label: 'Subtext',
+        propState: {
+            options: [
+                { value: 'economy', label: 'Economy', subText: '7 to 10 business days' },
+                { value: 'standard', label: 'Standard', subText: '3 to 5 business days' },
+                { value: 'express', label: 'Express', subText: 'Next business day' },
+                { value: 'same-day', label: 'Same day', subText: 'Order by noon for delivery today' },
             ],
             name: 'demo-select-long',
             value: '',
@@ -78,78 +80,82 @@ export const presets: Preset<SelectProps>[] = [
             name: 'demo-select-long',
             value: '',
             menuWidth: '',
+            native: false,
         },
     },
     {
-        label: 'Trailing Tags',
+        label: 'Trailing tags',
         propState: {
             options: [
                 //
+                { value: 'basic', label: 'Basic' },
                 {
-                    value: 'a',
-                    label: 'Package A',
+                    value: 'standard',
+                    label: 'Standard',
                     trailing: <Tag color="info" label="Recommended" size="x-small" />,
                 },
                 {
-                    value: 'b',
-                    label: 'Package B',
-                    trailing: <Tag color="success" label="Best Value" size="x-small" />,
+                    value: 'premium',
+                    label: 'Premium',
+                    trailing: <Tag color="success" label="Best value" size="x-small" />,
                 },
-                { value: 'c', label: 'Package C' },
-                { value: 'd', label: 'Package D' },
+                { value: 'enterprise', label: 'Enterprise' },
             ],
             name: 'demo-select-tags',
-            value: 'a',
+            value: 'standard',
             menuWidth: '',
+            native: false,
         },
     },
     {
-        label: 'Trailing Text',
+        label: 'Trailing text',
         propState: {
             options: [
                 {
                     value: '1',
-                    label: 'Option A',
+                    label: 'Option 1',
                     trailing: <TrailingPrice price={400} />,
                 },
-                { value: '2', label: 'Option B', trailing: <TrailingPrice price={1000} /> },
-                { value: '3', label: 'Option C', trailing: <TrailingPrice price={1600} /> },
-                { value: '4', label: 'Option D', trailing: <TrailingPrice price={2000} /> },
+                { value: '2', label: 'Option 2', trailing: <TrailingPrice price={1000} /> },
+                { value: '3', label: 'Option 3', trailing: <TrailingPrice price={1600} /> },
+                { value: '4', label: 'Option 4', trailing: <TrailingPrice price={2000} /> },
             ],
             name: 'demo-select-trailing',
             value: '',
             menuWidth: '',
+            native: false,
         },
     },
     {
-        label: 'Leading Avatar',
+        label: 'Leading avatar',
         propState: {
             options: [
                 //
                 {
-                    value: 'Jessica',
-                    label: 'Jessica P.',
-                    leading: <Avatar name="Jessica P." size="small" />,
+                    value: 'maya-patel',
+                    label: 'Maya Patel',
+                    leading: <Avatar name="Maya Patel" size="small" />,
                 },
                 {
-                    value: 'Louis',
-                    label: 'Louis L.',
-                    leading: <Avatar name="Louis L." size="small" />,
+                    value: 'marcus-bell',
+                    label: 'Marcus Bell',
+                    leading: <Avatar name="Marcus Bell" size="small" />,
                 },
                 {
-                    value: 'Harvey',
-                    label: 'Harvey S.',
-                    leading: <Avatar name="Harvey S." size="small" />,
+                    value: 'sofia-martinez',
+                    label: 'Sofia Martinez',
+                    leading: <Avatar name="Sofia Martinez" size="small" />,
                 },
                 {
-                    value: 'Mike',
-                    label: 'Mike R.',
-                    leading: <Avatar name="Mike R." size="small" />,
+                    value: 'daniel-okafor',
+                    label: 'Daniel Okafor',
+                    leading: <Avatar name="Daniel Okafor" size="small" />,
                 },
             ],
             name: 'demo-select-avatar',
             value: '',
             menuWidth: '',
+            native: false,
         },
     },
 ];
@@ -159,7 +165,7 @@ export const SelectExample: ComponentExample<SelectProps> = {
         options: DEFAULT_OPTIONS,
         scrollLimit: 5,
         value: '',
-        'aria-label': 'select aria-label',
+        'aria-label': 'Choose an option',
     },
     render: ({ props, Component, preset }) => <Component key={preset?.label} {...props} />,
     presets,
@@ -180,11 +186,7 @@ export const Usage = () => {
 
     return (
         <div style={{ width: 320 }}>
-            <Field
-                controlId="example-select"
-                helperText="The select allows you to choose one option from a list of options."
-                label="Select an option"
-            >
+            <Field controlId="example-select" helperText="You can change this later." label="Select an option">
                 <Select
                     id="example-select"
                     name="example-select"

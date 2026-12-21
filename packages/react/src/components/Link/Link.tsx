@@ -1,4 +1,7 @@
-import { AnchorHTMLAttributes, ComponentType, lazy, LazyExoticComponent, Suspense } from 'react';
+import { SvgChevronRight } from '@ptrn/icons/ChevronRight';
+import { SvgLaunch } from '@ptrn/icons/Launch';
+import { SvgLink } from '@ptrn/icons/Link';
+import { AnchorHTMLAttributes, ComponentType } from 'react';
 import { CommonPropsLibrary, ElementProps } from '-/types/common';
 
 export type LinkProps = Pick<CommonPropsLibrary, 'disabled'> & {
@@ -14,7 +17,7 @@ export type LinkProps = Pick<CommonPropsLibrary, 'disabled'> & {
      * The [href](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a#href) of the link.
      *
      * @example
-     *     https://pttrn.iambrian.com
+     *     https://ptrn.iambrian.com
      */
     href: AnchorHTMLAttributes<unknown>['href'];
     /**
@@ -40,34 +43,34 @@ export type LinkProps = Pick<CommonPropsLibrary, 'disabled'> & {
 };
 
 /**
+ * The trailing icons. Imported with the component rather than lazily: a lazy icon suspends while a server-rendered page
+ * hydrates, and any update above it then throws the hydrated link away and renders it again in the browser.
+ */
+const TRAILING_ICONS: Record<NonNullable<LinkProps['trailingIcon']>, ComponentType> = {
+    external: SvgLaunch,
+    chevron: SvgChevronRight,
+    link: SvgLink,
+};
+
+/**
  * This is the standalone link component. Inline links can use the native `a` element.
  *
  * @example
  *     import { Link } from '@ptrn/react/Link';
  *
- *     <Link href="https://example.com" label="Example label" trailingIcon="external" />;
+ *     <Link href="https://example.com/help" label="Help center" trailingIcon="external" />;
  *
+ * @uswds Link
  * @name Link
  * @phase Stable
  */
 export function Link({ label, trailingIcon, size, variant, target = '_self', ...props }: ElementProps<LinkProps, 'a'>) {
-    let LazyIcon: LazyExoticComponent<ComponentType<unknown>> | undefined = undefined;
-
-    if (trailingIcon === 'external')
-        LazyIcon = lazy(() => import('@ptrn/icons/OpenInNew').then((module) => ({ default: module.SvgOpenInNew })));
-
-    if (trailingIcon === 'chevron')
-        LazyIcon = lazy(() =>
-            import('@ptrn/icons/ChevronRight').then((module) => ({ default: module.SvgChevronRight })),
-        );
-
-    if (trailingIcon === 'link')
-        LazyIcon = lazy(() => import('@ptrn/icons/Link').then((module) => ({ default: module.SvgLink })));
+    const TrailingIcon = trailingIcon && TRAILING_ICONS[trailingIcon];
 
     return (
         <a
             {...props}
-            data-pttrn="link"
+            data-ptrn="link"
             data-size={size}
             data-subtle={variant === 'subtle' || undefined}
             data-subtle-inverse={variant === 'subtle-inverse' || undefined}
@@ -76,11 +79,9 @@ export function Link({ label, trailingIcon, size, variant, target = '_self', ...
         >
             <span>{label}</span>
             {trailingIcon === 'external' && <span data-sr-only> (opens in a new tab)</span>}
-            {LazyIcon && (
+            {TrailingIcon && (
                 <span aria-hidden="true" data-link-icon>
-                    <Suspense fallback={null}>
-                        <LazyIcon />
-                    </Suspense>
+                    <TrailingIcon />
                 </span>
             )}
         </a>

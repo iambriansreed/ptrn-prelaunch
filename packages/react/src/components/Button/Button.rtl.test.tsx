@@ -92,6 +92,41 @@ describeBehaviors(spec, {
         expect(link).not.toHaveAttribute('type');
         expect(link).toHaveAttribute('href', '#somewhere');
     },
+    'submit-type': async () => {
+        const user = userEvent.setup();
+        const onSubmit = jest.fn((event: React.FormEvent) => event.preventDefault());
+        const { rerender } = render(
+            <form onSubmit={onSubmit}>
+                <Button label="Save" />
+            </form>,
+        );
+        // A plain Button never submits the form it sits in.
+        expect(screen.getByRole('button', { name: 'Save' })).toHaveAttribute('type', 'button');
+        await user.click(screen.getByRole('button', { name: 'Save' }));
+        expect(onSubmit).not.toHaveBeenCalled();
+
+        rerender(
+            <form onSubmit={onSubmit}>
+                <Button label="Save" type="submit" />
+            </form>,
+        );
+        expect(screen.getByRole('button', { name: 'Save' })).toHaveAttribute('type', 'submit');
+        await user.click(screen.getByRole('button', { name: 'Save' }));
+        expect(onSubmit).toHaveBeenCalledTimes(1);
+
+        const onReset = jest.fn();
+        rerender(
+            <form onReset={onReset}>
+                <input aria-label="Name" defaultValue="Ada" />
+                <Button label="Clear" type="reset" />
+            </form>,
+        );
+        await user.clear(screen.getByRole('textbox', { name: 'Name' }));
+        await user.type(screen.getByRole('textbox', { name: 'Name' }), 'Grace');
+        await user.click(screen.getByRole('button', { name: 'Clear' }));
+        expect(onReset).toHaveBeenCalledTimes(1);
+        expect(screen.getByRole('textbox', { name: 'Name' })).toHaveValue('Ada');
+    },
     'children-label': () => {
         render(<Button label="Ignored">From children</Button>);
 

@@ -3,7 +3,6 @@ import { FocusTrap } from 'focus-trap-react';
 import { ReactNode, isValidElement, useEffect, useRef } from 'react';
 import { Button } from '-/components/Button';
 import { Portal } from '-/components/Portal';
-import { Truncated } from '-/components/Truncated';
 import { useId } from '-/hooks/useId';
 import { CommonProps, SetRef } from '-/types/common';
 
@@ -32,7 +31,7 @@ export type SnackbarProps = CommonProps<'id'> & {
     /**
      * The icon of the button.
      *
-     * @type PttrnIcon
+     * @type PtrnIcon
      */
     icon?: ReactNode;
     /**
@@ -56,29 +55,36 @@ export type SnackbarProps = CommonProps<'id'> & {
     /** A ref to the snackbar element. */
     innerRef?: SetRef<HTMLDivElement>;
     /**
-     * If focus trapping should be disabled. Generally this should not be disabled as snackbars should always trap
-     * focus.
+     * Moves focus into the snackbar when it opens and holds it there until the snackbar is dismissed.
+     *
+     * Leave it off (the default) for a status message, like "Saved" or "Invitation sent": the snackbar is an alert, so
+     * the text is announced without moving focus, and the user keeps working. Set it only when the snackbar asks for a
+     * decision or carries an action the user should not miss, and give it a dismiss button.
      *
      * @default false
      */
-    disableFocusTrap?: boolean;
+    focusTrap?: boolean;
 };
 
 /**
- * Snackbars provide brief feedback about user actions. Because they use a focus trap, they interrupt the user's
- * workflow and should be used sparingly.
+ * Snackbars provide brief feedback about user actions.
+ *
+ * Focus stays where it was when a snackbar opens: the snackbar is an alert, so its text is announced without moving
+ * focus, as a status message should be. Set `focusTrap` to move focus into the snackbar and hold it there until it is
+ * dismissed, which interrupts the user's workflow, so keep that for a message that needs a decision or
+ * acknowledgement.
  *
  * #### Inline
  *
- * Render the Snackbar inside the component that triggers it and control visibility with local state/props. This is
+ * Render the Snackbar inside the component that triggers it and control visibility with local state or props. This is
  * simple and useful for small or isolated components, but can lead to duplicate snackbars or inadvertent render loops
  * if state is not managed carefully.
  *
  * #### Managed
  *
- * Use the SnackbarManager together with `sendSnackbar` and `clearSnackbar` to control snackbars globally. This lets any
- * part of the app trigger snackbars without prop drilling and helps avoid duplicates. and prevents duplicate snackbars
- * from being shown.
+ * Render `<SnackbarManager />` (from `@ptrn/react/Snackbar/Manager`) once near the root of the app, then call
+ * `sendSnackbar` and `clearSnackbar` from anywhere. This lets any part of the app show a snackbar without prop
+ * drilling, and a new message replaces the one showing, so two never stack.
  *
  * @example
  *     import { Snackbar } from '@ptrn/react/Snackbar';
@@ -92,11 +98,11 @@ export type SnackbarProps = CommonProps<'id'> & {
  *             <>
  *                 // -- inline snackbar
  *                 <Button label="Show snackbar" onClick={() => setSnackbarOpen(true)} size="medium" title="Snackbar" />
- *                 <Snackbar text="I am an example." open={snackbarOpen} onClose={() => setSnackbarOpen(false)} />
+ *                 <Snackbar text="Your changes are saved" open={snackbarOpen} onClose={() => setSnackbarOpen(false)} />
  *                 // -- managed snackbar
  *                 <Button
  *                     label="Show managed snackbar"
- *                     onClick={() => sendSnackbar({ text: 'I am a managed snackbar!' })}
+ *                     onClick={() => sendSnackbar({ text: 'Saved', timeout: 5000 })}
  *                 />
  *             </>
  *         );
@@ -104,6 +110,8 @@ export type SnackbarProps = CommonProps<'id'> & {
  *
  * @name Snackbar
  * @phase Stable
+ * @ptrnOnly
+ * @uswdsSimilar Alert
  */
 export function Snackbar({
     id: propId,
@@ -115,27 +123,31 @@ export function Snackbar({
     onClose,
     open = false,
     innerRef,
-    disableFocusTrap = false,
+    focusTrap = false,
 }: SnackbarProps) {
     const id = useId(propId);
     const boxRef = useRef<HTMLDivElement | null>(null);
+
+    // The timeout calls the latest onClose without depending on it: a parent that re-renders with a new onClose
+    // function (an inline arrow, say) would otherwise restart the wait on every render and could keep the snackbar open.
+    const onCloseRef = useRef(onClose);
     useEffect(() => {
-        if (open && timeout) {
-            const timer = setTimeout(() => {
-                onClose?.();
-            }, timeout);
-            return () => clearTimeout(timer);
-        }
-        return undefined;
-    }, [open, timeout, onClose]);
+        onCloseRef.current = onClose;
+    }, [onClose]);
+
+    useEffect(() => {
+        if (!open || !timeout) return undefined;
+        const timer = setTimeout(() => onCloseRef.current?.(), timeout);
+        return () => clearTimeout(timer);
+    }, [open, timeout]);
 
     if (!open) return null;
 
     return (
         <Portal>
-            <div aria-live="off" data-pttrn="snackbar" id={id} ref={innerRef}>
+            <div aria-live="off" data-ptrn="snackbar" id={id} ref={innerRef}>
                 <FocusTrap
-                    active={!disableFocusTrap}
+                    active={focusTrap}
                     focusTrapOptions={{
                         clickOutsideDeactivates: true,
                         fallbackFocus: () => boxRef.current!,
@@ -148,7 +160,9 @@ export function Snackbar({
                                     {icon}
                                 </span>
                             )}
-                            <Truncated data-label>{text}</Truncated>
+                            {/* Wraps rather than truncating: a tooltip with the rest of the text is out of reach
+                                on a phone, and a snackbar is gone before anyone could hover it anyway. */}
+                            <span data-label>{text}</span>
                         </div>
                         {closeButton && <Button label={closeButtonLabel} onClick={onClose} variant="tertiary" />}
                     </div>

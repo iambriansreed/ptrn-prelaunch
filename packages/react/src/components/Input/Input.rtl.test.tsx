@@ -11,7 +11,7 @@ const Subject = (props: Partial<InputProps>) => (
     <Input aria-label="Example label" name="input-name" onChange={() => {}} value="text value" {...props} />
 );
 const input = () => screen.getByRole('textbox');
-const container = () => document.querySelector('[data-pttrn="input"]') as HTMLElement;
+const container = () => document.querySelector('[data-ptrn="input"]') as HTMLElement;
 const clearButton = () => screen.queryByRole('button', { name: 'Clear' });
 
 describe('Input (RTL)', () => {
@@ -19,6 +19,18 @@ describe('Input (RTL)', () => {
         render(<Subject />);
 
         expect(screen.getByLabelText('Example label')).toBeInTheDocument();
+    });
+
+    // autoComplete took only off and on, so a field could not say it holds a name, an email or a phone number.
+    it('passes an autocomplete token naming the field purpose to the input, and is off by default', () => {
+        const { rerender } = render(<Subject />);
+        expect(input()).toHaveAttribute('autocomplete', 'off');
+
+        rerender(<Subject autoComplete="email" />);
+        expect(input()).toHaveAttribute('autocomplete', 'email');
+
+        rerender(<Subject autoComplete="shipping postal-code" />);
+        expect(input()).toHaveAttribute('autocomplete', 'shipping postal-code');
     });
 });
 
@@ -91,11 +103,59 @@ describeBehaviors(spec, {
         rerender(<Subject aria-label="Search" />);
         expect(screen.getByRole('textbox', { name: 'Search' })).toBeInTheDocument();
     },
+    'character-count': () => {
+        const { rerender } = render(<Subject id="name" maxLength={5} />);
+        expect(input()).toHaveAttribute('maxlength', '5');
+        expect(document.querySelector('[data-ptrn-utility="character-count"]')).toBeNull();
+
+        rerender(<Subject id="name" maxLength={5} showCharacterCount value="abc" />);
+        expect(input()).not.toHaveAttribute('maxlength');
+        expect(input()).toHaveAccessibleDescription('You can enter up to 5 characters');
+        expect(screen.getByText('2 characters left')).toBeInTheDocument();
+        expect(input()).not.toHaveAttribute('aria-invalid');
+
+        rerender(<Subject id="name" maxLength={5} showCharacterCount value="abcdefg" />);
+        expect(screen.getByText('2 characters over limit')).toBeInTheDocument();
+        expect(input()).toHaveAttribute('aria-invalid', 'true');
+        expect(container()).toHaveAttribute('data-invalid');
+    },
+    'validation-checklist': () => {
+        render(
+            <Subject
+                id="code"
+                requirements={[
+                    { label: 'One number', test: /\d/ },
+                    { label: 'One uppercase letter', test: /[A-Z]/ },
+                ]}
+                requirementsHeading="Code requirements"
+                value="abc1"
+            />,
+        );
+        expect(input().getAttribute('aria-describedby')).toContain('code-validation-checklist');
+        const items = screen.getAllByRole('listitem');
+        expect(items[0]).toHaveAttribute('data-met');
+        expect(items[1]).not.toHaveAttribute('data-met');
+        expect(screen.getByRole('list', { name: 'Code requirements' })).toBeInTheDocument();
+    },
+    mask: async () => {
+        const user = userEvent.setup();
+        const onChange = jest.fn();
+        render(<Subject mask="phone" onChange={onChange} value="123" />);
+
+        await user.type(input(), 'a');
+        expect(onChange).not.toHaveBeenCalled();
+
+        await user.type(input(), '4');
+        expect(onChange).toHaveBeenLastCalledWith('123-4', expect.anything());
+        const mask = document.querySelector('[data-ptrn-utility="input-mask"]');
+        expect(mask).toHaveAttribute('aria-hidden', 'true');
+        expect(mask).toHaveTextContent('123-___-____');
+    },
     'axe-clean': async () => {
         await hasNoBasicA11yIssues(<Subject />)();
         await hasNoBasicA11yIssues(
             <Field controlId="email" helperText="We never share it." label="Email address">
-                <Input id="email" name="email" onChange={() => {}} value="a@b.co" />
+                <Input id="email" name="email" onChange={() => {}} value="maya.patel@example.com" />
             </Field>,
         )();
     },

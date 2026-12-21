@@ -1,8 +1,8 @@
-import { ComponentExample, createUid } from '-/utils/demo';
+import { ComponentExample } from '-/utils/demo';
 
 export const RadioExample: ComponentExample = {
     defaultState: {
-        'aria-label': 'radio aria-label',
+        'aria-label': 'Option 1',
     },
-    render: ({ props, Component }) => <Component {...props} name={createUid('radio')} />,
+    render: ({ props, Component, id }) => <Component {...props} name={`radio-${id}`} />,
 };

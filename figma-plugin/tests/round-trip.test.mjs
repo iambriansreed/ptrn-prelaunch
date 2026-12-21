@@ -20,7 +20,7 @@ describe('building the exported token files with @ptrn/styles', () => {
     let dir;
     let result;
     before(async () => {
-        dir = mkdtempSync(path.join(tmpdir(), 'pttrn-plugin-round-trip-'));
+        dir = mkdtempSync(path.join(tmpdir(), 'ptrn-plugin-round-trip-'));
         result = await loadPlugin().exportTokens();
         for (const { name, text } of result.tokenFiles) {
             const target = path.join(dir, name);

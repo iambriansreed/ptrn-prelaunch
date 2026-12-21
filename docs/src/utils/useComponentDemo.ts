@@ -14,7 +14,7 @@ export const NO_PRESET_VALUE = 'preset-default';
  *
  * This function handles various property types, including strings, numbers, booleans, arrays, and objects.
  *
- * It also handles special cases for properties like PttrnIcon, which may have an example value.
+ * It also handles special cases for properties like PtrnIcon, which may have an example value.
  */
 const getDefaultState = (prop: TypePropertyDemo): any => {
     if (prop.example) return prop.example;
@@ -42,7 +42,7 @@ const getDefaultState = (prop: TypePropertyDemo): any => {
 /**
  * Generates an example value for a given property based on its type and default value.
  *
- * This function handles special cases for function and array types, as well as specific component props like PttrnIcon.
+ * This function handles special cases for function and array types, as well as specific component props like PtrnIcon.
  *
  * It evaluates the default value safely, ensuring that it can be used in the component demo without causing errors.
  */
@@ -53,7 +53,7 @@ const getExample = (prop: TypeProperty, propNames: string[]): any => {
 
     if (typeof defaultValue === 'string') defaultValue = defaultValue.trim();
 
-    if (prop.type === 'PttrnIcon' && typeof defaultValue === 'string') {
+    if (prop.type === 'PtrnIcon' && typeof defaultValue === 'string') {
         const matchedIcon = defaultValue.match(/<Svg(.*?) \/>/);
 
         return matchedIcon?.[1];
@@ -65,7 +65,7 @@ const getExample = (prop: TypeProperty, propNames: string[]): any => {
             if (prop.name !== 'onChange')
                 return prop.required ? () => action(`Called "${prop.name}" function`) : undefined;
 
-            // some props have value and checked properties - we look for checked first
+            // some props have value and checked properties; we look for checked first
             if (propNames.includes('checked')) return (checked: boolean) => setState({ checked });
 
             if (propNames.includes('value'))
@@ -158,7 +158,7 @@ export function useComponentDemo(componentName: MetaComponentName) {
 
             presets.push(
                 {
-                    label: 'No Preset',
+                    label: 'No preset',
                     value: NO_PRESET_VALUE,
                     propState: { ...defaultState, ...componentExample?.defaultState },
                 },
@@ -185,6 +185,7 @@ export function useComponentDemo(componentName: MetaComponentName) {
                     if (!referenceMeta || !referenceMeta.properties) return [];
                     return referenceMeta;
                 }) || [],
+            // `hasDemo` in the component's meta (packages/react/meta.ts) mirrors this, for the accessibility suite.
             showExample: componentExample.hideDemo
                 ? false
                 : !!componentExample.render || componentMeta.phase !== 'Utility',

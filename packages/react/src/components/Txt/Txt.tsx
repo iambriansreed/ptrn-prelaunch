@@ -1,4 +1,4 @@
-import { ElementType } from 'react';
+import { ElementType, ReactNode, isValidElement } from 'react';
 
 import { SkeletonText } from '-/components/SkeletonText';
 import { ElementProps } from '-/types/common';
@@ -13,7 +13,7 @@ export type TxtProps<As extends ElementType = ElementType> = {
      */
     as?: As;
     /**
-     * The content to render.
+     * The content to render: text, or elements such as a `<code>` inside a heading.
      *
      * @type string
      * @required
@@ -36,7 +36,7 @@ export type TxtProps<As extends ElementType = ElementType> = {
      */
     skeletonLines?: number;
     /**
-     * Inherit style and not set font style.
+     * Inherits the surrounding style instead of setting a font style.
      *
      * @default false
      */
@@ -44,13 +44,14 @@ export type TxtProps<As extends ElementType = ElementType> = {
 };
 
 /**
- * A text component that applies the correct font styles based on the variant and size. variant
+ * A text component that applies the correct font styles based on the variant and size.
  *
  * @example
  *     import { Txt } from '@ptrn/react/Txt';
  *
- *     <Txt>Example Txt</Txt>;
+ *     <Txt>Example text</Txt>;
  *
+ * @uswds Typography
  * @name Txt
  * @phase Stable
  */
@@ -63,7 +64,10 @@ export function Txt<As extends ElementType = ElementType>({
     inherit,
     ...containerProps
 }: ElementProps<TxtProps<As>, As>) {
-    const content = children?.toString();
+    // Elements and mixed content (`Hello {name}` is an array) render as they are; anything else renders as its text.
+    // Turned into a string they would print "[object Object]" or join the parts with commas.
+    const content: ReactNode =
+        isValidElement(children) || Array.isArray(children) ? (children as ReactNode) : children?.toString();
 
     if (!content) return skeletonLines ? <SkeletonText lines={skeletonLines} variant={variant} /> : null;
 
@@ -72,8 +76,10 @@ export function Txt<As extends ElementType = ElementType>({
     return (
         <As
             {...containerProps}
-            data-pttrn="txt"
+            data-ptrn="txt"
             style={{
+                // A word wider than its container breaks instead of overflowing it, as a large display size on a phone.
+                overflowWrap: 'break-word',
                 ...styleProp,
                 font: inherit ? undefined : txtFont(variant),
             }}

@@ -1,5 +1,5 @@
-import arrowDown from '@ptrn/icons/KeyboardArrowDown.svg';
-import arrowUp from '@ptrn/icons/KeyboardArrowUp.svg';
+import arrowDown from '@ptrn/icons/ExpandMore.svg';
+import arrowUp from '@ptrn/icons/ExpandLess.svg';
 import { LitElement, html, nothing } from 'lit';
 import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import { define } from '../../utils/define';
@@ -10,15 +10,16 @@ import styles from './accordion-item.scss';
 export type AccordionToggleDetail = { open: boolean };
 
 /**
- * One collapsible panel of a `pttrn-accordion`.
+ * One collapsible panel of a `ptrn-accordion`.
  *
- * @fires pttrn-toggle - After the user opens or closes the panel. `detail.open` is the new state.
- * @element pttrn-accordion-item
+ * @fires {CustomEvent<{ open: boolean }>} ptrn-toggle - After the user opens or closes the panel. `detail.open` is the
+ *   new state.
+ * @element ptrn-accordion-item
  * @slot - The panel content.
  * @slot leading - Shown before the heading.
  * @slot trailing - Shown after the heading, before the arrow.
  */
-export class PttrnAccordionItem extends LitElement {
+export class PtrnAccordionItem extends LitElement {
     static properties = {
         heading: { type: String },
         subtitle: { type: String },
@@ -41,8 +42,8 @@ export class PttrnAccordionItem extends LitElement {
     declare _hasLeading: boolean;
     declare _hasTrailing: boolean;
 
-    private readonly _headerId = uniqueId('pttrn-accordion-header');
-    private readonly _contentId = uniqueId('pttrn-accordion-content');
+    private readonly _headerId = uniqueId('ptrn-accordion-header');
+    private readonly _contentId = uniqueId('ptrn-accordion-content');
 
     constructor() {
         super();
@@ -57,7 +58,7 @@ export class PttrnAccordionItem extends LitElement {
     private _toggle() {
         if (this.disabled) return;
         this.open = !this.open;
-        emit<AccordionToggleDetail>(this, 'pttrn-toggle', { open: this.open });
+        emit<AccordionToggleDetail>(this, 'ptrn-toggle', { open: this.open });
     }
 
     private _onSlotChange(event: Event, key: '_hasLeading' | '_hasTrailing') {
@@ -67,7 +68,7 @@ export class PttrnAccordionItem extends LitElement {
     render() {
         const isOpen = this.open && !this.disabled;
         return html`
-            <section data-pttrn="accordion-item" ?data-disabled=${this.disabled}>
+            <section data-ptrn="accordion-item" ?data-disabled=${this.disabled}>
                 <button
                     aria-controls=${this._contentId}
                     aria-expanded=${isOpen}
@@ -98,10 +99,10 @@ export class PttrnAccordionItem extends LitElement {
     }
 }
 
-define('pttrn-accordion-item', PttrnAccordionItem);
+define('ptrn-accordion-item', PtrnAccordionItem);
 
 declare global {
     interface HTMLElementTagNameMap {
-        'pttrn-accordion-item': PttrnAccordionItem;
+        'ptrn-accordion-item': PtrnAccordionItem;
     }
 }

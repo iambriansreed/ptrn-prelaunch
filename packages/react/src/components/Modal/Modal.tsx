@@ -1,41 +1,16 @@
 import './modal.scss';
 import { SvgClose } from '@ptrn/icons/Close';
-import { ReactNode, useMemo, useRef } from 'react';
+import { ReactNode, useMemo } from 'react';
 import { Button, ButtonProps } from '-/components/Button';
 import { DialogProps, Dialog } from '-/components/Dialog';
-import { useEventListener } from '-/hooks/useEventListener';
 import { useUIContext } from '-/hooks/useUIContext';
 import { CallToActionButton } from '-/types/common';
-
-function useMatchParentHeight() {
-    const elementRef = useRef<HTMLDivElement | null>(null);
-    const updateHeight = () => {
-        const element = elementRef.current;
-        const parentElement = element?.parentElement;
-        if (!element || !parentElement) return;
-        // Reset height to allow shrinking or growing
-        element.style.height = '';
-        // Apply new height on next frame
-        requestAnimationFrame(() => {
-            element.style.height = `${parentElement.clientHeight}px`;
-        });
-    };
-    useEventListener('resize', updateHeight);
-    useEventListener('orientationchange', updateHeight);
-
-    return {
-        setElement: (el: HTMLDivElement | null) => {
-            elementRef.current = el;
-            updateHeight();
-        },
-    };
-}
 
 export type ModalCallToAction = Pick<ButtonProps, 'destructive'> & Pick<CallToActionButton, 'label' | 'onClick'>;
 
 export type ModalProps = Pick<
     DialogProps,
-    'container' | 'disableFocusTrap' | 'id' | 'innerRef' | 'onClose' | 'open' | 'owner'
+    'container' | 'disableFocusTrap' | 'id' | 'innerRef' | 'onClose' | 'open' | 'owner' | 'returnFocus'
 > & {
     /**
      * Modal header.
@@ -47,16 +22,14 @@ export type ModalProps = Pick<
      */
     header: string;
     /**
-     * Modal description. Used for the
-     * [aria-description](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-description)
-     * attribute.
+     * A description of the modal for assistive technology, set as its
+     * [aria-description](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-description).
+     * It is not shown on screen: put the text people should read in the children.
      *
      * @example
      *     Email change confirmation.
-     *
-     * @required
      */
-    description: string;
+    description?: string;
     /**
      * Whether to show the cancel button in the footer.
      *
@@ -104,19 +77,20 @@ export type ModalProps = Pick<
  *
  *         return (
  *             <>
- *                 <Button label="Open Modal" onClick={() => setOpen(true)} />
+ *                 <Button label="Change email" onClick={() => setOpen(true)} />
  *                 <Modal
- *                     description="Example description"
- *                     header="Example header"
+ *                     description="Confirm the change to your email address."
+ *                     header="Change your email"
  *                     onClose={() => setOpen(false)}
  *                     open={open}
  *                 >
- *                     Example Modal
+ *                     We will send a confirmation link to your new address.
  *                 </Modal>
  *             </>
  *         );
  *     };
  *
+ * @uswds Modal
  * @name Modal
  * @phase Stable
  */
@@ -156,27 +130,20 @@ export function Modal({
         return nextButtons;
     }, [callToAction, cancelButton, dialogProps.onClose, isMobile]);
 
-    const { setElement } = useMatchParentHeight();
-
     return (
         <Dialog
             {...dialogProps}
-            aria-description={description}
+            aria-description={description || undefined}
             aria-label={header}
             disableFocusTrap={disableFocusTrap}
             placement="center"
             showScrim
         >
-            <div
-                data-pttrn="modal"
-                ref={(node) => {
-                    innerRef?.(node);
-                    setElement(node);
-                }}
-            >
+            <div data-ptrn="modal" ref={innerRef}>
                 <div data-modal-header>
                     <div data-modal-title>{header}</div>
                     <Button
+                        data-dialog-close
                         icon={<SvgClose />}
                         iconOnly
                         label="close"

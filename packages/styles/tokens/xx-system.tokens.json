@@ -10,7 +10,7 @@
                             "unit": "px"
                         },
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--local-xx-spacing-4",
                                 "figma": "local/xx/spacing/4"
                             }

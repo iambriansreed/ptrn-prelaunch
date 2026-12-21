@@ -9,10 +9,11 @@ export type RadioOptionProps = RadioProps & {
 };
 
 /**
- * A control that allows users to choose one or more items from a list or turn an feature on or off.
+ * A control that allows users to choose one option from a list.
  *
  * If only a radio button is needed, consider using the Radio component directly.
  *
+ * @uswds Radio buttons
  * @name RadioOption
  * @phase Utility
  */
@@ -26,6 +27,7 @@ export function RadioOption({ label: labelProp, description, disabled, ...radioP
             leading={<Radio {...radioProps} aria-label={ariaLabel} disabled={disabled} />}
             owner="radio-option"
             subText={description}
+            truncate={false}
             width="hug"
         />
     );

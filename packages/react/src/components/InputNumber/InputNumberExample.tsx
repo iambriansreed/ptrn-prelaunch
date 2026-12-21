@@ -5,7 +5,7 @@ import { ComponentExample } from '-/utils/demo';
 
 export const InputNumberExample: ComponentExample<InputNumberProps> = {
     defaultState: {
-        'aria-label': 'input number aria-label',
+        'aria-label': 'Team size',
     },
     render: ({ props, Component }) => <Component {...props} />,
     variants: false,
@@ -18,13 +18,8 @@ export const Usage = () => {
 
     return (
         <div style={{ width: 320 }}>
-            <Field
-                controlId="example-input-number"
-                helperText="The input number allows you to increment or decrement a value."
-                label="Example Input Number"
-            >
+            <Field controlId="example-input-number" helperText="Count everyone who needs access." label="Team size">
                 <InputNumber
-                    aria-label="Example aria-label"
                     id="example-input-number"
                     name="example-name"
                     onChange={(nextValue) => setValue(nextValue)}

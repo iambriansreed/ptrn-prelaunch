@@ -5,7 +5,7 @@ import { hasNoBasicA11yIssues } from '-/rtl/hasNoBasicA11yIssues';
 import { describeBehaviors } from '-/rtl/spec';
 import { render, screen } from '-/rtl/util';
 
-const skeleton = () => document.querySelector('[data-pttrn="skeleton"]') as HTMLElement | null;
+const skeleton = () => document.querySelector('[data-ptrn="skeleton"]') as HTMLElement | null;
 
 describe('Skeleton (RTL)', () => {
     it('renders', () => {

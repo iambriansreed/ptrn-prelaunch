@@ -4,7 +4,7 @@ import { hasNoBasicA11yIssues } from '-/rtl/hasNoBasicA11yIssues';
 import { describeBehaviors } from '-/rtl/spec';
 import { render, screen } from '-/rtl/util';
 
-const txt = () => document.querySelector('[data-pttrn="txt"]') as HTMLElement;
+const txt = () => document.querySelector('[data-ptrn="txt"]') as HTMLElement;
 
 describe('Txt (RTL)', () => {
     it('renders', () => {
@@ -20,6 +20,19 @@ describeBehaviors(spec, {
 
         expect(txt().tagName).toBe('SPAN');
         expect(txt()).toHaveTextContent('Example content');
+    },
+    'renders-elements': () => {
+        const name = 'ptrn';
+        const { rerender } = render(
+            <Txt as="h4">
+                <code>{'<ptrn-accordion>'}</code>
+            </Txt>,
+        );
+        expect(txt().querySelector('code')).toHaveTextContent('<ptrn-accordion>');
+        expect(txt()).not.toHaveTextContent('[object Object]');
+
+        rerender(<Txt>Hello {name}</Txt>);
+        expect(txt()).toHaveTextContent('Hello ptrn');
     },
     'as-element': () => {
         render(
@@ -40,7 +53,7 @@ describeBehaviors(spec, {
     'skeleton-fallback': () => {
         render(<Txt skeletonLines={2}>{null}</Txt>);
 
-        expect(screen.getByRole('status', { name: 'Loading' })).toHaveAttribute('data-pttrn', 'skeleton-text');
+        expect(screen.getByRole('status', { name: 'Loading' })).toHaveAttribute('data-ptrn', 'skeleton-text');
         expect(document.querySelectorAll('[data-line]')).toHaveLength(2);
     },
     empty: () => {

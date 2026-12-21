@@ -6,11 +6,11 @@ import { ComponentExampleFn, Preset } from '-/utils/demo';
 
 export const presets = (action: (param: string) => void): Preset<ListItemProps>[] => [
     {
-        label: 'Long Label',
+        label: 'Long label',
         propState: {
-            label: 'This is a really long label that should be truncated if it exceeds the width of the ListItem',
+            label: 'Notes from the quarterly planning review with the design, engineering and product teams',
             as: undefined,
-            subText: 'See below for other leading and trailing examples',
+            subText: 'Last modified: Jan 21, 2026',
             trailing: 'Checkbox',
             leading: 'Avatar',
             disabled: undefined,
@@ -20,7 +20,7 @@ export const presets = (action: (param: string) => void): Preset<ListItemProps>[
         } as ElementProps<ListItemProps<'div'>, 'div'>,
     },
     {
-        label: 'As Div',
+        label: 'As div',
         propState: {
             as: undefined,
             label: 'role = "button"',
@@ -36,7 +36,7 @@ export const presets = (action: (param: string) => void): Preset<ListItemProps>[
         } as ElementProps<ListItemProps<'div'>, 'div'>,
     },
     {
-        label: 'As Button',
+        label: 'As button',
         propState: {
             label: 'as="button"',
             as: 'button',
@@ -51,7 +51,7 @@ export const presets = (action: (param: string) => void): Preset<ListItemProps>[
         } as ElementProps<ListItemProps<'button'>, 'button'>,
     },
     {
-        label: 'As Button Disabled',
+        label: 'As button (disabled)',
         propState: {
             label: 'as="button"',
             as: 'button',
@@ -66,7 +66,7 @@ export const presets = (action: (param: string) => void): Preset<ListItemProps>[
         } as ElementProps<ListItemProps<'button'>, 'button'>,
     },
     {
-        label: 'As Button Read Only',
+        label: 'As button (read only)',
         propState: {
             label: 'as="button"',
             as: 'button',

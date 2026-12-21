@@ -3,7 +3,7 @@ import { Input } from '@ptrn/react/Input';
 import { InputNumber } from '@ptrn/react/InputNumber';
 import { ListItemProps } from '@ptrn/react/ListItem';
 import { RadioGroup, RadioGroupOption } from '@ptrn/react/RadioGroup';
-import { SearchBar } from '@ptrn/react/SearchBar/SearchBar';
+import { Search } from '@ptrn/react/Search/Search';
 import { Select } from '@ptrn/react/Select';
 import { Switch } from '@ptrn/react/Switch';
 import { Textarea } from '@ptrn/react/Textarea';
@@ -101,7 +101,7 @@ export function TypePropControl({
     // if (!prop.required && !prop.default)
     //     options.unshift({ id: undefined as unknown as string, label: 'None', value: '', name: 'None' });
 
-    if (type === 'PttrnIcon') return <PttrnIconSelect onChange={onChange} value={controlProps.value} />;
+    if (type === 'PtrnIcon') return <PtrnIconSelect onChange={onChange} value={controlProps.value} />;
 
     if (type === 'checkboxes') {
         return (
@@ -150,18 +150,21 @@ export function TypePropControl({
 }
 
 // eslint-disable-next-line react/no-multi-comp
-function PttrnIconSelect({ onChange, value }: { onChange: (next: string) => void; value?: string }) {
+function PtrnIconSelect({ onChange, value }: { onChange: (next: string) => void; value?: string }) {
     const [searchValue, setSearchValue] = useState<string | undefined>(value);
+    // Option ids are element ids: a page with two icon props (leading and trailing) would repeat them without a prefix.
+    const idPrefix = useId();
 
     return (
-        <SearchBar
+        <Search
             aria-label="icon search"
+            hideSubmitButton
             items={ICONS.filter((icon) => {
                 return !searchValue || icon.name.toLowerCase().includes(searchValue.toLowerCase());
             })
                 .filter((_, index) => index < 10)
                 .map((icon) => ({
-                    id: icon.name,
+                    id: `${idPrefix}-${icon.name}`,
                     value: icon.name,
                     label: icon.name,
                 }))}

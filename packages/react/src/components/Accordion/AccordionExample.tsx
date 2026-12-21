@@ -3,10 +3,7 @@ import { Avatar } from '-/components/Avatar';
 import { ComponentExampleFn, Preset } from '-/utils/demo';
 
 const AccordionContent = () => (
-    <p>
-        Actualize the plan and markets. Going forward, we should harness the asset. Leverage skillsets to achieve
-        maximum market share.
-    </p>
+    <p>This is the content of the section. It shows while the section is open and hides when the section is closed.</p>
 );
 
 export const presets: Preset<AccordionProps>[] = [
@@ -24,7 +21,7 @@ export const presets: Preset<AccordionProps>[] = [
                     id: '2',
                     title: 'Section 2',
                     children: <AccordionContent />,
-                    leading: <Avatar name="Avatar" size="small" />,
+                    leading: <Avatar name="Maya Patel" size="small" />,
                     trailing: <span>Trailing</span>,
                 },
                 {
@@ -79,7 +76,7 @@ export const AccordionExample: ComponentExampleFn<AccordionProps> = () => ({
                 id: '2',
                 title: 'Section 2',
                 children: <AccordionContent />,
-                leading: <Avatar name="Avatar" size="small" />,
+                leading: <Avatar name="Maya Patel" size="small" />,
                 trailing: <span>Trailing</span>,
             },
             {

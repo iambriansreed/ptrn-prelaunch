@@ -5,106 +5,106 @@ export const presets: Preset<ChipProps>[] = [
     {
         label: 'Basic',
         propState: {
-            label: 'chip',
+            label: 'Chip 1',
             leadingIcon: undefined,
             trailingIcon: undefined,
             trailingBadge: undefined,
         },
     },
     {
-        label: 'Leading Icon',
+        label: 'Leading icon',
         propState: {
-            label: 'chip',
+            label: 'Chip 1',
             leadingIcon: 'Add',
             trailingIcon: undefined,
             trailingBadge: undefined,
         },
     },
     {
-        label: 'Trailing Icon',
+        label: 'Trailing icon',
         propState: {
-            label: 'chip',
+            label: 'Chip 1',
             leadingIcon: undefined,
             trailingIcon: 'Add',
             trailingBadge: undefined,
         },
     },
     {
-        label: 'Both Icons',
+        label: 'Both icons',
         propState: {
-            label: 'chip',
+            label: 'Chip 1',
             leadingIcon: 'Add',
             trailingIcon: 'Add',
             trailingBadge: undefined,
         },
     },
     {
-        label: 'Invalid Icons',
+        label: 'Invalid icons',
         propState: {
-            label: 'chip',
+            label: 'Chip 1',
             leadingIcon: 'Bumblebee',
             trailingIcon: 'Rabbit',
             trailingBadge: undefined,
         },
     },
     {
-        label: 'Trailing Badge',
+        label: 'Trailing badge',
         propState: {
-            label: 'chip',
+            label: 'Chip 1',
             leadingIcon: 'Add',
             trailingIcon: undefined,
             trailingBadge: { count: 2, size: 'x-small' as BadgeItem['size'] },
         },
     },
     {
-        label: 'Trailing Badge Icon',
+        label: 'Trailing badge icon',
         propState: {
-            label: 'chip',
+            label: 'Chip 1',
             trailingIcon: 'Cloud',
             trailingBadge: { count: 2, size: 'x-small' as BadgeItem['size'] },
         },
     },
     {
-        label: 'Assist Chip',
+        label: 'Assist chip',
         propState: {
-            label: 'Assist Chip',
+            label: 'Assist chip',
             leadingIcon: 'Cloud',
             trailingIcon: undefined,
             trailingBadge: undefined,
         },
         designPattern:
-            'A dynamic action element that helps trigger and perform an action for the customer. A supplement option to buttons. ',
+            'An action element that helps the customer start and perform an action. An alternative to buttons.',
     },
     {
-        label: 'Filter Chip',
+        label: 'Filter chip',
         propState: {
-            label: 'Filter Chip',
+            label: 'Filter chip',
             leadingIcon: 'Cloud',
-            trailingIcon: 'KeyboardArrowDown',
+            trailingIcon: 'ExpandMore',
             trailingBadge: undefined,
         },
-        designPattern: 'Short form descriptive words that filter out content or represent active filter setting.',
+        designPattern: 'Short descriptive words that filter content or show an active filter setting.',
     },
     {
-        label: 'Input Chip',
+        label: 'Input chip',
         propState: {
-            label: 'Input Chip',
+            label: 'Input chip',
             leadingIcon: 'Cloud',
             trailingIcon: 'Close',
             trailingBadge: undefined,
         },
         designPattern:
-            'A range of short form key words or pieces of information a customer enters within multi entry field.',
+            'Short keywords or pieces of information a customer enters in a field that takes more than one entry.',
     },
     {
-        label: 'Suggest Chip',
+        label: 'Suggest chip',
         propState: {
-            label: 'Suggest Chip',
+            label: 'Suggest chip',
             leadingIcon: undefined,
             trailingIcon: undefined,
             trailingBadge: undefined,
         },
-        designPattern: 'Dynamically generated options that are suggested to the customer as responses or prompts. ',
+        designPattern: 'Dynamically generated options that are suggested to the customer as responses or prompts.',
     },
 ];
 

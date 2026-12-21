@@ -1,30 +1,33 @@
 import { Button } from '@ptrn/react/Button/Button';
 import { Flex } from '@ptrn/react/Flex/Flex';
-import { Popover } from '@ptrn/react/Popover/Popover';
 import { SwitchOption } from '@ptrn/react/SwitchOption';
-import { Tag } from '@ptrn/react/Tag/Tag';
 import { ComponentPageSection, componentToString } from '@ptrn/react/utils/demo';
-import { Fragment } from 'react';
+import { Fragment, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { BlockExampleSection } from './BlockExampleSection';
+import { AccessibilityTag } from 'components/AccessibilityTag';
 import { ComponentPageExample } from 'components/ComponentPageExample';
 import { ComponentProvider } from 'components/ComponentProvider';
 import { ComponentVariants } from 'components/ComponentVariants';
 import { Markup } from 'components/Markup';
 import { Syntax } from 'components/Syntax';
 import { TypeProps } from 'components/TypeProps';
+import { WebComponentApi } from 'components/WebComponentApi';
 import { CodeExample } from 'src/components/CodeExample';
 import { CodePlayground } from 'src/components/CodePlayground';
 import { FrameworkTabs } from 'src/components/FrameworkTabs';
 import { HtmlPlayground } from 'src/components/HtmlPlayground';
 import { Page } from 'src/components/Page';
+import { PageRail } from 'src/components/PageRail';
 import { SpecSection } from 'src/components/SpecSection';
 import { TagComponent } from 'src/components/TagComponent';
-import { components, MetaComponentName } from 'src/meta';
+import { components, componentsMeta, MetaComponentName, typesMeta } from 'src/meta';
 import { DemoComponent } from 'src/types';
+import { isAccessibilityTested } from 'src/utils/accessibilityTested';
 import { GitHubIcon } from 'src/utils/githubIcon';
 import { useGlobalState } from 'src/utils/globalState';
 import { kebabCase } from 'src/utils/kebabCase';
+import { phaseLabel } from 'src/utils/phases';
+import { ptrnOriginalSentence, uswdsSentence } from 'src/utils/ptrnOnly';
 import { useComponentDemo } from 'src/utils/useComponentDemo';
 import { useFramework } from 'src/utils/useFramework';
 import { webComponents } from 'src/wc';
@@ -38,19 +41,29 @@ export function ComponentPage({ componentName }: { componentName: MetaComponentN
     // sections, variants) is hidden on the Web Component tab.
     const webComponent = webComponents[componentName];
     const isWebComponent = framework === 'web-component' && !!webComponent;
+    const articleRef = useRef<HTMLElement>(null);
 
     if (!component) return <h3>Component not available.</h3>;
+
+    const meta = componentsMeta.find((entry) => entry.name === component.name);
 
     const Component = components[component.name as keyof typeof components];
 
     return (
         <Page data-component-page>
-            <Flex align="center" justify="space-between" style={{ width: '100%' }}>
+            <Flex
+                align="center"
+                data-component-header
+                gap="8"
+                justify="space-between"
+                style={{ width: '100%' }}
+                wrap="wrap"
+            >
                 <h2 title="Introduction">{component.name}</h2>
-                <Flex align="center" gap="8">
+                <Flex align="center" gap="8" wrap="wrap">
                     <Button
                         as="a"
-                        href={`https://github.com/pttrn/pttrn/blob/main/packages/react/src/components/${component.name}/${component.name}.tsx`}
+                        href={`https://github.com/iambriansreed/ptrn/blob/main/packages/react/src/components/${component.name}/${component.name}.tsx`}
                         iconOnly
                         label="View Source on GitHub"
                         rel="noopener noreferrer"
@@ -61,32 +74,38 @@ export function ComponentPage({ componentName }: { componentName: MetaComponentN
                     >
                         <GitHubIcon height={24} width={24} />
                     </Button>
-                    {!!component.blockConfigs && (
-                        <Popover
-                            content="Blocks are reusable, higher-order design patterns built from multiple components that form
-                            common product layouts and workflows. Blocks provide a structured starting point for
-                            creating experiences across our product ecosystem."
-                            header="Blocks"
-                        >
-                            {(props) => <Tag {...props} color="base" label="Block" variant="pill" />}
-                        </Popover>
+                    {component.phase && (
+                        <TagComponent component={{ phase: component.phase, name: phaseLabel(component.phase) }} />
                     )}
-                    {component.phase && <TagComponent component={{ phase: component.phase, name: component.phase }} />}
+                    {meta && isAccessibilityTested(meta, typesMeta) && (
+                        <AccessibilityTag name={component.name} slug={meta.slug} />
+                    )}
                 </Flex>
             </Flex>
             <FrameworkTabs
                 framework={isWebComponent ? 'web-component' : 'react'}
                 hasWebComponent={!!webComponent}
                 onChange={setFramework}
+                reactOnly={component.phase === 'Utility'}
             />
             <ComponentProvider component={component}>
-                <article>
-                    <Markup>{component.description}</Markup>
+                <article data-flow ref={articleRef}>
+                    {/* The description ends by linking USWDS: the component it is ptrn's version of, or, for a ptrn-only
+                        component, the USWDS components it is like. */}
+                    <Markup>
+                        {[
+                            component.description,
+                            meta && (meta.ptrnOnly ? ptrnOriginalSentence(meta) : uswdsSentence(meta)),
+                        ]
+                            .filter(Boolean)
+                            .join('\n\n')}
+                    </Markup>
                     {isWebComponent && webComponent && (
                         <>
                             <h3>Basic usage</h3>
                             {!!webComponent.usageDescription && <Markup>{webComponent.usageDescription}</Markup>}
                             <HtmlPlayground defaultCode={webComponent.usage} />
+                            <WebComponentApi tag={webComponent.tag} />
                         </>
                     )}
                     {!isWebComponent && !component.hideUsage && component.usage && (
@@ -96,77 +115,51 @@ export function ComponentPage({ componentName }: { componentName: MetaComponentN
                             <CodePlayground defaultCode={component.usage.code} />
                         </>
                     )}
-                    {!isWebComponent && !!component.blockConfigs?.length && (
-                        <>
-                            <p>
-                                These examples show common design patterns implemented two ways: directly with this
-                                component and with a more flexible pattern. Both are intended to look identical, to
-                                demonstrate how different approaches can produce the same UI. The patterns are a
-                                starting point and can be adapted as needed.
-                            </p>
-                            {component.blockConfigs.map((p, index) => (
-                                <BlockExampleSection
-                                    //
-                                    index={index}
-                                    key={p.name}
-                                    {...p}
-                                />
-                            ))}
-                        </>
-                    )}
                     {(isWebComponent ? [] : component.presets)
-                        ?.filter((p) => !p.block && p.designPattern && !p.hidePlayground)
+                        ?.filter((p) => p.designPattern && !p.hidePlayground)
                         .map((preset, index) => (
-                            <div
-                                key={index}
-                                style={{
-                                    marginTop: 'var(--usa-spacing-3)',
-                                }}
-                            >
+                            <section data-flow key={index}>
                                 <h3 id={kebabCase(`Design-pattern-${preset.label}`)}>{preset.label}</h3>
                                 {typeof preset.designPattern === 'string' && <p>{preset.designPattern}</p>}
                                 <CodePlayground
-                                    defaultCode={componentToString(component.name, preset.propState, component.props)}
+                                    defaultCode={componentToString(
+                                        component.name,
+                                        preset.propState,
+                                        component.props,
+                                        typesMeta,
+                                    )}
                                 />
-                            </div>
+                            </section>
                         ))}
 
                     {(isWebComponent ? [] : component.sections)
                         ?.filter((s) => s.location === 'beforeDemo')
-                        .map(({ content: Content, title }, index) => (
+                        .map(({ content: Content, title, description }, index) => (
                             <Section
                                 Component={Component}
                                 component={component}
                                 content={Content}
+                                description={description}
                                 key={index}
                                 title={title}
                             />
                         ))}
-                    <div
-                        style={{
-                            display: 'flex',
-                            justifyContent: 'space-between',
-                            alignItems: 'center',
-                            marginTop: 'var(--usa-spacing-3)',
-                        }}
-                    >
-                        {component.showExample && (
-                            <>
-                                <h3>Demo</h3>
-                                {component.hasTouchTarget && (
-                                    <div data-touch-target-toggle style={{ marginBottom: '0.75em' }}>
-                                        <SwitchOption
-                                            checked={showTouchTarget}
-                                            label="Show Touch Target"
-                                            name="data-touch-target"
-                                            onChange={(checked) => setShowTouchTarget(checked)}
-                                            value="data-touch-target"
-                                        />
-                                    </div>
-                                )}
-                            </>
-                        )}
-                    </div>
+                    {component.showExample && (
+                        <div data-heading-row>
+                            <h3>Demo</h3>
+                            {component.hasTouchTarget && (
+                                <div data-touch-target-toggle>
+                                    <SwitchOption
+                                        checked={showTouchTarget}
+                                        label="Show touch target"
+                                        name="data-touch-target"
+                                        onChange={(checked) => setShowTouchTarget(checked)}
+                                        value="data-touch-target"
+                                    />
+                                </div>
+                            )}
+                        </div>
+                    )}
                     <ComponentPageExample />
                     {!!component.references?.length && (
                         <>
@@ -184,11 +177,12 @@ export function ComponentPage({ componentName }: { componentName: MetaComponentN
                     {component.spec && <SpecSection name={component.name} spec={component.spec} />}
                     {(isWebComponent ? [] : component.sections)
                         ?.filter((s) => !s.location || s.location === 'afterDemo')
-                        .map(({ content: Content, title }, index) => (
+                        .map(({ content: Content, title, description }, index) => (
                             <Section
                                 Component={Component}
                                 component={component}
                                 content={Content}
+                                description={description}
                                 key={index}
                                 title={title}
                             />
@@ -230,7 +224,7 @@ export function ComponentPage({ componentName }: { componentName: MetaComponentN
                     <h3>Stylesheet</h3>
                     {component.css ? (
                         <p>
-                            This is the CSS for the component. The css variables used within are available in the{' '}
+                            This is the stylesheet for the component. The custom properties it uses are available in the{' '}
                             <Link to={{ pathname: '/styles' }}>styles package</Link>.
                         </p>
                     ) : (
@@ -238,8 +232,7 @@ export function ComponentPage({ componentName }: { componentName: MetaComponentN
                     )}
                     {!!component.dependencies.length && (
                         <p>
-                            This component may inherit styles from one of it&apos;s{' '}
-                            <a href="#dependencies">dependencies</a>.
+                            This component may inherit styles from one of its <a href="#dependencies">dependencies</a>.
                         </p>
                     )}
                     {component.css && (
@@ -251,6 +244,7 @@ export function ComponentPage({ componentName }: { componentName: MetaComponentN
                     )}
                 </article>
             </ComponentProvider>
+            <PageRail articleRef={articleRef} />
         </Page>
     );
 }
@@ -259,6 +253,7 @@ export function ComponentPage({ componentName }: { componentName: MetaComponentN
 function Section({
     content,
     title,
+    description,
     component,
     Component,
 }: ComponentPageSection & { component: DemoComponent; Component?: React.ComponentType<any> }) {
@@ -267,12 +262,9 @@ function Section({
     const Content = content;
 
     return (
-        <div
-            style={{
-                marginTop: 'var(--usa-spacing-3)',
-            }}
-        >
+        <section data-flow>
             {title && <h3 id={kebabCase(`section-${title}`)}>{title}</h3>}
+            {description && <Markup>{description}</Markup>}
             <div>
                 <Content
                     CodeExample={CodeExample}
@@ -282,6 +274,6 @@ function Section({
                     props={component.defaultState || {}}
                 />
             </div>
-        </div>
+        </section>
     );
 }

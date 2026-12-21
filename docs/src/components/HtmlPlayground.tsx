@@ -1,5 +1,5 @@
+import { SvgAutorenew } from '@ptrn/icons/Autorenew';
 import { SvgContentCopy } from '@ptrn/icons/ContentCopy';
-import { SvgRefresh } from '@ptrn/icons/Refresh';
 import { Button } from '@ptrn/react/Button/Button';
 import { Card } from '@ptrn/react/Card';
 import { sendSnackbar } from '@ptrn/react/Snackbar';
@@ -17,9 +17,9 @@ function unknownElements(html: string) {
 }
 
 /**
- * The Web Component counterpart of `CodePlayground`: edit real HTML and see it render. The HTML is set as `innerHTML`
- * into a container on this page, where the elements are already registered, so what works here works in a plain HTML
- * file.
+ * The Web Component counterpart of `CodePlayground`: edit real markup and see it render. The markup is set as
+ * `innerHTML` into a container on this page, where the elements are already registered, so what works here works in a
+ * plain web page.
  */
 export function HtmlPlayground({ defaultCode, defaultShowCode }: { defaultCode: string; defaultShowCode?: boolean }) {
     const { theme } = useGlobalState();
@@ -81,7 +81,7 @@ export function HtmlPlayground({ defaultCode, defaultShowCode }: { defaultCode: 
                     variant="tertiary"
                 />
                 <Button
-                    icon={<SvgRefresh />}
+                    icon={<SvgAutorenew />}
                     iconOnly
                     label="Reset"
                     onClick={() => pretty(defaultCode, { parser: 'html' }).then(setCode)}

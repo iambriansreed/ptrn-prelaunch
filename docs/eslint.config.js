@@ -9,6 +9,10 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import globals from 'globals';
 import tsEslint from 'typescript-eslint';
 
+import ptrnDemos from '../scripts/eslint/no-native-controls.mjs';
+
+import ptrn from '../scripts/eslint/unique-exported-type-names.mjs';
+
 export default defineConfig([
     {
         files: ['src/**/*.{ts,tsx}', 'build.ts', '.scripts/**/*', 'eslint.config.js'],
@@ -36,13 +40,14 @@ export default defineConfig([
         'node_modules/**',
         '.github',
         'dist/',
+        'dist-ssr/',
         '*/.tmp/',
         'playwright-report/',
         'test-results/',
         'blob-report/',
     ]),
     {
-        plugins: { 'react-hooks': reactHooks },
+        plugins: { 'react-hooks': reactHooks, ptrn },
 
         rules: {
             'no-restricted-imports': 0, // different from UI
@@ -88,10 +93,18 @@ export default defineConfig([
             'import/named': 'off',
             'import/order': ['warn', { alphabetize: { order: 'asc' } }],
 
+            'ptrn/unique-exported-type-names': ['error', { root: import.meta.dirname }],
+
             '@cspell/spellchecker': [
                 'error',
-                { configFile: new URL('./cspell.config.yaml', import.meta.url).toString() },
+                { configFile: new URL('../cspell.config.yaml', import.meta.url).toString() },
             ],
         },
+    },
+    {
+        // Component demos show ptrn components, never a plain browser button, link or input.
+        files: ['src/wc/**/*.{ts,tsx}'],
+        plugins: { 'ptrn-demos': ptrnDemos },
+        rules: { 'ptrn-demos/no-native-controls': 'error' },
     },
 ]);

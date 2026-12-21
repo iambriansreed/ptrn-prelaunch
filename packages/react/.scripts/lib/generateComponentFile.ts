@@ -35,7 +35,7 @@ export const generateComponentFile = (componentName: string) => {
      */
     export function ${componentName}({ children, variant }: ${componentName}Props) {
         return (
-            <span data-pttrn="${slug}" data-variant={variant || undefined}>
+            <span data-ptrn="${slug}" data-variant={variant || undefined}>
                 {children}
             </span>
         );

@@ -90,7 +90,7 @@ function parseMap(body: string): SassMap {
 
 const hex2 = (n: number) => n.toString(16).padStart(2, '0');
 
-/** A USWDS color literal (`#rrggbb`, `#rgb`, `rgba(r, g, b, a)`, `white`, `black`, `transparent`) as pttrn writes it. */
+/** A USWDS color literal (`#rrggbb`, `#rgb`, `rgba(r, g, b, a)`, `white`, `black`, `transparent`) as ptrn writes it. */
 function cssColor(text: string): string | null {
     const named: { [name: string]: string } = { white: '#ffffff', black: '#000000' };
     const hex = (named[text] ?? text).match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
@@ -108,7 +108,7 @@ function cssColor(text: string): string | null {
     return null;
 }
 
-/** `usa.color.<family>.<grade>[v]` → value, from every `$system-color-*` map plus the global colors. */
+/** `usa.color.<family>.<grade>[v]` to its value, from every `$system-color-*` map plus the global colors. */
 function uswdsColors(dir: string) {
     const colors = new Map<string, string>();
     const colorDir = path.join(dir, 'packages/uswds-core/src/styles/tokens/color');
@@ -143,7 +143,7 @@ function uswdsColors(dir: string) {
     return colors;
 }
 
-/** `usa.spacing.<unit>` → px, from `$system-spacing` (`spacing-multiple(n)` is n × 8px). Negatives are skipped. */
+/** `usa.spacing.<unit>` to pixels, from `$system-spacing` (`spacing-multiple(n)` is n × 8px). Negatives are skipped. */
 function uswdsSpacing(dir: string) {
     const spacing = new Map<string, string>();
     const file = path.join(dir, 'packages/uswds-core/src/styles/tokens/units/spacing.scss');
@@ -160,7 +160,7 @@ function uswdsSpacing(dir: string) {
     return spacing;
 }
 
-/** `usa.font-size.<step>` → px, from `$system-type-scale`. */
+/** `usa.font-size.<step>` to pixels, from `$system-type-scale`. */
 function uswdsTypeScale(dir: string) {
     const sizes = new Map<string, string>();
     const file = path.join(dir, 'packages/uswds-core/src/styles/tokens/font/type-scale.scss');
@@ -171,13 +171,13 @@ function uswdsTypeScale(dir: string) {
     return sizes;
 }
 
-// --- pttrn tokens ----------------------------------------------------------------------------------------------------
+// --- ptrn tokens ----------------------------------------------------------------------------------------------------
 
-type Token = { $type?: string; $value: unknown; $extensions: { pttrn: { css: string; figma: string } } };
+type Token = { $type?: string; $value: unknown; $extensions: { ptrn: { css: string; figma: string } } };
 type Group = { [key: string]: Group | Token };
 
 /** Every literal `usa.*` primitive in the default-mode token files, keyed by its path below the collection. */
-function pttrnPrimitives() {
+function ptrnPrimitives() {
     const manifest: Manifest = JSON.parse(fs.readFileSync(path.join(tokensDir, 'manifest.json'), 'utf8'));
     const primitives = new Map<string, { value: string; css: string }>();
     const walk = (node: Group, trail: string[]) => {
@@ -189,7 +189,7 @@ function pttrnPrimitives() {
                 if (!tokenPath.startsWith('usa.') || typeof token.$value === 'string') continue;
                 const text = literal(token);
                 if (text && !primitives.has(tokenPath))
-                    primitives.set(tokenPath, { value: text, css: token.$extensions.pttrn.css });
+                    primitives.set(tokenPath, { value: text, css: token.$extensions.ptrn.css });
             } else {
                 walk(value as Group, [...trail, key]);
             }
@@ -222,7 +222,7 @@ function main() {
     let dir = option('--package', '');
     let temp: string | null = null;
     if (!dir) {
-        temp = fs.mkdtempSync(path.join(os.tmpdir(), 'pttrn-uswds-'));
+        temp = fs.mkdtempSync(path.join(os.tmpdir(), 'ptrn-uswds-'));
         console.log(`Downloading @uswds/uswds@${version}`);
         execFileSync('npm', ['pack', `@uswds/uswds@${version}`, '--silent', '--pack-destination', temp], {
             stdio: 'pipe',
@@ -236,7 +236,7 @@ function main() {
 
     try {
         const uswds = new Map([...uswdsColors(dir), ...uswdsSpacing(dir), ...uswdsTypeScale(dir)]);
-        const kit = pttrnPrimitives();
+        const kit = ptrnPrimitives();
 
         const differences: { [css: string]: Difference } = {};
         const kitOnly: string[] = [];
