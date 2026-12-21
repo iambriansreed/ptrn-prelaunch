@@ -443,6 +443,9 @@ function generateTypes() {
         rootPath,
     );
 
+    // typescript-json-schema 0.68+ URI-encodes refs, e.g. `#/definitions/Omit%3CFooProps%2C%22id%22%3E`
+    const refToName = (ref: string) => decodeURIComponent(ref.replace(/^#\/definitions\//, ''));
+
     const generator = TJS.buildGenerator(program, {
         required: true,
         defaultProps: true,
@@ -481,7 +484,7 @@ function generateTypes() {
     };
 
     const typeName = (def: TJS.Definition): string => {
-        if (def.$ref) return def.$ref.split('/').pop() as string;
+        if (def.$ref) return refToName(def.$ref);
         if (def.type === 'array' && def.items && typeof def.items === 'object' && !Array.isArray(def.items)) {
             const item = typeName(def.items);
             return item.includes(' ') ? `(${item})[]` : `${item}[]`;
@@ -602,7 +605,7 @@ function generateTypes() {
         }
 
         if (definition.$ref) {
-            next.type = definition.$ref.split('/').pop() as string;
+            next.type = refToName(definition.$ref);
 
             if (definitions && definitions[next.type] && typeof definitions[next.type] !== 'boolean') {
                 next.options = cleanUpDefinitionEnums(definitions[next.type] as TJS.Definition) || next.options;
@@ -650,11 +653,11 @@ function generateTypes() {
 
                     if (!ofDefinition['$ref']) return [];
 
-                    const reference = ofDefinition['$ref'].substring(14);
+                    const reference = refToName(ofDefinition['$ref']);
 
                     const defReference = definitions[reference];
 
-                    if (typeof defReference === 'boolean') return [];
+                    if (!defReference || typeof defReference === 'boolean') return [];
 
                     return Object.entries(defReference.properties || {}).flatMap(([refName, refDefinition]) => {
                         return typeof refDefinition !== 'object'

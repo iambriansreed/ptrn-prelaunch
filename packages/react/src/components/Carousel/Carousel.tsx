@@ -129,7 +129,9 @@ export function Carousel({
                             stopPropagation: true,
                         },
                     )}
-                    ref={(node) => (containerRef.current = node)}
+                    ref={(node) => {
+                        containerRef.current = node;
+                    }}
                 >
                     {items.map((child, index) => (
                         <div

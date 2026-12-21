@@ -233,7 +233,9 @@ export function Calendar({
                             firstButtonRef.current?.focus();
                         }
                     }}
-                    ref={(node) => (gridRef.current = node)}
+                    ref={(node) => {
+                        gridRef.current = node;
+                    }}
                 >
                     {rows.map((week) => (
                         <tr key={`week${week[0].toString()}`}>
