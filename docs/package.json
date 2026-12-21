@@ -35,16 +35,16 @@
         "tslib": "^2.9.1"
     },
     "dependencies": {
-        "@axe-core/playwright": "^4.10.1",
+        "@axe-core/playwright": "^4.14.1",
         "@ptrn/icons": "*",
         "@ptrn/react": "*",
         "@ptrn/styles": "*",
         "@ptrn/web": "*",
-        "highlight.js": "^11.11.1",
+        "highlight.js": "^11.13.0",
         "markdown-to-jsx": "^7.7.4",
         "marked": "^15.0.6",
         "react-live": "^4.1.8",
-        "react-router-dom": "^7.0.1",
+        "react-router-dom": "^7.18.8",
         "store": "^2.0.12"
     },
     "devDependencies": {
