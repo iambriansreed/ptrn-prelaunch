@@ -8,6 +8,7 @@
 
 import { IconName } from '@ptrn/icons';
 import {
+    JSX,
     JSXElementConstructor,
     ReactNode,
     ComponentPropsWithoutRef,

@@ -55,7 +55,9 @@ export const DialogExample: ComponentExample<DialogProps> = {
 
                 return (
                     <div
-                        ref={(node) => (container.current = node || undefined)}
+                        ref={(node) => {
+                            container.current = node || undefined;
+                        }}
                         style={{
                             border: '1px solid var(--theme-color-base-medium)',
                             padding: 'var(--usa-spacing-2)',

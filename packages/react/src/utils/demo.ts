@@ -198,7 +198,7 @@ export function createUid(prefix: string = 'uid'): string {
     return `${prefix}-${Math.random().toString(36).substring(2, 9)}`;
 }
 
-export function reactElementToString(element: React.ReactElement): string {
+export function reactElementToString(element: React.ReactElement<Record<string, any>>): string {
     if (!isReactElement(element)) return '';
     const subComponentName = typeof element.type === 'string' ? element.type : element.type.name || 'Component';
     return componentToString(subComponentName, element.props);
@@ -239,7 +239,9 @@ export function componentToString<Props extends Record<string, any> = Record<str
                 const itemMeta = typesMeta?.find((type) => type.name === propMeta?.arrayType)?.properties;
                 formattedValue = `{[${value
                     .map((item) =>
-                        isValidElement(item) ? convertReactToCodeString(item) : valueToCode(item, itemMeta),
+                        isValidElement<Record<string, any>>(item)
+                            ? convertReactToCodeString(item)
+                            : valueToCode(item, itemMeta),
                     )
                     .join(', ')}]}`;
             } else if (typeof value === 'object') {
@@ -346,7 +348,7 @@ export function kebabCase(str: string): string {
     ); // Convert to lowercase
 }
 
-export function convertReactToCodeString(element: React.ReactElement): string {
+export function convertReactToCodeString(element: React.ReactElement<Record<string, any>>): string {
     return `<${element.type}${Object.entries(element.props)
         .map(([key, value]) => {
             if (typeof value === 'string') {
@@ -355,11 +357,11 @@ export function convertReactToCodeString(element: React.ReactElement): string {
                 return ` ${key}={${value}}`;
             } else if (typeof value === 'function') {
                 return ` ${key}={() => {}}`;
-            } else if (isValidElement(value)) {
+            } else if (isValidElement<Record<string, any>>(value)) {
                 return ` ${key}={${convertReactToCodeString(value)}}`;
             } else if (Array.isArray(value)) {
                 return ` ${key}={[${value
-                    .map((item) => (isValidElement(item) ? convertReactToCodeString(item) : '...')) // Simplified for brevity
+                    .map((item) => (isValidElement<Record<string, any>>(item) ? convertReactToCodeString(item) : '...')) // Simplified for brevity
                     .join(', ')}]}`;
             } else if (value === null) {
                 return ` ${key}={null}`;

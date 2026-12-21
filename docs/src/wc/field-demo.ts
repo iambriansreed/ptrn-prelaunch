@@ -53,7 +53,7 @@ export function elementHtml(tag: string, attributes: Attributes, inner = '') {
 export function useElementEvent<E extends Event>(name: string, handler: ((event: E) => void) | undefined) {
     const latest = useRef(handler);
     latest.current = handler;
-    const detach = useRef<() => void>();
+    const detach = useRef<(() => void) | undefined>(undefined);
     return useCallback(
         (element: HTMLElement | null) => {
             detach.current?.();

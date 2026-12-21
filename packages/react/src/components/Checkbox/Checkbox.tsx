@@ -73,7 +73,7 @@ export function Checkbox({
     const checked = !!checkedProp;
     const indeterminate = !!indeterminateProp;
 
-    const inputRef = useRef<HTMLInputElement>();
+    const inputRef = useRef<HTMLInputElement | null>(null);
 
     useEffect(() => {
         if (!inputRef.current) return;
