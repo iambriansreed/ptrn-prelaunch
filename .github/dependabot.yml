@@ -20,3 +20,7 @@ updates:
           production-dependencies:
               dependency-type: production
               update-types: [minor, patch]
+      ignore:
+          # 0.9+ needs Vite 8; the docs site is on Vite 6.
+          - dependency-name: vite-plugin-run
+            versions: ['>=0.9.0']
