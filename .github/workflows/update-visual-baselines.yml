@@ -30,8 +30,8 @@ jobs:
             matrix:
                 theme: [default, default-dark, project-theme, project-theme-dark]
         steps:
-            - uses: actions/checkout@v4
-            - uses: actions/setup-node@v4
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
               with:
                   node-version-file: .nvmrc
                   cache: npm
@@ -43,7 +43,7 @@ jobs:
             - run: npm run test:visual:update --workspace ptrn-docs
               env:
                   PTRN_THEME: ${{ matrix.theme }}
-            - uses: actions/upload-artifact@v4
+            - uses: actions/upload-artifact@v7
               with:
                   name: visual-baselines-${{ matrix.theme }}
                   path: docs/tests/visual/__screenshots__/*-${{ matrix.theme }}.png
@@ -62,14 +62,14 @@ jobs:
             BASE: ${{ github.ref_name }}
             SCREENSHOTS: docs/tests/visual/__screenshots__
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v7
             # Every theme's screenshot names end in its theme, so the four sets merge without clashing.
-            - uses: actions/download-artifact@v4
+            - uses: actions/download-artifact@v8
               with:
                   pattern: visual-baselines-*
                   merge-multiple: true
                   path: ${{ runner.temp }}/baselines
-            - uses: actions/upload-artifact@v4
+            - uses: actions/upload-artifact@v7
               with:
                   name: visual-baselines
                   path: ${{ runner.temp }}/baselines

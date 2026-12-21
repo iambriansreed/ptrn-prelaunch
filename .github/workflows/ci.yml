@@ -26,10 +26,10 @@ jobs:
         runs-on: ubuntu-latest
         timeout-minutes: 10
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v7
               with:
                   fetch-depth: 0
-            - uses: actions/setup-node@v4
+            - uses: actions/setup-node@v7
               with:
                   node-version-file: .nvmrc
                   cache: npm
@@ -41,8 +41,8 @@ jobs:
         runs-on: ubuntu-latest
         timeout-minutes: 15
         steps:
-            - uses: actions/checkout@v4
-            - uses: actions/setup-node@v4
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
               with:
                   node-version-file: .nvmrc
                   cache: npm
@@ -67,8 +67,8 @@ jobs:
         runs-on: ubuntu-latest
         timeout-minutes: 15
         steps:
-            - uses: actions/checkout@v4
-            - uses: actions/setup-node@v4
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
               with:
                   node-version-file: .nvmrc
                   cache: npm
@@ -91,8 +91,8 @@ jobs:
             matrix:
                 react: [18, 19]
         steps:
-            - uses: actions/checkout@v4
-            - uses: actions/setup-node@v4
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
               with:
                   node-version-file: .nvmrc
                   cache: npm
@@ -107,8 +107,8 @@ jobs:
         runs-on: ubuntu-latest
         timeout-minutes: 15
         steps:
-            - uses: actions/checkout@v4
-            - uses: actions/setup-node@v4
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
               with:
                   node-version-file: .nvmrc
                   cache: npm
@@ -118,7 +118,7 @@ jobs:
             - run: npx playwright install --with-deps chromium
               timeout-minutes: 10
             - run: npm test --workspace @ptrn/web
-            - uses: actions/upload-artifact@v4
+            - uses: actions/upload-artifact@v7
               if: failure()
               with:
                   name: playwright-web
@@ -130,8 +130,8 @@ jobs:
         runs-on: ubuntu-latest
         timeout-minutes: 25
         steps:
-            - uses: actions/checkout@v4
-            - uses: actions/setup-node@v4
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
               with:
                   node-version-file: .nvmrc
                   cache: npm
@@ -142,7 +142,7 @@ jobs:
             - run: npx playwright install --with-deps chromium
               timeout-minutes: 10
             - run: npm test --workspace ptrn-docs
-            - uses: actions/upload-artifact@v4
+            - uses: actions/upload-artifact@v7
               if: failure()
               with:
                   name: playwright-docs
@@ -167,8 +167,8 @@ jobs:
                     - forest,lagoon,plum,berry,clay
                     - forest-dark,lagoon-dark,plum-dark,berry-dark,clay-dark
         steps:
-            - uses: actions/checkout@v4
-            - uses: actions/setup-node@v4
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
               with:
                   node-version-file: .nvmrc
                   cache: npm
@@ -183,13 +183,13 @@ jobs:
                   PTRN_THEME: ${{ matrix.theme }}
             # What axe-core passed, per component and theme. The docs deploy in main.yml publishes it as the evidence
             # behind each component's "WCAG passed" tag.
-            - uses: actions/upload-artifact@v4
+            - uses: actions/upload-artifact@v7
               with:
                   name: accessibility-results-${{ strategy.job-index }}
                   path: docs/accessibility-results
                   if-no-files-found: error
                   retention-days: 7
-            - uses: actions/upload-artifact@v4
+            - uses: actions/upload-artifact@v7
               if: failure()
               with:
                   name: a11y-${{ matrix.theme }}
@@ -205,8 +205,8 @@ jobs:
             matrix:
                 theme: [default, default-dark, project-theme, project-theme-dark]
         steps:
-            - uses: actions/checkout@v4
-            - uses: actions/setup-node@v4
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
               with:
                   node-version-file: .nvmrc
                   cache: npm
@@ -222,7 +222,7 @@ jobs:
             - run: npm run test:visual --workspace ptrn-docs
               env:
                   PTRN_THEME: ${{ matrix.theme }}
-            - uses: actions/upload-artifact@v4
+            - uses: actions/upload-artifact@v7
               if: failure()
               with:
                   name: visual-${{ matrix.theme }}
@@ -230,7 +230,7 @@ jobs:
                   retention-days: 7
             # The screenshots this run took, named like the baselines (*-actual.png): after an intended change, these
             # are the new baselines, rendered on the platform the comparison runs on.
-            - uses: actions/upload-artifact@v4
+            - uses: actions/upload-artifact@v7
               if: failure()
               with:
                   name: visual-actual-${{ matrix.theme }}
@@ -242,8 +242,8 @@ jobs:
         runs-on: ubuntu-latest
         timeout-minutes: 15
         steps:
-            - uses: actions/checkout@v4
-            - uses: actions/setup-node@v4
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
               with:
                   node-version-file: .nvmrc
                   cache: npm
