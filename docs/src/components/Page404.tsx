@@ -13,7 +13,7 @@ export function Page404() {
 
     return (
         <Page>
-            <h2 data-page-title>404&apos;d</h2>
+            <h1 data-page-title>404&apos;d</h1>
             <p>Page not found</p>
 
             <div style={{ marginTop: '100vh' }}>

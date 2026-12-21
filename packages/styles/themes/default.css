@@ -147,7 +147,7 @@
     /* #-theme/color/warning/dark */
     --theme-color-warning-dark: var(--usa-color-gold-30v);
     /* #-theme/color/warning/darker */
-    --theme-color-warning-darker: var(--general-usa-color-gold-50v);
+    --theme-color-warning-darker: var(--usa-color-gold-60v);
     /* #-theme/color/warning/darkest */
     --theme-color-warning-darkest: var(--general-usa-color-none);
     /* #-theme/color/error/lightest */

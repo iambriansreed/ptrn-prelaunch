@@ -59,7 +59,7 @@ export function ComponentPage({ componentName }: { componentName: MetaComponentN
                 style={{ width: '100%' }}
                 wrap="wrap"
             >
-                <h2 title="Introduction">{component.name}</h2>
+                <h1 title="Introduction">{component.name}</h1>
                 <Flex align="center" gap="8" wrap="wrap">
                     <Button
                         as="a"

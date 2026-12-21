@@ -17,7 +17,7 @@ export const spec: ComponentSpec = {
         roles: 'role progressbar with no value, so it reads as indeterminate. Mark the region it stands in for as aria-busy while it shows.',
         labels: 'The label names the progressbar through aria-labelledby; "Loading ..." when none is given. Say what is loading.',
         focus: 'Never focusable.',
-        motion: 'The ring turns once every 1.5s without end. Reduced motion is not honored yet; under prefers-reduced-motion the ring should stop or fade instead.',
+        motion: 'The ring turns once every 1.5s without end; under prefers-reduced-motion it stands still.',
     },
     behaviors: [
         { id: 'renders-label', description: 'The label renders and names the progressbar.' },

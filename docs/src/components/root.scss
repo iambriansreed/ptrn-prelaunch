@@ -1448,7 +1448,7 @@ body[data-ptrn-code-demo] {
 // and the sentence after it as a lede. The serif comes from the theme's tokens, so a theme that swaps it swaps it here.
 :is(
     [data-page] [data-prose]:where(:not([data-ptrn])) > h1:first-child,
-    [data-component-header] > h2,
+    [data-component-header] > h1,
     [data-page-title]
 ) {
     font-family: var(--usa-font-family-serif);
@@ -1489,7 +1489,7 @@ body[data-ptrn-code-demo] {
 [data-component-header] {
     margin-bottom: var(--usa-spacing-5);
 
-    > h2 {
+    > h1 {
         margin-bottom: 0;
     }
 }
@@ -1569,7 +1569,7 @@ body[data-ptrn-code-demo] {
 }
 
 @media (width < 640px) {
-    :is([data-page] [data-prose]:where(:not([data-ptrn])) > h1:first-child, [data-component-header] > h2) {
+    :is([data-page] [data-prose]:where(:not([data-ptrn])) > h1:first-child, [data-component-header] > h1) {
         font-size: var(--usa-font-size-serif-13);
     }
 

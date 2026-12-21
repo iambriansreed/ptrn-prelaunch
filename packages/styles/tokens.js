@@ -8,7 +8,7 @@ export const source = {
     "pluginVersion": "0.0.1",
     "figmaVersion": "2434039416971904455",
     "figmaLastModified": "2026-12-17T18:34:31Z",
-    "corrected": "--theme-color-disabled-dark in uswds-theme/project-theme.tokens.json by scripts/correct-tokens.ts; --theme-color-disabled-darker in uswds-theme/project-theme.tokens.json by scripts/correct-tokens.ts; --theme-color-disabled-darkest in uswds-theme/project-theme.tokens.json by scripts/correct-tokens.ts; --component-link-visited-color in uswds-theme/default.tokens.json by scripts/correct-tokens.ts; --component-link-visited-color in uswds-theme/project-theme.tokens.json by scripts/correct-tokens.ts",
+    "corrected": "--theme-color-disabled-dark in uswds-theme/project-theme.tokens.json by scripts/correct-tokens.ts; --theme-color-disabled-darker in uswds-theme/project-theme.tokens.json by scripts/correct-tokens.ts; --theme-color-disabled-darkest in uswds-theme/project-theme.tokens.json by scripts/correct-tokens.ts; --component-link-visited-color in uswds-theme/default.tokens.json by scripts/correct-tokens.ts; --component-link-visited-color in uswds-theme/project-theme.tokens.json by scripts/correct-tokens.ts; --theme-color-warning-darker in uswds-theme/default.tokens.json by scripts/correct-tokens.ts",
     "derived": "uswds-theme/forest.tokens.json by scripts/derive-color-themes.ts from uswds-theme/default.tokens.json; uswds-theme/lagoon.tokens.json by scripts/derive-color-themes.ts from uswds-theme/default.tokens.json; uswds-theme/plum.tokens.json by scripts/derive-color-themes.ts from uswds-theme/default.tokens.json; uswds-theme/berry.tokens.json by scripts/derive-color-themes.ts from uswds-theme/default.tokens.json; uswds-theme/clay.tokens.json by scripts/derive-color-themes.ts from uswds-theme/default.tokens.json; uswds-theme/default-dark.tokens.json by scripts/derive-dark-theme.ts from uswds-theme/default.tokens.json; uswds-theme/project-theme-dark.tokens.json by scripts/derive-dark-theme.ts from uswds-theme/project-theme.tokens.json; uswds-theme/forest-dark.tokens.json by scripts/derive-dark-theme.ts from uswds-theme/forest.tokens.json; uswds-theme/lagoon-dark.tokens.json by scripts/derive-dark-theme.ts from uswds-theme/lagoon.tokens.json; uswds-theme/plum-dark.tokens.json by scripts/derive-dark-theme.ts from uswds-theme/plum.tokens.json; uswds-theme/berry-dark.tokens.json by scripts/derive-dark-theme.ts from uswds-theme/berry.tokens.json; uswds-theme/clay-dark.tokens.json by scripts/derive-dark-theme.ts from uswds-theme/clay.tokens.json"
 };
 
@@ -1663,19 +1663,19 @@ export const tokens = {
         "type": "color",
         "value": "var(--general-usa-color-yellow-5)",
         "modes": {
-            "default-dark": "var(--general-usa-color-gold-50v)",
+            "default-dark": "var(--usa-color-gold-60v)",
             "project-theme": "var(--usa-color-yellow-20v)",
             "project-theme-dark": "var(--general-usa-color-yellow-70)",
             "forest": "var(--general-usa-color-yellow-5)",
-            "forest-dark": "var(--general-usa-color-gold-50v)",
+            "forest-dark": "var(--usa-color-gold-60v)",
             "lagoon": "var(--general-usa-color-yellow-5)",
-            "lagoon-dark": "var(--general-usa-color-gold-50v)",
+            "lagoon-dark": "var(--usa-color-gold-60v)",
             "plum": "var(--general-usa-color-yellow-5)",
-            "plum-dark": "var(--general-usa-color-gold-50v)",
+            "plum-dark": "var(--usa-color-gold-60v)",
             "berry": "var(--general-usa-color-yellow-5)",
-            "berry-dark": "var(--general-usa-color-gold-50v)",
+            "berry-dark": "var(--usa-color-gold-60v)",
             "clay": "var(--general-usa-color-yellow-5)",
-            "clay-dark": "var(--general-usa-color-gold-50v)"
+            "clay-dark": "var(--usa-color-gold-60v)"
         }
     },
     "--theme-color-warning-light": {
@@ -1753,20 +1753,20 @@ export const tokens = {
         "figma": "#-theme/color/warning/darker",
         "collection": "uswds-theme",
         "type": "color",
-        "value": "var(--general-usa-color-gold-50v)",
+        "value": "var(--usa-color-gold-60v)",
         "modes": {
             "default-dark": "var(--general-usa-color-yellow-5)",
             "project-theme": "var(--general-usa-color-yellow-70)",
             "project-theme-dark": "var(--usa-color-yellow-20v)",
-            "forest": "var(--general-usa-color-gold-50v)",
+            "forest": "var(--usa-color-gold-60v)",
             "forest-dark": "var(--general-usa-color-yellow-5)",
-            "lagoon": "var(--general-usa-color-gold-50v)",
+            "lagoon": "var(--usa-color-gold-60v)",
             "lagoon-dark": "var(--general-usa-color-yellow-5)",
-            "plum": "var(--general-usa-color-gold-50v)",
+            "plum": "var(--usa-color-gold-60v)",
             "plum-dark": "var(--general-usa-color-yellow-5)",
-            "berry": "var(--general-usa-color-gold-50v)",
+            "berry": "var(--usa-color-gold-60v)",
             "berry-dark": "var(--general-usa-color-yellow-5)",
-            "clay": "var(--general-usa-color-gold-50v)",
+            "clay": "var(--usa-color-gold-60v)",
             "clay-dark": "var(--general-usa-color-yellow-5)"
         }
     },

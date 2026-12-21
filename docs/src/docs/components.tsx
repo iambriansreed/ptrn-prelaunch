@@ -77,9 +77,9 @@ export function Components() {
 
     return (
         <Page flow>
-            <h2 data-page-title id="components">
+            <h1 data-page-title id="components">
                 Components
-            </h2>
+            </h1>
             <p data-page-lede>
                 {standard.length} components, A to Z.{' '}
                 {inPreview && 'A dot marks one still in preview: usable, but its props may change.'}

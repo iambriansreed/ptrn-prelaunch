@@ -139,7 +139,7 @@ export function Hero() {
 
             <div data-hero-copy>
                 <p data-hero-eyebrow>Built on the U.S. Web Design System</p>
-                <h2 data-hero-title id="hero-title">
+                <h1 data-hero-title id="hero-title">
                     {TITLE.map(({ word, accent }, index) => (
                         <Fragment key={word}>
                             {/* The spaces sit between the words: one at the end of an inline-block would be dropped. */}
@@ -159,7 +159,7 @@ export function Hero() {
                             </span>
                         </Fragment>
                     ))}
-                </h2>
+                </h1>
                 <p data-hero-lede>
                     Accessible components, design tokens and icons from the <strong>U.S. Web Design System</strong>,
                     ready to install, with light and dark themes.

@@ -106,5 +106,5 @@ test('/guidelines lands on the code guidelines', async ({ page }) => {
 test('/button lands on /components/button', async ({ page }) => {
     await gotoUrl(page, '/button?theme=default-dark#examples');
     await expect(page).toHaveURL(/\/components\/button\?theme=default-dark#examples$/);
-    await expect(page.getByRole('heading', { level: 2, name: /^Button\b/ }).first()).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: /^Button\b/ }).first()).toBeVisible();
 });

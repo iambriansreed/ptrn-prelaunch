@@ -72,6 +72,15 @@ export const TOKEN_CORRECTIONS: Correction[] = [
         figma: '{color.usa.color.violet.70v}',
         value: '{uswds-theme.theme.color.primary.darkest}',
     },
+    // Tag and Avatar set a family's darker tone on its lighter one. The kit's warning darker is gold-50v, only 4.1:1 on
+    // its yellow-5 lighter, under the 4.5:1 that small text needs. gold-60v gives 5.7:1. The color themes take default's
+    // warning ladder, and the dark rule mirrors it to the lighter end, so the dark themes pass too.
+    {
+        mode: 'default',
+        css: '--theme-color-warning-darker',
+        figma: '{general.usa.color.gold.50v}',
+        value: '{color.usa.color.gold.60v}',
+    },
 ];
 
 const isLeaf = (node: Group | Leaf): node is Leaf => '$value' in node;

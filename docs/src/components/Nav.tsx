@@ -111,9 +111,9 @@ export function Nav() {
                         />
                     )}
                     <div data-identity>
-                        <h1 data-brand>
+                        <div data-brand>
                             <Link data-name href="/" label="ptrn" variant="subtle" />
-                        </h1>
+                        </div>
                     </div>
                     {build && <span data-build>{build}</span>}
                 </div>

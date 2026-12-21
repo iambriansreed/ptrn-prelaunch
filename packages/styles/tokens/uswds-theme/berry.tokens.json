@@ -638,7 +638,7 @@
                         }
                     },
                     "darker": {
-                        "$value": "{general.usa.color.gold.50v}",
+                        "$value": "{color.usa.color.gold.60v}",
                         "$extensions": {
                             "ptrn": {
                                 "css": "--theme-color-warning-darker",

@@ -139,7 +139,7 @@
     /* #-theme/color/warning/lightest */
     --theme-color-warning-lightest: var(--general-usa-color-none);
     /* #-theme/color/warning/lighter */
-    --theme-color-warning-lighter: var(--general-usa-color-gold-50v);
+    --theme-color-warning-lighter: var(--usa-color-gold-60v);
     /* #-theme/color/warning/light */
     --theme-color-warning-light: var(--usa-color-gold-30v);
     /* #-theme/color/warning/medium */

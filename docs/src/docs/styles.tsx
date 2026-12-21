@@ -6,7 +6,7 @@ import { EXTERNAL_LINK_PROPS } from 'utils/externalLink';
 export function Stylesheets() {
     return (
         <Page flow>
-            <h3>Style</h3>
+            <h1 data-page-title>Styles</h1>
             <p>
                 The styles use the U.S. Web Design System design tokens, exported from its Design Kit in Figma as custom
                 properties. There are seven themes: <code>default</code> and <code>project-theme</code> from the kit,
@@ -21,7 +21,7 @@ export function Stylesheets() {
                 <Syntax code='<html data-uswds-theme="project-theme-dark">' language="html" />
             </div>
 
-            <h3 title="Style providers">Providers</h3>
+            <h2 title="Style providers">Providers</h2>
             <p>
                 If you are using <strong>@ptrn/react</strong> React components, <code>UIProvider</code> loads the
                 styles: it renders a <code>StylesProvider</code> that adds the tokens, the <code>default</code> theme
@@ -52,7 +52,7 @@ createRoot(document.getElementById('root')!).render(
                 <Syntax code="<body data-ptrn>" language="html" />
             </div>
 
-            <h3>Stylesheets</h3>
+            <h2>Stylesheets</h2>
             <p>
                 Without <strong>@ptrn/react</strong>, load the stylesheets from the <code>@ptrn/styles</code> package:
                 the tokens, then one theme. Each theme file is complete, and each variable has its exact Figma name in a
@@ -63,7 +63,7 @@ createRoot(document.getElementById('root')!).render(
                 language="typescript"
             />
 
-            <h3>Custom properties plugin</h3>
+            <h2>Custom properties plugin</h2>
             <p>
                 For <Ptrn /> interface work we use the{' '}
                 <a
