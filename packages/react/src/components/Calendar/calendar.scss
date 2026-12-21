@@ -1,9 +1,10 @@
-[data-pttrn='calendar'] {
+[data-ptrn='calendar'] {
     display: flex;
     flex-direction: column;
     justify-content: center;
     font: 500 var(--usa-font-size-sans-5) / 24px var(--usa-font-family-ui);
     width: 360px;
+    max-width: 100%;
     color: var(--theme-body-text-color);
     gap: var(--usa-spacing-05);
     background: var(--theme-body-background-color);
@@ -23,7 +24,7 @@
             align-items: center;
             justify-content: center;
 
-            [data-pttrn='button'] {
+            [data-ptrn='button'] {
                 font: inherit;
 
                 &[data-month],
@@ -34,7 +35,7 @@
             }
         }
 
-        [data-pttrn='button'] {
+        [data-ptrn='button'] {
             border-radius: var(--theme-border-radius-md);
         }
     }
@@ -82,10 +83,22 @@
                     outline-offset: calc(-1 * var(--usa-spacing-2px));
                 }
 
+                &[data-in-range] {
+                    background: var(--theme-color-primary-lighter);
+                    color: var(--theme-color-ink);
+                }
+
                 &[data-selected] {
                     background: var(--theme-color-primary-medium);
                     color: var(--usa-color-white);
                     outline-offset: var(--usa-spacing-2px);
+                }
+
+                &[data-disabled] {
+                    cursor: not-allowed;
+                    color: var(--theme-color-base-light);
+                    text-decoration: line-through;
+                    background: none;
                 }
             }
         }

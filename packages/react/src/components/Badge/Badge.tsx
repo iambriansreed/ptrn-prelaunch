@@ -32,7 +32,7 @@ export type BadgeProps = {
      */
     surfaceBorder?: boolean;
     /**
-     * The context for which the badge is applied.
+     * The element the badge is attached to.
      *
      * Could be a button, link, or any other element that the badge is associated with.
      *
@@ -42,7 +42,7 @@ export type BadgeProps = {
 };
 
 /**
- * Visual indicator for new items within a parent page represented with a numerical count of new items.
+ * A visual indicator that shows the number of new items within a parent page.
  *
  * @example
  *     import { Badge } from '@ptrn/react/Badge';
@@ -53,6 +53,8 @@ export type BadgeProps = {
  *
  * @name Badge
  * @phase Stable
+ * @ptrnOnly
+ * @uswdsSimilar Tag
  */
 export function Badge({ count: countProp, size = 'small', surfaceBorder, children, color = 'primary' }: BadgeProps) {
     const count: number | null = tryIntParse(countProp);
@@ -63,7 +65,7 @@ export function Badge({ count: countProp, size = 'small', surfaceBorder, childre
         <sup
             data-attachment={!!children || undefined}
             data-color={color}
-            data-pttrn="badge"
+            data-ptrn="badge"
             data-size={size}
             data-surface-border={surfaceBorder || undefined}
         >

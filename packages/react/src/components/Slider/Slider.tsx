@@ -35,7 +35,7 @@ export type SliderProps<Value> = Pick<CommonPropsLibrary, 'disabled' | 'readOnly
      */
     min: number;
     /**
-     * The maximum value of the slider.;
+     * The maximum value of the slider.
      *
      * @required
      */
@@ -47,7 +47,7 @@ export type SliderProps<Value> = Pick<CommonPropsLibrary, 'disabled' | 'readOnly
      */
     marks?: boolean;
     /**
-     * The number that specifies the granularity that the value must adhere to
+     * The interval between allowed values.
      *
      * @default 1
      */
@@ -55,7 +55,7 @@ export type SliderProps<Value> = Pick<CommonPropsLibrary, 'disabled' | 'readOnly
     /**
      * Optional function to format the display of each number.
      *
-     * Useful for currency, percentages, etc.
+     * Useful for currency and percentages.
      */
     formatNumber?: (value: number, context?: 'max' | 'min' | 'rangeEnd' | 'rangeStart') => string;
     /**
@@ -71,29 +71,23 @@ export type SliderProps<Value> = Pick<CommonPropsLibrary, 'disabled' | 'readOnly
  * track.
  *
  * @example
- *     import { Slider } from '-/components/Slider';
+ *     import { Slider } from '@ptrn/react/Slider';
  *
  *     () => {
  *         const [value, setValue] = useState(50);
  *
  *         return (
  *             <div style={{ width: '100%' }}>
- *                 <Slider
- *                     label="Slider Example"
- *                     max={100}
- *                     min={0}
- *                     name="slider-example"
- *                     onChange={setValue}
- *                     value={value}
- *                 />
+ *                 <Slider label="Volume" max={100} min={0} name="volume" onChange={setValue} value={value} />
  *                 <p>
  *                     <br />
- *                     Current Value: {value}
+ *                     Current value: {value}
  *                 </p>
  *             </div>
  *         );
  *     };
  *
+ * @uswds Range slider
  * @name Slider
  * @phase Stable
  */
@@ -216,7 +210,7 @@ export function Slider<V = SliderValue>({
     }, []);
 
     return (
-        <div data-disabled={disabled || undefined} data-pttrn="slider" data-readonly={readOnly || undefined}>
+        <div data-disabled={disabled || undefined} data-ptrn="slider" data-readonly={readOnly || undefined}>
             <input name={name} type="hidden" value={isRange ? `${val0},${val1}` : val0} />
             <div data-top-labels>
                 <Txt variant="labels-small">{label}</Txt>

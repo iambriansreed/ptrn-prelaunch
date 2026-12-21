@@ -1,9 +1,8 @@
-/* eslint-disable @cspell/spellchecker */
 import './accordion.scss';
-import { SvgKeyboardArrowDown } from '@ptrn/icons/KeyboardArrowDown';
-import { SvgKeyboardArrowUp } from '@ptrn/icons/KeyboardArrowUp';
+import { SvgExpandLess } from '@ptrn/icons/ExpandLess';
+import { SvgExpandMore } from '@ptrn/icons/ExpandMore';
 import { ReactNode, useEffect, useMemo, useState } from 'react';
-import { randomString } from '-/utils/random';
+import { useId } from '-/hooks/useId';
 
 export type AccordionSection = {
     /**
@@ -63,8 +62,8 @@ export type AccordionProps = {
 };
 
 /**
- * A vertical stack of collapsible panels or that allows customers to expand or collapse each panel individually to
- * reveal or hide their content.
+ * A vertical stack of collapsible panels. Customers can expand or collapse each panel on its own to show or hide its
+ * content.
  *
  * @example
  *     import { Accordion } from '@ptrn/react/Accordion';
@@ -75,34 +74,37 @@ export type AccordionProps = {
  *             items={[
  *                 {
  *                     id: 1,
- *                     title: 'Lawrence Welk',
- *                     subtitle: 'The Champagne Music Maker',
+ *                     title: 'How do I reset my password?',
+ *                     subtitle: 'Account',
  *                     children:
- *                         'Lawrence Welk was an American accordionist, bandleader, and television impresario, who hosted The Lawrence Welk Show from 1951 to 1982.',
+ *                         'Select Forgot password on the sign-in page. We will email you a link to choose a new password.',
  *                 },
  *                 {
  *                     id: 2,
- *                     title: 'Myron Floren',
- *                     subtitle: 'The Happy Norwegian',
+ *                     title: 'Can I change my plan later?',
+ *                     subtitle: 'Billing',
  *                     children:
- *                         'Myron Floren was an American accordionist best known as the featured accordionist on The Lawrence Welk Show.',
+ *                         'Yes. Go to Settings, then Billing, and choose a new plan. The change starts on your next billing date.',
  *                 },
  *             ]}
  *         />
  *     </div>;
  *
+ * @uswds Accordion
  * @name Accordion
  * @phase Stable
  */
 export function Accordion({ items: itemsProp, singleOpen = true }: AccordionProps) {
+    // From useId rather than a random string, so the ids match when a server-rendered page hydrates.
+    const baseId = useId();
     const items = useMemo(
         () =>
-            itemsProp.map((item) => ({
+            itemsProp.map((item, index) => ({
                 ...item,
-                id: item.id || `accordion-item-${randomString(8)}`,
+                id: item.id || `accordion-item-${baseId}-${index}`,
                 isOpen: item.disabled ? false : item.isOpen || false,
             })),
-        [itemsProp],
+        [itemsProp, baseId],
     );
 
     const [openSections, setOpenSections] = useState<string[]>(() => {
@@ -126,16 +128,11 @@ export function Accordion({ items: itemsProp, singleOpen = true }: AccordionProp
         });
 
     return (
-        <div data-pttrn="accordion">
+        <div data-ptrn="accordion">
             {items.map(({ children, title, subtitle: subtitle, leading, trailing, disabled, id }, index) => {
                 const isOpen = openSections.includes(id);
                 return (
-                    <section
-                        data-disabled={disabled || undefined}
-                        data-pttrn="accordion-item"
-                        id={id}
-                        key={id || index}
-                    >
+                    <section data-disabled={disabled || undefined} data-ptrn="accordion-item" id={id} key={id || index}>
                         <button
                             aria-controls={`${id}-content`}
                             aria-expanded={isOpen}
@@ -149,7 +146,7 @@ export function Accordion({ items: itemsProp, singleOpen = true }: AccordionProp
                                 {subtitle && <span data-subtitle>{subtitle}</span>}
                             </span>
                             {trailing && <span data-trailing>{trailing}</span>}
-                            <span data-arrow>{isOpen ? <SvgKeyboardArrowUp /> : <SvgKeyboardArrowDown />}</span>
+                            <span data-arrow>{isOpen ? <SvgExpandLess /> : <SvgExpandMore />}</span>
                         </button>
                         {isOpen && (
                             <div data-content id={`${id}-content`}>

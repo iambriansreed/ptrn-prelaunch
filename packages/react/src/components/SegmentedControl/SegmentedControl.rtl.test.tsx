@@ -30,7 +30,7 @@ describeBehaviors(spec, {
     'renders-segments': () => {
         render(<Subject />);
 
-        expect(screen.getByRole('tablist', { name: 'View' })).toHaveAttribute('data-pttrn', 'segmented-control');
+        expect(screen.getByRole('tablist', { name: 'View' })).toHaveAttribute('data-ptrn', 'segmented-control');
         expect(screen.getAllByRole('tab')).toHaveLength(3);
     },
     'selected-segment': () => {

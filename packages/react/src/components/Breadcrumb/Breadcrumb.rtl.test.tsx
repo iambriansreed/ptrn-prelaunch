@@ -28,7 +28,7 @@ describeBehaviors(spec, {
         render(<Breadcrumb items={trail(3)} />);
 
         const nav = screen.getByRole('navigation', { name: 'Breadcrumb' });
-        expect(nav).toHaveAttribute('data-pttrn', 'breadcrumb');
+        expect(nav).toHaveAttribute('data-ptrn', 'breadcrumb');
         expect(nav.querySelector('ol')).toBeInTheDocument();
         expect(screen.getAllByRole('listitem')).toHaveLength(3);
     },

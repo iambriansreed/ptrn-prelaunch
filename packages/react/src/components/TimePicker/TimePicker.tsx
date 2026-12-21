@@ -13,6 +13,7 @@ import {
     stringValueToParts,
 } from './utils';
 import { Button } from '-/components/Button';
+import { useFieldLabelId } from '-/components/Field/context';
 import { InputProps } from '-/components/Input';
 import { Menu } from '-/components/Menu';
 import { Portal } from '-/components/Portal';
@@ -25,30 +26,26 @@ import { handleKeyDown } from '-/utils/handleKeyDown';
 export type TimePickerProps = FieldControlProps & Pick<InputProps, 'size'>;
 
 /**
- * An input field that allows a customer to manually type in a specific time or triggers a time picker combobox to
- * select a date.
+ * An input field that lets a customer type a specific time or open a time picker combobox to select a time.
  *
  * For a more complete example with field usage, see the TimePickerField component.
  *
  * @example
- *     import { TimePicker } from '-/components/TimePicker';
+ *     import { TimePicker } from '@ptrn/react/TimePicker';
  *
  *     () => {
  *         const [value, onChange] = useState<string | undefined>('');
  *
  *         return (
  *             <div style={{ width: 320 }}>
- *                 <Field
- *                     controlId="destination-time"
- *                     helperText="The time picker allows you to select a time."
- *                     label="Time"
- *                 >
+ *                 <Field controlId="destination-time" helperText="Times are in your local time zone." label="Time">
  *                     <TimePicker id="destination-time" name="time" onChange={onChange} value={value} />
  *                 </Field>
  *             </div>
  *         );
  *     };
  *
+ * @uswds Time picker
  * @name TimePicker
  * @phase Stable
  */
@@ -61,7 +58,8 @@ export function TimePicker({
     name,
     size,
     onChange: onChangeProp,
-    'aria-label': ariaLabel = 'Time picker',
+    'aria-label': ariaLabelProp,
+    'aria-labelledby': ariaLabelledBy,
     'aria-describedby': ariaDescribedBy,
     'aria-errormessage': ariaErrorMessage,
     ...props
@@ -70,7 +68,16 @@ export function TimePicker({
 
     const menuId = `${id}-time-picker-menu`;
 
+    // A Field label points at the hidden input (so clicking it focuses the hours), which does not name the group, so
+    // the group takes the label through aria-labelledby. aria-label would win over it, so the default is only for a
+    // TimePicker without a Field label; an aria-label given here still wins.
+    const fieldLabelId = useFieldLabelId(id);
+    const ariaLabel = ariaLabelProp ?? (fieldLabelId ? undefined : 'Time picker');
+
+    // Typing into an empty field merges into midnight, so the first segment set makes a whole time. The segments
+    // still show placeholders until then, or an optional time nobody set would look chosen as 12:00 AM.
     const { hours, minutes, meridiem } = useMemo(() => stringValueToParts(value || '00:00'), [value]);
+    const shown = value && hours !== undefined ? { hours, minutes, meridiem } : undefined;
 
     const setValue = useCallback(
         (
@@ -113,7 +120,11 @@ export function TimePicker({
         [elements?.reference, open],
     );
 
-    useOutsideClick({ elements: [elements.floating], callback: () => setOpen(false), disabled: !open });
+    // The toggle is a span, so it guards disabled and read-only itself and answers Enter and Space like a button.
+    const toggleOpen = () => {
+        if (disabled || readOnly) return;
+        setOpen(!open);
+    };
 
     const { hourOptions, minuteOptions, meridiemOptions } = useMemo(
         () => ({
@@ -143,6 +154,13 @@ export function TimePicker({
     } | null>(null);
     const buttonRef = useRef<HTMLElement | null>(null);
 
+    // A press on the toggle is not an outside click, or it would close the popup and the click reopen it.
+    useOutsideClick({
+        elements: [elements.floating, buttonRef.current],
+        callback: () => setOpen(false),
+        disabled: !open,
+    });
+
     const [firstField, setFirstField] = useState<HTMLElement | null>(null);
 
     return (
@@ -151,11 +169,12 @@ export function TimePicker({
                 {...props}
                 aria-describedby={ariaErrorMessage || ariaDescribedBy || undefined}
                 aria-label={ariaLabel || undefined}
+                aria-labelledby={ariaLabelledBy || (ariaLabel ? undefined : fieldLabelId)}
                 data-disabled={disabled || undefined}
                 data-invalid={invalid || undefined}
                 data-name={name || undefined}
                 data-open={open || undefined}
-                data-pttrn="time-picker"
+                data-ptrn="time-picker"
                 data-readonly={readOnly || undefined}
                 data-size={size || undefined}
                 data-value={value || undefined}
@@ -182,34 +201,42 @@ export function TimePicker({
                 />
                 <TimePickerSegment
                     disabled={disabled}
+                    id={`${id}-hours`}
+                    invalid={invalid}
                     name={`${name}-hours`}
                     onChange={(next) => setValue({ hours: next || undefined })}
                     readOnly={readOnly}
                     setRef={setFirstField}
                     type="hours"
-                    value={hours}
+                    value={shown?.hours}
                 />
                 <span aria-hidden="true">:</span>
                 <TimePickerSegment
                     disabled={disabled}
+                    id={`${id}-minutes`}
+                    invalid={invalid}
                     name={`${name}-minutes`}
                     onChange={(next) => setValue({ minutes: next || undefined })}
                     readOnly={readOnly}
                     type="minutes"
-                    value={minutes}
+                    value={shown?.minutes}
                 />
                 <TimePickerSegment
                     disabled={disabled}
+                    id={`${id}-meridiem`}
+                    invalid={invalid}
                     name={`${name}-meridiem`}
-                    onChange={(next) => setValue({ meridiem: next || 'AM' })}
+                    // Backspace sends null, which clears the value as it does on the hours and minutes.
+                    onChange={(next) => (next ? setValue({ meridiem: next }) : onChangeProp(''))}
                     readOnly={readOnly}
                     type="meridiem"
-                    value={meridiem}
+                    value={shown?.meridiem}
                 />
                 <Button
                     aria-controls={open ? menuId : undefined}
+                    aria-disabled={disabled || readOnly || undefined}
                     aria-expanded={open}
-                    aria-haspopup="listbox"
+                    aria-haspopup="dialog"
                     as="span"
                     disabled={disabled || readOnly}
                     icon={<SvgSchedule />}
@@ -217,22 +244,27 @@ export function TimePicker({
                     innerRef={(node) => {
                         buttonRef.current = node;
                     }}
-                    label={`${open ? 'Close' : 'Open'} Time Picker`}
-                    onClick={() => setOpen(!open)}
+                    label={`${open ? 'Close' : 'Open'} time picker`}
+                    onClick={toggleOpen}
+                    onKeyDown={handleKeyDown({ Enter: toggleOpen, Space: toggleOpen }, { preventDefault: true })}
                     role="combobox"
+                    tabIndex={disabled || readOnly ? -1 : 0}
                     variant="tertiary"
                 />
             </div>
             {open && (
                 <Portal>
                     <Menu
+                        aria-modal="true"
                         id={menuId}
                         innerRef={(node) => {
                             if (!node) return;
                             elements.setFloating(node as HTMLElement);
                         }}
                         label="Select time"
+                        onKeyDown={handleKeyDown({ Escape: () => setOpen(false) })}
                         owner="time-picker"
+                        role="dialog"
                         style={floatingStyles}
                         width="fit-content"
                     >
@@ -268,7 +300,7 @@ export function TimePicker({
                                         setTimeout(() => listBoxRefs.current?.minutes?.focus(), 10);
                                     }}
                                     options={hourOptions}
-                                    selectedValue={hours}
+                                    selectedValue={shown?.hours}
                                     type="hours"
                                 />
                                 <TimePickerListbox
@@ -277,7 +309,7 @@ export function TimePicker({
                                         setTimeout(() => listBoxRefs.current?.meridiem?.focus(), 10);
                                     }}
                                     options={minuteOptions}
-                                    selectedValue={minutes}
+                                    selectedValue={shown?.minutes}
                                     type="minutes"
                                 />
                                 <TimePickerListbox
@@ -287,7 +319,7 @@ export function TimePicker({
                                         setTimeout(() => buttonRef.current?.focus(), 10);
                                     }}
                                     options={meridiemOptions}
-                                    selectedValue={meridiem}
+                                    selectedValue={shown?.meridiem}
                                     type="meridiem"
                                 />
                             </div>

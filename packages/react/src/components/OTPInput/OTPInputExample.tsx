@@ -3,19 +3,19 @@ import { ComponentExample, Preset } from '-/utils/demo';
 
 export const presets: Preset<OTPInputProps>[] = [
     {
-        label: '4 Characters',
+        label: '4 characters',
         propState: {
             defaultValue: '',
             length: 4,
-            name: 'OTP Input',
+            name: 'verification-code',
         },
     },
     {
-        label: '6 Characters',
+        label: '6 characters',
         propState: {
             defaultValue: '',
             length: 6,
-            name: 'OTP Input',
+            name: 'verification-code',
         },
     },
 ];
@@ -24,7 +24,7 @@ export const OTPInputExample: ComponentExample<OTPInputProps> = {
     defaultState: {
         defaultValue: '',
         length: 6,
-        name: 'OTP Input',
+        name: 'verification-code',
         alphanumeric: false,
     },
     disableProps: [],

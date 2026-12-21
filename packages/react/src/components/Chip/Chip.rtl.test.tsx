@@ -14,7 +14,7 @@ describe('Chip (RTL)', () => {
     it('renders', () => {
         render(<Chip {...presets[0].propState} />);
 
-        expect(screen.getByText('chip')).toBeInTheDocument();
+        expect(screen.getByText('Chip 1')).toBeInTheDocument();
     });
 });
 
@@ -62,10 +62,10 @@ describeBehaviors(spec, {
     },
     'trailing-badge': () => {
         const { rerender } = render(<Chip label="Inbox" trailingBadge={{ count: 7 }} />);
-        expect(chip().querySelector('[data-pttrn="badge"]')).toHaveTextContent('7');
+        expect(chip().querySelector('[data-ptrn="badge"]')).toHaveTextContent('7');
 
         rerender(<Chip label="Inbox" trailingBadge={{ count: 7 }} trailingIcon={<Icon id="trail" />} />);
-        expect(chip().querySelector('[data-pttrn="badge"]')).toBeNull();
+        expect(chip().querySelector('[data-ptrn="badge"]')).toBeNull();
     },
     'axe-clean': async () => {
         for (const preset of presets) {

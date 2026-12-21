@@ -1,7 +1,11 @@
-[data-pttrn='popover'] {
+[data-ptrn='popover'] {
     position: absolute;
     z-index: var(--z-index-tooltip-popover);
     background: var(--theme-body-background-color);
+
+    // The border sets the box apart where the shadow cannot: on a dark page a dark shadow does not show. Menu and
+    // Dialog draw the same one, and the arrow carries it on (--arrow-border-color).
+    border: var(--usa-spacing-1px) solid var(--theme-color-base-lighter);
     box-shadow: var(--card-shadow);
     padding: var(--usa-spacing-2);
     border-radius: var(--theme-border-radius-lg);
@@ -16,7 +20,7 @@
         margin-bottom: var(--usa-spacing-1);
         gap: var(--usa-spacing-2);
 
-        [data-pttrn='button'][data-close] {
+        [data-ptrn='button'][data-close] {
             margin-right: calc(var(--usa-spacing-1) * -1);
             margin-top: calc(var(--usa-spacing-1) * -1);
         }
@@ -25,6 +29,7 @@
     --arrow-size: var(--usa-spacing-1);
     --arrow-offset: calc(var(--arrow-size) * -2);
     --arrow-background-color: var(--theme-body-background-color);
+    --arrow-border-color: var(--theme-color-base-lighter);
     --position-left: 0px;
     --position-top: 0px;
 
@@ -43,7 +48,8 @@
             bottom: var(--arrow-offset);
             left: var(--position-left);
             border-top-color: var(--arrow-background-color);
-            filter: drop-shadow(0 1px 1px var(--usa-color-black-transparent-10));
+            filter: drop-shadow(0 1px 0 var(--arrow-border-color))
+                drop-shadow(0 1px 1px var(--usa-color-black-transparent-10));
         }
     }
 
@@ -52,7 +58,8 @@
             top: var(--position-top);
             margin-left: calc(var(--arrow-offset) * 2);
             border-right-color: var(--arrow-background-color);
-            filter: drop-shadow(-1px 0 1px var(--usa-color-black-transparent-10));
+            filter: drop-shadow(-1px 0 0 var(--arrow-border-color))
+                drop-shadow(-1px 0 1px var(--usa-color-black-transparent-10));
         }
     }
 
@@ -61,7 +68,8 @@
             left: var(--position-left);
             top: -15px;
             border-bottom-color: var(--arrow-background-color);
-            filter: drop-shadow(0 -1px 1px var(--usa-color-black-transparent-10));
+            filter: drop-shadow(0 -1px 0 var(--arrow-border-color))
+                drop-shadow(0 -1px 1px var(--usa-color-black-transparent-10));
         }
     }
 
@@ -70,7 +78,8 @@
             top: var(--position-top);
             right: var(--arrow-offset);
             border-left-color: var(--arrow-background-color);
-            filter: drop-shadow(1px 0 1px var(--usa-color-black-transparent-10));
+            filter: drop-shadow(1px 0 0 var(--arrow-border-color))
+                drop-shadow(1px 0 1px var(--usa-color-black-transparent-10));
         }
     }
 

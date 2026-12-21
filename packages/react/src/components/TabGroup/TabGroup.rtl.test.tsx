@@ -33,7 +33,7 @@ describeBehaviors(spec, {
         render(<Subject />);
 
         const list = screen.getByRole('tablist', { name: 'Sections' });
-        expect(list).toHaveAttribute('data-pttrn', 'tab-group');
+        expect(list).toHaveAttribute('data-ptrn', 'tab-group');
         expect(screen.getAllByRole('tab')).toHaveLength(3);
     },
     'selected-tab': () => {

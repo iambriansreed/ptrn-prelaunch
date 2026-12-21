@@ -9,8 +9,27 @@ export type TextareaFieldProps = ComposedFieldProps<TextareaProps>;
  *
  * This component takes properties from the FormField and Textarea components.
  *
+ * @example
+ *     import { TextareaField } from '@ptrn/react/TextareaField';
+ *
+ *     () => {
+ *         const [value, setValue] = useState<string | undefined>('');
+ *
+ *         return (
+ *             <div style={{ width: 320 }}>
+ *                 <TextareaField
+ *                     helperText="Include as much detail as you can."
+ *                     label="Message"
+ *                     name="message"
+ *                     onChange={setValue}
+ *                     value={value}
+ *                 />
+ *             </div>
+ *         );
+ *     };
+ *
  * @name TextareaField
- * @phase UXReview
+ * @phase Stable
  *
  * @generated
  */
@@ -34,7 +53,11 @@ export function TextareaField({
             required={controlProps.required}
             style={style}
         >
-            <Textarea {...propsWithAria({ id, controlProps, errorMessage, helperText })} />
+            {/* An error marks the control invalid: aria-invalid on what the label names, and the error style. */}
+            <Textarea
+                {...propsWithAria({ id, controlProps, errorMessage, helperText })}
+                invalid={controlProps.invalid || !!errorMessage}
+            />
         </Field>
     );
 }

@@ -30,7 +30,7 @@ export type ProgressionStepperProps = {
      * The steps to display in the progress bar.
      *
      * @example
-     *     [{ name: 'Name of step 1' }, { name: 'Name of step 2' }, { name: 'Name of step 3' }];
+     *     [{ name: 'Account' }, { name: 'Address' }, { name: 'Review' }];
      *
      * @type Array<ProgressionStepperItem>
      * @required
@@ -54,13 +54,15 @@ export type ProgressionStepperProps = {
 };
 
 /**
- * A progress stepper is a horizontal visual indicator that let’s the user know the progression of the current process.
+ * A progress stepper is a horizontal visual indicator that lets the user know their progress through the current
+ * process.
  *
  * @example
  *     import { ProgressionStepper } from '@ptrn/react/ProgressionStepper';
  *
- *     <ProgressionStepper steps={[{ name: 'Step 1' }, { name: 'Step 2' }, { name: 'Step 3' }]} />;
+ *     <ProgressionStepper steps={[{ name: 'Account' }, { name: 'Address' }, { name: 'Review' }]} />;
  *
+ * @uswds Step indicator
  * @name ProgressionStepper
  * @phase Stable
  */
@@ -79,7 +81,7 @@ export function ProgressionStepper({
     if (!steps?.length) return null;
 
     return (
-        <div {...containerProps} data-pttrn="progression-stepper" data-variant={variant}>
+        <div {...containerProps} data-ptrn="progression-stepper" data-variant={variant}>
             {variant === 'widget' && (
                 <div data-header>
                     <span data-title>{currentStep.name}</span>
@@ -120,11 +122,16 @@ export function ProgressionStepper({
                                 </span>
                                 <span data-line="after" />
                             </span>
-                            {variant !== 'widget' && (
+                            {variant !== 'widget' ? (
                                 <span data-content>
                                     <span data-name>{name}</span>
                                     {subtext && <span data-subtext>{subtext}</span>}
+                                    {/* The check that marks a completed step is decorative, so the word carries it. */}
+                                    {status === 'complete' && <span data-sr-only>, completed</span>}
                                 </span>
+                            ) : (
+                                // The widget shows no names in the list; assistive technology still gets each step.
+                                <span data-sr-only>{`${name}${status === 'complete' ? ', completed' : ''}`}</span>
                             )}
                         </li>
                     );

@@ -42,7 +42,7 @@ const columns: TableColumn<ColorTableRow>[] = [
         width: '60px',
     },
     {
-        label: 'Variable Name',
+        label: 'Variable name',
         key: 'cssVariable',
         formatter(row: ColorTableRow) {
             return (
@@ -99,10 +99,10 @@ export function Colors() {
 
     return (
         <Page>
-            <h2>Colors</h2>
+            <h2 data-page-title>Colors</h2>
             <p>
-                The USWDS colors from <code>@ptrn/styles</code>. Theme colors change with the USWDS theme; primitives
-                are the fixed palette they point at. Swatches show the current theme.
+                The U.S. Web Design System colors from <code>@ptrn/styles</code>. Theme colors change with the theme;
+                primitives are the fixed palette they point at. Swatches show the current theme.
             </p>
             <div data-page-icons style={{ marginBottom: '16px' }}>
                 <div data-filters>
@@ -118,11 +118,11 @@ export function Colors() {
                                 search: search || '',
                             }));
                         }}
-                        placeholder="Search for an color"
+                        placeholder="Search for a color"
                         value={filter.search}
                     />
                     <Select
-                        aria-label="Icon type"
+                        aria-label="Color type"
                         data-type
                         name="color-type"
                         onChange={(value) => {

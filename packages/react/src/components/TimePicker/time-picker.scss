@@ -1,4 +1,4 @@
-[data-pttrn='time-picker'] {
+[data-ptrn='time-picker'] {
     --border-color: var(--theme-color-base-medium);
 
     display: flex;
@@ -98,7 +98,7 @@
         }
     }
 
-    [data-pttrn='button'] {
+    [data-ptrn='button'] {
         margin-left: auto;
 
         &:focus {
@@ -115,7 +115,7 @@
     }
 }
 
-[data-pttrn-owner='time-picker'][data-pttrn-utility='menu'] {
+[data-ptrn-owner='time-picker'][data-ptrn-utility='menu'] {
     overflow: hidden;
     height: 324px;
 

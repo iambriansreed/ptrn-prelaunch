@@ -4,7 +4,7 @@ import { hasNoBasicA11yIssues } from '-/rtl/hasNoBasicA11yIssues';
 import { describeBehaviors } from '-/rtl/spec';
 import { render, screen } from '-/rtl/util';
 
-const dot = () => document.querySelector('[data-pttrn="badge-dot"]') as HTMLElement;
+const dot = () => document.querySelector('[data-ptrn="badge-dot"]') as HTMLElement;
 
 describe('BadgeDot (RTL)', () => {
     it('renders its child content', () => {

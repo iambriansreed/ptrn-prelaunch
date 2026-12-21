@@ -27,7 +27,7 @@ export function useActionLog() {
 
             // start fade out
             timeouts[key] = setTimeout(() => {
-                const inlineAlert = document.querySelector<HTMLElement>(`[data-pttrn="inline-alert"][id="${key}"]`);
+                const inlineAlert = document.querySelector<HTMLElement>(`[data-ptrn="inline-alert"][id="${key}"]`);
                 if (inlineAlert) inlineAlert.style.opacity = '0';
 
                 // remove from state

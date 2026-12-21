@@ -1,15 +1,11 @@
 [data-page-icons] {
     [data-filters] {
         display: flex;
-        flex-direction: row;
+        flex-flow: row wrap;
         place-items: center center;
-        gap: var(--usa-spacing-6);
+        gap: var(--usa-spacing-2) var(--usa-spacing-6);
         font-size: var(--usa-spacing-6);
         margin-bottom: var(--usa-spacing-1);
-
-        [data-type] {
-            max-width: 300px;
-        }
     }
 
     [data-icons] {
@@ -19,78 +15,41 @@
             auto-fill,
             minmax(calc(var(--usa-spacing-15) + var(--usa-spacing-3) + var(--usa-spacing-05)), 1fr)
         );
+        gap: var(--usa-spacing-1);
         margin-bottom: var(--usa-spacing-9);
-
-        h3 {
-            flex: 1 1 100%;
-        }
 
         [data-icon] {
             background: none;
             margin: 0;
-            padding: var(--usa-spacing-05);
             color: var(--theme-body-text-color);
-            border: solid 1px var(--theme-color-primary-lighter);
+
+            // No border: the gap sets the tiles apart, and the hover background shows which one is under the pointer.
+            border: none;
+            border-radius: var(--theme-border-radius-md);
             cursor: pointer;
             overflow: hidden;
+
+            // The name sits right under its icon, both centered, so each name reads as part of its own tile.
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: space-between;
-            aspect-ratio: 1 / 1;
+            gap: var(--usa-spacing-1);
+            padding: var(--usa-spacing-3) var(--usa-spacing-1) var(--usa-spacing-2);
             font: 500 var(--usa-font-size-sans-3) / 20px var(--usa-font-family-ui);
 
-            &[data-type='brand'][data-name$='White'] {
-                background-color: var(--theme-color-base-lighter);
-            }
-
-            [data-svg][data-filled] {
-                display: none;
+            [data-svg] {
+                display: flex;
             }
 
             [data-title] {
                 font: 500 var(--usa-font-size-sans-1) / 16px var(--usa-font-family-ui);
-                width: 100%;
-                padding: var(--usa-spacing-05);
-                text-align: left;
-            }
-
-            [data-no-fill],
-            [data-no-variant] {
-                width: 100%;
-                text-align: right;
-                font: 500 var(--usa-font-size-sans-1) / 16px var(--usa-font-family-ui);
-                color: var(--theme-color-base-medium);
-            }
-
-            [data-no-variant] {
-                opacity: 0;
+                text-align: center;
             }
 
             &:hover {
-                background-color: var(--usa-color-black-transparent-10);
-                outline: solid 1px var(--theme-color-primary-lighter);
-
-                &[data-has-variant] {
-                    [data-svg] {
-                        display: none;
-                    }
-
-                    [data-svg][data-filled] {
-                        display: flex;
-                    }
-                }
-
-                [data-no-fill] span {
-                    display: none;
-                }
+                background-color: var(--docs-surface);
             }
         }
-    }
-
-    [data-type-header] {
-        font: 600 var(--usa-font-size-sans-12) / 40px var(--usa-font-family-heading);
-        margin: 0.75em 0 0.5em;
     }
 }
 
@@ -105,11 +64,6 @@
 
         [data-title] {
             font: 600 var(--usa-font-size-sans-12) / 40px var(--usa-font-family-heading);
-        }
-
-        [data-type] {
-            font: 500 var(--usa-font-size-sans-5) / 24px var(--usa-font-family-ui);
-            color: var(--theme-color-base-medium);
         }
     }
 
@@ -216,4 +170,15 @@
 [data-color='original'] {
     --foreground: var(--theme-body-text-color);
     --background: var(--theme-body-background-color);
+}
+
+// The same pairs the components' color variants use (packages/react/src/styles/_color-variants.scss).
+[data-color='primary'] {
+    --foreground: var(--theme-color-primary-darker);
+    --background: var(--theme-color-primary-lighter);
+}
+
+[data-color='secondary'] {
+    --foreground: var(--theme-color-secondary-darker);
+    --background: var(--theme-color-secondary-lighter);
 }

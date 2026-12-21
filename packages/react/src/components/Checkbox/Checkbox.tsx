@@ -29,9 +29,9 @@ export type CheckboxProps = Omit<FieldControlProps, 'onChange' | 'readOnly' | 'v
 };
 
 /**
- * A control that allows users to choose one or more items from a list or turn an feature on or off. This is the base
- * element and if used directly you must wrap it with a label. This will more often be used in the CheckboxOption or
- * CheckboxGroup component.
+ * A control that allows users to choose one or more items from a list or turn a feature on or off. This is the base
+ * element: if you use it directly, wrap it in a label. It is more often used inside the CheckboxOption or CheckboxGroup
+ * component.
  *
  * @example
  *     import { Checkbox } from '@ptrn/react/Checkbox';
@@ -41,24 +41,24 @@ export type CheckboxProps = Omit<FieldControlProps, 'onChange' | 'readOnly' | 'v
  *
  *         return (
  *             <label
- *                 htmlFor="sample-checkbox"
+ *                 htmlFor="terms-checkbox"
  *                 style={{ display: 'flex', alignItems: 'center', gap: 'var(--usa-spacing-1)' }}
  *             >
  *                 <Checkbox
- *                     aria-label="Sample"
  *                     checked={checked}
- *                     id="sample-checkbox"
- *                     name="sample-checkbox"
+ *                     id="terms-checkbox"
+ *                     name="terms"
  *                     onChange={(nextChecked) => setChecked(nextChecked)}
- *                     value="sample"
+ *                     value="accepted"
  *                 />
- *                 Checkbox Label
+ *                 I accept the terms
  *             </label>
  *         );
  *     };
  *
  * @element
  *
+ * @uswds Checkbox
  * @name Checkbox
  * @phase Stable
  */
@@ -81,7 +81,7 @@ export function Checkbox({
     }, [indeterminate]);
 
     return (
-        <span data-pttrn="checkbox">
+        <span data-ptrn="checkbox">
             <input
                 {...props}
                 aria-describedby={props['aria-describedby'] || undefined}

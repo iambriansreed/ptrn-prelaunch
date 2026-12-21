@@ -5,20 +5,20 @@ const PRESET_OPTIONS: SegmentedControlOption[] = [
     {
         value: '1',
         label: 'Option 1',
-        icon: 'Diamond',
-        iconSelected: 'DiamondFill',
+        icon: 'StarOutline',
+        iconSelected: 'Star',
     },
     {
         value: '2',
-        label: 'Disabled 2',
+        label: 'Option 2',
         disabled: true,
-        icon: 'Circle',
+        icon: 'CheckCircleOutline',
     },
     {
         value: '3',
         label: 'Option 3',
-        icon: 'Square',
-        iconSelected: 'SquareFill',
+        icon: 'FavoriteBorder',
+        iconSelected: 'Favorite',
     },
 ];
 

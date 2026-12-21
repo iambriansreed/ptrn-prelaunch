@@ -8,7 +8,7 @@ import { describeBehaviors } from '-/rtl/spec';
 import { render, screen } from '-/rtl/util';
 
 const presets = presetsFor(() => {});
-const item = () => document.querySelector('[data-pttrn="list-item"]') as HTMLElement;
+const item = () => document.querySelector('[data-ptrn="list-item"]') as HTMLElement;
 
 describe('ListItem (RTL)', () => {
     it('renders', () => {
@@ -16,14 +16,25 @@ describe('ListItem (RTL)', () => {
 
         expect(screen.getByText(presets[0].propState.label)).toBeInTheDocument();
     });
+
+    it('truncates the label to one line, unless truncate is false', () => {
+        const { rerender } = render(<ListItem label="Project report" />);
+        expect(screen.getByText('Project report')).toHaveAttribute('data-truncated');
+        expect(screen.getByText('Project report')).toHaveAttribute('data-text');
+
+        rerender(<ListItem label="Project report" truncate={false} />);
+        expect(screen.getByText('Project report')).not.toHaveAttribute('data-truncated');
+        expect(screen.getByText('Project report')).toHaveAttribute('data-text');
+        expect(screen.getByText('Project report').parentElement).toHaveAttribute('data-item-label');
+    });
 });
 
 describeBehaviors(spec, {
     'renders-label': () => {
-        render(<ListItem label="File 13" subText="Last modified: Jan 21, 2024" />);
+        render(<ListItem label="Project report" subText="Last modified: Jan 21, 2026" />);
 
-        expect(item()).toHaveTextContent('File 13');
-        expect(item().querySelector('[data-sub-text]')).toHaveTextContent('Last modified: Jan 21, 2024');
+        expect(item()).toHaveTextContent('Project report');
+        expect(item().querySelector('[data-sub-text]')).toHaveTextContent('Last modified: Jan 21, 2026');
         expect(item()).not.toHaveAttribute('role');
         expect(item()).toHaveAttribute('tabindex', '-1');
     },
@@ -46,11 +57,11 @@ describeBehaviors(spec, {
         expect(onClick).toHaveBeenCalledTimes(3);
     },
     link: () => {
-        render(<ListItem href="/files/13" label="File 13" />);
+        render(<ListItem href="/files/project-report" label="Project report" />);
 
-        const link = screen.getByRole('link', { name: 'File 13' });
+        const link = screen.getByRole('link', { name: 'Project report' });
         expect(link.tagName).toBe('A');
-        expect(link).toHaveAttribute('href', '/files/13');
+        expect(link).toHaveAttribute('href', '/files/project-report');
     },
     'disabled-readonly': async () => {
         const user = userEvent.setup();
@@ -67,9 +78,9 @@ describeBehaviors(spec, {
         expect(onClick).not.toHaveBeenCalled();
     },
     'role-override': () => {
-        render(<ListItem aria-selected={false} label="Option A" onClick={() => {}} role="option" />);
+        render(<ListItem aria-selected={false} label="Option 1" onClick={() => {}} role="option" />);
 
-        expect(screen.getByRole('option', { name: 'Option A' })).toBe(item());
+        expect(screen.getByRole('option', { name: 'Option 1' })).toBe(item());
     },
     'empty-label': () => {
         const { container } = render(<ListItem label="" />);

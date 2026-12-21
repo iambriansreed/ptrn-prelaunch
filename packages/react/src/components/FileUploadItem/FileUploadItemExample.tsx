@@ -8,9 +8,9 @@ import { randomNumber } from '-/utils/random';
 
 export const presets: Preset<FileUploadItemProps>[] = [
     {
-        label: 'long file name',
+        label: 'Long file name',
         propState: {
-            fileName: 'I-think-this-is-a-long-file-name.txt',
+            fileName: 'annual-budget-review-and-planning-notes-2026.txt',
             status: 'uploading' as FileUploadStatus,
             cancelButtonLabel: 'Close',
             fileSize: 10,
@@ -18,9 +18,9 @@ export const presets: Preset<FileUploadItemProps>[] = [
         },
     },
     {
-        label: 'state: uploading',
+        label: 'State: uploading',
         propState: {
-            fileName: 'basic-file.png',
+            fileName: 'team-photo.png',
             status: 'uploading' as FileUploadStatus,
             fileSize: 1.2,
             cancelButtonLabel: 'Cancel',
@@ -28,22 +28,22 @@ export const presets: Preset<FileUploadItemProps>[] = [
         },
     },
     {
-        label: 'state: success',
+        label: 'State: success',
         propState: {
-            fileName: 'success-story.pdf',
+            fileName: 'project-report.pdf',
             status: 'complete' as FileUploadStatus,
-            cancelButtonLabel: 'Bye',
+            cancelButtonLabel: 'Remove',
             fileSize: 42,
             id: '42',
         },
     },
     {
-        label: 'state: failed',
+        label: 'State: failed',
         propState: {
-            fileName: 'file-name.txt',
+            fileName: 'meeting-notes.txt',
             status: 'error' as FileUploadStatus,
             errorMessage: 'File too large. Please upload a smaller file.',
-            cancelButtonLabel: 'Escape',
+            cancelButtonLabel: 'Remove',
             fileSize: 10000000,
             id: '10000000',
         },
@@ -54,13 +54,13 @@ export const FileUploadItemExample: ComponentExampleFn<FileUploadItemProps> = ({
     render: ({ props, preset }) => {
         let progress = props.progress;
 
-        if (preset?.label === 'state: success') progress = 100;
+        if (preset?.label === 'State: success') progress = 100;
 
         return (
             <FileUploadItemExampleRender
                 key={preset?.label}
                 {...props}
-                onCancel={() => action('Cancel action clicked!')}
+                onCancel={() => action('Cancel clicked')}
                 progress={progress}
             />
         );

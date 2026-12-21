@@ -20,7 +20,7 @@ describeBehaviors(spec, {
         render(<Subject />);
 
         expect(circle()).toHaveAccessibleName('Loading results');
-        expect(circle()).toHaveAttribute('data-pttrn', 'progress-circle');
+        expect(circle()).toHaveAttribute('data-ptrn', 'progress-circle');
         expect(circle()).toContainElement(screen.getByText('Loading results'));
     },
     'default-label': () => {

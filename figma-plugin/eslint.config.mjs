@@ -5,6 +5,8 @@ import { defineConfig, globalIgnores } from 'eslint/config';
 import globals from 'globals';
 import tsEslint from 'typescript-eslint';
 
+import ptrn from '../scripts/eslint/unique-exported-type-names.mjs';
+
 export default defineConfig([
     // The compiled plugin files in the package root are build output.
     globalIgnores(['node_modules/', 'code.js', 'ui.js', 'ui.html']),
@@ -27,5 +29,9 @@ export default defineConfig([
     },
     { files: ['src/ui.ts'], languageOptions: { globals: globals.browser } },
     { files: ['scripts/**/*.mjs', 'tests/**/*.mjs'], languageOptions: { globals: globals.node } },
+    {
+        plugins: { ptrn },
+        rules: { 'ptrn/unique-exported-type-names': ['error', { root: import.meta.dirname }] },
+    },
     eslintConfigPrettier,
 ]);

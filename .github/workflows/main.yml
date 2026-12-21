@@ -4,10 +4,12 @@
 #   - pending changesets exist: changesets/action opens or updates the "Version Packages" pull request;
 #   - no pending changesets (that PR was just merged): it publishes the bumped packages to npm.
 #
-# Publishing is gated behind the PTTRN_PUBLISH repository variable so nothing reaches npm until the first public
-# release is deliberate. Set PTTRN_PUBLISH=true (Settings > Secrets and variables > Actions > Variables) when that day
-# comes, and give the workflow an NPM_TOKEN secret or npm trusted publishing. The action also needs "Allow GitHub
-# Actions to create and approve pull requests" (Settings > Actions > General) to open the version PR.
+# Publishing is gated behind the PTRN_PUBLISH repository variable so nothing reaches npm until the first public
+# release is deliberate. Set PTRN_PUBLISH=true (Settings > Secrets and variables > Actions > Variables) when that day
+# comes. npm authenticates through trusted publishing (OIDC, hence `id-token: write`), not a token: add this
+# repository and main.yml as the trusted publisher of each @ptrn package on npmjs.com (needs npm 11.5.1 or later). The
+# action also needs "Allow GitHub Actions to create and approve pull requests" (Settings > Actions > General) to open
+# the version PR.
 
 name: Main
 
@@ -29,7 +31,10 @@ jobs:
 
     docs:
         name: Deploy docs site
-        needs: ci
+        # After the release step, so a version published by this run has its /v<version>/catalog/ folder in this deploy.
+        # A failed release still deploys the docs.
+        needs: [ci, release]
+        if: ${{ !cancelled() && needs.ci.result == 'success' }}
         runs-on: ubuntu-latest
         permissions:
             contents: read
@@ -39,20 +44,30 @@ jobs:
             name: github-pages
             url: ${{ steps.deployment.outputs.page_url }}
         steps:
-            - uses: actions/checkout@v4
-            - uses: actions/setup-node@v4
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
               with:
                   node-version-file: .nvmrc
                   cache: npm
             - run: npm ci
             - run: npm run build
+            # The accessibility matrix's records from this run's CI, merged into the evidence each component page shows
+            # behind its "WCAG passed" tag.
+            - uses: actions/download-artifact@v8
+              with:
+                  pattern: accessibility-results-*
+                  path: docs/accessibility-results
+                  merge-multiple: true
+            - run: npm run accessibility:report --workspace ptrn-docs
             - run: npm run build:docs
-            - uses: actions/configure-pages@v5
-            - uses: actions/upload-pages-artifact@v3
+            # A /v<version>/catalog/ folder for every published @ptrn/react release, from the catalog.json it ships.
+            - run: npm run catalog:versions --workspace ptrn-docs
+            - uses: actions/configure-pages@v6
+            - uses: actions/upload-pages-artifact@v5
               with:
                   path: docs/dist
             - id: deployment
-              uses: actions/deploy-pages@v4
+              uses: actions/deploy-pages@v5
 
     release:
         name: Version or publish
@@ -63,22 +78,21 @@ jobs:
             pull-requests: write
             id-token: write
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v7
               with:
                   fetch-depth: 0
-            - uses: actions/setup-node@v4
+            - uses: actions/setup-node@v7
               with:
                   node-version-file: .nvmrc
                   cache: npm
                   registry-url: https://registry.npmjs.org
             - run: npm ci
-            - uses: changesets/action@v1
+            - uses: changesets/action@v2
               with:
                   version: npx changeset version
-                  publish: ${{ vars.PTTRN_PUBLISH == 'true' && 'npm run release' || '' }}
+                  publish: ${{ vars.PTRN_PUBLISH == 'true' && 'npm run release' || '' }}
                   title: 'chore(release): version packages'
                   commit: 'chore(release): version packages'
               env:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-                  NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
                   NPM_CONFIG_PROVENANCE: true

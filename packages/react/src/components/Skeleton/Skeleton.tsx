@@ -47,7 +47,7 @@ export type SkeletonProps = {
  * SkeletonRectangular, SkeletonText, SkeletonThumbnail, SkeletonCircular.
  *
  * @example
- *     import { Skeleton } from '@ptrn/react/skeleton';
+ *     import { Skeleton } from '@ptrn/react/Skeleton';
  *
  *     <Skeleton variant="photo" width={210} height={118}>
  *         <img
@@ -55,8 +55,8 @@ export type SkeletonProps = {
  *                 width: 210,
  *                 height: 118,
  *             }}
- *             alt={'A cool photo'}
- *             src={'https://example.com/cool-photo.jpg'}
+ *             alt={'Team photo'}
+ *             src={'https://example.com/team-photo.jpg'}
  *         />
  *     </Skeleton>;
  *
@@ -64,6 +64,7 @@ export type SkeletonProps = {
  *
  * @name Skeleton
  * @phase Stable
+ * @ptrnOnly
  */
 export function Skeleton({ width = 100, height = 100, variant = 'rectangular', children = null }: SkeletonProps) {
     return children !== null && children !== undefined && children !== false ? (
@@ -72,7 +73,7 @@ export function Skeleton({ width = 100, height = 100, variant = 'rectangular', c
         <div
             aria-busy="true"
             aria-label="Loading"
-            data-pttrn="skeleton"
+            data-ptrn="skeleton"
             data-variant={variant}
             role="status"
             style={cssWithVars({

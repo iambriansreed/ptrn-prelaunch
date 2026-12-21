@@ -1,11 +1,11 @@
 import { SvgChevronRight } from '@ptrn/icons/ChevronRight';
 import { SvgClose } from '@ptrn/icons/Close';
 import { SvgCloud } from '@ptrn/icons/Cloud';
-import { SvgIcecream } from '@ptrn/icons/Icecream';
-import { SvgKeyboardArrowDown } from '@ptrn/icons/KeyboardArrowDown';
+import { SvgExpandMore } from '@ptrn/icons/ExpandMore';
+import { SvgHearing } from '@ptrn/icons/Hearing';
 import { SvgLightbulb } from '@ptrn/icons/Lightbulb';
-import { SvgSignLanguage } from '@ptrn/icons/SignLanguage';
-import { SvgStar } from '@ptrn/icons/Star';
+import { SvgLocalCafe } from '@ptrn/icons/LocalCafe';
+import { SvgStarOutline } from '@ptrn/icons/StarOutline';
 
 // import { Chip } from '-/components/Chip';
 import { ChipGroupProps } from '-/components/ChipGroup';
@@ -17,41 +17,41 @@ export const presets: Preset<ChipGroupProps>[] = [
         propState: {
             overflow: 'scroll',
             items: [
-                { label: 'chip 1', leadingIcon: <SvgLightbulb />, trailingIcon: <SvgChevronRight /> },
-                { label: 'chip 2', leadingIcon: <SvgIcecream />, trailingIcon: <SvgChevronRight /> },
-                { label: 'chip 3', leadingIcon: <SvgSignLanguage />, trailingIcon: <SvgClose /> },
-                { label: 'chip 4', leadingIcon: <SvgStar />, trailingIcon: <SvgClose /> },
-                { label: 'chip 5', leadingIcon: <SvgCloud />, trailingIcon: <SvgKeyboardArrowDown /> },
+                { label: 'Chip 1', leadingIcon: <SvgLightbulb />, trailingIcon: <SvgChevronRight /> },
+                { label: 'Chip 2', leadingIcon: <SvgLocalCafe />, trailingIcon: <SvgChevronRight /> },
+                { label: 'Chip 3', leadingIcon: <SvgHearing />, trailingIcon: <SvgClose /> },
+                { label: 'Chip 4', leadingIcon: <SvgStarOutline />, trailingIcon: <SvgClose /> },
+                { label: 'Chip 5', leadingIcon: <SvgCloud />, trailingIcon: <SvgExpandMore /> },
             ],
         },
     },
     {
-        label: 'Scroll: Flat chips',
+        label: 'Scroll: flat chips',
         propState: {
             overflow: 'scroll',
             items: [
                 {
                     flat: true,
-                    label: 'chip 1',
+                    label: 'Chip 1',
                     leadingIcon: <SvgLightbulb />,
                     trailingBadge: { count: 9, size: 'x-small' },
                 },
                 {
                     flat: true,
-                    label: 'chip 2',
-                    leadingIcon: <SvgIcecream />,
+                    label: 'Chip 2',
+                    leadingIcon: <SvgLocalCafe />,
                     trailingBadge: { count: 2, size: 'x-small' },
                 },
-                { flat: true, label: 'chip 3', leadingIcon: <SvgSignLanguage />, trailingIcon: <SvgClose /> },
+                { flat: true, label: 'Chip 3', leadingIcon: <SvgHearing />, trailingIcon: <SvgClose /> },
                 {
                     flat: true,
-                    label: 'chip 4',
-                    leadingIcon: <SvgStar />,
+                    label: 'Chip 4',
+                    leadingIcon: <SvgStarOutline />,
                     trailingBadge: { count: 5, size: 'x-small' },
                 },
                 {
                     flat: true,
-                    label: 'chip 5',
+                    label: 'Chip 5',
                     leadingIcon: <SvgCloud />,
                     trailingBadge: { count: 3, size: 'x-small' },
                 },
@@ -66,11 +66,11 @@ export const ChipGroupExample: ComponentExampleFn<ChipGroupProps> = ({ action })
     defaultState: {
         overflow: 'wrap',
         items: [
-            { label: 'chip 1', leadingIcon: <SvgLightbulb />, trailingIcon: <SvgChevronRight /> },
-            { label: 'chip 2', leadingIcon: <SvgIcecream />, trailingIcon: <SvgChevronRight /> },
-            { label: 'chip 3', leadingIcon: <SvgSignLanguage />, trailingIcon: <SvgClose /> },
-            { label: 'chip 4', leadingIcon: <SvgStar />, trailingIcon: <SvgClose /> },
-            { label: 'chip 5', leadingIcon: <SvgCloud />, trailingIcon: <SvgKeyboardArrowDown /> },
+            { label: 'Chip 1', leadingIcon: <SvgLightbulb />, trailingIcon: <SvgChevronRight /> },
+            { label: 'Chip 2', leadingIcon: <SvgLocalCafe />, trailingIcon: <SvgChevronRight /> },
+            { label: 'Chip 3', leadingIcon: <SvgHearing />, trailingIcon: <SvgClose /> },
+            { label: 'Chip 4', leadingIcon: <SvgStarOutline />, trailingIcon: <SvgClose /> },
+            { label: 'Chip 5', leadingIcon: <SvgCloud />, trailingIcon: <SvgExpandMore /> },
         ],
     },
     render: ({ props, Component }) => {
@@ -79,7 +79,7 @@ export const ChipGroupExample: ComponentExampleFn<ChipGroupProps> = ({ action })
                 {...props}
                 items={props.items?.map((item) => ({
                     ...item,
-                    onClick: () => action('Chip clicked!'),
+                    onClick: () => action('Chip clicked'),
                 }))}
             />
         );

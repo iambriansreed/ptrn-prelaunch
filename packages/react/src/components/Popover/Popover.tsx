@@ -53,7 +53,7 @@ export type PopoverProps = CommonProps<'disabled'> &
     };
 
 /**
- * Brief message that provide additional guidance and helps users perform an action if needed.
+ * A brief message that gives extra guidance and helps users perform an action if needed.
  *
  * @example
  *     import { Popover } from '@ptrn/react/Popover';
@@ -61,11 +61,11 @@ export type PopoverProps = CommonProps<'disabled'> &
  *
  *     <Popover
  *         placement="bottom"
- *         content="This is a popover content"
- *         header="Popover Header"
+ *         content="Save a search to run it again later from the sidebar."
+ *         header="Saved searches"
  *         callToAction={{
- *             label: 'Action',
- *             onClick: () => action('Action clicked'),
+ *             label: 'Got it',
+ *             onClick: () => action('Got it clicked'),
  *         }}
  *     >
  *         {(triggerProps) => <Button {...triggerProps} label="Toggle popover" />}
@@ -73,6 +73,8 @@ export type PopoverProps = CommonProps<'disabled'> &
  *
  * @name Popover
  * @phase Stable
+ * @ptrnOnly
+ * @uswdsSimilar Tooltip, Modal
  */
 export function Popover({
     placement = 'top',
@@ -135,7 +137,7 @@ export function Popover({
                     >
                         <div
                             data-placement={middlewareData?.offset?.placement}
-                            data-pttrn="popover"
+                            data-ptrn="popover"
                             id={id}
                             ref={(node) => {
                                 panelRef.current = node;

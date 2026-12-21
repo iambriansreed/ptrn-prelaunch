@@ -49,11 +49,31 @@ describeBehaviors(spec, {
         rerender(<Subject readOnly />);
         expect(screen.queryByRole('button')).not.toBeInTheDocument();
     },
-    'no-clear-or-autocomplete': () => {
+    'no-clear-button': () => {
         render(<Subject />);
 
         expect(screen.queryByRole('button', { name: 'Clear' })).not.toBeInTheDocument();
-        expect(field()).toHaveAttribute('autocomplete', 'off');
+    },
+    autocomplete: () => {
+        const { rerender } = render(<Subject />);
+        expect(field()).toHaveAttribute('autocomplete', 'current-password');
+
+        rerender(<Subject autoComplete="new-password" />);
+        expect(field()).toHaveAttribute('autocomplete', 'new-password');
+    },
+    'validation-checklist': () => {
+        render(
+            <Subject
+                id="new-password"
+                requirements={[
+                    { label: 'At least 8 characters', test: (value) => value.length >= 8 },
+                    { label: 'One number', test: /\d/ },
+                ]}
+                value="secret"
+            />,
+        );
+        expect(field().getAttribute('aria-describedby')).toContain('new-password-validation-checklist');
+        expect(screen.getAllByRole('listitem').map((item) => item.hasAttribute('data-met'))).toEqual([false, false]);
     },
     'axe-clean': hasNoBasicA11yIssues(<Subject />),
 });

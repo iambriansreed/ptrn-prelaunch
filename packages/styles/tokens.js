@@ -1,13 +1,42 @@
 /** Generated from tokens/ by `npm run build` in @ptrn/styles. Do not edit. */
 export const source = {
     "figmaFile": "USWDS Design Kit Beta (Community)",
-    "exportedAt": "October 4, 2026 at 11:17 PM (UTC-04:00)",
-    "exporter": "pttrn Export Tokens",
-    "importedBy": "scripts/css-to-dtcg.ts from tokens.css and themes/*.css",
-    "derived": "uswds-theme/project-theme-dark.tokens.json by scripts/derive-dark-theme.ts from uswds-theme/project-theme.tokens.json"
+    "figmaFileKey": "muTYpHpVZzjAA3wuqomblA",
+    "figmaFileUrl": "https://www.figma.com/design/muTYpHpVZzjAA3wuqomblA",
+    "exportedAt": "December 17, 2026 at 1:28 PM (UTC-05:00)",
+    "exporter": "ptrn Export Tokens",
+    "pluginVersion": "0.0.1",
+    "figmaVersion": "2434039416971904455",
+    "figmaLastModified": "2026-12-17T18:34:31Z",
+    "corrected": "--theme-color-disabled-dark in uswds-theme/project-theme.tokens.json by scripts/correct-tokens.ts; --theme-color-disabled-darker in uswds-theme/project-theme.tokens.json by scripts/correct-tokens.ts; --theme-color-disabled-darkest in uswds-theme/project-theme.tokens.json by scripts/correct-tokens.ts; --component-link-visited-color in uswds-theme/default.tokens.json by scripts/correct-tokens.ts; --component-link-visited-color in uswds-theme/project-theme.tokens.json by scripts/correct-tokens.ts",
+    "derived": "uswds-theme/forest.tokens.json by scripts/derive-color-themes.ts from uswds-theme/default.tokens.json; uswds-theme/lagoon.tokens.json by scripts/derive-color-themes.ts from uswds-theme/default.tokens.json; uswds-theme/plum.tokens.json by scripts/derive-color-themes.ts from uswds-theme/default.tokens.json; uswds-theme/berry.tokens.json by scripts/derive-color-themes.ts from uswds-theme/default.tokens.json; uswds-theme/clay.tokens.json by scripts/derive-color-themes.ts from uswds-theme/default.tokens.json; uswds-theme/default-dark.tokens.json by scripts/derive-dark-theme.ts from uswds-theme/default.tokens.json; uswds-theme/project-theme-dark.tokens.json by scripts/derive-dark-theme.ts from uswds-theme/project-theme.tokens.json; uswds-theme/forest-dark.tokens.json by scripts/derive-dark-theme.ts from uswds-theme/forest.tokens.json; uswds-theme/lagoon-dark.tokens.json by scripts/derive-dark-theme.ts from uswds-theme/lagoon.tokens.json; uswds-theme/plum-dark.tokens.json by scripts/derive-dark-theme.ts from uswds-theme/plum.tokens.json; uswds-theme/berry-dark.tokens.json by scripts/derive-dark-theme.ts from uswds-theme/berry.tokens.json; uswds-theme/clay-dark.tokens.json by scripts/derive-dark-theme.ts from uswds-theme/clay.tokens.json"
 };
 
 export const collections = [
+    {
+        "name": "USWDS Theme",
+        "slug": "uswds-theme",
+        "kind": "variables",
+        "attribute": "data-uswds-theme",
+        "modes": [
+            "default",
+            "default-dark",
+            "project-theme",
+            "project-theme-dark",
+            "forest",
+            "forest-dark",
+            "lagoon",
+            "lagoon-dark",
+            "plum",
+            "plum-dark",
+            "berry",
+            "berry-dark",
+            "clay",
+            "clay-dark"
+        ],
+        "defaultMode": "default",
+        "theme": true
+    },
     {
         "name": "Color",
         "slug": "color",
@@ -22,49 +51,6 @@ export const collections = [
         "name": "Font",
         "slug": "font",
         "kind": "variables"
-    },
-    {
-        "name": "Radius",
-        "slug": "radius",
-        "kind": "variables"
-    },
-    {
-        "name": "Font type / Proto",
-        "slug": "font-type-proto",
-        "kind": "variables"
-    },
-    {
-        "name": "Spacing",
-        "slug": "spacing-2",
-        "kind": "variables"
-    },
-    {
-        "name": "XX _System",
-        "slug": "xx-system",
-        "kind": "variables"
-    },
-    {
-        "name": "General",
-        "slug": "general",
-        "kind": "variables"
-    },
-    {
-        "name": "Effect styles",
-        "slug": "effect-styles",
-        "kind": "styles"
-    },
-    {
-        "name": "USWDS Theme",
-        "slug": "uswds-theme",
-        "kind": "variables",
-        "attribute": "data-uswds-theme",
-        "modes": [
-            "default",
-            "project-theme",
-            "project-theme-dark"
-        ],
-        "defaultMode": "default",
-        "theme": true
     },
     {
         "name": "Font type / Serif",
@@ -152,6 +138,11 @@ export const collections = [
         "defaultMode": "sans"
     },
     {
+        "name": "Radius",
+        "slug": "radius",
+        "kind": "variables"
+    },
+    {
         "name": "Font role / Alt",
         "slug": "font-role-alt",
         "kind": "variables",
@@ -163,10 +154,7418 @@ export const collections = [
             "proto"
         ],
         "defaultMode": "sans"
+    },
+    {
+        "name": "Font type / Proto",
+        "slug": "font-type-proto",
+        "kind": "variables"
+    },
+    {
+        "name": "Spacing",
+        "slug": "spacing-2",
+        "kind": "variables"
+    },
+    {
+        "name": "XX _System",
+        "slug": "xx-system",
+        "kind": "variables"
+    },
+    {
+        "name": "General",
+        "slug": "general",
+        "kind": "variables"
+    },
+    {
+        "name": "Effect styles",
+        "slug": "effect-styles",
+        "kind": "styles"
     }
 ];
 
 export const tokens = {
+    "--theme-body-background-color": {
+        "css": "--theme-body-background-color",
+        "path": "uswds-theme.theme.body.background-color",
+        "figma": "#-theme/body/background-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-color-ink-reverse)",
+        "modes": {
+            "default-dark": "var(--theme-color-ink-reverse)",
+            "project-theme": "var(--theme-color-ink-reverse)",
+            "project-theme-dark": "var(--theme-color-ink-reverse)",
+            "forest": "var(--theme-color-ink-reverse)",
+            "forest-dark": "var(--theme-color-ink-reverse)",
+            "lagoon": "var(--theme-color-ink-reverse)",
+            "lagoon-dark": "var(--theme-color-ink-reverse)",
+            "plum": "var(--theme-color-ink-reverse)",
+            "plum-dark": "var(--theme-color-ink-reverse)",
+            "berry": "var(--theme-color-ink-reverse)",
+            "berry-dark": "var(--theme-color-ink-reverse)",
+            "clay": "var(--theme-color-ink-reverse)",
+            "clay-dark": "var(--theme-color-ink-reverse)"
+        }
+    },
+    "--theme-body-font-size": {
+        "css": "--theme-body-font-size",
+        "path": "uswds-theme.theme.body.font-size",
+        "figma": "#-theme/body/font-size",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--theme-font-size-body-sm)",
+        "modes": {
+            "default-dark": "var(--theme-font-size-body-sm)",
+            "project-theme": "var(--theme-font-size-body-sm)",
+            "project-theme-dark": "var(--theme-font-size-body-sm)",
+            "forest": "var(--theme-font-size-body-sm)",
+            "forest-dark": "var(--theme-font-size-body-sm)",
+            "lagoon": "var(--theme-font-size-body-sm)",
+            "lagoon-dark": "var(--theme-font-size-body-sm)",
+            "plum": "var(--theme-font-size-body-sm)",
+            "plum-dark": "var(--theme-font-size-body-sm)",
+            "berry": "var(--theme-font-size-body-sm)",
+            "berry-dark": "var(--theme-font-size-body-sm)",
+            "clay": "var(--theme-font-size-body-sm)",
+            "clay-dark": "var(--theme-font-size-body-sm)"
+        }
+    },
+    "--theme-body-text-color": {
+        "css": "--theme-body-text-color",
+        "path": "uswds-theme.theme.body.text-color",
+        "figma": "#-theme/body/text-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-color-ink)",
+        "modes": {
+            "default-dark": "var(--theme-color-ink)",
+            "project-theme": "var(--theme-color-ink)",
+            "project-theme-dark": "var(--theme-color-ink)",
+            "forest": "var(--theme-color-ink)",
+            "forest-dark": "var(--theme-color-ink)",
+            "lagoon": "var(--theme-color-ink)",
+            "lagoon-dark": "var(--theme-color-ink)",
+            "plum": "var(--theme-color-ink)",
+            "plum-dark": "var(--theme-color-ink)",
+            "berry": "var(--theme-color-ink)",
+            "berry-dark": "var(--theme-color-ink)",
+            "clay": "var(--theme-color-ink)",
+            "clay-dark": "var(--theme-color-ink)"
+        }
+    },
+    "--theme-site-margins-width": {
+        "css": "--theme-site-margins-width",
+        "path": "uswds-theme.theme.site.margins.width",
+        "figma": "#-theme/site/margins/width",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-4)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-4)",
+            "project-theme": "var(--usa-spacing-4)",
+            "project-theme-dark": "var(--usa-spacing-4)",
+            "forest": "var(--usa-spacing-4)",
+            "forest-dark": "var(--usa-spacing-4)",
+            "lagoon": "var(--usa-spacing-4)",
+            "lagoon-dark": "var(--usa-spacing-4)",
+            "plum": "var(--usa-spacing-4)",
+            "plum-dark": "var(--usa-spacing-4)",
+            "berry": "var(--usa-spacing-4)",
+            "berry-dark": "var(--usa-spacing-4)",
+            "clay": "var(--usa-spacing-4)",
+            "clay-dark": "var(--usa-spacing-4)"
+        }
+    },
+    "--theme-site-margins-mobile-width": {
+        "css": "--theme-site-margins-mobile-width",
+        "path": "uswds-theme.theme.site.margins.mobile-width",
+        "figma": "#-theme/site/margins/mobile-width",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-2)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-2)",
+            "project-theme": "var(--usa-spacing-2)",
+            "project-theme-dark": "var(--usa-spacing-2)",
+            "forest": "var(--usa-spacing-2)",
+            "forest-dark": "var(--usa-spacing-2)",
+            "lagoon": "var(--usa-spacing-2)",
+            "lagoon-dark": "var(--usa-spacing-2)",
+            "plum": "var(--usa-spacing-2)",
+            "plum-dark": "var(--usa-spacing-2)",
+            "berry": "var(--usa-spacing-2)",
+            "berry-dark": "var(--usa-spacing-2)",
+            "clay": "var(--usa-spacing-2)",
+            "clay-dark": "var(--usa-spacing-2)"
+        }
+    },
+    "--theme-border-radius-sm": {
+        "css": "--theme-border-radius-sm",
+        "path": "uswds-theme.theme.border-radius.sm",
+        "figma": "#-theme/border-radius/sm",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--spacing-usa-spacing-2px)",
+        "modes": {
+            "default-dark": "var(--spacing-usa-spacing-2px)",
+            "project-theme": "var(--spacing-usa-spacing-2px)",
+            "project-theme-dark": "var(--spacing-usa-spacing-2px)",
+            "forest": "var(--usa-spacing-05)",
+            "forest-dark": "var(--usa-spacing-05)",
+            "lagoon": "var(--usa-spacing-05)",
+            "lagoon-dark": "var(--usa-spacing-05)",
+            "plum": "var(--spacing-usa-spacing-2px)",
+            "plum-dark": "var(--spacing-usa-spacing-2px)",
+            "berry": "var(--usa-spacing-05)",
+            "berry-dark": "var(--usa-spacing-05)",
+            "clay": "var(--usa-spacing-0)",
+            "clay-dark": "var(--usa-spacing-0)"
+        }
+    },
+    "--theme-border-radius-md": {
+        "css": "--theme-border-radius-md",
+        "path": "uswds-theme.theme.border-radius.md",
+        "figma": "#-theme/border-radius/md",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--spacing-usa-spacing-05)",
+        "modes": {
+            "default-dark": "var(--spacing-usa-spacing-05)",
+            "project-theme": "var(--spacing-usa-spacing-05)",
+            "project-theme-dark": "var(--spacing-usa-spacing-05)",
+            "forest": "var(--usa-spacing-1)",
+            "forest-dark": "var(--usa-spacing-1)",
+            "lagoon": "var(--usa-spacing-1)",
+            "lagoon-dark": "var(--usa-spacing-1)",
+            "plum": "var(--spacing-usa-spacing-05)",
+            "plum-dark": "var(--spacing-usa-spacing-05)",
+            "berry": "var(--usa-spacing-1)",
+            "berry-dark": "var(--usa-spacing-1)",
+            "clay": "var(--usa-spacing-2px)",
+            "clay-dark": "var(--usa-spacing-2px)"
+        }
+    },
+    "--theme-border-radius-lg": {
+        "css": "--theme-border-radius-lg",
+        "path": "uswds-theme.theme.border-radius.lg",
+        "figma": "#-theme/border-radius/lg",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--spacing-usa-spacing-1)",
+        "modes": {
+            "default-dark": "var(--spacing-usa-spacing-1)",
+            "project-theme": "var(--spacing-usa-spacing-1)",
+            "project-theme-dark": "var(--spacing-usa-spacing-1)",
+            "forest": "var(--usa-spacing-2)",
+            "forest-dark": "var(--usa-spacing-2)",
+            "lagoon": "var(--usa-spacing-2)",
+            "lagoon-dark": "var(--usa-spacing-2)",
+            "plum": "var(--spacing-usa-spacing-1)",
+            "plum-dark": "var(--spacing-usa-spacing-1)",
+            "berry": "var(--usa-spacing-2)",
+            "berry-dark": "var(--usa-spacing-2)",
+            "clay": "var(--usa-spacing-05)",
+            "clay-dark": "var(--usa-spacing-05)"
+        }
+    },
+    "--theme-color-ink": {
+        "css": "--theme-color-ink",
+        "path": "uswds-theme.theme.color.ink",
+        "figma": "#-theme/color/ink",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-color-base-darkest)",
+        "modes": {
+            "default-dark": "var(--general-usa-color-white)",
+            "project-theme": "var(--theme-color-base-darkest)",
+            "project-theme-dark": "var(--general-usa-color-white)",
+            "forest": "var(--theme-color-base-darkest)",
+            "forest-dark": "var(--general-usa-color-white)",
+            "lagoon": "var(--theme-color-base-darkest)",
+            "lagoon-dark": "var(--general-usa-color-white)",
+            "plum": "var(--theme-color-base-darkest)",
+            "plum-dark": "var(--general-usa-color-white)",
+            "berry": "var(--theme-color-base-darkest)",
+            "berry-dark": "var(--general-usa-color-white)",
+            "clay": "var(--theme-color-base-darkest)",
+            "clay-dark": "var(--general-usa-color-white)"
+        }
+    },
+    "--theme-color-ink-reverse": {
+        "css": "--theme-color-ink-reverse",
+        "path": "uswds-theme.theme.color.ink-reverse",
+        "figma": "#-theme/color/ink-reverse",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--general-usa-color-white)",
+        "modes": {
+            "default-dark": "var(--usa-color-gray-cool-90)",
+            "project-theme": "var(--general-usa-color-white)",
+            "project-theme-dark": "var(--usa-color-gray-90)",
+            "forest": "var(--general-usa-color-white)",
+            "forest-dark": "var(--usa-color-gray-warm-90)",
+            "lagoon": "var(--general-usa-color-white)",
+            "lagoon-dark": "var(--usa-color-gray-90)",
+            "plum": "var(--general-usa-color-white)",
+            "plum-dark": "var(--usa-color-gray-cool-90)",
+            "berry": "var(--general-usa-color-white)",
+            "berry-dark": "var(--usa-color-gray-warm-90)",
+            "clay": "var(--general-usa-color-white)",
+            "clay-dark": "var(--usa-color-gray-warm-90)"
+        }
+    },
+    "--theme-color-base-lightest": {
+        "css": "--theme-color-base-lightest",
+        "path": "uswds-theme.theme.color.base.lightest",
+        "figma": "#-theme/color/base/lightest",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--usa-color-gray-5)",
+        "modes": {
+            "default-dark": "var(--usa-color-gray-cool-80)",
+            "project-theme": "var(--usa-color-gray-5)",
+            "project-theme-dark": "var(--usa-color-gray-80)",
+            "forest": "var(--usa-color-gray-warm-5)",
+            "forest-dark": "var(--usa-color-gray-warm-80)",
+            "lagoon": "var(--usa-color-gray-5)",
+            "lagoon-dark": "var(--usa-color-gray-80)",
+            "plum": "var(--usa-color-gray-cool-5)",
+            "plum-dark": "var(--usa-color-gray-cool-80)",
+            "berry": "var(--usa-color-gray-warm-5)",
+            "berry-dark": "var(--usa-color-gray-warm-80)",
+            "clay": "var(--usa-color-gray-warm-5)",
+            "clay-dark": "var(--usa-color-gray-warm-80)"
+        }
+    },
+    "--theme-color-base-lighter": {
+        "css": "--theme-color-base-lighter",
+        "path": "uswds-theme.theme.color.base.lighter",
+        "figma": "#-theme/color/base/lighter",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--usa-color-gray-cool-10)",
+        "modes": {
+            "default-dark": "var(--usa-color-gray-cool-70)",
+            "project-theme": "var(--general-usa-color-gray-10)",
+            "project-theme-dark": "var(--usa-color-gray-70)",
+            "forest": "var(--usa-color-gray-warm-10)",
+            "forest-dark": "var(--usa-color-gray-warm-70)",
+            "lagoon": "var(--usa-color-gray-10)",
+            "lagoon-dark": "var(--usa-color-gray-70)",
+            "plum": "var(--usa-color-gray-cool-10)",
+            "plum-dark": "var(--usa-color-gray-cool-70)",
+            "berry": "var(--usa-color-gray-warm-10)",
+            "berry-dark": "var(--usa-color-gray-warm-70)",
+            "clay": "var(--usa-color-gray-warm-10)",
+            "clay-dark": "var(--usa-color-gray-warm-70)"
+        }
+    },
+    "--theme-color-base-light": {
+        "css": "--theme-color-base-light",
+        "path": "uswds-theme.theme.color.base.light",
+        "figma": "#-theme/color/base/light",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--usa-color-gray-cool-30)",
+        "modes": {
+            "default-dark": "var(--usa-color-gray-cool-60)",
+            "project-theme": "var(--general-usa-color-gray-30)",
+            "project-theme-dark": "var(--usa-color-gray-60)",
+            "forest": "var(--usa-color-gray-warm-30)",
+            "forest-dark": "var(--usa-color-gray-warm-60)",
+            "lagoon": "var(--usa-color-gray-30)",
+            "lagoon-dark": "var(--usa-color-gray-60)",
+            "plum": "var(--usa-color-gray-cool-30)",
+            "plum-dark": "var(--usa-color-gray-cool-60)",
+            "berry": "var(--usa-color-gray-warm-30)",
+            "berry-dark": "var(--usa-color-gray-warm-60)",
+            "clay": "var(--usa-color-gray-warm-30)",
+            "clay-dark": "var(--usa-color-gray-warm-60)"
+        }
+    },
+    "--theme-color-base-medium": {
+        "css": "--theme-color-base-medium",
+        "path": "uswds-theme.theme.color.base.medium",
+        "figma": "#-theme/color/base/medium",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--usa-color-gray-cool-50)",
+        "modes": {
+            "default-dark": "var(--usa-color-gray-cool-40)",
+            "project-theme": "var(--general-usa-color-gray-50)",
+            "project-theme-dark": "var(--usa-color-gray-40)",
+            "forest": "var(--usa-color-gray-warm-50)",
+            "forest-dark": "var(--usa-color-gray-warm-40)",
+            "lagoon": "var(--usa-color-gray-50)",
+            "lagoon-dark": "var(--usa-color-gray-40)",
+            "plum": "var(--usa-color-gray-cool-50)",
+            "plum-dark": "var(--usa-color-gray-cool-40)",
+            "berry": "var(--usa-color-gray-warm-50)",
+            "berry-dark": "var(--usa-color-gray-warm-40)",
+            "clay": "var(--usa-color-gray-warm-50)",
+            "clay-dark": "var(--usa-color-gray-warm-40)"
+        }
+    },
+    "--theme-color-base-dark": {
+        "css": "--theme-color-base-dark",
+        "path": "uswds-theme.theme.color.base.dark",
+        "figma": "#-theme/color/base/dark",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--usa-color-gray-cool-60)",
+        "modes": {
+            "default-dark": "var(--usa-color-gray-cool-30)",
+            "project-theme": "var(--usa-color-gray-60)",
+            "project-theme-dark": "var(--usa-color-gray-30)",
+            "forest": "var(--usa-color-gray-warm-60)",
+            "forest-dark": "var(--usa-color-gray-warm-30)",
+            "lagoon": "var(--usa-color-gray-60)",
+            "lagoon-dark": "var(--usa-color-gray-30)",
+            "plum": "var(--usa-color-gray-cool-60)",
+            "plum-dark": "var(--usa-color-gray-cool-30)",
+            "berry": "var(--usa-color-gray-warm-60)",
+            "berry-dark": "var(--usa-color-gray-warm-30)",
+            "clay": "var(--usa-color-gray-warm-60)",
+            "clay-dark": "var(--usa-color-gray-warm-30)"
+        }
+    },
+    "--theme-color-base-darker": {
+        "css": "--theme-color-base-darker",
+        "path": "uswds-theme.theme.color.base.darker",
+        "figma": "#-theme/color/base/darker",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--usa-color-gray-cool-70)",
+        "modes": {
+            "default-dark": "var(--usa-color-gray-cool-20)",
+            "project-theme": "var(--general-usa-color-gray-80)",
+            "project-theme-dark": "var(--usa-color-gray-20)",
+            "forest": "var(--usa-color-gray-warm-70)",
+            "forest-dark": "var(--usa-color-gray-warm-20)",
+            "lagoon": "var(--usa-color-gray-70)",
+            "lagoon-dark": "var(--usa-color-gray-20)",
+            "plum": "var(--usa-color-gray-cool-70)",
+            "plum-dark": "var(--usa-color-gray-cool-20)",
+            "berry": "var(--usa-color-gray-warm-70)",
+            "berry-dark": "var(--usa-color-gray-warm-20)",
+            "clay": "var(--usa-color-gray-warm-70)",
+            "clay-dark": "var(--usa-color-gray-warm-20)"
+        }
+    },
+    "--theme-color-base-darkest": {
+        "css": "--theme-color-base-darkest",
+        "path": "uswds-theme.theme.color.base.darkest",
+        "figma": "#-theme/color/base/darkest",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--usa-color-gray-90)",
+        "modes": {
+            "default-dark": "var(--usa-color-gray-cool-5)",
+            "project-theme": "var(--usa-color-gray-90)",
+            "project-theme-dark": "var(--usa-color-gray-5)",
+            "forest": "var(--usa-color-gray-warm-90)",
+            "forest-dark": "var(--usa-color-gray-warm-5)",
+            "lagoon": "var(--usa-color-gray-90)",
+            "lagoon-dark": "var(--usa-color-gray-5)",
+            "plum": "var(--usa-color-gray-cool-90)",
+            "plum-dark": "var(--usa-color-gray-cool-5)",
+            "berry": "var(--usa-color-gray-warm-90)",
+            "berry-dark": "var(--usa-color-gray-warm-5)",
+            "clay": "var(--usa-color-gray-warm-90)",
+            "clay-dark": "var(--usa-color-gray-warm-5)"
+        }
+    },
+    "--theme-color-primary-lightest": {
+        "css": "--theme-color-primary-lightest",
+        "path": "uswds-theme.theme.color.primary.lightest",
+        "figma": "#-theme/color/primary/lightest",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--general-usa-color-none)",
+        "modes": {
+            "default-dark": "var(--general-usa-color-none)",
+            "project-theme": "var(--general-usa-color-blue-warm-5)",
+            "project-theme-dark": "var(--general-usa-color-blue-warm-80)",
+            "forest": "var(--general-usa-color-none)",
+            "forest-dark": "var(--general-usa-color-none)",
+            "lagoon": "var(--general-usa-color-none)",
+            "lagoon-dark": "var(--general-usa-color-none)",
+            "plum": "var(--general-usa-color-none)",
+            "plum-dark": "var(--general-usa-color-none)",
+            "berry": "var(--general-usa-color-none)",
+            "berry-dark": "var(--general-usa-color-none)",
+            "clay": "var(--general-usa-color-none)",
+            "clay-dark": "var(--general-usa-color-none)"
+        }
+    },
+    "--theme-color-primary-lighter": {
+        "css": "--theme-color-primary-lighter",
+        "path": "uswds-theme.theme.color.primary.lighter",
+        "figma": "#-theme/color/primary/lighter",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--general-usa-color-blue-10)",
+        "modes": {
+            "default-dark": "var(--general-usa-color-blue-warm-80v)",
+            "project-theme": "var(--general-usa-color-blue-warm-20)",
+            "project-theme-dark": "var(--general-usa-color-blue-warm-70v)",
+            "forest": "var(--usa-color-green-cool-10)",
+            "forest-dark": "var(--usa-color-green-cool-80v)",
+            "lagoon": "var(--usa-color-mint-cool-10)",
+            "lagoon-dark": "var(--usa-color-mint-cool-80v)",
+            "plum": "var(--usa-color-violet-10)",
+            "plum-dark": "var(--usa-color-violet-80v)",
+            "berry": "var(--usa-color-magenta-10)",
+            "berry-dark": "var(--usa-color-magenta-80v)",
+            "clay": "var(--usa-color-orange-10)",
+            "clay-dark": "var(--usa-color-orange-80v)"
+        }
+    },
+    "--theme-color-primary-light": {
+        "css": "--theme-color-primary-light",
+        "path": "uswds-theme.theme.color.primary.light",
+        "figma": "#-theme/color/primary/light",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--general-usa-color-blue-30)",
+        "modes": {
+            "default-dark": "var(--general-usa-color-blue-warm-70v)",
+            "project-theme": "var(--usa-color-blue-warm-30v)",
+            "project-theme-dark": "var(--usa-color-blue-warm-60)",
+            "forest": "var(--usa-color-green-cool-30)",
+            "forest-dark": "var(--usa-color-green-cool-70v)",
+            "lagoon": "var(--usa-color-mint-cool-30)",
+            "lagoon-dark": "var(--usa-color-mint-cool-70v)",
+            "plum": "var(--usa-color-violet-30)",
+            "plum-dark": "var(--usa-color-violet-70v)",
+            "berry": "var(--usa-color-magenta-30)",
+            "berry-dark": "var(--usa-color-magenta-70v)",
+            "clay": "var(--usa-color-orange-30)",
+            "clay-dark": "var(--usa-color-orange-70v)"
+        }
+    },
+    "--theme-color-primary-medium": {
+        "css": "--theme-color-primary-medium",
+        "path": "uswds-theme.theme.color.primary.medium",
+        "figma": "#-theme/color/primary/medium",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--general-usa-color-blue-60v)",
+        "modes": {
+            "default-dark": "var(--general-usa-color-blue-60v)",
+            "project-theme": "var(--usa-color-blue-warm-50)",
+            "project-theme-dark": "var(--usa-color-blue-warm-50)",
+            "forest": "var(--usa-color-green-cool-60v)",
+            "forest-dark": "var(--usa-color-green-cool-60v)",
+            "lagoon": "var(--usa-color-mint-cool-60v)",
+            "lagoon-dark": "var(--usa-color-mint-cool-60v)",
+            "plum": "var(--usa-color-violet-60v)",
+            "plum-dark": "var(--usa-color-violet-60v)",
+            "berry": "var(--usa-color-magenta-60v)",
+            "berry-dark": "var(--usa-color-magenta-60v)",
+            "clay": "var(--usa-color-orange-60v)",
+            "clay-dark": "var(--usa-color-orange-60v)"
+        }
+    },
+    "--theme-color-primary-vivid": {
+        "css": "--theme-color-primary-vivid",
+        "path": "uswds-theme.theme.color.primary.vivid",
+        "figma": "#-theme/color/primary/vivid",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--general-usa-color-blue-warm-60v)",
+        "modes": {
+            "default-dark": "var(--general-usa-color-blue-warm-60v)",
+            "project-theme": "var(--general-usa-color-blue-warm-50v)",
+            "project-theme-dark": "var(--general-usa-color-blue-warm-50v)",
+            "forest": "var(--usa-color-green-cool-60v)",
+            "forest-dark": "var(--usa-color-green-cool-60v)",
+            "lagoon": "var(--usa-color-mint-cool-60v)",
+            "lagoon-dark": "var(--usa-color-mint-cool-60v)",
+            "plum": "var(--usa-color-violet-60v)",
+            "plum-dark": "var(--usa-color-violet-60v)",
+            "berry": "var(--usa-color-magenta-60v)",
+            "berry-dark": "var(--usa-color-magenta-60v)",
+            "clay": "var(--usa-color-orange-60v)",
+            "clay-dark": "var(--usa-color-orange-60v)"
+        }
+    },
+    "--theme-color-primary-dark": {
+        "css": "--theme-color-primary-dark",
+        "path": "uswds-theme.theme.color.primary.dark",
+        "figma": "#-theme/color/primary/dark",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--general-usa-color-blue-warm-70v)",
+        "modes": {
+            "default-dark": "var(--general-usa-color-blue-30)",
+            "project-theme": "var(--usa-color-blue-warm-60)",
+            "project-theme-dark": "var(--usa-color-blue-warm-30v)",
+            "forest": "var(--usa-color-green-cool-70v)",
+            "forest-dark": "var(--usa-color-green-cool-30)",
+            "lagoon": "var(--usa-color-mint-cool-70v)",
+            "lagoon-dark": "var(--usa-color-mint-cool-30)",
+            "plum": "var(--usa-color-violet-70v)",
+            "plum-dark": "var(--usa-color-violet-30)",
+            "berry": "var(--usa-color-magenta-70v)",
+            "berry-dark": "var(--usa-color-magenta-30)",
+            "clay": "var(--usa-color-orange-70v)",
+            "clay-dark": "var(--usa-color-orange-30)"
+        }
+    },
+    "--theme-color-primary-darker": {
+        "css": "--theme-color-primary-darker",
+        "path": "uswds-theme.theme.color.primary.darker",
+        "figma": "#-theme/color/primary/darker",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--general-usa-color-blue-warm-80v)",
+        "modes": {
+            "default-dark": "var(--general-usa-color-blue-10)",
+            "project-theme": "var(--general-usa-color-blue-warm-70v)",
+            "project-theme-dark": "var(--general-usa-color-blue-warm-20)",
+            "forest": "var(--usa-color-green-cool-80v)",
+            "forest-dark": "var(--usa-color-green-cool-10)",
+            "lagoon": "var(--usa-color-mint-cool-80v)",
+            "lagoon-dark": "var(--usa-color-mint-cool-10)",
+            "plum": "var(--usa-color-violet-80v)",
+            "plum-dark": "var(--usa-color-violet-10)",
+            "berry": "var(--usa-color-magenta-80v)",
+            "berry-dark": "var(--usa-color-magenta-10)",
+            "clay": "var(--usa-color-orange-80v)",
+            "clay-dark": "var(--usa-color-orange-10)"
+        }
+    },
+    "--theme-color-primary-darkest": {
+        "css": "--theme-color-primary-darkest",
+        "path": "uswds-theme.theme.color.primary.darkest",
+        "figma": "#-theme/color/primary/darkest",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--general-usa-color-none)",
+        "modes": {
+            "default-dark": "var(--general-usa-color-none)",
+            "project-theme": "var(--general-usa-color-blue-warm-80)",
+            "project-theme-dark": "var(--general-usa-color-blue-warm-5)",
+            "forest": "var(--general-usa-color-none)",
+            "forest-dark": "var(--general-usa-color-none)",
+            "lagoon": "var(--general-usa-color-none)",
+            "lagoon-dark": "var(--general-usa-color-none)",
+            "plum": "var(--general-usa-color-none)",
+            "plum-dark": "var(--general-usa-color-none)",
+            "berry": "var(--general-usa-color-none)",
+            "berry-dark": "var(--general-usa-color-none)",
+            "clay": "var(--general-usa-color-none)",
+            "clay-dark": "var(--general-usa-color-none)"
+        }
+    },
+    "--theme-color-secondary-lightest": {
+        "css": "--theme-color-secondary-lightest",
+        "path": "uswds-theme.theme.color.secondary.lightest",
+        "figma": "#-theme/color/secondary/lightest",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--general-usa-color-none)",
+        "modes": {
+            "default-dark": "var(--general-usa-color-none)",
+            "project-theme": "var(--usa-color-gold-5)",
+            "project-theme-dark": "var(--general-usa-color-gold-80)",
+            "forest": "var(--general-usa-color-none)",
+            "forest-dark": "var(--general-usa-color-none)",
+            "lagoon": "var(--general-usa-color-none)",
+            "lagoon-dark": "var(--general-usa-color-none)",
+            "plum": "var(--general-usa-color-none)",
+            "plum-dark": "var(--general-usa-color-none)",
+            "berry": "var(--general-usa-color-none)",
+            "berry-dark": "var(--general-usa-color-none)",
+            "clay": "var(--general-usa-color-none)",
+            "clay-dark": "var(--general-usa-color-none)"
+        }
+    },
+    "--theme-color-secondary-lighter": {
+        "css": "--theme-color-secondary-lighter",
+        "path": "uswds-theme.theme.color.secondary.lighter",
+        "figma": "#-theme/color/secondary/lighter",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--general-usa-color-red-cool-10v)",
+        "modes": {
+            "default-dark": "var(--usa-color-red-70v)",
+            "project-theme": "var(--general-usa-color-gold-10)",
+            "project-theme-dark": "var(--general-usa-color-gold-70)",
+            "forest": "var(--usa-color-gold-10v)",
+            "forest-dark": "var(--usa-color-gold-70v)",
+            "lagoon": "var(--usa-color-orange-warm-10v)",
+            "lagoon-dark": "var(--usa-color-orange-warm-70v)",
+            "plum": "var(--usa-color-magenta-10v)",
+            "plum-dark": "var(--usa-color-magenta-70v)",
+            "berry": "var(--usa-color-violet-warm-10v)",
+            "berry-dark": "var(--usa-color-violet-warm-70v)",
+            "clay": "var(--usa-color-gold-10v)",
+            "clay-dark": "var(--usa-color-gold-70v)"
+        }
+    },
+    "--theme-color-secondary-light": {
+        "css": "--theme-color-secondary-light",
+        "path": "uswds-theme.theme.color.secondary.light",
+        "figma": "#-theme/color/secondary/light",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--general-usa-color-red-30)",
+        "modes": {
+            "default-dark": "var(--general-usa-color-red-60)",
+            "project-theme": "var(--usa-color-gold-30)",
+            "project-theme-dark": "var(--general-usa-color-gold-60)",
+            "forest": "var(--usa-color-gold-30)",
+            "forest-dark": "var(--usa-color-gold-60)",
+            "lagoon": "var(--usa-color-orange-warm-30)",
+            "lagoon-dark": "var(--usa-color-orange-warm-60)",
+            "plum": "var(--usa-color-magenta-30)",
+            "plum-dark": "var(--usa-color-magenta-60)",
+            "berry": "var(--usa-color-violet-warm-30)",
+            "berry-dark": "var(--usa-color-violet-warm-60)",
+            "clay": "var(--usa-color-gold-30)",
+            "clay-dark": "var(--usa-color-gold-60)"
+        }
+    },
+    "--theme-color-secondary-medium": {
+        "css": "--theme-color-secondary-medium",
+        "path": "uswds-theme.theme.color.secondary.medium",
+        "figma": "#-theme/color/secondary/medium",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--general-usa-color-red-50)",
+        "modes": {
+            "default-dark": "var(--general-usa-color-red-50)",
+            "project-theme": "var(--usa-color-gold-50)",
+            "project-theme-dark": "var(--usa-color-gold-50)",
+            "forest": "var(--usa-color-gold-50)",
+            "forest-dark": "var(--usa-color-gold-50)",
+            "lagoon": "var(--usa-color-orange-warm-50)",
+            "lagoon-dark": "var(--usa-color-orange-warm-50)",
+            "plum": "var(--usa-color-magenta-50)",
+            "plum-dark": "var(--usa-color-magenta-50)",
+            "berry": "var(--usa-color-violet-warm-50)",
+            "berry-dark": "var(--usa-color-violet-warm-50)",
+            "clay": "var(--usa-color-gold-50)",
+            "clay-dark": "var(--usa-color-gold-50)"
+        }
+    },
+    "--theme-color-secondary-vivid": {
+        "css": "--theme-color-secondary-vivid",
+        "path": "uswds-theme.theme.color.secondary.vivid",
+        "figma": "#-theme/color/secondary/vivid",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--general-usa-color-red-cool-50v)",
+        "modes": {
+            "default-dark": "var(--general-usa-color-red-cool-50v)",
+            "project-theme": "var(--usa-color-gold-30v)",
+            "project-theme-dark": "var(--usa-color-gold-30v)",
+            "forest": "var(--usa-color-gold-50v)",
+            "forest-dark": "var(--usa-color-gold-50v)",
+            "lagoon": "var(--usa-color-orange-warm-50v)",
+            "lagoon-dark": "var(--usa-color-orange-warm-50v)",
+            "plum": "var(--usa-color-magenta-50v)",
+            "plum-dark": "var(--usa-color-magenta-50v)",
+            "berry": "var(--usa-color-violet-warm-50v)",
+            "berry-dark": "var(--usa-color-violet-warm-50v)",
+            "clay": "var(--usa-color-gold-50v)",
+            "clay-dark": "var(--usa-color-gold-50v)"
+        }
+    },
+    "--theme-color-secondary-dark": {
+        "css": "--theme-color-secondary-dark",
+        "path": "uswds-theme.theme.color.secondary.dark",
+        "figma": "#-theme/color/secondary/dark",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--general-usa-color-red-60)",
+        "modes": {
+            "default-dark": "var(--general-usa-color-red-30)",
+            "project-theme": "var(--general-usa-color-gold-60)",
+            "project-theme-dark": "var(--usa-color-gold-30)",
+            "forest": "var(--usa-color-gold-60)",
+            "forest-dark": "var(--usa-color-gold-30)",
+            "lagoon": "var(--usa-color-orange-warm-60)",
+            "lagoon-dark": "var(--usa-color-orange-warm-30)",
+            "plum": "var(--usa-color-magenta-60)",
+            "plum-dark": "var(--usa-color-magenta-30)",
+            "berry": "var(--usa-color-violet-warm-60)",
+            "berry-dark": "var(--usa-color-violet-warm-30)",
+            "clay": "var(--usa-color-gold-60)",
+            "clay-dark": "var(--usa-color-gold-30)"
+        }
+    },
+    "--theme-color-secondary-darker": {
+        "css": "--theme-color-secondary-darker",
+        "path": "uswds-theme.theme.color.secondary.darker",
+        "figma": "#-theme/color/secondary/darker",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--usa-color-red-70v)",
+        "modes": {
+            "default-dark": "var(--general-usa-color-red-cool-10v)",
+            "project-theme": "var(--general-usa-color-gold-70)",
+            "project-theme-dark": "var(--general-usa-color-gold-10)",
+            "forest": "var(--usa-color-gold-70v)",
+            "forest-dark": "var(--usa-color-gold-10v)",
+            "lagoon": "var(--usa-color-orange-warm-70v)",
+            "lagoon-dark": "var(--usa-color-orange-warm-10v)",
+            "plum": "var(--usa-color-magenta-70v)",
+            "plum-dark": "var(--usa-color-magenta-10v)",
+            "berry": "var(--usa-color-violet-warm-70v)",
+            "berry-dark": "var(--usa-color-violet-warm-10v)",
+            "clay": "var(--usa-color-gold-70v)",
+            "clay-dark": "var(--usa-color-gold-10v)"
+        }
+    },
+    "--theme-color-secondary-darkest": {
+        "css": "--theme-color-secondary-darkest",
+        "path": "uswds-theme.theme.color.secondary.darkest",
+        "figma": "#-theme/color/secondary/darkest",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--general-usa-color-none)",
+        "modes": {
+            "default-dark": "var(--general-usa-color-none)",
+            "project-theme": "var(--general-usa-color-gold-80)",
+            "project-theme-dark": "var(--usa-color-gold-5)",
+            "forest": "var(--general-usa-color-none)",
+            "forest-dark": "var(--general-usa-color-none)",
+            "lagoon": "var(--general-usa-color-none)",
+            "lagoon-dark": "var(--general-usa-color-none)",
+            "plum": "var(--general-usa-color-none)",
+            "plum-dark": "var(--general-usa-color-none)",
+            "berry": "var(--general-usa-color-none)",
+            "berry-dark": "var(--general-usa-color-none)",
+            "clay": "var(--general-usa-color-none)",
+            "clay-dark": "var(--general-usa-color-none)"
+        }
+    },
+    "--theme-color-accent-cool-lightest": {
+        "css": "--theme-color-accent-cool-lightest",
+        "path": "uswds-theme.theme.color.accent-cool.lightest",
+        "figma": "#-theme/color/accent-cool/lightest",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--general-usa-color-none)",
+        "modes": {
+            "default-dark": "var(--general-usa-color-none)",
+            "project-theme": "var(--usa-color-mint-5v)",
+            "project-theme-dark": "var(--usa-color-mint-80)",
+            "forest": "var(--general-usa-color-none)",
+            "forest-dark": "var(--general-usa-color-none)",
+            "lagoon": "var(--general-usa-color-none)",
+            "lagoon-dark": "var(--general-usa-color-none)",
+            "plum": "var(--general-usa-color-none)",
+            "plum-dark": "var(--general-usa-color-none)",
+            "berry": "var(--general-usa-color-none)",
+            "berry-dark": "var(--general-usa-color-none)",
+            "clay": "var(--general-usa-color-none)",
+            "clay-dark": "var(--general-usa-color-none)"
+        }
+    },
+    "--theme-color-accent-cool-lighter": {
+        "css": "--theme-color-accent-cool-lighter",
+        "path": "uswds-theme.theme.color.accent-cool.lighter",
+        "figma": "#-theme/color/accent-cool/lighter",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--general-usa-color-blue-cool-5v)",
+        "modes": {
+            "default-dark": "var(--usa-color-blue-cool-60v)",
+            "project-theme": "var(--usa-color-mint-20)",
+            "project-theme-dark": "var(--usa-color-mint-70)",
+            "forest": "var(--usa-color-mint-cool-5v)",
+            "forest-dark": "var(--usa-color-mint-cool-60v)",
+            "lagoon": "var(--usa-color-cyan-5v)",
+            "lagoon-dark": "var(--usa-color-cyan-60v)",
+            "plum": "var(--usa-color-indigo-cool-5v)",
+            "plum-dark": "var(--usa-color-indigo-cool-60v)",
+            "berry": "var(--usa-color-mint-cool-5v)",
+            "berry-dark": "var(--usa-color-mint-cool-60v)",
+            "clay": "var(--usa-color-cyan-5v)",
+            "clay-dark": "var(--usa-color-cyan-60v)"
+        }
+    },
+    "--theme-color-accent-cool-light": {
+        "css": "--theme-color-accent-cool-light",
+        "path": "uswds-theme.theme.color.accent-cool.light",
+        "figma": "#-theme/color/accent-cool/light",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--usa-color-blue-cool-20v)",
+        "modes": {
+            "default-dark": "var(--usa-color-blue-cool-40v)",
+            "project-theme": "var(--usa-color-mint-30)",
+            "project-theme-dark": "var(--usa-color-mint-60)",
+            "forest": "var(--usa-color-mint-cool-20v)",
+            "forest-dark": "var(--usa-color-mint-cool-40v)",
+            "lagoon": "var(--usa-color-cyan-20v)",
+            "lagoon-dark": "var(--usa-color-cyan-40v)",
+            "plum": "var(--usa-color-indigo-cool-20v)",
+            "plum-dark": "var(--usa-color-indigo-cool-40v)",
+            "berry": "var(--usa-color-mint-cool-20v)",
+            "berry-dark": "var(--usa-color-mint-cool-40v)",
+            "clay": "var(--usa-color-cyan-20v)",
+            "clay-dark": "var(--usa-color-cyan-40v)"
+        }
+    },
+    "--theme-color-accent-cool-medium": {
+        "css": "--theme-color-accent-cool-medium",
+        "path": "uswds-theme.theme.color.accent-cool.medium",
+        "figma": "#-theme/color/accent-cool/medium",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--usa-color-cyan-30v)",
+        "modes": {
+            "default-dark": "var(--usa-color-cyan-30v)",
+            "project-theme": "var(--usa-color-mint-50)",
+            "project-theme-dark": "var(--usa-color-mint-50)",
+            "forest": "var(--usa-color-mint-cool-30v)",
+            "forest-dark": "var(--usa-color-mint-cool-30v)",
+            "lagoon": "var(--usa-color-cyan-30v)",
+            "lagoon-dark": "var(--usa-color-cyan-30v)",
+            "plum": "var(--usa-color-indigo-cool-30v)",
+            "plum-dark": "var(--usa-color-indigo-cool-30v)",
+            "berry": "var(--usa-color-mint-cool-30v)",
+            "berry-dark": "var(--usa-color-mint-cool-30v)",
+            "clay": "var(--usa-color-cyan-30v)",
+            "clay-dark": "var(--usa-color-cyan-30v)"
+        }
+    },
+    "--theme-color-accent-cool-vivid": {
+        "css": "--theme-color-accent-cool-vivid",
+        "path": "uswds-theme.theme.color.accent-cool.vivid",
+        "figma": "#-theme/color/accent-cool/vivid",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--general-usa-color-none)",
+        "modes": {
+            "default-dark": "var(--general-usa-color-none)",
+            "project-theme": "var(--usa-color-mint-30v)",
+            "project-theme-dark": "var(--usa-color-mint-30v)",
+            "forest": "var(--general-usa-color-none)",
+            "forest-dark": "var(--general-usa-color-none)",
+            "lagoon": "var(--general-usa-color-none)",
+            "lagoon-dark": "var(--general-usa-color-none)",
+            "plum": "var(--general-usa-color-none)",
+            "plum-dark": "var(--general-usa-color-none)",
+            "berry": "var(--general-usa-color-none)",
+            "berry-dark": "var(--general-usa-color-none)",
+            "clay": "var(--general-usa-color-none)",
+            "clay-dark": "var(--general-usa-color-none)"
+        }
+    },
+    "--theme-color-accent-cool-dark": {
+        "css": "--theme-color-accent-cool-dark",
+        "path": "uswds-theme.theme.color.accent-cool.dark",
+        "figma": "#-theme/color/accent-cool/dark",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--usa-color-blue-cool-40v)",
+        "modes": {
+            "default-dark": "var(--usa-color-blue-cool-20v)",
+            "project-theme": "var(--usa-color-mint-60)",
+            "project-theme-dark": "var(--usa-color-mint-30)",
+            "forest": "var(--usa-color-mint-cool-40v)",
+            "forest-dark": "var(--usa-color-mint-cool-20v)",
+            "lagoon": "var(--usa-color-cyan-40v)",
+            "lagoon-dark": "var(--usa-color-cyan-20v)",
+            "plum": "var(--usa-color-indigo-cool-40v)",
+            "plum-dark": "var(--usa-color-indigo-cool-20v)",
+            "berry": "var(--usa-color-mint-cool-40v)",
+            "berry-dark": "var(--usa-color-mint-cool-20v)",
+            "clay": "var(--usa-color-cyan-40v)",
+            "clay-dark": "var(--usa-color-cyan-20v)"
+        }
+    },
+    "--theme-color-accent-cool-darker": {
+        "css": "--theme-color-accent-cool-darker",
+        "path": "uswds-theme.theme.color.accent-cool.darker",
+        "figma": "#-theme/color/accent-cool/darker",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--usa-color-blue-cool-60v)",
+        "modes": {
+            "default-dark": "var(--general-usa-color-blue-cool-5v)",
+            "project-theme": "var(--usa-color-mint-70)",
+            "project-theme-dark": "var(--usa-color-mint-20)",
+            "forest": "var(--usa-color-mint-cool-60v)",
+            "forest-dark": "var(--usa-color-mint-cool-5v)",
+            "lagoon": "var(--usa-color-cyan-60v)",
+            "lagoon-dark": "var(--usa-color-cyan-5v)",
+            "plum": "var(--usa-color-indigo-cool-60v)",
+            "plum-dark": "var(--usa-color-indigo-cool-5v)",
+            "berry": "var(--usa-color-mint-cool-60v)",
+            "berry-dark": "var(--usa-color-mint-cool-5v)",
+            "clay": "var(--usa-color-cyan-60v)",
+            "clay-dark": "var(--usa-color-cyan-5v)"
+        }
+    },
+    "--theme-color-accent-cool-darkest": {
+        "css": "--theme-color-accent-cool-darkest",
+        "path": "uswds-theme.theme.color.accent-cool.darkest",
+        "figma": "#-theme/color/accent-cool/darkest",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--general-usa-color-none)",
+        "modes": {
+            "default-dark": "var(--general-usa-color-none)",
+            "project-theme": "var(--usa-color-mint-80)",
+            "project-theme-dark": "var(--usa-color-mint-5v)",
+            "forest": "var(--general-usa-color-none)",
+            "forest-dark": "var(--general-usa-color-none)",
+            "lagoon": "var(--general-usa-color-none)",
+            "lagoon-dark": "var(--general-usa-color-none)",
+            "plum": "var(--general-usa-color-none)",
+            "plum-dark": "var(--general-usa-color-none)",
+            "berry": "var(--general-usa-color-none)",
+            "berry-dark": "var(--general-usa-color-none)",
+            "clay": "var(--general-usa-color-none)",
+            "clay-dark": "var(--general-usa-color-none)"
+        }
+    },
+    "--theme-color-accent-warm-lightest": {
+        "css": "--theme-color-accent-warm-lightest",
+        "path": "uswds-theme.theme.color.accent-warm.lightest",
+        "figma": "#-theme/color/accent-warm/lightest",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--general-usa-color-none)",
+        "modes": {
+            "default-dark": "var(--general-usa-color-none)",
+            "project-theme": "var(--general-usa-color-indigo-5)",
+            "project-theme-dark": "var(--general-usa-color-indigo-80)",
+            "forest": "var(--general-usa-color-none)",
+            "forest-dark": "var(--general-usa-color-none)",
+            "lagoon": "var(--general-usa-color-none)",
+            "lagoon-dark": "var(--general-usa-color-none)",
+            "plum": "var(--general-usa-color-none)",
+            "plum-dark": "var(--general-usa-color-none)",
+            "berry": "var(--general-usa-color-none)",
+            "berry-dark": "var(--general-usa-color-none)",
+            "clay": "var(--general-usa-color-none)",
+            "clay-dark": "var(--general-usa-color-none)"
+        }
+    },
+    "--theme-color-accent-warm-lighter": {
+        "css": "--theme-color-accent-warm-lighter",
+        "path": "uswds-theme.theme.color.accent-warm.lighter",
+        "figma": "#-theme/color/accent-warm/lighter",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--general-usa-color-orange-10)",
+        "modes": {
+            "default-dark": "var(--general-usa-color-orange-60)",
+            "project-theme": "var(--general-usa-color-indigo-10)",
+            "project-theme-dark": "var(--usa-color-indigo-70v)",
+            "forest": "var(--usa-color-orange-10)",
+            "forest-dark": "var(--usa-color-orange-60)",
+            "lagoon": "var(--usa-color-gold-10)",
+            "lagoon-dark": "var(--usa-color-gold-60)",
+            "plum": "var(--usa-color-orange-10)",
+            "plum-dark": "var(--usa-color-orange-60)",
+            "berry": "var(--usa-color-orange-warm-10)",
+            "berry-dark": "var(--usa-color-orange-warm-60)",
+            "clay": "var(--usa-color-red-warm-10)",
+            "clay-dark": "var(--usa-color-red-warm-60)"
+        }
+    },
+    "--theme-color-accent-warm-light": {
+        "css": "--theme-color-accent-warm-light",
+        "path": "uswds-theme.theme.color.accent-warm.light",
+        "figma": "#-theme/color/accent-warm/light",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--general-usa-color-orange-20v)",
+        "modes": {
+            "default-dark": "var(--general-usa-color-orange-50v)",
+            "project-theme": "var(--usa-color-indigo-40v)",
+            "project-theme-dark": "var(--usa-color-indigo-60v)",
+            "forest": "var(--usa-color-orange-20v)",
+            "forest-dark": "var(--usa-color-orange-50v)",
+            "lagoon": "var(--usa-color-gold-20v)",
+            "lagoon-dark": "var(--usa-color-gold-50v)",
+            "plum": "var(--usa-color-orange-20v)",
+            "plum-dark": "var(--usa-color-orange-50v)",
+            "berry": "var(--usa-color-orange-warm-20v)",
+            "berry-dark": "var(--usa-color-orange-warm-50v)",
+            "clay": "var(--usa-color-red-warm-20v)",
+            "clay-dark": "var(--usa-color-red-warm-50v)"
+        }
+    },
+    "--theme-color-accent-warm-medium": {
+        "css": "--theme-color-accent-warm-medium",
+        "path": "uswds-theme.theme.color.accent-warm.medium",
+        "figma": "#-theme/color/accent-warm/medium",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--general-usa-color-orange-30v)",
+        "modes": {
+            "default-dark": "var(--general-usa-color-orange-30v)",
+            "project-theme": "var(--usa-color-indigo-50)",
+            "project-theme-dark": "var(--usa-color-indigo-50)",
+            "forest": "var(--usa-color-orange-30v)",
+            "forest-dark": "var(--usa-color-orange-30v)",
+            "lagoon": "var(--usa-color-gold-30v)",
+            "lagoon-dark": "var(--usa-color-gold-30v)",
+            "plum": "var(--usa-color-orange-30v)",
+            "plum-dark": "var(--usa-color-orange-30v)",
+            "berry": "var(--usa-color-orange-warm-30v)",
+            "berry-dark": "var(--usa-color-orange-warm-30v)",
+            "clay": "var(--usa-color-red-warm-30v)",
+            "clay-dark": "var(--usa-color-red-warm-30v)"
+        }
+    },
+    "--theme-color-accent-warm-vivid": {
+        "css": "--theme-color-accent-warm-vivid",
+        "path": "uswds-theme.theme.color.accent-warm.vivid",
+        "figma": "#-theme/color/accent-warm/vivid",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--general-usa-color-none)",
+        "modes": {
+            "default-dark": "var(--general-usa-color-none)",
+            "project-theme": "var(--usa-color-indigo-warm-50v)",
+            "project-theme-dark": "var(--usa-color-indigo-warm-50v)",
+            "forest": "var(--general-usa-color-none)",
+            "forest-dark": "var(--general-usa-color-none)",
+            "lagoon": "var(--general-usa-color-none)",
+            "lagoon-dark": "var(--general-usa-color-none)",
+            "plum": "var(--general-usa-color-none)",
+            "plum-dark": "var(--general-usa-color-none)",
+            "berry": "var(--general-usa-color-none)",
+            "berry-dark": "var(--general-usa-color-none)",
+            "clay": "var(--general-usa-color-none)",
+            "clay-dark": "var(--general-usa-color-none)"
+        }
+    },
+    "--theme-color-accent-warm-dark": {
+        "css": "--theme-color-accent-warm-dark",
+        "path": "uswds-theme.theme.color.accent-warm.dark",
+        "figma": "#-theme/color/accent-warm/dark",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--general-usa-color-orange-50v)",
+        "modes": {
+            "default-dark": "var(--general-usa-color-orange-20v)",
+            "project-theme": "var(--usa-color-indigo-60v)",
+            "project-theme-dark": "var(--usa-color-indigo-40v)",
+            "forest": "var(--usa-color-orange-50v)",
+            "forest-dark": "var(--usa-color-orange-20v)",
+            "lagoon": "var(--usa-color-gold-50v)",
+            "lagoon-dark": "var(--usa-color-gold-20v)",
+            "plum": "var(--usa-color-orange-50v)",
+            "plum-dark": "var(--usa-color-orange-20v)",
+            "berry": "var(--usa-color-orange-warm-50v)",
+            "berry-dark": "var(--usa-color-orange-warm-20v)",
+            "clay": "var(--usa-color-red-warm-50v)",
+            "clay-dark": "var(--usa-color-red-warm-20v)"
+        }
+    },
+    "--theme-color-accent-warm-darker": {
+        "css": "--theme-color-accent-warm-darker",
+        "path": "uswds-theme.theme.color.accent-warm.darker",
+        "figma": "#-theme/color/accent-warm/darker",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--general-usa-color-orange-60)",
+        "modes": {
+            "default-dark": "var(--general-usa-color-orange-10)",
+            "project-theme": "var(--usa-color-indigo-70v)",
+            "project-theme-dark": "var(--general-usa-color-indigo-10)",
+            "forest": "var(--usa-color-orange-60)",
+            "forest-dark": "var(--usa-color-orange-10)",
+            "lagoon": "var(--usa-color-gold-60)",
+            "lagoon-dark": "var(--usa-color-gold-10)",
+            "plum": "var(--usa-color-orange-60)",
+            "plum-dark": "var(--usa-color-orange-10)",
+            "berry": "var(--usa-color-orange-warm-60)",
+            "berry-dark": "var(--usa-color-orange-warm-10)",
+            "clay": "var(--usa-color-red-warm-60)",
+            "clay-dark": "var(--usa-color-red-warm-10)"
+        }
+    },
+    "--theme-color-accent-warm-darkest": {
+        "css": "--theme-color-accent-warm-darkest",
+        "path": "uswds-theme.theme.color.accent-warm.darkest",
+        "figma": "#-theme/color/accent-warm/darkest",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--general-usa-color-none)",
+        "modes": {
+            "default-dark": "var(--general-usa-color-none)",
+            "project-theme": "var(--general-usa-color-indigo-80)",
+            "project-theme-dark": "var(--general-usa-color-indigo-5)",
+            "forest": "var(--general-usa-color-none)",
+            "forest-dark": "var(--general-usa-color-none)",
+            "lagoon": "var(--general-usa-color-none)",
+            "lagoon-dark": "var(--general-usa-color-none)",
+            "plum": "var(--general-usa-color-none)",
+            "plum-dark": "var(--general-usa-color-none)",
+            "berry": "var(--general-usa-color-none)",
+            "berry-dark": "var(--general-usa-color-none)",
+            "clay": "var(--general-usa-color-none)",
+            "clay-dark": "var(--general-usa-color-none)"
+        }
+    },
+    "--theme-color-info-lightest": {
+        "css": "--theme-color-info-lightest",
+        "path": "uswds-theme.theme.color.info.lightest",
+        "figma": "#-theme/color/info/lightest",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--usa-color-none)",
+        "modes": {
+            "default-dark": "var(--usa-color-none)",
+            "project-theme": "var(--usa-color-cyan-5)",
+            "project-theme-dark": "var(--usa-color-cyan-80)",
+            "forest": "var(--usa-color-none)",
+            "forest-dark": "var(--usa-color-none)",
+            "lagoon": "var(--usa-color-none)",
+            "lagoon-dark": "var(--usa-color-none)",
+            "plum": "var(--usa-color-none)",
+            "plum-dark": "var(--usa-color-none)",
+            "berry": "var(--usa-color-none)",
+            "berry-dark": "var(--usa-color-none)",
+            "clay": "var(--usa-color-none)",
+            "clay-dark": "var(--usa-color-none)"
+        }
+    },
+    "--theme-color-info-lighter": {
+        "css": "--theme-color-info-lighter",
+        "path": "uswds-theme.theme.color.info.lighter",
+        "figma": "#-theme/color/info/lighter",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--usa-color-cyan-5)",
+        "modes": {
+            "default-dark": "var(--usa-color-cyan-60)",
+            "project-theme": "var(--general-usa-color-cyan-20)",
+            "project-theme-dark": "var(--general-usa-color-cyan-70)",
+            "forest": "var(--usa-color-cyan-5)",
+            "forest-dark": "var(--usa-color-cyan-60)",
+            "lagoon": "var(--usa-color-cyan-5)",
+            "lagoon-dark": "var(--usa-color-cyan-60)",
+            "plum": "var(--usa-color-cyan-5)",
+            "plum-dark": "var(--usa-color-cyan-60)",
+            "berry": "var(--usa-color-cyan-5)",
+            "berry-dark": "var(--usa-color-cyan-60)",
+            "clay": "var(--usa-color-cyan-5)",
+            "clay-dark": "var(--usa-color-cyan-60)"
+        }
+    },
+    "--theme-color-info-light": {
+        "css": "--theme-color-info-light",
+        "path": "uswds-theme.theme.color.info.light",
+        "figma": "#-theme/color/info/light",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--usa-color-cyan-20)",
+        "modes": {
+            "default-dark": "var(--usa-color-cyan-40v)",
+            "project-theme": "var(--general-usa-color-cyan-30v)",
+            "project-theme-dark": "var(--general-usa-color-cyan-60v)",
+            "forest": "var(--usa-color-cyan-20)",
+            "forest-dark": "var(--usa-color-cyan-40v)",
+            "lagoon": "var(--usa-color-cyan-20)",
+            "lagoon-dark": "var(--usa-color-cyan-40v)",
+            "plum": "var(--usa-color-cyan-20)",
+            "plum-dark": "var(--usa-color-cyan-40v)",
+            "berry": "var(--usa-color-cyan-20)",
+            "berry-dark": "var(--usa-color-cyan-40v)",
+            "clay": "var(--usa-color-cyan-20)",
+            "clay-dark": "var(--usa-color-cyan-40v)"
+        }
+    },
+    "--theme-color-info-medium": {
+        "css": "--theme-color-info-medium",
+        "path": "uswds-theme.theme.color.info.medium",
+        "figma": "#-theme/color/info/medium",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--usa-color-cyan-30)",
+        "modes": {
+            "default-dark": "var(--usa-color-cyan-30)",
+            "project-theme": "var(--usa-color-cyan-50v)",
+            "project-theme-dark": "var(--usa-color-cyan-50v)",
+            "forest": "var(--usa-color-cyan-30)",
+            "forest-dark": "var(--usa-color-cyan-30)",
+            "lagoon": "var(--usa-color-cyan-30)",
+            "lagoon-dark": "var(--usa-color-cyan-30)",
+            "plum": "var(--usa-color-cyan-30)",
+            "plum-dark": "var(--usa-color-cyan-30)",
+            "berry": "var(--usa-color-cyan-30)",
+            "berry-dark": "var(--usa-color-cyan-30)",
+            "clay": "var(--usa-color-cyan-30)",
+            "clay-dark": "var(--usa-color-cyan-30)"
+        }
+    },
+    "--theme-color-info-dark": {
+        "css": "--theme-color-info-dark",
+        "path": "uswds-theme.theme.color.info.dark",
+        "figma": "#-theme/color/info/dark",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--usa-color-cyan-40v)",
+        "modes": {
+            "default-dark": "var(--usa-color-cyan-20)",
+            "project-theme": "var(--general-usa-color-cyan-60v)",
+            "project-theme-dark": "var(--general-usa-color-cyan-30v)",
+            "forest": "var(--usa-color-cyan-40v)",
+            "forest-dark": "var(--usa-color-cyan-20)",
+            "lagoon": "var(--usa-color-cyan-40v)",
+            "lagoon-dark": "var(--usa-color-cyan-20)",
+            "plum": "var(--usa-color-cyan-40v)",
+            "plum-dark": "var(--usa-color-cyan-20)",
+            "berry": "var(--usa-color-cyan-40v)",
+            "berry-dark": "var(--usa-color-cyan-20)",
+            "clay": "var(--usa-color-cyan-40v)",
+            "clay-dark": "var(--usa-color-cyan-20)"
+        }
+    },
+    "--theme-color-info-darker": {
+        "css": "--theme-color-info-darker",
+        "path": "uswds-theme.theme.color.info.darker",
+        "figma": "#-theme/color/info/darker",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--usa-color-cyan-60)",
+        "modes": {
+            "default-dark": "var(--usa-color-cyan-5)",
+            "project-theme": "var(--general-usa-color-cyan-70)",
+            "project-theme-dark": "var(--general-usa-color-cyan-20)",
+            "forest": "var(--usa-color-cyan-60)",
+            "forest-dark": "var(--usa-color-cyan-5)",
+            "lagoon": "var(--usa-color-cyan-60)",
+            "lagoon-dark": "var(--usa-color-cyan-5)",
+            "plum": "var(--usa-color-cyan-60)",
+            "plum-dark": "var(--usa-color-cyan-5)",
+            "berry": "var(--usa-color-cyan-60)",
+            "berry-dark": "var(--usa-color-cyan-5)",
+            "clay": "var(--usa-color-cyan-60)",
+            "clay-dark": "var(--usa-color-cyan-5)"
+        }
+    },
+    "--theme-color-info-darkest": {
+        "css": "--theme-color-info-darkest",
+        "path": "uswds-theme.theme.color.info.darkest",
+        "figma": "#-theme/color/info/darkest",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--usa-color-none)",
+        "modes": {
+            "default-dark": "var(--usa-color-none)",
+            "project-theme": "var(--usa-color-cyan-80)",
+            "project-theme-dark": "var(--usa-color-cyan-5)",
+            "forest": "var(--usa-color-none)",
+            "forest-dark": "var(--usa-color-none)",
+            "lagoon": "var(--usa-color-none)",
+            "lagoon-dark": "var(--usa-color-none)",
+            "plum": "var(--usa-color-none)",
+            "plum-dark": "var(--usa-color-none)",
+            "berry": "var(--usa-color-none)",
+            "berry-dark": "var(--usa-color-none)",
+            "clay": "var(--usa-color-none)",
+            "clay-dark": "var(--usa-color-none)"
+        }
+    },
+    "--theme-color-success-lightest": {
+        "css": "--theme-color-success-lightest",
+        "path": "uswds-theme.theme.color.success.lightest",
+        "figma": "#-theme/color/success/lightest",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--general-usa-color-none)",
+        "modes": {
+            "default-dark": "var(--general-usa-color-none)",
+            "project-theme": "var(--general-usa-color-green-cool-5)",
+            "project-theme-dark": "var(--usa-color-green-cool-80)",
+            "forest": "var(--general-usa-color-none)",
+            "forest-dark": "var(--general-usa-color-none)",
+            "lagoon": "var(--general-usa-color-none)",
+            "lagoon-dark": "var(--general-usa-color-none)",
+            "plum": "var(--general-usa-color-none)",
+            "plum-dark": "var(--general-usa-color-none)",
+            "berry": "var(--general-usa-color-none)",
+            "berry-dark": "var(--general-usa-color-none)",
+            "clay": "var(--general-usa-color-none)",
+            "clay-dark": "var(--general-usa-color-none)"
+        }
+    },
+    "--theme-color-success-lighter": {
+        "css": "--theme-color-success-lighter",
+        "path": "uswds-theme.theme.color.success.lighter",
+        "figma": "#-theme/color/success/lighter",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--general-usa-color-green-cool-5)",
+        "modes": {
+            "default-dark": "var(--usa-color-green-cool-60v)",
+            "project-theme": "var(--general-usa-color-green-cool-20v)",
+            "project-theme-dark": "var(--general-usa-color-green-cool-70v)",
+            "forest": "var(--general-usa-color-green-cool-5)",
+            "forest-dark": "var(--usa-color-green-cool-60v)",
+            "lagoon": "var(--general-usa-color-green-cool-5)",
+            "lagoon-dark": "var(--usa-color-green-cool-60v)",
+            "plum": "var(--general-usa-color-green-cool-5)",
+            "plum-dark": "var(--usa-color-green-cool-60v)",
+            "berry": "var(--general-usa-color-green-cool-5)",
+            "berry-dark": "var(--usa-color-green-cool-60v)",
+            "clay": "var(--general-usa-color-green-cool-5)",
+            "clay-dark": "var(--usa-color-green-cool-60v)"
+        }
+    },
+    "--theme-color-success-light": {
+        "css": "--theme-color-success-light",
+        "path": "uswds-theme.theme.color.success.light",
+        "figma": "#-theme/color/success/light",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--general-usa-color-green-cool-20v)",
+        "modes": {
+            "default-dark": "var(--usa-color-green-cool-50v)",
+            "project-theme": "var(--general-usa-color-green-cool-40v)",
+            "project-theme-dark": "var(--general-usa-color-green-cool-60v)",
+            "forest": "var(--general-usa-color-green-cool-20v)",
+            "forest-dark": "var(--usa-color-green-cool-50v)",
+            "lagoon": "var(--general-usa-color-green-cool-20v)",
+            "lagoon-dark": "var(--usa-color-green-cool-50v)",
+            "plum": "var(--general-usa-color-green-cool-20v)",
+            "plum-dark": "var(--usa-color-green-cool-50v)",
+            "berry": "var(--general-usa-color-green-cool-20v)",
+            "berry-dark": "var(--usa-color-green-cool-50v)",
+            "clay": "var(--general-usa-color-green-cool-20v)",
+            "clay-dark": "var(--usa-color-green-cool-50v)"
+        }
+    },
+    "--theme-color-success-medium": {
+        "css": "--theme-color-success-medium",
+        "path": "uswds-theme.theme.color.success.medium",
+        "figma": "#-theme/color/success/medium",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--usa-color-green-cool-40v)",
+        "modes": {
+            "default-dark": "var(--usa-color-green-cool-40v)",
+            "project-theme": "var(--usa-color-green-cool-50v)",
+            "project-theme-dark": "var(--usa-color-green-cool-50v)",
+            "forest": "var(--usa-color-green-cool-40v)",
+            "forest-dark": "var(--usa-color-green-cool-40v)",
+            "lagoon": "var(--usa-color-green-cool-40v)",
+            "lagoon-dark": "var(--usa-color-green-cool-40v)",
+            "plum": "var(--usa-color-green-cool-40v)",
+            "plum-dark": "var(--usa-color-green-cool-40v)",
+            "berry": "var(--usa-color-green-cool-40v)",
+            "berry-dark": "var(--usa-color-green-cool-40v)",
+            "clay": "var(--usa-color-green-cool-40v)",
+            "clay-dark": "var(--usa-color-green-cool-40v)"
+        }
+    },
+    "--theme-color-success-dark": {
+        "css": "--theme-color-success-dark",
+        "path": "uswds-theme.theme.color.success.dark",
+        "figma": "#-theme/color/success/dark",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--usa-color-green-cool-50v)",
+        "modes": {
+            "default-dark": "var(--general-usa-color-green-cool-20v)",
+            "project-theme": "var(--general-usa-color-green-cool-60v)",
+            "project-theme-dark": "var(--general-usa-color-green-cool-40v)",
+            "forest": "var(--usa-color-green-cool-50v)",
+            "forest-dark": "var(--general-usa-color-green-cool-20v)",
+            "lagoon": "var(--usa-color-green-cool-50v)",
+            "lagoon-dark": "var(--general-usa-color-green-cool-20v)",
+            "plum": "var(--usa-color-green-cool-50v)",
+            "plum-dark": "var(--general-usa-color-green-cool-20v)",
+            "berry": "var(--usa-color-green-cool-50v)",
+            "berry-dark": "var(--general-usa-color-green-cool-20v)",
+            "clay": "var(--usa-color-green-cool-50v)",
+            "clay-dark": "var(--general-usa-color-green-cool-20v)"
+        }
+    },
+    "--theme-color-success-darker": {
+        "css": "--theme-color-success-darker",
+        "path": "uswds-theme.theme.color.success.darker",
+        "figma": "#-theme/color/success/darker",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--usa-color-green-cool-60v)",
+        "modes": {
+            "default-dark": "var(--general-usa-color-green-cool-5)",
+            "project-theme": "var(--general-usa-color-green-cool-70v)",
+            "project-theme-dark": "var(--general-usa-color-green-cool-20v)",
+            "forest": "var(--usa-color-green-cool-60v)",
+            "forest-dark": "var(--general-usa-color-green-cool-5)",
+            "lagoon": "var(--usa-color-green-cool-60v)",
+            "lagoon-dark": "var(--general-usa-color-green-cool-5)",
+            "plum": "var(--usa-color-green-cool-60v)",
+            "plum-dark": "var(--general-usa-color-green-cool-5)",
+            "berry": "var(--usa-color-green-cool-60v)",
+            "berry-dark": "var(--general-usa-color-green-cool-5)",
+            "clay": "var(--usa-color-green-cool-60v)",
+            "clay-dark": "var(--general-usa-color-green-cool-5)"
+        }
+    },
+    "--theme-color-success-darkest": {
+        "css": "--theme-color-success-darkest",
+        "path": "uswds-theme.theme.color.success.darkest",
+        "figma": "#-theme/color/success/darkest",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--general-usa-color-none)",
+        "modes": {
+            "default-dark": "var(--general-usa-color-none)",
+            "project-theme": "var(--usa-color-green-cool-80)",
+            "project-theme-dark": "var(--general-usa-color-green-cool-5)",
+            "forest": "var(--general-usa-color-none)",
+            "forest-dark": "var(--general-usa-color-none)",
+            "lagoon": "var(--general-usa-color-none)",
+            "lagoon-dark": "var(--general-usa-color-none)",
+            "plum": "var(--general-usa-color-none)",
+            "plum-dark": "var(--general-usa-color-none)",
+            "berry": "var(--general-usa-color-none)",
+            "berry-dark": "var(--general-usa-color-none)",
+            "clay": "var(--general-usa-color-none)",
+            "clay-dark": "var(--general-usa-color-none)"
+        }
+    },
+    "--theme-color-warning-lightest": {
+        "css": "--theme-color-warning-lightest",
+        "path": "uswds-theme.theme.color.warning.lightest",
+        "figma": "#-theme/color/warning/lightest",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--general-usa-color-none)",
+        "modes": {
+            "default-dark": "var(--general-usa-color-none)",
+            "project-theme": "var(--usa-color-yellow-5)",
+            "project-theme-dark": "var(--general-usa-color-yellow-80)",
+            "forest": "var(--general-usa-color-none)",
+            "forest-dark": "var(--general-usa-color-none)",
+            "lagoon": "var(--general-usa-color-none)",
+            "lagoon-dark": "var(--general-usa-color-none)",
+            "plum": "var(--general-usa-color-none)",
+            "plum-dark": "var(--general-usa-color-none)",
+            "berry": "var(--general-usa-color-none)",
+            "berry-dark": "var(--general-usa-color-none)",
+            "clay": "var(--general-usa-color-none)",
+            "clay-dark": "var(--general-usa-color-none)"
+        }
+    },
+    "--theme-color-warning-lighter": {
+        "css": "--theme-color-warning-lighter",
+        "path": "uswds-theme.theme.color.warning.lighter",
+        "figma": "#-theme/color/warning/lighter",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--general-usa-color-yellow-5)",
+        "modes": {
+            "default-dark": "var(--general-usa-color-gold-50v)",
+            "project-theme": "var(--usa-color-yellow-20v)",
+            "project-theme-dark": "var(--general-usa-color-yellow-70)",
+            "forest": "var(--general-usa-color-yellow-5)",
+            "forest-dark": "var(--general-usa-color-gold-50v)",
+            "lagoon": "var(--general-usa-color-yellow-5)",
+            "lagoon-dark": "var(--general-usa-color-gold-50v)",
+            "plum": "var(--general-usa-color-yellow-5)",
+            "plum-dark": "var(--general-usa-color-gold-50v)",
+            "berry": "var(--general-usa-color-yellow-5)",
+            "berry-dark": "var(--general-usa-color-gold-50v)",
+            "clay": "var(--general-usa-color-yellow-5)",
+            "clay-dark": "var(--general-usa-color-gold-50v)"
+        }
+    },
+    "--theme-color-warning-light": {
+        "css": "--theme-color-warning-light",
+        "path": "uswds-theme.theme.color.warning.light",
+        "figma": "#-theme/color/warning/light",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--general-usa-color-yellow-10v)",
+        "modes": {
+            "default-dark": "var(--usa-color-gold-30v)",
+            "project-theme": "var(--general-usa-color-yellow-30v)",
+            "project-theme-dark": "var(--usa-color-yellow-60)",
+            "forest": "var(--general-usa-color-yellow-10v)",
+            "forest-dark": "var(--usa-color-gold-30v)",
+            "lagoon": "var(--general-usa-color-yellow-10v)",
+            "lagoon-dark": "var(--usa-color-gold-30v)",
+            "plum": "var(--general-usa-color-yellow-10v)",
+            "plum-dark": "var(--usa-color-gold-30v)",
+            "berry": "var(--general-usa-color-yellow-10v)",
+            "berry-dark": "var(--usa-color-gold-30v)",
+            "clay": "var(--general-usa-color-yellow-10v)",
+            "clay-dark": "var(--usa-color-gold-30v)"
+        }
+    },
+    "--theme-color-warning-medium": {
+        "css": "--theme-color-warning-medium",
+        "path": "uswds-theme.theme.color.warning.medium",
+        "figma": "#-theme/color/warning/medium",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--general-usa-color-gold-20v)",
+        "modes": {
+            "default-dark": "var(--general-usa-color-gold-20v)",
+            "project-theme": "var(--general-usa-color-yellow-50v)",
+            "project-theme-dark": "var(--general-usa-color-yellow-50v)",
+            "forest": "var(--general-usa-color-gold-20v)",
+            "forest-dark": "var(--general-usa-color-gold-20v)",
+            "lagoon": "var(--general-usa-color-gold-20v)",
+            "lagoon-dark": "var(--general-usa-color-gold-20v)",
+            "plum": "var(--general-usa-color-gold-20v)",
+            "plum-dark": "var(--general-usa-color-gold-20v)",
+            "berry": "var(--general-usa-color-gold-20v)",
+            "berry-dark": "var(--general-usa-color-gold-20v)",
+            "clay": "var(--general-usa-color-gold-20v)",
+            "clay-dark": "var(--general-usa-color-gold-20v)"
+        }
+    },
+    "--theme-color-warning-dark": {
+        "css": "--theme-color-warning-dark",
+        "path": "uswds-theme.theme.color.warning.dark",
+        "figma": "#-theme/color/warning/dark",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--usa-color-gold-30v)",
+        "modes": {
+            "default-dark": "var(--general-usa-color-yellow-10v)",
+            "project-theme": "var(--usa-color-yellow-60)",
+            "project-theme-dark": "var(--general-usa-color-yellow-30v)",
+            "forest": "var(--usa-color-gold-30v)",
+            "forest-dark": "var(--general-usa-color-yellow-10v)",
+            "lagoon": "var(--usa-color-gold-30v)",
+            "lagoon-dark": "var(--general-usa-color-yellow-10v)",
+            "plum": "var(--usa-color-gold-30v)",
+            "plum-dark": "var(--general-usa-color-yellow-10v)",
+            "berry": "var(--usa-color-gold-30v)",
+            "berry-dark": "var(--general-usa-color-yellow-10v)",
+            "clay": "var(--usa-color-gold-30v)",
+            "clay-dark": "var(--general-usa-color-yellow-10v)"
+        }
+    },
+    "--theme-color-warning-darker": {
+        "css": "--theme-color-warning-darker",
+        "path": "uswds-theme.theme.color.warning.darker",
+        "figma": "#-theme/color/warning/darker",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--general-usa-color-gold-50v)",
+        "modes": {
+            "default-dark": "var(--general-usa-color-yellow-5)",
+            "project-theme": "var(--general-usa-color-yellow-70)",
+            "project-theme-dark": "var(--usa-color-yellow-20v)",
+            "forest": "var(--general-usa-color-gold-50v)",
+            "forest-dark": "var(--general-usa-color-yellow-5)",
+            "lagoon": "var(--general-usa-color-gold-50v)",
+            "lagoon-dark": "var(--general-usa-color-yellow-5)",
+            "plum": "var(--general-usa-color-gold-50v)",
+            "plum-dark": "var(--general-usa-color-yellow-5)",
+            "berry": "var(--general-usa-color-gold-50v)",
+            "berry-dark": "var(--general-usa-color-yellow-5)",
+            "clay": "var(--general-usa-color-gold-50v)",
+            "clay-dark": "var(--general-usa-color-yellow-5)"
+        }
+    },
+    "--theme-color-warning-darkest": {
+        "css": "--theme-color-warning-darkest",
+        "path": "uswds-theme.theme.color.warning.darkest",
+        "figma": "#-theme/color/warning/darkest",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--general-usa-color-none)",
+        "modes": {
+            "default-dark": "var(--general-usa-color-none)",
+            "project-theme": "var(--general-usa-color-yellow-80)",
+            "project-theme-dark": "var(--usa-color-yellow-5)",
+            "forest": "var(--general-usa-color-none)",
+            "forest-dark": "var(--general-usa-color-none)",
+            "lagoon": "var(--general-usa-color-none)",
+            "lagoon-dark": "var(--general-usa-color-none)",
+            "plum": "var(--general-usa-color-none)",
+            "plum-dark": "var(--general-usa-color-none)",
+            "berry": "var(--general-usa-color-none)",
+            "berry-dark": "var(--general-usa-color-none)",
+            "clay": "var(--general-usa-color-none)",
+            "clay-dark": "var(--general-usa-color-none)"
+        }
+    },
+    "--theme-color-error-lightest": {
+        "css": "--theme-color-error-lightest",
+        "path": "uswds-theme.theme.color.error.lightest",
+        "figma": "#-theme/color/error/lightest",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--general-usa-color-none)",
+        "modes": {
+            "default-dark": "var(--general-usa-color-none)",
+            "project-theme": "var(--usa-color-red-10)",
+            "project-theme-dark": "var(--general-usa-color-red-80v)",
+            "forest": "var(--general-usa-color-none)",
+            "forest-dark": "var(--general-usa-color-none)",
+            "lagoon": "var(--general-usa-color-none)",
+            "lagoon-dark": "var(--general-usa-color-none)",
+            "plum": "var(--general-usa-color-none)",
+            "plum-dark": "var(--general-usa-color-none)",
+            "berry": "var(--general-usa-color-none)",
+            "berry-dark": "var(--general-usa-color-none)",
+            "clay": "var(--general-usa-color-none)",
+            "clay-dark": "var(--general-usa-color-none)"
+        }
+    },
+    "--theme-color-error-lighter": {
+        "css": "--theme-color-error-lighter",
+        "path": "uswds-theme.theme.color.error.lighter",
+        "figma": "#-theme/color/error/lighter",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--usa-color-red-warm-10)",
+        "modes": {
+            "default-dark": "var(--general-usa-color-red-70)",
+            "project-theme": "var(--general-usa-color-red-20)",
+            "project-theme-dark": "var(--general-usa-color-red-70v)",
+            "forest": "var(--usa-color-red-warm-10)",
+            "forest-dark": "var(--general-usa-color-red-70)",
+            "lagoon": "var(--usa-color-red-warm-10)",
+            "lagoon-dark": "var(--general-usa-color-red-70)",
+            "plum": "var(--usa-color-red-warm-10)",
+            "plum-dark": "var(--general-usa-color-red-70)",
+            "berry": "var(--usa-color-red-warm-10)",
+            "berry-dark": "var(--general-usa-color-red-70)",
+            "clay": "var(--usa-color-red-warm-10)",
+            "clay-dark": "var(--general-usa-color-red-70)"
+        }
+    },
+    "--theme-color-error-light": {
+        "css": "--theme-color-error-light",
+        "path": "uswds-theme.theme.color.error.light",
+        "figma": "#-theme/color/error/light",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--usa-color-red-warm-30v)",
+        "modes": {
+            "default-dark": "var(--usa-color-red-60v)",
+            "project-theme": "var(--general-usa-color-red-30)",
+            "project-theme-dark": "var(--usa-color-red-60v)",
+            "forest": "var(--usa-color-red-warm-30v)",
+            "forest-dark": "var(--usa-color-red-60v)",
+            "lagoon": "var(--usa-color-red-warm-30v)",
+            "lagoon-dark": "var(--usa-color-red-60v)",
+            "plum": "var(--usa-color-red-warm-30v)",
+            "plum-dark": "var(--usa-color-red-60v)",
+            "berry": "var(--usa-color-red-warm-30v)",
+            "berry-dark": "var(--usa-color-red-60v)",
+            "clay": "var(--usa-color-red-warm-30v)",
+            "clay-dark": "var(--usa-color-red-60v)"
+        }
+    },
+    "--theme-color-error-medium": {
+        "css": "--theme-color-error-medium",
+        "path": "uswds-theme.theme.color.error.medium",
+        "figma": "#-theme/color/error/medium",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--usa-color-red-warm-50v)",
+        "modes": {
+            "default-dark": "var(--usa-color-red-warm-50v)",
+            "project-theme": "var(--general-usa-color-red-50v)",
+            "project-theme-dark": "var(--general-usa-color-red-50v)",
+            "forest": "var(--usa-color-red-warm-50v)",
+            "forest-dark": "var(--usa-color-red-warm-50v)",
+            "lagoon": "var(--usa-color-red-warm-50v)",
+            "lagoon-dark": "var(--usa-color-red-warm-50v)",
+            "plum": "var(--usa-color-red-warm-50v)",
+            "plum-dark": "var(--usa-color-red-warm-50v)",
+            "berry": "var(--usa-color-red-warm-50v)",
+            "berry-dark": "var(--usa-color-red-warm-50v)",
+            "clay": "var(--usa-color-red-warm-50v)",
+            "clay-dark": "var(--usa-color-red-warm-50v)"
+        }
+    },
+    "--theme-color-error-dark": {
+        "css": "--theme-color-error-dark",
+        "path": "uswds-theme.theme.color.error.dark",
+        "figma": "#-theme/color/error/dark",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--usa-color-red-60v)",
+        "modes": {
+            "default-dark": "var(--usa-color-red-warm-30v)",
+            "project-theme": "var(--usa-color-red-60v)",
+            "project-theme-dark": "var(--general-usa-color-red-30)",
+            "forest": "var(--usa-color-red-60v)",
+            "forest-dark": "var(--usa-color-red-warm-30v)",
+            "lagoon": "var(--usa-color-red-60v)",
+            "lagoon-dark": "var(--usa-color-red-warm-30v)",
+            "plum": "var(--usa-color-red-60v)",
+            "plum-dark": "var(--usa-color-red-warm-30v)",
+            "berry": "var(--usa-color-red-60v)",
+            "berry-dark": "var(--usa-color-red-warm-30v)",
+            "clay": "var(--usa-color-red-60v)",
+            "clay-dark": "var(--usa-color-red-warm-30v)"
+        }
+    },
+    "--theme-color-error-darker": {
+        "css": "--theme-color-error-darker",
+        "path": "uswds-theme.theme.color.error.darker",
+        "figma": "#-theme/color/error/darker",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--general-usa-color-red-70)",
+        "modes": {
+            "default-dark": "var(--usa-color-red-warm-10)",
+            "project-theme": "var(--general-usa-color-red-70v)",
+            "project-theme-dark": "var(--general-usa-color-red-20)",
+            "forest": "var(--general-usa-color-red-70)",
+            "forest-dark": "var(--usa-color-red-warm-10)",
+            "lagoon": "var(--general-usa-color-red-70)",
+            "lagoon-dark": "var(--usa-color-red-warm-10)",
+            "plum": "var(--general-usa-color-red-70)",
+            "plum-dark": "var(--usa-color-red-warm-10)",
+            "berry": "var(--general-usa-color-red-70)",
+            "berry-dark": "var(--usa-color-red-warm-10)",
+            "clay": "var(--general-usa-color-red-70)",
+            "clay-dark": "var(--usa-color-red-warm-10)"
+        }
+    },
+    "--theme-color-error-darkest": {
+        "css": "--theme-color-error-darkest",
+        "path": "uswds-theme.theme.color.error.darkest",
+        "figma": "#-theme/color/error/darkest",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--general-usa-color-none)",
+        "modes": {
+            "default-dark": "var(--general-usa-color-none)",
+            "project-theme": "var(--general-usa-color-red-80v)",
+            "project-theme-dark": "var(--usa-color-red-10)",
+            "forest": "var(--general-usa-color-none)",
+            "forest-dark": "var(--general-usa-color-none)",
+            "lagoon": "var(--general-usa-color-none)",
+            "lagoon-dark": "var(--general-usa-color-none)",
+            "plum": "var(--general-usa-color-none)",
+            "plum-dark": "var(--general-usa-color-none)",
+            "berry": "var(--general-usa-color-none)",
+            "berry-dark": "var(--general-usa-color-none)",
+            "clay": "var(--general-usa-color-none)",
+            "clay-dark": "var(--general-usa-color-none)"
+        }
+    },
+    "--theme-color-emergency-medium": {
+        "css": "--theme-color-emergency-medium",
+        "path": "uswds-theme.theme.color.emergency.medium",
+        "figma": "#-theme/color/emergency/medium",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--general-usa-color-red-warm-60v)",
+        "modes": {
+            "default-dark": "var(--general-usa-color-red-warm-60v)",
+            "project-theme": "var(--general-usa-color-red-warm-60v)",
+            "project-theme-dark": "var(--general-usa-color-red-warm-60v)",
+            "forest": "var(--general-usa-color-red-warm-60v)",
+            "forest-dark": "var(--general-usa-color-red-warm-60v)",
+            "lagoon": "var(--general-usa-color-red-warm-60v)",
+            "lagoon-dark": "var(--general-usa-color-red-warm-60v)",
+            "plum": "var(--general-usa-color-red-warm-60v)",
+            "plum-dark": "var(--general-usa-color-red-warm-60v)",
+            "berry": "var(--general-usa-color-red-warm-60v)",
+            "berry-dark": "var(--general-usa-color-red-warm-60v)",
+            "clay": "var(--general-usa-color-red-warm-60v)",
+            "clay-dark": "var(--general-usa-color-red-warm-60v)"
+        }
+    },
+    "--theme-color-emergency-dark": {
+        "css": "--theme-color-emergency-dark",
+        "path": "uswds-theme.theme.color.emergency.dark",
+        "figma": "#-theme/color/emergency/dark",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--usa-color-red-warm-80)",
+        "modes": {
+            "default-dark": "var(--usa-color-red-warm-80)",
+            "project-theme": "var(--usa-color-red-warm-80)",
+            "project-theme-dark": "var(--usa-color-red-warm-80)",
+            "forest": "var(--usa-color-red-warm-80)",
+            "forest-dark": "var(--usa-color-red-warm-80)",
+            "lagoon": "var(--usa-color-red-warm-80)",
+            "lagoon-dark": "var(--usa-color-red-warm-80)",
+            "plum": "var(--usa-color-red-warm-80)",
+            "plum-dark": "var(--usa-color-red-warm-80)",
+            "berry": "var(--usa-color-red-warm-80)",
+            "berry-dark": "var(--usa-color-red-warm-80)",
+            "clay": "var(--usa-color-red-warm-80)",
+            "clay-dark": "var(--usa-color-red-warm-80)"
+        }
+    },
+    "--theme-color-disabled-lightest": {
+        "css": "--theme-color-disabled-lightest",
+        "path": "uswds-theme.theme.color.disabled.lightest",
+        "figma": "#-theme/color/disabled/lightest",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--general-usa-color-none)",
+        "modes": {
+            "default-dark": "var(--general-usa-color-none)",
+            "project-theme": "var(--usa-color-black-transparent-10)",
+            "project-theme-dark": "var(--usa-color-white-transparent-10)",
+            "forest": "var(--general-usa-color-none)",
+            "forest-dark": "var(--general-usa-color-none)",
+            "lagoon": "var(--general-usa-color-none)",
+            "lagoon-dark": "var(--general-usa-color-none)",
+            "plum": "var(--general-usa-color-none)",
+            "plum-dark": "var(--general-usa-color-none)",
+            "berry": "var(--general-usa-color-none)",
+            "berry-dark": "var(--general-usa-color-none)",
+            "clay": "var(--general-usa-color-none)",
+            "clay-dark": "var(--general-usa-color-none)"
+        }
+    },
+    "--theme-color-disabled-lighter": {
+        "css": "--theme-color-disabled-lighter",
+        "path": "uswds-theme.theme.color.disabled.lighter",
+        "figma": "#-theme/color/disabled/lighter",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--usa-color-gray-20)",
+        "modes": {
+            "default-dark": "var(--usa-color-gray-80)",
+            "project-theme": "var(--general-usa-color-black-transparent-20)",
+            "project-theme-dark": "var(--usa-color-white-transparent-20)",
+            "forest": "var(--usa-color-gray-20)",
+            "forest-dark": "var(--usa-color-gray-80)",
+            "lagoon": "var(--usa-color-gray-20)",
+            "lagoon-dark": "var(--usa-color-gray-80)",
+            "plum": "var(--usa-color-gray-20)",
+            "plum-dark": "var(--usa-color-gray-80)",
+            "berry": "var(--usa-color-gray-20)",
+            "berry-dark": "var(--usa-color-gray-80)",
+            "clay": "var(--usa-color-gray-20)",
+            "clay-dark": "var(--usa-color-gray-80)"
+        }
+    },
+    "--theme-color-disabled-light": {
+        "css": "--theme-color-disabled-light",
+        "path": "uswds-theme.theme.color.disabled.light",
+        "figma": "#-theme/color/disabled/light",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--usa-color-gray-40)",
+        "modes": {
+            "default-dark": "var(--usa-color-gray-60)",
+            "project-theme": "var(--usa-color-black-transparent-40)",
+            "project-theme-dark": "var(--usa-color-white-transparent-40)",
+            "forest": "var(--usa-color-gray-40)",
+            "forest-dark": "var(--usa-color-gray-60)",
+            "lagoon": "var(--usa-color-gray-40)",
+            "lagoon-dark": "var(--usa-color-gray-60)",
+            "plum": "var(--usa-color-gray-40)",
+            "plum-dark": "var(--usa-color-gray-60)",
+            "berry": "var(--usa-color-gray-40)",
+            "berry-dark": "var(--usa-color-gray-60)",
+            "clay": "var(--usa-color-gray-40)",
+            "clay-dark": "var(--usa-color-gray-60)"
+        }
+    },
+    "--theme-color-disabled-medium": {
+        "css": "--theme-color-disabled-medium",
+        "path": "uswds-theme.theme.color.disabled.medium",
+        "figma": "#-theme/color/disabled/medium",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--usa-color-gray-50)",
+        "modes": {
+            "default-dark": "var(--usa-color-gray-50)",
+            "project-theme": "var(--general-usa-color-black-transparent-50)",
+            "project-theme-dark": "var(--usa-color-white-transparent-50)",
+            "forest": "var(--usa-color-gray-50)",
+            "forest-dark": "var(--usa-color-gray-50)",
+            "lagoon": "var(--usa-color-gray-50)",
+            "lagoon-dark": "var(--usa-color-gray-50)",
+            "plum": "var(--usa-color-gray-50)",
+            "plum-dark": "var(--usa-color-gray-50)",
+            "berry": "var(--usa-color-gray-50)",
+            "berry-dark": "var(--usa-color-gray-50)",
+            "clay": "var(--usa-color-gray-50)",
+            "clay-dark": "var(--usa-color-gray-50)"
+        }
+    },
+    "--theme-color-disabled-dark": {
+        "css": "--theme-color-disabled-dark",
+        "path": "uswds-theme.theme.color.disabled.dark",
+        "figma": "#-theme/color/disabled/dark",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--usa-color-gray-70)",
+        "modes": {
+            "default-dark": "var(--usa-color-gray-30)",
+            "project-theme": "var(--usa-color-black-transparent-70)",
+            "project-theme-dark": "var(--usa-color-white-transparent-70)",
+            "forest": "var(--usa-color-gray-70)",
+            "forest-dark": "var(--usa-color-gray-30)",
+            "lagoon": "var(--usa-color-gray-70)",
+            "lagoon-dark": "var(--usa-color-gray-30)",
+            "plum": "var(--usa-color-gray-70)",
+            "plum-dark": "var(--usa-color-gray-30)",
+            "berry": "var(--usa-color-gray-70)",
+            "berry-dark": "var(--usa-color-gray-30)",
+            "clay": "var(--usa-color-gray-70)",
+            "clay-dark": "var(--usa-color-gray-30)"
+        }
+    },
+    "--theme-color-disabled-darker": {
+        "css": "--theme-color-disabled-darker",
+        "path": "uswds-theme.theme.color.disabled.darker",
+        "figma": "#-theme/color/disabled/darker",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--usa-color-gray-90)",
+        "modes": {
+            "default-dark": "var(--usa-color-gray-10)",
+            "project-theme": "var(--usa-color-black-transparent-80)",
+            "project-theme-dark": "var(--usa-color-white-transparent-80)",
+            "forest": "var(--usa-color-gray-90)",
+            "forest-dark": "var(--usa-color-gray-10)",
+            "lagoon": "var(--usa-color-gray-90)",
+            "lagoon-dark": "var(--usa-color-gray-10)",
+            "plum": "var(--usa-color-gray-90)",
+            "plum-dark": "var(--usa-color-gray-10)",
+            "berry": "var(--usa-color-gray-90)",
+            "berry-dark": "var(--usa-color-gray-10)",
+            "clay": "var(--usa-color-gray-90)",
+            "clay-dark": "var(--usa-color-gray-10)"
+        }
+    },
+    "--theme-color-disabled-darkest": {
+        "css": "--theme-color-disabled-darkest",
+        "path": "uswds-theme.theme.color.disabled.darkest",
+        "figma": "#-theme/color/disabled/darkest",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--general-usa-color-none)",
+        "modes": {
+            "default-dark": "var(--general-usa-color-none)",
+            "project-theme": "var(--usa-color-black-transparent-90)",
+            "project-theme-dark": "var(--usa-color-white-transparent-90)",
+            "forest": "var(--general-usa-color-none)",
+            "forest-dark": "var(--general-usa-color-none)",
+            "lagoon": "var(--general-usa-color-none)",
+            "lagoon-dark": "var(--general-usa-color-none)",
+            "plum": "var(--general-usa-color-none)",
+            "plum-dark": "var(--general-usa-color-none)",
+            "berry": "var(--general-usa-color-none)",
+            "berry-dark": "var(--general-usa-color-none)",
+            "clay": "var(--general-usa-color-none)",
+            "clay-dark": "var(--general-usa-color-none)"
+        }
+    },
+    "--theme-font-size-sans-3xs": {
+        "css": "--theme-font-size-sans-3xs",
+        "path": "uswds-theme.theme.font-size.sans.3xs",
+        "figma": "#-theme/font-size/sans/3xs",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-font-size-sans-2)",
+        "modes": {
+            "default-dark": "var(--usa-font-size-sans-2)",
+            "project-theme": "var(--usa-font-size-sans-2)",
+            "project-theme-dark": "var(--usa-font-size-sans-2)",
+            "forest": "var(--usa-font-size-sans-2)",
+            "forest-dark": "var(--usa-font-size-sans-2)",
+            "lagoon": "var(--usa-font-size-sans-2)",
+            "lagoon-dark": "var(--usa-font-size-sans-2)",
+            "plum": "var(--usa-font-size-sans-2)",
+            "plum-dark": "var(--usa-font-size-sans-2)",
+            "berry": "var(--usa-font-size-sans-2)",
+            "berry-dark": "var(--usa-font-size-sans-2)",
+            "clay": "var(--usa-font-size-sans-2)",
+            "clay-dark": "var(--usa-font-size-sans-2)"
+        }
+    },
+    "--theme-font-size-sans-2xs": {
+        "css": "--theme-font-size-sans-2xs",
+        "path": "uswds-theme.theme.font-size.sans.2xs",
+        "figma": "#-theme/font-size/sans/2xs",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-font-size-sans-3)",
+        "modes": {
+            "default-dark": "var(--usa-font-size-sans-3)",
+            "project-theme": "var(--usa-font-size-sans-3)",
+            "project-theme-dark": "var(--usa-font-size-sans-3)",
+            "forest": "var(--usa-font-size-sans-3)",
+            "forest-dark": "var(--usa-font-size-sans-3)",
+            "lagoon": "var(--usa-font-size-sans-3)",
+            "lagoon-dark": "var(--usa-font-size-sans-3)",
+            "plum": "var(--usa-font-size-sans-3)",
+            "plum-dark": "var(--usa-font-size-sans-3)",
+            "berry": "var(--usa-font-size-sans-3)",
+            "berry-dark": "var(--usa-font-size-sans-3)",
+            "clay": "var(--usa-font-size-sans-3)",
+            "clay-dark": "var(--usa-font-size-sans-3)"
+        }
+    },
+    "--theme-font-size-sans-xs": {
+        "css": "--theme-font-size-sans-xs",
+        "path": "uswds-theme.theme.font-size.sans.xs",
+        "figma": "#-theme/font-size/sans/xs",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-font-size-sans-4)",
+        "modes": {
+            "default-dark": "var(--usa-font-size-sans-4)",
+            "project-theme": "var(--usa-font-size-sans-4)",
+            "project-theme-dark": "var(--usa-font-size-sans-4)",
+            "forest": "var(--usa-font-size-sans-4)",
+            "forest-dark": "var(--usa-font-size-sans-4)",
+            "lagoon": "var(--usa-font-size-sans-4)",
+            "lagoon-dark": "var(--usa-font-size-sans-4)",
+            "plum": "var(--usa-font-size-sans-4)",
+            "plum-dark": "var(--usa-font-size-sans-4)",
+            "berry": "var(--usa-font-size-sans-4)",
+            "berry-dark": "var(--usa-font-size-sans-4)",
+            "clay": "var(--usa-font-size-sans-4)",
+            "clay-dark": "var(--usa-font-size-sans-4)"
+        }
+    },
+    "--theme-font-size-sans-sm": {
+        "css": "--theme-font-size-sans-sm",
+        "path": "uswds-theme.theme.font-size.sans.sm",
+        "figma": "#-theme/font-size/sans/sm",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-font-size-sans-5)",
+        "modes": {
+            "default-dark": "var(--usa-font-size-sans-5)",
+            "project-theme": "var(--usa-font-size-sans-5)",
+            "project-theme-dark": "var(--usa-font-size-sans-5)",
+            "forest": "var(--usa-font-size-sans-5)",
+            "forest-dark": "var(--usa-font-size-sans-5)",
+            "lagoon": "var(--usa-font-size-sans-5)",
+            "lagoon-dark": "var(--usa-font-size-sans-5)",
+            "plum": "var(--usa-font-size-sans-5)",
+            "plum-dark": "var(--usa-font-size-sans-5)",
+            "berry": "var(--usa-font-size-sans-5)",
+            "berry-dark": "var(--usa-font-size-sans-5)",
+            "clay": "var(--usa-font-size-sans-5)",
+            "clay-dark": "var(--usa-font-size-sans-5)"
+        }
+    },
+    "--theme-font-size-sans-md": {
+        "css": "--theme-font-size-sans-md",
+        "path": "uswds-theme.theme.font-size.sans.md",
+        "figma": "#-theme/font-size/sans/md",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-font-size-sans-6)",
+        "modes": {
+            "default-dark": "var(--usa-font-size-sans-6)",
+            "project-theme": "var(--usa-font-size-sans-6)",
+            "project-theme-dark": "var(--usa-font-size-sans-6)",
+            "forest": "var(--usa-font-size-sans-6)",
+            "forest-dark": "var(--usa-font-size-sans-6)",
+            "lagoon": "var(--usa-font-size-sans-6)",
+            "lagoon-dark": "var(--usa-font-size-sans-6)",
+            "plum": "var(--usa-font-size-sans-6)",
+            "plum-dark": "var(--usa-font-size-sans-6)",
+            "berry": "var(--usa-font-size-sans-6)",
+            "berry-dark": "var(--usa-font-size-sans-6)",
+            "clay": "var(--usa-font-size-sans-6)",
+            "clay-dark": "var(--usa-font-size-sans-6)"
+        }
+    },
+    "--theme-font-size-sans-lg": {
+        "css": "--theme-font-size-sans-lg",
+        "path": "uswds-theme.theme.font-size.sans.lg",
+        "figma": "#-theme/font-size/sans/lg",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-font-size-sans-9)",
+        "modes": {
+            "default-dark": "var(--usa-font-size-sans-9)",
+            "project-theme": "var(--usa-font-size-sans-9)",
+            "project-theme-dark": "var(--usa-font-size-sans-9)",
+            "forest": "var(--usa-font-size-sans-9)",
+            "forest-dark": "var(--usa-font-size-sans-9)",
+            "lagoon": "var(--usa-font-size-sans-9)",
+            "lagoon-dark": "var(--usa-font-size-sans-9)",
+            "plum": "var(--usa-font-size-sans-9)",
+            "plum-dark": "var(--usa-font-size-sans-9)",
+            "berry": "var(--usa-font-size-sans-9)",
+            "berry-dark": "var(--usa-font-size-sans-9)",
+            "clay": "var(--usa-font-size-sans-9)",
+            "clay-dark": "var(--usa-font-size-sans-9)"
+        }
+    },
+    "--theme-font-size-sans-xl": {
+        "css": "--theme-font-size-sans-xl",
+        "path": "uswds-theme.theme.font-size.sans.xl",
+        "figma": "#-theme/font-size/sans/xl",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-font-size-sans-12)",
+        "modes": {
+            "default-dark": "var(--usa-font-size-sans-12)",
+            "project-theme": "var(--usa-font-size-sans-12)",
+            "project-theme-dark": "var(--usa-font-size-sans-12)",
+            "forest": "var(--usa-font-size-sans-12)",
+            "forest-dark": "var(--usa-font-size-sans-12)",
+            "lagoon": "var(--usa-font-size-sans-12)",
+            "lagoon-dark": "var(--usa-font-size-sans-12)",
+            "plum": "var(--usa-font-size-sans-12)",
+            "plum-dark": "var(--usa-font-size-sans-12)",
+            "berry": "var(--usa-font-size-sans-12)",
+            "berry-dark": "var(--usa-font-size-sans-12)",
+            "clay": "var(--usa-font-size-sans-12)",
+            "clay-dark": "var(--usa-font-size-sans-12)"
+        }
+    },
+    "--theme-font-size-sans-2xl": {
+        "css": "--theme-font-size-sans-2xl",
+        "path": "uswds-theme.theme.font-size.sans.2xl",
+        "figma": "#-theme/font-size/sans/2xl",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-font-size-sans-14)",
+        "modes": {
+            "default-dark": "var(--usa-font-size-sans-14)",
+            "project-theme": "var(--usa-font-size-sans-14)",
+            "project-theme-dark": "var(--usa-font-size-sans-14)",
+            "forest": "var(--usa-font-size-sans-14)",
+            "forest-dark": "var(--usa-font-size-sans-14)",
+            "lagoon": "var(--usa-font-size-sans-14)",
+            "lagoon-dark": "var(--usa-font-size-sans-14)",
+            "plum": "var(--usa-font-size-sans-14)",
+            "plum-dark": "var(--usa-font-size-sans-14)",
+            "berry": "var(--usa-font-size-sans-14)",
+            "berry-dark": "var(--usa-font-size-sans-14)",
+            "clay": "var(--usa-font-size-sans-14)",
+            "clay-dark": "var(--usa-font-size-sans-14)"
+        }
+    },
+    "--theme-font-size-sans-3xl": {
+        "css": "--theme-font-size-sans-3xl",
+        "path": "uswds-theme.theme.font-size.sans.3xl",
+        "figma": "#-theme/font-size/sans/3xl",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-font-size-sans-15)",
+        "modes": {
+            "default-dark": "var(--usa-font-size-sans-15)",
+            "project-theme": "var(--usa-font-size-sans-15)",
+            "project-theme-dark": "var(--usa-font-size-sans-15)",
+            "forest": "var(--usa-font-size-sans-15)",
+            "forest-dark": "var(--usa-font-size-sans-15)",
+            "lagoon": "var(--usa-font-size-sans-15)",
+            "lagoon-dark": "var(--usa-font-size-sans-15)",
+            "plum": "var(--usa-font-size-sans-15)",
+            "plum-dark": "var(--usa-font-size-sans-15)",
+            "berry": "var(--usa-font-size-sans-15)",
+            "berry-dark": "var(--usa-font-size-sans-15)",
+            "clay": "var(--usa-font-size-sans-15)",
+            "clay-dark": "var(--usa-font-size-sans-15)"
+        }
+    },
+    "--theme-font-size-serif-3xs": {
+        "css": "--theme-font-size-serif-3xs",
+        "path": "uswds-theme.theme.font-size.serif.3xs",
+        "figma": "#-theme/font-size/serif/3xs",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-font-size-serif-2)",
+        "modes": {
+            "default-dark": "var(--usa-font-size-serif-2)",
+            "project-theme": "var(--usa-font-size-serif-2)",
+            "project-theme-dark": "var(--usa-font-size-serif-2)",
+            "forest": "var(--usa-font-size-serif-2)",
+            "forest-dark": "var(--usa-font-size-serif-2)",
+            "lagoon": "var(--usa-font-size-serif-2)",
+            "lagoon-dark": "var(--usa-font-size-serif-2)",
+            "plum": "var(--usa-font-size-serif-2)",
+            "plum-dark": "var(--usa-font-size-serif-2)",
+            "berry": "var(--usa-font-size-serif-2)",
+            "berry-dark": "var(--usa-font-size-serif-2)",
+            "clay": "var(--usa-font-size-serif-2)",
+            "clay-dark": "var(--usa-font-size-serif-2)"
+        }
+    },
+    "--theme-font-size-serif-2xs": {
+        "css": "--theme-font-size-serif-2xs",
+        "path": "uswds-theme.theme.font-size.serif.2xs",
+        "figma": "#-theme/font-size/serif/2xs",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-font-size-serif-3)",
+        "modes": {
+            "default-dark": "var(--usa-font-size-serif-3)",
+            "project-theme": "var(--usa-font-size-serif-3)",
+            "project-theme-dark": "var(--usa-font-size-serif-3)",
+            "forest": "var(--usa-font-size-serif-3)",
+            "forest-dark": "var(--usa-font-size-serif-3)",
+            "lagoon": "var(--usa-font-size-serif-3)",
+            "lagoon-dark": "var(--usa-font-size-serif-3)",
+            "plum": "var(--usa-font-size-serif-3)",
+            "plum-dark": "var(--usa-font-size-serif-3)",
+            "berry": "var(--usa-font-size-serif-3)",
+            "berry-dark": "var(--usa-font-size-serif-3)",
+            "clay": "var(--usa-font-size-serif-3)",
+            "clay-dark": "var(--usa-font-size-serif-3)"
+        }
+    },
+    "--theme-font-size-serif-xs": {
+        "css": "--theme-font-size-serif-xs",
+        "path": "uswds-theme.theme.font-size.serif.xs",
+        "figma": "#-theme/font-size/serif/xs",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-font-size-serif-4)",
+        "modes": {
+            "default-dark": "var(--usa-font-size-serif-4)",
+            "project-theme": "var(--usa-font-size-serif-4)",
+            "project-theme-dark": "var(--usa-font-size-serif-4)",
+            "forest": "var(--usa-font-size-serif-4)",
+            "forest-dark": "var(--usa-font-size-serif-4)",
+            "lagoon": "var(--usa-font-size-serif-4)",
+            "lagoon-dark": "var(--usa-font-size-serif-4)",
+            "plum": "var(--usa-font-size-serif-4)",
+            "plum-dark": "var(--usa-font-size-serif-4)",
+            "berry": "var(--usa-font-size-serif-4)",
+            "berry-dark": "var(--usa-font-size-serif-4)",
+            "clay": "var(--usa-font-size-serif-4)",
+            "clay-dark": "var(--usa-font-size-serif-4)"
+        }
+    },
+    "--theme-font-size-serif-sm": {
+        "css": "--theme-font-size-serif-sm",
+        "path": "uswds-theme.theme.font-size.serif.sm",
+        "figma": "#-theme/font-size/serif/sm",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-font-size-serif-5)",
+        "modes": {
+            "default-dark": "var(--usa-font-size-serif-5)",
+            "project-theme": "var(--usa-font-size-serif-5)",
+            "project-theme-dark": "var(--usa-font-size-serif-5)",
+            "forest": "var(--usa-font-size-serif-5)",
+            "forest-dark": "var(--usa-font-size-serif-5)",
+            "lagoon": "var(--usa-font-size-serif-5)",
+            "lagoon-dark": "var(--usa-font-size-serif-5)",
+            "plum": "var(--usa-font-size-serif-5)",
+            "plum-dark": "var(--usa-font-size-serif-5)",
+            "berry": "var(--usa-font-size-serif-5)",
+            "berry-dark": "var(--usa-font-size-serif-5)",
+            "clay": "var(--usa-font-size-serif-5)",
+            "clay-dark": "var(--usa-font-size-serif-5)"
+        }
+    },
+    "--theme-font-size-serif-md": {
+        "css": "--theme-font-size-serif-md",
+        "path": "uswds-theme.theme.font-size.serif.md",
+        "figma": "#-theme/font-size/serif/md",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-font-size-serif-6)",
+        "modes": {
+            "default-dark": "var(--usa-font-size-serif-6)",
+            "project-theme": "var(--usa-font-size-serif-6)",
+            "project-theme-dark": "var(--usa-font-size-serif-6)",
+            "forest": "var(--usa-font-size-serif-6)",
+            "forest-dark": "var(--usa-font-size-serif-6)",
+            "lagoon": "var(--usa-font-size-serif-6)",
+            "lagoon-dark": "var(--usa-font-size-serif-6)",
+            "plum": "var(--usa-font-size-serif-6)",
+            "plum-dark": "var(--usa-font-size-serif-6)",
+            "berry": "var(--usa-font-size-serif-6)",
+            "berry-dark": "var(--usa-font-size-serif-6)",
+            "clay": "var(--usa-font-size-serif-6)",
+            "clay-dark": "var(--usa-font-size-serif-6)"
+        }
+    },
+    "--theme-font-size-serif-lg": {
+        "css": "--theme-font-size-serif-lg",
+        "path": "uswds-theme.theme.font-size.serif.lg",
+        "figma": "#-theme/font-size/serif/lg",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-font-size-serif-9)",
+        "modes": {
+            "default-dark": "var(--usa-font-size-serif-9)",
+            "project-theme": "var(--usa-font-size-serif-9)",
+            "project-theme-dark": "var(--usa-font-size-serif-9)",
+            "forest": "var(--usa-font-size-serif-9)",
+            "forest-dark": "var(--usa-font-size-serif-9)",
+            "lagoon": "var(--usa-font-size-serif-9)",
+            "lagoon-dark": "var(--usa-font-size-serif-9)",
+            "plum": "var(--usa-font-size-serif-9)",
+            "plum-dark": "var(--usa-font-size-serif-9)",
+            "berry": "var(--usa-font-size-serif-9)",
+            "berry-dark": "var(--usa-font-size-serif-9)",
+            "clay": "var(--usa-font-size-serif-9)",
+            "clay-dark": "var(--usa-font-size-serif-9)"
+        }
+    },
+    "--theme-font-size-serif-xl": {
+        "css": "--theme-font-size-serif-xl",
+        "path": "uswds-theme.theme.font-size.serif.xl",
+        "figma": "#-theme/font-size/serif/xl",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-font-size-serif-12)",
+        "modes": {
+            "default-dark": "var(--usa-font-size-serif-12)",
+            "project-theme": "var(--usa-font-size-serif-12)",
+            "project-theme-dark": "var(--usa-font-size-serif-12)",
+            "forest": "var(--usa-font-size-serif-12)",
+            "forest-dark": "var(--usa-font-size-serif-12)",
+            "lagoon": "var(--usa-font-size-serif-12)",
+            "lagoon-dark": "var(--usa-font-size-serif-12)",
+            "plum": "var(--usa-font-size-serif-12)",
+            "plum-dark": "var(--usa-font-size-serif-12)",
+            "berry": "var(--usa-font-size-serif-12)",
+            "berry-dark": "var(--usa-font-size-serif-12)",
+            "clay": "var(--usa-font-size-serif-12)",
+            "clay-dark": "var(--usa-font-size-serif-12)"
+        }
+    },
+    "--theme-font-size-serif-2xl": {
+        "css": "--theme-font-size-serif-2xl",
+        "path": "uswds-theme.theme.font-size.serif.2xl",
+        "figma": "#-theme/font-size/serif/2xl",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-font-size-serif-14)",
+        "modes": {
+            "default-dark": "var(--usa-font-size-serif-14)",
+            "project-theme": "var(--usa-font-size-serif-14)",
+            "project-theme-dark": "var(--usa-font-size-serif-14)",
+            "forest": "var(--usa-font-size-serif-14)",
+            "forest-dark": "var(--usa-font-size-serif-14)",
+            "lagoon": "var(--usa-font-size-serif-14)",
+            "lagoon-dark": "var(--usa-font-size-serif-14)",
+            "plum": "var(--usa-font-size-serif-14)",
+            "plum-dark": "var(--usa-font-size-serif-14)",
+            "berry": "var(--usa-font-size-serif-14)",
+            "berry-dark": "var(--usa-font-size-serif-14)",
+            "clay": "var(--usa-font-size-serif-14)",
+            "clay-dark": "var(--usa-font-size-serif-14)"
+        }
+    },
+    "--theme-font-size-serif-3xl": {
+        "css": "--theme-font-size-serif-3xl",
+        "path": "uswds-theme.theme.font-size.serif.3xl",
+        "figma": "#-theme/font-size/serif/3xl",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-font-size-serif-15)",
+        "modes": {
+            "default-dark": "var(--usa-font-size-serif-15)",
+            "project-theme": "var(--usa-font-size-serif-15)",
+            "project-theme-dark": "var(--usa-font-size-serif-15)",
+            "forest": "var(--usa-font-size-serif-15)",
+            "forest-dark": "var(--usa-font-size-serif-15)",
+            "lagoon": "var(--usa-font-size-serif-15)",
+            "lagoon-dark": "var(--usa-font-size-serif-15)",
+            "plum": "var(--usa-font-size-serif-15)",
+            "plum-dark": "var(--usa-font-size-serif-15)",
+            "berry": "var(--usa-font-size-serif-15)",
+            "berry-dark": "var(--usa-font-size-serif-15)",
+            "clay": "var(--usa-font-size-serif-15)",
+            "clay-dark": "var(--usa-font-size-serif-15)"
+        }
+    },
+    "--theme-font-size-mono-3xs": {
+        "css": "--theme-font-size-mono-3xs",
+        "path": "uswds-theme.theme.font-size.mono.3xs",
+        "figma": "#-theme/font-size/mono/3xs",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-font-size-mono-2)",
+        "modes": {
+            "default-dark": "var(--usa-font-size-mono-2)",
+            "project-theme": "var(--usa-font-size-mono-2)",
+            "project-theme-dark": "var(--usa-font-size-mono-2)",
+            "forest": "var(--usa-font-size-mono-2)",
+            "forest-dark": "var(--usa-font-size-mono-2)",
+            "lagoon": "var(--usa-font-size-mono-2)",
+            "lagoon-dark": "var(--usa-font-size-mono-2)",
+            "plum": "var(--usa-font-size-mono-2)",
+            "plum-dark": "var(--usa-font-size-mono-2)",
+            "berry": "var(--usa-font-size-mono-2)",
+            "berry-dark": "var(--usa-font-size-mono-2)",
+            "clay": "var(--usa-font-size-mono-2)",
+            "clay-dark": "var(--usa-font-size-mono-2)"
+        }
+    },
+    "--theme-font-size-mono-2xs": {
+        "css": "--theme-font-size-mono-2xs",
+        "path": "uswds-theme.theme.font-size.mono.2xs",
+        "figma": "#-theme/font-size/mono/2xs",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-font-size-mono-3)",
+        "modes": {
+            "default-dark": "var(--usa-font-size-mono-3)",
+            "project-theme": "var(--usa-font-size-mono-3)",
+            "project-theme-dark": "var(--usa-font-size-mono-3)",
+            "forest": "var(--usa-font-size-mono-3)",
+            "forest-dark": "var(--usa-font-size-mono-3)",
+            "lagoon": "var(--usa-font-size-mono-3)",
+            "lagoon-dark": "var(--usa-font-size-mono-3)",
+            "plum": "var(--usa-font-size-mono-3)",
+            "plum-dark": "var(--usa-font-size-mono-3)",
+            "berry": "var(--usa-font-size-mono-3)",
+            "berry-dark": "var(--usa-font-size-mono-3)",
+            "clay": "var(--usa-font-size-mono-3)",
+            "clay-dark": "var(--usa-font-size-mono-3)"
+        }
+    },
+    "--theme-font-size-mono-xs": {
+        "css": "--theme-font-size-mono-xs",
+        "path": "uswds-theme.theme.font-size.mono.xs",
+        "figma": "#-theme/font-size/mono/xs",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-font-size-mono-4)",
+        "modes": {
+            "default-dark": "var(--usa-font-size-mono-4)",
+            "project-theme": "var(--usa-font-size-mono-4)",
+            "project-theme-dark": "var(--usa-font-size-mono-4)",
+            "forest": "var(--usa-font-size-mono-4)",
+            "forest-dark": "var(--usa-font-size-mono-4)",
+            "lagoon": "var(--usa-font-size-mono-4)",
+            "lagoon-dark": "var(--usa-font-size-mono-4)",
+            "plum": "var(--usa-font-size-mono-4)",
+            "plum-dark": "var(--usa-font-size-mono-4)",
+            "berry": "var(--usa-font-size-mono-4)",
+            "berry-dark": "var(--usa-font-size-mono-4)",
+            "clay": "var(--usa-font-size-mono-4)",
+            "clay-dark": "var(--usa-font-size-mono-4)"
+        }
+    },
+    "--theme-font-size-mono-sm": {
+        "css": "--theme-font-size-mono-sm",
+        "path": "uswds-theme.theme.font-size.mono.sm",
+        "figma": "#-theme/font-size/mono/sm",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-font-size-mono-5)",
+        "modes": {
+            "default-dark": "var(--usa-font-size-mono-5)",
+            "project-theme": "var(--usa-font-size-mono-5)",
+            "project-theme-dark": "var(--usa-font-size-mono-5)",
+            "forest": "var(--usa-font-size-mono-5)",
+            "forest-dark": "var(--usa-font-size-mono-5)",
+            "lagoon": "var(--usa-font-size-mono-5)",
+            "lagoon-dark": "var(--usa-font-size-mono-5)",
+            "plum": "var(--usa-font-size-mono-5)",
+            "plum-dark": "var(--usa-font-size-mono-5)",
+            "berry": "var(--usa-font-size-mono-5)",
+            "berry-dark": "var(--usa-font-size-mono-5)",
+            "clay": "var(--usa-font-size-mono-5)",
+            "clay-dark": "var(--usa-font-size-mono-5)"
+        }
+    },
+    "--theme-font-size-mono-md": {
+        "css": "--theme-font-size-mono-md",
+        "path": "uswds-theme.theme.font-size.mono.md",
+        "figma": "#-theme/font-size/mono/md",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-font-size-mono-6)",
+        "modes": {
+            "default-dark": "var(--usa-font-size-mono-6)",
+            "project-theme": "var(--usa-font-size-mono-6)",
+            "project-theme-dark": "var(--usa-font-size-mono-6)",
+            "forest": "var(--usa-font-size-mono-6)",
+            "forest-dark": "var(--usa-font-size-mono-6)",
+            "lagoon": "var(--usa-font-size-mono-6)",
+            "lagoon-dark": "var(--usa-font-size-mono-6)",
+            "plum": "var(--usa-font-size-mono-6)",
+            "plum-dark": "var(--usa-font-size-mono-6)",
+            "berry": "var(--usa-font-size-mono-6)",
+            "berry-dark": "var(--usa-font-size-mono-6)",
+            "clay": "var(--usa-font-size-mono-6)",
+            "clay-dark": "var(--usa-font-size-mono-6)"
+        }
+    },
+    "--theme-font-size-mono-lg": {
+        "css": "--theme-font-size-mono-lg",
+        "path": "uswds-theme.theme.font-size.mono.lg",
+        "figma": "#-theme/font-size/mono/lg",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-font-size-mono-9)",
+        "modes": {
+            "default-dark": "var(--usa-font-size-mono-9)",
+            "project-theme": "var(--usa-font-size-mono-9)",
+            "project-theme-dark": "var(--usa-font-size-mono-9)",
+            "forest": "var(--usa-font-size-mono-9)",
+            "forest-dark": "var(--usa-font-size-mono-9)",
+            "lagoon": "var(--usa-font-size-mono-9)",
+            "lagoon-dark": "var(--usa-font-size-mono-9)",
+            "plum": "var(--usa-font-size-mono-9)",
+            "plum-dark": "var(--usa-font-size-mono-9)",
+            "berry": "var(--usa-font-size-mono-9)",
+            "berry-dark": "var(--usa-font-size-mono-9)",
+            "clay": "var(--usa-font-size-mono-9)",
+            "clay-dark": "var(--usa-font-size-mono-9)"
+        }
+    },
+    "--theme-font-size-mono-xl": {
+        "css": "--theme-font-size-mono-xl",
+        "path": "uswds-theme.theme.font-size.mono.xl",
+        "figma": "#-theme/font-size/mono/xl",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-font-size-mono-12)",
+        "modes": {
+            "default-dark": "var(--usa-font-size-mono-12)",
+            "project-theme": "var(--usa-font-size-mono-12)",
+            "project-theme-dark": "var(--usa-font-size-mono-12)",
+            "forest": "var(--usa-font-size-mono-12)",
+            "forest-dark": "var(--usa-font-size-mono-12)",
+            "lagoon": "var(--usa-font-size-mono-12)",
+            "lagoon-dark": "var(--usa-font-size-mono-12)",
+            "plum": "var(--usa-font-size-mono-12)",
+            "plum-dark": "var(--usa-font-size-mono-12)",
+            "berry": "var(--usa-font-size-mono-12)",
+            "berry-dark": "var(--usa-font-size-mono-12)",
+            "clay": "var(--usa-font-size-mono-12)",
+            "clay-dark": "var(--usa-font-size-mono-12)"
+        }
+    },
+    "--theme-font-size-mono-2xl": {
+        "css": "--theme-font-size-mono-2xl",
+        "path": "uswds-theme.theme.font-size.mono.2xl",
+        "figma": "#-theme/font-size/mono/2xl",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-font-size-mono-14)",
+        "modes": {
+            "default-dark": "var(--usa-font-size-mono-14)",
+            "project-theme": "var(--usa-font-size-mono-14)",
+            "project-theme-dark": "var(--usa-font-size-mono-14)",
+            "forest": "var(--usa-font-size-mono-14)",
+            "forest-dark": "var(--usa-font-size-mono-14)",
+            "lagoon": "var(--usa-font-size-mono-14)",
+            "lagoon-dark": "var(--usa-font-size-mono-14)",
+            "plum": "var(--usa-font-size-mono-14)",
+            "plum-dark": "var(--usa-font-size-mono-14)",
+            "berry": "var(--usa-font-size-mono-14)",
+            "berry-dark": "var(--usa-font-size-mono-14)",
+            "clay": "var(--usa-font-size-mono-14)",
+            "clay-dark": "var(--usa-font-size-mono-14)"
+        }
+    },
+    "--theme-font-size-mono-3xl": {
+        "css": "--theme-font-size-mono-3xl",
+        "path": "uswds-theme.theme.font-size.mono.3xl",
+        "figma": "#-theme/font-size/mono/3xl",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-font-size-mono-15)",
+        "modes": {
+            "default-dark": "var(--usa-font-size-mono-15)",
+            "project-theme": "var(--usa-font-size-mono-15)",
+            "project-theme-dark": "var(--usa-font-size-mono-15)",
+            "forest": "var(--usa-font-size-mono-15)",
+            "forest-dark": "var(--usa-font-size-mono-15)",
+            "lagoon": "var(--usa-font-size-mono-15)",
+            "lagoon-dark": "var(--usa-font-size-mono-15)",
+            "plum": "var(--usa-font-size-mono-15)",
+            "plum-dark": "var(--usa-font-size-mono-15)",
+            "berry": "var(--usa-font-size-mono-15)",
+            "berry-dark": "var(--usa-font-size-mono-15)",
+            "clay": "var(--usa-font-size-mono-15)",
+            "clay-dark": "var(--usa-font-size-mono-15)"
+        }
+    },
+    "--theme-font-size-proto-3xs": {
+        "css": "--theme-font-size-proto-3xs",
+        "path": "uswds-theme.theme.font-size.proto.3xs",
+        "figma": "#-theme/font-size/proto/3xs",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-font-size-proto-2)",
+        "modes": {
+            "default-dark": "var(--usa-font-size-proto-2)",
+            "project-theme": "var(--usa-font-size-proto-2)",
+            "project-theme-dark": "var(--usa-font-size-proto-2)",
+            "forest": "var(--usa-font-size-proto-2)",
+            "forest-dark": "var(--usa-font-size-proto-2)",
+            "lagoon": "var(--usa-font-size-proto-2)",
+            "lagoon-dark": "var(--usa-font-size-proto-2)",
+            "plum": "var(--usa-font-size-proto-2)",
+            "plum-dark": "var(--usa-font-size-proto-2)",
+            "berry": "var(--usa-font-size-proto-2)",
+            "berry-dark": "var(--usa-font-size-proto-2)",
+            "clay": "var(--usa-font-size-proto-2)",
+            "clay-dark": "var(--usa-font-size-proto-2)"
+        }
+    },
+    "--theme-font-size-proto-2xs": {
+        "css": "--theme-font-size-proto-2xs",
+        "path": "uswds-theme.theme.font-size.proto.2xs",
+        "figma": "#-theme/font-size/proto/2xs",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-font-size-proto-3)",
+        "modes": {
+            "default-dark": "var(--usa-font-size-proto-3)",
+            "project-theme": "var(--usa-font-size-proto-3)",
+            "project-theme-dark": "var(--usa-font-size-proto-3)",
+            "forest": "var(--usa-font-size-proto-3)",
+            "forest-dark": "var(--usa-font-size-proto-3)",
+            "lagoon": "var(--usa-font-size-proto-3)",
+            "lagoon-dark": "var(--usa-font-size-proto-3)",
+            "plum": "var(--usa-font-size-proto-3)",
+            "plum-dark": "var(--usa-font-size-proto-3)",
+            "berry": "var(--usa-font-size-proto-3)",
+            "berry-dark": "var(--usa-font-size-proto-3)",
+            "clay": "var(--usa-font-size-proto-3)",
+            "clay-dark": "var(--usa-font-size-proto-3)"
+        }
+    },
+    "--theme-font-size-proto-xs": {
+        "css": "--theme-font-size-proto-xs",
+        "path": "uswds-theme.theme.font-size.proto.xs",
+        "figma": "#-theme/font-size/proto/xs",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-font-size-proto-4)",
+        "modes": {
+            "default-dark": "var(--usa-font-size-proto-4)",
+            "project-theme": "var(--usa-font-size-proto-4)",
+            "project-theme-dark": "var(--usa-font-size-proto-4)",
+            "forest": "var(--usa-font-size-proto-4)",
+            "forest-dark": "var(--usa-font-size-proto-4)",
+            "lagoon": "var(--usa-font-size-proto-4)",
+            "lagoon-dark": "var(--usa-font-size-proto-4)",
+            "plum": "var(--usa-font-size-proto-4)",
+            "plum-dark": "var(--usa-font-size-proto-4)",
+            "berry": "var(--usa-font-size-proto-4)",
+            "berry-dark": "var(--usa-font-size-proto-4)",
+            "clay": "var(--usa-font-size-proto-4)",
+            "clay-dark": "var(--usa-font-size-proto-4)"
+        }
+    },
+    "--theme-font-size-proto-sm": {
+        "css": "--theme-font-size-proto-sm",
+        "path": "uswds-theme.theme.font-size.proto.sm",
+        "figma": "#-theme/font-size/proto/sm",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-font-size-proto-5)",
+        "modes": {
+            "default-dark": "var(--usa-font-size-proto-5)",
+            "project-theme": "var(--usa-font-size-proto-5)",
+            "project-theme-dark": "var(--usa-font-size-proto-5)",
+            "forest": "var(--usa-font-size-proto-5)",
+            "forest-dark": "var(--usa-font-size-proto-5)",
+            "lagoon": "var(--usa-font-size-proto-5)",
+            "lagoon-dark": "var(--usa-font-size-proto-5)",
+            "plum": "var(--usa-font-size-proto-5)",
+            "plum-dark": "var(--usa-font-size-proto-5)",
+            "berry": "var(--usa-font-size-proto-5)",
+            "berry-dark": "var(--usa-font-size-proto-5)",
+            "clay": "var(--usa-font-size-proto-5)",
+            "clay-dark": "var(--usa-font-size-proto-5)"
+        }
+    },
+    "--theme-font-size-proto-md": {
+        "css": "--theme-font-size-proto-md",
+        "path": "uswds-theme.theme.font-size.proto.md",
+        "figma": "#-theme/font-size/proto/md",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-font-size-proto-6)",
+        "modes": {
+            "default-dark": "var(--usa-font-size-proto-6)",
+            "project-theme": "var(--usa-font-size-proto-6)",
+            "project-theme-dark": "var(--usa-font-size-proto-6)",
+            "forest": "var(--usa-font-size-proto-6)",
+            "forest-dark": "var(--usa-font-size-proto-6)",
+            "lagoon": "var(--usa-font-size-proto-6)",
+            "lagoon-dark": "var(--usa-font-size-proto-6)",
+            "plum": "var(--usa-font-size-proto-6)",
+            "plum-dark": "var(--usa-font-size-proto-6)",
+            "berry": "var(--usa-font-size-proto-6)",
+            "berry-dark": "var(--usa-font-size-proto-6)",
+            "clay": "var(--usa-font-size-proto-6)",
+            "clay-dark": "var(--usa-font-size-proto-6)"
+        }
+    },
+    "--theme-font-size-proto-lg": {
+        "css": "--theme-font-size-proto-lg",
+        "path": "uswds-theme.theme.font-size.proto.lg",
+        "figma": "#-theme/font-size/proto/lg",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-font-size-proto-9)",
+        "modes": {
+            "default-dark": "var(--usa-font-size-proto-9)",
+            "project-theme": "var(--usa-font-size-proto-7)",
+            "project-theme-dark": "var(--usa-font-size-proto-7)",
+            "forest": "var(--usa-font-size-proto-9)",
+            "forest-dark": "var(--usa-font-size-proto-9)",
+            "lagoon": "var(--usa-font-size-proto-9)",
+            "lagoon-dark": "var(--usa-font-size-proto-9)",
+            "plum": "var(--usa-font-size-proto-9)",
+            "plum-dark": "var(--usa-font-size-proto-9)",
+            "berry": "var(--usa-font-size-proto-9)",
+            "berry-dark": "var(--usa-font-size-proto-9)",
+            "clay": "var(--usa-font-size-proto-9)",
+            "clay-dark": "var(--usa-font-size-proto-9)"
+        }
+    },
+    "--theme-font-size-proto-xl": {
+        "css": "--theme-font-size-proto-xl",
+        "path": "uswds-theme.theme.font-size.proto.xl",
+        "figma": "#-theme/font-size/proto/xl",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-font-size-proto-12)",
+        "modes": {
+            "default-dark": "var(--usa-font-size-proto-12)",
+            "project-theme": "var(--usa-font-size-proto-12)",
+            "project-theme-dark": "var(--usa-font-size-proto-12)",
+            "forest": "var(--usa-font-size-proto-12)",
+            "forest-dark": "var(--usa-font-size-proto-12)",
+            "lagoon": "var(--usa-font-size-proto-12)",
+            "lagoon-dark": "var(--usa-font-size-proto-12)",
+            "plum": "var(--usa-font-size-proto-12)",
+            "plum-dark": "var(--usa-font-size-proto-12)",
+            "berry": "var(--usa-font-size-proto-12)",
+            "berry-dark": "var(--usa-font-size-proto-12)",
+            "clay": "var(--usa-font-size-proto-12)",
+            "clay-dark": "var(--usa-font-size-proto-12)"
+        }
+    },
+    "--theme-font-size-proto-2xl": {
+        "css": "--theme-font-size-proto-2xl",
+        "path": "uswds-theme.theme.font-size.proto.2xl",
+        "figma": "#-theme/font-size/proto/2xl",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-font-size-proto-14)",
+        "modes": {
+            "default-dark": "var(--usa-font-size-proto-14)",
+            "project-theme": "var(--usa-font-size-proto-14)",
+            "project-theme-dark": "var(--usa-font-size-proto-14)",
+            "forest": "var(--usa-font-size-proto-14)",
+            "forest-dark": "var(--usa-font-size-proto-14)",
+            "lagoon": "var(--usa-font-size-proto-14)",
+            "lagoon-dark": "var(--usa-font-size-proto-14)",
+            "plum": "var(--usa-font-size-proto-14)",
+            "plum-dark": "var(--usa-font-size-proto-14)",
+            "berry": "var(--usa-font-size-proto-14)",
+            "berry-dark": "var(--usa-font-size-proto-14)",
+            "clay": "var(--usa-font-size-proto-14)",
+            "clay-dark": "var(--usa-font-size-proto-14)"
+        }
+    },
+    "--theme-font-size-proto-3xl": {
+        "css": "--theme-font-size-proto-3xl",
+        "path": "uswds-theme.theme.font-size.proto.3xl",
+        "figma": "#-theme/font-size/proto/3xl",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-font-size-proto-15)",
+        "modes": {
+            "default-dark": "var(--usa-font-size-proto-15)",
+            "project-theme": "var(--usa-font-size-proto-15)",
+            "project-theme-dark": "var(--usa-font-size-proto-15)",
+            "forest": "var(--usa-font-size-proto-15)",
+            "forest-dark": "var(--usa-font-size-proto-15)",
+            "lagoon": "var(--usa-font-size-proto-15)",
+            "lagoon-dark": "var(--usa-font-size-proto-15)",
+            "plum": "var(--usa-font-size-proto-15)",
+            "plum-dark": "var(--usa-font-size-proto-15)",
+            "berry": "var(--usa-font-size-proto-15)",
+            "berry-dark": "var(--usa-font-size-proto-15)",
+            "clay": "var(--usa-font-size-proto-15)",
+            "clay-dark": "var(--usa-font-size-proto-15)"
+        }
+    },
+    "--theme-font-weight-thin": {
+        "css": "--theme-font-weight-thin",
+        "path": "uswds-theme.theme.font-weight.thin",
+        "figma": "#-theme/font-weight/thin",
+        "collection": "uswds-theme",
+        "type": "fontWeight",
+        "value": "300",
+        "modes": {
+            "default-dark": "300",
+            "project-theme": "400",
+            "project-theme-dark": "400",
+            "forest": "300",
+            "forest-dark": "300",
+            "lagoon": "300",
+            "lagoon-dark": "300",
+            "plum": "300",
+            "plum-dark": "300",
+            "berry": "300",
+            "berry-dark": "300",
+            "clay": "300",
+            "clay-dark": "300"
+        }
+    },
+    "--theme-font-weight-light": {
+        "css": "--theme-font-weight-light",
+        "path": "uswds-theme.theme.font-weight.light",
+        "figma": "#-theme/font-weight/light",
+        "collection": "uswds-theme",
+        "type": "fontWeight",
+        "value": "300",
+        "modes": {
+            "default-dark": "300",
+            "project-theme": "400",
+            "project-theme-dark": "400",
+            "forest": "300",
+            "forest-dark": "300",
+            "lagoon": "300",
+            "lagoon-dark": "300",
+            "plum": "300",
+            "plum-dark": "300",
+            "berry": "300",
+            "berry-dark": "300",
+            "clay": "300",
+            "clay-dark": "300"
+        }
+    },
+    "--theme-font-weight-normal": {
+        "css": "--theme-font-weight-normal",
+        "path": "uswds-theme.theme.font-weight.normal",
+        "figma": "#-theme/font-weight/normal",
+        "collection": "uswds-theme",
+        "type": "fontWeight",
+        "value": "400",
+        "modes": {
+            "default-dark": "400",
+            "project-theme": "400",
+            "project-theme-dark": "400",
+            "forest": "400",
+            "forest-dark": "400",
+            "lagoon": "400",
+            "lagoon-dark": "400",
+            "plum": "400",
+            "plum-dark": "400",
+            "berry": "400",
+            "berry-dark": "400",
+            "clay": "400",
+            "clay-dark": "400"
+        }
+    },
+    "--theme-font-weight-semibold": {
+        "css": "--theme-font-weight-semibold",
+        "path": "uswds-theme.theme.font-weight.semibold",
+        "figma": "#-theme/font-weight/semibold",
+        "collection": "uswds-theme",
+        "type": "fontWeight",
+        "value": "700",
+        "modes": {
+            "default-dark": "700",
+            "project-theme": "800",
+            "project-theme-dark": "800",
+            "forest": "700",
+            "forest-dark": "700",
+            "lagoon": "700",
+            "lagoon-dark": "700",
+            "plum": "700",
+            "plum-dark": "700",
+            "berry": "700",
+            "berry-dark": "700",
+            "clay": "700",
+            "clay-dark": "700"
+        }
+    },
+    "--theme-font-weight-bold": {
+        "css": "--theme-font-weight-bold",
+        "path": "uswds-theme.theme.font-weight.bold",
+        "figma": "#-theme/font-weight/bold",
+        "collection": "uswds-theme",
+        "type": "fontWeight",
+        "value": "700",
+        "modes": {
+            "default-dark": "700",
+            "project-theme": "800",
+            "project-theme-dark": "800",
+            "forest": "700",
+            "forest-dark": "700",
+            "lagoon": "700",
+            "lagoon-dark": "700",
+            "plum": "700",
+            "plum-dark": "700",
+            "berry": "700",
+            "berry-dark": "700",
+            "clay": "700",
+            "clay-dark": "700"
+        }
+    },
+    "--theme-font-weight-heavy": {
+        "css": "--theme-font-weight-heavy",
+        "path": "uswds-theme.theme.font-weight.heavy",
+        "figma": "#-theme/font-weight/heavy",
+        "collection": "uswds-theme",
+        "type": "fontWeight",
+        "value": "700",
+        "modes": {
+            "default-dark": "700",
+            "project-theme": "800",
+            "project-theme-dark": "800",
+            "forest": "700",
+            "forest-dark": "700",
+            "lagoon": "700",
+            "lagoon-dark": "700",
+            "plum": "700",
+            "plum-dark": "700",
+            "berry": "700",
+            "berry-dark": "700",
+            "clay": "700",
+            "clay-dark": "700"
+        }
+    },
+    "--theme-page-background-color": {
+        "css": "--theme-page-background-color",
+        "path": "uswds-theme.theme.page.background-color",
+        "figma": "#-theme/page/background-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-color-ink-reverse)",
+        "modes": {
+            "default-dark": "var(--theme-color-ink-reverse)",
+            "project-theme": "var(--theme-color-ink-reverse)",
+            "project-theme-dark": "var(--theme-color-ink-reverse)",
+            "forest": "var(--theme-color-ink-reverse)",
+            "forest-dark": "var(--theme-color-ink-reverse)",
+            "lagoon": "var(--theme-color-ink-reverse)",
+            "lagoon-dark": "var(--theme-color-ink-reverse)",
+            "plum": "var(--theme-color-ink-reverse)",
+            "plum-dark": "var(--theme-color-ink-reverse)",
+            "berry": "var(--theme-color-ink-reverse)",
+            "berry-dark": "var(--theme-color-ink-reverse)",
+            "clay": "var(--theme-color-ink-reverse)",
+            "clay-dark": "var(--theme-color-ink-reverse)"
+        }
+    },
+    "--theme-page-text-color": {
+        "css": "--theme-page-text-color",
+        "path": "uswds-theme.theme.page.text-color",
+        "figma": "#-theme/page/text-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-color-base-darkest)",
+        "modes": {
+            "default-dark": "var(--general-usa-color-white)",
+            "project-theme": "var(--theme-color-base-darkest)",
+            "project-theme-dark": "var(--general-usa-color-white)",
+            "forest": "var(--theme-color-base-darkest)",
+            "forest-dark": "var(--general-usa-color-white)",
+            "lagoon": "var(--theme-color-base-darkest)",
+            "lagoon-dark": "var(--general-usa-color-white)",
+            "plum": "var(--theme-color-base-darkest)",
+            "plum-dark": "var(--general-usa-color-white)",
+            "berry": "var(--theme-color-base-darkest)",
+            "berry-dark": "var(--general-usa-color-white)",
+            "clay": "var(--theme-color-base-darkest)",
+            "clay-dark": "var(--general-usa-color-white)"
+        }
+    },
+    "--theme-page-text-color-on-dark": {
+        "css": "--theme-page-text-color-on-dark",
+        "path": "uswds-theme.theme.page.text-color-on-dark",
+        "figma": "#-theme/page/text-color-on-dark",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--general-usa-color-white)",
+        "modes": {
+            "default-dark": "var(--general-usa-color-white)",
+            "project-theme": "var(--general-usa-color-white)",
+            "project-theme-dark": "var(--general-usa-color-white)",
+            "forest": "var(--general-usa-color-white)",
+            "forest-dark": "var(--general-usa-color-white)",
+            "lagoon": "var(--general-usa-color-white)",
+            "lagoon-dark": "var(--general-usa-color-white)",
+            "plum": "var(--general-usa-color-white)",
+            "plum-dark": "var(--general-usa-color-white)",
+            "berry": "var(--general-usa-color-white)",
+            "berry-dark": "var(--general-usa-color-white)",
+            "clay": "var(--general-usa-color-white)",
+            "clay-dark": "var(--general-usa-color-white)"
+        }
+    },
+    "--theme-page-margins-breakpoint": {
+        "css": "--theme-page-margins-breakpoint",
+        "path": "uswds-theme.theme.page.margins.breakpoint",
+        "figma": "#-theme/page/margins/breakpoint",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--spacing-usa-spacing-desktop)",
+        "modes": {
+            "default-dark": "var(--spacing-usa-spacing-desktop)",
+            "project-theme": "var(--spacing-usa-spacing-desktop)",
+            "project-theme-dark": "var(--spacing-usa-spacing-desktop)",
+            "forest": "var(--spacing-usa-spacing-desktop)",
+            "forest-dark": "var(--spacing-usa-spacing-desktop)",
+            "lagoon": "var(--spacing-usa-spacing-desktop)",
+            "lagoon-dark": "var(--spacing-usa-spacing-desktop)",
+            "plum": "var(--spacing-usa-spacing-desktop)",
+            "plum-dark": "var(--spacing-usa-spacing-desktop)",
+            "berry": "var(--spacing-usa-spacing-desktop)",
+            "berry-dark": "var(--spacing-usa-spacing-desktop)",
+            "clay": "var(--spacing-usa-spacing-desktop)",
+            "clay-dark": "var(--spacing-usa-spacing-desktop)"
+        }
+    },
+    "--theme-page-margins-mobile-width": {
+        "css": "--theme-page-margins-mobile-width",
+        "path": "uswds-theme.theme.page.margins.mobile-width",
+        "figma": "#-theme/page/margins/mobile-width",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--spacing-usa-spacing-2)",
+        "modes": {
+            "default-dark": "var(--spacing-usa-spacing-2)",
+            "project-theme": "var(--spacing-usa-spacing-2)",
+            "project-theme-dark": "var(--spacing-usa-spacing-2)",
+            "forest": "var(--spacing-usa-spacing-2)",
+            "forest-dark": "var(--spacing-usa-spacing-2)",
+            "lagoon": "var(--spacing-usa-spacing-2)",
+            "lagoon-dark": "var(--spacing-usa-spacing-2)",
+            "plum": "var(--spacing-usa-spacing-2)",
+            "plum-dark": "var(--spacing-usa-spacing-2)",
+            "berry": "var(--spacing-usa-spacing-2)",
+            "berry-dark": "var(--spacing-usa-spacing-2)",
+            "clay": "var(--spacing-usa-spacing-2)",
+            "clay-dark": "var(--spacing-usa-spacing-2)"
+        }
+    },
+    "--theme-page-margins-width": {
+        "css": "--theme-page-margins-width",
+        "path": "uswds-theme.theme.page.margins.width",
+        "figma": "#-theme/page/margins/width",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--spacing-usa-spacing-4)",
+        "modes": {
+            "default-dark": "var(--spacing-usa-spacing-4)",
+            "project-theme": "var(--spacing-usa-spacing-4)",
+            "project-theme-dark": "var(--spacing-usa-spacing-4)",
+            "forest": "var(--spacing-usa-spacing-4)",
+            "forest-dark": "var(--spacing-usa-spacing-4)",
+            "lagoon": "var(--spacing-usa-spacing-4)",
+            "lagoon-dark": "var(--spacing-usa-spacing-4)",
+            "plum": "var(--spacing-usa-spacing-4)",
+            "plum-dark": "var(--spacing-usa-spacing-4)",
+            "berry": "var(--spacing-usa-spacing-4)",
+            "berry-dark": "var(--spacing-usa-spacing-4)",
+            "clay": "var(--spacing-usa-spacing-4)",
+            "clay-dark": "var(--spacing-usa-spacing-4)"
+        }
+    },
+    "--theme-global-focus-color": {
+        "css": "--theme-global-focus-color",
+        "path": "uswds-theme.theme.global.focus-color",
+        "figma": "#-theme/global/focus-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--usa-color-blue-40v)",
+        "modes": {
+            "default-dark": "var(--usa-color-blue-40v)",
+            "project-theme": "var(--theme-color-primary-vivid)",
+            "project-theme-dark": "var(--theme-color-primary-vivid)",
+            "forest": "var(--usa-color-green-cool-40v)",
+            "forest-dark": "var(--usa-color-green-cool-40v)",
+            "lagoon": "var(--usa-color-mint-cool-40v)",
+            "lagoon-dark": "var(--usa-color-mint-cool-40v)",
+            "plum": "var(--usa-color-violet-40v)",
+            "plum-dark": "var(--usa-color-violet-40v)",
+            "berry": "var(--usa-color-magenta-40v)",
+            "berry-dark": "var(--usa-color-magenta-40v)",
+            "clay": "var(--usa-color-orange-40v)",
+            "clay-dark": "var(--usa-color-orange-40v)"
+        }
+    },
+    "--theme-global-focus-width": {
+        "css": "--theme-global-focus-width",
+        "path": "uswds-theme.theme.global.focus-width",
+        "figma": "#-theme/global/focus-width",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-05)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-05)",
+            "project-theme": "var(--usa-spacing-05)",
+            "project-theme-dark": "var(--usa-spacing-05)",
+            "forest": "var(--usa-spacing-05)",
+            "forest-dark": "var(--usa-spacing-05)",
+            "lagoon": "var(--usa-spacing-05)",
+            "lagoon-dark": "var(--usa-spacing-05)",
+            "plum": "var(--usa-spacing-05)",
+            "plum-dark": "var(--usa-spacing-05)",
+            "berry": "var(--usa-spacing-05)",
+            "berry-dark": "var(--usa-spacing-05)",
+            "clay": "var(--usa-spacing-05)",
+            "clay-dark": "var(--usa-spacing-05)"
+        }
+    },
+    "--theme-global-focus-style": {
+        "css": "--theme-global-focus-style",
+        "path": "uswds-theme.theme.global.focus-style",
+        "figma": "#-theme/global/focus-style",
+        "collection": "uswds-theme",
+        "type": "string",
+        "value": "solid",
+        "modes": {
+            "default-dark": "solid",
+            "project-theme": "solid",
+            "project-theme-dark": "solid",
+            "forest": "solid",
+            "forest-dark": "solid",
+            "lagoon": "solid",
+            "lagoon-dark": "solid",
+            "plum": "solid",
+            "plum-dark": "solid",
+            "berry": "solid",
+            "berry-dark": "solid",
+            "clay": "solid",
+            "clay-dark": "solid"
+        }
+    },
+    "--component-accordion-background-color": {
+        "css": "--component-accordion-background-color",
+        "path": "uswds-theme.component.accordion.background-color",
+        "figma": "@-component/accordion/background-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-body-background-color)",
+        "modes": {
+            "default-dark": "var(--theme-body-background-color)",
+            "project-theme": "var(--theme-body-background-color)",
+            "project-theme-dark": "var(--theme-body-background-color)",
+            "forest": "var(--theme-body-background-color)",
+            "forest-dark": "var(--theme-body-background-color)",
+            "lagoon": "var(--theme-body-background-color)",
+            "lagoon-dark": "var(--theme-body-background-color)",
+            "plum": "var(--theme-body-background-color)",
+            "plum-dark": "var(--theme-body-background-color)",
+            "berry": "var(--theme-body-background-color)",
+            "berry-dark": "var(--theme-body-background-color)",
+            "clay": "var(--theme-body-background-color)",
+            "clay-dark": "var(--theme-body-background-color)"
+        }
+    },
+    "--component-accordion-font-family": {
+        "css": "--component-accordion-font-family",
+        "path": "uswds-theme.component.accordion.font-family",
+        "figma": "@-component/accordion/font-family",
+        "collection": "uswds-theme",
+        "type": "fontFamily",
+        "value": "var(--usa-font-family-body)",
+        "modes": {
+            "default-dark": "var(--usa-font-family-body)",
+            "project-theme": "var(--usa-font-family-heading)",
+            "project-theme-dark": "var(--usa-font-family-heading)",
+            "forest": "var(--usa-font-family-body)",
+            "forest-dark": "var(--usa-font-family-body)",
+            "lagoon": "var(--usa-font-family-body)",
+            "lagoon-dark": "var(--usa-font-family-body)",
+            "plum": "var(--usa-font-family-body)",
+            "plum-dark": "var(--usa-font-family-body)",
+            "berry": "var(--usa-font-family-body)",
+            "berry-dark": "var(--usa-font-family-body)",
+            "clay": "var(--usa-font-family-body)",
+            "clay-dark": "var(--usa-font-family-body)"
+        }
+    },
+    "--component-accordion-font-size": {
+        "css": "--component-accordion-font-size",
+        "path": "uswds-theme.component.accordion.font-size",
+        "figma": "@-component/accordion/font-size",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--theme-font-size-body-sm)",
+        "modes": {
+            "default-dark": "var(--theme-font-size-body-sm)",
+            "project-theme": "var(--theme-font-size-heading-sm)",
+            "project-theme-dark": "var(--theme-font-size-heading-sm)",
+            "forest": "var(--theme-font-size-body-sm)",
+            "forest-dark": "var(--theme-font-size-body-sm)",
+            "lagoon": "var(--theme-font-size-body-sm)",
+            "lagoon-dark": "var(--theme-font-size-body-sm)",
+            "plum": "var(--theme-font-size-body-sm)",
+            "plum-dark": "var(--theme-font-size-body-sm)",
+            "berry": "var(--theme-font-size-body-sm)",
+            "berry-dark": "var(--theme-font-size-body-sm)",
+            "clay": "var(--theme-font-size-body-sm)",
+            "clay-dark": "var(--theme-font-size-body-sm)"
+        }
+    },
+    "--component-accordion-border-color": {
+        "css": "--component-accordion-border-color",
+        "path": "uswds-theme.component.accordion.border.color",
+        "figma": "@-component/accordion/border/color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--component-accordion-button-background-color)",
+        "modes": {
+            "default-dark": "var(--component-accordion-button-background-color)",
+            "project-theme": "var(--component-accordion-button-background-color)",
+            "project-theme-dark": "var(--component-accordion-button-background-color)",
+            "forest": "var(--component-accordion-button-background-color)",
+            "forest-dark": "var(--component-accordion-button-background-color)",
+            "lagoon": "var(--component-accordion-button-background-color)",
+            "lagoon-dark": "var(--component-accordion-button-background-color)",
+            "plum": "var(--component-accordion-button-background-color)",
+            "plum-dark": "var(--component-accordion-button-background-color)",
+            "berry": "var(--component-accordion-button-background-color)",
+            "berry-dark": "var(--component-accordion-button-background-color)",
+            "clay": "var(--component-accordion-button-background-color)",
+            "clay-dark": "var(--component-accordion-button-background-color)"
+        }
+    },
+    "--component-accordion-border-width": {
+        "css": "--component-accordion-border-width",
+        "path": "uswds-theme.component.accordion.border.width",
+        "figma": "@-component/accordion/border/width",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--spacing-usa-spacing-05)",
+        "modes": {
+            "default-dark": "var(--spacing-usa-spacing-05)",
+            "project-theme": "var(--spacing-usa-spacing-05)",
+            "project-theme-dark": "var(--spacing-usa-spacing-05)",
+            "forest": "var(--spacing-usa-spacing-05)",
+            "forest-dark": "var(--spacing-usa-spacing-05)",
+            "lagoon": "var(--spacing-usa-spacing-05)",
+            "lagoon-dark": "var(--spacing-usa-spacing-05)",
+            "plum": "var(--spacing-usa-spacing-05)",
+            "plum-dark": "var(--spacing-usa-spacing-05)",
+            "berry": "var(--spacing-usa-spacing-05)",
+            "berry-dark": "var(--spacing-usa-spacing-05)",
+            "clay": "var(--spacing-usa-spacing-05)",
+            "clay-dark": "var(--spacing-usa-spacing-05)"
+        }
+    },
+    "--component-accordion-button-background-color": {
+        "css": "--component-accordion-button-background-color",
+        "path": "uswds-theme.component.accordion.button.background-color",
+        "figma": "@-component/accordion/button/background-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-color-base-lightest)",
+        "modes": {
+            "default-dark": "var(--theme-color-base-lightest)",
+            "project-theme": "var(--theme-color-primary-light)",
+            "project-theme-dark": "var(--theme-color-primary-light)",
+            "forest": "var(--theme-color-base-lightest)",
+            "forest-dark": "var(--theme-color-base-lightest)",
+            "lagoon": "var(--theme-color-base-lightest)",
+            "lagoon-dark": "var(--theme-color-base-lightest)",
+            "plum": "var(--theme-color-base-lightest)",
+            "plum-dark": "var(--theme-color-base-lightest)",
+            "berry": "var(--theme-color-base-lightest)",
+            "berry-dark": "var(--theme-color-base-lightest)",
+            "clay": "var(--theme-color-base-lightest)",
+            "clay-dark": "var(--theme-color-base-lightest)"
+        }
+    },
+    "--component-accordion-button-text-color": {
+        "css": "--component-accordion-button-text-color",
+        "path": "uswds-theme.component.accordion.button.text-color",
+        "figma": "@-component/accordion/button/text-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-color-ink)",
+        "modes": {
+            "default-dark": "var(--theme-color-ink)",
+            "project-theme": "var(--theme-color-ink)",
+            "project-theme-dark": "var(--theme-color-ink)",
+            "forest": "var(--theme-color-ink)",
+            "forest-dark": "var(--theme-color-ink)",
+            "lagoon": "var(--theme-color-ink)",
+            "lagoon-dark": "var(--theme-color-ink)",
+            "plum": "var(--theme-color-ink)",
+            "plum-dark": "var(--theme-color-ink)",
+            "berry": "var(--theme-color-ink)",
+            "berry-dark": "var(--theme-color-ink)",
+            "clay": "var(--theme-color-ink)",
+            "clay-dark": "var(--theme-color-ink)"
+        }
+    },
+    "--component-accordion-button-padding-y": {
+        "css": "--component-accordion-button-padding-y",
+        "path": "uswds-theme.component.accordion.button.padding-y",
+        "figma": "@-component/accordion/button/padding-y",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--spacing-usa-spacing-2)",
+        "modes": {
+            "default-dark": "var(--spacing-usa-spacing-2)",
+            "project-theme": "var(--spacing-usa-spacing-2)",
+            "project-theme-dark": "var(--spacing-usa-spacing-2)",
+            "forest": "var(--spacing-usa-spacing-2)",
+            "forest-dark": "var(--spacing-usa-spacing-2)",
+            "lagoon": "var(--spacing-usa-spacing-2)",
+            "lagoon-dark": "var(--spacing-usa-spacing-2)",
+            "plum": "var(--spacing-usa-spacing-2)",
+            "plum-dark": "var(--spacing-usa-spacing-2)",
+            "berry": "var(--spacing-usa-spacing-2)",
+            "berry-dark": "var(--spacing-usa-spacing-2)",
+            "clay": "var(--spacing-usa-spacing-2)",
+            "clay-dark": "var(--spacing-usa-spacing-2)"
+        }
+    },
+    "--component-accordion-button-padding-y-thin": {
+        "css": "--component-accordion-button-padding-y-thin",
+        "path": "uswds-theme.component.accordion.button.padding-y-thin",
+        "figma": "@-component/accordion/button/padding-y-thin",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--spacing-usa-spacing-1)",
+        "modes": {
+            "default-dark": "var(--spacing-usa-spacing-1)",
+            "project-theme": "var(--spacing-usa-spacing-1)",
+            "project-theme-dark": "var(--spacing-usa-spacing-1)",
+            "forest": "var(--spacing-usa-spacing-1)",
+            "forest-dark": "var(--spacing-usa-spacing-1)",
+            "lagoon": "var(--spacing-usa-spacing-1)",
+            "lagoon-dark": "var(--spacing-usa-spacing-1)",
+            "plum": "var(--spacing-usa-spacing-1)",
+            "plum-dark": "var(--spacing-usa-spacing-1)",
+            "berry": "var(--spacing-usa-spacing-1)",
+            "berry-dark": "var(--spacing-usa-spacing-1)",
+            "clay": "var(--spacing-usa-spacing-1)",
+            "clay-dark": "var(--spacing-usa-spacing-1)"
+        }
+    },
+    "--component-accordion-details-text-color": {
+        "css": "--component-accordion-details-text-color",
+        "path": "uswds-theme.component.accordion.details.text-color",
+        "figma": "@-component/accordion/details/text-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-color-ink)",
+        "modes": {
+            "default-dark": "var(--theme-color-ink)",
+            "project-theme": "var(--theme-color-ink)",
+            "project-theme-dark": "var(--theme-color-ink)",
+            "forest": "var(--theme-color-ink)",
+            "forest-dark": "var(--theme-color-ink)",
+            "lagoon": "var(--theme-color-ink)",
+            "lagoon-dark": "var(--theme-color-ink)",
+            "plum": "var(--theme-color-ink)",
+            "plum-dark": "var(--theme-color-ink)",
+            "berry": "var(--theme-color-ink)",
+            "berry-dark": "var(--theme-color-ink)",
+            "clay": "var(--theme-color-ink)",
+            "clay-dark": "var(--theme-color-ink)"
+        }
+    },
+    "--component-alert-bar-width": {
+        "css": "--component-alert-bar-width",
+        "path": "uswds-theme.component.alert.bar-width",
+        "figma": "@-component/alert/bar-width",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--spacing-usa-spacing-1)",
+        "modes": {
+            "default-dark": "var(--spacing-usa-spacing-1)",
+            "project-theme": "var(--spacing-usa-spacing-1)",
+            "project-theme-dark": "var(--spacing-usa-spacing-1)",
+            "forest": "var(--spacing-usa-spacing-1)",
+            "forest-dark": "var(--spacing-usa-spacing-1)",
+            "lagoon": "var(--spacing-usa-spacing-1)",
+            "lagoon-dark": "var(--spacing-usa-spacing-1)",
+            "plum": "var(--spacing-usa-spacing-1)",
+            "plum-dark": "var(--spacing-usa-spacing-1)",
+            "berry": "var(--spacing-usa-spacing-1)",
+            "berry-dark": "var(--spacing-usa-spacing-1)",
+            "clay": "var(--spacing-usa-spacing-1)",
+            "clay-dark": "var(--spacing-usa-spacing-1)"
+        }
+    },
+    "--component-alert-font-family": {
+        "css": "--component-alert-font-family",
+        "path": "uswds-theme.component.alert.font-family",
+        "figma": "@-component/alert/font-family",
+        "collection": "uswds-theme",
+        "type": "fontFamily",
+        "value": "var(--usa-font-family-ui)",
+        "modes": {
+            "default-dark": "var(--usa-font-family-ui)",
+            "project-theme": "var(--usa-font-family-ui)",
+            "project-theme-dark": "var(--usa-font-family-ui)",
+            "forest": "var(--usa-font-family-ui)",
+            "forest-dark": "var(--usa-font-family-ui)",
+            "lagoon": "var(--usa-font-family-ui)",
+            "lagoon-dark": "var(--usa-font-family-ui)",
+            "plum": "var(--usa-font-family-ui)",
+            "plum-dark": "var(--usa-font-family-ui)",
+            "berry": "var(--usa-font-family-ui)",
+            "berry-dark": "var(--usa-font-family-ui)",
+            "clay": "var(--usa-font-family-ui)",
+            "clay-dark": "var(--usa-font-family-ui)"
+        }
+    },
+    "--component-alert-icon-size": {
+        "css": "--component-alert-icon-size",
+        "path": "uswds-theme.component.alert.icon-size",
+        "figma": "@-component/alert/icon-size",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--spacing-usa-spacing-4)",
+        "modes": {
+            "default-dark": "var(--spacing-usa-spacing-4)",
+            "project-theme": "var(--local-xx-spacing-4)",
+            "project-theme-dark": "var(--local-xx-spacing-4)",
+            "forest": "var(--spacing-usa-spacing-4)",
+            "forest-dark": "var(--spacing-usa-spacing-4)",
+            "lagoon": "var(--spacing-usa-spacing-4)",
+            "lagoon-dark": "var(--spacing-usa-spacing-4)",
+            "plum": "var(--spacing-usa-spacing-4)",
+            "plum-dark": "var(--spacing-usa-spacing-4)",
+            "berry": "var(--spacing-usa-spacing-4)",
+            "berry-dark": "var(--spacing-usa-spacing-4)",
+            "clay": "var(--spacing-usa-spacing-4)",
+            "clay-dark": "var(--spacing-usa-spacing-4)"
+        }
+    },
+    "--component-alert-padding-x": {
+        "css": "--component-alert-padding-x",
+        "path": "uswds-theme.component.alert.padding-x",
+        "figma": "@-component/alert/padding-x",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-205)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-205)",
+            "project-theme": "var(--spacing-usa-spacing-205)",
+            "project-theme-dark": "var(--spacing-usa-spacing-205)",
+            "forest": "var(--usa-spacing-205)",
+            "forest-dark": "var(--usa-spacing-205)",
+            "lagoon": "var(--usa-spacing-205)",
+            "lagoon-dark": "var(--usa-spacing-205)",
+            "plum": "var(--usa-spacing-205)",
+            "plum-dark": "var(--usa-spacing-205)",
+            "berry": "var(--usa-spacing-205)",
+            "berry-dark": "var(--usa-spacing-205)",
+            "clay": "var(--usa-spacing-205)",
+            "clay-dark": "var(--usa-spacing-205)"
+        }
+    },
+    "--component-alert-padding-y": {
+        "css": "--component-alert-padding-y",
+        "path": "uswds-theme.component.alert.padding-y",
+        "figma": "@-component/alert/padding-y",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--spacing-usa-spacing-2)",
+        "modes": {
+            "default-dark": "var(--spacing-usa-spacing-2)",
+            "project-theme": "var(--spacing-usa-spacing-2)",
+            "project-theme-dark": "var(--spacing-usa-spacing-2)",
+            "forest": "var(--spacing-usa-spacing-2)",
+            "forest-dark": "var(--spacing-usa-spacing-2)",
+            "lagoon": "var(--spacing-usa-spacing-2)",
+            "lagoon-dark": "var(--spacing-usa-spacing-2)",
+            "plum": "var(--spacing-usa-spacing-2)",
+            "plum-dark": "var(--spacing-usa-spacing-2)",
+            "berry": "var(--spacing-usa-spacing-2)",
+            "berry-dark": "var(--spacing-usa-spacing-2)",
+            "clay": "var(--spacing-usa-spacing-2)",
+            "clay-dark": "var(--spacing-usa-spacing-2)"
+        }
+    },
+    "--component-alert-text-color": {
+        "css": "--component-alert-text-color",
+        "path": "uswds-theme.component.alert.text-color",
+        "figma": "@-component/alert/text-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-page-text-color)",
+        "modes": {
+            "default-dark": "var(--theme-page-text-color)",
+            "project-theme": "var(--theme-page-text-color)",
+            "project-theme-dark": "var(--theme-page-text-color)",
+            "forest": "var(--theme-page-text-color)",
+            "forest-dark": "var(--theme-page-text-color)",
+            "lagoon": "var(--theme-page-text-color)",
+            "lagoon-dark": "var(--theme-page-text-color)",
+            "plum": "var(--theme-page-text-color)",
+            "plum-dark": "var(--theme-page-text-color)",
+            "berry": "var(--theme-page-text-color)",
+            "berry-dark": "var(--theme-page-text-color)",
+            "clay": "var(--theme-page-text-color)",
+            "clay-dark": "var(--theme-page-text-color)"
+        }
+    },
+    "--component-alert-link-color": {
+        "css": "--component-alert-link-color",
+        "path": "uswds-theme.component.alert.link-color",
+        "figma": "@-component/alert/link-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--component-link-color)",
+        "modes": {
+            "default-dark": "var(--component-link-color)",
+            "project-theme": "var(--component-link-color)",
+            "project-theme-dark": "var(--component-link-color)",
+            "forest": "var(--component-link-color)",
+            "forest-dark": "var(--component-link-color)",
+            "lagoon": "var(--component-link-color)",
+            "lagoon-dark": "var(--component-link-color)",
+            "plum": "var(--component-link-color)",
+            "plum-dark": "var(--component-link-color)",
+            "berry": "var(--component-link-color)",
+            "berry-dark": "var(--component-link-color)",
+            "clay": "var(--component-link-color)",
+            "clay-dark": "var(--component-link-color)"
+        }
+    },
+    "--component-banner-background-color": {
+        "css": "--component-banner-background-color",
+        "path": "uswds-theme.component.banner.background-color",
+        "figma": "@-component/banner/background-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-color-base-lightest)",
+        "modes": {
+            "default-dark": "var(--theme-color-base-lightest)",
+            "project-theme": "var(--theme-color-base-lightest)",
+            "project-theme-dark": "var(--theme-color-base-lightest)",
+            "forest": "var(--theme-color-base-lightest)",
+            "forest-dark": "var(--theme-color-base-lightest)",
+            "lagoon": "var(--theme-color-base-lightest)",
+            "lagoon-dark": "var(--theme-color-base-lightest)",
+            "plum": "var(--theme-color-base-lightest)",
+            "plum-dark": "var(--theme-color-base-lightest)",
+            "berry": "var(--theme-color-base-lightest)",
+            "berry-dark": "var(--theme-color-base-lightest)",
+            "clay": "var(--theme-color-base-lightest)",
+            "clay-dark": "var(--theme-color-base-lightest)"
+        }
+    },
+    "--component-banner-font-family": {
+        "css": "--component-banner-font-family",
+        "path": "uswds-theme.component.banner.font-family",
+        "figma": "@-component/banner/font-family",
+        "collection": "uswds-theme",
+        "type": "fontFamily",
+        "value": "var(--usa-font-family-sans)",
+        "modes": {
+            "default-dark": "var(--usa-font-family-sans)",
+            "project-theme": "var(--usa-font-family-sans)",
+            "project-theme-dark": "var(--usa-font-family-sans)",
+            "forest": "var(--usa-font-family-sans)",
+            "forest-dark": "var(--usa-font-family-sans)",
+            "lagoon": "var(--usa-font-family-sans)",
+            "lagoon-dark": "var(--usa-font-family-sans)",
+            "plum": "var(--usa-font-family-sans)",
+            "plum-dark": "var(--usa-font-family-sans)",
+            "berry": "var(--usa-font-family-sans)",
+            "berry-dark": "var(--usa-font-family-sans)",
+            "clay": "var(--usa-font-family-sans)",
+            "clay-dark": "var(--usa-font-family-sans)"
+        }
+    },
+    "--component-banner-link-color": {
+        "css": "--component-banner-link-color",
+        "path": "uswds-theme.component.banner.link-color",
+        "figma": "@-component/banner/link-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--component-link-color)",
+        "modes": {
+            "default-dark": "var(--component-link-color)",
+            "project-theme": "var(--component-link-color)",
+            "project-theme-dark": "var(--component-link-color)",
+            "forest": "var(--component-link-color)",
+            "forest-dark": "var(--component-link-color)",
+            "lagoon": "var(--component-link-color)",
+            "lagoon-dark": "var(--component-link-color)",
+            "plum": "var(--component-link-color)",
+            "plum-dark": "var(--component-link-color)",
+            "berry": "var(--component-link-color)",
+            "berry-dark": "var(--component-link-color)",
+            "clay": "var(--component-link-color)",
+            "clay-dark": "var(--component-link-color)"
+        }
+    },
+    "--component-banner-max-width": {
+        "css": "--component-banner-max-width",
+        "path": "uswds-theme.component.banner.max-width",
+        "figma": "@-component/banner/max-width",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--spacing-usa-spacing-desktop)",
+        "modes": {
+            "default-dark": "var(--spacing-usa-spacing-desktop)",
+            "project-theme": "var(--spacing-usa-spacing-desktop)",
+            "project-theme-dark": "var(--spacing-usa-spacing-desktop)",
+            "forest": "var(--spacing-usa-spacing-desktop)",
+            "forest-dark": "var(--spacing-usa-spacing-desktop)",
+            "lagoon": "var(--spacing-usa-spacing-desktop)",
+            "lagoon-dark": "var(--spacing-usa-spacing-desktop)",
+            "plum": "var(--spacing-usa-spacing-desktop)",
+            "plum-dark": "var(--spacing-usa-spacing-desktop)",
+            "berry": "var(--spacing-usa-spacing-desktop)",
+            "berry-dark": "var(--spacing-usa-spacing-desktop)",
+            "clay": "var(--spacing-usa-spacing-desktop)",
+            "clay-dark": "var(--spacing-usa-spacing-desktop)"
+        }
+    },
+    "--component-banner-font-size": {
+        "css": "--component-banner-font-size",
+        "path": "uswds-theme.component.banner.font-size",
+        "figma": "@-component/banner/font-size",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-font-size-sans-1)",
+        "modes": {
+            "default-dark": "var(--usa-font-size-sans-1)",
+            "project-theme": "var(--usa-font-size-sans-1)",
+            "project-theme-dark": "var(--usa-font-size-sans-1)",
+            "forest": "var(--usa-font-size-sans-1)",
+            "forest-dark": "var(--usa-font-size-sans-1)",
+            "lagoon": "var(--usa-font-size-sans-1)",
+            "lagoon-dark": "var(--usa-font-size-sans-1)",
+            "plum": "var(--usa-font-size-sans-1)",
+            "plum-dark": "var(--usa-font-size-sans-1)",
+            "berry": "var(--usa-font-size-sans-1)",
+            "berry-dark": "var(--usa-font-size-sans-1)",
+            "clay": "var(--usa-font-size-sans-1)",
+            "clay-dark": "var(--usa-font-size-sans-1)"
+        }
+    },
+    "--component-banner-details-font-size": {
+        "css": "--component-banner-details-font-size",
+        "path": "uswds-theme.component.banner.details-font-size",
+        "figma": "@-component/banner/details-font-size",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-font-size-sans-4)",
+        "modes": {
+            "default-dark": "var(--usa-font-size-sans-4)",
+            "project-theme": "var(--usa-font-size-sans-4)",
+            "project-theme-dark": "var(--usa-font-size-sans-4)",
+            "forest": "var(--usa-font-size-sans-4)",
+            "forest-dark": "var(--usa-font-size-sans-4)",
+            "lagoon": "var(--usa-font-size-sans-4)",
+            "lagoon-dark": "var(--usa-font-size-sans-4)",
+            "plum": "var(--usa-font-size-sans-4)",
+            "plum-dark": "var(--usa-font-size-sans-4)",
+            "berry": "var(--usa-font-size-sans-4)",
+            "berry-dark": "var(--usa-font-size-sans-4)",
+            "clay": "var(--usa-font-size-sans-4)",
+            "clay-dark": "var(--usa-font-size-sans-4)"
+        }
+    },
+    "--component-banner-security-color": {
+        "css": "--component-banner-security-color",
+        "path": "uswds-theme.component.banner.security-color",
+        "figma": "@-component/banner/_security-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--usa-color-green-40v)",
+        "modes": {
+            "default-dark": "var(--usa-color-green-40v)",
+            "project-theme": "var(--usa-color-green-40v)",
+            "project-theme-dark": "var(--usa-color-green-40v)",
+            "forest": "var(--usa-color-green-40v)",
+            "forest-dark": "var(--usa-color-green-40v)",
+            "lagoon": "var(--usa-color-green-40v)",
+            "lagoon-dark": "var(--usa-color-green-40v)",
+            "plum": "var(--usa-color-green-40v)",
+            "plum-dark": "var(--usa-color-green-40v)",
+            "berry": "var(--usa-color-green-40v)",
+            "berry-dark": "var(--usa-color-green-40v)",
+            "clay": "var(--usa-color-green-40v)",
+            "clay-dark": "var(--usa-color-green-40v)"
+        }
+    },
+    "--component-banner-domain-color": {
+        "css": "--component-banner-domain-color",
+        "path": "uswds-theme.component.banner.domain-color",
+        "figma": "@-component/banner/_domain-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--usa-color-blue-50)",
+        "modes": {
+            "default-dark": "var(--usa-color-blue-50)",
+            "project-theme": "var(--usa-color-blue-50)",
+            "project-theme-dark": "var(--usa-color-blue-50)",
+            "forest": "var(--usa-color-blue-50)",
+            "forest-dark": "var(--usa-color-blue-50)",
+            "lagoon": "var(--usa-color-blue-50)",
+            "lagoon-dark": "var(--usa-color-blue-50)",
+            "plum": "var(--usa-color-blue-50)",
+            "plum-dark": "var(--usa-color-blue-50)",
+            "berry": "var(--usa-color-blue-50)",
+            "berry-dark": "var(--usa-color-blue-50)",
+            "clay": "var(--usa-color-blue-50)",
+            "clay-dark": "var(--usa-color-blue-50)"
+        }
+    },
+    "--component-breadcrumb-background-color": {
+        "css": "--component-breadcrumb-background-color",
+        "path": "uswds-theme.component.breadcrumb.background-color",
+        "figma": "@-component/breadcrumb/background-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--usa-color-none)",
+        "modes": {
+            "default-dark": "var(--usa-color-none)",
+            "project-theme": "var(--usa-color-none)",
+            "project-theme-dark": "var(--usa-color-none)",
+            "forest": "var(--usa-color-none)",
+            "forest-dark": "var(--usa-color-none)",
+            "lagoon": "var(--usa-color-none)",
+            "lagoon-dark": "var(--usa-color-none)",
+            "plum": "var(--usa-color-none)",
+            "plum-dark": "var(--usa-color-none)",
+            "berry": "var(--usa-color-none)",
+            "berry-dark": "var(--usa-color-none)",
+            "clay": "var(--usa-color-none)",
+            "clay-dark": "var(--usa-color-none)"
+        }
+    },
+    "--component-breadcrumb-font-family": {
+        "css": "--component-breadcrumb-font-family",
+        "path": "uswds-theme.component.breadcrumb.font-family",
+        "figma": "@-component/breadcrumb/font-family",
+        "collection": "uswds-theme",
+        "type": "fontFamily",
+        "value": "var(--usa-font-family-body)",
+        "modes": {
+            "default-dark": "var(--usa-font-family-body)",
+            "project-theme": "var(--usa-font-family-body)",
+            "project-theme-dark": "var(--usa-font-family-body)",
+            "forest": "var(--usa-font-family-body)",
+            "forest-dark": "var(--usa-font-family-body)",
+            "lagoon": "var(--usa-font-family-body)",
+            "lagoon-dark": "var(--usa-font-family-body)",
+            "plum": "var(--usa-font-family-body)",
+            "plum-dark": "var(--usa-font-family-body)",
+            "berry": "var(--usa-font-family-body)",
+            "berry-dark": "var(--usa-font-family-body)",
+            "clay": "var(--usa-font-family-body)",
+            "clay-dark": "var(--usa-font-family-body)"
+        }
+    },
+    "--component-breadcrumb-font-size": {
+        "css": "--component-breadcrumb-font-size",
+        "path": "uswds-theme.component.breadcrumb.font-size",
+        "figma": "@-component/breadcrumb/font-size",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--theme-font-size-body-sm)",
+        "modes": {
+            "default-dark": "var(--theme-font-size-body-sm)",
+            "project-theme": "var(--theme-font-size-body-sm)",
+            "project-theme-dark": "var(--theme-font-size-body-sm)",
+            "forest": "var(--theme-font-size-body-sm)",
+            "forest-dark": "var(--theme-font-size-body-sm)",
+            "lagoon": "var(--theme-font-size-body-sm)",
+            "lagoon-dark": "var(--theme-font-size-body-sm)",
+            "plum": "var(--theme-font-size-body-sm)",
+            "plum-dark": "var(--theme-font-size-body-sm)",
+            "berry": "var(--theme-font-size-body-sm)",
+            "berry-dark": "var(--theme-font-size-body-sm)",
+            "clay": "var(--theme-font-size-body-sm)",
+            "clay-dark": "var(--theme-font-size-body-sm)"
+        }
+    },
+    "--component-breadcrumb-link-color": {
+        "css": "--component-breadcrumb-link-color",
+        "path": "uswds-theme.component.breadcrumb.link-color",
+        "figma": "@-component/breadcrumb/link-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--component-link-color)",
+        "modes": {
+            "default-dark": "var(--component-link-color)",
+            "project-theme": "var(--component-link-color)",
+            "project-theme-dark": "var(--component-link-color)",
+            "forest": "var(--component-link-color)",
+            "forest-dark": "var(--component-link-color)",
+            "lagoon": "var(--component-link-color)",
+            "lagoon-dark": "var(--component-link-color)",
+            "plum": "var(--component-link-color)",
+            "plum-dark": "var(--component-link-color)",
+            "berry": "var(--component-link-color)",
+            "berry-dark": "var(--component-link-color)",
+            "clay": "var(--component-link-color)",
+            "clay-dark": "var(--component-link-color)"
+        }
+    },
+    "--component-breadcrumb-min-width": {
+        "css": "--component-breadcrumb-min-width",
+        "path": "uswds-theme.component.breadcrumb.min-width",
+        "figma": "@-component/breadcrumb/min-width",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-mobile-lg)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-mobile-lg)",
+            "project-theme": "var(--usa-spacing-mobile-lg)",
+            "project-theme-dark": "var(--usa-spacing-mobile-lg)",
+            "forest": "var(--usa-spacing-mobile-lg)",
+            "forest-dark": "var(--usa-spacing-mobile-lg)",
+            "lagoon": "var(--usa-spacing-mobile-lg)",
+            "lagoon-dark": "var(--usa-spacing-mobile-lg)",
+            "plum": "var(--usa-spacing-mobile-lg)",
+            "plum-dark": "var(--usa-spacing-mobile-lg)",
+            "berry": "var(--usa-spacing-mobile-lg)",
+            "berry-dark": "var(--usa-spacing-mobile-lg)",
+            "clay": "var(--usa-spacing-mobile-lg)",
+            "clay-dark": "var(--usa-spacing-mobile-lg)"
+        }
+    },
+    "--component-breadcrumb-padding-bottom": {
+        "css": "--component-breadcrumb-padding-bottom",
+        "path": "uswds-theme.component.breadcrumb.padding-bottom",
+        "figma": "@-component/breadcrumb/padding-bottom",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-2)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-2)",
+            "project-theme": "var(--usa-spacing-2)",
+            "project-theme-dark": "var(--usa-spacing-2)",
+            "forest": "var(--usa-spacing-2)",
+            "forest-dark": "var(--usa-spacing-2)",
+            "lagoon": "var(--usa-spacing-2)",
+            "lagoon-dark": "var(--usa-spacing-2)",
+            "plum": "var(--usa-spacing-2)",
+            "plum-dark": "var(--usa-spacing-2)",
+            "berry": "var(--usa-spacing-2)",
+            "berry-dark": "var(--usa-spacing-2)",
+            "clay": "var(--usa-spacing-2)",
+            "clay-dark": "var(--usa-spacing-2)"
+        }
+    },
+    "--component-breadcrumb-padding-top": {
+        "css": "--component-breadcrumb-padding-top",
+        "path": "uswds-theme.component.breadcrumb.padding-top",
+        "figma": "@-component/breadcrumb/padding-top",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-2)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-2)",
+            "project-theme": "var(--usa-spacing-2)",
+            "project-theme-dark": "var(--usa-spacing-2)",
+            "forest": "var(--usa-spacing-2)",
+            "forest-dark": "var(--usa-spacing-2)",
+            "lagoon": "var(--usa-spacing-2)",
+            "lagoon-dark": "var(--usa-spacing-2)",
+            "plum": "var(--usa-spacing-2)",
+            "plum-dark": "var(--usa-spacing-2)",
+            "berry": "var(--usa-spacing-2)",
+            "berry-dark": "var(--usa-spacing-2)",
+            "clay": "var(--usa-spacing-2)",
+            "clay-dark": "var(--usa-spacing-2)"
+        }
+    },
+    "--component-breadcrumb-padding-x": {
+        "css": "--component-breadcrumb-padding-x",
+        "path": "uswds-theme.component.breadcrumb.padding-x",
+        "figma": "@-component/breadcrumb/padding-x",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-0)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-0)",
+            "project-theme": "var(--usa-spacing-0)",
+            "project-theme-dark": "var(--usa-spacing-0)",
+            "forest": "var(--usa-spacing-0)",
+            "forest-dark": "var(--usa-spacing-0)",
+            "lagoon": "var(--usa-spacing-0)",
+            "lagoon-dark": "var(--usa-spacing-0)",
+            "plum": "var(--usa-spacing-0)",
+            "plum-dark": "var(--usa-spacing-0)",
+            "berry": "var(--usa-spacing-0)",
+            "berry-dark": "var(--usa-spacing-0)",
+            "clay": "var(--usa-spacing-0)",
+            "clay-dark": "var(--usa-spacing-0)"
+        }
+    },
+    "--component-breadcrumb-separator-color": {
+        "css": "--component-breadcrumb-separator-color",
+        "path": "uswds-theme.component.breadcrumb.separator-color",
+        "figma": "@-component/breadcrumb/separator-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-color-base-medium)",
+        "modes": {
+            "default-dark": "var(--theme-color-base-medium)",
+            "project-theme": "var(--theme-color-base-medium)",
+            "project-theme-dark": "var(--theme-color-base-medium)",
+            "forest": "var(--theme-color-base-medium)",
+            "forest-dark": "var(--theme-color-base-medium)",
+            "lagoon": "var(--theme-color-base-medium)",
+            "lagoon-dark": "var(--theme-color-base-medium)",
+            "plum": "var(--theme-color-base-medium)",
+            "plum-dark": "var(--theme-color-base-medium)",
+            "berry": "var(--theme-color-base-medium)",
+            "berry-dark": "var(--theme-color-base-medium)",
+            "clay": "var(--theme-color-base-medium)",
+            "clay-dark": "var(--theme-color-base-medium)"
+        }
+    },
+    "--component-breadcrumb-gap": {
+        "css": "--component-breadcrumb-gap",
+        "path": "uswds-theme.component.breadcrumb.gap",
+        "figma": "@-component/breadcrumb/_gap",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-1)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-1)",
+            "project-theme": "var(--usa-spacing-1)",
+            "project-theme-dark": "var(--usa-spacing-1)",
+            "forest": "var(--usa-spacing-1)",
+            "forest-dark": "var(--usa-spacing-1)",
+            "lagoon": "var(--usa-spacing-1)",
+            "lagoon-dark": "var(--usa-spacing-1)",
+            "plum": "var(--usa-spacing-1)",
+            "plum-dark": "var(--usa-spacing-1)",
+            "berry": "var(--usa-spacing-1)",
+            "berry-dark": "var(--usa-spacing-1)",
+            "clay": "var(--usa-spacing-1)",
+            "clay-dark": "var(--usa-spacing-1)"
+        }
+    },
+    "--component-breadcrumb-separator-size": {
+        "css": "--component-breadcrumb-separator-size",
+        "path": "uswds-theme.component.breadcrumb.separator-size",
+        "figma": "@-component/breadcrumb/_separator-size",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-2)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-2)",
+            "project-theme": "var(--usa-spacing-2)",
+            "project-theme-dark": "var(--usa-spacing-2)",
+            "forest": "var(--usa-spacing-2)",
+            "forest-dark": "var(--usa-spacing-2)",
+            "lagoon": "var(--usa-spacing-2)",
+            "lagoon-dark": "var(--usa-spacing-2)",
+            "plum": "var(--usa-spacing-2)",
+            "plum-dark": "var(--usa-spacing-2)",
+            "berry": "var(--usa-spacing-2)",
+            "berry-dark": "var(--usa-spacing-2)",
+            "clay": "var(--usa-spacing-2)",
+            "clay-dark": "var(--usa-spacing-2)"
+        }
+    },
+    "--component-button-padding-x": {
+        "css": "--component-button-padding-x",
+        "path": "uswds-theme.component.button.padding-x",
+        "figma": "@-component/button/padding-x",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-205)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-205)",
+            "project-theme": "var(--usa-spacing-205)",
+            "project-theme-dark": "var(--usa-spacing-205)",
+            "forest": "var(--usa-spacing-205)",
+            "forest-dark": "var(--usa-spacing-205)",
+            "lagoon": "var(--usa-spacing-205)",
+            "lagoon-dark": "var(--usa-spacing-205)",
+            "plum": "var(--usa-spacing-205)",
+            "plum-dark": "var(--usa-spacing-205)",
+            "berry": "var(--usa-spacing-205)",
+            "berry-dark": "var(--usa-spacing-205)",
+            "clay": "var(--usa-spacing-205)",
+            "clay-dark": "var(--usa-spacing-205)"
+        }
+    },
+    "--component-button-padding-y": {
+        "css": "--component-button-padding-y",
+        "path": "uswds-theme.component.button.padding-y",
+        "figma": "@-component/button/padding-y",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-105)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-105)",
+            "project-theme": "var(--usa-spacing-105)",
+            "project-theme-dark": "var(--usa-spacing-105)",
+            "forest": "var(--usa-spacing-105)",
+            "forest-dark": "var(--usa-spacing-105)",
+            "lagoon": "var(--usa-spacing-105)",
+            "lagoon-dark": "var(--usa-spacing-105)",
+            "plum": "var(--usa-spacing-105)",
+            "plum-dark": "var(--usa-spacing-105)",
+            "berry": "var(--usa-spacing-105)",
+            "berry-dark": "var(--usa-spacing-105)",
+            "clay": "var(--usa-spacing-105)",
+            "clay-dark": "var(--usa-spacing-105)"
+        }
+    },
+    "--component-button-padding": {
+        "css": "--component-button-padding",
+        "path": "uswds-theme.component.button.padding",
+        "figma": "@-component/button/padding",
+        "collection": "uswds-theme",
+        "type": "string",
+        "value": "medium",
+        "modes": {
+            "default-dark": "medium",
+            "project-theme": "medium",
+            "project-theme-dark": "medium",
+            "forest": "medium",
+            "forest-dark": "medium",
+            "lagoon": "medium",
+            "lagoon-dark": "medium",
+            "plum": "medium",
+            "plum-dark": "medium",
+            "berry": "medium",
+            "berry-dark": "medium",
+            "clay": "medium",
+            "clay-dark": "medium"
+        }
+    },
+    "--component-button-size": {
+        "css": "--component-button-size",
+        "path": "uswds-theme.component.button.size",
+        "figma": "@-component/button/size",
+        "collection": "uswds-theme",
+        "type": "string",
+        "value": "medium",
+        "modes": {
+            "default-dark": "medium",
+            "project-theme": "medium",
+            "project-theme-dark": "medium",
+            "forest": "medium",
+            "forest-dark": "medium",
+            "lagoon": "medium",
+            "lagoon-dark": "medium",
+            "plum": "medium",
+            "plum-dark": "medium",
+            "berry": "medium",
+            "berry-dark": "medium",
+            "clay": "medium",
+            "clay-dark": "medium"
+        }
+    },
+    "--component-button-radius": {
+        "css": "--component-button-radius",
+        "path": "uswds-theme.component.button.radius",
+        "figma": "@-component/button/radius",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--theme-border-radius-md)",
+        "modes": {
+            "default-dark": "var(--theme-border-radius-md)",
+            "project-theme": "var(--theme-border-radius-md)",
+            "project-theme-dark": "var(--theme-border-radius-md)",
+            "forest": "var(--theme-border-radius-md)",
+            "forest-dark": "var(--theme-border-radius-md)",
+            "lagoon": "var(--theme-border-radius-md)",
+            "lagoon-dark": "var(--theme-border-radius-md)",
+            "plum": "var(--theme-border-radius-md)",
+            "plum-dark": "var(--theme-border-radius-md)",
+            "berry": "var(--theme-border-radius-md)",
+            "berry-dark": "var(--theme-border-radius-md)",
+            "clay": "var(--theme-border-radius-md)",
+            "clay-dark": "var(--theme-border-radius-md)"
+        }
+    },
+    "--component-button-border-width": {
+        "css": "--component-button-border-width",
+        "path": "uswds-theme.component.button.border-width",
+        "figma": "@-component/button/border-width",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-2px)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-2px)",
+            "project-theme": "var(--usa-spacing-05)",
+            "project-theme-dark": "var(--usa-spacing-05)",
+            "forest": "var(--usa-spacing-2px)",
+            "forest-dark": "var(--usa-spacing-2px)",
+            "lagoon": "var(--usa-spacing-2px)",
+            "lagoon-dark": "var(--usa-spacing-2px)",
+            "plum": "var(--usa-spacing-2px)",
+            "plum-dark": "var(--usa-spacing-2px)",
+            "berry": "var(--usa-spacing-2px)",
+            "berry-dark": "var(--usa-spacing-2px)",
+            "clay": "var(--usa-spacing-2px)",
+            "clay-dark": "var(--usa-spacing-2px)"
+        }
+    },
+    "--component-button-icon-gap": {
+        "css": "--component-button-icon-gap",
+        "path": "uswds-theme.component.button.icon-gap",
+        "figma": "@-component/button/icon-gap",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-1)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-1)",
+            "project-theme": "var(--usa-spacing-1)",
+            "project-theme-dark": "var(--usa-spacing-1)",
+            "forest": "var(--usa-spacing-1)",
+            "forest-dark": "var(--usa-spacing-1)",
+            "lagoon": "var(--usa-spacing-1)",
+            "lagoon-dark": "var(--usa-spacing-1)",
+            "plum": "var(--usa-spacing-1)",
+            "plum-dark": "var(--usa-spacing-1)",
+            "berry": "var(--usa-spacing-1)",
+            "berry-dark": "var(--usa-spacing-1)",
+            "clay": "var(--usa-spacing-1)",
+            "clay-dark": "var(--usa-spacing-1)"
+        }
+    },
+    "--component-button-small-padding-x": {
+        "css": "--component-button-small-padding-x",
+        "path": "uswds-theme.component.button.small.padding-x",
+        "figma": "@-component/button/small/padding-x",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-105)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-105)",
+            "project-theme": "var(--usa-spacing-105)",
+            "project-theme-dark": "var(--usa-spacing-105)",
+            "forest": "var(--usa-spacing-105)",
+            "forest-dark": "var(--usa-spacing-105)",
+            "lagoon": "var(--usa-spacing-105)",
+            "lagoon-dark": "var(--usa-spacing-105)",
+            "plum": "var(--usa-spacing-105)",
+            "plum-dark": "var(--usa-spacing-105)",
+            "berry": "var(--usa-spacing-105)",
+            "berry-dark": "var(--usa-spacing-105)",
+            "clay": "var(--usa-spacing-105)",
+            "clay-dark": "var(--usa-spacing-105)"
+        }
+    },
+    "--component-button-small-padding-y": {
+        "css": "--component-button-small-padding-y",
+        "path": "uswds-theme.component.button.small.padding-y",
+        "figma": "@-component/button/small/padding-y",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-05)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-05)",
+            "project-theme": "var(--usa-spacing-05)",
+            "project-theme-dark": "var(--usa-spacing-05)",
+            "forest": "var(--usa-spacing-05)",
+            "forest-dark": "var(--usa-spacing-05)",
+            "lagoon": "var(--usa-spacing-05)",
+            "lagoon-dark": "var(--usa-spacing-05)",
+            "plum": "var(--usa-spacing-05)",
+            "plum-dark": "var(--usa-spacing-05)",
+            "berry": "var(--usa-spacing-05)",
+            "berry-dark": "var(--usa-spacing-05)",
+            "clay": "var(--usa-spacing-05)",
+            "clay-dark": "var(--usa-spacing-05)"
+        }
+    },
+    "--component-button-large-padding-x": {
+        "css": "--component-button-large-padding-x",
+        "path": "uswds-theme.component.button.large.padding-x",
+        "figma": "@-component/button/large/padding -x",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-3)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-3)",
+            "project-theme": "var(--usa-spacing-3)",
+            "project-theme-dark": "var(--usa-spacing-3)",
+            "forest": "var(--usa-spacing-3)",
+            "forest-dark": "var(--usa-spacing-3)",
+            "lagoon": "var(--usa-spacing-3)",
+            "lagoon-dark": "var(--usa-spacing-3)",
+            "plum": "var(--usa-spacing-3)",
+            "plum-dark": "var(--usa-spacing-3)",
+            "berry": "var(--usa-spacing-3)",
+            "berry-dark": "var(--usa-spacing-3)",
+            "clay": "var(--usa-spacing-3)",
+            "clay-dark": "var(--usa-spacing-3)"
+        }
+    },
+    "--component-button-large-padding-y": {
+        "css": "--component-button-large-padding-y",
+        "path": "uswds-theme.component.button.large.padding-y",
+        "figma": "@-component/button/large/padding-y",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-2)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-2)",
+            "project-theme": "var(--usa-spacing-2)",
+            "project-theme-dark": "var(--usa-spacing-2)",
+            "forest": "var(--usa-spacing-2)",
+            "forest-dark": "var(--usa-spacing-2)",
+            "lagoon": "var(--usa-spacing-2)",
+            "lagoon-dark": "var(--usa-spacing-2)",
+            "plum": "var(--usa-spacing-2)",
+            "plum-dark": "var(--usa-spacing-2)",
+            "berry": "var(--usa-spacing-2)",
+            "berry-dark": "var(--usa-spacing-2)",
+            "clay": "var(--usa-spacing-2)",
+            "clay-dark": "var(--usa-spacing-2)"
+        }
+    },
+    "--component-card-header-font-family": {
+        "css": "--component-card-header-font-family",
+        "path": "uswds-theme.component.card.header-font-family",
+        "figma": "@-component/card/header-font-family",
+        "collection": "uswds-theme",
+        "type": "fontFamily",
+        "value": "var(--usa-font-family-heading)",
+        "modes": {
+            "default-dark": "var(--usa-font-family-heading)",
+            "project-theme": "var(--usa-font-family-heading)",
+            "project-theme-dark": "var(--usa-font-family-heading)",
+            "forest": "var(--usa-font-family-heading)",
+            "forest-dark": "var(--usa-font-family-heading)",
+            "lagoon": "var(--usa-font-family-heading)",
+            "lagoon-dark": "var(--usa-font-family-heading)",
+            "plum": "var(--usa-font-family-heading)",
+            "plum-dark": "var(--usa-font-family-heading)",
+            "berry": "var(--usa-font-family-heading)",
+            "berry-dark": "var(--usa-font-family-heading)",
+            "clay": "var(--usa-font-family-heading)",
+            "clay-dark": "var(--usa-font-family-heading)"
+        }
+    },
+    "--component-card-header-font-size": {
+        "css": "--component-card-header-font-size",
+        "path": "uswds-theme.component.card.header-font-size",
+        "figma": "@-component/card/header-font-size",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--theme-font-size-heading-lg)",
+        "modes": {
+            "default-dark": "var(--theme-font-size-heading-lg)",
+            "project-theme": "var(--theme-font-size-heading-lg)",
+            "project-theme-dark": "var(--theme-font-size-heading-lg)",
+            "forest": "var(--theme-font-size-heading-lg)",
+            "forest-dark": "var(--theme-font-size-heading-lg)",
+            "lagoon": "var(--theme-font-size-heading-lg)",
+            "lagoon-dark": "var(--theme-font-size-heading-lg)",
+            "plum": "var(--theme-font-size-heading-lg)",
+            "plum-dark": "var(--theme-font-size-heading-lg)",
+            "berry": "var(--theme-font-size-heading-lg)",
+            "berry-dark": "var(--theme-font-size-heading-lg)",
+            "clay": "var(--theme-font-size-heading-lg)",
+            "clay-dark": "var(--theme-font-size-heading-lg)"
+        }
+    },
+    "--component-card-font-family": {
+        "css": "--component-card-font-family",
+        "path": "uswds-theme.component.card.font-family",
+        "figma": "@-component/card/font-family",
+        "collection": "uswds-theme",
+        "type": "fontFamily",
+        "value": "var(--usa-font-family-body)",
+        "modes": {
+            "default-dark": "var(--usa-font-family-body)",
+            "project-theme": "var(--usa-font-family-body)",
+            "project-theme-dark": "var(--usa-font-family-body)",
+            "forest": "var(--usa-font-family-body)",
+            "forest-dark": "var(--usa-font-family-body)",
+            "lagoon": "var(--usa-font-family-body)",
+            "lagoon-dark": "var(--usa-font-family-body)",
+            "plum": "var(--usa-font-family-body)",
+            "plum-dark": "var(--usa-font-family-body)",
+            "berry": "var(--usa-font-family-body)",
+            "berry-dark": "var(--usa-font-family-body)",
+            "clay": "var(--usa-font-family-body)",
+            "clay-dark": "var(--usa-font-family-body)"
+        }
+    },
+    "--component-card-font-size": {
+        "css": "--component-card-font-size",
+        "path": "uswds-theme.component.card.font-size",
+        "figma": "@-component/card/font-size",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--theme-font-size-body-sm)",
+        "modes": {
+            "default-dark": "var(--theme-font-size-body-sm)",
+            "project-theme": "var(--theme-font-size-body-sm)",
+            "project-theme-dark": "var(--theme-font-size-body-sm)",
+            "forest": "var(--theme-font-size-body-sm)",
+            "forest-dark": "var(--theme-font-size-body-sm)",
+            "lagoon": "var(--theme-font-size-body-sm)",
+            "lagoon-dark": "var(--theme-font-size-body-sm)",
+            "plum": "var(--theme-font-size-body-sm)",
+            "plum-dark": "var(--theme-font-size-body-sm)",
+            "berry": "var(--theme-font-size-body-sm)",
+            "berry-dark": "var(--theme-font-size-body-sm)",
+            "clay": "var(--theme-font-size-body-sm)",
+            "clay-dark": "var(--theme-font-size-body-sm)"
+        }
+    },
+    "--component-card-border-color": {
+        "css": "--component-card-border-color",
+        "path": "uswds-theme.component.card.border-color",
+        "figma": "@-component/card/border-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-color-base-lighter)",
+        "modes": {
+            "default-dark": "var(--theme-color-base-lighter)",
+            "project-theme": "var(--theme-color-base-lighter)",
+            "project-theme-dark": "var(--theme-color-base-lighter)",
+            "forest": "var(--theme-color-base-lighter)",
+            "forest-dark": "var(--theme-color-base-lighter)",
+            "lagoon": "var(--theme-color-base-lighter)",
+            "lagoon-dark": "var(--theme-color-base-lighter)",
+            "plum": "var(--theme-color-base-lighter)",
+            "plum-dark": "var(--theme-color-base-lighter)",
+            "berry": "var(--theme-color-base-lighter)",
+            "berry-dark": "var(--theme-color-base-lighter)",
+            "clay": "var(--theme-color-base-lighter)",
+            "clay-dark": "var(--theme-color-base-lighter)"
+        }
+    },
+    "--component-card-border-radius": {
+        "css": "--component-card-border-radius",
+        "path": "uswds-theme.component.card.border-radius",
+        "figma": "@-component/card/border-radius",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--theme-border-radius-lg)",
+        "modes": {
+            "default-dark": "var(--theme-border-radius-lg)",
+            "project-theme": "var(--theme-border-radius-lg)",
+            "project-theme-dark": "var(--theme-border-radius-lg)",
+            "forest": "var(--theme-border-radius-lg)",
+            "forest-dark": "var(--theme-border-radius-lg)",
+            "lagoon": "var(--theme-border-radius-lg)",
+            "lagoon-dark": "var(--theme-border-radius-lg)",
+            "plum": "var(--theme-border-radius-lg)",
+            "plum-dark": "var(--theme-border-radius-lg)",
+            "berry": "var(--theme-border-radius-lg)",
+            "berry-dark": "var(--theme-border-radius-lg)",
+            "clay": "var(--theme-border-radius-lg)",
+            "clay-dark": "var(--theme-border-radius-lg)"
+        }
+    },
+    "--component-card-border-width": {
+        "css": "--component-card-border-width",
+        "path": "uswds-theme.component.card.border-width",
+        "figma": "@-component/card/border-width",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-2px)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-2px)",
+            "project-theme": "var(--usa-spacing-0)",
+            "project-theme-dark": "var(--usa-spacing-0)",
+            "forest": "var(--usa-spacing-2px)",
+            "forest-dark": "var(--usa-spacing-2px)",
+            "lagoon": "var(--usa-spacing-2px)",
+            "lagoon-dark": "var(--usa-spacing-2px)",
+            "plum": "var(--usa-spacing-2px)",
+            "plum-dark": "var(--usa-spacing-2px)",
+            "berry": "var(--usa-spacing-2px)",
+            "berry-dark": "var(--usa-spacing-2px)",
+            "clay": "var(--usa-spacing-2px)",
+            "clay-dark": "var(--usa-spacing-2px)"
+        }
+    },
+    "--component-card-padding-perimeter": {
+        "css": "--component-card-padding-perimeter",
+        "path": "uswds-theme.component.card.padding-perimeter",
+        "figma": "@-component/card/padding-perimeter",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-3)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-3)",
+            "project-theme": "var(--usa-spacing-3)",
+            "project-theme-dark": "var(--usa-spacing-3)",
+            "forest": "var(--usa-spacing-3)",
+            "forest-dark": "var(--usa-spacing-3)",
+            "lagoon": "var(--usa-spacing-3)",
+            "lagoon-dark": "var(--usa-spacing-3)",
+            "plum": "var(--usa-spacing-3)",
+            "plum-dark": "var(--usa-spacing-3)",
+            "berry": "var(--usa-spacing-3)",
+            "berry-dark": "var(--usa-spacing-3)",
+            "clay": "var(--usa-spacing-3)",
+            "clay-dark": "var(--usa-spacing-3)"
+        }
+    },
+    "--component-card-padding-y": {
+        "css": "--component-card-padding-y",
+        "path": "uswds-theme.component.card.padding-y",
+        "figma": "@-component/card/padding-y",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-2)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-2)",
+            "project-theme": "var(--usa-spacing-2)",
+            "project-theme-dark": "var(--usa-spacing-2)",
+            "forest": "var(--usa-spacing-2)",
+            "forest-dark": "var(--usa-spacing-2)",
+            "lagoon": "var(--usa-spacing-2)",
+            "lagoon-dark": "var(--usa-spacing-2)",
+            "plum": "var(--usa-spacing-2)",
+            "plum-dark": "var(--usa-spacing-2)",
+            "berry": "var(--usa-spacing-2)",
+            "berry-dark": "var(--usa-spacing-2)",
+            "clay": "var(--usa-spacing-2)",
+            "clay-dark": "var(--usa-spacing-2)"
+        }
+    },
+    "--component-card-padding-y-half": {
+        "css": "--component-card-padding-y-half",
+        "path": "uswds-theme.component.card.padding-y-half",
+        "figma": "@-component/card/padding-y-half",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-1)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-1)",
+            "project-theme": "var(--usa-spacing-1)",
+            "project-theme-dark": "var(--usa-spacing-1)",
+            "forest": "var(--usa-spacing-1)",
+            "forest-dark": "var(--usa-spacing-1)",
+            "lagoon": "var(--usa-spacing-1)",
+            "lagoon-dark": "var(--usa-spacing-1)",
+            "plum": "var(--usa-spacing-1)",
+            "plum-dark": "var(--usa-spacing-1)",
+            "berry": "var(--usa-spacing-1)",
+            "berry-dark": "var(--usa-spacing-1)",
+            "clay": "var(--usa-spacing-1)",
+            "clay-dark": "var(--usa-spacing-1)"
+        }
+    },
+    "--component-card-flag-image-width": {
+        "css": "--component-card-flag-image-width",
+        "path": "uswds-theme.component.card.flag-image-width",
+        "figma": "@-component/card/flag-image-width",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-card-lg)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-card-lg)",
+            "project-theme": "var(--usa-spacing-card-lg)",
+            "project-theme-dark": "var(--usa-spacing-card-lg)",
+            "forest": "var(--usa-spacing-card-lg)",
+            "forest-dark": "var(--usa-spacing-card-lg)",
+            "lagoon": "var(--usa-spacing-card-lg)",
+            "lagoon-dark": "var(--usa-spacing-card-lg)",
+            "plum": "var(--usa-spacing-card-lg)",
+            "plum-dark": "var(--usa-spacing-card-lg)",
+            "berry": "var(--usa-spacing-card-lg)",
+            "berry-dark": "var(--usa-spacing-card-lg)",
+            "clay": "var(--usa-spacing-card-lg)",
+            "clay-dark": "var(--usa-spacing-card-lg)"
+        }
+    },
+    "--component-checkbox-border-radius": {
+        "css": "--component-checkbox-border-radius",
+        "path": "uswds-theme.component.checkbox.border-radius",
+        "figma": "@-component/checkbox/border-radius",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--theme-border-radius-sm)",
+        "modes": {
+            "default-dark": "var(--theme-border-radius-sm)",
+            "project-theme": "var(--theme-border-radius-sm)",
+            "project-theme-dark": "var(--theme-border-radius-sm)",
+            "forest": "var(--theme-border-radius-sm)",
+            "forest-dark": "var(--theme-border-radius-sm)",
+            "lagoon": "var(--theme-border-radius-sm)",
+            "lagoon-dark": "var(--theme-border-radius-sm)",
+            "plum": "var(--theme-border-radius-sm)",
+            "plum-dark": "var(--theme-border-radius-sm)",
+            "berry": "var(--theme-border-radius-sm)",
+            "berry-dark": "var(--theme-border-radius-sm)",
+            "clay": "var(--theme-border-radius-sm)",
+            "clay-dark": "var(--theme-border-radius-sm)"
+        }
+    },
+    "--component-collection-font-family": {
+        "css": "--component-collection-font-family",
+        "path": "uswds-theme.component.collection.font-family",
+        "figma": "@-component/collection/font-family",
+        "collection": "uswds-theme",
+        "type": "fontFamily",
+        "value": "var(--usa-font-family-ui)",
+        "modes": {
+            "default-dark": "var(--usa-font-family-ui)",
+            "project-theme": "var(--usa-font-family-ui)",
+            "project-theme-dark": "var(--usa-font-family-ui)",
+            "forest": "var(--usa-font-family-ui)",
+            "forest-dark": "var(--usa-font-family-ui)",
+            "lagoon": "var(--usa-font-family-ui)",
+            "lagoon-dark": "var(--usa-font-family-ui)",
+            "plum": "var(--usa-font-family-ui)",
+            "plum-dark": "var(--usa-font-family-ui)",
+            "berry": "var(--usa-font-family-ui)",
+            "berry-dark": "var(--usa-font-family-ui)",
+            "clay": "var(--usa-font-family-ui)",
+            "clay-dark": "var(--usa-font-family-ui)"
+        }
+    },
+    "--component-collection-header-font-family": {
+        "css": "--component-collection-header-font-family",
+        "path": "uswds-theme.component.collection.header-font-family",
+        "figma": "@-component/collection/header-font-family",
+        "collection": "uswds-theme",
+        "type": "fontFamily",
+        "value": "var(--usa-font-family-ui)",
+        "modes": {
+            "default-dark": "var(--usa-font-family-ui)",
+            "project-theme": "var(--usa-font-family-ui)",
+            "project-theme-dark": "var(--usa-font-family-ui)",
+            "forest": "var(--usa-font-family-ui)",
+            "forest-dark": "var(--usa-font-family-ui)",
+            "lagoon": "var(--usa-font-family-ui)",
+            "lagoon-dark": "var(--usa-font-family-ui)",
+            "plum": "var(--usa-font-family-ui)",
+            "plum-dark": "var(--usa-font-family-ui)",
+            "berry": "var(--usa-font-family-ui)",
+            "berry-dark": "var(--usa-font-family-ui)",
+            "clay": "var(--usa-font-family-ui)",
+            "clay-dark": "var(--usa-font-family-ui)"
+        }
+    },
+    "--component-collection-header-font-size": {
+        "css": "--component-collection-header-font-size",
+        "path": "uswds-theme.component.collection.header-font-size",
+        "figma": "@-component/collection/header-font-size",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--theme-font-size-ui-md)",
+        "modes": {
+            "default-dark": "var(--theme-font-size-ui-md)",
+            "project-theme": "var(--theme-font-size-ui-md)",
+            "project-theme-dark": "var(--theme-font-size-ui-md)",
+            "forest": "var(--theme-font-size-ui-md)",
+            "forest-dark": "var(--theme-font-size-ui-md)",
+            "lagoon": "var(--theme-font-size-ui-md)",
+            "lagoon-dark": "var(--theme-font-size-ui-md)",
+            "plum": "var(--theme-font-size-ui-md)",
+            "plum-dark": "var(--theme-font-size-ui-md)",
+            "berry": "var(--theme-font-size-ui-md)",
+            "berry-dark": "var(--theme-font-size-ui-md)",
+            "clay": "var(--theme-font-size-ui-md)",
+            "clay-dark": "var(--theme-font-size-ui-md)"
+        }
+    },
+    "--component-collection-font-size": {
+        "css": "--component-collection-font-size",
+        "path": "uswds-theme.component.collection.font-size",
+        "figma": "@-component/collection/font-size",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--theme-font-size-ui-sm)",
+        "modes": {
+            "default-dark": "var(--theme-font-size-ui-sm)",
+            "project-theme": "var(--theme-font-size-ui-sm)",
+            "project-theme-dark": "var(--theme-font-size-ui-sm)",
+            "forest": "var(--theme-font-size-ui-sm)",
+            "forest-dark": "var(--theme-font-size-ui-sm)",
+            "lagoon": "var(--theme-font-size-ui-sm)",
+            "lagoon-dark": "var(--theme-font-size-ui-sm)",
+            "plum": "var(--theme-font-size-ui-sm)",
+            "plum-dark": "var(--theme-font-size-ui-sm)",
+            "berry": "var(--theme-font-size-ui-sm)",
+            "berry-dark": "var(--theme-font-size-ui-sm)",
+            "clay": "var(--theme-font-size-ui-sm)",
+            "clay-dark": "var(--theme-font-size-ui-sm)"
+        }
+    },
+    "--component-footer-font-family": {
+        "css": "--component-footer-font-family",
+        "path": "uswds-theme.component.footer.font-family",
+        "figma": "@-component/footer/font-family",
+        "collection": "uswds-theme",
+        "type": "fontFamily",
+        "value": "var(--usa-font-family-body)",
+        "modes": {
+            "default-dark": "var(--usa-font-family-body)",
+            "project-theme": "var(--usa-font-family-body)",
+            "project-theme-dark": "var(--usa-font-family-body)",
+            "forest": "var(--usa-font-family-body)",
+            "forest-dark": "var(--usa-font-family-body)",
+            "lagoon": "var(--usa-font-family-body)",
+            "lagoon-dark": "var(--usa-font-family-body)",
+            "plum": "var(--usa-font-family-body)",
+            "plum-dark": "var(--usa-font-family-body)",
+            "berry": "var(--usa-font-family-body)",
+            "berry-dark": "var(--usa-font-family-body)",
+            "clay": "var(--usa-font-family-body)",
+            "clay-dark": "var(--usa-font-family-body)"
+        }
+    },
+    "--component-footer-max-width": {
+        "css": "--component-footer-max-width",
+        "path": "uswds-theme.component.footer.max-width",
+        "figma": "@-component/footer/max-width",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-desktop)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-desktop)",
+            "project-theme": "var(--usa-spacing-desktop)",
+            "project-theme-dark": "var(--usa-spacing-desktop)",
+            "forest": "var(--usa-spacing-desktop)",
+            "forest-dark": "var(--usa-spacing-desktop)",
+            "lagoon": "var(--usa-spacing-desktop)",
+            "lagoon-dark": "var(--usa-spacing-desktop)",
+            "plum": "var(--usa-spacing-desktop)",
+            "plum-dark": "var(--usa-spacing-desktop)",
+            "berry": "var(--usa-spacing-desktop)",
+            "berry-dark": "var(--usa-spacing-desktop)",
+            "clay": "var(--usa-spacing-desktop)",
+            "clay-dark": "var(--usa-spacing-desktop)"
+        }
+    },
+    "--component-form-font-family": {
+        "css": "--component-form-font-family",
+        "path": "uswds-theme.component.form.font-family",
+        "figma": "@-component/form/font-family",
+        "collection": "uswds-theme",
+        "type": "fontFamily",
+        "value": "var(--usa-font-family-ui)",
+        "modes": {
+            "default-dark": "var(--usa-font-family-ui)",
+            "project-theme": "var(--usa-font-family-ui)",
+            "project-theme-dark": "var(--usa-font-family-ui)",
+            "forest": "var(--usa-font-family-ui)",
+            "forest-dark": "var(--usa-font-family-ui)",
+            "lagoon": "var(--usa-font-family-ui)",
+            "lagoon-dark": "var(--usa-font-family-ui)",
+            "plum": "var(--usa-font-family-ui)",
+            "plum-dark": "var(--usa-font-family-ui)",
+            "berry": "var(--usa-font-family-ui)",
+            "berry-dark": "var(--usa-font-family-ui)",
+            "clay": "var(--usa-font-family-ui)",
+            "clay-dark": "var(--usa-font-family-ui)"
+        }
+    },
+    "--component-form-font-size": {
+        "css": "--component-form-font-size",
+        "path": "uswds-theme.component.form.font-size",
+        "figma": "@-component/form/font-size",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--theme-font-size-ui-sm)",
+        "modes": {
+            "default-dark": "var(--theme-font-size-ui-sm)",
+            "project-theme": "var(--theme-font-size-ui-sm)",
+            "project-theme-dark": "var(--theme-font-size-ui-sm)",
+            "forest": "var(--theme-font-size-ui-sm)",
+            "forest-dark": "var(--theme-font-size-ui-sm)",
+            "lagoon": "var(--theme-font-size-ui-sm)",
+            "lagoon-dark": "var(--theme-font-size-ui-sm)",
+            "plum": "var(--theme-font-size-ui-sm)",
+            "plum-dark": "var(--theme-font-size-ui-sm)",
+            "berry": "var(--theme-font-size-ui-sm)",
+            "berry-dark": "var(--theme-font-size-ui-sm)",
+            "clay": "var(--theme-font-size-ui-sm)",
+            "clay-dark": "var(--theme-font-size-ui-sm)"
+        }
+    },
+    "--component-header-font-family": {
+        "css": "--component-header-font-family",
+        "path": "uswds-theme.component.header.font-family",
+        "figma": "@-component/header/font-family",
+        "collection": "uswds-theme",
+        "type": "fontFamily",
+        "value": "var(--usa-font-family-ui)",
+        "modes": {
+            "default-dark": "var(--usa-font-family-ui)",
+            "project-theme": "var(--usa-font-family-ui)",
+            "project-theme-dark": "var(--usa-font-family-ui)",
+            "forest": "var(--usa-font-family-ui)",
+            "forest-dark": "var(--usa-font-family-ui)",
+            "lagoon": "var(--usa-font-family-ui)",
+            "lagoon-dark": "var(--usa-font-family-ui)",
+            "plum": "var(--usa-font-family-ui)",
+            "plum-dark": "var(--usa-font-family-ui)",
+            "berry": "var(--usa-font-family-ui)",
+            "berry-dark": "var(--usa-font-family-ui)",
+            "clay": "var(--usa-font-family-ui)",
+            "clay-dark": "var(--usa-font-family-ui)"
+        }
+    },
+    "--component-header-logo-text-width": {
+        "css": "--component-header-logo-text-width",
+        "path": "uswds-theme.component.header.logo.text-width",
+        "figma": "@-component/header/logo/text-width",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "33px",
+        "modes": {
+            "default-dark": "33px",
+            "project-theme": "33px",
+            "project-theme-dark": "33px",
+            "forest": "33px",
+            "forest-dark": "33px",
+            "lagoon": "33px",
+            "lagoon-dark": "33px",
+            "plum": "33px",
+            "plum-dark": "33px",
+            "berry": "33px",
+            "berry-dark": "33px",
+            "clay": "33px",
+            "clay-dark": "33px"
+        }
+    },
+    "--component-header-max-width": {
+        "css": "--component-header-max-width",
+        "path": "uswds-theme.component.header.max-width",
+        "figma": "@-component/header/max-width",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-desktop)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-desktop)",
+            "project-theme": "var(--usa-spacing-desktop)",
+            "project-theme-dark": "var(--usa-spacing-desktop)",
+            "forest": "var(--usa-spacing-desktop)",
+            "forest-dark": "var(--usa-spacing-desktop)",
+            "lagoon": "var(--usa-spacing-desktop)",
+            "lagoon-dark": "var(--usa-spacing-desktop)",
+            "plum": "var(--usa-spacing-desktop)",
+            "plum-dark": "var(--usa-spacing-desktop)",
+            "berry": "var(--usa-spacing-desktop)",
+            "berry-dark": "var(--usa-spacing-desktop)",
+            "clay": "var(--usa-spacing-desktop)",
+            "clay-dark": "var(--usa-spacing-desktop)"
+        }
+    },
+    "--component-header-min-width": {
+        "css": "--component-header-min-width",
+        "path": "uswds-theme.component.header.min-width",
+        "figma": "@-component/header/min-width",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-desktop)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-desktop)",
+            "project-theme": "var(--usa-spacing-desktop)",
+            "project-theme-dark": "var(--usa-spacing-desktop)",
+            "forest": "var(--usa-spacing-desktop)",
+            "forest-dark": "var(--usa-spacing-desktop)",
+            "lagoon": "var(--usa-spacing-desktop)",
+            "lagoon-dark": "var(--usa-spacing-desktop)",
+            "plum": "var(--usa-spacing-desktop)",
+            "plum-dark": "var(--usa-spacing-desktop)",
+            "berry": "var(--usa-spacing-desktop)",
+            "berry-dark": "var(--usa-spacing-desktop)",
+            "clay": "var(--usa-spacing-desktop)",
+            "clay-dark": "var(--usa-spacing-desktop)"
+        }
+    },
+    "--component-icon-list-font-family": {
+        "css": "--component-icon-list-font-family",
+        "path": "uswds-theme.component.icon-list.font-family",
+        "figma": "@-component/icon-list/font-family",
+        "collection": "uswds-theme",
+        "type": "fontFamily",
+        "value": "var(--usa-font-family-body)",
+        "modes": {
+            "default-dark": "var(--usa-font-family-body)",
+            "project-theme": "var(--usa-font-family-body)",
+            "project-theme-dark": "var(--usa-font-family-body)",
+            "forest": "var(--usa-font-family-body)",
+            "forest-dark": "var(--usa-font-family-body)",
+            "lagoon": "var(--usa-font-family-body)",
+            "lagoon-dark": "var(--usa-font-family-body)",
+            "plum": "var(--usa-font-family-body)",
+            "plum-dark": "var(--usa-font-family-body)",
+            "berry": "var(--usa-font-family-body)",
+            "berry-dark": "var(--usa-font-family-body)",
+            "clay": "var(--usa-font-family-body)",
+            "clay-dark": "var(--usa-font-family-body)"
+        }
+    },
+    "--component-icon-list-header-font-family": {
+        "css": "--component-icon-list-header-font-family",
+        "path": "uswds-theme.component.icon-list.header-font-family",
+        "figma": "@-component/icon-list/header-font-family",
+        "collection": "uswds-theme",
+        "type": "fontFamily",
+        "value": "var(--usa-font-family-heading)",
+        "modes": {
+            "default-dark": "var(--usa-font-family-heading)",
+            "project-theme": "var(--usa-font-family-heading)",
+            "project-theme-dark": "var(--usa-font-family-heading)",
+            "forest": "var(--usa-font-family-heading)",
+            "forest-dark": "var(--usa-font-family-heading)",
+            "lagoon": "var(--usa-font-family-heading)",
+            "lagoon-dark": "var(--usa-font-family-heading)",
+            "plum": "var(--usa-font-family-heading)",
+            "plum-dark": "var(--usa-font-family-heading)",
+            "berry": "var(--usa-font-family-heading)",
+            "berry-dark": "var(--usa-font-family-heading)",
+            "clay": "var(--usa-font-family-heading)",
+            "clay-dark": "var(--usa-font-family-heading)"
+        }
+    },
+    "--component-identifier-background-color": {
+        "css": "--component-identifier-background-color",
+        "path": "uswds-theme.component.identifier.background-color",
+        "figma": "@-component/identifier/background-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-color-ink)",
+        "modes": {
+            "default-dark": "var(--theme-color-ink)",
+            "project-theme": "var(--theme-color-ink)",
+            "project-theme-dark": "var(--theme-color-ink)",
+            "forest": "var(--theme-color-ink)",
+            "forest-dark": "var(--theme-color-ink)",
+            "lagoon": "var(--theme-color-ink)",
+            "lagoon-dark": "var(--theme-color-ink)",
+            "plum": "var(--theme-color-ink)",
+            "plum-dark": "var(--theme-color-ink)",
+            "berry": "var(--theme-color-ink)",
+            "berry-dark": "var(--theme-color-ink)",
+            "clay": "var(--theme-color-ink)",
+            "clay-dark": "var(--theme-color-ink)"
+        }
+    },
+    "--component-identifier-font-family": {
+        "css": "--component-identifier-font-family",
+        "path": "uswds-theme.component.identifier.font-family",
+        "figma": "@-component/identifier/font-family",
+        "collection": "uswds-theme",
+        "type": "fontFamily",
+        "value": "var(--usa-font-family-ui)",
+        "modes": {
+            "default-dark": "var(--usa-font-family-ui)",
+            "project-theme": "var(--usa-font-family-ui)",
+            "project-theme-dark": "var(--usa-font-family-ui)",
+            "forest": "var(--usa-font-family-ui)",
+            "forest-dark": "var(--usa-font-family-ui)",
+            "lagoon": "var(--usa-font-family-ui)",
+            "lagoon-dark": "var(--usa-font-family-ui)",
+            "plum": "var(--usa-font-family-ui)",
+            "plum-dark": "var(--usa-font-family-ui)",
+            "berry": "var(--usa-font-family-ui)",
+            "berry-dark": "var(--usa-font-family-ui)",
+            "clay": "var(--usa-font-family-ui)",
+            "clay-dark": "var(--usa-font-family-ui)"
+        }
+    },
+    "--component-identifier-font-size": {
+        "css": "--component-identifier-font-size",
+        "path": "uswds-theme.component.identifier.font-size",
+        "figma": "@-component/identifier/font-size",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--theme-font-size-ui-sm)",
+        "modes": {
+            "default-dark": "var(--theme-font-size-ui-sm)",
+            "project-theme": "var(--theme-font-size-ui-sm)",
+            "project-theme-dark": "var(--theme-font-size-ui-sm)",
+            "forest": "var(--theme-font-size-ui-sm)",
+            "forest-dark": "var(--theme-font-size-ui-sm)",
+            "lagoon": "var(--theme-font-size-ui-sm)",
+            "lagoon-dark": "var(--theme-font-size-ui-sm)",
+            "plum": "var(--theme-font-size-ui-sm)",
+            "plum-dark": "var(--theme-font-size-ui-sm)",
+            "berry": "var(--theme-font-size-ui-sm)",
+            "berry-dark": "var(--theme-font-size-ui-sm)",
+            "clay": "var(--theme-font-size-ui-sm)",
+            "clay-dark": "var(--theme-font-size-ui-sm)"
+        }
+    },
+    "--component-identifier-identity-domain-color": {
+        "css": "--component-identifier-identity-domain-color",
+        "path": "uswds-theme.component.identifier.identity-domain-color",
+        "figma": "@-component/identifier/identity-domain-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-color-base-light)",
+        "modes": {
+            "default-dark": "var(--theme-color-base-light)",
+            "project-theme": "var(--theme-color-base-light)",
+            "project-theme-dark": "var(--theme-color-base-light)",
+            "forest": "var(--theme-color-base-light)",
+            "forest-dark": "var(--theme-color-base-light)",
+            "lagoon": "var(--theme-color-base-light)",
+            "lagoon-dark": "var(--theme-color-base-light)",
+            "plum": "var(--theme-color-base-light)",
+            "plum-dark": "var(--theme-color-base-light)",
+            "berry": "var(--theme-color-base-light)",
+            "berry-dark": "var(--theme-color-base-light)",
+            "clay": "var(--theme-color-base-light)",
+            "clay-dark": "var(--theme-color-base-light)"
+        }
+    },
+    "--component-identifier-max-width": {
+        "css": "--component-identifier-max-width",
+        "path": "uswds-theme.component.identifier.max-width",
+        "figma": "@-component/identifier/max-width",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-desktop)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-desktop)",
+            "project-theme": "var(--usa-spacing-desktop)",
+            "project-theme-dark": "var(--usa-spacing-desktop)",
+            "forest": "var(--usa-spacing-desktop)",
+            "forest-dark": "var(--usa-spacing-desktop)",
+            "lagoon": "var(--usa-spacing-desktop)",
+            "lagoon-dark": "var(--usa-spacing-desktop)",
+            "plum": "var(--usa-spacing-desktop)",
+            "plum-dark": "var(--usa-spacing-desktop)",
+            "berry": "var(--usa-spacing-desktop)",
+            "berry-dark": "var(--usa-spacing-desktop)",
+            "clay": "var(--usa-spacing-desktop)",
+            "clay-dark": "var(--usa-spacing-desktop)"
+        }
+    },
+    "--component-identifier-primary-link-color": {
+        "css": "--component-identifier-primary-link-color",
+        "path": "uswds-theme.component.identifier.primary-link-color",
+        "figma": "@-component/identifier/primary-link-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--usa-color-white)",
+        "modes": {
+            "default-dark": "var(--theme-color-ink-reverse)",
+            "project-theme": "var(--usa-color-white)",
+            "project-theme-dark": "var(--theme-color-ink-reverse)",
+            "forest": "var(--usa-color-white)",
+            "forest-dark": "var(--theme-color-ink-reverse)",
+            "lagoon": "var(--usa-color-white)",
+            "lagoon-dark": "var(--theme-color-ink-reverse)",
+            "plum": "var(--usa-color-white)",
+            "plum-dark": "var(--theme-color-ink-reverse)",
+            "berry": "var(--usa-color-white)",
+            "berry-dark": "var(--theme-color-ink-reverse)",
+            "clay": "var(--usa-color-white)",
+            "clay-dark": "var(--theme-color-ink-reverse)"
+        }
+    },
+    "--component-identifier-secondary-link-color": {
+        "css": "--component-identifier-secondary-link-color",
+        "path": "uswds-theme.component.identifier.secondary-link-color",
+        "figma": "@-component/identifier/secondary-link-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-color-base-light)",
+        "modes": {
+            "default-dark": "var(--theme-color-base-light)",
+            "project-theme": "var(--theme-color-base-light)",
+            "project-theme-dark": "var(--theme-color-base-light)",
+            "forest": "var(--theme-color-base-light)",
+            "forest-dark": "var(--theme-color-base-light)",
+            "lagoon": "var(--theme-color-base-light)",
+            "lagoon-dark": "var(--theme-color-base-light)",
+            "plum": "var(--theme-color-base-light)",
+            "plum-dark": "var(--theme-color-base-light)",
+            "berry": "var(--theme-color-base-light)",
+            "berry-dark": "var(--theme-color-base-light)",
+            "clay": "var(--theme-color-base-light)",
+            "clay-dark": "var(--theme-color-base-light)"
+        }
+    },
+    "--component-identifier-link-gap": {
+        "css": "--component-identifier-link-gap",
+        "path": "uswds-theme.component.identifier.link-gap",
+        "figma": "@-component/identifier/_link-gap",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-105)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-105)",
+            "project-theme": "var(--usa-spacing-105)",
+            "project-theme-dark": "var(--usa-spacing-105)",
+            "forest": "var(--usa-spacing-105)",
+            "forest-dark": "var(--usa-spacing-105)",
+            "lagoon": "var(--usa-spacing-105)",
+            "lagoon-dark": "var(--usa-spacing-105)",
+            "plum": "var(--usa-spacing-105)",
+            "plum-dark": "var(--usa-spacing-105)",
+            "berry": "var(--usa-spacing-105)",
+            "berry-dark": "var(--usa-spacing-105)",
+            "clay": "var(--usa-spacing-105)",
+            "clay-dark": "var(--usa-spacing-105)"
+        }
+    },
+    "--component-identifier-link-gap-desktop": {
+        "css": "--component-identifier-link-gap-desktop",
+        "path": "uswds-theme.component.identifier.link-gap-desktop",
+        "figma": "@-component/identifier/_link-gap-desktop",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-1)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-1)",
+            "project-theme": "var(--usa-spacing-1)",
+            "project-theme-dark": "var(--usa-spacing-1)",
+            "forest": "var(--usa-spacing-1)",
+            "forest-dark": "var(--usa-spacing-1)",
+            "lagoon": "var(--usa-spacing-1)",
+            "lagoon-dark": "var(--usa-spacing-1)",
+            "plum": "var(--usa-spacing-1)",
+            "plum-dark": "var(--usa-spacing-1)",
+            "berry": "var(--usa-spacing-1)",
+            "berry-dark": "var(--usa-spacing-1)",
+            "clay": "var(--usa-spacing-1)",
+            "clay-dark": "var(--usa-spacing-1)"
+        }
+    },
+    "--component-identifier-links-gap": {
+        "css": "--component-identifier-links-gap",
+        "path": "uswds-theme.component.identifier.links-gap",
+        "figma": "@-component/identifier/_links-gap",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--spacing-usa-spacing-4)",
+        "modes": {
+            "default-dark": "var(--spacing-usa-spacing-4)",
+            "project-theme": "var(--usa-spacing-4)",
+            "project-theme-dark": "var(--usa-spacing-4)",
+            "forest": "var(--spacing-usa-spacing-4)",
+            "forest-dark": "var(--spacing-usa-spacing-4)",
+            "lagoon": "var(--spacing-usa-spacing-4)",
+            "lagoon-dark": "var(--spacing-usa-spacing-4)",
+            "plum": "var(--spacing-usa-spacing-4)",
+            "plum-dark": "var(--spacing-usa-spacing-4)",
+            "berry": "var(--spacing-usa-spacing-4)",
+            "berry-dark": "var(--spacing-usa-spacing-4)",
+            "clay": "var(--spacing-usa-spacing-4)",
+            "clay-dark": "var(--spacing-usa-spacing-4)"
+        }
+    },
+    "--component-identifier-logo-height": {
+        "css": "--component-identifier-logo-height",
+        "path": "uswds-theme.component.identifier.logo-height",
+        "figma": "@-component/identifier/_logo-height",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-6)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-6)",
+            "project-theme": "var(--usa-spacing-6)",
+            "project-theme-dark": "var(--usa-spacing-6)",
+            "forest": "var(--usa-spacing-6)",
+            "forest-dark": "var(--usa-spacing-6)",
+            "lagoon": "var(--usa-spacing-6)",
+            "lagoon-dark": "var(--usa-spacing-6)",
+            "plum": "var(--usa-spacing-6)",
+            "plum-dark": "var(--usa-spacing-6)",
+            "berry": "var(--usa-spacing-6)",
+            "berry-dark": "var(--usa-spacing-6)",
+            "clay": "var(--usa-spacing-6)",
+            "clay-dark": "var(--usa-spacing-6)"
+        }
+    },
+    "--component-identifier-section-margin-y": {
+        "css": "--component-identifier-section-margin-y",
+        "path": "uswds-theme.component.identifier.section-margin-y",
+        "figma": "@-component/identifier/_section-margin-y",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-2)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-2)",
+            "project-theme": "var(--usa-spacing-2)",
+            "project-theme-dark": "var(--usa-spacing-2)",
+            "forest": "var(--usa-spacing-2)",
+            "forest-dark": "var(--usa-spacing-2)",
+            "lagoon": "var(--usa-spacing-2)",
+            "lagoon-dark": "var(--usa-spacing-2)",
+            "plum": "var(--usa-spacing-2)",
+            "plum-dark": "var(--usa-spacing-2)",
+            "berry": "var(--usa-spacing-2)",
+            "berry-dark": "var(--usa-spacing-2)",
+            "clay": "var(--usa-spacing-2)",
+            "clay-dark": "var(--usa-spacing-2)"
+        }
+    },
+    "--component-identifier-section-margin-y-small": {
+        "css": "--component-identifier-section-margin-y-small",
+        "path": "uswds-theme.component.identifier.section-margin-y-small",
+        "figma": "@-component/identifier/_section-margin-y-small",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-1)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-1)",
+            "project-theme": "var(--usa-spacing-1)",
+            "project-theme-dark": "var(--usa-spacing-1)",
+            "forest": "var(--usa-spacing-1)",
+            "forest-dark": "var(--usa-spacing-1)",
+            "lagoon": "var(--usa-spacing-1)",
+            "lagoon-dark": "var(--usa-spacing-1)",
+            "plum": "var(--usa-spacing-1)",
+            "plum-dark": "var(--usa-spacing-1)",
+            "berry": "var(--usa-spacing-1)",
+            "berry-dark": "var(--usa-spacing-1)",
+            "clay": "var(--usa-spacing-1)",
+            "clay-dark": "var(--usa-spacing-1)"
+        }
+    },
+    "--component-in-page-navigation-background-color": {
+        "css": "--component-in-page-navigation-background-color",
+        "path": "uswds-theme.component.in-page-navigation.background-color",
+        "figma": "@-component/in-page-navigation/background-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-body-background-color)",
+        "modes": {
+            "default-dark": "var(--theme-body-background-color)",
+            "project-theme": "var(--theme-body-background-color)",
+            "project-theme-dark": "var(--theme-body-background-color)",
+            "forest": "var(--theme-body-background-color)",
+            "forest-dark": "var(--theme-body-background-color)",
+            "lagoon": "var(--theme-body-background-color)",
+            "lagoon-dark": "var(--theme-body-background-color)",
+            "plum": "var(--theme-body-background-color)",
+            "plum-dark": "var(--theme-body-background-color)",
+            "berry": "var(--theme-body-background-color)",
+            "berry-dark": "var(--theme-body-background-color)",
+            "clay": "var(--theme-body-background-color)",
+            "clay-dark": "var(--theme-body-background-color)"
+        }
+    },
+    "--component-in-page-navigation-background-padding": {
+        "css": "--component-in-page-navigation-background-padding",
+        "path": "uswds-theme.component.in-page-navigation.background-padding",
+        "figma": "@-component/in-page-navigation/background-padding",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-2)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-2)",
+            "project-theme": "var(--usa-spacing-2)",
+            "project-theme-dark": "var(--usa-spacing-2)",
+            "forest": "var(--usa-spacing-2)",
+            "forest-dark": "var(--usa-spacing-2)",
+            "lagoon": "var(--usa-spacing-2)",
+            "lagoon-dark": "var(--usa-spacing-2)",
+            "plum": "var(--usa-spacing-2)",
+            "plum-dark": "var(--usa-spacing-2)",
+            "berry": "var(--usa-spacing-2)",
+            "berry-dark": "var(--usa-spacing-2)",
+            "clay": "var(--usa-spacing-2)",
+            "clay-dark": "var(--usa-spacing-2)"
+        }
+    },
+    "--component-in-page-navigation-background-radius": {
+        "css": "--component-in-page-navigation-background-radius",
+        "path": "uswds-theme.component.in-page-navigation.background-radius",
+        "figma": "@-component/in-page-navigation/background-radius",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--theme-border-radius-lg)",
+        "modes": {
+            "default-dark": "var(--theme-border-radius-lg)",
+            "project-theme": "var(--theme-border-radius-lg)",
+            "project-theme-dark": "var(--theme-border-radius-lg)",
+            "forest": "var(--theme-border-radius-lg)",
+            "forest-dark": "var(--theme-border-radius-lg)",
+            "lagoon": "var(--theme-border-radius-lg)",
+            "lagoon-dark": "var(--theme-border-radius-lg)",
+            "plum": "var(--theme-border-radius-lg)",
+            "plum-dark": "var(--theme-border-radius-lg)",
+            "berry": "var(--theme-border-radius-lg)",
+            "berry-dark": "var(--theme-border-radius-lg)",
+            "clay": "var(--theme-border-radius-lg)",
+            "clay-dark": "var(--theme-border-radius-lg)"
+        }
+    },
+    "--component-in-page-navigation-bar-color": {
+        "css": "--component-in-page-navigation-bar-color",
+        "path": "uswds-theme.component.in-page-navigation.bar-color",
+        "figma": "@-component/in-page-navigation/bar-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-color-ink)",
+        "modes": {
+            "default-dark": "var(--theme-color-ink)",
+            "project-theme": "var(--theme-color-ink)",
+            "project-theme-dark": "var(--theme-color-ink)",
+            "forest": "var(--theme-color-ink)",
+            "forest-dark": "var(--theme-color-ink)",
+            "lagoon": "var(--theme-color-ink)",
+            "lagoon-dark": "var(--theme-color-ink)",
+            "plum": "var(--theme-color-ink)",
+            "plum-dark": "var(--theme-color-ink)",
+            "berry": "var(--theme-color-ink)",
+            "berry-dark": "var(--theme-color-ink)",
+            "clay": "var(--theme-color-ink)",
+            "clay-dark": "var(--theme-color-ink)"
+        }
+    },
+    "--component-in-page-navigation-bar-width": {
+        "css": "--component-in-page-navigation-bar-width",
+        "path": "uswds-theme.component.in-page-navigation.bar-width",
+        "figma": "@-component/in-page-navigation/bar-width",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-05)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-05)",
+            "project-theme": "var(--usa-spacing-05)",
+            "project-theme-dark": "var(--usa-spacing-05)",
+            "forest": "var(--usa-spacing-05)",
+            "forest-dark": "var(--usa-spacing-05)",
+            "lagoon": "var(--usa-spacing-05)",
+            "lagoon-dark": "var(--usa-spacing-05)",
+            "plum": "var(--usa-spacing-05)",
+            "plum-dark": "var(--usa-spacing-05)",
+            "berry": "var(--usa-spacing-05)",
+            "berry-dark": "var(--usa-spacing-05)",
+            "clay": "var(--usa-spacing-05)",
+            "clay-dark": "var(--usa-spacing-05)"
+        }
+    },
+    "--component-in-page-navigation-font-family": {
+        "css": "--component-in-page-navigation-font-family",
+        "path": "uswds-theme.component.in-page-navigation.font-family",
+        "figma": "@-component/in-page-navigation/font-family",
+        "collection": "uswds-theme",
+        "type": "fontFamily",
+        "value": "var(--usa-font-family-ui)",
+        "modes": {
+            "default-dark": "var(--usa-font-family-ui)",
+            "project-theme": "var(--usa-font-family-ui)",
+            "project-theme-dark": "var(--usa-font-family-ui)",
+            "forest": "var(--usa-font-family-ui)",
+            "forest-dark": "var(--usa-font-family-ui)",
+            "lagoon": "var(--usa-font-family-ui)",
+            "lagoon-dark": "var(--usa-font-family-ui)",
+            "plum": "var(--usa-font-family-ui)",
+            "plum-dark": "var(--usa-font-family-ui)",
+            "berry": "var(--usa-font-family-ui)",
+            "berry-dark": "var(--usa-font-family-ui)",
+            "clay": "var(--usa-font-family-ui)",
+            "clay-dark": "var(--usa-font-family-ui)"
+        }
+    },
+    "--component-in-page-navigation-link-color": {
+        "css": "--component-in-page-navigation-link-color",
+        "path": "uswds-theme.component.in-page-navigation.link-color",
+        "figma": "@-component/in-page-navigation/link-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--component-link-color)",
+        "modes": {
+            "default-dark": "var(--component-link-color)",
+            "project-theme": "var(--component-link-color)",
+            "project-theme-dark": "var(--component-link-color)",
+            "forest": "var(--component-link-color)",
+            "forest-dark": "var(--component-link-color)",
+            "lagoon": "var(--component-link-color)",
+            "lagoon-dark": "var(--component-link-color)",
+            "plum": "var(--component-link-color)",
+            "plum-dark": "var(--component-link-color)",
+            "berry": "var(--component-link-color)",
+            "berry-dark": "var(--component-link-color)",
+            "clay": "var(--component-link-color)",
+            "clay-dark": "var(--component-link-color)"
+        }
+    },
+    "--component-input-min-height": {
+        "css": "--component-input-min-height",
+        "path": "uswds-theme.component.input.min-height",
+        "figma": "@-component/input/min-height",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-5)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-5)",
+            "project-theme": "var(--usa-spacing-6)",
+            "project-theme-dark": "var(--usa-spacing-6)",
+            "forest": "var(--usa-spacing-5)",
+            "forest-dark": "var(--usa-spacing-5)",
+            "lagoon": "var(--usa-spacing-5)",
+            "lagoon-dark": "var(--usa-spacing-5)",
+            "plum": "var(--usa-spacing-5)",
+            "plum-dark": "var(--usa-spacing-5)",
+            "berry": "var(--usa-spacing-5)",
+            "berry-dark": "var(--usa-spacing-5)",
+            "clay": "var(--usa-spacing-5)",
+            "clay-dark": "var(--usa-spacing-5)"
+        }
+    },
+    "--component-input-error-background-color": {
+        "css": "--component-input-error-background-color",
+        "path": "uswds-theme.component.input.error-background-color",
+        "figma": "@-component/input/error-background-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--usa-color-white)",
+        "modes": {
+            "default-dark": "var(--theme-color-ink-reverse)",
+            "project-theme": "var(--usa-color-white)",
+            "project-theme-dark": "var(--theme-color-ink-reverse)",
+            "forest": "var(--usa-color-white)",
+            "forest-dark": "var(--theme-color-ink-reverse)",
+            "lagoon": "var(--usa-color-white)",
+            "lagoon-dark": "var(--theme-color-ink-reverse)",
+            "plum": "var(--usa-color-white)",
+            "plum-dark": "var(--theme-color-ink-reverse)",
+            "berry": "var(--usa-color-white)",
+            "berry-dark": "var(--theme-color-ink-reverse)",
+            "clay": "var(--usa-color-white)",
+            "clay-dark": "var(--theme-color-ink-reverse)"
+        }
+    },
+    "--component-input-border-radius": {
+        "css": "--component-input-border-radius",
+        "path": "uswds-theme.component.input.border-radius",
+        "figma": "@-component/input/border-radius",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-radius-none)",
+        "modes": {
+            "default-dark": "var(--usa-radius-none)",
+            "project-theme": "var(--theme-border-radius-lg)",
+            "project-theme-dark": "var(--theme-border-radius-lg)",
+            "forest": "var(--usa-radius-none)",
+            "forest-dark": "var(--usa-radius-none)",
+            "lagoon": "var(--usa-radius-none)",
+            "lagoon-dark": "var(--usa-radius-none)",
+            "plum": "var(--usa-radius-none)",
+            "plum-dark": "var(--usa-radius-none)",
+            "berry": "var(--usa-radius-none)",
+            "berry-dark": "var(--usa-radius-none)",
+            "clay": "var(--usa-radius-none)",
+            "clay-dark": "var(--usa-radius-none)"
+        }
+    },
+    "--component-input-background-color": {
+        "css": "--component-input-background-color",
+        "path": "uswds-theme.component.input.background-color",
+        "figma": "@-component/input/background-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-body-background-color)",
+        "modes": {
+            "default-dark": "var(--theme-body-background-color)",
+            "project-theme": "var(--theme-body-background-color)",
+            "project-theme-dark": "var(--theme-body-background-color)",
+            "forest": "var(--theme-body-background-color)",
+            "forest-dark": "var(--theme-body-background-color)",
+            "lagoon": "var(--theme-body-background-color)",
+            "lagoon-dark": "var(--theme-body-background-color)",
+            "plum": "var(--theme-body-background-color)",
+            "plum-dark": "var(--theme-body-background-color)",
+            "berry": "var(--theme-body-background-color)",
+            "berry-dark": "var(--theme-body-background-color)",
+            "clay": "var(--theme-body-background-color)",
+            "clay-dark": "var(--theme-body-background-color)"
+        }
+    },
+    "--component-input-max-width": {
+        "css": "--component-input-max-width",
+        "path": "uswds-theme.component.input.max-width",
+        "figma": "@-component/input/max-width",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-mobile-lg)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-mobile-lg)",
+            "project-theme": "var(--usa-spacing-mobile-lg)",
+            "project-theme-dark": "var(--usa-spacing-mobile-lg)",
+            "forest": "var(--usa-spacing-mobile-lg)",
+            "forest-dark": "var(--usa-spacing-mobile-lg)",
+            "lagoon": "var(--usa-spacing-mobile-lg)",
+            "lagoon-dark": "var(--usa-spacing-mobile-lg)",
+            "plum": "var(--usa-spacing-mobile-lg)",
+            "plum-dark": "var(--usa-spacing-mobile-lg)",
+            "berry": "var(--usa-spacing-mobile-lg)",
+            "berry-dark": "var(--usa-spacing-mobile-lg)",
+            "clay": "var(--usa-spacing-mobile-lg)",
+            "clay-dark": "var(--usa-spacing-mobile-lg)"
+        }
+    },
+    "--component-input-select-size": {
+        "css": "--component-input-select-size",
+        "path": "uswds-theme.component.input.select-size",
+        "figma": "@-component/input/select-size",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-205)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-205)",
+            "project-theme": "var(--usa-spacing-205)",
+            "project-theme-dark": "var(--usa-spacing-205)",
+            "forest": "var(--usa-spacing-205)",
+            "forest-dark": "var(--usa-spacing-205)",
+            "lagoon": "var(--usa-spacing-205)",
+            "lagoon-dark": "var(--usa-spacing-205)",
+            "plum": "var(--usa-spacing-205)",
+            "plum-dark": "var(--usa-spacing-205)",
+            "berry": "var(--usa-spacing-205)",
+            "berry-dark": "var(--usa-spacing-205)",
+            "clay": "var(--usa-spacing-205)",
+            "clay-dark": "var(--usa-spacing-205)"
+        }
+    },
+    "--component-input-select-border-width": {
+        "css": "--component-input-select-border-width",
+        "path": "uswds-theme.component.input.select-border-width",
+        "figma": "@-component/input/select-border-width",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-2px)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-2px)",
+            "project-theme": "var(--usa-spacing-2px)",
+            "project-theme-dark": "var(--usa-spacing-2px)",
+            "forest": "var(--usa-spacing-2px)",
+            "forest-dark": "var(--usa-spacing-2px)",
+            "lagoon": "var(--usa-spacing-2px)",
+            "lagoon-dark": "var(--usa-spacing-2px)",
+            "plum": "var(--usa-spacing-2px)",
+            "plum-dark": "var(--usa-spacing-2px)",
+            "berry": "var(--usa-spacing-2px)",
+            "berry-dark": "var(--usa-spacing-2px)",
+            "clay": "var(--usa-spacing-2px)",
+            "clay-dark": "var(--usa-spacing-2px)"
+        }
+    },
+    "--component-input-state-border-width": {
+        "css": "--component-input-state-border-width",
+        "path": "uswds-theme.component.input.state-border-width",
+        "figma": "@-component/input/state-border-width",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-05)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-05)",
+            "project-theme": "var(--usa-spacing-05)",
+            "project-theme-dark": "var(--usa-spacing-05)",
+            "forest": "var(--usa-spacing-05)",
+            "forest-dark": "var(--usa-spacing-05)",
+            "lagoon": "var(--usa-spacing-05)",
+            "lagoon-dark": "var(--usa-spacing-05)",
+            "plum": "var(--usa-spacing-05)",
+            "plum-dark": "var(--usa-spacing-05)",
+            "berry": "var(--usa-spacing-05)",
+            "berry-dark": "var(--usa-spacing-05)",
+            "clay": "var(--usa-spacing-05)",
+            "clay-dark": "var(--usa-spacing-05)"
+        }
+    },
+    "--component-input-tile-border-radius": {
+        "css": "--component-input-tile-border-radius",
+        "path": "uswds-theme.component.input.tile-border-radius",
+        "figma": "@-component/input/tile-border-radius",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--theme-border-radius-md)",
+        "modes": {
+            "default-dark": "var(--theme-border-radius-md)",
+            "project-theme": "var(--theme-border-radius-md)",
+            "project-theme-dark": "var(--theme-border-radius-md)",
+            "forest": "var(--theme-border-radius-md)",
+            "forest-dark": "var(--theme-border-radius-md)",
+            "lagoon": "var(--theme-border-radius-md)",
+            "lagoon-dark": "var(--theme-border-radius-md)",
+            "plum": "var(--theme-border-radius-md)",
+            "plum-dark": "var(--theme-border-radius-md)",
+            "berry": "var(--theme-border-radius-md)",
+            "berry-dark": "var(--theme-border-radius-md)",
+            "clay": "var(--theme-border-radius-md)",
+            "clay-dark": "var(--theme-border-radius-md)"
+        }
+    },
+    "--component-input-tile-border-width": {
+        "css": "--component-input-tile-border-width",
+        "path": "uswds-theme.component.input.tile-border-width",
+        "figma": "@-component/input/tile-border-width",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-2px)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-2px)",
+            "project-theme": "var(--usa-spacing-2px)",
+            "project-theme-dark": "var(--usa-spacing-2px)",
+            "forest": "var(--usa-spacing-2px)",
+            "forest-dark": "var(--usa-spacing-2px)",
+            "lagoon": "var(--usa-spacing-2px)",
+            "lagoon-dark": "var(--usa-spacing-2px)",
+            "plum": "var(--usa-spacing-2px)",
+            "plum-dark": "var(--usa-spacing-2px)",
+            "berry": "var(--usa-spacing-2px)",
+            "berry-dark": "var(--usa-spacing-2px)",
+            "clay": "var(--usa-spacing-2px)",
+            "clay-dark": "var(--usa-spacing-2px)"
+        }
+    },
+    "--component-link-color": {
+        "css": "--component-link-color",
+        "path": "uswds-theme.component.link.color",
+        "figma": "@-component/link/color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-color-primary-medium)",
+        "modes": {
+            "default-dark": "var(--theme-color-primary-dark)",
+            "project-theme": "var(--theme-color-primary-dark)",
+            "project-theme-dark": "var(--theme-color-primary-dark)",
+            "forest": "var(--theme-color-primary-medium)",
+            "forest-dark": "var(--theme-color-primary-dark)",
+            "lagoon": "var(--theme-color-primary-medium)",
+            "lagoon-dark": "var(--theme-color-primary-dark)",
+            "plum": "var(--theme-color-primary-medium)",
+            "plum-dark": "var(--theme-color-primary-dark)",
+            "berry": "var(--theme-color-primary-medium)",
+            "berry-dark": "var(--theme-color-primary-dark)",
+            "clay": "var(--theme-color-primary-medium)",
+            "clay-dark": "var(--theme-color-primary-dark)"
+        }
+    },
+    "--component-link-hover-color": {
+        "css": "--component-link-hover-color",
+        "path": "uswds-theme.component.link.hover-color",
+        "figma": "@-component/link/hover-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-color-primary-dark)",
+        "modes": {
+            "default-dark": "var(--theme-color-primary-dark)",
+            "project-theme": "var(--theme-color-primary-darker)",
+            "project-theme-dark": "var(--theme-color-primary-darker)",
+            "forest": "var(--theme-color-primary-dark)",
+            "forest-dark": "var(--theme-color-primary-dark)",
+            "lagoon": "var(--theme-color-primary-dark)",
+            "lagoon-dark": "var(--theme-color-primary-dark)",
+            "plum": "var(--theme-color-primary-dark)",
+            "plum-dark": "var(--theme-color-primary-dark)",
+            "berry": "var(--theme-color-primary-dark)",
+            "berry-dark": "var(--theme-color-primary-dark)",
+            "clay": "var(--theme-color-primary-dark)",
+            "clay-dark": "var(--theme-color-primary-dark)"
+        }
+    },
+    "--component-link-active-color": {
+        "css": "--component-link-active-color",
+        "path": "uswds-theme.component.link.active-color",
+        "figma": "@-component/link/active-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-color-primary-darker)",
+        "modes": {
+            "default-dark": "var(--theme-color-primary-darker)",
+            "project-theme": "var(--usa-color-black)",
+            "project-theme-dark": "var(--theme-color-ink)",
+            "forest": "var(--theme-color-primary-darker)",
+            "forest-dark": "var(--theme-color-primary-darker)",
+            "lagoon": "var(--theme-color-primary-darker)",
+            "lagoon-dark": "var(--theme-color-primary-darker)",
+            "plum": "var(--theme-color-primary-darker)",
+            "plum-dark": "var(--theme-color-primary-darker)",
+            "berry": "var(--theme-color-primary-darker)",
+            "berry-dark": "var(--theme-color-primary-darker)",
+            "clay": "var(--theme-color-primary-darker)",
+            "clay-dark": "var(--theme-color-primary-darker)"
+        }
+    },
+    "--component-link-visited-color": {
+        "css": "--component-link-visited-color",
+        "path": "uswds-theme.component.link.visited-color",
+        "figma": "@-component/link/visited-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-color-primary-darker)",
+        "modes": {
+            "default-dark": "var(--theme-color-primary-darker)",
+            "project-theme": "var(--theme-color-primary-darkest)",
+            "project-theme-dark": "var(--theme-color-primary-darkest)",
+            "forest": "var(--theme-color-primary-darker)",
+            "forest-dark": "var(--theme-color-primary-darker)",
+            "lagoon": "var(--theme-color-primary-darker)",
+            "lagoon-dark": "var(--theme-color-primary-darker)",
+            "plum": "var(--theme-color-primary-darker)",
+            "plum-dark": "var(--theme-color-primary-darker)",
+            "berry": "var(--theme-color-primary-darker)",
+            "berry-dark": "var(--theme-color-primary-darker)",
+            "clay": "var(--theme-color-primary-darker)",
+            "clay-dark": "var(--theme-color-primary-darker)"
+        }
+    },
+    "--component-link-reverse-color": {
+        "css": "--component-link-reverse-color",
+        "path": "uswds-theme.component.link.reverse-color",
+        "figma": "@-component/link/reverse-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-color-base-light)",
+        "modes": {
+            "default-dark": "var(--usa-color-gray-cool-30)",
+            "project-theme": "var(--theme-color-primary-light)",
+            "project-theme-dark": "var(--usa-color-blue-warm-30v)",
+            "forest": "var(--theme-color-base-light)",
+            "forest-dark": "var(--usa-color-gray-warm-30)",
+            "lagoon": "var(--theme-color-base-light)",
+            "lagoon-dark": "var(--usa-color-gray-30)",
+            "plum": "var(--theme-color-base-light)",
+            "plum-dark": "var(--usa-color-gray-cool-30)",
+            "berry": "var(--theme-color-base-light)",
+            "berry-dark": "var(--usa-color-gray-warm-30)",
+            "clay": "var(--theme-color-base-light)",
+            "clay-dark": "var(--usa-color-gray-warm-30)"
+        }
+    },
+    "--component-link-reverse-hover-color": {
+        "css": "--component-link-reverse-hover-color",
+        "path": "uswds-theme.component.link.reverse-hover-color",
+        "figma": "@-component/link/reverse-hover-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-color-base-lightest)",
+        "modes": {
+            "default-dark": "var(--usa-color-gray-5)",
+            "project-theme": "var(--theme-color-primary-lighter)",
+            "project-theme-dark": "var(--general-usa-color-blue-warm-20)",
+            "forest": "var(--theme-color-base-lightest)",
+            "forest-dark": "var(--usa-color-gray-warm-5)",
+            "lagoon": "var(--theme-color-base-lightest)",
+            "lagoon-dark": "var(--usa-color-gray-5)",
+            "plum": "var(--theme-color-base-lightest)",
+            "plum-dark": "var(--usa-color-gray-cool-5)",
+            "berry": "var(--theme-color-base-lightest)",
+            "berry-dark": "var(--usa-color-gray-warm-5)",
+            "clay": "var(--theme-color-base-lightest)",
+            "clay-dark": "var(--usa-color-gray-warm-5)"
+        }
+    },
+    "--component-link-reverse-active-color": {
+        "css": "--component-link-reverse-active-color",
+        "path": "uswds-theme.component.link.reverse-active-color",
+        "figma": "@-component/link/reverse-active-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--usa-color-white)",
+        "modes": {
+            "default-dark": "var(--usa-color-white)",
+            "project-theme": "var(--usa-color-white)",
+            "project-theme-dark": "var(--usa-color-white)",
+            "forest": "var(--usa-color-white)",
+            "forest-dark": "var(--usa-color-white)",
+            "lagoon": "var(--usa-color-white)",
+            "lagoon-dark": "var(--usa-color-white)",
+            "plum": "var(--usa-color-white)",
+            "plum-dark": "var(--usa-color-white)",
+            "berry": "var(--usa-color-white)",
+            "berry-dark": "var(--usa-color-white)",
+            "clay": "var(--usa-color-white)",
+            "clay-dark": "var(--usa-color-white)"
+        }
+    },
+    "--component-megamenu-columns": {
+        "css": "--component-megamenu-columns",
+        "path": "uswds-theme.component.megamenu.columns",
+        "figma": "@-component/megamenu/columns",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "3px",
+        "modes": {
+            "default-dark": "3px",
+            "project-theme": "3px",
+            "project-theme-dark": "3px",
+            "forest": "3px",
+            "forest-dark": "3px",
+            "lagoon": "3px",
+            "lagoon-dark": "3px",
+            "plum": "3px",
+            "plum-dark": "3px",
+            "berry": "3px",
+            "berry-dark": "3px",
+            "clay": "3px",
+            "clay-dark": "3px"
+        }
+    },
+    "--component-modal-border-radius": {
+        "css": "--component-modal-border-radius",
+        "path": "uswds-theme.component.modal.border-radius",
+        "figma": "@-component/modal/border-radius",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--theme-border-radius-lg)",
+        "modes": {
+            "default-dark": "var(--theme-border-radius-lg)",
+            "project-theme": "var(--theme-border-radius-lg)",
+            "project-theme-dark": "var(--theme-border-radius-lg)",
+            "forest": "var(--theme-border-radius-lg)",
+            "forest-dark": "var(--theme-border-radius-lg)",
+            "lagoon": "var(--theme-border-radius-lg)",
+            "lagoon-dark": "var(--theme-border-radius-lg)",
+            "plum": "var(--theme-border-radius-lg)",
+            "plum-dark": "var(--theme-border-radius-lg)",
+            "berry": "var(--theme-border-radius-lg)",
+            "berry-dark": "var(--theme-border-radius-lg)",
+            "clay": "var(--theme-border-radius-lg)",
+            "clay-dark": "var(--theme-border-radius-lg)"
+        }
+    },
+    "--component-modal-lg-content-max-width": {
+        "css": "--component-modal-lg-content-max-width",
+        "path": "uswds-theme.component.modal.lg-content-max-width",
+        "figma": "@-component/modal/lg-content-max-width",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-tablet)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-tablet)",
+            "project-theme": "var(--usa-spacing-tablet)",
+            "project-theme-dark": "var(--usa-spacing-tablet)",
+            "forest": "var(--usa-spacing-tablet)",
+            "forest-dark": "var(--usa-spacing-tablet)",
+            "lagoon": "var(--usa-spacing-tablet)",
+            "lagoon-dark": "var(--usa-spacing-tablet)",
+            "plum": "var(--usa-spacing-tablet)",
+            "plum-dark": "var(--usa-spacing-tablet)",
+            "berry": "var(--usa-spacing-tablet)",
+            "berry-dark": "var(--usa-spacing-tablet)",
+            "clay": "var(--usa-spacing-tablet)",
+            "clay-dark": "var(--usa-spacing-tablet)"
+        }
+    },
+    "--component-modal-lg-max-width": {
+        "css": "--component-modal-lg-max-width",
+        "path": "uswds-theme.component.modal.lg-max-width",
+        "figma": "@-component/modal/lg-max-width",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-tablet-lg)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-tablet-lg)",
+            "project-theme": "var(--usa-spacing-tablet-lg)",
+            "project-theme-dark": "var(--usa-spacing-tablet-lg)",
+            "forest": "var(--usa-spacing-tablet-lg)",
+            "forest-dark": "var(--usa-spacing-tablet-lg)",
+            "lagoon": "var(--usa-spacing-tablet-lg)",
+            "lagoon-dark": "var(--usa-spacing-tablet-lg)",
+            "plum": "var(--usa-spacing-tablet-lg)",
+            "plum-dark": "var(--usa-spacing-tablet-lg)",
+            "berry": "var(--usa-spacing-tablet-lg)",
+            "berry-dark": "var(--usa-spacing-tablet-lg)",
+            "clay": "var(--usa-spacing-tablet-lg)",
+            "clay-dark": "var(--usa-spacing-tablet-lg)"
+        }
+    },
+    "--component-navigation-font-family": {
+        "css": "--component-navigation-font-family",
+        "path": "uswds-theme.component.navigation.font-family",
+        "figma": "@-component/navigation/font-family",
+        "collection": "uswds-theme",
+        "type": "fontFamily",
+        "value": "var(--usa-font-family-ui)",
+        "modes": {
+            "default-dark": "var(--usa-font-family-ui)",
+            "project-theme": "var(--usa-font-family-ui)",
+            "project-theme-dark": "var(--usa-font-family-ui)",
+            "forest": "var(--usa-font-family-ui)",
+            "forest-dark": "var(--usa-font-family-ui)",
+            "lagoon": "var(--usa-font-family-ui)",
+            "lagoon-dark": "var(--usa-font-family-ui)",
+            "plum": "var(--usa-font-family-ui)",
+            "plum-dark": "var(--usa-font-family-ui)",
+            "berry": "var(--usa-font-family-ui)",
+            "berry-dark": "var(--usa-font-family-ui)",
+            "clay": "var(--usa-font-family-ui)",
+            "clay-dark": "var(--usa-font-family-ui)"
+        }
+    },
+    "--component-pagination-background-color": {
+        "css": "--component-pagination-background-color",
+        "path": "uswds-theme.component.pagination.background-color",
+        "figma": "@-component/pagination/background-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-body-background-color)",
+        "modes": {
+            "default-dark": "var(--theme-body-background-color)",
+            "project-theme": "var(--theme-body-background-color)",
+            "project-theme-dark": "var(--theme-body-background-color)",
+            "forest": "var(--theme-body-background-color)",
+            "forest-dark": "var(--theme-body-background-color)",
+            "lagoon": "var(--theme-body-background-color)",
+            "lagoon-dark": "var(--theme-body-background-color)",
+            "plum": "var(--theme-body-background-color)",
+            "plum-dark": "var(--theme-body-background-color)",
+            "berry": "var(--theme-body-background-color)",
+            "berry-dark": "var(--theme-body-background-color)",
+            "clay": "var(--theme-body-background-color)",
+            "clay-dark": "var(--theme-body-background-color)"
+        }
+    },
+    "--component-pagination-button-border-radius": {
+        "css": "--component-pagination-button-border-radius",
+        "path": "uswds-theme.component.pagination.button-border-radius",
+        "figma": "@-component/pagination/button-border-radius",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--theme-border-radius-md)",
+        "modes": {
+            "default-dark": "var(--theme-border-radius-md)",
+            "project-theme": "var(--theme-border-radius-md)",
+            "project-theme-dark": "var(--theme-border-radius-md)",
+            "forest": "var(--theme-border-radius-md)",
+            "forest-dark": "var(--theme-border-radius-md)",
+            "lagoon": "var(--theme-border-radius-md)",
+            "lagoon-dark": "var(--theme-border-radius-md)",
+            "plum": "var(--theme-border-radius-md)",
+            "plum-dark": "var(--theme-border-radius-md)",
+            "berry": "var(--theme-border-radius-md)",
+            "berry-dark": "var(--theme-border-radius-md)",
+            "clay": "var(--theme-border-radius-md)",
+            "clay-dark": "var(--theme-border-radius-md)"
+        }
+    },
+    "--component-pagination-button-border-width": {
+        "css": "--component-pagination-button-border-width",
+        "path": "uswds-theme.component.pagination.button-border-width",
+        "figma": "@-component/pagination/button-border-width",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-1px)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-1px)",
+            "project-theme": "var(--usa-spacing-1px)",
+            "project-theme-dark": "var(--usa-spacing-1px)",
+            "forest": "var(--usa-spacing-1px)",
+            "forest-dark": "var(--usa-spacing-1px)",
+            "lagoon": "var(--usa-spacing-1px)",
+            "lagoon-dark": "var(--usa-spacing-1px)",
+            "plum": "var(--usa-spacing-1px)",
+            "plum-dark": "var(--usa-spacing-1px)",
+            "berry": "var(--usa-spacing-1px)",
+            "berry-dark": "var(--usa-spacing-1px)",
+            "clay": "var(--usa-spacing-1px)",
+            "clay-dark": "var(--usa-spacing-1px)"
+        }
+    },
+    "--component-pagination-font-family": {
+        "css": "--component-pagination-font-family",
+        "path": "uswds-theme.component.pagination.font-family",
+        "figma": "@-component/pagination/font-family",
+        "collection": "uswds-theme",
+        "type": "fontFamily",
+        "value": "var(--usa-font-family-ui)",
+        "modes": {
+            "default-dark": "var(--usa-font-family-ui)",
+            "project-theme": "var(--usa-font-family-ui)",
+            "project-theme-dark": "var(--usa-font-family-ui)",
+            "forest": "var(--usa-font-family-ui)",
+            "forest-dark": "var(--usa-font-family-ui)",
+            "lagoon": "var(--usa-font-family-ui)",
+            "lagoon-dark": "var(--usa-font-family-ui)",
+            "plum": "var(--usa-font-family-ui)",
+            "plum-dark": "var(--usa-font-family-ui)",
+            "berry": "var(--usa-font-family-ui)",
+            "berry-dark": "var(--usa-font-family-ui)",
+            "clay": "var(--usa-font-family-ui)",
+            "clay-dark": "var(--usa-font-family-ui)"
+        }
+    },
+    "--component-process-list-font-family": {
+        "css": "--component-process-list-font-family",
+        "path": "uswds-theme.component.process-list.font-family",
+        "figma": "@-component/process-list/font-family",
+        "collection": "uswds-theme",
+        "type": "fontFamily",
+        "value": "var(--usa-font-family-ui)",
+        "modes": {
+            "default-dark": "var(--usa-font-family-ui)",
+            "project-theme": "var(--usa-font-family-ui)",
+            "project-theme-dark": "var(--usa-font-family-ui)",
+            "forest": "var(--usa-font-family-ui)",
+            "forest-dark": "var(--usa-font-family-ui)",
+            "lagoon": "var(--usa-font-family-ui)",
+            "lagoon-dark": "var(--usa-font-family-ui)",
+            "plum": "var(--usa-font-family-ui)",
+            "plum-dark": "var(--usa-font-family-ui)",
+            "berry": "var(--usa-font-family-ui)",
+            "berry-dark": "var(--usa-font-family-ui)",
+            "clay": "var(--usa-font-family-ui)",
+            "clay-dark": "var(--usa-font-family-ui)"
+        }
+    },
+    "--component-process-list-font-size": {
+        "css": "--component-process-list-font-size",
+        "path": "uswds-theme.component.process-list.font-size",
+        "figma": "@-component/process-list/font-size",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--theme-font-size-ui-sm)",
+        "modes": {
+            "default-dark": "var(--theme-font-size-ui-sm)",
+            "project-theme": "var(--theme-font-size-ui-sm)",
+            "project-theme-dark": "var(--theme-font-size-ui-sm)",
+            "forest": "var(--theme-font-size-ui-sm)",
+            "forest-dark": "var(--theme-font-size-ui-sm)",
+            "lagoon": "var(--theme-font-size-ui-sm)",
+            "lagoon-dark": "var(--theme-font-size-ui-sm)",
+            "plum": "var(--theme-font-size-ui-sm)",
+            "plum-dark": "var(--theme-font-size-ui-sm)",
+            "berry": "var(--theme-font-size-ui-sm)",
+            "berry-dark": "var(--theme-font-size-ui-sm)",
+            "clay": "var(--theme-font-size-ui-sm)",
+            "clay-dark": "var(--theme-font-size-ui-sm)"
+        }
+    },
+    "--component-process-list-connector-color": {
+        "css": "--component-process-list-connector-color",
+        "path": "uswds-theme.component.process-list.connector.color",
+        "figma": "@-component/process-list/connector/color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-color-primary-lighter)",
+        "modes": {
+            "default-dark": "var(--theme-color-primary-lighter)",
+            "project-theme": "var(--theme-color-primary-lighter)",
+            "project-theme-dark": "var(--theme-color-primary-lighter)",
+            "forest": "var(--theme-color-primary-lighter)",
+            "forest-dark": "var(--theme-color-primary-lighter)",
+            "lagoon": "var(--theme-color-primary-lighter)",
+            "lagoon-dark": "var(--theme-color-primary-lighter)",
+            "plum": "var(--theme-color-primary-lighter)",
+            "plum-dark": "var(--theme-color-primary-lighter)",
+            "berry": "var(--theme-color-primary-lighter)",
+            "berry-dark": "var(--theme-color-primary-lighter)",
+            "clay": "var(--theme-color-primary-lighter)",
+            "clay-dark": "var(--theme-color-primary-lighter)"
+        }
+    },
+    "--component-process-list-connector-width": {
+        "css": "--component-process-list-connector-width",
+        "path": "uswds-theme.component.process-list.connector.width",
+        "figma": "@-component/process-list/connector/width",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-1)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-1)",
+            "project-theme": "var(--usa-spacing-1)",
+            "project-theme-dark": "var(--usa-spacing-1)",
+            "forest": "var(--usa-spacing-1)",
+            "forest-dark": "var(--usa-spacing-1)",
+            "lagoon": "var(--usa-spacing-1)",
+            "lagoon-dark": "var(--usa-spacing-1)",
+            "plum": "var(--usa-spacing-1)",
+            "plum-dark": "var(--usa-spacing-1)",
+            "berry": "var(--usa-spacing-1)",
+            "berry-dark": "var(--usa-spacing-1)",
+            "clay": "var(--usa-spacing-1)",
+            "clay-dark": "var(--usa-spacing-1)"
+        }
+    },
+    "--component-process-list-counter-background-color": {
+        "css": "--component-process-list-counter-background-color",
+        "path": "uswds-theme.component.process-list.counter.background-color",
+        "figma": "@-component/process-list/counter/background-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--usa-color-white)",
+        "modes": {
+            "default-dark": "var(--theme-color-ink-reverse)",
+            "project-theme": "var(--usa-color-white)",
+            "project-theme-dark": "var(--theme-color-ink-reverse)",
+            "forest": "var(--usa-color-white)",
+            "forest-dark": "var(--theme-color-ink-reverse)",
+            "lagoon": "var(--usa-color-white)",
+            "lagoon-dark": "var(--theme-color-ink-reverse)",
+            "plum": "var(--usa-color-white)",
+            "plum-dark": "var(--theme-color-ink-reverse)",
+            "berry": "var(--usa-color-white)",
+            "berry-dark": "var(--theme-color-ink-reverse)",
+            "clay": "var(--usa-color-white)",
+            "clay-dark": "var(--theme-color-ink-reverse)"
+        }
+    },
+    "--component-process-list-counter-border-color": {
+        "css": "--component-process-list-counter-border-color",
+        "path": "uswds-theme.component.process-list.counter.border-color",
+        "figma": "@-component/process-list/counter/border-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-color-ink)",
+        "modes": {
+            "default-dark": "var(--theme-color-ink)",
+            "project-theme": "var(--theme-color-ink)",
+            "project-theme-dark": "var(--theme-color-ink)",
+            "forest": "var(--theme-color-ink)",
+            "forest-dark": "var(--theme-color-ink)",
+            "lagoon": "var(--theme-color-ink)",
+            "lagoon-dark": "var(--theme-color-ink)",
+            "plum": "var(--theme-color-ink)",
+            "plum-dark": "var(--theme-color-ink)",
+            "berry": "var(--theme-color-ink)",
+            "berry-dark": "var(--theme-color-ink)",
+            "clay": "var(--theme-color-ink)",
+            "clay-dark": "var(--theme-color-ink)"
+        }
+    },
+    "--component-process-list-counter-border-width": {
+        "css": "--component-process-list-counter-border-width",
+        "path": "uswds-theme.component.process-list.counter.border-width",
+        "figma": "@-component/process-list/counter/border-width",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-05)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-05)",
+            "project-theme": "var(--usa-spacing-05)",
+            "project-theme-dark": "var(--usa-spacing-05)",
+            "forest": "var(--usa-spacing-05)",
+            "forest-dark": "var(--usa-spacing-05)",
+            "lagoon": "var(--usa-spacing-05)",
+            "lagoon-dark": "var(--usa-spacing-05)",
+            "plum": "var(--usa-spacing-05)",
+            "plum-dark": "var(--usa-spacing-05)",
+            "berry": "var(--usa-spacing-05)",
+            "berry-dark": "var(--usa-spacing-05)",
+            "clay": "var(--usa-spacing-05)",
+            "clay-dark": "var(--usa-spacing-05)"
+        }
+    },
+    "--component-process-list-counter-font-family": {
+        "css": "--component-process-list-counter-font-family",
+        "path": "uswds-theme.component.process-list.counter.font-family",
+        "figma": "@-component/process-list/counter/font-family",
+        "collection": "uswds-theme",
+        "type": "fontFamily",
+        "value": "var(--usa-font-family-ui)",
+        "modes": {
+            "default-dark": "var(--usa-font-family-ui)",
+            "project-theme": "var(--usa-font-family-ui)",
+            "project-theme-dark": "var(--usa-font-family-ui)",
+            "forest": "var(--usa-font-family-ui)",
+            "forest-dark": "var(--usa-font-family-ui)",
+            "lagoon": "var(--usa-font-family-ui)",
+            "lagoon-dark": "var(--usa-font-family-ui)",
+            "plum": "var(--usa-font-family-ui)",
+            "plum-dark": "var(--usa-font-family-ui)",
+            "berry": "var(--usa-font-family-ui)",
+            "berry-dark": "var(--usa-font-family-ui)",
+            "clay": "var(--usa-font-family-ui)",
+            "clay-dark": "var(--usa-font-family-ui)"
+        }
+    },
+    "--component-process-list-counter-font-size": {
+        "css": "--component-process-list-counter-font-size",
+        "path": "uswds-theme.component.process-list.counter.font-size",
+        "figma": "@-component/process-list/counter/font-size",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--theme-font-size-ui-lg)",
+        "modes": {
+            "default-dark": "var(--theme-font-size-ui-lg)",
+            "project-theme": "var(--theme-font-size-ui-lg)",
+            "project-theme-dark": "var(--theme-font-size-ui-lg)",
+            "forest": "var(--theme-font-size-ui-lg)",
+            "forest-dark": "var(--theme-font-size-ui-lg)",
+            "lagoon": "var(--theme-font-size-ui-lg)",
+            "lagoon-dark": "var(--theme-font-size-ui-lg)",
+            "plum": "var(--theme-font-size-ui-lg)",
+            "plum-dark": "var(--theme-font-size-ui-lg)",
+            "berry": "var(--theme-font-size-ui-lg)",
+            "berry-dark": "var(--theme-font-size-ui-lg)",
+            "clay": "var(--theme-font-size-ui-lg)",
+            "clay-dark": "var(--theme-font-size-ui-lg)"
+        }
+    },
+    "--component-process-list-counter-gap-color": {
+        "css": "--component-process-list-counter-gap-color",
+        "path": "uswds-theme.component.process-list.counter.gap-color",
+        "figma": "@-component/process-list/counter/gap-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--usa-color-white)",
+        "modes": {
+            "default-dark": "var(--theme-color-ink-reverse)",
+            "project-theme": "var(--usa-color-white)",
+            "project-theme-dark": "var(--theme-color-ink-reverse)",
+            "forest": "var(--usa-color-white)",
+            "forest-dark": "var(--theme-color-ink-reverse)",
+            "lagoon": "var(--usa-color-white)",
+            "lagoon-dark": "var(--theme-color-ink-reverse)",
+            "plum": "var(--usa-color-white)",
+            "plum-dark": "var(--theme-color-ink-reverse)",
+            "berry": "var(--usa-color-white)",
+            "berry-dark": "var(--theme-color-ink-reverse)",
+            "clay": "var(--usa-color-white)",
+            "clay-dark": "var(--theme-color-ink-reverse)"
+        }
+    },
+    "--component-process-list-counter-gap-width": {
+        "css": "--component-process-list-counter-gap-width",
+        "path": "uswds-theme.component.process-list.counter.gap-width",
+        "figma": "@-component/process-list/counter/gap-width",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-05)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-05)",
+            "project-theme": "var(--usa-spacing-05)",
+            "project-theme-dark": "var(--usa-spacing-05)",
+            "forest": "var(--usa-spacing-05)",
+            "forest-dark": "var(--usa-spacing-05)",
+            "lagoon": "var(--usa-spacing-05)",
+            "lagoon-dark": "var(--usa-spacing-05)",
+            "plum": "var(--usa-spacing-05)",
+            "plum-dark": "var(--usa-spacing-05)",
+            "berry": "var(--usa-spacing-05)",
+            "berry-dark": "var(--usa-spacing-05)",
+            "clay": "var(--usa-spacing-05)",
+            "clay-dark": "var(--usa-spacing-05)"
+        }
+    },
+    "--component-process-list-counter-size": {
+        "css": "--component-process-list-counter-size",
+        "path": "uswds-theme.component.process-list.counter.size",
+        "figma": "@-component/process-list/counter/size",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-5)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-5)",
+            "project-theme": "var(--usa-spacing-5)",
+            "project-theme-dark": "var(--usa-spacing-5)",
+            "forest": "var(--usa-spacing-5)",
+            "forest-dark": "var(--usa-spacing-5)",
+            "lagoon": "var(--usa-spacing-5)",
+            "lagoon-dark": "var(--usa-spacing-5)",
+            "plum": "var(--usa-spacing-5)",
+            "plum-dark": "var(--usa-spacing-5)",
+            "berry": "var(--usa-spacing-5)",
+            "berry-dark": "var(--usa-spacing-5)",
+            "clay": "var(--usa-spacing-5)",
+            "clay-dark": "var(--usa-spacing-5)"
+        }
+    },
+    "--component-process-list-counter-text-color": {
+        "css": "--component-process-list-counter-text-color",
+        "path": "uswds-theme.component.process-list.counter.text-color",
+        "figma": "@-component/process-list/counter/text-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-color-ink)",
+        "modes": {
+            "default-dark": "var(--theme-color-ink)",
+            "project-theme": "var(--theme-color-ink)",
+            "project-theme-dark": "var(--theme-color-ink)",
+            "forest": "var(--theme-color-ink)",
+            "forest-dark": "var(--theme-color-ink)",
+            "lagoon": "var(--theme-color-ink)",
+            "lagoon-dark": "var(--theme-color-ink)",
+            "plum": "var(--theme-color-ink)",
+            "plum-dark": "var(--theme-color-ink)",
+            "berry": "var(--theme-color-ink)",
+            "berry-dark": "var(--theme-color-ink)",
+            "clay": "var(--theme-color-ink)",
+            "clay-dark": "var(--theme-color-ink)"
+        }
+    },
+    "--component-process-list-heading-color": {
+        "css": "--component-process-list-heading-color",
+        "path": "uswds-theme.component.process-list.heading.color",
+        "figma": "@-component/process-list/heading/color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-color-ink)",
+        "modes": {
+            "default-dark": "var(--theme-color-ink)",
+            "project-theme": "var(--theme-color-ink)",
+            "project-theme-dark": "var(--theme-color-ink)",
+            "forest": "var(--theme-color-ink)",
+            "forest-dark": "var(--theme-color-ink)",
+            "lagoon": "var(--theme-color-ink)",
+            "lagoon-dark": "var(--theme-color-ink)",
+            "plum": "var(--theme-color-ink)",
+            "plum-dark": "var(--theme-color-ink)",
+            "berry": "var(--theme-color-ink)",
+            "berry-dark": "var(--theme-color-ink)",
+            "clay": "var(--theme-color-ink)",
+            "clay-dark": "var(--theme-color-ink)"
+        }
+    },
+    "--component-process-list-heading-font-family": {
+        "css": "--component-process-list-heading-font-family",
+        "path": "uswds-theme.component.process-list.heading.font-family",
+        "figma": "@-component/process-list/heading/font-family",
+        "collection": "uswds-theme",
+        "type": "fontFamily",
+        "value": "var(--usa-font-family-ui)",
+        "modes": {
+            "default-dark": "var(--usa-font-family-ui)",
+            "project-theme": "var(--usa-font-family-ui)",
+            "project-theme-dark": "var(--usa-font-family-ui)",
+            "forest": "var(--usa-font-family-ui)",
+            "forest-dark": "var(--usa-font-family-ui)",
+            "lagoon": "var(--usa-font-family-ui)",
+            "lagoon-dark": "var(--usa-font-family-ui)",
+            "plum": "var(--usa-font-family-ui)",
+            "plum-dark": "var(--usa-font-family-ui)",
+            "berry": "var(--usa-font-family-ui)",
+            "berry-dark": "var(--usa-font-family-ui)",
+            "clay": "var(--usa-font-family-ui)",
+            "clay-dark": "var(--usa-font-family-ui)"
+        }
+    },
+    "--component-process-list-heading-font-size": {
+        "css": "--component-process-list-heading-font-size",
+        "path": "uswds-theme.component.process-list.heading.font-size",
+        "figma": "@-component/process-list/heading/font-size",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--theme-font-size-ui-lg)",
+        "modes": {
+            "default-dark": "var(--theme-font-size-ui-lg)",
+            "project-theme": "var(--theme-font-size-ui-lg)",
+            "project-theme-dark": "var(--theme-font-size-ui-lg)",
+            "forest": "var(--theme-font-size-ui-lg)",
+            "forest-dark": "var(--theme-font-size-ui-lg)",
+            "lagoon": "var(--theme-font-size-ui-lg)",
+            "lagoon-dark": "var(--theme-font-size-ui-lg)",
+            "plum": "var(--theme-font-size-ui-lg)",
+            "plum-dark": "var(--theme-font-size-ui-lg)",
+            "berry": "var(--theme-font-size-ui-lg)",
+            "berry-dark": "var(--theme-font-size-ui-lg)",
+            "clay": "var(--theme-font-size-ui-lg)",
+            "clay-dark": "var(--theme-font-size-ui-lg)"
+        }
+    },
+    "--component-prose-h1-font-size": {
+        "css": "--component-prose-h1-font-size",
+        "path": "uswds-theme.component.prose.h1-font-size",
+        "figma": "@-component/prose/h1-font-size",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--theme-font-size-heading-2xl)",
+        "modes": {
+            "default-dark": "var(--theme-font-size-heading-2xl)",
+            "project-theme": "var(--theme-font-size-heading-2xl)",
+            "project-theme-dark": "var(--theme-font-size-heading-2xl)",
+            "forest": "var(--theme-font-size-heading-2xl)",
+            "forest-dark": "var(--theme-font-size-heading-2xl)",
+            "lagoon": "var(--theme-font-size-heading-2xl)",
+            "lagoon-dark": "var(--theme-font-size-heading-2xl)",
+            "plum": "var(--theme-font-size-heading-2xl)",
+            "plum-dark": "var(--theme-font-size-heading-2xl)",
+            "berry": "var(--theme-font-size-heading-2xl)",
+            "berry-dark": "var(--theme-font-size-heading-2xl)",
+            "clay": "var(--theme-font-size-heading-2xl)",
+            "clay-dark": "var(--theme-font-size-heading-2xl)"
+        }
+    },
+    "--component-prose-h2-font-size": {
+        "css": "--component-prose-h2-font-size",
+        "path": "uswds-theme.component.prose.h2-font-size",
+        "figma": "@-component/prose/h2-font-size",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--theme-font-size-heading-xl)",
+        "modes": {
+            "default-dark": "var(--theme-font-size-heading-xl)",
+            "project-theme": "var(--theme-font-size-heading-xl)",
+            "project-theme-dark": "var(--theme-font-size-heading-xl)",
+            "forest": "var(--theme-font-size-heading-xl)",
+            "forest-dark": "var(--theme-font-size-heading-xl)",
+            "lagoon": "var(--theme-font-size-heading-xl)",
+            "lagoon-dark": "var(--theme-font-size-heading-xl)",
+            "plum": "var(--theme-font-size-heading-xl)",
+            "plum-dark": "var(--theme-font-size-heading-xl)",
+            "berry": "var(--theme-font-size-heading-xl)",
+            "berry-dark": "var(--theme-font-size-heading-xl)",
+            "clay": "var(--theme-font-size-heading-xl)",
+            "clay-dark": "var(--theme-font-size-heading-xl)"
+        }
+    },
+    "--component-prose-h3-font-size": {
+        "css": "--component-prose-h3-font-size",
+        "path": "uswds-theme.component.prose.h3-font-size",
+        "figma": "@-component/prose/h3-font-size",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--theme-font-size-heading-lg)",
+        "modes": {
+            "default-dark": "var(--theme-font-size-heading-lg)",
+            "project-theme": "var(--theme-font-size-heading-lg)",
+            "project-theme-dark": "var(--theme-font-size-heading-lg)",
+            "forest": "var(--theme-font-size-heading-lg)",
+            "forest-dark": "var(--theme-font-size-heading-lg)",
+            "lagoon": "var(--theme-font-size-heading-lg)",
+            "lagoon-dark": "var(--theme-font-size-heading-lg)",
+            "plum": "var(--theme-font-size-heading-lg)",
+            "plum-dark": "var(--theme-font-size-heading-lg)",
+            "berry": "var(--theme-font-size-heading-lg)",
+            "berry-dark": "var(--theme-font-size-heading-lg)",
+            "clay": "var(--theme-font-size-heading-lg)",
+            "clay-dark": "var(--theme-font-size-heading-lg)"
+        }
+    },
+    "--component-prose-h4-font-size": {
+        "css": "--component-prose-h4-font-size",
+        "path": "uswds-theme.component.prose.h4-font-size",
+        "figma": "@-component/prose/h4-font-size",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--theme-font-size-heading-sm)",
+        "modes": {
+            "default-dark": "var(--theme-font-size-heading-sm)",
+            "project-theme": "var(--theme-font-size-heading-sm)",
+            "project-theme-dark": "var(--theme-font-size-heading-sm)",
+            "forest": "var(--theme-font-size-heading-sm)",
+            "forest-dark": "var(--theme-font-size-heading-sm)",
+            "lagoon": "var(--theme-font-size-heading-sm)",
+            "lagoon-dark": "var(--theme-font-size-heading-sm)",
+            "plum": "var(--theme-font-size-heading-sm)",
+            "plum-dark": "var(--theme-font-size-heading-sm)",
+            "berry": "var(--theme-font-size-heading-sm)",
+            "berry-dark": "var(--theme-font-size-heading-sm)",
+            "clay": "var(--theme-font-size-heading-sm)",
+            "clay-dark": "var(--theme-font-size-heading-sm)"
+        }
+    },
+    "--component-prose-h5-font-size": {
+        "css": "--component-prose-h5-font-size",
+        "path": "uswds-theme.component.prose.h5-font-size",
+        "figma": "@-component/prose/h5-font-size",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--theme-font-size-heading-xs)",
+        "modes": {
+            "default-dark": "var(--theme-font-size-heading-xs)",
+            "project-theme": "var(--theme-font-size-heading-xs)",
+            "project-theme-dark": "var(--theme-font-size-heading-xs)",
+            "forest": "var(--theme-font-size-heading-xs)",
+            "forest-dark": "var(--theme-font-size-heading-xs)",
+            "lagoon": "var(--theme-font-size-heading-xs)",
+            "lagoon-dark": "var(--theme-font-size-heading-xs)",
+            "plum": "var(--theme-font-size-heading-xs)",
+            "plum-dark": "var(--theme-font-size-heading-xs)",
+            "berry": "var(--theme-font-size-heading-xs)",
+            "berry-dark": "var(--theme-font-size-heading-xs)",
+            "clay": "var(--theme-font-size-heading-xs)",
+            "clay-dark": "var(--theme-font-size-heading-xs)"
+        }
+    },
+    "--component-prose-h6-font-size": {
+        "css": "--component-prose-h6-font-size",
+        "path": "uswds-theme.component.prose.h6-font-size",
+        "figma": "@-component/prose/h6-font-size",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--theme-font-size-heading-3xs)",
+        "modes": {
+            "default-dark": "var(--theme-font-size-heading-3xs)",
+            "project-theme": "var(--theme-font-size-heading-3xs)",
+            "project-theme-dark": "var(--theme-font-size-heading-3xs)",
+            "forest": "var(--theme-font-size-heading-3xs)",
+            "forest-dark": "var(--theme-font-size-heading-3xs)",
+            "lagoon": "var(--theme-font-size-heading-3xs)",
+            "lagoon-dark": "var(--theme-font-size-heading-3xs)",
+            "plum": "var(--theme-font-size-heading-3xs)",
+            "plum-dark": "var(--theme-font-size-heading-3xs)",
+            "berry": "var(--theme-font-size-heading-3xs)",
+            "berry-dark": "var(--theme-font-size-heading-3xs)",
+            "clay": "var(--theme-font-size-heading-3xs)",
+            "clay-dark": "var(--theme-font-size-heading-3xs)"
+        }
+    },
+    "--component-prose-small-font-size": {
+        "css": "--component-prose-small-font-size",
+        "path": "uswds-theme.component.prose.small-font-size",
+        "figma": "@-component/prose/small-font-size",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--theme-font-size-body-2xs)",
+        "modes": {
+            "default-dark": "var(--theme-font-size-body-2xs)",
+            "project-theme": "var(--theme-font-size-body-2xs)",
+            "project-theme-dark": "var(--theme-font-size-body-2xs)",
+            "forest": "var(--theme-font-size-body-2xs)",
+            "forest-dark": "var(--theme-font-size-body-2xs)",
+            "lagoon": "var(--theme-font-size-body-2xs)",
+            "lagoon-dark": "var(--theme-font-size-body-2xs)",
+            "plum": "var(--theme-font-size-body-2xs)",
+            "plum-dark": "var(--theme-font-size-body-2xs)",
+            "berry": "var(--theme-font-size-body-2xs)",
+            "berry-dark": "var(--theme-font-size-body-2xs)",
+            "clay": "var(--theme-font-size-body-2xs)",
+            "clay-dark": "var(--theme-font-size-body-2xs)"
+        }
+    },
+    "--component-prose-display-font-size": {
+        "css": "--component-prose-display-font-size",
+        "path": "uswds-theme.component.prose.display-font-size",
+        "figma": "@-component/prose/display-font-size",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--theme-font-size-heading-3xl)",
+        "modes": {
+            "default-dark": "var(--theme-font-size-heading-3xl)",
+            "project-theme": "var(--theme-font-size-heading-3xl)",
+            "project-theme-dark": "var(--theme-font-size-heading-3xl)",
+            "forest": "var(--theme-font-size-heading-3xl)",
+            "forest-dark": "var(--theme-font-size-heading-3xl)",
+            "lagoon": "var(--theme-font-size-heading-3xl)",
+            "lagoon-dark": "var(--theme-font-size-heading-3xl)",
+            "plum": "var(--theme-font-size-heading-3xl)",
+            "plum-dark": "var(--theme-font-size-heading-3xl)",
+            "berry": "var(--theme-font-size-heading-3xl)",
+            "berry-dark": "var(--theme-font-size-heading-3xl)",
+            "clay": "var(--theme-font-size-heading-3xl)",
+            "clay-dark": "var(--theme-font-size-heading-3xl)"
+        }
+    },
+    "--component-sidenav-current-border-width": {
+        "css": "--component-sidenav-current-border-width",
+        "path": "uswds-theme.component.sidenav.current-border-width",
+        "figma": "@-component/sidenav/current-border-width",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-05)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-05)",
+            "project-theme": "var(--usa-spacing-05)",
+            "project-theme-dark": "var(--usa-spacing-05)",
+            "forest": "var(--usa-spacing-05)",
+            "forest-dark": "var(--usa-spacing-05)",
+            "lagoon": "var(--usa-spacing-05)",
+            "lagoon-dark": "var(--usa-spacing-05)",
+            "plum": "var(--usa-spacing-05)",
+            "plum-dark": "var(--usa-spacing-05)",
+            "berry": "var(--usa-spacing-05)",
+            "berry-dark": "var(--usa-spacing-05)",
+            "clay": "var(--usa-spacing-05)",
+            "clay-dark": "var(--usa-spacing-05)"
+        }
+    },
+    "--component-sidenav-font-family": {
+        "css": "--component-sidenav-font-family",
+        "path": "uswds-theme.component.sidenav.font-family",
+        "figma": "@-component/sidenav/font-family",
+        "collection": "uswds-theme",
+        "type": "fontFamily",
+        "value": "var(--usa-font-family-ui)",
+        "modes": {
+            "default-dark": "var(--usa-font-family-ui)",
+            "project-theme": "var(--usa-font-family-ui)",
+            "project-theme-dark": "var(--usa-font-family-ui)",
+            "forest": "var(--usa-font-family-ui)",
+            "forest-dark": "var(--usa-font-family-ui)",
+            "lagoon": "var(--usa-font-family-ui)",
+            "lagoon-dark": "var(--usa-font-family-ui)",
+            "plum": "var(--usa-font-family-ui)",
+            "plum-dark": "var(--usa-font-family-ui)",
+            "berry": "var(--usa-font-family-ui)",
+            "berry-dark": "var(--usa-font-family-ui)",
+            "clay": "var(--usa-font-family-ui)",
+            "clay-dark": "var(--usa-font-family-ui)"
+        }
+    },
+    "--component-site-alert-max-width": {
+        "css": "--component-site-alert-max-width",
+        "path": "uswds-theme.component.site-alert.max-width",
+        "figma": "@-component/site-alert/max-width",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-desktop)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-desktop)",
+            "project-theme": "var(--usa-spacing-desktop)",
+            "project-theme-dark": "var(--usa-spacing-desktop)",
+            "forest": "var(--usa-spacing-desktop)",
+            "forest-dark": "var(--usa-spacing-desktop)",
+            "lagoon": "var(--usa-spacing-desktop)",
+            "lagoon-dark": "var(--usa-spacing-desktop)",
+            "plum": "var(--usa-spacing-desktop)",
+            "plum-dark": "var(--usa-spacing-desktop)",
+            "berry": "var(--usa-spacing-desktop)",
+            "berry-dark": "var(--usa-spacing-desktop)",
+            "clay": "var(--usa-spacing-desktop)",
+            "clay-dark": "var(--usa-spacing-desktop)"
+        }
+    },
+    "--component-step-indicator-background-color": {
+        "css": "--component-step-indicator-background-color",
+        "path": "uswds-theme.component.step-indicator.background-color",
+        "figma": "@-component/step-indicator/background-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--usa-color-white)",
+        "modes": {
+            "default-dark": "var(--theme-color-ink-reverse)",
+            "project-theme": "var(--usa-color-white)",
+            "project-theme-dark": "var(--theme-color-ink-reverse)",
+            "forest": "var(--usa-color-white)",
+            "forest-dark": "var(--theme-color-ink-reverse)",
+            "lagoon": "var(--usa-color-white)",
+            "lagoon-dark": "var(--theme-color-ink-reverse)",
+            "plum": "var(--usa-color-white)",
+            "plum-dark": "var(--theme-color-ink-reverse)",
+            "berry": "var(--usa-color-white)",
+            "berry-dark": "var(--theme-color-ink-reverse)",
+            "clay": "var(--usa-color-white)",
+            "clay-dark": "var(--theme-color-ink-reverse)"
+        }
+    },
+    "--component-step-indicator-font-family": {
+        "css": "--component-step-indicator-font-family",
+        "path": "uswds-theme.component.step-indicator.font-family",
+        "figma": "@-component/step-indicator/font-family",
+        "collection": "uswds-theme",
+        "type": "fontFamily",
+        "value": "var(--usa-font-family-ui)",
+        "modes": {
+            "default-dark": "var(--usa-font-family-ui)",
+            "project-theme": "var(--usa-font-family-ui)",
+            "project-theme-dark": "var(--usa-font-family-ui)",
+            "forest": "var(--usa-font-family-ui)",
+            "forest-dark": "var(--usa-font-family-ui)",
+            "lagoon": "var(--usa-font-family-ui)",
+            "lagoon-dark": "var(--usa-font-family-ui)",
+            "plum": "var(--usa-font-family-ui)",
+            "plum-dark": "var(--usa-font-family-ui)",
+            "berry": "var(--usa-font-family-ui)",
+            "berry-dark": "var(--usa-font-family-ui)",
+            "clay": "var(--usa-font-family-ui)",
+            "clay-dark": "var(--usa-font-family-ui)"
+        }
+    },
+    "--component-step-indicator-min-width": {
+        "css": "--component-step-indicator-min-width",
+        "path": "uswds-theme.component.step-indicator.min-width",
+        "figma": "@-component/step-indicator/min-width",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-tablet)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-tablet)",
+            "project-theme": "var(--usa-spacing-tablet)",
+            "project-theme-dark": "var(--usa-spacing-tablet)",
+            "forest": "var(--usa-spacing-tablet)",
+            "forest-dark": "var(--usa-spacing-tablet)",
+            "lagoon": "var(--usa-spacing-tablet)",
+            "lagoon-dark": "var(--usa-spacing-tablet)",
+            "plum": "var(--usa-spacing-tablet)",
+            "plum-dark": "var(--usa-spacing-tablet)",
+            "berry": "var(--usa-spacing-tablet)",
+            "berry-dark": "var(--usa-spacing-tablet)",
+            "clay": "var(--usa-spacing-tablet)",
+            "clay-dark": "var(--usa-spacing-tablet)"
+        }
+    },
+    "--component-step-indicator-text-pending-color": {
+        "css": "--component-step-indicator-text-pending-color",
+        "path": "uswds-theme.component.step-indicator.text-pending-color",
+        "figma": "@-component/step-indicator/text-pending-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-color-base-dark)",
+        "modes": {
+            "default-dark": "var(--theme-color-base-dark)",
+            "project-theme": "var(--theme-color-base-dark)",
+            "project-theme-dark": "var(--theme-color-base-dark)",
+            "forest": "var(--theme-color-base-dark)",
+            "forest-dark": "var(--theme-color-base-dark)",
+            "lagoon": "var(--theme-color-base-dark)",
+            "lagoon-dark": "var(--theme-color-base-dark)",
+            "plum": "var(--theme-color-base-dark)",
+            "plum-dark": "var(--theme-color-base-dark)",
+            "berry": "var(--theme-color-base-dark)",
+            "berry-dark": "var(--theme-color-base-dark)",
+            "clay": "var(--theme-color-base-dark)",
+            "clay-dark": "var(--theme-color-base-dark)"
+        }
+    },
+    "--component-step-indicator-counter-gap": {
+        "css": "--component-step-indicator-counter-gap",
+        "path": "uswds-theme.component.step-indicator.counter.gap",
+        "figma": "@-component/step-indicator/counter/gap",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-05)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-05)",
+            "project-theme": "var(--usa-spacing-05)",
+            "project-theme-dark": "var(--usa-spacing-05)",
+            "forest": "var(--usa-spacing-05)",
+            "forest-dark": "var(--usa-spacing-05)",
+            "lagoon": "var(--usa-spacing-05)",
+            "lagoon-dark": "var(--usa-spacing-05)",
+            "plum": "var(--usa-spacing-05)",
+            "plum-dark": "var(--usa-spacing-05)",
+            "berry": "var(--usa-spacing-05)",
+            "berry-dark": "var(--usa-spacing-05)",
+            "clay": "var(--usa-spacing-05)",
+            "clay-dark": "var(--usa-spacing-05)"
+        }
+    },
+    "--component-step-indicator-counter-border-width": {
+        "css": "--component-step-indicator-counter-border-width",
+        "path": "uswds-theme.component.step-indicator.counter.border-width",
+        "figma": "@-component/step-indicator/counter/border-width",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-05)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-05)",
+            "project-theme": "var(--usa-spacing-05)",
+            "project-theme-dark": "var(--usa-spacing-05)",
+            "forest": "var(--usa-spacing-05)",
+            "forest-dark": "var(--usa-spacing-05)",
+            "lagoon": "var(--usa-spacing-05)",
+            "lagoon-dark": "var(--usa-spacing-05)",
+            "plum": "var(--usa-spacing-05)",
+            "plum-dark": "var(--usa-spacing-05)",
+            "berry": "var(--usa-spacing-05)",
+            "berry-dark": "var(--usa-spacing-05)",
+            "clay": "var(--usa-spacing-05)",
+            "clay-dark": "var(--usa-spacing-05)"
+        }
+    },
+    "--component-step-indicator-heading-color": {
+        "css": "--component-step-indicator-heading-color",
+        "path": "uswds-theme.component.step-indicator.heading.color",
+        "figma": "@-component/step-indicator/heading/color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-color-ink)",
+        "modes": {
+            "default-dark": "var(--theme-color-ink)",
+            "project-theme": "var(--theme-color-ink)",
+            "project-theme-dark": "var(--theme-color-ink)",
+            "forest": "var(--theme-color-ink)",
+            "forest-dark": "var(--theme-color-ink)",
+            "lagoon": "var(--theme-color-ink)",
+            "lagoon-dark": "var(--theme-color-ink)",
+            "plum": "var(--theme-color-ink)",
+            "plum-dark": "var(--theme-color-ink)",
+            "berry": "var(--theme-color-ink)",
+            "berry-dark": "var(--theme-color-ink)",
+            "clay": "var(--theme-color-ink)",
+            "clay-dark": "var(--theme-color-ink)"
+        }
+    },
+    "--component-step-indicator-heading-font-family": {
+        "css": "--component-step-indicator-heading-font-family",
+        "path": "uswds-theme.component.step-indicator.heading.font-family",
+        "figma": "@-component/step-indicator/heading/font-family",
+        "collection": "uswds-theme",
+        "type": "fontFamily",
+        "value": "var(--usa-font-family-ui)",
+        "modes": {
+            "default-dark": "var(--usa-font-family-ui)",
+            "project-theme": "var(--usa-font-family-ui)",
+            "project-theme-dark": "var(--usa-font-family-ui)",
+            "forest": "var(--usa-font-family-ui)",
+            "forest-dark": "var(--usa-font-family-ui)",
+            "lagoon": "var(--usa-font-family-ui)",
+            "lagoon-dark": "var(--usa-font-family-ui)",
+            "plum": "var(--usa-font-family-ui)",
+            "plum-dark": "var(--usa-font-family-ui)",
+            "berry": "var(--usa-font-family-ui)",
+            "berry-dark": "var(--usa-font-family-ui)",
+            "clay": "var(--usa-font-family-ui)",
+            "clay-dark": "var(--usa-font-family-ui)"
+        }
+    },
+    "--component-step-indicator-heading-font-size": {
+        "css": "--component-step-indicator-heading-font-size",
+        "path": "uswds-theme.component.step-indicator.heading.font-size",
+        "figma": "@-component/step-indicator/heading/font-size",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--theme-font-size-ui-lg)",
+        "modes": {
+            "default-dark": "var(--theme-font-size-ui-lg)",
+            "project-theme": "var(--theme-font-size-ui-lg)",
+            "project-theme-dark": "var(--theme-font-size-ui-lg)",
+            "forest": "var(--theme-font-size-ui-lg)",
+            "forest-dark": "var(--theme-font-size-ui-lg)",
+            "lagoon": "var(--theme-font-size-ui-lg)",
+            "lagoon-dark": "var(--theme-font-size-ui-lg)",
+            "plum": "var(--theme-font-size-ui-lg)",
+            "plum-dark": "var(--theme-font-size-ui-lg)",
+            "berry": "var(--theme-font-size-ui-lg)",
+            "berry-dark": "var(--theme-font-size-ui-lg)",
+            "clay": "var(--theme-font-size-ui-lg)",
+            "clay-dark": "var(--theme-font-size-ui-lg)"
+        }
+    },
+    "--component-step-indicator-heading-font-size-small": {
+        "css": "--component-step-indicator-heading-font-size-small",
+        "path": "uswds-theme.component.step-indicator.heading.font-size-small",
+        "figma": "@-component/step-indicator/heading/font-size-small",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--theme-font-size-ui-md)",
+        "modes": {
+            "default-dark": "var(--theme-font-size-ui-md)",
+            "project-theme": "var(--theme-font-size-ui-md)",
+            "project-theme-dark": "var(--theme-font-size-ui-md)",
+            "forest": "var(--theme-font-size-ui-md)",
+            "forest-dark": "var(--theme-font-size-ui-md)",
+            "lagoon": "var(--theme-font-size-ui-md)",
+            "lagoon-dark": "var(--theme-font-size-ui-md)",
+            "plum": "var(--theme-font-size-ui-md)",
+            "plum-dark": "var(--theme-font-size-ui-md)",
+            "berry": "var(--theme-font-size-ui-md)",
+            "berry-dark": "var(--theme-font-size-ui-md)",
+            "clay": "var(--theme-font-size-ui-md)",
+            "clay-dark": "var(--theme-font-size-ui-md)"
+        }
+    },
+    "--component-step-indicator-label-font-size": {
+        "css": "--component-step-indicator-label-font-size",
+        "path": "uswds-theme.component.step-indicator.label.font-size",
+        "figma": "@-component/step-indicator/label/font-size",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--theme-font-size-ui-sm)",
+        "modes": {
+            "default-dark": "var(--theme-font-size-ui-sm)",
+            "project-theme": "var(--theme-font-size-ui-sm)",
+            "project-theme-dark": "var(--theme-font-size-ui-sm)",
+            "forest": "var(--theme-font-size-ui-sm)",
+            "forest-dark": "var(--theme-font-size-ui-sm)",
+            "lagoon": "var(--theme-font-size-ui-sm)",
+            "lagoon-dark": "var(--theme-font-size-ui-sm)",
+            "plum": "var(--theme-font-size-ui-sm)",
+            "plum-dark": "var(--theme-font-size-ui-sm)",
+            "berry": "var(--theme-font-size-ui-sm)",
+            "berry-dark": "var(--theme-font-size-ui-sm)",
+            "clay": "var(--theme-font-size-ui-sm)",
+            "clay-dark": "var(--theme-font-size-ui-sm)"
+        }
+    },
+    "--component-step-indicator-segment-color-pending": {
+        "css": "--component-step-indicator-segment-color-pending",
+        "path": "uswds-theme.component.step-indicator.segment.color-pending",
+        "figma": "@-component/step-indicator/segment/color-pending",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--usa-color-gray-40)",
+        "modes": {
+            "default-dark": "var(--usa-color-gray-40)",
+            "project-theme": "var(--usa-color-gray-40)",
+            "project-theme-dark": "var(--usa-color-gray-40)",
+            "forest": "var(--usa-color-gray-40)",
+            "forest-dark": "var(--usa-color-gray-40)",
+            "lagoon": "var(--usa-color-gray-40)",
+            "lagoon-dark": "var(--usa-color-gray-40)",
+            "plum": "var(--usa-color-gray-40)",
+            "plum-dark": "var(--usa-color-gray-40)",
+            "berry": "var(--usa-color-gray-40)",
+            "berry-dark": "var(--usa-color-gray-40)",
+            "clay": "var(--usa-color-gray-40)",
+            "clay-dark": "var(--usa-color-gray-40)"
+        }
+    },
+    "--component-step-indicator-segment-color-complete": {
+        "css": "--component-step-indicator-segment-color-complete",
+        "path": "uswds-theme.component.step-indicator.segment.color-complete",
+        "figma": "@-component/step-indicator/segment/color-complete",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-color-primary-darker)",
+        "modes": {
+            "default-dark": "var(--theme-color-primary-darker)",
+            "project-theme": "var(--theme-color-primary-darker)",
+            "project-theme-dark": "var(--theme-color-primary-darker)",
+            "forest": "var(--theme-color-primary-darker)",
+            "forest-dark": "var(--theme-color-primary-darker)",
+            "lagoon": "var(--theme-color-primary-darker)",
+            "lagoon-dark": "var(--theme-color-primary-darker)",
+            "plum": "var(--theme-color-primary-darker)",
+            "plum-dark": "var(--theme-color-primary-darker)",
+            "berry": "var(--theme-color-primary-darker)",
+            "berry-dark": "var(--theme-color-primary-darker)",
+            "clay": "var(--theme-color-primary-darker)",
+            "clay-dark": "var(--theme-color-primary-darker)"
+        }
+    },
+    "--component-step-indicator-segment-color-current": {
+        "css": "--component-step-indicator-segment-color-current",
+        "path": "uswds-theme.component.step-indicator.segment.color-current",
+        "figma": "@-component/step-indicator/segment/color-current",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-color-primary-medium)",
+        "modes": {
+            "default-dark": "var(--theme-color-primary-medium)",
+            "project-theme": "var(--theme-color-primary-medium)",
+            "project-theme-dark": "var(--theme-color-primary-medium)",
+            "forest": "var(--theme-color-primary-medium)",
+            "forest-dark": "var(--theme-color-primary-medium)",
+            "lagoon": "var(--theme-color-primary-medium)",
+            "lagoon-dark": "var(--theme-color-primary-medium)",
+            "plum": "var(--theme-color-primary-medium)",
+            "plum-dark": "var(--theme-color-primary-medium)",
+            "berry": "var(--theme-color-primary-medium)",
+            "berry-dark": "var(--theme-color-primary-medium)",
+            "clay": "var(--theme-color-primary-medium)",
+            "clay-dark": "var(--theme-color-primary-medium)"
+        }
+    },
+    "--component-step-indicator-segment-gap": {
+        "css": "--component-step-indicator-segment-gap",
+        "path": "uswds-theme.component.step-indicator.segment.gap",
+        "figma": "@-component/step-indicator/segment/gap",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-2px)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-2px)",
+            "project-theme": "var(--usa-spacing-2px)",
+            "project-theme-dark": "var(--usa-spacing-2px)",
+            "forest": "var(--usa-spacing-2px)",
+            "forest-dark": "var(--usa-spacing-2px)",
+            "lagoon": "var(--usa-spacing-2px)",
+            "lagoon-dark": "var(--usa-spacing-2px)",
+            "plum": "var(--usa-spacing-2px)",
+            "plum-dark": "var(--usa-spacing-2px)",
+            "berry": "var(--usa-spacing-2px)",
+            "berry-dark": "var(--usa-spacing-2px)",
+            "clay": "var(--usa-spacing-2px)",
+            "clay-dark": "var(--usa-spacing-2px)"
+        }
+    },
+    "--component-step-indicator-segment-height": {
+        "css": "--component-step-indicator-segment-height",
+        "path": "uswds-theme.component.step-indicator.segment.height",
+        "figma": "@-component/step-indicator/segment/height",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-1)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-1)",
+            "project-theme": "var(--usa-spacing-1)",
+            "project-theme-dark": "var(--usa-spacing-1)",
+            "forest": "var(--usa-spacing-1)",
+            "forest-dark": "var(--usa-spacing-1)",
+            "lagoon": "var(--usa-spacing-1)",
+            "lagoon-dark": "var(--usa-spacing-1)",
+            "plum": "var(--usa-spacing-1)",
+            "plum-dark": "var(--usa-spacing-1)",
+            "berry": "var(--usa-spacing-1)",
+            "berry-dark": "var(--usa-spacing-1)",
+            "clay": "var(--usa-spacing-1)",
+            "clay-dark": "var(--usa-spacing-1)"
+        }
+    },
+    "--component-summary-box-border-color": {
+        "css": "--component-summary-box-border-color",
+        "path": "uswds-theme.component.summary-box.border-color",
+        "figma": "@-component/summary-box/border-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-color-info-medium)",
+        "modes": {
+            "default-dark": "var(--theme-color-info-medium)",
+            "project-theme": "var(--theme-color-info-dark)",
+            "project-theme-dark": "var(--theme-color-info-dark)",
+            "forest": "var(--theme-color-info-medium)",
+            "forest-dark": "var(--theme-color-info-medium)",
+            "lagoon": "var(--theme-color-info-medium)",
+            "lagoon-dark": "var(--theme-color-info-medium)",
+            "plum": "var(--theme-color-info-medium)",
+            "plum-dark": "var(--theme-color-info-medium)",
+            "berry": "var(--theme-color-info-medium)",
+            "berry-dark": "var(--theme-color-info-medium)",
+            "clay": "var(--theme-color-info-medium)",
+            "clay-dark": "var(--theme-color-info-medium)"
+        }
+    },
+    "--component-summary-box-background-color": {
+        "css": "--component-summary-box-background-color",
+        "path": "uswds-theme.component.summary-box.background-color",
+        "figma": "@-component/summary-box/background-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-color-info-lighter)",
+        "modes": {
+            "default-dark": "var(--theme-color-info-lighter)",
+            "project-theme": "var(--theme-color-info-lightest)",
+            "project-theme-dark": "var(--theme-color-info-lightest)",
+            "forest": "var(--theme-color-info-lighter)",
+            "forest-dark": "var(--theme-color-info-lighter)",
+            "lagoon": "var(--theme-color-info-lighter)",
+            "lagoon-dark": "var(--theme-color-info-lighter)",
+            "plum": "var(--theme-color-info-lighter)",
+            "plum-dark": "var(--theme-color-info-lighter)",
+            "berry": "var(--theme-color-info-lighter)",
+            "berry-dark": "var(--theme-color-info-lighter)",
+            "clay": "var(--theme-color-info-lighter)",
+            "clay-dark": "var(--theme-color-info-lighter)"
+        }
+    },
+    "--component-summary-box-border-width": {
+        "css": "--component-summary-box-border-width",
+        "path": "uswds-theme.component.summary-box.border-width",
+        "figma": "@-component/summary-box/border-width",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--usa-spacing-1px)",
+        "modes": {
+            "default-dark": "var(--usa-spacing-1px)",
+            "project-theme": "var(--usa-spacing-1px)",
+            "project-theme-dark": "var(--usa-spacing-1px)",
+            "forest": "var(--usa-spacing-1px)",
+            "forest-dark": "var(--usa-spacing-1px)",
+            "lagoon": "var(--usa-spacing-1px)",
+            "lagoon-dark": "var(--usa-spacing-1px)",
+            "plum": "var(--usa-spacing-1px)",
+            "plum-dark": "var(--usa-spacing-1px)",
+            "berry": "var(--usa-spacing-1px)",
+            "berry-dark": "var(--usa-spacing-1px)",
+            "clay": "var(--usa-spacing-1px)",
+            "clay-dark": "var(--usa-spacing-1px)"
+        }
+    },
+    "--component-summary-box-border-radius": {
+        "css": "--component-summary-box-border-radius",
+        "path": "uswds-theme.component.summary-box.border-radius",
+        "figma": "@-component/summary-box/border-radius",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--theme-border-radius-md)",
+        "modes": {
+            "default-dark": "var(--theme-border-radius-md)",
+            "project-theme": "var(--theme-border-radius-md)",
+            "project-theme-dark": "var(--theme-border-radius-md)",
+            "forest": "var(--theme-border-radius-md)",
+            "forest-dark": "var(--theme-border-radius-md)",
+            "lagoon": "var(--theme-border-radius-md)",
+            "lagoon-dark": "var(--theme-border-radius-md)",
+            "plum": "var(--theme-border-radius-md)",
+            "plum-dark": "var(--theme-border-radius-md)",
+            "berry": "var(--theme-border-radius-md)",
+            "berry-dark": "var(--theme-border-radius-md)",
+            "clay": "var(--theme-border-radius-md)",
+            "clay-dark": "var(--theme-border-radius-md)"
+        }
+    },
+    "--component-summary-box-font-family": {
+        "css": "--component-summary-box-font-family",
+        "path": "uswds-theme.component.summary-box.font-family",
+        "figma": "@-component/summary-box/font-family",
+        "collection": "uswds-theme",
+        "type": "fontFamily",
+        "value": "var(--usa-font-family-ui)",
+        "modes": {
+            "default-dark": "var(--usa-font-family-ui)",
+            "project-theme": "var(--usa-font-family-ui)",
+            "project-theme-dark": "var(--usa-font-family-ui)",
+            "forest": "var(--usa-font-family-ui)",
+            "forest-dark": "var(--usa-font-family-ui)",
+            "lagoon": "var(--usa-font-family-ui)",
+            "lagoon-dark": "var(--usa-font-family-ui)",
+            "plum": "var(--usa-font-family-ui)",
+            "plum-dark": "var(--usa-font-family-ui)",
+            "berry": "var(--usa-font-family-ui)",
+            "berry-dark": "var(--usa-font-family-ui)",
+            "clay": "var(--usa-font-family-ui)",
+            "clay-dark": "var(--usa-font-family-ui)"
+        }
+    },
+    "--component-summary-box-link-color": {
+        "css": "--component-summary-box-link-color",
+        "path": "uswds-theme.component.summary-box.link-color",
+        "figma": "@-component/summary-box/link-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--component-link-color)",
+        "modes": {
+            "default-dark": "var(--component-link-color)",
+            "project-theme": "var(--component-link-color)",
+            "project-theme-dark": "var(--component-link-color)",
+            "forest": "var(--component-link-color)",
+            "forest-dark": "var(--component-link-color)",
+            "lagoon": "var(--component-link-color)",
+            "lagoon-dark": "var(--component-link-color)",
+            "plum": "var(--component-link-color)",
+            "plum-dark": "var(--component-link-color)",
+            "berry": "var(--component-link-color)",
+            "berry-dark": "var(--component-link-color)",
+            "clay": "var(--component-link-color)",
+            "clay-dark": "var(--component-link-color)"
+        }
+    },
+    "--component-summary-box-text-color": {
+        "css": "--component-summary-box-text-color",
+        "path": "uswds-theme.component.summary-box.text-color",
+        "figma": "@-component/summary-box/text-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-body-text-color)",
+        "modes": {
+            "default-dark": "var(--theme-body-text-color)",
+            "project-theme": "var(--theme-body-text-color)",
+            "project-theme-dark": "var(--theme-body-text-color)",
+            "forest": "var(--theme-body-text-color)",
+            "forest-dark": "var(--theme-body-text-color)",
+            "lagoon": "var(--theme-body-text-color)",
+            "lagoon-dark": "var(--theme-body-text-color)",
+            "plum": "var(--theme-body-text-color)",
+            "plum-dark": "var(--theme-body-text-color)",
+            "berry": "var(--theme-body-text-color)",
+            "berry-dark": "var(--theme-body-text-color)",
+            "clay": "var(--theme-body-text-color)",
+            "clay-dark": "var(--theme-body-text-color)"
+        }
+    },
+    "--component-tooltip-background-color": {
+        "css": "--component-tooltip-background-color",
+        "path": "uswds-theme.component.tooltip.background-color",
+        "figma": "@-component/tooltip/background-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-color-ink)",
+        "modes": {
+            "default-dark": "var(--theme-color-ink)",
+            "project-theme": "var(--theme-color-ink)",
+            "project-theme-dark": "var(--theme-color-ink)",
+            "forest": "var(--theme-color-ink)",
+            "forest-dark": "var(--theme-color-ink)",
+            "lagoon": "var(--theme-color-ink)",
+            "lagoon-dark": "var(--theme-color-ink)",
+            "plum": "var(--theme-color-ink)",
+            "plum-dark": "var(--theme-color-ink)",
+            "berry": "var(--theme-color-ink)",
+            "berry-dark": "var(--theme-color-ink)",
+            "clay": "var(--theme-color-ink)",
+            "clay-dark": "var(--theme-color-ink)"
+        }
+    },
+    "--component-tooltip-font-color": {
+        "css": "--component-tooltip-font-color",
+        "path": "uswds-theme.component.tooltip.font-color",
+        "figma": "@-component/tooltip/font-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-color-base-lightest)",
+        "modes": {
+            "default-dark": "var(--theme-color-base-lightest)",
+            "project-theme": "var(--theme-color-base-lightest)",
+            "project-theme-dark": "var(--theme-color-base-lightest)",
+            "forest": "var(--theme-color-base-lightest)",
+            "forest-dark": "var(--theme-color-base-lightest)",
+            "lagoon": "var(--theme-color-base-lightest)",
+            "lagoon-dark": "var(--theme-color-base-lightest)",
+            "plum": "var(--theme-color-base-lightest)",
+            "plum-dark": "var(--theme-color-base-lightest)",
+            "berry": "var(--theme-color-base-lightest)",
+            "berry-dark": "var(--theme-color-base-lightest)",
+            "clay": "var(--theme-color-base-lightest)",
+            "clay-dark": "var(--theme-color-base-lightest)"
+        }
+    },
+    "--component-tooltip-font-size": {
+        "css": "--component-tooltip-font-size",
+        "path": "uswds-theme.component.tooltip.font-size",
+        "figma": "@-component/tooltip/font-size",
+        "collection": "uswds-theme",
+        "type": "dimension",
+        "value": "var(--theme-font-size-ui-xs)",
+        "modes": {
+            "default-dark": "var(--theme-font-size-ui-xs)",
+            "project-theme": "var(--theme-font-size-ui-xs)",
+            "project-theme-dark": "var(--theme-font-size-ui-xs)",
+            "forest": "var(--theme-font-size-ui-xs)",
+            "forest-dark": "var(--theme-font-size-ui-xs)",
+            "lagoon": "var(--theme-font-size-ui-xs)",
+            "lagoon-dark": "var(--theme-font-size-ui-xs)",
+            "plum": "var(--theme-font-size-ui-xs)",
+            "plum-dark": "var(--theme-font-size-ui-xs)",
+            "berry": "var(--theme-font-size-ui-xs)",
+            "berry-dark": "var(--theme-font-size-ui-xs)",
+            "clay": "var(--theme-font-size-ui-xs)",
+            "clay-dark": "var(--theme-font-size-ui-xs)"
+        }
+    },
+    "--component-table-background-color": {
+        "css": "--component-table-background-color",
+        "path": "uswds-theme.component.table.background-color",
+        "figma": "@-component/table/background-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-body-background-color)",
+        "modes": {
+            "default-dark": "var(--theme-body-background-color)",
+            "project-theme": "var(--theme-body-background-color)",
+            "project-theme-dark": "var(--theme-body-background-color)",
+            "forest": "var(--theme-body-background-color)",
+            "forest-dark": "var(--theme-body-background-color)",
+            "lagoon": "var(--theme-body-background-color)",
+            "lagoon-dark": "var(--theme-body-background-color)",
+            "plum": "var(--theme-body-background-color)",
+            "plum-dark": "var(--theme-body-background-color)",
+            "berry": "var(--theme-body-background-color)",
+            "berry-dark": "var(--theme-body-background-color)",
+            "clay": "var(--theme-body-background-color)",
+            "clay-dark": "var(--theme-body-background-color)"
+        }
+    },
+    "--component-table-border-color": {
+        "css": "--component-table-border-color",
+        "path": "uswds-theme.component.table.border-color",
+        "figma": "@-component/table/border-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-color-ink)",
+        "modes": {
+            "default-dark": "var(--usa-color-gray-cool-50)",
+            "project-theme": "var(--theme-color-ink)",
+            "project-theme-dark": "var(--usa-color-gray-50)",
+            "forest": "var(--theme-color-ink)",
+            "forest-dark": "var(--usa-color-gray-warm-50)",
+            "lagoon": "var(--theme-color-ink)",
+            "lagoon-dark": "var(--usa-color-gray-50)",
+            "plum": "var(--theme-color-ink)",
+            "plum-dark": "var(--usa-color-gray-cool-50)",
+            "berry": "var(--theme-color-ink)",
+            "berry-dark": "var(--usa-color-gray-warm-50)",
+            "clay": "var(--theme-color-ink)",
+            "clay-dark": "var(--usa-color-gray-warm-50)"
+        }
+    },
+    "--component-table-header-background-color": {
+        "css": "--component-table-header-background-color",
+        "path": "uswds-theme.component.table.header-background-color",
+        "figma": "@-component/table/header-background-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-color-base-lighter)",
+        "modes": {
+            "default-dark": "var(--theme-color-base-lighter)",
+            "project-theme": "var(--theme-color-base-lighter)",
+            "project-theme-dark": "var(--theme-color-base-lighter)",
+            "forest": "var(--theme-color-base-lighter)",
+            "forest-dark": "var(--theme-color-base-lighter)",
+            "lagoon": "var(--theme-color-base-lighter)",
+            "lagoon-dark": "var(--theme-color-base-lighter)",
+            "plum": "var(--theme-color-base-lighter)",
+            "plum-dark": "var(--theme-color-base-lighter)",
+            "berry": "var(--theme-color-base-lighter)",
+            "berry-dark": "var(--theme-color-base-lighter)",
+            "clay": "var(--theme-color-base-lighter)",
+            "clay-dark": "var(--theme-color-base-lighter)"
+        }
+    },
+    "--component-table-header-text-color": {
+        "css": "--component-table-header-text-color",
+        "path": "uswds-theme.component.table.header-text-color",
+        "figma": "@-component/table/header-text-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-color-ink)",
+        "modes": {
+            "default-dark": "var(--theme-color-ink)",
+            "project-theme": "var(--theme-color-ink)",
+            "project-theme-dark": "var(--theme-color-ink)",
+            "forest": "var(--theme-color-ink)",
+            "forest-dark": "var(--theme-color-ink)",
+            "lagoon": "var(--theme-color-ink)",
+            "lagoon-dark": "var(--theme-color-ink)",
+            "plum": "var(--theme-color-ink)",
+            "plum-dark": "var(--theme-color-ink)",
+            "berry": "var(--theme-color-ink)",
+            "berry-dark": "var(--theme-color-ink)",
+            "clay": "var(--theme-color-ink)",
+            "clay-dark": "var(--theme-color-ink)"
+        }
+    },
+    "--component-table-sorted-background-color": {
+        "css": "--component-table-sorted-background-color",
+        "path": "uswds-theme.component.table.sorted-background-color",
+        "figma": "@-component/table/sorted-background-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-color-accent-cool-lighter)",
+        "modes": {
+            "default-dark": "var(--theme-color-accent-cool-lighter)",
+            "project-theme": "var(--theme-color-accent-cool-lighter)",
+            "project-theme-dark": "var(--theme-color-accent-cool-lighter)",
+            "forest": "var(--theme-color-accent-cool-lighter)",
+            "forest-dark": "var(--theme-color-accent-cool-lighter)",
+            "lagoon": "var(--theme-color-accent-cool-lighter)",
+            "lagoon-dark": "var(--theme-color-accent-cool-lighter)",
+            "plum": "var(--theme-color-accent-cool-lighter)",
+            "plum-dark": "var(--theme-color-accent-cool-lighter)",
+            "berry": "var(--theme-color-accent-cool-lighter)",
+            "berry-dark": "var(--theme-color-accent-cool-lighter)",
+            "clay": "var(--theme-color-accent-cool-lighter)",
+            "clay-dark": "var(--theme-color-accent-cool-lighter)"
+        }
+    },
+    "--component-table-sorted-header-background-color": {
+        "css": "--component-table-sorted-header-background-color",
+        "path": "uswds-theme.component.table.sorted-header-background-color",
+        "figma": "@-component/table/sorted-header-background-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-color-accent-cool-light)",
+        "modes": {
+            "default-dark": "var(--theme-color-accent-cool-light)",
+            "project-theme": "var(--theme-color-accent-cool-light)",
+            "project-theme-dark": "var(--theme-color-accent-cool-light)",
+            "forest": "var(--theme-color-accent-cool-light)",
+            "forest-dark": "var(--theme-color-accent-cool-light)",
+            "lagoon": "var(--theme-color-accent-cool-light)",
+            "lagoon-dark": "var(--theme-color-accent-cool-light)",
+            "plum": "var(--theme-color-accent-cool-light)",
+            "plum-dark": "var(--theme-color-accent-cool-light)",
+            "berry": "var(--theme-color-accent-cool-light)",
+            "berry-dark": "var(--theme-color-accent-cool-light)",
+            "clay": "var(--theme-color-accent-cool-light)",
+            "clay-dark": "var(--theme-color-accent-cool-light)"
+        }
+    },
+    "--component-table-sorted-icon-color": {
+        "css": "--component-table-sorted-icon-color",
+        "path": "uswds-theme.component.table.sorted-icon-color",
+        "figma": "@-component/table/sorted-icon-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-color-ink)",
+        "modes": {
+            "default-dark": "var(--theme-color-ink)",
+            "project-theme": "var(--theme-color-ink)",
+            "project-theme-dark": "var(--theme-color-ink)",
+            "forest": "var(--theme-color-ink)",
+            "forest-dark": "var(--theme-color-ink)",
+            "lagoon": "var(--theme-color-ink)",
+            "lagoon-dark": "var(--theme-color-ink)",
+            "plum": "var(--theme-color-ink)",
+            "plum-dark": "var(--theme-color-ink)",
+            "berry": "var(--theme-color-ink)",
+            "berry-dark": "var(--theme-color-ink)",
+            "clay": "var(--theme-color-ink)",
+            "clay-dark": "var(--theme-color-ink)"
+        }
+    },
+    "--component-table-sorted-stripe-background-color": {
+        "css": "--component-table-sorted-stripe-background-color",
+        "path": "uswds-theme.component.table.sorted-stripe-background-color",
+        "figma": "@-component/table/sorted-stripe-background-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--usa-color-blue-cool-10v)",
+        "modes": {
+            "default-dark": "var(--usa-color-blue-cool-90)",
+            "project-theme": "var(--usa-color-blue-cool-10v)",
+            "project-theme-dark": "var(--usa-color-blue-cool-90)",
+            "forest": "var(--usa-color-blue-cool-10v)",
+            "forest-dark": "var(--usa-color-blue-cool-90)",
+            "lagoon": "var(--usa-color-blue-cool-10v)",
+            "lagoon-dark": "var(--usa-color-blue-cool-90)",
+            "plum": "var(--usa-color-blue-cool-10v)",
+            "plum-dark": "var(--usa-color-blue-cool-90)",
+            "berry": "var(--usa-color-blue-cool-10v)",
+            "berry-dark": "var(--usa-color-blue-cool-90)",
+            "clay": "var(--usa-color-blue-cool-10v)",
+            "clay-dark": "var(--usa-color-blue-cool-90)"
+        }
+    },
+    "--component-table-stripe-background-color": {
+        "css": "--component-table-stripe-background-color",
+        "path": "uswds-theme.component.table.stripe-background-color",
+        "figma": "@-component/table/stripe-background-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-color-base-lightest)",
+        "modes": {
+            "default-dark": "var(--theme-color-base-lightest)",
+            "project-theme": "var(--theme-color-base-lightest)",
+            "project-theme-dark": "var(--theme-color-base-lightest)",
+            "forest": "var(--theme-color-base-lightest)",
+            "forest-dark": "var(--theme-color-base-lightest)",
+            "lagoon": "var(--theme-color-base-lightest)",
+            "lagoon-dark": "var(--theme-color-base-lightest)",
+            "plum": "var(--theme-color-base-lightest)",
+            "plum-dark": "var(--theme-color-base-lightest)",
+            "berry": "var(--theme-color-base-lightest)",
+            "berry-dark": "var(--theme-color-base-lightest)",
+            "clay": "var(--theme-color-base-lightest)",
+            "clay-dark": "var(--theme-color-base-lightest)"
+        }
+    },
+    "--component-table-stripe-text-color": {
+        "css": "--component-table-stripe-text-color",
+        "path": "uswds-theme.component.table.stripe-text-color",
+        "figma": "@-component/table/stripe-text-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-color-ink)",
+        "modes": {
+            "default-dark": "var(--theme-color-ink)",
+            "project-theme": "var(--theme-color-ink)",
+            "project-theme-dark": "var(--theme-color-ink)",
+            "forest": "var(--theme-color-ink)",
+            "forest-dark": "var(--theme-color-ink)",
+            "lagoon": "var(--theme-color-ink)",
+            "lagoon-dark": "var(--theme-color-ink)",
+            "plum": "var(--theme-color-ink)",
+            "plum-dark": "var(--theme-color-ink)",
+            "berry": "var(--theme-color-ink)",
+            "berry-dark": "var(--theme-color-ink)",
+            "clay": "var(--theme-color-ink)",
+            "clay-dark": "var(--theme-color-ink)"
+        }
+    },
+    "--component-table-text-color": {
+        "css": "--component-table-text-color",
+        "path": "uswds-theme.component.table.text-color",
+        "figma": "@-component/table/text-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-color-ink)",
+        "modes": {
+            "default-dark": "var(--theme-color-ink)",
+            "project-theme": "var(--theme-color-ink)",
+            "project-theme-dark": "var(--theme-color-ink)",
+            "forest": "var(--theme-color-ink)",
+            "forest-dark": "var(--theme-color-ink)",
+            "lagoon": "var(--theme-color-ink)",
+            "lagoon-dark": "var(--theme-color-ink)",
+            "plum": "var(--theme-color-ink)",
+            "plum-dark": "var(--theme-color-ink)",
+            "berry": "var(--theme-color-ink)",
+            "berry-dark": "var(--theme-color-ink)",
+            "clay": "var(--theme-color-ink)",
+            "clay-dark": "var(--theme-color-ink)"
+        }
+    },
+    "--component-table-unsorted-icon-color": {
+        "css": "--component-table-unsorted-icon-color",
+        "path": "uswds-theme.component.table.unsorted-icon-color",
+        "figma": "@-component/table/unsorted-icon-color",
+        "collection": "uswds-theme",
+        "type": "color",
+        "value": "var(--theme-color-base-medium)",
+        "modes": {
+            "default-dark": "var(--theme-color-base-medium)",
+            "project-theme": "var(--theme-color-base-medium)",
+            "project-theme-dark": "var(--theme-color-base-medium)",
+            "forest": "var(--theme-color-base-medium)",
+            "forest-dark": "var(--theme-color-base-medium)",
+            "lagoon": "var(--theme-color-base-medium)",
+            "lagoon-dark": "var(--theme-color-base-medium)",
+            "plum": "var(--theme-color-base-medium)",
+            "plum-dark": "var(--theme-color-base-medium)",
+            "berry": "var(--theme-color-base-medium)",
+            "berry-dark": "var(--theme-color-base-medium)",
+            "clay": "var(--theme-color-base-medium)",
+            "clay-dark": "var(--theme-color-base-medium)"
+        }
+    },
     "--usa-color-red-5": {
         "css": "--usa-color-red-5",
         "path": "color.usa.color.red.5",
@@ -4423,4626 +11822,6 @@ export const tokens = {
         "type": "dimension",
         "value": "10px"
     },
-    "--usa-radius-none": {
-        "css": "--usa-radius-none",
-        "path": "radius.usa.radius.none",
-        "figma": "!-usa/radius/none",
-        "collection": "radius",
-        "type": "dimension",
-        "value": "0px"
-    },
-    "--usa-radius-pill": {
-        "css": "--usa-radius-pill",
-        "path": "radius.usa.radius.pill",
-        "figma": "!-usa/radius/pill",
-        "collection": "radius",
-        "type": "dimension",
-        "value": "1000px"
-    },
-    "--usa-font-family-proto": {
-        "css": "--usa-font-family-proto",
-        "path": "font-type-proto.usa.font-family.proto",
-        "figma": "!-usa/font-family/proto",
-        "collection": "font-type-proto",
-        "type": "fontFamily",
-        "value": "\"Comic Sans MS\""
-    },
-    "--usa-font-size-proto-1": {
-        "css": "--usa-font-size-proto-1",
-        "path": "font-type-proto.usa.font-size.proto.1",
-        "figma": "!-usa/font-size/proto/1",
-        "collection": "font-type-proto",
-        "type": "dimension",
-        "value": "11.4px"
-    },
-    "--usa-font-size-proto-2": {
-        "css": "--usa-font-size-proto-2",
-        "path": "font-type-proto.usa.font-size.proto.2",
-        "figma": "!-usa/font-size/proto/2",
-        "collection": "font-type-proto",
-        "type": "dimension",
-        "value": "12.4px"
-    },
-    "--usa-font-size-proto-3": {
-        "css": "--usa-font-size-proto-3",
-        "path": "font-type-proto.usa.font-size.proto.3",
-        "figma": "!-usa/font-size/proto/3",
-        "collection": "font-type-proto",
-        "type": "dimension",
-        "value": "13.3px"
-    },
-    "--usa-font-size-proto-4": {
-        "css": "--usa-font-size-proto-4",
-        "path": "font-type-proto.usa.font-size.proto.4",
-        "figma": "!-usa/font-size/proto/4",
-        "collection": "font-type-proto",
-        "type": "dimension",
-        "value": "14.3px"
-    },
-    "--usa-font-size-proto-5": {
-        "css": "--usa-font-size-proto-5",
-        "path": "font-type-proto.usa.font-size.proto.5",
-        "figma": "!-usa/font-size/proto/5",
-        "collection": "font-type-proto",
-        "type": "dimension",
-        "value": "15.2px"
-    },
-    "--usa-font-size-proto-6": {
-        "css": "--usa-font-size-proto-6",
-        "path": "font-type-proto.usa.font-size.proto.6",
-        "figma": "!-usa/font-size/proto/6",
-        "collection": "font-type-proto",
-        "type": "dimension",
-        "value": "16.2px"
-    },
-    "--usa-font-size-proto-7": {
-        "css": "--usa-font-size-proto-7",
-        "path": "font-type-proto.usa.font-size.proto.7",
-        "figma": "!-usa/font-size/proto/7",
-        "collection": "font-type-proto",
-        "type": "dimension",
-        "value": "17.1px"
-    },
-    "--usa-font-size-proto-8": {
-        "css": "--usa-font-size-proto-8",
-        "path": "font-type-proto.usa.font-size.proto.8",
-        "figma": "!-usa/font-size/proto/8",
-        "collection": "font-type-proto",
-        "type": "dimension",
-        "value": "19px"
-    },
-    "--usa-font-size-proto-9": {
-        "css": "--usa-font-size-proto-9",
-        "path": "font-type-proto.usa.font-size.proto.9",
-        "figma": "!-usa/font-size/proto/9",
-        "collection": "font-type-proto",
-        "type": "dimension",
-        "value": "20.9px"
-    },
-    "--usa-font-size-proto-10": {
-        "css": "--usa-font-size-proto-10",
-        "path": "font-type-proto.usa.font-size.proto.10",
-        "figma": "!-usa/font-size/proto/10",
-        "collection": "font-type-proto",
-        "type": "dimension",
-        "value": "22.8px"
-    },
-    "--usa-font-size-proto-11": {
-        "css": "--usa-font-size-proto-11",
-        "path": "font-type-proto.usa.font-size.proto.11",
-        "figma": "!-usa/font-size/proto/11",
-        "collection": "font-type-proto",
-        "type": "dimension",
-        "value": "26.6px"
-    },
-    "--usa-font-size-proto-12": {
-        "css": "--usa-font-size-proto-12",
-        "path": "font-type-proto.usa.font-size.proto.12",
-        "figma": "!-usa/font-size/proto/12",
-        "collection": "font-type-proto",
-        "type": "dimension",
-        "value": "30.4px"
-    },
-    "--usa-font-size-proto-13": {
-        "css": "--usa-font-size-proto-13",
-        "path": "font-type-proto.usa.font-size.proto.13",
-        "figma": "!-usa/font-size/proto/13",
-        "collection": "font-type-proto",
-        "type": "dimension",
-        "value": "34.2px"
-    },
-    "--usa-font-size-proto-14": {
-        "css": "--usa-font-size-proto-14",
-        "path": "font-type-proto.usa.font-size.proto.14",
-        "figma": "!-usa/font-size/proto/14",
-        "collection": "font-type-proto",
-        "type": "dimension",
-        "value": "38px"
-    },
-    "--usa-font-size-proto-15": {
-        "css": "--usa-font-size-proto-15",
-        "path": "font-type-proto.usa.font-size.proto.15",
-        "figma": "!-usa/font-size/proto/15",
-        "collection": "font-type-proto",
-        "type": "dimension",
-        "value": "45.6px"
-    },
-    "--usa-font-size-proto-16": {
-        "css": "--usa-font-size-proto-16",
-        "path": "font-type-proto.usa.font-size.proto.16",
-        "figma": "!-usa/font-size/proto/16",
-        "collection": "font-type-proto",
-        "type": "dimension",
-        "value": "53.2px"
-    },
-    "--usa-font-size-proto-17": {
-        "css": "--usa-font-size-proto-17",
-        "path": "font-type-proto.usa.font-size.proto.17",
-        "figma": "!-usa/font-size/proto/17",
-        "collection": "font-type-proto",
-        "type": "dimension",
-        "value": "60.8px"
-    },
-    "--usa-font-size-proto-18": {
-        "css": "--usa-font-size-proto-18",
-        "path": "font-type-proto.usa.font-size.proto.18",
-        "figma": "!-usa/font-size/proto/18",
-        "collection": "font-type-proto",
-        "type": "dimension",
-        "value": "76px"
-    },
-    "--usa-font-size-proto-19": {
-        "css": "--usa-font-size-proto-19",
-        "path": "font-type-proto.usa.font-size.proto.19",
-        "figma": "!-usa/font-size/proto/19",
-        "collection": "font-type-proto",
-        "type": "dimension",
-        "value": "114px"
-    },
-    "--usa-font-size-proto-20": {
-        "css": "--usa-font-size-proto-20",
-        "path": "font-type-proto.usa.font-size.proto.20",
-        "figma": "!-usa/font-size/proto/20",
-        "collection": "font-type-proto",
-        "type": "dimension",
-        "value": "133px"
-    },
-    "--usa-font-size-proto-micro": {
-        "css": "--usa-font-size-proto-micro",
-        "path": "font-type-proto.usa.font-size.proto.micro",
-        "figma": "!-usa/font-size/proto/micro",
-        "collection": "font-type-proto",
-        "type": "dimension",
-        "value": "9.5px"
-    },
-    "--spacing-usa-spacing-1": {
-        "css": "--spacing-usa-spacing-1",
-        "path": "spacing-2.usa.spacing.1",
-        "figma": "usa/spacing/1",
-        "collection": "spacing-2",
-        "type": "dimension",
-        "value": "8px"
-    },
-    "--spacing-usa-spacing-2": {
-        "css": "--spacing-usa-spacing-2",
-        "path": "spacing-2.usa.spacing.2",
-        "figma": "usa/spacing/2",
-        "collection": "spacing-2",
-        "type": "dimension",
-        "value": "16px"
-    },
-    "--spacing-usa-spacing-4": {
-        "css": "--spacing-usa-spacing-4",
-        "path": "spacing-2.usa.spacing.4",
-        "figma": "usa/spacing/4",
-        "collection": "spacing-2",
-        "type": "dimension",
-        "value": "32px"
-    },
-    "--spacing-usa-spacing-205": {
-        "css": "--spacing-usa-spacing-205",
-        "path": "spacing-2.usa.spacing.205",
-        "figma": "usa/spacing/205",
-        "collection": "spacing-2",
-        "type": "dimension",
-        "value": "20px"
-    },
-    "--spacing-usa-spacing-05": {
-        "css": "--spacing-usa-spacing-05",
-        "path": "spacing-2.usa.spacing.05",
-        "figma": "usa/spacing/05",
-        "collection": "spacing-2",
-        "type": "dimension",
-        "value": "4px"
-    },
-    "--spacing-usa-spacing-desktop": {
-        "css": "--spacing-usa-spacing-desktop",
-        "path": "spacing-2.usa.spacing.desktop",
-        "figma": "usa/spacing/desktop",
-        "collection": "spacing-2",
-        "type": "dimension",
-        "value": "1024px"
-    },
-    "--spacing-usa-spacing-2px": {
-        "css": "--spacing-usa-spacing-2px",
-        "path": "spacing-2.usa.spacing.2px",
-        "figma": "usa/spacing/2px",
-        "collection": "spacing-2",
-        "type": "dimension",
-        "value": "2px"
-    },
-    "--local-xx-spacing-4": {
-        "css": "--local-xx-spacing-4",
-        "path": "xx-system.local.xx.spacing.4",
-        "figma": "local/xx/spacing/4",
-        "collection": "xx-system",
-        "type": "dimension",
-        "value": "32px"
-    },
-    "--general-usa-color-white": {
-        "css": "--general-usa-color-white",
-        "path": "general.usa.color.white",
-        "figma": "usa/color/white",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(255 255 255)"
-    },
-    "--general-usa-color-gray-10": {
-        "css": "--general-usa-color-gray-10",
-        "path": "general.usa.color.gray.10",
-        "figma": "usa/color/gray/10",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(230 230 230)"
-    },
-    "--general-usa-color-gray-30": {
-        "css": "--general-usa-color-gray-30",
-        "path": "general.usa.color.gray.30",
-        "figma": "usa/color/gray/30",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(173 173 173)"
-    },
-    "--general-usa-color-gray-50": {
-        "css": "--general-usa-color-gray-50",
-        "path": "general.usa.color.gray.50",
-        "figma": "usa/color/gray/50",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(117 117 117)"
-    },
-    "--general-usa-color-gray-80": {
-        "css": "--general-usa-color-gray-80",
-        "path": "general.usa.color.gray.80",
-        "figma": "usa/color/gray/80",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(46 46 46)"
-    },
-    "--general-usa-color-none": {
-        "css": "--general-usa-color-none",
-        "path": "general.usa.color.none",
-        "figma": "usa/color/none",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(255 255 255 / 0%)"
-    },
-    "--general-usa-color-blue-warm-5": {
-        "css": "--general-usa-color-blue-warm-5",
-        "path": "general.usa.color.blue-warm.5",
-        "figma": "usa/color/blue-warm/5",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(236 241 247)"
-    },
-    "--general-usa-color-blue-warm-20": {
-        "css": "--general-usa-color-blue-warm-20",
-        "path": "general.usa.color.blue-warm.20",
-        "figma": "usa/color/blue-warm/20",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(187 202 228)"
-    },
-    "--general-usa-color-blue-warm-70": {
-        "css": "--general-usa-color-blue-warm-70",
-        "path": "general.usa.color.blue-warm.70",
-        "figma": "usa/color/blue-warm/70",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(47 70 104)"
-    },
-    "--general-usa-color-blue-warm-80": {
-        "css": "--general-usa-color-blue-warm-80",
-        "path": "general.usa.color.blue-warm.80",
-        "figma": "usa/color/blue-warm/80",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(37 47 62)"
-    },
-    "--general-usa-color-blue-warm-60v": {
-        "css": "--general-usa-color-blue-warm-60v",
-        "path": "general.usa.color.blue-warm.60v",
-        "figma": "usa/color/blue-warm/60v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(0 80 216)"
-    },
-    "--general-usa-color-blue-warm-50v": {
-        "css": "--general-usa-color-blue-warm-50v",
-        "path": "general.usa.color.blue-warm.50v",
-        "figma": "usa/color/blue-warm/50v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(38 114 222)"
-    },
-    "--general-usa-color-blue-warm-70v": {
-        "css": "--general-usa-color-blue-warm-70v",
-        "path": "general.usa.color.blue-warm.70v",
-        "figma": "usa/color/blue-warm/70v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(26 68 128)"
-    },
-    "--general-usa-color-blue-warm-80v": {
-        "css": "--general-usa-color-blue-warm-80v",
-        "path": "general.usa.color.blue-warm.80v",
-        "figma": "usa/color/blue-warm/80v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(22 46 81)"
-    },
-    "--general-usa-color-blue-10": {
-        "css": "--general-usa-color-blue-10",
-        "path": "general.usa.color.blue.10",
-        "figma": "usa/color/blue/10",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(217 232 246)"
-    },
-    "--general-usa-color-blue-30": {
-        "css": "--general-usa-color-blue-30",
-        "path": "general.usa.color.blue.30",
-        "figma": "usa/color/blue/30",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(115 179 231)"
-    },
-    "--general-usa-color-blue-60v": {
-        "css": "--general-usa-color-blue-60v",
-        "path": "general.usa.color.blue.60v",
-        "figma": "usa/color/blue/60v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(0 94 162)"
-    },
-    "--general-usa-color-red-cool-10v": {
-        "css": "--general-usa-color-red-cool-10v",
-        "path": "general.usa.color.red-cool.10v",
-        "figma": "usa/color/red-cool/10v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(248 222 225)"
-    },
-    "--general-usa-color-red-cool-50v": {
-        "css": "--general-usa-color-red-cool-50v",
-        "path": "general.usa.color.red-cool.50v",
-        "figma": "usa/color/red-cool/50v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(228 27 60)"
-    },
-    "--general-usa-color-gold-10": {
-        "css": "--general-usa-color-gold-10",
-        "path": "general.usa.color.gold.10",
-        "figma": "usa/color/gold/10",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(241 229 205)"
-    },
-    "--general-usa-color-gold-60": {
-        "css": "--general-usa-color-gold-60",
-        "path": "general.usa.color.gold.60",
-        "figma": "usa/color/gold/60",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(107 89 71)"
-    },
-    "--general-usa-color-gold-70": {
-        "css": "--general-usa-color-gold-70",
-        "path": "general.usa.color.gold.70",
-        "figma": "usa/color/gold/70",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(77 68 56)"
-    },
-    "--general-usa-color-gold-80": {
-        "css": "--general-usa-color-gold-80",
-        "path": "general.usa.color.gold.80",
-        "figma": "usa/color/gold/80",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(50 45 38)"
-    },
-    "--general-usa-color-gold-20v": {
-        "css": "--general-usa-color-gold-20v",
-        "path": "general.usa.color.gold.20v",
-        "figma": "usa/color/gold/20v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(255 190 46)"
-    },
-    "--general-usa-color-gold-50v": {
-        "css": "--general-usa-color-gold-50v",
-        "path": "general.usa.color.gold.50v",
-        "figma": "usa/color/gold/50v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(147 111 56)"
-    },
-    "--general-usa-color-red-20": {
-        "css": "--general-usa-color-red-20",
-        "path": "general.usa.color.red.20",
-        "figma": "usa/color/red/20",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(247 187 177)"
-    },
-    "--general-usa-color-red-30": {
-        "css": "--general-usa-color-red-30",
-        "path": "general.usa.color.red.30",
-        "figma": "usa/color/red/30",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(242 147 140)"
-    },
-    "--general-usa-color-red-50": {
-        "css": "--general-usa-color-red-50",
-        "path": "general.usa.color.red.50",
-        "figma": "usa/color/red/50",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(216 57 51)"
-    },
-    "--general-usa-color-red-60": {
-        "css": "--general-usa-color-red-60",
-        "path": "general.usa.color.red.60",
-        "figma": "usa/color/red/60",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(162 55 55)"
-    },
-    "--general-usa-color-red-70": {
-        "css": "--general-usa-color-red-70",
-        "path": "general.usa.color.red.70",
-        "figma": "usa/color/red/70",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(111 51 49)"
-    },
-    "--general-usa-color-red-50v": {
-        "css": "--general-usa-color-red-50v",
-        "path": "general.usa.color.red.50v",
-        "figma": "usa/color/red/50v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(229 34 7)"
-    },
-    "--general-usa-color-red-70v": {
-        "css": "--general-usa-color-red-70v",
-        "path": "general.usa.color.red.70v",
-        "figma": "usa/color/red/70v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(139 10 3)"
-    },
-    "--general-usa-color-red-80v": {
-        "css": "--general-usa-color-red-80v",
-        "path": "general.usa.color.red.80v",
-        "figma": "usa/color/red/80v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(92 17 17)"
-    },
-    "--general-usa-color-mint-5v": {
-        "css": "--general-usa-color-mint-5v",
-        "path": "general.usa.color.mint.5v",
-        "figma": "usa/color/mint/5v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(201 251 235)"
-    },
-    "--general-usa-color-blue-cool-5v": {
-        "css": "--general-usa-color-blue-cool-5v",
-        "path": "general.usa.color.blue-cool.5v",
-        "figma": "usa/color/blue-cool/5v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(225 243 248)"
-    },
-    "--general-usa-color-indigo-5": {
-        "css": "--general-usa-color-indigo-5",
-        "path": "general.usa.color.indigo.5",
-        "figma": "usa/color/indigo/5",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(239 239 248)"
-    },
-    "--general-usa-color-indigo-10": {
-        "css": "--general-usa-color-indigo-10",
-        "path": "general.usa.color.indigo.10",
-        "figma": "usa/color/indigo/10",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(229 228 250)"
-    },
-    "--general-usa-color-indigo-80": {
-        "css": "--general-usa-color-indigo-80",
-        "path": "general.usa.color.indigo.80",
-        "figma": "usa/color/indigo/80",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(43 44 64)"
-    },
-    "--general-usa-color-indigo-70v": {
-        "css": "--general-usa-color-indigo-70v",
-        "path": "general.usa.color.indigo.70v",
-        "figma": "usa/color/indigo/70v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(51 51 163)"
-    },
-    "--general-usa-color-orange-10": {
-        "css": "--general-usa-color-orange-10",
-        "path": "general.usa.color.orange.10",
-        "figma": "usa/color/orange/10",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(242 228 212)"
-    },
-    "--general-usa-color-orange-60": {
-        "css": "--general-usa-color-orange-60",
-        "path": "general.usa.color.orange.60",
-        "figma": "usa/color/orange/60",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(119 85 64)"
-    },
-    "--general-usa-color-orange-20v": {
-        "css": "--general-usa-color-orange-20v",
-        "path": "general.usa.color.orange.20v",
-        "figma": "usa/color/orange/20v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(255 188 120)"
-    },
-    "--general-usa-color-orange-30v": {
-        "css": "--general-usa-color-orange-30v",
-        "path": "general.usa.color.orange.30v",
-        "figma": "usa/color/orange/30v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(250 148 65)"
-    },
-    "--general-usa-color-orange-50v": {
-        "css": "--general-usa-color-orange-50v",
-        "path": "general.usa.color.orange.50v",
-        "figma": "usa/color/orange/50v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(192 86 0)"
-    },
-    "--general-usa-color-cyan-20": {
-        "css": "--general-usa-color-cyan-20",
-        "path": "general.usa.color.cyan.20",
-        "figma": "usa/color/cyan/20",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(153 222 234)"
-    },
-    "--general-usa-color-cyan-70": {
-        "css": "--general-usa-color-cyan-70",
-        "path": "general.usa.color.cyan.70",
-        "figma": "usa/color/cyan/70",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(44 74 78)"
-    },
-    "--general-usa-color-cyan-30v": {
-        "css": "--general-usa-color-cyan-30v",
-        "path": "general.usa.color.cyan.30v",
-        "figma": "usa/color/cyan/30v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(0 189 227)"
-    },
-    "--general-usa-color-cyan-60v": {
-        "css": "--general-usa-color-cyan-60v",
-        "path": "general.usa.color.cyan.60v",
-        "figma": "usa/color/cyan/60v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(0 104 125)"
-    },
-    "--general-usa-color-green-cool-5": {
-        "css": "--general-usa-color-green-cool-5",
-        "path": "general.usa.color.green-cool.5",
-        "figma": "usa/color/green-cool/5",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(236 243 236)"
-    },
-    "--general-usa-color-green-cool-20v": {
-        "css": "--general-usa-color-green-cool-20v",
-        "path": "general.usa.color.green-cool.20v",
-        "figma": "usa/color/green-cool/20v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(112 225 123)"
-    },
-    "--general-usa-color-green-cool-40v": {
-        "css": "--general-usa-color-green-cool-40v",
-        "path": "general.usa.color.green-cool.40v",
-        "figma": "usa/color/green-cool/40v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(0 169 28)"
-    },
-    "--general-usa-color-green-cool-60v": {
-        "css": "--general-usa-color-green-cool-60v",
-        "path": "general.usa.color.green-cool.60v",
-        "figma": "usa/color/green-cool/60v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(33 110 31)"
-    },
-    "--general-usa-color-green-cool-70v": {
-        "css": "--general-usa-color-green-cool-70v",
-        "path": "general.usa.color.green-cool.70v",
-        "figma": "usa/color/green-cool/70v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(21 76 33)"
-    },
-    "--general-usa-color-yellow-5": {
-        "css": "--general-usa-color-yellow-5",
-        "path": "general.usa.color.yellow.5",
-        "figma": "usa/color/yellow/5",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(250 243 209)"
-    },
-    "--general-usa-color-yellow-70": {
-        "css": "--general-usa-color-yellow-70",
-        "path": "general.usa.color.yellow.70",
-        "figma": "usa/color/yellow/70",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(80 67 50)"
-    },
-    "--general-usa-color-yellow-80": {
-        "css": "--general-usa-color-yellow-80",
-        "path": "general.usa.color.yellow.80",
-        "figma": "usa/color/yellow/80",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(51 45 39)"
-    },
-    "--general-usa-color-yellow-10v": {
-        "css": "--general-usa-color-yellow-10v",
-        "path": "general.usa.color.yellow.10v",
-        "figma": "usa/color/yellow/10v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(254 230 133)"
-    },
-    "--general-usa-color-yellow-30v": {
-        "css": "--general-usa-color-yellow-30v",
-        "path": "general.usa.color.yellow.30v",
-        "figma": "usa/color/yellow/30v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(221 170 1)"
-    },
-    "--general-usa-color-yellow-50v": {
-        "css": "--general-usa-color-yellow-50v",
-        "path": "general.usa.color.yellow.50v",
-        "figma": "usa/color/yellow/50v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(148 113 0)"
-    },
-    "--general-usa-color-red-warm-60v": {
-        "css": "--general-usa-color-red-warm-60v",
-        "path": "general.usa.color.red-warm.60v",
-        "figma": "usa/color/red-warm/60v",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(156 61 16)"
-    },
-    "--general-usa-color-black-transparent-20": {
-        "css": "--general-usa-color-black-transparent-20",
-        "path": "general.usa.color.black-transparent.20",
-        "figma": "usa/color/black-transparent/20",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(0 0 0 / 20%)"
-    },
-    "--general-usa-color-black-transparent-30": {
-        "css": "--general-usa-color-black-transparent-30",
-        "path": "general.usa.color.black-transparent.30",
-        "figma": "usa/color/black-transparent/30",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(0 0 0 / 30%)"
-    },
-    "--general-usa-color-black-transparent-50": {
-        "css": "--general-usa-color-black-transparent-50",
-        "path": "general.usa.color.black-transparent.50",
-        "figma": "usa/color/black-transparent/50",
-        "collection": "general",
-        "type": "color",
-        "value": "rgb(0 0 0 / 50%)"
-    },
-    "--card-shadow": {
-        "css": "--card-shadow",
-        "path": "effect-styles.card-shadow",
-        "figma": "card-shadow",
-        "collection": "effect-styles",
-        "type": "shadow",
-        "value": "0px 4px 8px 0px rgb(0 0 0 / 15%)"
-    },
-    "--theme-body-background-color": {
-        "css": "--theme-body-background-color",
-        "path": "uswds-theme.theme.body.background-color",
-        "figma": "#-theme/body/background-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-color-ink-reverse)",
-        "modes": {
-            "project-theme": "var(--theme-color-ink-reverse)",
-            "project-theme-dark": "var(--theme-color-ink-reverse)"
-        }
-    },
-    "--theme-body-font-size": {
-        "css": "--theme-body-font-size",
-        "path": "uswds-theme.theme.body.font-size",
-        "figma": "#-theme/body/font-size",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--theme-font-size-body-sm)",
-        "modes": {
-            "project-theme": "var(--theme-font-size-body-sm)",
-            "project-theme-dark": "var(--theme-font-size-body-sm)"
-        }
-    },
-    "--theme-body-text-color": {
-        "css": "--theme-body-text-color",
-        "path": "uswds-theme.theme.body.text-color",
-        "figma": "#-theme/body/text-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-color-ink)",
-        "modes": {
-            "project-theme": "var(--theme-color-ink)",
-            "project-theme-dark": "var(--theme-color-ink)"
-        }
-    },
-    "--theme-site-margins-width": {
-        "css": "--theme-site-margins-width",
-        "path": "uswds-theme.theme.site.margins.width",
-        "figma": "#-theme/site/margins/width",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-4)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-4)",
-            "project-theme-dark": "var(--usa-spacing-4)"
-        }
-    },
-    "--theme-site-margins-mobile-width": {
-        "css": "--theme-site-margins-mobile-width",
-        "path": "uswds-theme.theme.site.margins.mobile-width",
-        "figma": "#-theme/site/margins/mobile-width",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-2)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-2)",
-            "project-theme-dark": "var(--usa-spacing-2)"
-        }
-    },
-    "--theme-border-radius-sm": {
-        "css": "--theme-border-radius-sm",
-        "path": "uswds-theme.theme.border-radius.sm",
-        "figma": "#-theme/border-radius/sm",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--spacing-usa-spacing-2px)",
-        "modes": {
-            "project-theme": "var(--spacing-usa-spacing-2px)",
-            "project-theme-dark": "var(--spacing-usa-spacing-2px)"
-        }
-    },
-    "--theme-border-radius-md": {
-        "css": "--theme-border-radius-md",
-        "path": "uswds-theme.theme.border-radius.md",
-        "figma": "#-theme/border-radius/md",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--spacing-usa-spacing-05)",
-        "modes": {
-            "project-theme": "var(--spacing-usa-spacing-05)",
-            "project-theme-dark": "var(--spacing-usa-spacing-05)"
-        }
-    },
-    "--theme-border-radius-lg": {
-        "css": "--theme-border-radius-lg",
-        "path": "uswds-theme.theme.border-radius.lg",
-        "figma": "#-theme/border-radius/lg",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--spacing-usa-spacing-1)",
-        "modes": {
-            "project-theme": "var(--spacing-usa-spacing-1)",
-            "project-theme-dark": "var(--spacing-usa-spacing-1)"
-        }
-    },
-    "--theme-color-ink": {
-        "css": "--theme-color-ink",
-        "path": "uswds-theme.theme.color.ink",
-        "figma": "#-theme/color/ink",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-color-base-darkest)",
-        "modes": {
-            "project-theme": "var(--theme-color-base-darkest)",
-            "project-theme-dark": "var(--general-usa-color-white)"
-        }
-    },
-    "--theme-color-ink-reverse": {
-        "css": "--theme-color-ink-reverse",
-        "path": "uswds-theme.theme.color.ink-reverse",
-        "figma": "#-theme/color/ink-reverse",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--general-usa-color-white)",
-        "modes": {
-            "project-theme": "var(--general-usa-color-white)",
-            "project-theme-dark": "var(--usa-color-gray-90)"
-        }
-    },
-    "--theme-color-base-lightest": {
-        "css": "--theme-color-base-lightest",
-        "path": "uswds-theme.theme.color.base.lightest",
-        "figma": "#-theme/color/base/lightest",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--usa-color-gray-5)",
-        "modes": {
-            "project-theme": "var(--usa-color-gray-5)",
-            "project-theme-dark": "var(--usa-color-gray-80)"
-        }
-    },
-    "--theme-color-base-lighter": {
-        "css": "--theme-color-base-lighter",
-        "path": "uswds-theme.theme.color.base.lighter",
-        "figma": "#-theme/color/base/lighter",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--usa-color-gray-cool-10)",
-        "modes": {
-            "project-theme": "var(--general-usa-color-gray-10)",
-            "project-theme-dark": "var(--usa-color-gray-70)"
-        }
-    },
-    "--theme-color-base-light": {
-        "css": "--theme-color-base-light",
-        "path": "uswds-theme.theme.color.base.light",
-        "figma": "#-theme/color/base/light",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--usa-color-gray-cool-30)",
-        "modes": {
-            "project-theme": "var(--general-usa-color-gray-30)",
-            "project-theme-dark": "var(--usa-color-gray-60)"
-        }
-    },
-    "--theme-color-base-medium": {
-        "css": "--theme-color-base-medium",
-        "path": "uswds-theme.theme.color.base.medium",
-        "figma": "#-theme/color/base/medium",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--usa-color-gray-cool-50)",
-        "modes": {
-            "project-theme": "var(--general-usa-color-gray-50)",
-            "project-theme-dark": "var(--usa-color-gray-40)"
-        }
-    },
-    "--theme-color-base-dark": {
-        "css": "--theme-color-base-dark",
-        "path": "uswds-theme.theme.color.base.dark",
-        "figma": "#-theme/color/base/dark",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--usa-color-gray-cool-60)",
-        "modes": {
-            "project-theme": "var(--usa-color-gray-60)",
-            "project-theme-dark": "var(--usa-color-gray-30)"
-        }
-    },
-    "--theme-color-base-darker": {
-        "css": "--theme-color-base-darker",
-        "path": "uswds-theme.theme.color.base.darker",
-        "figma": "#-theme/color/base/darker",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--usa-color-gray-cool-70)",
-        "modes": {
-            "project-theme": "var(--general-usa-color-gray-80)",
-            "project-theme-dark": "var(--usa-color-gray-20)"
-        }
-    },
-    "--theme-color-base-darkest": {
-        "css": "--theme-color-base-darkest",
-        "path": "uswds-theme.theme.color.base.darkest",
-        "figma": "#-theme/color/base/darkest",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--usa-color-gray-90)",
-        "modes": {
-            "project-theme": "var(--usa-color-gray-90)",
-            "project-theme-dark": "var(--usa-color-gray-5)"
-        }
-    },
-    "--theme-color-primary-lightest": {
-        "css": "--theme-color-primary-lightest",
-        "path": "uswds-theme.theme.color.primary.lightest",
-        "figma": "#-theme/color/primary/lightest",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--general-usa-color-none)",
-        "modes": {
-            "project-theme": "var(--general-usa-color-blue-warm-5)",
-            "project-theme-dark": "var(--general-usa-color-blue-warm-80)"
-        }
-    },
-    "--theme-color-primary-lighter": {
-        "css": "--theme-color-primary-lighter",
-        "path": "uswds-theme.theme.color.primary.lighter",
-        "figma": "#-theme/color/primary/lighter",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--general-usa-color-blue-10)",
-        "modes": {
-            "project-theme": "var(--general-usa-color-blue-warm-20)",
-            "project-theme-dark": "var(--general-usa-color-blue-warm-70v)"
-        }
-    },
-    "--theme-color-primary-light": {
-        "css": "--theme-color-primary-light",
-        "path": "uswds-theme.theme.color.primary.light",
-        "figma": "#-theme/color/primary/light",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--general-usa-color-blue-30)",
-        "modes": {
-            "project-theme": "var(--usa-color-blue-warm-30v)",
-            "project-theme-dark": "var(--usa-color-blue-warm-60)"
-        }
-    },
-    "--theme-color-primary-medium": {
-        "css": "--theme-color-primary-medium",
-        "path": "uswds-theme.theme.color.primary.medium",
-        "figma": "#-theme/color/primary/medium",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--general-usa-color-blue-60v)",
-        "modes": {
-            "project-theme": "var(--usa-color-blue-warm-50)",
-            "project-theme-dark": "var(--usa-color-blue-warm-50)"
-        }
-    },
-    "--theme-color-primary-vivid": {
-        "css": "--theme-color-primary-vivid",
-        "path": "uswds-theme.theme.color.primary.vivid",
-        "figma": "#-theme/color/primary/vivid",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--general-usa-color-blue-warm-60v)",
-        "modes": {
-            "project-theme": "var(--general-usa-color-blue-warm-50v)",
-            "project-theme-dark": "var(--general-usa-color-blue-warm-50v)"
-        }
-    },
-    "--theme-color-primary-dark": {
-        "css": "--theme-color-primary-dark",
-        "path": "uswds-theme.theme.color.primary.dark",
-        "figma": "#-theme/color/primary/dark",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--general-usa-color-blue-warm-70v)",
-        "modes": {
-            "project-theme": "var(--usa-color-blue-warm-60)",
-            "project-theme-dark": "var(--usa-color-blue-warm-30v)"
-        }
-    },
-    "--theme-color-primary-darker": {
-        "css": "--theme-color-primary-darker",
-        "path": "uswds-theme.theme.color.primary.darker",
-        "figma": "#-theme/color/primary/darker",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--general-usa-color-blue-warm-80v)",
-        "modes": {
-            "project-theme": "var(--general-usa-color-blue-warm-70v)",
-            "project-theme-dark": "var(--general-usa-color-blue-warm-20)"
-        }
-    },
-    "--theme-color-primary-darkest": {
-        "css": "--theme-color-primary-darkest",
-        "path": "uswds-theme.theme.color.primary.darkest",
-        "figma": "#-theme/color/primary/darkest",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--general-usa-color-none)",
-        "modes": {
-            "project-theme": "var(--general-usa-color-blue-warm-80)",
-            "project-theme-dark": "var(--general-usa-color-blue-warm-5)"
-        }
-    },
-    "--theme-color-secondary-lightest": {
-        "css": "--theme-color-secondary-lightest",
-        "path": "uswds-theme.theme.color.secondary.lightest",
-        "figma": "#-theme/color/secondary/lightest",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--general-usa-color-none)",
-        "modes": {
-            "project-theme": "var(--usa-color-gold-5)",
-            "project-theme-dark": "var(--general-usa-color-gold-80)"
-        }
-    },
-    "--theme-color-secondary-lighter": {
-        "css": "--theme-color-secondary-lighter",
-        "path": "uswds-theme.theme.color.secondary.lighter",
-        "figma": "#-theme/color/secondary/lighter",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--general-usa-color-red-cool-10v)",
-        "modes": {
-            "project-theme": "var(--general-usa-color-gold-10)",
-            "project-theme-dark": "var(--general-usa-color-gold-70)"
-        }
-    },
-    "--theme-color-secondary-light": {
-        "css": "--theme-color-secondary-light",
-        "path": "uswds-theme.theme.color.secondary.light",
-        "figma": "#-theme/color/secondary/light",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--general-usa-color-red-30)",
-        "modes": {
-            "project-theme": "var(--usa-color-gold-30)",
-            "project-theme-dark": "var(--general-usa-color-gold-60)"
-        }
-    },
-    "--theme-color-secondary-medium": {
-        "css": "--theme-color-secondary-medium",
-        "path": "uswds-theme.theme.color.secondary.medium",
-        "figma": "#-theme/color/secondary/medium",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--general-usa-color-red-50)",
-        "modes": {
-            "project-theme": "var(--usa-color-gold-50)",
-            "project-theme-dark": "var(--usa-color-gold-50)"
-        }
-    },
-    "--theme-color-secondary-vivid": {
-        "css": "--theme-color-secondary-vivid",
-        "path": "uswds-theme.theme.color.secondary.vivid",
-        "figma": "#-theme/color/secondary/vivid",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--general-usa-color-red-cool-50v)",
-        "modes": {
-            "project-theme": "var(--usa-color-gold-30v)",
-            "project-theme-dark": "var(--usa-color-gold-30v)"
-        }
-    },
-    "--theme-color-secondary-dark": {
-        "css": "--theme-color-secondary-dark",
-        "path": "uswds-theme.theme.color.secondary.dark",
-        "figma": "#-theme/color/secondary/dark",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--general-usa-color-red-60)",
-        "modes": {
-            "project-theme": "var(--general-usa-color-gold-60)",
-            "project-theme-dark": "var(--usa-color-gold-30)"
-        }
-    },
-    "--theme-color-secondary-darker": {
-        "css": "--theme-color-secondary-darker",
-        "path": "uswds-theme.theme.color.secondary.darker",
-        "figma": "#-theme/color/secondary/darker",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--usa-color-red-70v)",
-        "modes": {
-            "project-theme": "var(--general-usa-color-gold-70)",
-            "project-theme-dark": "var(--general-usa-color-gold-10)"
-        }
-    },
-    "--theme-color-secondary-darkest": {
-        "css": "--theme-color-secondary-darkest",
-        "path": "uswds-theme.theme.color.secondary.darkest",
-        "figma": "#-theme/color/secondary/darkest",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--general-usa-color-none)",
-        "modes": {
-            "project-theme": "var(--general-usa-color-gold-80)",
-            "project-theme-dark": "var(--usa-color-gold-5)"
-        }
-    },
-    "--theme-color-accent-cool-lightest": {
-        "css": "--theme-color-accent-cool-lightest",
-        "path": "uswds-theme.theme.color.accent-cool.lightest",
-        "figma": "#-theme/color/accent-cool/lightest",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--general-usa-color-none)",
-        "modes": {
-            "project-theme": "var(--usa-color-mint-5v)",
-            "project-theme-dark": "var(--usa-color-mint-80)"
-        }
-    },
-    "--theme-color-accent-cool-lighter": {
-        "css": "--theme-color-accent-cool-lighter",
-        "path": "uswds-theme.theme.color.accent-cool.lighter",
-        "figma": "#-theme/color/accent-cool/lighter",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--general-usa-color-blue-cool-5v)",
-        "modes": {
-            "project-theme": "var(--usa-color-mint-20)",
-            "project-theme-dark": "var(--usa-color-mint-70)"
-        }
-    },
-    "--theme-color-accent-cool-light": {
-        "css": "--theme-color-accent-cool-light",
-        "path": "uswds-theme.theme.color.accent-cool.light",
-        "figma": "#-theme/color/accent-cool/light",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--usa-color-blue-cool-20v)",
-        "modes": {
-            "project-theme": "var(--usa-color-mint-30)",
-            "project-theme-dark": "var(--usa-color-mint-60)"
-        }
-    },
-    "--theme-color-accent-cool-medium": {
-        "css": "--theme-color-accent-cool-medium",
-        "path": "uswds-theme.theme.color.accent-cool.medium",
-        "figma": "#-theme/color/accent-cool/medium",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--usa-color-cyan-30v)",
-        "modes": {
-            "project-theme": "var(--usa-color-mint-50)",
-            "project-theme-dark": "var(--usa-color-mint-50)"
-        }
-    },
-    "--theme-color-accent-cool-vivid": {
-        "css": "--theme-color-accent-cool-vivid",
-        "path": "uswds-theme.theme.color.accent-cool.vivid",
-        "figma": "#-theme/color/accent-cool/vivid",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--general-usa-color-none)",
-        "modes": {
-            "project-theme": "var(--usa-color-mint-30v)",
-            "project-theme-dark": "var(--usa-color-mint-30v)"
-        }
-    },
-    "--theme-color-accent-cool-dark": {
-        "css": "--theme-color-accent-cool-dark",
-        "path": "uswds-theme.theme.color.accent-cool.dark",
-        "figma": "#-theme/color/accent-cool/dark",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--usa-color-blue-cool-40v)",
-        "modes": {
-            "project-theme": "var(--usa-color-mint-60)",
-            "project-theme-dark": "var(--usa-color-mint-30)"
-        }
-    },
-    "--theme-color-accent-cool-darker": {
-        "css": "--theme-color-accent-cool-darker",
-        "path": "uswds-theme.theme.color.accent-cool.darker",
-        "figma": "#-theme/color/accent-cool/darker",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--usa-color-blue-cool-60v)",
-        "modes": {
-            "project-theme": "var(--usa-color-mint-70)",
-            "project-theme-dark": "var(--usa-color-mint-20)"
-        }
-    },
-    "--theme-color-accent-cool-darkest": {
-        "css": "--theme-color-accent-cool-darkest",
-        "path": "uswds-theme.theme.color.accent-cool.darkest",
-        "figma": "#-theme/color/accent-cool/darkest",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--general-usa-color-none)",
-        "modes": {
-            "project-theme": "var(--usa-color-mint-80)",
-            "project-theme-dark": "var(--usa-color-mint-5v)"
-        }
-    },
-    "--theme-color-accent-warm-lightest": {
-        "css": "--theme-color-accent-warm-lightest",
-        "path": "uswds-theme.theme.color.accent-warm.lightest",
-        "figma": "#-theme/color/accent-warm/lightest",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--general-usa-color-none)",
-        "modes": {
-            "project-theme": "var(--general-usa-color-indigo-5)",
-            "project-theme-dark": "var(--general-usa-color-indigo-80)"
-        }
-    },
-    "--theme-color-accent-warm-lighter": {
-        "css": "--theme-color-accent-warm-lighter",
-        "path": "uswds-theme.theme.color.accent-warm.lighter",
-        "figma": "#-theme/color/accent-warm/lighter",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--general-usa-color-orange-10)",
-        "modes": {
-            "project-theme": "var(--general-usa-color-indigo-10)",
-            "project-theme-dark": "var(--usa-color-indigo-70v)"
-        }
-    },
-    "--theme-color-accent-warm-light": {
-        "css": "--theme-color-accent-warm-light",
-        "path": "uswds-theme.theme.color.accent-warm.light",
-        "figma": "#-theme/color/accent-warm/light",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--general-usa-color-orange-20v)",
-        "modes": {
-            "project-theme": "var(--usa-color-indigo-40v)",
-            "project-theme-dark": "var(--usa-color-indigo-60v)"
-        }
-    },
-    "--theme-color-accent-warm-medium": {
-        "css": "--theme-color-accent-warm-medium",
-        "path": "uswds-theme.theme.color.accent-warm.medium",
-        "figma": "#-theme/color/accent-warm/medium",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--general-usa-color-orange-30v)",
-        "modes": {
-            "project-theme": "var(--usa-color-indigo-50)",
-            "project-theme-dark": "var(--usa-color-indigo-50)"
-        }
-    },
-    "--theme-color-accent-warm-vivid": {
-        "css": "--theme-color-accent-warm-vivid",
-        "path": "uswds-theme.theme.color.accent-warm.vivid",
-        "figma": "#-theme/color/accent-warm/vivid",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--general-usa-color-none)",
-        "modes": {
-            "project-theme": "var(--usa-color-indigo-warm-50v)",
-            "project-theme-dark": "var(--usa-color-indigo-warm-50v)"
-        }
-    },
-    "--theme-color-accent-warm-dark": {
-        "css": "--theme-color-accent-warm-dark",
-        "path": "uswds-theme.theme.color.accent-warm.dark",
-        "figma": "#-theme/color/accent-warm/dark",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--general-usa-color-orange-50v)",
-        "modes": {
-            "project-theme": "var(--usa-color-indigo-60v)",
-            "project-theme-dark": "var(--usa-color-indigo-40v)"
-        }
-    },
-    "--theme-color-accent-warm-darker": {
-        "css": "--theme-color-accent-warm-darker",
-        "path": "uswds-theme.theme.color.accent-warm.darker",
-        "figma": "#-theme/color/accent-warm/darker",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--general-usa-color-orange-60)",
-        "modes": {
-            "project-theme": "var(--usa-color-indigo-70v)",
-            "project-theme-dark": "var(--general-usa-color-indigo-10)"
-        }
-    },
-    "--theme-color-accent-warm-darkest": {
-        "css": "--theme-color-accent-warm-darkest",
-        "path": "uswds-theme.theme.color.accent-warm.darkest",
-        "figma": "#-theme/color/accent-warm/darkest",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--general-usa-color-none)",
-        "modes": {
-            "project-theme": "var(--general-usa-color-indigo-80)",
-            "project-theme-dark": "var(--general-usa-color-indigo-5)"
-        }
-    },
-    "--theme-color-info-lightest": {
-        "css": "--theme-color-info-lightest",
-        "path": "uswds-theme.theme.color.info.lightest",
-        "figma": "#-theme/color/info/lightest",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--usa-color-none)",
-        "modes": {
-            "project-theme": "var(--usa-color-cyan-5)",
-            "project-theme-dark": "var(--usa-color-cyan-80)"
-        }
-    },
-    "--theme-color-info-lighter": {
-        "css": "--theme-color-info-lighter",
-        "path": "uswds-theme.theme.color.info.lighter",
-        "figma": "#-theme/color/info/lighter",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--usa-color-cyan-5)",
-        "modes": {
-            "project-theme": "var(--general-usa-color-cyan-20)",
-            "project-theme-dark": "var(--general-usa-color-cyan-70)"
-        }
-    },
-    "--theme-color-info-light": {
-        "css": "--theme-color-info-light",
-        "path": "uswds-theme.theme.color.info.light",
-        "figma": "#-theme/color/info/light",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--usa-color-cyan-20)",
-        "modes": {
-            "project-theme": "var(--general-usa-color-cyan-30v)",
-            "project-theme-dark": "var(--general-usa-color-cyan-60v)"
-        }
-    },
-    "--theme-color-info-medium": {
-        "css": "--theme-color-info-medium",
-        "path": "uswds-theme.theme.color.info.medium",
-        "figma": "#-theme/color/info/medium",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--usa-color-cyan-30)",
-        "modes": {
-            "project-theme": "var(--usa-color-cyan-50v)",
-            "project-theme-dark": "var(--usa-color-cyan-50v)"
-        }
-    },
-    "--theme-color-info-dark": {
-        "css": "--theme-color-info-dark",
-        "path": "uswds-theme.theme.color.info.dark",
-        "figma": "#-theme/color/info/dark",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--usa-color-cyan-40v)",
-        "modes": {
-            "project-theme": "var(--general-usa-color-cyan-60v)",
-            "project-theme-dark": "var(--general-usa-color-cyan-30v)"
-        }
-    },
-    "--theme-color-info-darker": {
-        "css": "--theme-color-info-darker",
-        "path": "uswds-theme.theme.color.info.darker",
-        "figma": "#-theme/color/info/darker",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--usa-color-cyan-60)",
-        "modes": {
-            "project-theme": "var(--general-usa-color-cyan-70)",
-            "project-theme-dark": "var(--general-usa-color-cyan-20)"
-        }
-    },
-    "--theme-color-info-darkest": {
-        "css": "--theme-color-info-darkest",
-        "path": "uswds-theme.theme.color.info.darkest",
-        "figma": "#-theme/color/info/darkest",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--usa-color-none)",
-        "modes": {
-            "project-theme": "var(--usa-color-cyan-80)",
-            "project-theme-dark": "var(--usa-color-cyan-5)"
-        }
-    },
-    "--theme-color-success-lightest": {
-        "css": "--theme-color-success-lightest",
-        "path": "uswds-theme.theme.color.success.lightest",
-        "figma": "#-theme/color/success/lightest",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--general-usa-color-none)",
-        "modes": {
-            "project-theme": "var(--general-usa-color-green-cool-5)",
-            "project-theme-dark": "var(--usa-color-green-cool-80)"
-        }
-    },
-    "--theme-color-success-lighter": {
-        "css": "--theme-color-success-lighter",
-        "path": "uswds-theme.theme.color.success.lighter",
-        "figma": "#-theme/color/success/lighter",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--general-usa-color-green-cool-5)",
-        "modes": {
-            "project-theme": "var(--general-usa-color-green-cool-20v)",
-            "project-theme-dark": "var(--general-usa-color-green-cool-70v)"
-        }
-    },
-    "--theme-color-success-light": {
-        "css": "--theme-color-success-light",
-        "path": "uswds-theme.theme.color.success.light",
-        "figma": "#-theme/color/success/light",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--general-usa-color-green-cool-20v)",
-        "modes": {
-            "project-theme": "var(--general-usa-color-green-cool-40v)",
-            "project-theme-dark": "var(--general-usa-color-green-cool-60v)"
-        }
-    },
-    "--theme-color-success-medium": {
-        "css": "--theme-color-success-medium",
-        "path": "uswds-theme.theme.color.success.medium",
-        "figma": "#-theme/color/success/medium",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--usa-color-green-cool-40v)",
-        "modes": {
-            "project-theme": "var(--usa-color-green-cool-50v)",
-            "project-theme-dark": "var(--usa-color-green-cool-50v)"
-        }
-    },
-    "--theme-color-success-dark": {
-        "css": "--theme-color-success-dark",
-        "path": "uswds-theme.theme.color.success.dark",
-        "figma": "#-theme/color/success/dark",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--usa-color-green-cool-50v)",
-        "modes": {
-            "project-theme": "var(--general-usa-color-green-cool-60v)",
-            "project-theme-dark": "var(--general-usa-color-green-cool-40v)"
-        }
-    },
-    "--theme-color-success-darker": {
-        "css": "--theme-color-success-darker",
-        "path": "uswds-theme.theme.color.success.darker",
-        "figma": "#-theme/color/success/darker",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--usa-color-green-cool-60v)",
-        "modes": {
-            "project-theme": "var(--general-usa-color-green-cool-70v)",
-            "project-theme-dark": "var(--general-usa-color-green-cool-20v)"
-        }
-    },
-    "--theme-color-success-darkest": {
-        "css": "--theme-color-success-darkest",
-        "path": "uswds-theme.theme.color.success.darkest",
-        "figma": "#-theme/color/success/darkest",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--general-usa-color-none)",
-        "modes": {
-            "project-theme": "var(--usa-color-green-cool-80)",
-            "project-theme-dark": "var(--general-usa-color-green-cool-5)"
-        }
-    },
-    "--theme-color-warning-lightest": {
-        "css": "--theme-color-warning-lightest",
-        "path": "uswds-theme.theme.color.warning.lightest",
-        "figma": "#-theme/color/warning/lightest",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--general-usa-color-none)",
-        "modes": {
-            "project-theme": "var(--usa-color-yellow-5)",
-            "project-theme-dark": "var(--general-usa-color-yellow-80)"
-        }
-    },
-    "--theme-color-warning-lighter": {
-        "css": "--theme-color-warning-lighter",
-        "path": "uswds-theme.theme.color.warning.lighter",
-        "figma": "#-theme/color/warning/lighter",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--general-usa-color-yellow-5)",
-        "modes": {
-            "project-theme": "var(--usa-color-yellow-20v)",
-            "project-theme-dark": "var(--general-usa-color-yellow-70)"
-        }
-    },
-    "--theme-color-warning-light": {
-        "css": "--theme-color-warning-light",
-        "path": "uswds-theme.theme.color.warning.light",
-        "figma": "#-theme/color/warning/light",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--general-usa-color-yellow-10v)",
-        "modes": {
-            "project-theme": "var(--general-usa-color-yellow-30v)",
-            "project-theme-dark": "var(--usa-color-yellow-60)"
-        }
-    },
-    "--theme-color-warning-medium": {
-        "css": "--theme-color-warning-medium",
-        "path": "uswds-theme.theme.color.warning.medium",
-        "figma": "#-theme/color/warning/medium",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--general-usa-color-gold-20v)",
-        "modes": {
-            "project-theme": "var(--general-usa-color-yellow-50v)",
-            "project-theme-dark": "var(--general-usa-color-yellow-50v)"
-        }
-    },
-    "--theme-color-warning-dark": {
-        "css": "--theme-color-warning-dark",
-        "path": "uswds-theme.theme.color.warning.dark",
-        "figma": "#-theme/color/warning/dark",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--usa-color-gold-30v)",
-        "modes": {
-            "project-theme": "var(--usa-color-yellow-60)",
-            "project-theme-dark": "var(--general-usa-color-yellow-30v)"
-        }
-    },
-    "--theme-color-warning-darker": {
-        "css": "--theme-color-warning-darker",
-        "path": "uswds-theme.theme.color.warning.darker",
-        "figma": "#-theme/color/warning/darker",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--general-usa-color-gold-50v)",
-        "modes": {
-            "project-theme": "var(--general-usa-color-yellow-70)",
-            "project-theme-dark": "var(--usa-color-yellow-20v)"
-        }
-    },
-    "--theme-color-warning-darkest": {
-        "css": "--theme-color-warning-darkest",
-        "path": "uswds-theme.theme.color.warning.darkest",
-        "figma": "#-theme/color/warning/darkest",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--general-usa-color-none)",
-        "modes": {
-            "project-theme": "var(--general-usa-color-yellow-80)",
-            "project-theme-dark": "var(--usa-color-yellow-5)"
-        }
-    },
-    "--theme-color-error-lightest": {
-        "css": "--theme-color-error-lightest",
-        "path": "uswds-theme.theme.color.error.lightest",
-        "figma": "#-theme/color/error/lightest",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--general-usa-color-none)",
-        "modes": {
-            "project-theme": "var(--usa-color-red-10)",
-            "project-theme-dark": "var(--general-usa-color-red-80v)"
-        }
-    },
-    "--theme-color-error-lighter": {
-        "css": "--theme-color-error-lighter",
-        "path": "uswds-theme.theme.color.error.lighter",
-        "figma": "#-theme/color/error/lighter",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--usa-color-red-warm-10)",
-        "modes": {
-            "project-theme": "var(--general-usa-color-red-20)",
-            "project-theme-dark": "var(--general-usa-color-red-70v)"
-        }
-    },
-    "--theme-color-error-light": {
-        "css": "--theme-color-error-light",
-        "path": "uswds-theme.theme.color.error.light",
-        "figma": "#-theme/color/error/light",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--usa-color-red-warm-30v)",
-        "modes": {
-            "project-theme": "var(--general-usa-color-red-30)",
-            "project-theme-dark": "var(--usa-color-red-60v)"
-        }
-    },
-    "--theme-color-error-medium": {
-        "css": "--theme-color-error-medium",
-        "path": "uswds-theme.theme.color.error.medium",
-        "figma": "#-theme/color/error/medium",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--usa-color-red-warm-50v)",
-        "modes": {
-            "project-theme": "var(--general-usa-color-red-50v)",
-            "project-theme-dark": "var(--general-usa-color-red-50v)"
-        }
-    },
-    "--theme-color-error-dark": {
-        "css": "--theme-color-error-dark",
-        "path": "uswds-theme.theme.color.error.dark",
-        "figma": "#-theme/color/error/dark",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--usa-color-red-60v)",
-        "modes": {
-            "project-theme": "var(--usa-color-red-60v)",
-            "project-theme-dark": "var(--general-usa-color-red-30)"
-        }
-    },
-    "--theme-color-error-darker": {
-        "css": "--theme-color-error-darker",
-        "path": "uswds-theme.theme.color.error.darker",
-        "figma": "#-theme/color/error/darker",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--general-usa-color-red-70)",
-        "modes": {
-            "project-theme": "var(--general-usa-color-red-70v)",
-            "project-theme-dark": "var(--general-usa-color-red-20)"
-        }
-    },
-    "--theme-color-error-darkest": {
-        "css": "--theme-color-error-darkest",
-        "path": "uswds-theme.theme.color.error.darkest",
-        "figma": "#-theme/color/error/darkest",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--general-usa-color-none)",
-        "modes": {
-            "project-theme": "var(--general-usa-color-red-80v)",
-            "project-theme-dark": "var(--usa-color-red-10)"
-        }
-    },
-    "--theme-color-emergency-medium": {
-        "css": "--theme-color-emergency-medium",
-        "path": "uswds-theme.theme.color.emergency.medium",
-        "figma": "#-theme/color/emergency/medium",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--general-usa-color-red-warm-60v)",
-        "modes": {
-            "project-theme": "var(--general-usa-color-red-warm-60v)",
-            "project-theme-dark": "var(--general-usa-color-red-warm-60v)"
-        }
-    },
-    "--theme-color-emergency-dark": {
-        "css": "--theme-color-emergency-dark",
-        "path": "uswds-theme.theme.color.emergency.dark",
-        "figma": "#-theme/color/emergency/dark",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--usa-color-red-warm-80)",
-        "modes": {
-            "project-theme": "var(--usa-color-red-warm-80)",
-            "project-theme-dark": "var(--usa-color-red-warm-80)"
-        }
-    },
-    "--theme-color-disabled-lightest": {
-        "css": "--theme-color-disabled-lightest",
-        "path": "uswds-theme.theme.color.disabled.lightest",
-        "figma": "#-theme/color/disabled/lightest",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--general-usa-color-none)",
-        "modes": {
-            "project-theme": "var(--usa-color-black-transparent-10)",
-            "project-theme-dark": "var(--usa-color-white-transparent-10)"
-        }
-    },
-    "--theme-color-disabled-lighter": {
-        "css": "--theme-color-disabled-lighter",
-        "path": "uswds-theme.theme.color.disabled.lighter",
-        "figma": "#-theme/color/disabled/lighter",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--usa-color-gray-20)",
-        "modes": {
-            "project-theme": "var(--general-usa-color-black-transparent-20)",
-            "project-theme-dark": "var(--usa-color-white-transparent-20)"
-        }
-    },
-    "--theme-color-disabled-light": {
-        "css": "--theme-color-disabled-light",
-        "path": "uswds-theme.theme.color.disabled.light",
-        "figma": "#-theme/color/disabled/light",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--usa-color-gray-40)",
-        "modes": {
-            "project-theme": "var(--usa-color-black-transparent-40)",
-            "project-theme-dark": "var(--usa-color-white-transparent-40)"
-        }
-    },
-    "--theme-color-disabled-medium": {
-        "css": "--theme-color-disabled-medium",
-        "path": "uswds-theme.theme.color.disabled.medium",
-        "figma": "#-theme/color/disabled/medium",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--usa-color-gray-50)",
-        "modes": {
-            "project-theme": "var(--general-usa-color-black-transparent-50)",
-            "project-theme-dark": "var(--usa-color-white-transparent-50)"
-        }
-    },
-    "--theme-color-disabled-dark": {
-        "css": "--theme-color-disabled-dark",
-        "path": "uswds-theme.theme.color.disabled.dark",
-        "figma": "#-theme/color/disabled/dark",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--usa-color-gray-70)",
-        "modes": {
-            "project-theme": "var(--usa-color-white-transparent-30)",
-            "project-theme-dark": "var(--usa-color-black-transparent-30)"
-        }
-    },
-    "--theme-color-disabled-darker": {
-        "css": "--theme-color-disabled-darker",
-        "path": "uswds-theme.theme.color.disabled.darker",
-        "figma": "#-theme/color/disabled/darker",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--usa-color-gray-90)",
-        "modes": {
-            "project-theme": "var(--usa-color-white-transparent-20)",
-            "project-theme-dark": "var(--usa-color-black-transparent-20)"
-        }
-    },
-    "--theme-color-disabled-darkest": {
-        "css": "--theme-color-disabled-darkest",
-        "path": "uswds-theme.theme.color.disabled.darkest",
-        "figma": "#-theme/color/disabled/darkest",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--general-usa-color-none)",
-        "modes": {
-            "project-theme": "var(--usa-color-white-transparent-10)",
-            "project-theme-dark": "var(--usa-color-black-transparent-10)"
-        }
-    },
-    "--theme-font-size-sans-3xs": {
-        "css": "--theme-font-size-sans-3xs",
-        "path": "uswds-theme.theme.font-size.sans.3xs",
-        "figma": "#-theme/font-size/sans/3xs",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-font-size-sans-2)",
-        "modes": {
-            "project-theme": "var(--usa-font-size-sans-2)",
-            "project-theme-dark": "var(--usa-font-size-sans-2)"
-        }
-    },
-    "--theme-font-size-sans-2xs": {
-        "css": "--theme-font-size-sans-2xs",
-        "path": "uswds-theme.theme.font-size.sans.2xs",
-        "figma": "#-theme/font-size/sans/2xs",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-font-size-sans-3)",
-        "modes": {
-            "project-theme": "var(--usa-font-size-sans-3)",
-            "project-theme-dark": "var(--usa-font-size-sans-3)"
-        }
-    },
-    "--theme-font-size-sans-xs": {
-        "css": "--theme-font-size-sans-xs",
-        "path": "uswds-theme.theme.font-size.sans.xs",
-        "figma": "#-theme/font-size/sans/xs",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-font-size-sans-4)",
-        "modes": {
-            "project-theme": "var(--usa-font-size-sans-4)",
-            "project-theme-dark": "var(--usa-font-size-sans-4)"
-        }
-    },
-    "--theme-font-size-sans-sm": {
-        "css": "--theme-font-size-sans-sm",
-        "path": "uswds-theme.theme.font-size.sans.sm",
-        "figma": "#-theme/font-size/sans/sm",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-font-size-sans-5)",
-        "modes": {
-            "project-theme": "var(--usa-font-size-sans-5)",
-            "project-theme-dark": "var(--usa-font-size-sans-5)"
-        }
-    },
-    "--theme-font-size-sans-md": {
-        "css": "--theme-font-size-sans-md",
-        "path": "uswds-theme.theme.font-size.sans.md",
-        "figma": "#-theme/font-size/sans/md",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-font-size-sans-6)",
-        "modes": {
-            "project-theme": "var(--usa-font-size-sans-6)",
-            "project-theme-dark": "var(--usa-font-size-sans-6)"
-        }
-    },
-    "--theme-font-size-sans-lg": {
-        "css": "--theme-font-size-sans-lg",
-        "path": "uswds-theme.theme.font-size.sans.lg",
-        "figma": "#-theme/font-size/sans/lg",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-font-size-sans-9)",
-        "modes": {
-            "project-theme": "var(--usa-font-size-sans-9)",
-            "project-theme-dark": "var(--usa-font-size-sans-9)"
-        }
-    },
-    "--theme-font-size-sans-xl": {
-        "css": "--theme-font-size-sans-xl",
-        "path": "uswds-theme.theme.font-size.sans.xl",
-        "figma": "#-theme/font-size/sans/xl",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-font-size-sans-12)",
-        "modes": {
-            "project-theme": "var(--usa-font-size-sans-12)",
-            "project-theme-dark": "var(--usa-font-size-sans-12)"
-        }
-    },
-    "--theme-font-size-sans-2xl": {
-        "css": "--theme-font-size-sans-2xl",
-        "path": "uswds-theme.theme.font-size.sans.2xl",
-        "figma": "#-theme/font-size/sans/2xl",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-font-size-sans-14)",
-        "modes": {
-            "project-theme": "var(--usa-font-size-sans-14)",
-            "project-theme-dark": "var(--usa-font-size-sans-14)"
-        }
-    },
-    "--theme-font-size-sans-3xl": {
-        "css": "--theme-font-size-sans-3xl",
-        "path": "uswds-theme.theme.font-size.sans.3xl",
-        "figma": "#-theme/font-size/sans/3xl",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-font-size-sans-15)",
-        "modes": {
-            "project-theme": "var(--usa-font-size-sans-15)",
-            "project-theme-dark": "var(--usa-font-size-sans-15)"
-        }
-    },
-    "--theme-font-size-serif-3xs": {
-        "css": "--theme-font-size-serif-3xs",
-        "path": "uswds-theme.theme.font-size.serif.3xs",
-        "figma": "#-theme/font-size/serif/3xs",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-font-size-serif-2)",
-        "modes": {
-            "project-theme": "var(--usa-font-size-serif-2)",
-            "project-theme-dark": "var(--usa-font-size-serif-2)"
-        }
-    },
-    "--theme-font-size-serif-2xs": {
-        "css": "--theme-font-size-serif-2xs",
-        "path": "uswds-theme.theme.font-size.serif.2xs",
-        "figma": "#-theme/font-size/serif/2xs",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-font-size-serif-3)",
-        "modes": {
-            "project-theme": "var(--usa-font-size-serif-3)",
-            "project-theme-dark": "var(--usa-font-size-serif-3)"
-        }
-    },
-    "--theme-font-size-serif-xs": {
-        "css": "--theme-font-size-serif-xs",
-        "path": "uswds-theme.theme.font-size.serif.xs",
-        "figma": "#-theme/font-size/serif/xs",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-font-size-serif-4)",
-        "modes": {
-            "project-theme": "var(--usa-font-size-serif-4)",
-            "project-theme-dark": "var(--usa-font-size-serif-4)"
-        }
-    },
-    "--theme-font-size-serif-sm": {
-        "css": "--theme-font-size-serif-sm",
-        "path": "uswds-theme.theme.font-size.serif.sm",
-        "figma": "#-theme/font-size/serif/sm",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-font-size-serif-5)",
-        "modes": {
-            "project-theme": "var(--usa-font-size-serif-5)",
-            "project-theme-dark": "var(--usa-font-size-serif-5)"
-        }
-    },
-    "--theme-font-size-serif-md": {
-        "css": "--theme-font-size-serif-md",
-        "path": "uswds-theme.theme.font-size.serif.md",
-        "figma": "#-theme/font-size/serif/md",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-font-size-serif-6)",
-        "modes": {
-            "project-theme": "var(--usa-font-size-serif-6)",
-            "project-theme-dark": "var(--usa-font-size-serif-6)"
-        }
-    },
-    "--theme-font-size-serif-lg": {
-        "css": "--theme-font-size-serif-lg",
-        "path": "uswds-theme.theme.font-size.serif.lg",
-        "figma": "#-theme/font-size/serif/lg",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-font-size-serif-9)",
-        "modes": {
-            "project-theme": "var(--usa-font-size-serif-9)",
-            "project-theme-dark": "var(--usa-font-size-serif-9)"
-        }
-    },
-    "--theme-font-size-serif-xl": {
-        "css": "--theme-font-size-serif-xl",
-        "path": "uswds-theme.theme.font-size.serif.xl",
-        "figma": "#-theme/font-size/serif/xl",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-font-size-serif-12)",
-        "modes": {
-            "project-theme": "var(--usa-font-size-serif-12)",
-            "project-theme-dark": "var(--usa-font-size-serif-12)"
-        }
-    },
-    "--theme-font-size-serif-2xl": {
-        "css": "--theme-font-size-serif-2xl",
-        "path": "uswds-theme.theme.font-size.serif.2xl",
-        "figma": "#-theme/font-size/serif/2xl",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-font-size-serif-14)",
-        "modes": {
-            "project-theme": "var(--usa-font-size-serif-14)",
-            "project-theme-dark": "var(--usa-font-size-serif-14)"
-        }
-    },
-    "--theme-font-size-serif-3xl": {
-        "css": "--theme-font-size-serif-3xl",
-        "path": "uswds-theme.theme.font-size.serif.3xl",
-        "figma": "#-theme/font-size/serif/3xl",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-font-size-serif-15)",
-        "modes": {
-            "project-theme": "var(--usa-font-size-serif-15)",
-            "project-theme-dark": "var(--usa-font-size-serif-15)"
-        }
-    },
-    "--theme-font-size-mono-3xs": {
-        "css": "--theme-font-size-mono-3xs",
-        "path": "uswds-theme.theme.font-size.mono.3xs",
-        "figma": "#-theme/font-size/mono/3xs",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-font-size-mono-2)",
-        "modes": {
-            "project-theme": "var(--usa-font-size-mono-2)",
-            "project-theme-dark": "var(--usa-font-size-mono-2)"
-        }
-    },
-    "--theme-font-size-mono-2xs": {
-        "css": "--theme-font-size-mono-2xs",
-        "path": "uswds-theme.theme.font-size.mono.2xs",
-        "figma": "#-theme/font-size/mono/2xs",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-font-size-mono-3)",
-        "modes": {
-            "project-theme": "var(--usa-font-size-mono-3)",
-            "project-theme-dark": "var(--usa-font-size-mono-3)"
-        }
-    },
-    "--theme-font-size-mono-xs": {
-        "css": "--theme-font-size-mono-xs",
-        "path": "uswds-theme.theme.font-size.mono.xs",
-        "figma": "#-theme/font-size/mono/xs",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-font-size-mono-4)",
-        "modes": {
-            "project-theme": "var(--usa-font-size-mono-4)",
-            "project-theme-dark": "var(--usa-font-size-mono-4)"
-        }
-    },
-    "--theme-font-size-mono-sm": {
-        "css": "--theme-font-size-mono-sm",
-        "path": "uswds-theme.theme.font-size.mono.sm",
-        "figma": "#-theme/font-size/mono/sm",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-font-size-mono-5)",
-        "modes": {
-            "project-theme": "var(--usa-font-size-mono-5)",
-            "project-theme-dark": "var(--usa-font-size-mono-5)"
-        }
-    },
-    "--theme-font-size-mono-md": {
-        "css": "--theme-font-size-mono-md",
-        "path": "uswds-theme.theme.font-size.mono.md",
-        "figma": "#-theme/font-size/mono/md",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-font-size-mono-6)",
-        "modes": {
-            "project-theme": "var(--usa-font-size-mono-6)",
-            "project-theme-dark": "var(--usa-font-size-mono-6)"
-        }
-    },
-    "--theme-font-size-mono-lg": {
-        "css": "--theme-font-size-mono-lg",
-        "path": "uswds-theme.theme.font-size.mono.lg",
-        "figma": "#-theme/font-size/mono/lg",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-font-size-mono-9)",
-        "modes": {
-            "project-theme": "var(--usa-font-size-mono-9)",
-            "project-theme-dark": "var(--usa-font-size-mono-9)"
-        }
-    },
-    "--theme-font-size-mono-xl": {
-        "css": "--theme-font-size-mono-xl",
-        "path": "uswds-theme.theme.font-size.mono.xl",
-        "figma": "#-theme/font-size/mono/xl",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-font-size-mono-12)",
-        "modes": {
-            "project-theme": "var(--usa-font-size-mono-12)",
-            "project-theme-dark": "var(--usa-font-size-mono-12)"
-        }
-    },
-    "--theme-font-size-mono-2xl": {
-        "css": "--theme-font-size-mono-2xl",
-        "path": "uswds-theme.theme.font-size.mono.2xl",
-        "figma": "#-theme/font-size/mono/2xl",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-font-size-mono-14)",
-        "modes": {
-            "project-theme": "var(--usa-font-size-mono-14)",
-            "project-theme-dark": "var(--usa-font-size-mono-14)"
-        }
-    },
-    "--theme-font-size-mono-3xl": {
-        "css": "--theme-font-size-mono-3xl",
-        "path": "uswds-theme.theme.font-size.mono.3xl",
-        "figma": "#-theme/font-size/mono/3xl",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-font-size-mono-15)",
-        "modes": {
-            "project-theme": "var(--usa-font-size-mono-15)",
-            "project-theme-dark": "var(--usa-font-size-mono-15)"
-        }
-    },
-    "--theme-font-size-proto-3xs": {
-        "css": "--theme-font-size-proto-3xs",
-        "path": "uswds-theme.theme.font-size.proto.3xs",
-        "figma": "#-theme/font-size/proto/3xs",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-font-size-proto-2)",
-        "modes": {
-            "project-theme": "var(--usa-font-size-proto-2)",
-            "project-theme-dark": "var(--usa-font-size-proto-2)"
-        }
-    },
-    "--theme-font-size-proto-2xs": {
-        "css": "--theme-font-size-proto-2xs",
-        "path": "uswds-theme.theme.font-size.proto.2xs",
-        "figma": "#-theme/font-size/proto/2xs",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-font-size-proto-3)",
-        "modes": {
-            "project-theme": "var(--usa-font-size-proto-3)",
-            "project-theme-dark": "var(--usa-font-size-proto-3)"
-        }
-    },
-    "--theme-font-size-proto-xs": {
-        "css": "--theme-font-size-proto-xs",
-        "path": "uswds-theme.theme.font-size.proto.xs",
-        "figma": "#-theme/font-size/proto/xs",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-font-size-proto-4)",
-        "modes": {
-            "project-theme": "var(--usa-font-size-proto-4)",
-            "project-theme-dark": "var(--usa-font-size-proto-4)"
-        }
-    },
-    "--theme-font-size-proto-sm": {
-        "css": "--theme-font-size-proto-sm",
-        "path": "uswds-theme.theme.font-size.proto.sm",
-        "figma": "#-theme/font-size/proto/sm",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-font-size-proto-5)",
-        "modes": {
-            "project-theme": "var(--usa-font-size-proto-5)",
-            "project-theme-dark": "var(--usa-font-size-proto-5)"
-        }
-    },
-    "--theme-font-size-proto-md": {
-        "css": "--theme-font-size-proto-md",
-        "path": "uswds-theme.theme.font-size.proto.md",
-        "figma": "#-theme/font-size/proto/md",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-font-size-proto-6)",
-        "modes": {
-            "project-theme": "var(--usa-font-size-proto-6)",
-            "project-theme-dark": "var(--usa-font-size-proto-6)"
-        }
-    },
-    "--theme-font-size-proto-lg": {
-        "css": "--theme-font-size-proto-lg",
-        "path": "uswds-theme.theme.font-size.proto.lg",
-        "figma": "#-theme/font-size/proto/lg",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-font-size-proto-9)",
-        "modes": {
-            "project-theme": "var(--usa-font-size-proto-7)",
-            "project-theme-dark": "var(--usa-font-size-proto-7)"
-        }
-    },
-    "--theme-font-size-proto-xl": {
-        "css": "--theme-font-size-proto-xl",
-        "path": "uswds-theme.theme.font-size.proto.xl",
-        "figma": "#-theme/font-size/proto/xl",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-font-size-proto-12)",
-        "modes": {
-            "project-theme": "var(--usa-font-size-proto-12)",
-            "project-theme-dark": "var(--usa-font-size-proto-12)"
-        }
-    },
-    "--theme-font-size-proto-2xl": {
-        "css": "--theme-font-size-proto-2xl",
-        "path": "uswds-theme.theme.font-size.proto.2xl",
-        "figma": "#-theme/font-size/proto/2xl",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-font-size-proto-14)",
-        "modes": {
-            "project-theme": "var(--usa-font-size-proto-14)",
-            "project-theme-dark": "var(--usa-font-size-proto-14)"
-        }
-    },
-    "--theme-font-size-proto-3xl": {
-        "css": "--theme-font-size-proto-3xl",
-        "path": "uswds-theme.theme.font-size.proto.3xl",
-        "figma": "#-theme/font-size/proto/3xl",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-font-size-proto-15)",
-        "modes": {
-            "project-theme": "var(--usa-font-size-proto-15)",
-            "project-theme-dark": "var(--usa-font-size-proto-15)"
-        }
-    },
-    "--theme-font-weight-thin": {
-        "css": "--theme-font-weight-thin",
-        "path": "uswds-theme.theme.font-weight.thin",
-        "figma": "#-theme/font-weight/thin",
-        "collection": "uswds-theme",
-        "type": "fontWeight",
-        "value": "\"light\"",
-        "modes": {
-            "project-theme": "\"regular\"",
-            "project-theme-dark": "\"regular\""
-        }
-    },
-    "--theme-font-weight-light": {
-        "css": "--theme-font-weight-light",
-        "path": "uswds-theme.theme.font-weight.light",
-        "figma": "#-theme/font-weight/light",
-        "collection": "uswds-theme",
-        "type": "fontWeight",
-        "value": "\"light\"",
-        "modes": {
-            "project-theme": "\"regular\"",
-            "project-theme-dark": "\"regular\""
-        }
-    },
-    "--theme-font-weight-normal": {
-        "css": "--theme-font-weight-normal",
-        "path": "uswds-theme.theme.font-weight.normal",
-        "figma": "#-theme/font-weight/normal",
-        "collection": "uswds-theme",
-        "type": "fontWeight",
-        "value": "\"regular\"",
-        "modes": {
-            "project-theme": "\"regular\"",
-            "project-theme-dark": "\"regular\""
-        }
-    },
-    "--theme-font-weight-semibold": {
-        "css": "--theme-font-weight-semibold",
-        "path": "uswds-theme.theme.font-weight.semibold",
-        "figma": "#-theme/font-weight/semibold",
-        "collection": "uswds-theme",
-        "type": "fontWeight",
-        "value": "\"bold\"",
-        "modes": {
-            "project-theme": "\"extra bold\"",
-            "project-theme-dark": "\"extra bold\""
-        }
-    },
-    "--theme-font-weight-bold": {
-        "css": "--theme-font-weight-bold",
-        "path": "uswds-theme.theme.font-weight.bold",
-        "figma": "#-theme/font-weight/bold",
-        "collection": "uswds-theme",
-        "type": "fontWeight",
-        "value": "\"bold\"",
-        "modes": {
-            "project-theme": "\"extra bold\"",
-            "project-theme-dark": "\"extra bold\""
-        }
-    },
-    "--theme-font-weight-heavy": {
-        "css": "--theme-font-weight-heavy",
-        "path": "uswds-theme.theme.font-weight.heavy",
-        "figma": "#-theme/font-weight/heavy",
-        "collection": "uswds-theme",
-        "type": "fontWeight",
-        "value": "\"bold\"",
-        "modes": {
-            "project-theme": "\"extra bold\"",
-            "project-theme-dark": "\"extra bold\""
-        }
-    },
-    "--theme-page-background-color": {
-        "css": "--theme-page-background-color",
-        "path": "uswds-theme.theme.page.background-color",
-        "figma": "#-theme/page/background-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-color-ink-reverse)",
-        "modes": {
-            "project-theme": "var(--theme-color-ink-reverse)",
-            "project-theme-dark": "var(--theme-color-ink-reverse)"
-        }
-    },
-    "--theme-page-text-color": {
-        "css": "--theme-page-text-color",
-        "path": "uswds-theme.theme.page.text-color",
-        "figma": "#-theme/page/text-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-color-base-darkest)",
-        "modes": {
-            "project-theme": "var(--theme-color-base-darkest)",
-            "project-theme-dark": "var(--general-usa-color-white)"
-        }
-    },
-    "--theme-page-text-color-on-dark": {
-        "css": "--theme-page-text-color-on-dark",
-        "path": "uswds-theme.theme.page.text-color-on-dark",
-        "figma": "#-theme/page/text-color-on-dark",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--general-usa-color-white)",
-        "modes": {
-            "project-theme": "var(--general-usa-color-white)",
-            "project-theme-dark": "var(--general-usa-color-white)"
-        }
-    },
-    "--theme-page-margins-breakpoint": {
-        "css": "--theme-page-margins-breakpoint",
-        "path": "uswds-theme.theme.page.margins.breakpoint",
-        "figma": "#-theme/page/margins/breakpoint",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--spacing-usa-spacing-desktop)",
-        "modes": {
-            "project-theme": "var(--spacing-usa-spacing-desktop)",
-            "project-theme-dark": "var(--spacing-usa-spacing-desktop)"
-        }
-    },
-    "--theme-page-margins-mobile-width": {
-        "css": "--theme-page-margins-mobile-width",
-        "path": "uswds-theme.theme.page.margins.mobile-width",
-        "figma": "#-theme/page/margins/mobile-width",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--spacing-usa-spacing-2)",
-        "modes": {
-            "project-theme": "var(--spacing-usa-spacing-2)",
-            "project-theme-dark": "var(--spacing-usa-spacing-2)"
-        }
-    },
-    "--theme-page-margins-width": {
-        "css": "--theme-page-margins-width",
-        "path": "uswds-theme.theme.page.margins.width",
-        "figma": "#-theme/page/margins/width",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--spacing-usa-spacing-4)",
-        "modes": {
-            "project-theme": "var(--spacing-usa-spacing-4)",
-            "project-theme-dark": "var(--spacing-usa-spacing-4)"
-        }
-    },
-    "--theme-global-focus-color": {
-        "css": "--theme-global-focus-color",
-        "path": "uswds-theme.theme.global.focus-color",
-        "figma": "#-theme/global/focus-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--usa-color-blue-40v)",
-        "modes": {
-            "project-theme": "var(--theme-color-primary-vivid)",
-            "project-theme-dark": "var(--theme-color-primary-vivid)"
-        }
-    },
-    "--theme-global-focus-width": {
-        "css": "--theme-global-focus-width",
-        "path": "uswds-theme.theme.global.focus-width",
-        "figma": "#-theme/global/focus-width",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-05)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-05)",
-            "project-theme-dark": "var(--usa-spacing-05)"
-        }
-    },
-    "--theme-global-focus-style": {
-        "css": "--theme-global-focus-style",
-        "path": "uswds-theme.theme.global.focus-style",
-        "figma": "#-theme/global/focus-style",
-        "collection": "uswds-theme",
-        "type": "string",
-        "value": "\"solid\"",
-        "modes": {
-            "project-theme": "\"solid\"",
-            "project-theme-dark": "\"solid\""
-        }
-    },
-    "--component-accordion-background-color": {
-        "css": "--component-accordion-background-color",
-        "path": "uswds-theme.component.accordion.background-color",
-        "figma": "@-component/accordion/background-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-body-background-color)",
-        "modes": {
-            "project-theme": "var(--theme-body-background-color)",
-            "project-theme-dark": "var(--theme-body-background-color)"
-        }
-    },
-    "--component-accordion-font-family": {
-        "css": "--component-accordion-font-family",
-        "path": "uswds-theme.component.accordion.font-family",
-        "figma": "@-component/accordion/font-family",
-        "collection": "uswds-theme",
-        "type": "fontFamily",
-        "value": "var(--usa-font-family-body)",
-        "modes": {
-            "project-theme": "var(--usa-font-family-heading)",
-            "project-theme-dark": "var(--usa-font-family-heading)"
-        }
-    },
-    "--component-accordion-font-size": {
-        "css": "--component-accordion-font-size",
-        "path": "uswds-theme.component.accordion.font-size",
-        "figma": "@-component/accordion/font-size",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--theme-font-size-body-sm)",
-        "modes": {
-            "project-theme": "var(--theme-font-size-heading-sm)",
-            "project-theme-dark": "var(--theme-font-size-heading-sm)"
-        }
-    },
-    "--component-accordion-border-color": {
-        "css": "--component-accordion-border-color",
-        "path": "uswds-theme.component.accordion.border.color",
-        "figma": "@-component/accordion/border/color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--component-accordion-button-background-color)",
-        "modes": {
-            "project-theme": "var(--component-accordion-button-background-color)",
-            "project-theme-dark": "var(--component-accordion-button-background-color)"
-        }
-    },
-    "--component-accordion-border-width": {
-        "css": "--component-accordion-border-width",
-        "path": "uswds-theme.component.accordion.border.width",
-        "figma": "@-component/accordion/border/width",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--spacing-usa-spacing-05)",
-        "modes": {
-            "project-theme": "var(--spacing-usa-spacing-05)",
-            "project-theme-dark": "var(--spacing-usa-spacing-05)"
-        }
-    },
-    "--component-accordion-button-background-color": {
-        "css": "--component-accordion-button-background-color",
-        "path": "uswds-theme.component.accordion.button.background-color",
-        "figma": "@-component/accordion/button/background-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-color-base-lightest)",
-        "modes": {
-            "project-theme": "var(--theme-color-primary-light)",
-            "project-theme-dark": "var(--theme-color-primary-light)"
-        }
-    },
-    "--component-accordion-button-text-color": {
-        "css": "--component-accordion-button-text-color",
-        "path": "uswds-theme.component.accordion.button.text-color",
-        "figma": "@-component/accordion/button/text-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-color-ink)",
-        "modes": {
-            "project-theme": "var(--theme-color-ink)",
-            "project-theme-dark": "var(--theme-color-ink)"
-        }
-    },
-    "--component-accordion-button-padding-y": {
-        "css": "--component-accordion-button-padding-y",
-        "path": "uswds-theme.component.accordion.button.padding-y",
-        "figma": "@-component/accordion/button/padding-y",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--spacing-usa-spacing-2)",
-        "modes": {
-            "project-theme": "var(--spacing-usa-spacing-2)",
-            "project-theme-dark": "var(--spacing-usa-spacing-2)"
-        }
-    },
-    "--component-accordion-button-padding-y-thin": {
-        "css": "--component-accordion-button-padding-y-thin",
-        "path": "uswds-theme.component.accordion.button.padding-y-thin",
-        "figma": "@-component/accordion/button/padding-y-thin",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--spacing-usa-spacing-1)",
-        "modes": {
-            "project-theme": "var(--spacing-usa-spacing-1)",
-            "project-theme-dark": "var(--spacing-usa-spacing-1)"
-        }
-    },
-    "--component-accordion-details-text-color": {
-        "css": "--component-accordion-details-text-color",
-        "path": "uswds-theme.component.accordion.details.text-color",
-        "figma": "@-component/accordion/details/text-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-color-ink)",
-        "modes": {
-            "project-theme": "var(--theme-color-ink)",
-            "project-theme-dark": "var(--theme-color-ink)"
-        }
-    },
-    "--component-alert-bar-width": {
-        "css": "--component-alert-bar-width",
-        "path": "uswds-theme.component.alert.bar-width",
-        "figma": "@-component/alert/bar-width",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--spacing-usa-spacing-1)",
-        "modes": {
-            "project-theme": "var(--spacing-usa-spacing-1)",
-            "project-theme-dark": "var(--spacing-usa-spacing-1)"
-        }
-    },
-    "--component-alert-font-family": {
-        "css": "--component-alert-font-family",
-        "path": "uswds-theme.component.alert.font-family",
-        "figma": "@-component/alert/font-family",
-        "collection": "uswds-theme",
-        "type": "fontFamily",
-        "value": "var(--usa-font-family-ui)",
-        "modes": {
-            "project-theme": "var(--usa-font-family-ui)",
-            "project-theme-dark": "var(--usa-font-family-ui)"
-        }
-    },
-    "--component-alert-icon-size": {
-        "css": "--component-alert-icon-size",
-        "path": "uswds-theme.component.alert.icon-size",
-        "figma": "@-component/alert/icon-size",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--spacing-usa-spacing-4)",
-        "modes": {
-            "project-theme": "var(--local-xx-spacing-4)",
-            "project-theme-dark": "var(--local-xx-spacing-4)"
-        }
-    },
-    "--component-alert-padding-x": {
-        "css": "--component-alert-padding-x",
-        "path": "uswds-theme.component.alert.padding-x",
-        "figma": "@-component/alert/padding-x",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-205)",
-        "modes": {
-            "project-theme": "var(--spacing-usa-spacing-205)",
-            "project-theme-dark": "var(--spacing-usa-spacing-205)"
-        }
-    },
-    "--component-alert-padding-y": {
-        "css": "--component-alert-padding-y",
-        "path": "uswds-theme.component.alert.padding-y",
-        "figma": "@-component/alert/padding-y",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--spacing-usa-spacing-2)",
-        "modes": {
-            "project-theme": "var(--spacing-usa-spacing-2)",
-            "project-theme-dark": "var(--spacing-usa-spacing-2)"
-        }
-    },
-    "--component-alert-text-color": {
-        "css": "--component-alert-text-color",
-        "path": "uswds-theme.component.alert.text-color",
-        "figma": "@-component/alert/text-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-page-text-color)",
-        "modes": {
-            "project-theme": "var(--theme-page-text-color)",
-            "project-theme-dark": "var(--theme-page-text-color)"
-        }
-    },
-    "--component-alert-link-color": {
-        "css": "--component-alert-link-color",
-        "path": "uswds-theme.component.alert.link-color",
-        "figma": "@-component/alert/link-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--component-link-color)",
-        "modes": {
-            "project-theme": "var(--component-link-color)",
-            "project-theme-dark": "var(--component-link-color)"
-        }
-    },
-    "--component-banner-background-color": {
-        "css": "--component-banner-background-color",
-        "path": "uswds-theme.component.banner.background-color",
-        "figma": "@-component/banner/background-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-color-base-lightest)",
-        "modes": {
-            "project-theme": "var(--theme-color-base-lightest)",
-            "project-theme-dark": "var(--theme-color-base-lightest)"
-        }
-    },
-    "--component-banner-font-family": {
-        "css": "--component-banner-font-family",
-        "path": "uswds-theme.component.banner.font-family",
-        "figma": "@-component/banner/font-family",
-        "collection": "uswds-theme",
-        "type": "fontFamily",
-        "value": "var(--usa-font-family-sans)",
-        "modes": {
-            "project-theme": "var(--usa-font-family-sans)",
-            "project-theme-dark": "var(--usa-font-family-sans)"
-        }
-    },
-    "--component-banner-link-color": {
-        "css": "--component-banner-link-color",
-        "path": "uswds-theme.component.banner.link-color",
-        "figma": "@-component/banner/link-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--component-link-color)",
-        "modes": {
-            "project-theme": "var(--component-link-color)",
-            "project-theme-dark": "var(--component-link-color)"
-        }
-    },
-    "--component-banner-max-width": {
-        "css": "--component-banner-max-width",
-        "path": "uswds-theme.component.banner.max-width",
-        "figma": "@-component/banner/max-width",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--spacing-usa-spacing-desktop)",
-        "modes": {
-            "project-theme": "var(--spacing-usa-spacing-desktop)",
-            "project-theme-dark": "var(--spacing-usa-spacing-desktop)"
-        }
-    },
-    "--component-banner-font-size": {
-        "css": "--component-banner-font-size",
-        "path": "uswds-theme.component.banner.font-size",
-        "figma": "@-component/banner/font-size",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-font-size-sans-1)",
-        "modes": {
-            "project-theme": "var(--usa-font-size-sans-1)",
-            "project-theme-dark": "var(--usa-font-size-sans-1)"
-        }
-    },
-    "--component-banner-details-font-size": {
-        "css": "--component-banner-details-font-size",
-        "path": "uswds-theme.component.banner.details-font-size",
-        "figma": "@-component/banner/details-font-size",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-font-size-sans-4)",
-        "modes": {
-            "project-theme": "var(--usa-font-size-sans-4)",
-            "project-theme-dark": "var(--usa-font-size-sans-4)"
-        }
-    },
-    "--component-banner-security-color": {
-        "css": "--component-banner-security-color",
-        "path": "uswds-theme.component.banner.security-color",
-        "figma": "@-component/banner/_security-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--usa-color-green-40v)",
-        "modes": {
-            "project-theme": "var(--usa-color-green-40v)",
-            "project-theme-dark": "var(--usa-color-green-40v)"
-        }
-    },
-    "--component-banner-domain-color": {
-        "css": "--component-banner-domain-color",
-        "path": "uswds-theme.component.banner.domain-color",
-        "figma": "@-component/banner/_domain-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--usa-color-blue-50)",
-        "modes": {
-            "project-theme": "var(--usa-color-blue-50)",
-            "project-theme-dark": "var(--usa-color-blue-50)"
-        }
-    },
-    "--component-breadcrumb-background-color": {
-        "css": "--component-breadcrumb-background-color",
-        "path": "uswds-theme.component.breadcrumb.background-color",
-        "figma": "@-component/breadcrumb/background-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--usa-color-none)",
-        "modes": {
-            "project-theme": "var(--usa-color-none)",
-            "project-theme-dark": "var(--usa-color-none)"
-        }
-    },
-    "--component-breadcrumb-font-family": {
-        "css": "--component-breadcrumb-font-family",
-        "path": "uswds-theme.component.breadcrumb.font-family",
-        "figma": "@-component/breadcrumb/font-family",
-        "collection": "uswds-theme",
-        "type": "fontFamily",
-        "value": "var(--usa-font-family-body)",
-        "modes": {
-            "project-theme": "var(--usa-font-family-body)",
-            "project-theme-dark": "var(--usa-font-family-body)"
-        }
-    },
-    "--component-breadcrumb-font-size": {
-        "css": "--component-breadcrumb-font-size",
-        "path": "uswds-theme.component.breadcrumb.font-size",
-        "figma": "@-component/breadcrumb/font-size",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--theme-font-size-body-sm)",
-        "modes": {
-            "project-theme": "var(--theme-font-size-body-sm)",
-            "project-theme-dark": "var(--theme-font-size-body-sm)"
-        }
-    },
-    "--component-breadcrumb-link-color": {
-        "css": "--component-breadcrumb-link-color",
-        "path": "uswds-theme.component.breadcrumb.link-color",
-        "figma": "@-component/breadcrumb/link-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--component-link-color)",
-        "modes": {
-            "project-theme": "var(--component-link-color)",
-            "project-theme-dark": "var(--component-link-color)"
-        }
-    },
-    "--component-breadcrumb-min-width": {
-        "css": "--component-breadcrumb-min-width",
-        "path": "uswds-theme.component.breadcrumb.min-width",
-        "figma": "@-component/breadcrumb/min-width",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-mobile-lg)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-mobile-lg)",
-            "project-theme-dark": "var(--usa-spacing-mobile-lg)"
-        }
-    },
-    "--component-breadcrumb-padding-bottom": {
-        "css": "--component-breadcrumb-padding-bottom",
-        "path": "uswds-theme.component.breadcrumb.padding-bottom",
-        "figma": "@-component/breadcrumb/padding-bottom",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-2)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-2)",
-            "project-theme-dark": "var(--usa-spacing-2)"
-        }
-    },
-    "--component-breadcrumb-padding-top": {
-        "css": "--component-breadcrumb-padding-top",
-        "path": "uswds-theme.component.breadcrumb.padding-top",
-        "figma": "@-component/breadcrumb/padding-top",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-2)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-2)",
-            "project-theme-dark": "var(--usa-spacing-2)"
-        }
-    },
-    "--component-breadcrumb-padding-x": {
-        "css": "--component-breadcrumb-padding-x",
-        "path": "uswds-theme.component.breadcrumb.padding-x",
-        "figma": "@-component/breadcrumb/padding-x",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-0)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-0)",
-            "project-theme-dark": "var(--usa-spacing-0)"
-        }
-    },
-    "--component-breadcrumb-separator-color": {
-        "css": "--component-breadcrumb-separator-color",
-        "path": "uswds-theme.component.breadcrumb.separator-color",
-        "figma": "@-component/breadcrumb/separator-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-color-base-medium)",
-        "modes": {
-            "project-theme": "var(--theme-color-base-medium)",
-            "project-theme-dark": "var(--theme-color-base-medium)"
-        }
-    },
-    "--component-breadcrumb-gap": {
-        "css": "--component-breadcrumb-gap",
-        "path": "uswds-theme.component.breadcrumb.gap",
-        "figma": "@-component/breadcrumb/_gap",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-1)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-1)",
-            "project-theme-dark": "var(--usa-spacing-1)"
-        }
-    },
-    "--component-breadcrumb-separator-size": {
-        "css": "--component-breadcrumb-separator-size",
-        "path": "uswds-theme.component.breadcrumb.separator-size",
-        "figma": "@-component/breadcrumb/_separator-size",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-2)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-2)",
-            "project-theme-dark": "var(--usa-spacing-2)"
-        }
-    },
-    "--component-button-padding-x": {
-        "css": "--component-button-padding-x",
-        "path": "uswds-theme.component.button.padding-x",
-        "figma": "@-component/button/padding-x",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-205)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-205)",
-            "project-theme-dark": "var(--usa-spacing-205)"
-        }
-    },
-    "--component-button-padding-y": {
-        "css": "--component-button-padding-y",
-        "path": "uswds-theme.component.button.padding-y",
-        "figma": "@-component/button/padding-y",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-105)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-105)",
-            "project-theme-dark": "var(--usa-spacing-105)"
-        }
-    },
-    "--component-button-padding": {
-        "css": "--component-button-padding",
-        "path": "uswds-theme.component.button.padding",
-        "figma": "@-component/button/padding",
-        "collection": "uswds-theme",
-        "type": "string",
-        "value": "\"medium\"",
-        "modes": {
-            "project-theme": "\"medium\"",
-            "project-theme-dark": "\"medium\""
-        }
-    },
-    "--component-button-size": {
-        "css": "--component-button-size",
-        "path": "uswds-theme.component.button.size",
-        "figma": "@-component/button/size",
-        "collection": "uswds-theme",
-        "type": "string",
-        "value": "\"medium\"",
-        "modes": {
-            "project-theme": "\"medium\"",
-            "project-theme-dark": "\"medium\""
-        }
-    },
-    "--component-button-radius": {
-        "css": "--component-button-radius",
-        "path": "uswds-theme.component.button.radius",
-        "figma": "@-component/button/radius",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--theme-border-radius-md)",
-        "modes": {
-            "project-theme": "var(--theme-border-radius-md)",
-            "project-theme-dark": "var(--theme-border-radius-md)"
-        }
-    },
-    "--component-button-border-width": {
-        "css": "--component-button-border-width",
-        "path": "uswds-theme.component.button.border-width",
-        "figma": "@-component/button/border-width",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-2px)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-05)",
-            "project-theme-dark": "var(--usa-spacing-05)"
-        }
-    },
-    "--component-button-icon-gap": {
-        "css": "--component-button-icon-gap",
-        "path": "uswds-theme.component.button.icon-gap",
-        "figma": "@-component/button/icon-gap",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-1)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-1)",
-            "project-theme-dark": "var(--usa-spacing-1)"
-        }
-    },
-    "--component-button-small-padding-x": {
-        "css": "--component-button-small-padding-x",
-        "path": "uswds-theme.component.button.small.padding-x",
-        "figma": "@-component/button/small/padding-x",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-105)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-105)",
-            "project-theme-dark": "var(--usa-spacing-105)"
-        }
-    },
-    "--component-button-small-padding-y": {
-        "css": "--component-button-small-padding-y",
-        "path": "uswds-theme.component.button.small.padding-y",
-        "figma": "@-component/button/small/padding-y",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-05)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-05)",
-            "project-theme-dark": "var(--usa-spacing-05)"
-        }
-    },
-    "--component-button-large-padding-x": {
-        "css": "--component-button-large-padding-x",
-        "path": "uswds-theme.component.button.large.padding-x",
-        "figma": "@-component/button/large/padding -x",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-3)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-3)",
-            "project-theme-dark": "var(--usa-spacing-3)"
-        }
-    },
-    "--component-button-large-padding-y": {
-        "css": "--component-button-large-padding-y",
-        "path": "uswds-theme.component.button.large.padding-y",
-        "figma": "@-component/button/large/padding-y",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-2)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-2)",
-            "project-theme-dark": "var(--usa-spacing-2)"
-        }
-    },
-    "--component-card-header-font-family": {
-        "css": "--component-card-header-font-family",
-        "path": "uswds-theme.component.card.header-font-family",
-        "figma": "@-component/card/header-font-family",
-        "collection": "uswds-theme",
-        "type": "fontFamily",
-        "value": "var(--usa-font-family-heading)",
-        "modes": {
-            "project-theme": "var(--usa-font-family-heading)",
-            "project-theme-dark": "var(--usa-font-family-heading)"
-        }
-    },
-    "--component-card-header-font-size": {
-        "css": "--component-card-header-font-size",
-        "path": "uswds-theme.component.card.header-font-size",
-        "figma": "@-component/card/header-font-size",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--theme-font-size-heading-lg)",
-        "modes": {
-            "project-theme": "var(--theme-font-size-heading-lg)",
-            "project-theme-dark": "var(--theme-font-size-heading-lg)"
-        }
-    },
-    "--component-card-font-family": {
-        "css": "--component-card-font-family",
-        "path": "uswds-theme.component.card.font-family",
-        "figma": "@-component/card/font-family",
-        "collection": "uswds-theme",
-        "type": "fontFamily",
-        "value": "var(--usa-font-family-body)",
-        "modes": {
-            "project-theme": "var(--usa-font-family-body)",
-            "project-theme-dark": "var(--usa-font-family-body)"
-        }
-    },
-    "--component-card-font-size": {
-        "css": "--component-card-font-size",
-        "path": "uswds-theme.component.card.font-size",
-        "figma": "@-component/card/font-size",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--theme-font-size-body-sm)",
-        "modes": {
-            "project-theme": "var(--theme-font-size-body-sm)",
-            "project-theme-dark": "var(--theme-font-size-body-sm)"
-        }
-    },
-    "--component-card-border-color": {
-        "css": "--component-card-border-color",
-        "path": "uswds-theme.component.card.border-color",
-        "figma": "@-component/card/border-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-color-base-lighter)",
-        "modes": {
-            "project-theme": "var(--theme-color-base-lighter)",
-            "project-theme-dark": "var(--theme-color-base-lighter)"
-        }
-    },
-    "--component-card-border-radius": {
-        "css": "--component-card-border-radius",
-        "path": "uswds-theme.component.card.border-radius",
-        "figma": "@-component/card/border-radius",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--theme-border-radius-lg)",
-        "modes": {
-            "project-theme": "var(--theme-border-radius-lg)",
-            "project-theme-dark": "var(--theme-border-radius-lg)"
-        }
-    },
-    "--component-card-border-width": {
-        "css": "--component-card-border-width",
-        "path": "uswds-theme.component.card.border-width",
-        "figma": "@-component/card/border-width",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-2px)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-0)",
-            "project-theme-dark": "var(--usa-spacing-0)"
-        }
-    },
-    "--component-card-padding-perimeter": {
-        "css": "--component-card-padding-perimeter",
-        "path": "uswds-theme.component.card.padding-perimeter",
-        "figma": "@-component/card/padding-perimeter",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-3)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-3)",
-            "project-theme-dark": "var(--usa-spacing-3)"
-        }
-    },
-    "--component-card-padding-y": {
-        "css": "--component-card-padding-y",
-        "path": "uswds-theme.component.card.padding-y",
-        "figma": "@-component/card/padding-y",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-2)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-2)",
-            "project-theme-dark": "var(--usa-spacing-2)"
-        }
-    },
-    "--component-card-padding-y-half": {
-        "css": "--component-card-padding-y-half",
-        "path": "uswds-theme.component.card.padding-y-half",
-        "figma": "@-component/card/padding-y-half",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-1)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-1)",
-            "project-theme-dark": "var(--usa-spacing-1)"
-        }
-    },
-    "--component-card-flag-image-width": {
-        "css": "--component-card-flag-image-width",
-        "path": "uswds-theme.component.card.flag-image-width",
-        "figma": "@-component/card/flag-image-width",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-card-lg)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-card-lg)",
-            "project-theme-dark": "var(--usa-spacing-card-lg)"
-        }
-    },
-    "--component-checkbox-border-radius": {
-        "css": "--component-checkbox-border-radius",
-        "path": "uswds-theme.component.checkbox.border-radius",
-        "figma": "@-component/checkbox/border-radius",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--theme-border-radius-sm)",
-        "modes": {
-            "project-theme": "var(--theme-border-radius-sm)",
-            "project-theme-dark": "var(--theme-border-radius-sm)"
-        }
-    },
-    "--component-collection-font-family": {
-        "css": "--component-collection-font-family",
-        "path": "uswds-theme.component.collection.font-family",
-        "figma": "@-component/collection/font-family",
-        "collection": "uswds-theme",
-        "type": "fontFamily",
-        "value": "var(--usa-font-family-ui)",
-        "modes": {
-            "project-theme": "var(--usa-font-family-ui)",
-            "project-theme-dark": "var(--usa-font-family-ui)"
-        }
-    },
-    "--component-collection-header-font-family": {
-        "css": "--component-collection-header-font-family",
-        "path": "uswds-theme.component.collection.header-font-family",
-        "figma": "@-component/collection/header-font-family",
-        "collection": "uswds-theme",
-        "type": "fontFamily",
-        "value": "var(--usa-font-family-ui)",
-        "modes": {
-            "project-theme": "var(--usa-font-family-ui)",
-            "project-theme-dark": "var(--usa-font-family-ui)"
-        }
-    },
-    "--component-collection-header-font-size": {
-        "css": "--component-collection-header-font-size",
-        "path": "uswds-theme.component.collection.header-font-size",
-        "figma": "@-component/collection/header-font-size",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--theme-font-size-ui-md)",
-        "modes": {
-            "project-theme": "var(--theme-font-size-ui-md)",
-            "project-theme-dark": "var(--theme-font-size-ui-md)"
-        }
-    },
-    "--component-collection-font-size": {
-        "css": "--component-collection-font-size",
-        "path": "uswds-theme.component.collection.font-size",
-        "figma": "@-component/collection/font-size",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--theme-font-size-ui-sm)",
-        "modes": {
-            "project-theme": "var(--theme-font-size-ui-sm)",
-            "project-theme-dark": "var(--theme-font-size-ui-sm)"
-        }
-    },
-    "--component-footer-font-family": {
-        "css": "--component-footer-font-family",
-        "path": "uswds-theme.component.footer.font-family",
-        "figma": "@-component/footer/font-family",
-        "collection": "uswds-theme",
-        "type": "fontFamily",
-        "value": "var(--usa-font-family-body)",
-        "modes": {
-            "project-theme": "var(--usa-font-family-body)",
-            "project-theme-dark": "var(--usa-font-family-body)"
-        }
-    },
-    "--component-footer-max-width": {
-        "css": "--component-footer-max-width",
-        "path": "uswds-theme.component.footer.max-width",
-        "figma": "@-component/footer/max-width",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-desktop)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-desktop)",
-            "project-theme-dark": "var(--usa-spacing-desktop)"
-        }
-    },
-    "--component-form-font-family": {
-        "css": "--component-form-font-family",
-        "path": "uswds-theme.component.form.font-family",
-        "figma": "@-component/form/font-family",
-        "collection": "uswds-theme",
-        "type": "fontFamily",
-        "value": "var(--usa-font-family-ui)",
-        "modes": {
-            "project-theme": "var(--usa-font-family-ui)",
-            "project-theme-dark": "var(--usa-font-family-ui)"
-        }
-    },
-    "--component-form-font-size": {
-        "css": "--component-form-font-size",
-        "path": "uswds-theme.component.form.font-size",
-        "figma": "@-component/form/font-size",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--theme-font-size-ui-sm)",
-        "modes": {
-            "project-theme": "var(--theme-font-size-ui-sm)",
-            "project-theme-dark": "var(--theme-font-size-ui-sm)"
-        }
-    },
-    "--component-header-font-family": {
-        "css": "--component-header-font-family",
-        "path": "uswds-theme.component.header.font-family",
-        "figma": "@-component/header/font-family",
-        "collection": "uswds-theme",
-        "type": "fontFamily",
-        "value": "var(--usa-font-family-ui)",
-        "modes": {
-            "project-theme": "var(--usa-font-family-ui)",
-            "project-theme-dark": "var(--usa-font-family-ui)"
-        }
-    },
-    "--component-header-max-width": {
-        "css": "--component-header-max-width",
-        "path": "uswds-theme.component.header.max-width",
-        "figma": "@-component/header/max-width",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-desktop)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-desktop)",
-            "project-theme-dark": "var(--usa-spacing-desktop)"
-        }
-    },
-    "--component-header-logo-text-width": {
-        "css": "--component-header-logo-text-width",
-        "path": "uswds-theme.component.header.logo.text-width",
-        "figma": "@-component/header/logo/text-width",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "33px",
-        "modes": {
-            "project-theme": "33px",
-            "project-theme-dark": "33px"
-        }
-    },
-    "--component-header-min-width": {
-        "css": "--component-header-min-width",
-        "path": "uswds-theme.component.header.min-width",
-        "figma": "@-component/header/min-width",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-desktop)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-desktop)",
-            "project-theme-dark": "var(--usa-spacing-desktop)"
-        }
-    },
-    "--component-icon-list-font-family": {
-        "css": "--component-icon-list-font-family",
-        "path": "uswds-theme.component.icon-list.font-family",
-        "figma": "@-component/icon-list/font-family",
-        "collection": "uswds-theme",
-        "type": "fontFamily",
-        "value": "var(--usa-font-family-body)",
-        "modes": {
-            "project-theme": "var(--usa-font-family-body)",
-            "project-theme-dark": "var(--usa-font-family-body)"
-        }
-    },
-    "--component-icon-list-header-font-family": {
-        "css": "--component-icon-list-header-font-family",
-        "path": "uswds-theme.component.icon-list.header-font-family",
-        "figma": "@-component/icon-list/header-font-family",
-        "collection": "uswds-theme",
-        "type": "fontFamily",
-        "value": "var(--usa-font-family-heading)",
-        "modes": {
-            "project-theme": "var(--usa-font-family-heading)",
-            "project-theme-dark": "var(--usa-font-family-heading)"
-        }
-    },
-    "--component-identifier-background-color": {
-        "css": "--component-identifier-background-color",
-        "path": "uswds-theme.component.identifier.background-color",
-        "figma": "@-component/identifier/background-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-color-ink)",
-        "modes": {
-            "project-theme": "var(--theme-color-ink)",
-            "project-theme-dark": "var(--theme-color-ink)"
-        }
-    },
-    "--component-identifier-font-family": {
-        "css": "--component-identifier-font-family",
-        "path": "uswds-theme.component.identifier.font-family",
-        "figma": "@-component/identifier/font-family",
-        "collection": "uswds-theme",
-        "type": "fontFamily",
-        "value": "var(--usa-font-family-ui)",
-        "modes": {
-            "project-theme": "var(--usa-font-family-ui)",
-            "project-theme-dark": "var(--usa-font-family-ui)"
-        }
-    },
-    "--component-identifier-font-size": {
-        "css": "--component-identifier-font-size",
-        "path": "uswds-theme.component.identifier.font-size",
-        "figma": "@-component/identifier/font-size",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--theme-font-size-ui-sm)",
-        "modes": {
-            "project-theme": "var(--theme-font-size-ui-sm)",
-            "project-theme-dark": "var(--theme-font-size-ui-sm)"
-        }
-    },
-    "--component-identifier-identity-domain-color": {
-        "css": "--component-identifier-identity-domain-color",
-        "path": "uswds-theme.component.identifier.identity-domain-color",
-        "figma": "@-component/identifier/identity-domain-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-color-base-light)",
-        "modes": {
-            "project-theme": "var(--theme-color-base-light)",
-            "project-theme-dark": "var(--theme-color-base-light)"
-        }
-    },
-    "--component-identifier-max-width": {
-        "css": "--component-identifier-max-width",
-        "path": "uswds-theme.component.identifier.max-width",
-        "figma": "@-component/identifier/max-width",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-desktop)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-desktop)",
-            "project-theme-dark": "var(--usa-spacing-desktop)"
-        }
-    },
-    "--component-identifier-primary-link-color": {
-        "css": "--component-identifier-primary-link-color",
-        "path": "uswds-theme.component.identifier.primary-link-color",
-        "figma": "@-component/identifier/primary-link-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--usa-color-white)",
-        "modes": {
-            "project-theme": "var(--usa-color-white)",
-            "project-theme-dark": "var(--theme-color-ink-reverse)"
-        }
-    },
-    "--component-identifier-secondary-link-color": {
-        "css": "--component-identifier-secondary-link-color",
-        "path": "uswds-theme.component.identifier.secondary-link-color",
-        "figma": "@-component/identifier/secondary-link-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-color-base-light)",
-        "modes": {
-            "project-theme": "var(--theme-color-base-light)",
-            "project-theme-dark": "var(--theme-color-base-light)"
-        }
-    },
-    "--component-identifier-link-gap": {
-        "css": "--component-identifier-link-gap",
-        "path": "uswds-theme.component.identifier.link-gap",
-        "figma": "@-component/identifier/_link-gap",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-105)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-105)",
-            "project-theme-dark": "var(--usa-spacing-105)"
-        }
-    },
-    "--component-identifier-link-gap-desktop": {
-        "css": "--component-identifier-link-gap-desktop",
-        "path": "uswds-theme.component.identifier.link-gap-desktop",
-        "figma": "@-component/identifier/_link-gap-desktop",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-1)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-1)",
-            "project-theme-dark": "var(--usa-spacing-1)"
-        }
-    },
-    "--component-identifier-links-gap": {
-        "css": "--component-identifier-links-gap",
-        "path": "uswds-theme.component.identifier.links-gap",
-        "figma": "@-component/identifier/_links-gap",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--spacing-usa-spacing-4)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-4)",
-            "project-theme-dark": "var(--usa-spacing-4)"
-        }
-    },
-    "--component-identifier-logo-height": {
-        "css": "--component-identifier-logo-height",
-        "path": "uswds-theme.component.identifier.logo-height",
-        "figma": "@-component/identifier/_logo-height",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-6)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-6)",
-            "project-theme-dark": "var(--usa-spacing-6)"
-        }
-    },
-    "--component-identifier-section-margin-y": {
-        "css": "--component-identifier-section-margin-y",
-        "path": "uswds-theme.component.identifier.section-margin-y",
-        "figma": "@-component/identifier/_section-margin-y",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-2)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-2)",
-            "project-theme-dark": "var(--usa-spacing-2)"
-        }
-    },
-    "--component-identifier-section-margin-y-small": {
-        "css": "--component-identifier-section-margin-y-small",
-        "path": "uswds-theme.component.identifier.section-margin-y-small",
-        "figma": "@-component/identifier/_section-margin-y-small",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-1)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-1)",
-            "project-theme-dark": "var(--usa-spacing-1)"
-        }
-    },
-    "--component-in-page-navigation-background-color": {
-        "css": "--component-in-page-navigation-background-color",
-        "path": "uswds-theme.component.in-page-navigation.background-color",
-        "figma": "@-component/in-page-navigation/background-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-body-background-color)",
-        "modes": {
-            "project-theme": "var(--theme-body-background-color)",
-            "project-theme-dark": "var(--theme-body-background-color)"
-        }
-    },
-    "--component-in-page-navigation-background-padding": {
-        "css": "--component-in-page-navigation-background-padding",
-        "path": "uswds-theme.component.in-page-navigation.background-padding",
-        "figma": "@-component/in-page-navigation/background-padding",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-2)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-2)",
-            "project-theme-dark": "var(--usa-spacing-2)"
-        }
-    },
-    "--component-in-page-navigation-background-radius": {
-        "css": "--component-in-page-navigation-background-radius",
-        "path": "uswds-theme.component.in-page-navigation.background-radius",
-        "figma": "@-component/in-page-navigation/background-radius",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--theme-border-radius-lg)",
-        "modes": {
-            "project-theme": "var(--theme-border-radius-lg)",
-            "project-theme-dark": "var(--theme-border-radius-lg)"
-        }
-    },
-    "--component-in-page-navigation-bar-color": {
-        "css": "--component-in-page-navigation-bar-color",
-        "path": "uswds-theme.component.in-page-navigation.bar-color",
-        "figma": "@-component/in-page-navigation/bar-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-color-ink)",
-        "modes": {
-            "project-theme": "var(--theme-color-ink)",
-            "project-theme-dark": "var(--theme-color-ink)"
-        }
-    },
-    "--component-in-page-navigation-bar-width": {
-        "css": "--component-in-page-navigation-bar-width",
-        "path": "uswds-theme.component.in-page-navigation.bar-width",
-        "figma": "@-component/in-page-navigation/bar-width",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-05)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-05)",
-            "project-theme-dark": "var(--usa-spacing-05)"
-        }
-    },
-    "--component-in-page-navigation-font-family": {
-        "css": "--component-in-page-navigation-font-family",
-        "path": "uswds-theme.component.in-page-navigation.font-family",
-        "figma": "@-component/in-page-navigation/font-family",
-        "collection": "uswds-theme",
-        "type": "fontFamily",
-        "value": "var(--usa-font-family-ui)",
-        "modes": {
-            "project-theme": "var(--usa-font-family-ui)",
-            "project-theme-dark": "var(--usa-font-family-ui)"
-        }
-    },
-    "--component-in-page-navigation-link-color": {
-        "css": "--component-in-page-navigation-link-color",
-        "path": "uswds-theme.component.in-page-navigation.link-color",
-        "figma": "@-component/in-page-navigation/link-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--component-link-color)",
-        "modes": {
-            "project-theme": "var(--component-link-color)",
-            "project-theme-dark": "var(--component-link-color)"
-        }
-    },
-    "--component-input-min-height": {
-        "css": "--component-input-min-height",
-        "path": "uswds-theme.component.input.min-height",
-        "figma": "@-component/input/min-height",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-5)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-6)",
-            "project-theme-dark": "var(--usa-spacing-6)"
-        }
-    },
-    "--component-input-error-background-color": {
-        "css": "--component-input-error-background-color",
-        "path": "uswds-theme.component.input.error-background-color",
-        "figma": "@-component/input/error-background-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--usa-color-white)",
-        "modes": {
-            "project-theme": "var(--usa-color-white)",
-            "project-theme-dark": "var(--theme-color-ink-reverse)"
-        }
-    },
-    "--component-input-border-radius": {
-        "css": "--component-input-border-radius",
-        "path": "uswds-theme.component.input.border-radius",
-        "figma": "@-component/input/border-radius",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-radius-none)",
-        "modes": {
-            "project-theme": "var(--theme-border-radius-lg)",
-            "project-theme-dark": "var(--theme-border-radius-lg)"
-        }
-    },
-    "--component-input-background-color": {
-        "css": "--component-input-background-color",
-        "path": "uswds-theme.component.input.background-color",
-        "figma": "@-component/input/background-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-body-background-color)",
-        "modes": {
-            "project-theme": "var(--theme-body-background-color)",
-            "project-theme-dark": "var(--theme-body-background-color)"
-        }
-    },
-    "--component-input-max-width": {
-        "css": "--component-input-max-width",
-        "path": "uswds-theme.component.input.max-width",
-        "figma": "@-component/input/max-width",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-mobile-lg)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-mobile-lg)",
-            "project-theme-dark": "var(--usa-spacing-mobile-lg)"
-        }
-    },
-    "--component-input-select-size": {
-        "css": "--component-input-select-size",
-        "path": "uswds-theme.component.input.select-size",
-        "figma": "@-component/input/select-size",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-205)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-205)",
-            "project-theme-dark": "var(--usa-spacing-205)"
-        }
-    },
-    "--component-input-select-border-width": {
-        "css": "--component-input-select-border-width",
-        "path": "uswds-theme.component.input.select-border-width",
-        "figma": "@-component/input/select-border-width",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-2px)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-2px)",
-            "project-theme-dark": "var(--usa-spacing-2px)"
-        }
-    },
-    "--component-input-state-border-width": {
-        "css": "--component-input-state-border-width",
-        "path": "uswds-theme.component.input.state-border-width",
-        "figma": "@-component/input/state-border-width",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-05)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-05)",
-            "project-theme-dark": "var(--usa-spacing-05)"
-        }
-    },
-    "--component-input-tile-border-radius": {
-        "css": "--component-input-tile-border-radius",
-        "path": "uswds-theme.component.input.tile-border-radius",
-        "figma": "@-component/input/tile-border-radius",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--theme-border-radius-md)",
-        "modes": {
-            "project-theme": "var(--theme-border-radius-md)",
-            "project-theme-dark": "var(--theme-border-radius-md)"
-        }
-    },
-    "--component-input-tile-border-width": {
-        "css": "--component-input-tile-border-width",
-        "path": "uswds-theme.component.input.tile-border-width",
-        "figma": "@-component/input/tile-border-width",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-2px)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-2px)",
-            "project-theme-dark": "var(--usa-spacing-2px)"
-        }
-    },
-    "--component-link-color": {
-        "css": "--component-link-color",
-        "path": "uswds-theme.component.link.color",
-        "figma": "@-component/link/color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-color-primary-medium)",
-        "modes": {
-            "project-theme": "var(--theme-color-primary-dark)",
-            "project-theme-dark": "var(--theme-color-primary-dark)"
-        }
-    },
-    "--component-link-hover-color": {
-        "css": "--component-link-hover-color",
-        "path": "uswds-theme.component.link.hover-color",
-        "figma": "@-component/link/hover-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-color-primary-dark)",
-        "modes": {
-            "project-theme": "var(--theme-color-primary-darker)",
-            "project-theme-dark": "var(--theme-color-primary-darker)"
-        }
-    },
-    "--component-link-active-color": {
-        "css": "--component-link-active-color",
-        "path": "uswds-theme.component.link.active-color",
-        "figma": "@-component/link/active-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-color-primary-darker)",
-        "modes": {
-            "project-theme": "var(--usa-color-black)",
-            "project-theme-dark": "var(--theme-color-ink)"
-        }
-    },
-    "--component-link-visited-color": {
-        "css": "--component-link-visited-color",
-        "path": "uswds-theme.component.link.visited-color",
-        "figma": "@-component/link/visited-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--usa-color-violet-70v)",
-        "modes": {
-            "project-theme": "var(--usa-color-violet-70v)",
-            "project-theme-dark": "var(--usa-color-violet-30v)"
-        }
-    },
-    "--component-link-reverse-color": {
-        "css": "--component-link-reverse-color",
-        "path": "uswds-theme.component.link.reverse-color",
-        "figma": "@-component/link/reverse-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-color-base-light)",
-        "modes": {
-            "project-theme": "var(--theme-color-primary-light)",
-            "project-theme-dark": "var(--usa-color-blue-warm-30v)"
-        }
-    },
-    "--component-link-reverse-hover-color": {
-        "css": "--component-link-reverse-hover-color",
-        "path": "uswds-theme.component.link.reverse-hover-color",
-        "figma": "@-component/link/reverse-hover-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-color-base-lightest)",
-        "modes": {
-            "project-theme": "var(--theme-color-primary-lighter)",
-            "project-theme-dark": "var(--general-usa-color-blue-warm-20)"
-        }
-    },
-    "--component-link-reverse-active-color": {
-        "css": "--component-link-reverse-active-color",
-        "path": "uswds-theme.component.link.reverse-active-color",
-        "figma": "@-component/link/reverse-active-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--usa-color-white)",
-        "modes": {
-            "project-theme": "var(--usa-color-white)",
-            "project-theme-dark": "var(--usa-color-white)"
-        }
-    },
-    "--component-megamenu-columns": {
-        "css": "--component-megamenu-columns",
-        "path": "uswds-theme.component.megamenu.columns",
-        "figma": "@-component/megamenu/columns",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "3px",
-        "modes": {
-            "project-theme": "3px",
-            "project-theme-dark": "3px"
-        }
-    },
-    "--component-modal-border-radius": {
-        "css": "--component-modal-border-radius",
-        "path": "uswds-theme.component.modal.border-radius",
-        "figma": "@-component/modal/border-radius",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--theme-border-radius-lg)",
-        "modes": {
-            "project-theme": "var(--theme-border-radius-lg)",
-            "project-theme-dark": "var(--theme-border-radius-lg)"
-        }
-    },
-    "--component-modal-lg-content-max-width": {
-        "css": "--component-modal-lg-content-max-width",
-        "path": "uswds-theme.component.modal.lg-content-max-width",
-        "figma": "@-component/modal/lg-content-max-width",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-tablet)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-tablet)",
-            "project-theme-dark": "var(--usa-spacing-tablet)"
-        }
-    },
-    "--component-modal-lg-max-width": {
-        "css": "--component-modal-lg-max-width",
-        "path": "uswds-theme.component.modal.lg-max-width",
-        "figma": "@-component/modal/lg-max-width",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-tablet-lg)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-tablet-lg)",
-            "project-theme-dark": "var(--usa-spacing-tablet-lg)"
-        }
-    },
-    "--component-navigation-font-family": {
-        "css": "--component-navigation-font-family",
-        "path": "uswds-theme.component.navigation.font-family",
-        "figma": "@-component/navigation/font-family",
-        "collection": "uswds-theme",
-        "type": "fontFamily",
-        "value": "var(--usa-font-family-ui)",
-        "modes": {
-            "project-theme": "var(--usa-font-family-ui)",
-            "project-theme-dark": "var(--usa-font-family-ui)"
-        }
-    },
-    "--component-pagination-background-color": {
-        "css": "--component-pagination-background-color",
-        "path": "uswds-theme.component.pagination.background-color",
-        "figma": "@-component/pagination/background-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-body-background-color)",
-        "modes": {
-            "project-theme": "var(--theme-body-background-color)",
-            "project-theme-dark": "var(--theme-body-background-color)"
-        }
-    },
-    "--component-pagination-button-border-radius": {
-        "css": "--component-pagination-button-border-radius",
-        "path": "uswds-theme.component.pagination.button-border-radius",
-        "figma": "@-component/pagination/button-border-radius",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--theme-border-radius-md)",
-        "modes": {
-            "project-theme": "var(--theme-border-radius-md)",
-            "project-theme-dark": "var(--theme-border-radius-md)"
-        }
-    },
-    "--component-pagination-button-border-width": {
-        "css": "--component-pagination-button-border-width",
-        "path": "uswds-theme.component.pagination.button-border-width",
-        "figma": "@-component/pagination/button-border-width",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-1px)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-1px)",
-            "project-theme-dark": "var(--usa-spacing-1px)"
-        }
-    },
-    "--component-pagination-font-family": {
-        "css": "--component-pagination-font-family",
-        "path": "uswds-theme.component.pagination.font-family",
-        "figma": "@-component/pagination/font-family",
-        "collection": "uswds-theme",
-        "type": "fontFamily",
-        "value": "var(--usa-font-family-ui)",
-        "modes": {
-            "project-theme": "var(--usa-font-family-ui)",
-            "project-theme-dark": "var(--usa-font-family-ui)"
-        }
-    },
-    "--component-process-list-font-family": {
-        "css": "--component-process-list-font-family",
-        "path": "uswds-theme.component.process-list.font-family",
-        "figma": "@-component/process-list/font-family",
-        "collection": "uswds-theme",
-        "type": "fontFamily",
-        "value": "var(--usa-font-family-ui)",
-        "modes": {
-            "project-theme": "var(--usa-font-family-ui)",
-            "project-theme-dark": "var(--usa-font-family-ui)"
-        }
-    },
-    "--component-process-list-font-size": {
-        "css": "--component-process-list-font-size",
-        "path": "uswds-theme.component.process-list.font-size",
-        "figma": "@-component/process-list/font-size",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--theme-font-size-ui-sm)",
-        "modes": {
-            "project-theme": "var(--theme-font-size-ui-sm)",
-            "project-theme-dark": "var(--theme-font-size-ui-sm)"
-        }
-    },
-    "--component-process-list-connector-color": {
-        "css": "--component-process-list-connector-color",
-        "path": "uswds-theme.component.process-list.connector.color",
-        "figma": "@-component/process-list/connector/color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-color-primary-lighter)",
-        "modes": {
-            "project-theme": "var(--theme-color-primary-lighter)",
-            "project-theme-dark": "var(--theme-color-primary-lighter)"
-        }
-    },
-    "--component-process-list-connector-width": {
-        "css": "--component-process-list-connector-width",
-        "path": "uswds-theme.component.process-list.connector.width",
-        "figma": "@-component/process-list/connector/width",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-1)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-1)",
-            "project-theme-dark": "var(--usa-spacing-1)"
-        }
-    },
-    "--component-process-list-counter-background-color": {
-        "css": "--component-process-list-counter-background-color",
-        "path": "uswds-theme.component.process-list.counter.background-color",
-        "figma": "@-component/process-list/counter/background-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--usa-color-white)",
-        "modes": {
-            "project-theme": "var(--usa-color-white)",
-            "project-theme-dark": "var(--theme-color-ink-reverse)"
-        }
-    },
-    "--component-process-list-counter-border-color": {
-        "css": "--component-process-list-counter-border-color",
-        "path": "uswds-theme.component.process-list.counter.border-color",
-        "figma": "@-component/process-list/counter/border-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-color-ink)",
-        "modes": {
-            "project-theme": "var(--theme-color-ink)",
-            "project-theme-dark": "var(--theme-color-ink)"
-        }
-    },
-    "--component-process-list-counter-border-width": {
-        "css": "--component-process-list-counter-border-width",
-        "path": "uswds-theme.component.process-list.counter.border-width",
-        "figma": "@-component/process-list/counter/border-width",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-05)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-05)",
-            "project-theme-dark": "var(--usa-spacing-05)"
-        }
-    },
-    "--component-process-list-counter-font-family": {
-        "css": "--component-process-list-counter-font-family",
-        "path": "uswds-theme.component.process-list.counter.font-family",
-        "figma": "@-component/process-list/counter/font-family",
-        "collection": "uswds-theme",
-        "type": "fontFamily",
-        "value": "var(--usa-font-family-ui)",
-        "modes": {
-            "project-theme": "var(--usa-font-family-ui)",
-            "project-theme-dark": "var(--usa-font-family-ui)"
-        }
-    },
-    "--component-process-list-counter-font-size": {
-        "css": "--component-process-list-counter-font-size",
-        "path": "uswds-theme.component.process-list.counter.font-size",
-        "figma": "@-component/process-list/counter/font-size",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--theme-font-size-ui-lg)",
-        "modes": {
-            "project-theme": "var(--theme-font-size-ui-lg)",
-            "project-theme-dark": "var(--theme-font-size-ui-lg)"
-        }
-    },
-    "--component-process-list-counter-gap-color": {
-        "css": "--component-process-list-counter-gap-color",
-        "path": "uswds-theme.component.process-list.counter.gap-color",
-        "figma": "@-component/process-list/counter/gap-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--usa-color-white)",
-        "modes": {
-            "project-theme": "var(--usa-color-white)",
-            "project-theme-dark": "var(--theme-color-ink-reverse)"
-        }
-    },
-    "--component-process-list-counter-gap-width": {
-        "css": "--component-process-list-counter-gap-width",
-        "path": "uswds-theme.component.process-list.counter.gap-width",
-        "figma": "@-component/process-list/counter/gap-width",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-05)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-05)",
-            "project-theme-dark": "var(--usa-spacing-05)"
-        }
-    },
-    "--component-process-list-counter-size": {
-        "css": "--component-process-list-counter-size",
-        "path": "uswds-theme.component.process-list.counter.size",
-        "figma": "@-component/process-list/counter/size",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-5)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-5)",
-            "project-theme-dark": "var(--usa-spacing-5)"
-        }
-    },
-    "--component-process-list-counter-text-color": {
-        "css": "--component-process-list-counter-text-color",
-        "path": "uswds-theme.component.process-list.counter.text-color",
-        "figma": "@-component/process-list/counter/text-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-color-ink)",
-        "modes": {
-            "project-theme": "var(--theme-color-ink)",
-            "project-theme-dark": "var(--theme-color-ink)"
-        }
-    },
-    "--component-process-list-heading-color": {
-        "css": "--component-process-list-heading-color",
-        "path": "uswds-theme.component.process-list.heading.color",
-        "figma": "@-component/process-list/heading/color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-color-ink)",
-        "modes": {
-            "project-theme": "var(--theme-color-ink)",
-            "project-theme-dark": "var(--theme-color-ink)"
-        }
-    },
-    "--component-process-list-heading-font-family": {
-        "css": "--component-process-list-heading-font-family",
-        "path": "uswds-theme.component.process-list.heading.font-family",
-        "figma": "@-component/process-list/heading/font-family",
-        "collection": "uswds-theme",
-        "type": "fontFamily",
-        "value": "var(--usa-font-family-ui)",
-        "modes": {
-            "project-theme": "var(--usa-font-family-ui)",
-            "project-theme-dark": "var(--usa-font-family-ui)"
-        }
-    },
-    "--component-process-list-heading-font-size": {
-        "css": "--component-process-list-heading-font-size",
-        "path": "uswds-theme.component.process-list.heading.font-size",
-        "figma": "@-component/process-list/heading/font-size",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--theme-font-size-ui-lg)",
-        "modes": {
-            "project-theme": "var(--theme-font-size-ui-lg)",
-            "project-theme-dark": "var(--theme-font-size-ui-lg)"
-        }
-    },
-    "--component-prose-h1-font-size": {
-        "css": "--component-prose-h1-font-size",
-        "path": "uswds-theme.component.prose.h1-font-size",
-        "figma": "@-component/prose/h1-font-size",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--theme-font-size-heading-2xl)",
-        "modes": {
-            "project-theme": "var(--theme-font-size-heading-2xl)",
-            "project-theme-dark": "var(--theme-font-size-heading-2xl)"
-        }
-    },
-    "--component-prose-h2-font-size": {
-        "css": "--component-prose-h2-font-size",
-        "path": "uswds-theme.component.prose.h2-font-size",
-        "figma": "@-component/prose/h2-font-size",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--theme-font-size-heading-xl)",
-        "modes": {
-            "project-theme": "var(--theme-font-size-heading-xl)",
-            "project-theme-dark": "var(--theme-font-size-heading-xl)"
-        }
-    },
-    "--component-prose-h3-font-size": {
-        "css": "--component-prose-h3-font-size",
-        "path": "uswds-theme.component.prose.h3-font-size",
-        "figma": "@-component/prose/h3-font-size",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--theme-font-size-heading-lg)",
-        "modes": {
-            "project-theme": "var(--theme-font-size-heading-lg)",
-            "project-theme-dark": "var(--theme-font-size-heading-lg)"
-        }
-    },
-    "--component-prose-h4-font-size": {
-        "css": "--component-prose-h4-font-size",
-        "path": "uswds-theme.component.prose.h4-font-size",
-        "figma": "@-component/prose/h4-font-size",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--theme-font-size-heading-sm)",
-        "modes": {
-            "project-theme": "var(--theme-font-size-heading-sm)",
-            "project-theme-dark": "var(--theme-font-size-heading-sm)"
-        }
-    },
-    "--component-prose-h5-font-size": {
-        "css": "--component-prose-h5-font-size",
-        "path": "uswds-theme.component.prose.h5-font-size",
-        "figma": "@-component/prose/h5-font-size",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--theme-font-size-heading-xs)",
-        "modes": {
-            "project-theme": "var(--theme-font-size-heading-xs)",
-            "project-theme-dark": "var(--theme-font-size-heading-xs)"
-        }
-    },
-    "--component-prose-h6-font-size": {
-        "css": "--component-prose-h6-font-size",
-        "path": "uswds-theme.component.prose.h6-font-size",
-        "figma": "@-component/prose/h6-font-size",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--theme-font-size-heading-3xs)",
-        "modes": {
-            "project-theme": "var(--theme-font-size-heading-3xs)",
-            "project-theme-dark": "var(--theme-font-size-heading-3xs)"
-        }
-    },
-    "--component-prose-small-font-size": {
-        "css": "--component-prose-small-font-size",
-        "path": "uswds-theme.component.prose.small-font-size",
-        "figma": "@-component/prose/small-font-size",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--theme-font-size-body-2xs)",
-        "modes": {
-            "project-theme": "var(--theme-font-size-body-2xs)",
-            "project-theme-dark": "var(--theme-font-size-body-2xs)"
-        }
-    },
-    "--component-prose-display-font-size": {
-        "css": "--component-prose-display-font-size",
-        "path": "uswds-theme.component.prose.display-font-size",
-        "figma": "@-component/prose/display-font-size",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--theme-font-size-heading-3xl)",
-        "modes": {
-            "project-theme": "var(--theme-font-size-heading-3xl)",
-            "project-theme-dark": "var(--theme-font-size-heading-3xl)"
-        }
-    },
-    "--component-sidenav-current-border-width": {
-        "css": "--component-sidenav-current-border-width",
-        "path": "uswds-theme.component.sidenav.current-border-width",
-        "figma": "@-component/sidenav/current-border-width",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-05)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-05)",
-            "project-theme-dark": "var(--usa-spacing-05)"
-        }
-    },
-    "--component-sidenav-font-family": {
-        "css": "--component-sidenav-font-family",
-        "path": "uswds-theme.component.sidenav.font-family",
-        "figma": "@-component/sidenav/font-family",
-        "collection": "uswds-theme",
-        "type": "fontFamily",
-        "value": "var(--usa-font-family-ui)",
-        "modes": {
-            "project-theme": "var(--usa-font-family-ui)",
-            "project-theme-dark": "var(--usa-font-family-ui)"
-        }
-    },
-    "--component-site-alert-max-width": {
-        "css": "--component-site-alert-max-width",
-        "path": "uswds-theme.component.site-alert.max-width",
-        "figma": "@-component/site-alert/max-width",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-desktop)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-desktop)",
-            "project-theme-dark": "var(--usa-spacing-desktop)"
-        }
-    },
-    "--component-step-indicator-background-color": {
-        "css": "--component-step-indicator-background-color",
-        "path": "uswds-theme.component.step-indicator.background-color",
-        "figma": "@-component/step-indicator/background-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--usa-color-white)",
-        "modes": {
-            "project-theme": "var(--usa-color-white)",
-            "project-theme-dark": "var(--theme-color-ink-reverse)"
-        }
-    },
-    "--component-step-indicator-font-family": {
-        "css": "--component-step-indicator-font-family",
-        "path": "uswds-theme.component.step-indicator.font-family",
-        "figma": "@-component/step-indicator/font-family",
-        "collection": "uswds-theme",
-        "type": "fontFamily",
-        "value": "var(--usa-font-family-ui)",
-        "modes": {
-            "project-theme": "var(--usa-font-family-ui)",
-            "project-theme-dark": "var(--usa-font-family-ui)"
-        }
-    },
-    "--component-step-indicator-min-width": {
-        "css": "--component-step-indicator-min-width",
-        "path": "uswds-theme.component.step-indicator.min-width",
-        "figma": "@-component/step-indicator/min-width",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-tablet)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-tablet)",
-            "project-theme-dark": "var(--usa-spacing-tablet)"
-        }
-    },
-    "--component-step-indicator-text-pending-color": {
-        "css": "--component-step-indicator-text-pending-color",
-        "path": "uswds-theme.component.step-indicator.text-pending-color",
-        "figma": "@-component/step-indicator/text-pending-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-color-base-dark)",
-        "modes": {
-            "project-theme": "var(--theme-color-base-dark)",
-            "project-theme-dark": "var(--theme-color-base-dark)"
-        }
-    },
-    "--component-step-indicator-counter-gap": {
-        "css": "--component-step-indicator-counter-gap",
-        "path": "uswds-theme.component.step-indicator.counter.gap",
-        "figma": "@-component/step-indicator/counter/gap",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-05)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-05)",
-            "project-theme-dark": "var(--usa-spacing-05)"
-        }
-    },
-    "--component-step-indicator-counter-border-width": {
-        "css": "--component-step-indicator-counter-border-width",
-        "path": "uswds-theme.component.step-indicator.counter.border-width",
-        "figma": "@-component/step-indicator/counter/border-width",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-05)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-05)",
-            "project-theme-dark": "var(--usa-spacing-05)"
-        }
-    },
-    "--component-step-indicator-heading-color": {
-        "css": "--component-step-indicator-heading-color",
-        "path": "uswds-theme.component.step-indicator.heading.color",
-        "figma": "@-component/step-indicator/heading/color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-color-ink)",
-        "modes": {
-            "project-theme": "var(--theme-color-ink)",
-            "project-theme-dark": "var(--theme-color-ink)"
-        }
-    },
-    "--component-step-indicator-heading-font-family": {
-        "css": "--component-step-indicator-heading-font-family",
-        "path": "uswds-theme.component.step-indicator.heading.font-family",
-        "figma": "@-component/step-indicator/heading/font-family",
-        "collection": "uswds-theme",
-        "type": "fontFamily",
-        "value": "var(--usa-font-family-ui)",
-        "modes": {
-            "project-theme": "var(--usa-font-family-ui)",
-            "project-theme-dark": "var(--usa-font-family-ui)"
-        }
-    },
-    "--component-step-indicator-heading-font-size": {
-        "css": "--component-step-indicator-heading-font-size",
-        "path": "uswds-theme.component.step-indicator.heading.font-size",
-        "figma": "@-component/step-indicator/heading/font-size",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--theme-font-size-ui-lg)",
-        "modes": {
-            "project-theme": "var(--theme-font-size-ui-lg)",
-            "project-theme-dark": "var(--theme-font-size-ui-lg)"
-        }
-    },
-    "--component-step-indicator-heading-font-size-small": {
-        "css": "--component-step-indicator-heading-font-size-small",
-        "path": "uswds-theme.component.step-indicator.heading.font-size-small",
-        "figma": "@-component/step-indicator/heading/font-size-small",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--theme-font-size-ui-md)",
-        "modes": {
-            "project-theme": "var(--theme-font-size-ui-md)",
-            "project-theme-dark": "var(--theme-font-size-ui-md)"
-        }
-    },
-    "--component-step-indicator-label-font-size": {
-        "css": "--component-step-indicator-label-font-size",
-        "path": "uswds-theme.component.step-indicator.label.font-size",
-        "figma": "@-component/step-indicator/label/font-size",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--theme-font-size-ui-sm)",
-        "modes": {
-            "project-theme": "var(--theme-font-size-ui-sm)",
-            "project-theme-dark": "var(--theme-font-size-ui-sm)"
-        }
-    },
-    "--component-step-indicator-segment-color-pending": {
-        "css": "--component-step-indicator-segment-color-pending",
-        "path": "uswds-theme.component.step-indicator.segment.color-pending",
-        "figma": "@-component/step-indicator/segment/color-pending",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--usa-color-gray-40)",
-        "modes": {
-            "project-theme": "var(--usa-color-gray-40)",
-            "project-theme-dark": "var(--usa-color-gray-40)"
-        }
-    },
-    "--component-step-indicator-segment-color-complete": {
-        "css": "--component-step-indicator-segment-color-complete",
-        "path": "uswds-theme.component.step-indicator.segment.color-complete",
-        "figma": "@-component/step-indicator/segment/color-complete",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-color-primary-darker)",
-        "modes": {
-            "project-theme": "var(--theme-color-primary-darker)",
-            "project-theme-dark": "var(--theme-color-primary-darker)"
-        }
-    },
-    "--component-step-indicator-segment-color-current": {
-        "css": "--component-step-indicator-segment-color-current",
-        "path": "uswds-theme.component.step-indicator.segment.color-current",
-        "figma": "@-component/step-indicator/segment/color-current",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-color-primary-medium)",
-        "modes": {
-            "project-theme": "var(--theme-color-primary-medium)",
-            "project-theme-dark": "var(--theme-color-primary-medium)"
-        }
-    },
-    "--component-step-indicator-segment-gap": {
-        "css": "--component-step-indicator-segment-gap",
-        "path": "uswds-theme.component.step-indicator.segment.gap",
-        "figma": "@-component/step-indicator/segment/gap",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-2px)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-2px)",
-            "project-theme-dark": "var(--usa-spacing-2px)"
-        }
-    },
-    "--component-step-indicator-segment-height": {
-        "css": "--component-step-indicator-segment-height",
-        "path": "uswds-theme.component.step-indicator.segment.height",
-        "figma": "@-component/step-indicator/segment/height",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-1)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-1)",
-            "project-theme-dark": "var(--usa-spacing-1)"
-        }
-    },
-    "--component-summary-box-border-color": {
-        "css": "--component-summary-box-border-color",
-        "path": "uswds-theme.component.summary-box.border-color",
-        "figma": "@-component/summary-box/border-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-color-info-medium)",
-        "modes": {
-            "project-theme": "var(--theme-color-info-dark)",
-            "project-theme-dark": "var(--theme-color-info-dark)"
-        }
-    },
-    "--component-summary-box-background-color": {
-        "css": "--component-summary-box-background-color",
-        "path": "uswds-theme.component.summary-box.background-color",
-        "figma": "@-component/summary-box/background-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-color-info-lighter)",
-        "modes": {
-            "project-theme": "var(--theme-color-info-lightest)",
-            "project-theme-dark": "var(--theme-color-info-lightest)"
-        }
-    },
-    "--component-summary-box-border-width": {
-        "css": "--component-summary-box-border-width",
-        "path": "uswds-theme.component.summary-box.border-width",
-        "figma": "@-component/summary-box/border-width",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--usa-spacing-1px)",
-        "modes": {
-            "project-theme": "var(--usa-spacing-1px)",
-            "project-theme-dark": "var(--usa-spacing-1px)"
-        }
-    },
-    "--component-summary-box-border-radius": {
-        "css": "--component-summary-box-border-radius",
-        "path": "uswds-theme.component.summary-box.border-radius",
-        "figma": "@-component/summary-box/border-radius",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--theme-border-radius-md)",
-        "modes": {
-            "project-theme": "var(--theme-border-radius-md)",
-            "project-theme-dark": "var(--theme-border-radius-md)"
-        }
-    },
-    "--component-summary-box-font-family": {
-        "css": "--component-summary-box-font-family",
-        "path": "uswds-theme.component.summary-box.font-family",
-        "figma": "@-component/summary-box/font-family",
-        "collection": "uswds-theme",
-        "type": "fontFamily",
-        "value": "var(--usa-font-family-ui)",
-        "modes": {
-            "project-theme": "var(--usa-font-family-ui)",
-            "project-theme-dark": "var(--usa-font-family-ui)"
-        }
-    },
-    "--component-summary-box-link-color": {
-        "css": "--component-summary-box-link-color",
-        "path": "uswds-theme.component.summary-box.link-color",
-        "figma": "@-component/summary-box/link-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--component-link-color)",
-        "modes": {
-            "project-theme": "var(--component-link-color)",
-            "project-theme-dark": "var(--component-link-color)"
-        }
-    },
-    "--component-summary-box-text-color": {
-        "css": "--component-summary-box-text-color",
-        "path": "uswds-theme.component.summary-box.text-color",
-        "figma": "@-component/summary-box/text-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-body-text-color)",
-        "modes": {
-            "project-theme": "var(--theme-body-text-color)",
-            "project-theme-dark": "var(--theme-body-text-color)"
-        }
-    },
-    "--component-tooltip-background-color": {
-        "css": "--component-tooltip-background-color",
-        "path": "uswds-theme.component.tooltip.background-color",
-        "figma": "@-component/tooltip/background-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-color-ink)",
-        "modes": {
-            "project-theme": "var(--theme-color-ink)",
-            "project-theme-dark": "var(--theme-color-ink)"
-        }
-    },
-    "--component-tooltip-font-color": {
-        "css": "--component-tooltip-font-color",
-        "path": "uswds-theme.component.tooltip.font-color",
-        "figma": "@-component/tooltip/font-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-color-base-lightest)",
-        "modes": {
-            "project-theme": "var(--theme-color-base-lightest)",
-            "project-theme-dark": "var(--theme-color-base-lightest)"
-        }
-    },
-    "--component-tooltip-font-size": {
-        "css": "--component-tooltip-font-size",
-        "path": "uswds-theme.component.tooltip.font-size",
-        "figma": "@-component/tooltip/font-size",
-        "collection": "uswds-theme",
-        "type": "dimension",
-        "value": "var(--theme-font-size-ui-xs)",
-        "modes": {
-            "project-theme": "var(--theme-font-size-ui-xs)",
-            "project-theme-dark": "var(--theme-font-size-ui-xs)"
-        }
-    },
-    "--component-table-background-color": {
-        "css": "--component-table-background-color",
-        "path": "uswds-theme.component.table.background-color",
-        "figma": "@-component/table/background-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-body-background-color)",
-        "modes": {
-            "project-theme": "var(--theme-body-background-color)",
-            "project-theme-dark": "var(--theme-body-background-color)"
-        }
-    },
-    "--component-table-border-color": {
-        "css": "--component-table-border-color",
-        "path": "uswds-theme.component.table.border-color",
-        "figma": "@-component/table/border-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-color-ink)",
-        "modes": {
-            "project-theme": "var(--theme-color-ink)",
-            "project-theme-dark": "var(--theme-color-ink)"
-        }
-    },
-    "--component-table-header-background-color": {
-        "css": "--component-table-header-background-color",
-        "path": "uswds-theme.component.table.header-background-color",
-        "figma": "@-component/table/header-background-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-color-base-lighter)",
-        "modes": {
-            "project-theme": "var(--theme-color-base-lighter)",
-            "project-theme-dark": "var(--theme-color-base-lighter)"
-        }
-    },
-    "--component-table-header-text-color": {
-        "css": "--component-table-header-text-color",
-        "path": "uswds-theme.component.table.header-text-color",
-        "figma": "@-component/table/header-text-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-color-ink)",
-        "modes": {
-            "project-theme": "var(--theme-color-ink)",
-            "project-theme-dark": "var(--theme-color-ink)"
-        }
-    },
-    "--component-table-sorted-background-color": {
-        "css": "--component-table-sorted-background-color",
-        "path": "uswds-theme.component.table.sorted-background-color",
-        "figma": "@-component/table/sorted-background-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-color-accent-cool-lighter)",
-        "modes": {
-            "project-theme": "var(--theme-color-accent-cool-lighter)",
-            "project-theme-dark": "var(--theme-color-accent-cool-lighter)"
-        }
-    },
-    "--component-table-sorted-header-background-color": {
-        "css": "--component-table-sorted-header-background-color",
-        "path": "uswds-theme.component.table.sorted-header-background-color",
-        "figma": "@-component/table/sorted-header-background-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-color-accent-cool-light)",
-        "modes": {
-            "project-theme": "var(--theme-color-accent-cool-light)",
-            "project-theme-dark": "var(--theme-color-accent-cool-light)"
-        }
-    },
-    "--component-table-sorted-icon-color": {
-        "css": "--component-table-sorted-icon-color",
-        "path": "uswds-theme.component.table.sorted-icon-color",
-        "figma": "@-component/table/sorted-icon-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-color-ink)",
-        "modes": {
-            "project-theme": "var(--theme-color-ink)",
-            "project-theme-dark": "var(--theme-color-ink)"
-        }
-    },
-    "--component-table-sorted-stripe-background-color": {
-        "css": "--component-table-sorted-stripe-background-color",
-        "path": "uswds-theme.component.table.sorted-stripe-background-color",
-        "figma": "@-component/table/sorted-stripe-background-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--usa-color-blue-cool-10v)",
-        "modes": {
-            "project-theme": "var(--usa-color-blue-cool-10v)",
-            "project-theme-dark": "var(--usa-color-blue-cool-10v)"
-        }
-    },
-    "--component-table-stripe-background-color": {
-        "css": "--component-table-stripe-background-color",
-        "path": "uswds-theme.component.table.stripe-background-color",
-        "figma": "@-component/table/stripe-background-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-color-base-lightest)",
-        "modes": {
-            "project-theme": "var(--theme-color-base-lightest)",
-            "project-theme-dark": "var(--theme-color-base-lightest)"
-        }
-    },
-    "--component-table-stripe-text-color": {
-        "css": "--component-table-stripe-text-color",
-        "path": "uswds-theme.component.table.stripe-text-color",
-        "figma": "@-component/table/stripe-text-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-color-ink)",
-        "modes": {
-            "project-theme": "var(--theme-color-ink)",
-            "project-theme-dark": "var(--theme-color-ink)"
-        }
-    },
-    "--component-table-text-color": {
-        "css": "--component-table-text-color",
-        "path": "uswds-theme.component.table.text-color",
-        "figma": "@-component/table/text-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-color-ink)",
-        "modes": {
-            "project-theme": "var(--theme-color-ink)",
-            "project-theme-dark": "var(--theme-color-ink)"
-        }
-    },
-    "--component-table-unsorted-icon-color": {
-        "css": "--component-table-unsorted-icon-color",
-        "path": "uswds-theme.component.table.unsorted-icon-color",
-        "figma": "@-component/table/unsorted-icon-color",
-        "collection": "uswds-theme",
-        "type": "color",
-        "value": "var(--theme-color-base-medium)",
-        "modes": {
-            "project-theme": "var(--theme-color-base-medium)",
-            "project-theme-dark": "var(--theme-color-base-medium)"
-        }
-    },
     "--usa-font-family-serif": {
         "css": "--usa-font-family-serif",
         "path": "font-type-serif.usa.font-family.serif",
@@ -11336,6 +14115,22 @@ export const tokens = {
             "proto": "var(--theme-font-size-proto-3xl)"
         }
     },
+    "--usa-radius-none": {
+        "css": "--usa-radius-none",
+        "path": "radius.usa.radius.none",
+        "figma": "!-usa/radius/none",
+        "collection": "radius",
+        "type": "dimension",
+        "value": "0px"
+    },
+    "--usa-radius-pill": {
+        "css": "--usa-radius-pill",
+        "path": "radius.usa.radius.pill",
+        "figma": "!-usa/radius/pill",
+        "collection": "radius",
+        "type": "dimension",
+        "value": "1000px"
+    },
     "--usa-font-family-alt": {
         "css": "--usa-font-family-alt",
         "path": "font-role-alt.usa.font-family.alt",
@@ -11738,5 +14533,757 @@ export const tokens = {
             "mono": "var(--theme-font-size-mono-3xl)",
             "proto": "var(--theme-font-size-proto-3xl)"
         }
+    },
+    "--usa-font-family-proto": {
+        "css": "--usa-font-family-proto",
+        "path": "font-type-proto.usa.font-family.proto",
+        "figma": "!-usa/font-family/proto",
+        "collection": "font-type-proto",
+        "type": "fontFamily",
+        "value": "\"Comic Sans MS\""
+    },
+    "--usa-font-size-proto-1": {
+        "css": "--usa-font-size-proto-1",
+        "path": "font-type-proto.usa.font-size.proto.1",
+        "figma": "!-usa/font-size/proto/1",
+        "collection": "font-type-proto",
+        "type": "dimension",
+        "value": "11.4px"
+    },
+    "--usa-font-size-proto-2": {
+        "css": "--usa-font-size-proto-2",
+        "path": "font-type-proto.usa.font-size.proto.2",
+        "figma": "!-usa/font-size/proto/2",
+        "collection": "font-type-proto",
+        "type": "dimension",
+        "value": "12.4px"
+    },
+    "--usa-font-size-proto-3": {
+        "css": "--usa-font-size-proto-3",
+        "path": "font-type-proto.usa.font-size.proto.3",
+        "figma": "!-usa/font-size/proto/3",
+        "collection": "font-type-proto",
+        "type": "dimension",
+        "value": "13.3px"
+    },
+    "--usa-font-size-proto-4": {
+        "css": "--usa-font-size-proto-4",
+        "path": "font-type-proto.usa.font-size.proto.4",
+        "figma": "!-usa/font-size/proto/4",
+        "collection": "font-type-proto",
+        "type": "dimension",
+        "value": "14.3px"
+    },
+    "--usa-font-size-proto-5": {
+        "css": "--usa-font-size-proto-5",
+        "path": "font-type-proto.usa.font-size.proto.5",
+        "figma": "!-usa/font-size/proto/5",
+        "collection": "font-type-proto",
+        "type": "dimension",
+        "value": "15.2px"
+    },
+    "--usa-font-size-proto-6": {
+        "css": "--usa-font-size-proto-6",
+        "path": "font-type-proto.usa.font-size.proto.6",
+        "figma": "!-usa/font-size/proto/6",
+        "collection": "font-type-proto",
+        "type": "dimension",
+        "value": "16.2px"
+    },
+    "--usa-font-size-proto-7": {
+        "css": "--usa-font-size-proto-7",
+        "path": "font-type-proto.usa.font-size.proto.7",
+        "figma": "!-usa/font-size/proto/7",
+        "collection": "font-type-proto",
+        "type": "dimension",
+        "value": "17.1px"
+    },
+    "--usa-font-size-proto-8": {
+        "css": "--usa-font-size-proto-8",
+        "path": "font-type-proto.usa.font-size.proto.8",
+        "figma": "!-usa/font-size/proto/8",
+        "collection": "font-type-proto",
+        "type": "dimension",
+        "value": "19px"
+    },
+    "--usa-font-size-proto-9": {
+        "css": "--usa-font-size-proto-9",
+        "path": "font-type-proto.usa.font-size.proto.9",
+        "figma": "!-usa/font-size/proto/9",
+        "collection": "font-type-proto",
+        "type": "dimension",
+        "value": "20.9px"
+    },
+    "--usa-font-size-proto-10": {
+        "css": "--usa-font-size-proto-10",
+        "path": "font-type-proto.usa.font-size.proto.10",
+        "figma": "!-usa/font-size/proto/10",
+        "collection": "font-type-proto",
+        "type": "dimension",
+        "value": "22.8px"
+    },
+    "--usa-font-size-proto-11": {
+        "css": "--usa-font-size-proto-11",
+        "path": "font-type-proto.usa.font-size.proto.11",
+        "figma": "!-usa/font-size/proto/11",
+        "collection": "font-type-proto",
+        "type": "dimension",
+        "value": "26.6px"
+    },
+    "--usa-font-size-proto-12": {
+        "css": "--usa-font-size-proto-12",
+        "path": "font-type-proto.usa.font-size.proto.12",
+        "figma": "!-usa/font-size/proto/12",
+        "collection": "font-type-proto",
+        "type": "dimension",
+        "value": "30.4px"
+    },
+    "--usa-font-size-proto-13": {
+        "css": "--usa-font-size-proto-13",
+        "path": "font-type-proto.usa.font-size.proto.13",
+        "figma": "!-usa/font-size/proto/13",
+        "collection": "font-type-proto",
+        "type": "dimension",
+        "value": "34.2px"
+    },
+    "--usa-font-size-proto-14": {
+        "css": "--usa-font-size-proto-14",
+        "path": "font-type-proto.usa.font-size.proto.14",
+        "figma": "!-usa/font-size/proto/14",
+        "collection": "font-type-proto",
+        "type": "dimension",
+        "value": "38px"
+    },
+    "--usa-font-size-proto-15": {
+        "css": "--usa-font-size-proto-15",
+        "path": "font-type-proto.usa.font-size.proto.15",
+        "figma": "!-usa/font-size/proto/15",
+        "collection": "font-type-proto",
+        "type": "dimension",
+        "value": "45.6px"
+    },
+    "--usa-font-size-proto-16": {
+        "css": "--usa-font-size-proto-16",
+        "path": "font-type-proto.usa.font-size.proto.16",
+        "figma": "!-usa/font-size/proto/16",
+        "collection": "font-type-proto",
+        "type": "dimension",
+        "value": "53.2px"
+    },
+    "--usa-font-size-proto-17": {
+        "css": "--usa-font-size-proto-17",
+        "path": "font-type-proto.usa.font-size.proto.17",
+        "figma": "!-usa/font-size/proto/17",
+        "collection": "font-type-proto",
+        "type": "dimension",
+        "value": "60.8px"
+    },
+    "--usa-font-size-proto-18": {
+        "css": "--usa-font-size-proto-18",
+        "path": "font-type-proto.usa.font-size.proto.18",
+        "figma": "!-usa/font-size/proto/18",
+        "collection": "font-type-proto",
+        "type": "dimension",
+        "value": "76px"
+    },
+    "--usa-font-size-proto-19": {
+        "css": "--usa-font-size-proto-19",
+        "path": "font-type-proto.usa.font-size.proto.19",
+        "figma": "!-usa/font-size/proto/19",
+        "collection": "font-type-proto",
+        "type": "dimension",
+        "value": "114px"
+    },
+    "--usa-font-size-proto-20": {
+        "css": "--usa-font-size-proto-20",
+        "path": "font-type-proto.usa.font-size.proto.20",
+        "figma": "!-usa/font-size/proto/20",
+        "collection": "font-type-proto",
+        "type": "dimension",
+        "value": "133px"
+    },
+    "--usa-font-size-proto-micro": {
+        "css": "--usa-font-size-proto-micro",
+        "path": "font-type-proto.usa.font-size.proto.micro",
+        "figma": "!-usa/font-size/proto/micro",
+        "collection": "font-type-proto",
+        "type": "dimension",
+        "value": "9.5px"
+    },
+    "--spacing-usa-spacing-1": {
+        "css": "--spacing-usa-spacing-1",
+        "path": "spacing-2.usa.spacing.1",
+        "figma": "usa/spacing/1",
+        "collection": "spacing-2",
+        "type": "dimension",
+        "value": "8px"
+    },
+    "--spacing-usa-spacing-2": {
+        "css": "--spacing-usa-spacing-2",
+        "path": "spacing-2.usa.spacing.2",
+        "figma": "usa/spacing/2",
+        "collection": "spacing-2",
+        "type": "dimension",
+        "value": "16px"
+    },
+    "--spacing-usa-spacing-4": {
+        "css": "--spacing-usa-spacing-4",
+        "path": "spacing-2.usa.spacing.4",
+        "figma": "usa/spacing/4",
+        "collection": "spacing-2",
+        "type": "dimension",
+        "value": "32px"
+    },
+    "--spacing-usa-spacing-205": {
+        "css": "--spacing-usa-spacing-205",
+        "path": "spacing-2.usa.spacing.205",
+        "figma": "usa/spacing/205",
+        "collection": "spacing-2",
+        "type": "dimension",
+        "value": "20px"
+    },
+    "--spacing-usa-spacing-05": {
+        "css": "--spacing-usa-spacing-05",
+        "path": "spacing-2.usa.spacing.05",
+        "figma": "usa/spacing/05",
+        "collection": "spacing-2",
+        "type": "dimension",
+        "value": "4px"
+    },
+    "--spacing-usa-spacing-desktop": {
+        "css": "--spacing-usa-spacing-desktop",
+        "path": "spacing-2.usa.spacing.desktop",
+        "figma": "usa/spacing/desktop",
+        "collection": "spacing-2",
+        "type": "dimension",
+        "value": "1024px"
+    },
+    "--spacing-usa-spacing-2px": {
+        "css": "--spacing-usa-spacing-2px",
+        "path": "spacing-2.usa.spacing.2px",
+        "figma": "usa/spacing/2px",
+        "collection": "spacing-2",
+        "type": "dimension",
+        "value": "2px"
+    },
+    "--local-xx-spacing-4": {
+        "css": "--local-xx-spacing-4",
+        "path": "xx-system.local.xx.spacing.4",
+        "figma": "local/xx/spacing/4",
+        "collection": "xx-system",
+        "type": "dimension",
+        "value": "32px"
+    },
+    "--general-usa-color-white": {
+        "css": "--general-usa-color-white",
+        "path": "general.usa.color.white",
+        "figma": "usa/color/white",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(255 255 255)"
+    },
+    "--general-usa-color-gray-10": {
+        "css": "--general-usa-color-gray-10",
+        "path": "general.usa.color.gray.10",
+        "figma": "usa/color/gray/10",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(230 230 230)"
+    },
+    "--general-usa-color-gray-30": {
+        "css": "--general-usa-color-gray-30",
+        "path": "general.usa.color.gray.30",
+        "figma": "usa/color/gray/30",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(173 173 173)"
+    },
+    "--general-usa-color-gray-50": {
+        "css": "--general-usa-color-gray-50",
+        "path": "general.usa.color.gray.50",
+        "figma": "usa/color/gray/50",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(117 117 117)"
+    },
+    "--general-usa-color-gray-80": {
+        "css": "--general-usa-color-gray-80",
+        "path": "general.usa.color.gray.80",
+        "figma": "usa/color/gray/80",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(46 46 46)"
+    },
+    "--general-usa-color-none": {
+        "css": "--general-usa-color-none",
+        "path": "general.usa.color.none",
+        "figma": "usa/color/none",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(255 255 255 / 0%)"
+    },
+    "--general-usa-color-blue-warm-5": {
+        "css": "--general-usa-color-blue-warm-5",
+        "path": "general.usa.color.blue-warm.5",
+        "figma": "usa/color/blue-warm/5",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(236 241 247)"
+    },
+    "--general-usa-color-blue-warm-20": {
+        "css": "--general-usa-color-blue-warm-20",
+        "path": "general.usa.color.blue-warm.20",
+        "figma": "usa/color/blue-warm/20",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(187 202 228)"
+    },
+    "--general-usa-color-blue-warm-70": {
+        "css": "--general-usa-color-blue-warm-70",
+        "path": "general.usa.color.blue-warm.70",
+        "figma": "usa/color/blue-warm/70",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(47 70 104)"
+    },
+    "--general-usa-color-blue-warm-80": {
+        "css": "--general-usa-color-blue-warm-80",
+        "path": "general.usa.color.blue-warm.80",
+        "figma": "usa/color/blue-warm/80",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(37 47 62)"
+    },
+    "--general-usa-color-blue-warm-60v": {
+        "css": "--general-usa-color-blue-warm-60v",
+        "path": "general.usa.color.blue-warm.60v",
+        "figma": "usa/color/blue-warm/60v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(0 80 216)"
+    },
+    "--general-usa-color-blue-warm-50v": {
+        "css": "--general-usa-color-blue-warm-50v",
+        "path": "general.usa.color.blue-warm.50v",
+        "figma": "usa/color/blue-warm/50v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(38 114 222)"
+    },
+    "--general-usa-color-blue-warm-70v": {
+        "css": "--general-usa-color-blue-warm-70v",
+        "path": "general.usa.color.blue-warm.70v",
+        "figma": "usa/color/blue-warm/70v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(26 68 128)"
+    },
+    "--general-usa-color-blue-warm-80v": {
+        "css": "--general-usa-color-blue-warm-80v",
+        "path": "general.usa.color.blue-warm.80v",
+        "figma": "usa/color/blue-warm/80v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(22 46 81)"
+    },
+    "--general-usa-color-blue-10": {
+        "css": "--general-usa-color-blue-10",
+        "path": "general.usa.color.blue.10",
+        "figma": "usa/color/blue/10",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(217 232 246)"
+    },
+    "--general-usa-color-blue-30": {
+        "css": "--general-usa-color-blue-30",
+        "path": "general.usa.color.blue.30",
+        "figma": "usa/color/blue/30",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(115 179 231)"
+    },
+    "--general-usa-color-blue-60v": {
+        "css": "--general-usa-color-blue-60v",
+        "path": "general.usa.color.blue.60v",
+        "figma": "usa/color/blue/60v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(0 94 162)"
+    },
+    "--general-usa-color-red-cool-10v": {
+        "css": "--general-usa-color-red-cool-10v",
+        "path": "general.usa.color.red-cool.10v",
+        "figma": "usa/color/red-cool/10v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(248 222 225)"
+    },
+    "--general-usa-color-red-cool-50v": {
+        "css": "--general-usa-color-red-cool-50v",
+        "path": "general.usa.color.red-cool.50v",
+        "figma": "usa/color/red-cool/50v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(228 27 60)"
+    },
+    "--general-usa-color-gold-10": {
+        "css": "--general-usa-color-gold-10",
+        "path": "general.usa.color.gold.10",
+        "figma": "usa/color/gold/10",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(241 229 205)"
+    },
+    "--general-usa-color-gold-60": {
+        "css": "--general-usa-color-gold-60",
+        "path": "general.usa.color.gold.60",
+        "figma": "usa/color/gold/60",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(107 89 71)"
+    },
+    "--general-usa-color-gold-70": {
+        "css": "--general-usa-color-gold-70",
+        "path": "general.usa.color.gold.70",
+        "figma": "usa/color/gold/70",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(77 68 56)"
+    },
+    "--general-usa-color-gold-80": {
+        "css": "--general-usa-color-gold-80",
+        "path": "general.usa.color.gold.80",
+        "figma": "usa/color/gold/80",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(50 45 38)"
+    },
+    "--general-usa-color-gold-20v": {
+        "css": "--general-usa-color-gold-20v",
+        "path": "general.usa.color.gold.20v",
+        "figma": "usa/color/gold/20v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(255 190 46)"
+    },
+    "--general-usa-color-gold-50v": {
+        "css": "--general-usa-color-gold-50v",
+        "path": "general.usa.color.gold.50v",
+        "figma": "usa/color/gold/50v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(147 111 56)"
+    },
+    "--general-usa-color-red-20": {
+        "css": "--general-usa-color-red-20",
+        "path": "general.usa.color.red.20",
+        "figma": "usa/color/red/20",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(247 187 177)"
+    },
+    "--general-usa-color-red-30": {
+        "css": "--general-usa-color-red-30",
+        "path": "general.usa.color.red.30",
+        "figma": "usa/color/red/30",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(242 147 140)"
+    },
+    "--general-usa-color-red-50": {
+        "css": "--general-usa-color-red-50",
+        "path": "general.usa.color.red.50",
+        "figma": "usa/color/red/50",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(216 57 51)"
+    },
+    "--general-usa-color-red-60": {
+        "css": "--general-usa-color-red-60",
+        "path": "general.usa.color.red.60",
+        "figma": "usa/color/red/60",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(162 55 55)"
+    },
+    "--general-usa-color-red-70": {
+        "css": "--general-usa-color-red-70",
+        "path": "general.usa.color.red.70",
+        "figma": "usa/color/red/70",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(111 51 49)"
+    },
+    "--general-usa-color-red-50v": {
+        "css": "--general-usa-color-red-50v",
+        "path": "general.usa.color.red.50v",
+        "figma": "usa/color/red/50v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(229 34 7)"
+    },
+    "--general-usa-color-red-70v": {
+        "css": "--general-usa-color-red-70v",
+        "path": "general.usa.color.red.70v",
+        "figma": "usa/color/red/70v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(139 10 3)"
+    },
+    "--general-usa-color-red-80v": {
+        "css": "--general-usa-color-red-80v",
+        "path": "general.usa.color.red.80v",
+        "figma": "usa/color/red/80v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(92 17 17)"
+    },
+    "--general-usa-color-mint-5v": {
+        "css": "--general-usa-color-mint-5v",
+        "path": "general.usa.color.mint.5v",
+        "figma": "usa/color/mint/5v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(201 251 235)"
+    },
+    "--general-usa-color-blue-cool-5v": {
+        "css": "--general-usa-color-blue-cool-5v",
+        "path": "general.usa.color.blue-cool.5v",
+        "figma": "usa/color/blue-cool/5v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(225 243 248)"
+    },
+    "--general-usa-color-indigo-5": {
+        "css": "--general-usa-color-indigo-5",
+        "path": "general.usa.color.indigo.5",
+        "figma": "usa/color/indigo/5",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(239 239 248)"
+    },
+    "--general-usa-color-indigo-10": {
+        "css": "--general-usa-color-indigo-10",
+        "path": "general.usa.color.indigo.10",
+        "figma": "usa/color/indigo/10",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(229 228 250)"
+    },
+    "--general-usa-color-indigo-80": {
+        "css": "--general-usa-color-indigo-80",
+        "path": "general.usa.color.indigo.80",
+        "figma": "usa/color/indigo/80",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(43 44 64)"
+    },
+    "--general-usa-color-indigo-70v": {
+        "css": "--general-usa-color-indigo-70v",
+        "path": "general.usa.color.indigo.70v",
+        "figma": "usa/color/indigo/70v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(51 51 163)"
+    },
+    "--general-usa-color-orange-10": {
+        "css": "--general-usa-color-orange-10",
+        "path": "general.usa.color.orange.10",
+        "figma": "usa/color/orange/10",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(242 228 212)"
+    },
+    "--general-usa-color-orange-60": {
+        "css": "--general-usa-color-orange-60",
+        "path": "general.usa.color.orange.60",
+        "figma": "usa/color/orange/60",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(119 85 64)"
+    },
+    "--general-usa-color-orange-20v": {
+        "css": "--general-usa-color-orange-20v",
+        "path": "general.usa.color.orange.20v",
+        "figma": "usa/color/orange/20v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(255 188 120)"
+    },
+    "--general-usa-color-orange-30v": {
+        "css": "--general-usa-color-orange-30v",
+        "path": "general.usa.color.orange.30v",
+        "figma": "usa/color/orange/30v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(250 148 65)"
+    },
+    "--general-usa-color-orange-50v": {
+        "css": "--general-usa-color-orange-50v",
+        "path": "general.usa.color.orange.50v",
+        "figma": "usa/color/orange/50v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(192 86 0)"
+    },
+    "--general-usa-color-cyan-20": {
+        "css": "--general-usa-color-cyan-20",
+        "path": "general.usa.color.cyan.20",
+        "figma": "usa/color/cyan/20",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(153 222 234)"
+    },
+    "--general-usa-color-cyan-70": {
+        "css": "--general-usa-color-cyan-70",
+        "path": "general.usa.color.cyan.70",
+        "figma": "usa/color/cyan/70",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(44 74 78)"
+    },
+    "--general-usa-color-cyan-30v": {
+        "css": "--general-usa-color-cyan-30v",
+        "path": "general.usa.color.cyan.30v",
+        "figma": "usa/color/cyan/30v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(0 189 227)"
+    },
+    "--general-usa-color-cyan-60v": {
+        "css": "--general-usa-color-cyan-60v",
+        "path": "general.usa.color.cyan.60v",
+        "figma": "usa/color/cyan/60v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(0 104 125)"
+    },
+    "--general-usa-color-green-cool-5": {
+        "css": "--general-usa-color-green-cool-5",
+        "path": "general.usa.color.green-cool.5",
+        "figma": "usa/color/green-cool/5",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(236 243 236)"
+    },
+    "--general-usa-color-green-cool-20v": {
+        "css": "--general-usa-color-green-cool-20v",
+        "path": "general.usa.color.green-cool.20v",
+        "figma": "usa/color/green-cool/20v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(112 225 123)"
+    },
+    "--general-usa-color-green-cool-40v": {
+        "css": "--general-usa-color-green-cool-40v",
+        "path": "general.usa.color.green-cool.40v",
+        "figma": "usa/color/green-cool/40v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(0 169 28)"
+    },
+    "--general-usa-color-green-cool-60v": {
+        "css": "--general-usa-color-green-cool-60v",
+        "path": "general.usa.color.green-cool.60v",
+        "figma": "usa/color/green-cool/60v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(33 110 31)"
+    },
+    "--general-usa-color-green-cool-70v": {
+        "css": "--general-usa-color-green-cool-70v",
+        "path": "general.usa.color.green-cool.70v",
+        "figma": "usa/color/green-cool/70v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(21 76 33)"
+    },
+    "--general-usa-color-yellow-5": {
+        "css": "--general-usa-color-yellow-5",
+        "path": "general.usa.color.yellow.5",
+        "figma": "usa/color/yellow/5",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(250 243 209)"
+    },
+    "--general-usa-color-yellow-70": {
+        "css": "--general-usa-color-yellow-70",
+        "path": "general.usa.color.yellow.70",
+        "figma": "usa/color/yellow/70",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(80 67 50)"
+    },
+    "--general-usa-color-yellow-80": {
+        "css": "--general-usa-color-yellow-80",
+        "path": "general.usa.color.yellow.80",
+        "figma": "usa/color/yellow/80",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(51 45 39)"
+    },
+    "--general-usa-color-yellow-10v": {
+        "css": "--general-usa-color-yellow-10v",
+        "path": "general.usa.color.yellow.10v",
+        "figma": "usa/color/yellow/10v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(254 230 133)"
+    },
+    "--general-usa-color-yellow-30v": {
+        "css": "--general-usa-color-yellow-30v",
+        "path": "general.usa.color.yellow.30v",
+        "figma": "usa/color/yellow/30v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(221 170 1)"
+    },
+    "--general-usa-color-yellow-50v": {
+        "css": "--general-usa-color-yellow-50v",
+        "path": "general.usa.color.yellow.50v",
+        "figma": "usa/color/yellow/50v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(148 113 0)"
+    },
+    "--general-usa-color-red-warm-60v": {
+        "css": "--general-usa-color-red-warm-60v",
+        "path": "general.usa.color.red-warm.60v",
+        "figma": "usa/color/red-warm/60v",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(156 61 16)"
+    },
+    "--general-usa-color-black-transparent-20": {
+        "css": "--general-usa-color-black-transparent-20",
+        "path": "general.usa.color.black-transparent.20",
+        "figma": "usa/color/black-transparent/20",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(0 0 0 / 20%)"
+    },
+    "--general-usa-color-black-transparent-30": {
+        "css": "--general-usa-color-black-transparent-30",
+        "path": "general.usa.color.black-transparent.30",
+        "figma": "usa/color/black-transparent/30",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(0 0 0 / 30%)"
+    },
+    "--general-usa-color-black-transparent-50": {
+        "css": "--general-usa-color-black-transparent-50",
+        "path": "general.usa.color.black-transparent.50",
+        "figma": "usa/color/black-transparent/50",
+        "collection": "general",
+        "type": "color",
+        "value": "rgb(0 0 0 / 50%)"
+    },
+    "--card-shadow": {
+        "css": "--card-shadow",
+        "path": "effect-styles.card-shadow",
+        "figma": "card-shadow",
+        "collection": "effect-styles",
+        "type": "shadow",
+        "value": "0px 4px 8px 0px rgb(0 0 0 / 15%)"
     }
 };

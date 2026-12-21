@@ -1,4 +1,4 @@
-import { IconName, meta, IconMeta, IconType } from '@ptrn/icons/meta';
+import { IconName, meta, IconMeta } from '@ptrn/icons/meta';
 
 export * from '@ptrn/icons/SvgIcon';
 
@@ -8,7 +8,7 @@ export const ICON_META = Object.fromEntries(meta.map((icon) => [icon.name, icon]
 
 export const ICON_NAMES = meta.map((icon) => icon.name);
 
-export type { IconName, IconMeta, IconType };
+export type { IconName, IconMeta };
 
 export function isIconName(name: string): name is IconName {
     return typeof name === 'string' && ICON_NAMES.includes(name as IconName);

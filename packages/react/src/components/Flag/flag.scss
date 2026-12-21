@@ -3,7 +3,7 @@
 // Flag sprite and offsets: https://github.com/lafeber/world-flags-sprite
 
 // --flag-size is set by the component, --flag-offset is the flag's row in the sprite.
-[data-pttrn='flag'] {
+[data-ptrn='flag'] {
     --flag-size: 32;
     --flag-offset: 0;
 
@@ -17,777 +17,777 @@
     background-position: 0 calc(var(--flag-offset) * var(--flag-size) * -1px);
 }
 
-[data-pttrn='flag'][data-flag='_African_Union'] {
+[data-ptrn='flag'][data-flag='_African_Union'] {
     --flag-offset: 1;
 }
-[data-pttrn='flag'][data-flag='_Arab_League'] {
+[data-ptrn='flag'][data-flag='_Arab_League'] {
     --flag-offset: 2;
 }
-[data-pttrn='flag'][data-flag='_ASEAN'] {
+[data-ptrn='flag'][data-flag='_ASEAN'] {
     --flag-offset: 3;
 }
-[data-pttrn='flag'][data-flag='_CARICOM'] {
+[data-ptrn='flag'][data-flag='_CARICOM'] {
     --flag-offset: 4;
 }
-[data-pttrn='flag'][data-flag='_CIS'] {
+[data-ptrn='flag'][data-flag='_CIS'] {
     --flag-offset: 5;
 }
-[data-pttrn='flag'][data-flag='_Commonwealth'] {
+[data-ptrn='flag'][data-flag='_Commonwealth'] {
     --flag-offset: 6;
 }
-[data-pttrn='flag'][data-flag='_England'] {
+[data-ptrn='flag'][data-flag='_England'] {
     --flag-offset: 7;
 }
-[data-pttrn='flag'][data-flag='_European_Union'] {
+[data-ptrn='flag'][data-flag='_European_Union'] {
     --flag-offset: 8;
 }
-[data-pttrn='flag'][data-flag='_Islamic_Conference'] {
+[data-ptrn='flag'][data-flag='_Islamic_Conference'] {
     --flag-offset: 9;
 }
-[data-pttrn='flag'][data-flag='_Kosovo'] {
+[data-ptrn='flag'][data-flag='_Kosovo'] {
     --flag-offset: 10;
 }
-[data-pttrn='flag'][data-flag='_NATO'] {
+[data-ptrn='flag'][data-flag='_NATO'] {
     --flag-offset: 11;
 }
-[data-pttrn='flag'][data-flag='_Northern_Cyprus'] {
+[data-ptrn='flag'][data-flag='_Northern_Cyprus'] {
     --flag-offset: 12;
 }
-[data-pttrn='flag'][data-flag='_Northern_Ireland'] {
+[data-ptrn='flag'][data-flag='_Northern_Ireland'] {
     --flag-offset: 13;
 }
-[data-pttrn='flag'][data-flag='_Olimpic_Movement'] {
+[data-ptrn='flag'][data-flag='_Olimpic_Movement'] {
     --flag-offset: 14;
 }
-[data-pttrn='flag'][data-flag='_OPEC'] {
+[data-ptrn='flag'][data-flag='_OPEC'] {
     --flag-offset: 15;
 }
-[data-pttrn='flag'][data-flag='_Red_Cross'] {
+[data-ptrn='flag'][data-flag='_Red_Cross'] {
     --flag-offset: 16;
 }
-[data-pttrn='flag'][data-flag='_Scotland'] {
+[data-ptrn='flag'][data-flag='_Scotland'] {
     --flag-offset: 17;
 }
-[data-pttrn='flag'][data-flag='_Somaliland'] {
+[data-ptrn='flag'][data-flag='_Somaliland'] {
     --flag-offset: 18;
 }
-[data-pttrn='flag'][data-flag='_Tibet'] {
+[data-ptrn='flag'][data-flag='_Tibet'] {
     --flag-offset: 19;
 }
-[data-pttrn='flag'][data-flag='_United_Nations'] {
+[data-ptrn='flag'][data-flag='_United_Nations'] {
     --flag-offset: 20;
 }
-[data-pttrn='flag'][data-flag='_Wales'] {
+[data-ptrn='flag'][data-flag='_Wales'] {
     --flag-offset: 21;
 }
-[data-pttrn='flag'][data-flag='ad'] {
+[data-ptrn='flag'][data-flag='ad'] {
     --flag-offset: 22;
 }
-[data-pttrn='flag'][data-flag='ae'] {
+[data-ptrn='flag'][data-flag='ae'] {
     --flag-offset: 23;
 }
-[data-pttrn='flag'][data-flag='af'] {
+[data-ptrn='flag'][data-flag='af'] {
     --flag-offset: 24;
 }
-[data-pttrn='flag'][data-flag='ag'] {
+[data-ptrn='flag'][data-flag='ag'] {
     --flag-offset: 25;
 }
-[data-pttrn='flag'][data-flag='ai'] {
+[data-ptrn='flag'][data-flag='ai'] {
     --flag-offset: 26;
 }
-[data-pttrn='flag'][data-flag='al'] {
+[data-ptrn='flag'][data-flag='al'] {
     --flag-offset: 27;
 }
-[data-pttrn='flag'][data-flag='am'] {
+[data-ptrn='flag'][data-flag='am'] {
     --flag-offset: 28;
 }
-[data-pttrn='flag'][data-flag='ao'] {
+[data-ptrn='flag'][data-flag='ao'] {
     --flag-offset: 29;
 }
-[data-pttrn='flag'][data-flag='aq'] {
+[data-ptrn='flag'][data-flag='aq'] {
     --flag-offset: 30;
 }
-[data-pttrn='flag'][data-flag='ar'] {
+[data-ptrn='flag'][data-flag='ar'] {
     --flag-offset: 31;
 }
-[data-pttrn='flag'][data-flag='as'] {
+[data-ptrn='flag'][data-flag='as'] {
     --flag-offset: 32;
 }
-[data-pttrn='flag'][data-flag='at'] {
+[data-ptrn='flag'][data-flag='at'] {
     --flag-offset: 33;
 }
-[data-pttrn='flag'][data-flag='au'] {
+[data-ptrn='flag'][data-flag='au'] {
     --flag-offset: 34;
 }
-[data-pttrn='flag'][data-flag='aw'] {
+[data-ptrn='flag'][data-flag='aw'] {
     --flag-offset: 35;
 }
-[data-pttrn='flag'][data-flag='ax'] {
+[data-ptrn='flag'][data-flag='ax'] {
     --flag-offset: 36;
 }
-[data-pttrn='flag'][data-flag='az'] {
+[data-ptrn='flag'][data-flag='az'] {
     --flag-offset: 37;
 }
-[data-pttrn='flag'][data-flag='ba'] {
+[data-ptrn='flag'][data-flag='ba'] {
     --flag-offset: 38;
 }
-[data-pttrn='flag'][data-flag='bb'] {
+[data-ptrn='flag'][data-flag='bb'] {
     --flag-offset: 39;
 }
-[data-pttrn='flag'][data-flag='bd'] {
+[data-ptrn='flag'][data-flag='bd'] {
     --flag-offset: 40;
 }
-[data-pttrn='flag'][data-flag='be'] {
+[data-ptrn='flag'][data-flag='be'] {
     --flag-offset: 41;
 }
-[data-pttrn='flag'][data-flag='bf'] {
+[data-ptrn='flag'][data-flag='bf'] {
     --flag-offset: 42;
 }
-[data-pttrn='flag'][data-flag='bg'] {
+[data-ptrn='flag'][data-flag='bg'] {
     --flag-offset: 43;
 }
-[data-pttrn='flag'][data-flag='bh'] {
+[data-ptrn='flag'][data-flag='bh'] {
     --flag-offset: 44;
 }
-[data-pttrn='flag'][data-flag='bi'] {
+[data-ptrn='flag'][data-flag='bi'] {
     --flag-offset: 45;
 }
-[data-pttrn='flag'][data-flag='bj'] {
+[data-ptrn='flag'][data-flag='bj'] {
     --flag-offset: 46;
 }
-[data-pttrn='flag'][data-flag='bl'] {
+[data-ptrn='flag'][data-flag='bl'] {
     --flag-offset: 89;
 }
-[data-pttrn='flag'][data-flag='bm'] {
+[data-ptrn='flag'][data-flag='bm'] {
     --flag-offset: 47;
 }
-[data-pttrn='flag'][data-flag='bn'] {
+[data-ptrn='flag'][data-flag='bn'] {
     --flag-offset: 48;
 }
-[data-pttrn='flag'][data-flag='bo'] {
+[data-ptrn='flag'][data-flag='bo'] {
     --flag-offset: 49;
 }
-[data-pttrn='flag'][data-flag='bq'] {
+[data-ptrn='flag'][data-flag='bq'] {
     --flag-offset: 172;
 }
-[data-pttrn='flag'][data-flag='br'] {
+[data-ptrn='flag'][data-flag='br'] {
     --flag-offset: 50;
 }
-[data-pttrn='flag'][data-flag='bs'] {
+[data-ptrn='flag'][data-flag='bs'] {
     --flag-offset: 51;
 }
-[data-pttrn='flag'][data-flag='bt'] {
+[data-ptrn='flag'][data-flag='bt'] {
     --flag-offset: 52;
 }
-[data-pttrn='flag'][data-flag='bv'] {
+[data-ptrn='flag'][data-flag='bv'] {
     --flag-offset: 173;
 }
-[data-pttrn='flag'][data-flag='bw'] {
+[data-ptrn='flag'][data-flag='bw'] {
     --flag-offset: 53;
 }
-[data-pttrn='flag'][data-flag='by'] {
+[data-ptrn='flag'][data-flag='by'] {
     --flag-offset: 54;
 }
-[data-pttrn='flag'][data-flag='bz'] {
+[data-ptrn='flag'][data-flag='bz'] {
     --flag-offset: 55;
 }
-[data-pttrn='flag'][data-flag='ca'] {
+[data-ptrn='flag'][data-flag='ca'] {
     --flag-offset: 56;
 }
-[data-pttrn='flag'][data-flag='cd'] {
+[data-ptrn='flag'][data-flag='cd'] {
     --flag-offset: 57;
 }
-[data-pttrn='flag'][data-flag='cf'] {
+[data-ptrn='flag'][data-flag='cf'] {
     --flag-offset: 58;
 }
-[data-pttrn='flag'][data-flag='cg'] {
+[data-ptrn='flag'][data-flag='cg'] {
     --flag-offset: 59;
 }
-[data-pttrn='flag'][data-flag='ch'] {
+[data-ptrn='flag'][data-flag='ch'] {
     --flag-offset: 60;
 }
-[data-pttrn='flag'][data-flag='ci'] {
+[data-ptrn='flag'][data-flag='ci'] {
     --flag-offset: 61;
 }
-[data-pttrn='flag'][data-flag='ck'] {
+[data-ptrn='flag'][data-flag='ck'] {
     --flag-offset: 62;
 }
-[data-pttrn='flag'][data-flag='cl'] {
+[data-ptrn='flag'][data-flag='cl'] {
     --flag-offset: 63;
 }
-[data-pttrn='flag'][data-flag='cm'] {
+[data-ptrn='flag'][data-flag='cm'] {
     --flag-offset: 64;
 }
-[data-pttrn='flag'][data-flag='cn'] {
+[data-ptrn='flag'][data-flag='cn'] {
     --flag-offset: 65;
 }
-[data-pttrn='flag'][data-flag='co'] {
+[data-ptrn='flag'][data-flag='co'] {
     --flag-offset: 66;
 }
-[data-pttrn='flag'][data-flag='cp'] {
+[data-ptrn='flag'][data-flag='cp'] {
     --flag-offset: 89;
 }
-[data-pttrn='flag'][data-flag='cr'] {
+[data-ptrn='flag'][data-flag='cr'] {
     --flag-offset: 67;
 }
-[data-pttrn='flag'][data-flag='cu'] {
+[data-ptrn='flag'][data-flag='cu'] {
     --flag-offset: 68;
 }
-[data-pttrn='flag'][data-flag='cv'] {
+[data-ptrn='flag'][data-flag='cv'] {
     --flag-offset: 69;
 }
-[data-pttrn='flag'][data-flag='cw'] {
+[data-ptrn='flag'][data-flag='cw'] {
     --flag-offset: 245;
 }
-[data-pttrn='flag'][data-flag='cy'] {
+[data-ptrn='flag'][data-flag='cy'] {
     --flag-offset: 70;
 }
-[data-pttrn='flag'][data-flag='cz'] {
+[data-ptrn='flag'][data-flag='cz'] {
     --flag-offset: 71;
 }
-[data-pttrn='flag'][data-flag='de'] {
+[data-ptrn='flag'][data-flag='de'] {
     --flag-offset: 72;
 }
-[data-pttrn='flag'][data-flag='dj'] {
+[data-ptrn='flag'][data-flag='dj'] {
     --flag-offset: 73;
 }
-[data-pttrn='flag'][data-flag='dk'] {
+[data-ptrn='flag'][data-flag='dk'] {
     --flag-offset: 74;
 }
-[data-pttrn='flag'][data-flag='dm'] {
+[data-ptrn='flag'][data-flag='dm'] {
     --flag-offset: 75;
 }
-[data-pttrn='flag'][data-flag='do'] {
+[data-ptrn='flag'][data-flag='do'] {
     --flag-offset: 76;
 }
-[data-pttrn='flag'][data-flag='dz'] {
+[data-ptrn='flag'][data-flag='dz'] {
     --flag-offset: 77;
 }
-[data-pttrn='flag'][data-flag='ec'] {
+[data-ptrn='flag'][data-flag='ec'] {
     --flag-offset: 78;
 }
-[data-pttrn='flag'][data-flag='ee'] {
+[data-ptrn='flag'][data-flag='ee'] {
     --flag-offset: 79;
 }
-[data-pttrn='flag'][data-flag='eg'] {
+[data-ptrn='flag'][data-flag='eg'] {
     --flag-offset: 80;
 }
-[data-pttrn='flag'][data-flag='eh'] {
+[data-ptrn='flag'][data-flag='eh'] {
     --flag-offset: 81;
 }
-[data-pttrn='flag'][data-flag='er'] {
+[data-ptrn='flag'][data-flag='er'] {
     --flag-offset: 82;
 }
-[data-pttrn='flag'][data-flag='es'] {
+[data-ptrn='flag'][data-flag='es'] {
     --flag-offset: 83;
 }
-[data-pttrn='flag'][data-flag='et'] {
+[data-ptrn='flag'][data-flag='et'] {
     --flag-offset: 84;
 }
-[data-pttrn='flag'][data-flag='eu'] {
+[data-ptrn='flag'][data-flag='eu'] {
     --flag-offset: 8;
 }
-[data-pttrn='flag'][data-flag='fi'] {
+[data-ptrn='flag'][data-flag='fi'] {
     --flag-offset: 85;
 }
-[data-pttrn='flag'][data-flag='fj'] {
+[data-ptrn='flag'][data-flag='fj'] {
     --flag-offset: 86;
 }
-[data-pttrn='flag'][data-flag='fm'] {
+[data-ptrn='flag'][data-flag='fm'] {
     --flag-offset: 87;
 }
-[data-pttrn='flag'][data-flag='fo'] {
+[data-ptrn='flag'][data-flag='fo'] {
     --flag-offset: 88;
 }
-[data-pttrn='flag'][data-flag='fr'] {
+[data-ptrn='flag'][data-flag='fr'] {
     --flag-offset: 89;
 }
-[data-pttrn='flag'][data-flag='ga'] {
+[data-ptrn='flag'][data-flag='ga'] {
     --flag-offset: 90;
 }
-[data-pttrn='flag'][data-flag='gb'] {
+[data-ptrn='flag'][data-flag='gb'] {
     --flag-offset: 91;
 }
-[data-pttrn='flag'][data-flag='gd'] {
+[data-ptrn='flag'][data-flag='gd'] {
     --flag-offset: 92;
 }
-[data-pttrn='flag'][data-flag='ge'] {
+[data-ptrn='flag'][data-flag='ge'] {
     --flag-offset: 93;
 }
-[data-pttrn='flag'][data-flag='gg'] {
+[data-ptrn='flag'][data-flag='gg'] {
     --flag-offset: 94;
 }
-[data-pttrn='flag'][data-flag='gh'] {
+[data-ptrn='flag'][data-flag='gh'] {
     --flag-offset: 95;
 }
-[data-pttrn='flag'][data-flag='gi'] {
+[data-ptrn='flag'][data-flag='gi'] {
     --flag-offset: 96;
 }
-[data-pttrn='flag'][data-flag='gl'] {
+[data-ptrn='flag'][data-flag='gl'] {
     --flag-offset: 97;
 }
-[data-pttrn='flag'][data-flag='gm'] {
+[data-ptrn='flag'][data-flag='gm'] {
     --flag-offset: 98;
 }
-[data-pttrn='flag'][data-flag='gn'] {
+[data-ptrn='flag'][data-flag='gn'] {
     --flag-offset: 99;
 }
-[data-pttrn='flag'][data-flag='gp'] {
+[data-ptrn='flag'][data-flag='gp'] {
     --flag-offset: 100;
 }
-[data-pttrn='flag'][data-flag='gq'] {
+[data-ptrn='flag'][data-flag='gq'] {
     --flag-offset: 101;
 }
-[data-pttrn='flag'][data-flag='gr'] {
+[data-ptrn='flag'][data-flag='gr'] {
     --flag-offset: 102;
 }
-[data-pttrn='flag'][data-flag='gt'] {
+[data-ptrn='flag'][data-flag='gt'] {
     --flag-offset: 103;
 }
-[data-pttrn='flag'][data-flag='gu'] {
+[data-ptrn='flag'][data-flag='gu'] {
     --flag-offset: 104;
 }
-[data-pttrn='flag'][data-flag='gw'] {
+[data-ptrn='flag'][data-flag='gw'] {
     --flag-offset: 105;
 }
-[data-pttrn='flag'][data-flag='gy'] {
+[data-ptrn='flag'][data-flag='gy'] {
     --flag-offset: 106;
 }
-[data-pttrn='flag'][data-flag='hk'] {
+[data-ptrn='flag'][data-flag='hk'] {
     --flag-offset: 107;
 }
-[data-pttrn='flag'][data-flag='hn'] {
+[data-ptrn='flag'][data-flag='hn'] {
     --flag-offset: 108;
 }
-[data-pttrn='flag'][data-flag='hr'] {
+[data-ptrn='flag'][data-flag='hr'] {
     --flag-offset: 109;
 }
-[data-pttrn='flag'][data-flag='ht'] {
+[data-ptrn='flag'][data-flag='ht'] {
     --flag-offset: 110;
 }
-[data-pttrn='flag'][data-flag='hu'] {
+[data-ptrn='flag'][data-flag='hu'] {
     --flag-offset: 111;
 }
-[data-pttrn='flag'][data-flag='id'] {
+[data-ptrn='flag'][data-flag='id'] {
     --flag-offset: 112;
 }
-[data-pttrn='flag'][data-flag='ie'] {
+[data-ptrn='flag'][data-flag='ie'] {
     --flag-offset: 113;
 }
-[data-pttrn='flag'][data-flag='il'] {
+[data-ptrn='flag'][data-flag='il'] {
     --flag-offset: 114;
 }
-[data-pttrn='flag'][data-flag='im'] {
+[data-ptrn='flag'][data-flag='im'] {
     --flag-offset: 115;
 }
-[data-pttrn='flag'][data-flag='in'] {
+[data-ptrn='flag'][data-flag='in'] {
     --flag-offset: 116;
 }
-[data-pttrn='flag'][data-flag='iq'] {
+[data-ptrn='flag'][data-flag='iq'] {
     --flag-offset: 117;
 }
-[data-pttrn='flag'][data-flag='ir'] {
+[data-ptrn='flag'][data-flag='ir'] {
     --flag-offset: 118;
 }
-[data-pttrn='flag'][data-flag='is'] {
+[data-ptrn='flag'][data-flag='is'] {
     --flag-offset: 119;
 }
-[data-pttrn='flag'][data-flag='it'] {
+[data-ptrn='flag'][data-flag='it'] {
     --flag-offset: 120;
 }
-[data-pttrn='flag'][data-flag='je'] {
+[data-ptrn='flag'][data-flag='je'] {
     --flag-offset: 121;
 }
-[data-pttrn='flag'][data-flag='jm'] {
+[data-ptrn='flag'][data-flag='jm'] {
     --flag-offset: 122;
 }
-[data-pttrn='flag'][data-flag='jo'] {
+[data-ptrn='flag'][data-flag='jo'] {
     --flag-offset: 123;
 }
-[data-pttrn='flag'][data-flag='jp'] {
+[data-ptrn='flag'][data-flag='jp'] {
     --flag-offset: 124;
 }
-[data-pttrn='flag'][data-flag='ke'] {
+[data-ptrn='flag'][data-flag='ke'] {
     --flag-offset: 125;
 }
-[data-pttrn='flag'][data-flag='kg'] {
+[data-ptrn='flag'][data-flag='kg'] {
     --flag-offset: 126;
 }
-[data-pttrn='flag'][data-flag='kh'] {
+[data-ptrn='flag'][data-flag='kh'] {
     --flag-offset: 127;
 }
-[data-pttrn='flag'][data-flag='ki'] {
+[data-ptrn='flag'][data-flag='ki'] {
     --flag-offset: 128;
 }
-[data-pttrn='flag'][data-flag='km'] {
+[data-ptrn='flag'][data-flag='km'] {
     --flag-offset: 129;
 }
-[data-pttrn='flag'][data-flag='kn'] {
+[data-ptrn='flag'][data-flag='kn'] {
     --flag-offset: 130;
 }
-[data-pttrn='flag'][data-flag='kp'] {
+[data-ptrn='flag'][data-flag='kp'] {
     --flag-offset: 131;
 }
-[data-pttrn='flag'][data-flag='kr'] {
+[data-ptrn='flag'][data-flag='kr'] {
     --flag-offset: 132;
 }
-[data-pttrn='flag'][data-flag='kw'] {
+[data-ptrn='flag'][data-flag='kw'] {
     --flag-offset: 133;
 }
-[data-pttrn='flag'][data-flag='ky'] {
+[data-ptrn='flag'][data-flag='ky'] {
     --flag-offset: 134;
 }
-[data-pttrn='flag'][data-flag='kz'] {
+[data-ptrn='flag'][data-flag='kz'] {
     --flag-offset: 135;
 }
-[data-pttrn='flag'][data-flag='la'] {
+[data-ptrn='flag'][data-flag='la'] {
     --flag-offset: 136;
 }
-[data-pttrn='flag'][data-flag='lb'] {
+[data-ptrn='flag'][data-flag='lb'] {
     --flag-offset: 137;
 }
-[data-pttrn='flag'][data-flag='lc'] {
+[data-ptrn='flag'][data-flag='lc'] {
     --flag-offset: 138;
 }
-[data-pttrn='flag'][data-flag='li'] {
+[data-ptrn='flag'][data-flag='li'] {
     --flag-offset: 139;
 }
-[data-pttrn='flag'][data-flag='lk'] {
+[data-ptrn='flag'][data-flag='lk'] {
     --flag-offset: 140;
 }
-[data-pttrn='flag'][data-flag='lr'] {
+[data-ptrn='flag'][data-flag='lr'] {
     --flag-offset: 141;
 }
-[data-pttrn='flag'][data-flag='ls'] {
+[data-ptrn='flag'][data-flag='ls'] {
     --flag-offset: 142;
 }
-[data-pttrn='flag'][data-flag='lt'] {
+[data-ptrn='flag'][data-flag='lt'] {
     --flag-offset: 143;
 }
-[data-pttrn='flag'][data-flag='lu'] {
+[data-ptrn='flag'][data-flag='lu'] {
     --flag-offset: 144;
 }
-[data-pttrn='flag'][data-flag='lv'] {
+[data-ptrn='flag'][data-flag='lv'] {
     --flag-offset: 145;
 }
-[data-pttrn='flag'][data-flag='ly'] {
+[data-ptrn='flag'][data-flag='ly'] {
     --flag-offset: 146;
 }
-[data-pttrn='flag'][data-flag='ma'] {
+[data-ptrn='flag'][data-flag='ma'] {
     --flag-offset: 147;
 }
-[data-pttrn='flag'][data-flag='mc'] {
+[data-ptrn='flag'][data-flag='mc'] {
     --flag-offset: 112;
 }
-[data-pttrn='flag'][data-flag='md'] {
+[data-ptrn='flag'][data-flag='md'] {
     --flag-offset: 148;
 }
-[data-pttrn='flag'][data-flag='me'] {
+[data-ptrn='flag'][data-flag='me'] {
     --flag-offset: 149;
 }
-[data-pttrn='flag'][data-flag='mf'] {
+[data-ptrn='flag'][data-flag='mf'] {
     --flag-offset: 89;
 }
-[data-pttrn='flag'][data-flag='mg'] {
+[data-ptrn='flag'][data-flag='mg'] {
     --flag-offset: 150;
 }
-[data-pttrn='flag'][data-flag='mh'] {
+[data-ptrn='flag'][data-flag='mh'] {
     --flag-offset: 151;
 }
-[data-pttrn='flag'][data-flag='mk'] {
+[data-ptrn='flag'][data-flag='mk'] {
     --flag-offset: 152;
 }
-[data-pttrn='flag'][data-flag='ml'] {
+[data-ptrn='flag'][data-flag='ml'] {
     --flag-offset: 153;
 }
-[data-pttrn='flag'][data-flag='mm'] {
+[data-ptrn='flag'][data-flag='mm'] {
     --flag-offset: 154;
 }
-[data-pttrn='flag'][data-flag='mn'] {
+[data-ptrn='flag'][data-flag='mn'] {
     --flag-offset: 155;
 }
-[data-pttrn='flag'][data-flag='mo'] {
+[data-ptrn='flag'][data-flag='mo'] {
     --flag-offset: 156;
 }
-[data-pttrn='flag'][data-flag='mq'] {
+[data-ptrn='flag'][data-flag='mq'] {
     --flag-offset: 157;
 }
-[data-pttrn='flag'][data-flag='mr'] {
+[data-ptrn='flag'][data-flag='mr'] {
     --flag-offset: 158;
 }
-[data-pttrn='flag'][data-flag='ms'] {
+[data-ptrn='flag'][data-flag='ms'] {
     --flag-offset: 159;
 }
-[data-pttrn='flag'][data-flag='mt'] {
+[data-ptrn='flag'][data-flag='mt'] {
     --flag-offset: 160;
 }
-[data-pttrn='flag'][data-flag='mu'] {
+[data-ptrn='flag'][data-flag='mu'] {
     --flag-offset: 161;
 }
-[data-pttrn='flag'][data-flag='mv'] {
+[data-ptrn='flag'][data-flag='mv'] {
     --flag-offset: 162;
 }
-[data-pttrn='flag'][data-flag='mw'] {
+[data-ptrn='flag'][data-flag='mw'] {
     --flag-offset: 163;
 }
-[data-pttrn='flag'][data-flag='mx'] {
+[data-ptrn='flag'][data-flag='mx'] {
     --flag-offset: 164;
 }
-[data-pttrn='flag'][data-flag='my'] {
+[data-ptrn='flag'][data-flag='my'] {
     --flag-offset: 165;
 }
-[data-pttrn='flag'][data-flag='mz'] {
+[data-ptrn='flag'][data-flag='mz'] {
     --flag-offset: 166;
 }
-[data-pttrn='flag'][data-flag='na'] {
+[data-ptrn='flag'][data-flag='na'] {
     --flag-offset: 167;
 }
-[data-pttrn='flag'][data-flag='nc'] {
+[data-ptrn='flag'][data-flag='nc'] {
     --flag-offset: 168;
 }
-[data-pttrn='flag'][data-flag='ne'] {
+[data-ptrn='flag'][data-flag='ne'] {
     --flag-offset: 169;
 }
-[data-pttrn='flag'][data-flag='ng'] {
+[data-ptrn='flag'][data-flag='ng'] {
     --flag-offset: 170;
 }
-[data-pttrn='flag'][data-flag='ni'] {
+[data-ptrn='flag'][data-flag='ni'] {
     --flag-offset: 171;
 }
-[data-pttrn='flag'][data-flag='nl'] {
+[data-ptrn='flag'][data-flag='nl'] {
     --flag-offset: 172;
 }
-[data-pttrn='flag'][data-flag='no'] {
+[data-ptrn='flag'][data-flag='no'] {
     --flag-offset: 173;
 }
-[data-pttrn='flag'][data-flag='np'] {
+[data-ptrn='flag'][data-flag='np'] {
     --flag-offset: 174;
 }
-[data-pttrn='flag'][data-flag='nq'] {
+[data-ptrn='flag'][data-flag='nq'] {
     --flag-offset: 173;
 }
-[data-pttrn='flag'][data-flag='nr'] {
+[data-ptrn='flag'][data-flag='nr'] {
     --flag-offset: 175;
 }
-[data-pttrn='flag'][data-flag='nu'] {
+[data-ptrn='flag'][data-flag='nu'] {
     --flag-offset: 247;
 }
-[data-pttrn='flag'][data-flag='nz'] {
+[data-ptrn='flag'][data-flag='nz'] {
     --flag-offset: 176;
 }
-[data-pttrn='flag'][data-flag='om'] {
+[data-ptrn='flag'][data-flag='om'] {
     --flag-offset: 177;
 }
-[data-pttrn='flag'][data-flag='pa'] {
+[data-ptrn='flag'][data-flag='pa'] {
     --flag-offset: 178;
 }
-[data-pttrn='flag'][data-flag='pe'] {
+[data-ptrn='flag'][data-flag='pe'] {
     --flag-offset: 179;
 }
-[data-pttrn='flag'][data-flag='pf'] {
+[data-ptrn='flag'][data-flag='pf'] {
     --flag-offset: 180;
 }
-[data-pttrn='flag'][data-flag='pg'] {
+[data-ptrn='flag'][data-flag='pg'] {
     --flag-offset: 181;
 }
-[data-pttrn='flag'][data-flag='ph'] {
+[data-ptrn='flag'][data-flag='ph'] {
     --flag-offset: 182;
 }
-[data-pttrn='flag'][data-flag='pk'] {
+[data-ptrn='flag'][data-flag='pk'] {
     --flag-offset: 183;
 }
-[data-pttrn='flag'][data-flag='pl'] {
+[data-ptrn='flag'][data-flag='pl'] {
     --flag-offset: 184;
 }
-[data-pttrn='flag'][data-flag='pr'] {
+[data-ptrn='flag'][data-flag='pr'] {
     --flag-offset: 185;
 }
-[data-pttrn='flag'][data-flag='ps'] {
+[data-ptrn='flag'][data-flag='ps'] {
     --flag-offset: 186;
 }
-[data-pttrn='flag'][data-flag='pt'] {
+[data-ptrn='flag'][data-flag='pt'] {
     --flag-offset: 187;
 }
-[data-pttrn='flag'][data-flag='pw'] {
+[data-ptrn='flag'][data-flag='pw'] {
     --flag-offset: 188;
 }
-[data-pttrn='flag'][data-flag='py'] {
+[data-ptrn='flag'][data-flag='py'] {
     --flag-offset: 189;
 }
-[data-pttrn='flag'][data-flag='qa'] {
+[data-ptrn='flag'][data-flag='qa'] {
     --flag-offset: 190;
 }
-[data-pttrn='flag'][data-flag='re'] {
+[data-ptrn='flag'][data-flag='re'] {
     --flag-offset: 191;
 }
-[data-pttrn='flag'][data-flag='ro'] {
+[data-ptrn='flag'][data-flag='ro'] {
     --flag-offset: 192;
 }
-[data-pttrn='flag'][data-flag='rs'] {
+[data-ptrn='flag'][data-flag='rs'] {
     --flag-offset: 193;
 }
-[data-pttrn='flag'][data-flag='ru'] {
+[data-ptrn='flag'][data-flag='ru'] {
     --flag-offset: 194;
 }
-[data-pttrn='flag'][data-flag='rw'] {
+[data-ptrn='flag'][data-flag='rw'] {
     --flag-offset: 195;
 }
-[data-pttrn='flag'][data-flag='sa'] {
+[data-ptrn='flag'][data-flag='sa'] {
     --flag-offset: 196;
 }
-[data-pttrn='flag'][data-flag='sb'] {
+[data-ptrn='flag'][data-flag='sb'] {
     --flag-offset: 197;
 }
-[data-pttrn='flag'][data-flag='sc'] {
+[data-ptrn='flag'][data-flag='sc'] {
     --flag-offset: 198;
 }
-[data-pttrn='flag'][data-flag='sd'] {
+[data-ptrn='flag'][data-flag='sd'] {
     --flag-offset: 199;
 }
-[data-pttrn='flag'][data-flag='se'] {
+[data-ptrn='flag'][data-flag='se'] {
     --flag-offset: 200;
 }
-[data-pttrn='flag'][data-flag='sg'] {
+[data-ptrn='flag'][data-flag='sg'] {
     --flag-offset: 201;
 }
-[data-pttrn='flag'][data-flag='sh'] {
+[data-ptrn='flag'][data-flag='sh'] {
     --flag-offset: 91;
 }
-[data-pttrn='flag'][data-flag='si'] {
+[data-ptrn='flag'][data-flag='si'] {
     --flag-offset: 202;
 }
-[data-pttrn='flag'][data-flag='sj'] {
+[data-ptrn='flag'][data-flag='sj'] {
     --flag-offset: 173;
 }
-[data-pttrn='flag'][data-flag='sk'] {
+[data-ptrn='flag'][data-flag='sk'] {
     --flag-offset: 203;
 }
-[data-pttrn='flag'][data-flag='sl'] {
+[data-ptrn='flag'][data-flag='sl'] {
     --flag-offset: 204;
 }
-[data-pttrn='flag'][data-flag='sm'] {
+[data-ptrn='flag'][data-flag='sm'] {
     --flag-offset: 205;
 }
-[data-pttrn='flag'][data-flag='sn'] {
+[data-ptrn='flag'][data-flag='sn'] {
     --flag-offset: 206;
 }
-[data-pttrn='flag'][data-flag='so'] {
+[data-ptrn='flag'][data-flag='so'] {
     --flag-offset: 207;
 }
-[data-pttrn='flag'][data-flag='sr'] {
+[data-ptrn='flag'][data-flag='sr'] {
     --flag-offset: 208;
 }
-[data-pttrn='flag'][data-flag='ss'] {
+[data-ptrn='flag'][data-flag='ss'] {
     --flag-offset: 246;
 }
-[data-pttrn='flag'][data-flag='st'] {
+[data-ptrn='flag'][data-flag='st'] {
     --flag-offset: 209;
 }
-[data-pttrn='flag'][data-flag='sv'] {
+[data-ptrn='flag'][data-flag='sv'] {
     --flag-offset: 210;
 }
-[data-pttrn='flag'][data-flag='sx'] {
+[data-ptrn='flag'][data-flag='sx'] {
     --flag-offset: 244;
 }
-[data-pttrn='flag'][data-flag='sy'] {
+[data-ptrn='flag'][data-flag='sy'] {
     --flag-offset: 211;
 }
-[data-pttrn='flag'][data-flag='sz'] {
+[data-ptrn='flag'][data-flag='sz'] {
     --flag-offset: 212;
 }
-[data-pttrn='flag'][data-flag='tc'] {
+[data-ptrn='flag'][data-flag='tc'] {
     --flag-offset: 213;
 }
-[data-pttrn='flag'][data-flag='td'] {
+[data-ptrn='flag'][data-flag='td'] {
     --flag-offset: 214;
 }
-[data-pttrn='flag'][data-flag='tg'] {
+[data-ptrn='flag'][data-flag='tg'] {
     --flag-offset: 215;
 }
-[data-pttrn='flag'][data-flag='th'] {
+[data-ptrn='flag'][data-flag='th'] {
     --flag-offset: 216;
 }
-[data-pttrn='flag'][data-flag='tj'] {
+[data-ptrn='flag'][data-flag='tj'] {
     --flag-offset: 217;
 }
-[data-pttrn='flag'][data-flag='tl'] {
+[data-ptrn='flag'][data-flag='tl'] {
     --flag-offset: 218;
 }
-[data-pttrn='flag'][data-flag='tm'] {
+[data-ptrn='flag'][data-flag='tm'] {
     --flag-offset: 219;
 }
-[data-pttrn='flag'][data-flag='tn'] {
+[data-ptrn='flag'][data-flag='tn'] {
     --flag-offset: 220;
 }
-[data-pttrn='flag'][data-flag='to'] {
+[data-ptrn='flag'][data-flag='to'] {
     --flag-offset: 221;
 }
-[data-pttrn='flag'][data-flag='tr'] {
+[data-ptrn='flag'][data-flag='tr'] {
     --flag-offset: 222;
 }
-[data-pttrn='flag'][data-flag='tt'] {
+[data-ptrn='flag'][data-flag='tt'] {
     --flag-offset: 223;
 }
-[data-pttrn='flag'][data-flag='tv'] {
+[data-ptrn='flag'][data-flag='tv'] {
     --flag-offset: 224;
 }
-[data-pttrn='flag'][data-flag='tw'] {
+[data-ptrn='flag'][data-flag='tw'] {
     --flag-offset: 225;
 }
-[data-pttrn='flag'][data-flag='tz'] {
+[data-ptrn='flag'][data-flag='tz'] {
     --flag-offset: 226;
 }
-[data-pttrn='flag'][data-flag='ua'] {
+[data-ptrn='flag'][data-flag='ua'] {
     --flag-offset: 227;
 }
-[data-pttrn='flag'][data-flag='ug'] {
+[data-ptrn='flag'][data-flag='ug'] {
     --flag-offset: 228;
 }
-[data-pttrn='flag'][data-flag='us'] {
+[data-ptrn='flag'][data-flag='us'] {
     --flag-offset: 229;
 }
-[data-pttrn='flag'][data-flag='uy'] {
+[data-ptrn='flag'][data-flag='uy'] {
     --flag-offset: 230;
 }
-[data-pttrn='flag'][data-flag='uz'] {
+[data-ptrn='flag'][data-flag='uz'] {
     --flag-offset: 231;
 }
-[data-pttrn='flag'][data-flag='va'] {
+[data-ptrn='flag'][data-flag='va'] {
     --flag-offset: 232;
 }
-[data-pttrn='flag'][data-flag='vc'] {
+[data-ptrn='flag'][data-flag='vc'] {
     --flag-offset: 233;
 }
-[data-pttrn='flag'][data-flag='ve'] {
+[data-ptrn='flag'][data-flag='ve'] {
     --flag-offset: 234;
 }
-[data-pttrn='flag'][data-flag='vg'] {
+[data-ptrn='flag'][data-flag='vg'] {
     --flag-offset: 235;
 }
-[data-pttrn='flag'][data-flag='vi'] {
+[data-ptrn='flag'][data-flag='vi'] {
     --flag-offset: 236;
 }
-[data-pttrn='flag'][data-flag='vn'] {
+[data-ptrn='flag'][data-flag='vn'] {
     --flag-offset: 237;
 }
-[data-pttrn='flag'][data-flag='vu'] {
+[data-ptrn='flag'][data-flag='vu'] {
     --flag-offset: 238;
 }
-[data-pttrn='flag'][data-flag='ws'] {
+[data-ptrn='flag'][data-flag='ws'] {
     --flag-offset: 239;
 }
-[data-pttrn='flag'][data-flag='ye'] {
+[data-ptrn='flag'][data-flag='ye'] {
     --flag-offset: 240;
 }
-[data-pttrn='flag'][data-flag='yt'] {
+[data-ptrn='flag'][data-flag='yt'] {
     --flag-offset: 89;
 }
-[data-pttrn='flag'][data-flag='za'] {
+[data-ptrn='flag'][data-flag='za'] {
     --flag-offset: 241;
 }
-[data-pttrn='flag'][data-flag='zm'] {
+[data-ptrn='flag'][data-flag='zm'] {
     --flag-offset: 242;
 }
-[data-pttrn='flag'][data-flag='zw'] {
+[data-ptrn='flag'][data-flag='zw'] {
     --flag-offset: 243;
 }

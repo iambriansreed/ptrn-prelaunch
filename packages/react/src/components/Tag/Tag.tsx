@@ -31,13 +31,14 @@ export type TagProps = {
 };
 
 /**
- * A non-interactive visual indicators to draw attention or categorization of a component.
+ * A non-interactive visual indicator that draws attention to a component or shows its category.
  *
  * @example
  *     import { Tag } from '@ptrn/react/Tag';
  *
- *     <Tag label="Example Tag" variant="flat" color="primary" />;
+ *     <Tag label="Draft" variant="flat" color="primary" />;
  *
+ * @uswds Tag
  * @name Tag
  * @phase Stable
  */
@@ -49,7 +50,7 @@ export function Tag({
     ...props
 }: ElementProps<TagProps, 'span'>) {
     return (
-        <span {...props} data-color={color} data-pttrn="tag" data-size={size} data-variant={variant}>
+        <span {...props} data-color={color} data-ptrn="tag" data-size={size} data-variant={variant}>
             {label && <Truncated>{label}</Truncated>}
             {variant === 'corner-wrap' && <div data-triangle />}
         </span>

@@ -9,7 +9,7 @@
                         "unit": "px"
                     },
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--spacing-usa-spacing-1",
                             "figma": "usa/spacing/1"
                         }
@@ -22,7 +22,7 @@
                         "unit": "px"
                     },
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--spacing-usa-spacing-2",
                             "figma": "usa/spacing/2"
                         }
@@ -35,7 +35,7 @@
                         "unit": "px"
                     },
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--spacing-usa-spacing-4",
                             "figma": "usa/spacing/4"
                         }
@@ -48,7 +48,7 @@
                         "unit": "px"
                     },
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--spacing-usa-spacing-205",
                             "figma": "usa/spacing/205"
                         }
@@ -61,7 +61,7 @@
                         "unit": "px"
                     },
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--spacing-usa-spacing-05",
                             "figma": "usa/spacing/05"
                         }
@@ -74,7 +74,7 @@
                         "unit": "px"
                     },
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--spacing-usa-spacing-desktop",
                             "figma": "usa/spacing/desktop"
                         }
@@ -87,7 +87,7 @@
                         "unit": "px"
                     },
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--spacing-usa-spacing-2px",
                             "figma": "usa/spacing/2px"
                         }

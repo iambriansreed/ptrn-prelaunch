@@ -7,7 +7,7 @@ export const PopoverExample: ComponentExampleFn<PopoverProps> = ({ action }) => 
     render: ({ props, Component }) => {
         return (
             <>
-                <Txt style={{ marginBottom: `var(--usa-spacing-1)` }}>Click for a Popover</Txt>
+                <Txt style={{ marginBottom: `var(--usa-spacing-1)` }}>Click for a popover</Txt>
                 <Component {...props}>
                     {(triggerProps) => <Button label={`${props.placement}`} variant="secondary" {...triggerProps} />}
                 </Component>
@@ -16,29 +16,29 @@ export const PopoverExample: ComponentExampleFn<PopoverProps> = ({ action }) => 
     },
     presets: [
         {
-            label: 'With CallToAction',
+            label: 'With call to action',
             propState: {
-                header: 'With CallToAction',
-                content: 'With CallToAction body',
+                header: 'Saved searches',
+                content: 'Save a search to run it again later from the sidebar.',
                 callToAction: {
-                    label: 'CTA Button',
-                    onClick: () => action('Call to action clicked!'),
+                    label: 'Got it',
+                    onClick: () => action('Got it clicked'),
                 },
                 children: () => null,
             },
         },
         {
-            label: 'With both CallToActions',
+            label: 'With both calls to action',
             propState: {
-                header: 'With both CallToActions',
-                content: 'With both CallToActions body',
+                header: 'Turn on notifications',
+                content: 'Get an email when someone replies to your comments.',
                 callToAction: {
-                    label: 'Primary',
-                    onClick: () => action('Primary call to action clicked!'),
+                    label: 'Turn on',
+                    onClick: () => action('Turn on clicked'),
                 },
                 secondaryCallToAction: {
-                    label: 'Secondary',
-                    onClick: () => action('Secondary call to action clicked!'),
+                    label: 'Not now',
+                    onClick: () => action('Not now clicked'),
                 },
                 children: () => null,
             },

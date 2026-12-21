@@ -1,6 +1,7 @@
 /*
  * Figma file: USWDS Design Kit Beta (Community)
- * Exported by pttrn Export Tokens on October 4, 2026 at 11:17 PM (UTC-04:00)
+ * Figma file key: muTYpHpVZzjAA3wuqomblA, version 2434039416971904455 (last modified 2026-12-17T18:34:31Z)
+ * Exported by ptrn Export Tokens on December 17, 2026 at 1:28 PM (UTC-05:00)
  * Built from the DTCG token files in tokens/ by @ptrn/styles. Edit the tokens, not this file.
  *
  * The "project-theme-dark" mode of "USWDS Theme", complete.
@@ -176,11 +177,11 @@
     /* #-theme/color/disabled/medium */
     --theme-color-disabled-medium: var(--usa-color-white-transparent-50);
     /* #-theme/color/disabled/dark */
-    --theme-color-disabled-dark: var(--usa-color-black-transparent-30);
+    --theme-color-disabled-dark: var(--usa-color-white-transparent-70);
     /* #-theme/color/disabled/darker */
-    --theme-color-disabled-darker: var(--usa-color-black-transparent-20);
+    --theme-color-disabled-darker: var(--usa-color-white-transparent-80);
     /* #-theme/color/disabled/darkest */
-    --theme-color-disabled-darkest: var(--usa-color-black-transparent-10);
+    --theme-color-disabled-darkest: var(--usa-color-white-transparent-90);
     /* #-theme/font-size/sans/3xs */
     --theme-font-size-sans-3xs: var(--usa-font-size-sans-2);
     /* #-theme/font-size/sans/2xs */
@@ -254,17 +255,17 @@
     /* #-theme/font-size/proto/3xl */
     --theme-font-size-proto-3xl: var(--usa-font-size-proto-15);
     /* #-theme/font-weight/thin */
-    --theme-font-weight-thin: "regular";
+    --theme-font-weight-thin: 400;
     /* #-theme/font-weight/light */
-    --theme-font-weight-light: "regular";
+    --theme-font-weight-light: 400;
     /* #-theme/font-weight/normal */
-    --theme-font-weight-normal: "regular";
+    --theme-font-weight-normal: 400;
     /* #-theme/font-weight/semibold */
-    --theme-font-weight-semibold: "extra bold";
+    --theme-font-weight-semibold: 800;
     /* #-theme/font-weight/bold */
-    --theme-font-weight-bold: "extra bold";
+    --theme-font-weight-bold: 800;
     /* #-theme/font-weight/heavy */
-    --theme-font-weight-heavy: "extra bold";
+    --theme-font-weight-heavy: 800;
     /* #-theme/page/background-color */
     --theme-page-background-color: var(--theme-color-ink-reverse);
     /* #-theme/page/text-color */
@@ -282,7 +283,7 @@
     /* #-theme/global/focus-width */
     --theme-global-focus-width: var(--usa-spacing-05);
     /* #-theme/global/focus-style */
-    --theme-global-focus-style: "solid";
+    --theme-global-focus-style: solid;
     /* @-component/accordion/background-color */
     --component-accordion-background-color: var(--theme-body-background-color);
     /* @-component/accordion/font-family */
@@ -360,9 +361,9 @@
     /* @-component/button/padding-y */
     --component-button-padding-y: var(--usa-spacing-105);
     /* @-component/button/padding */
-    --component-button-padding: "medium";
+    --component-button-padding: medium;
     /* @-component/button/size */
-    --component-button-size: "medium";
+    --component-button-size: medium;
     /* @-component/button/radius */
     --component-button-radius: var(--theme-border-radius-md);
     /* @-component/button/border-width */
@@ -419,10 +420,10 @@
     --component-form-font-size: var(--theme-font-size-ui-sm);
     /* @-component/header/font-family */
     --component-header-font-family: var(--usa-font-family-ui);
-    /* @-component/header/max-width */
-    --component-header-max-width: var(--usa-spacing-desktop);
     /* @-component/header/logo/text-width */
     --component-header-logo-text-width: 33px;
+    /* @-component/header/max-width */
+    --component-header-max-width: var(--usa-spacing-desktop);
     /* @-component/header/min-width */
     --component-header-min-width: var(--usa-spacing-desktop);
     /* @-component/icon-list/font-family */
@@ -496,7 +497,7 @@
     /* @-component/link/active-color */
     --component-link-active-color: var(--theme-color-ink);
     /* @-component/link/visited-color */
-    --component-link-visited-color: var(--usa-color-violet-30v);
+    --component-link-visited-color: var(--theme-color-primary-darkest);
     /* @-component/link/reverse-color */
     --component-link-reverse-color: var(--usa-color-blue-warm-30v);
     /* @-component/link/reverse-hover-color */
@@ -630,7 +631,7 @@
     /* @-component/table/background-color */
     --component-table-background-color: var(--theme-body-background-color);
     /* @-component/table/border-color */
-    --component-table-border-color: var(--theme-color-ink);
+    --component-table-border-color: var(--usa-color-gray-50);
     /* @-component/table/header-background-color */
     --component-table-header-background-color: var(--theme-color-base-lighter);
     /* @-component/table/header-text-color */
@@ -642,7 +643,7 @@
     /* @-component/table/sorted-icon-color */
     --component-table-sorted-icon-color: var(--theme-color-ink);
     /* @-component/table/sorted-stripe-background-color */
-    --component-table-sorted-stripe-background-color: var(--usa-color-blue-cool-10v);
+    --component-table-sorted-stripe-background-color: var(--usa-color-blue-cool-90);
     /* @-component/table/stripe-background-color */
     --component-table-stripe-background-color: var(--theme-color-base-lightest);
     /* @-component/table/stripe-text-color */

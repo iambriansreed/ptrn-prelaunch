@@ -9,8 +9,27 @@ export type DatePickerFieldProps = ComposedFieldProps<DatePickerProps>;
  *
  * This component takes properties from the FormField and DatePicker components.
  *
+ * @example
+ *     import { DatePickerField } from '@ptrn/react/DatePickerField';
+ *
+ *     () => {
+ *         const [value, setValue] = useState<string>();
+ *
+ *         return (
+ *             <div style={{ width: 320 }}>
+ *                 <DatePickerField
+ *                     helperText="Type the date as mm/dd/yyyy, or pick it from the calendar."
+ *                     label="Start date"
+ *                     name="start-date"
+ *                     onChange={setValue}
+ *                     value={value}
+ *                 />
+ *             </div>
+ *         );
+ *     };
+ *
  * @name DatePickerField
- * @phase UXReview
+ * @phase Stable
  *
  * @generated
  */
@@ -34,7 +53,11 @@ export function DatePickerField({
             required={controlProps.required}
             style={style}
         >
-            <DatePicker {...propsWithAria({ id, controlProps, errorMessage, helperText })} />
+            {/* An error marks the control invalid: aria-invalid on what the label names, and the error style. */}
+            <DatePicker
+                {...propsWithAria({ id, controlProps, errorMessage, helperText })}
+                invalid={controlProps.invalid || !!errorMessage}
+            />
         </Field>
     );
 }

@@ -5,7 +5,7 @@ import { hasNoBasicA11yIssues } from '-/rtl/hasNoBasicA11yIssues';
 import { describeBehaviors } from '-/rtl/spec';
 import { render, screen } from '-/rtl/util';
 
-const tag = () => document.querySelector('[data-pttrn="tag"]') as HTMLElement;
+const tag = () => document.querySelector('[data-ptrn="tag"]') as HTMLElement;
 
 describe('Tag (RTL)', () => {
     it('renders', () => {

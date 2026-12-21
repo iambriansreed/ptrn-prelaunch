@@ -1,7 +1,6 @@
 import { Button } from '@ptrn/react/Button/Button';
 import { useId } from '@ptrn/react/hooks/useId';
 import { ComponentExampleRenderProps, TypePropertyDemo } from '@ptrn/react/utils/demo';
-import { randomString } from '@ptrn/react/utils/random';
 import { resetComponentContext, updateComponentContext, useComponentContext } from 'src/components/ComponentProvider';
 import { ErrorBoundary } from 'src/components/ErrorBoundary';
 import { components, typesMeta } from 'src/meta';
@@ -35,9 +34,9 @@ export function ComponentRender({ overrideState, variant }: ComponentRenderProps
         ...mergedState,
     };
 
-    // change any id props to a random string
+    // Give any id props an id of this example's own: from useId, so a prerendered page hydrates with the same ids.
     Object.keys(renderProps).forEach((key) => {
-        if (key === 'id' || key.endsWith('Id')) renderProps[key] = `example-${randomString()}`;
+        if (key === 'id' || key.endsWith('Id')) renderProps[key] = `example-${id}-${key}`;
     });
 
     return (
@@ -83,8 +82,8 @@ function convertIconProps(props: TypePropertyDemo[], propState: Record<string, a
                 // no property meta, return the value as is
                 if (!propertyMeta) return [key, value];
 
-                // handle PttrnIcon type
-                if (propertyMeta.type === 'PttrnIcon') {
+                // handle PtrnIcon type
+                if (propertyMeta.type === 'PtrnIcon') {
                     if (isIconName(value)) {
                         return [
                             [`${key}:icon-name`, value],
@@ -99,7 +98,7 @@ function convertIconProps(props: TypePropertyDemo[], propState: Record<string, a
                     const properties = typesMeta.find((t) => t.name === propertyMeta.arrayType)?.properties;
 
                     // if no properties or no icon type props, return value as is
-                    if (!properties || properties.every((p) => p.type !== 'PttrnIcon')) return [key, value];
+                    if (!properties || properties.every((p) => p.type !== 'PtrnIcon')) return [key, value];
 
                     // convert icon props in each object of the array
                     return [key, value.map((v: any) => convertIconProps(properties, v))];

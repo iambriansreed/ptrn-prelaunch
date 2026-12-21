@@ -5,12 +5,17 @@ import { handleKeyDown } from '-/utils/handleKeyDown';
 export const MINUTE_BOUNDS = { min: 0, max: 59 } as const;
 export const HOUR_BOUNDS = { min: 1, max: 12 } as const;
 
+/** What a segment shows while the value is empty or not a time. */
 export const NUMBER_PLACEHOLDER = '--' as const;
 
 export type TimePickerType = 'hours' | 'meridiem' | 'minutes';
 
 export type TimePickerSegmentProps<T extends string> = {
     disabled?: boolean;
+    /** Marks the segment aria-invalid, so it is announced as invalid when it takes focus. */
+    invalid?: boolean;
+    /** The segment's id. Defaults to name; the TimePicker passes its own id so two pickers never share one. */
+    id?: string;
     name: string;
     readOnly?: boolean;
     value?: T;
@@ -27,6 +32,8 @@ export type TimePickerSegmentProps<T extends string> = {
  */
 export function TimePickerSegment<T extends string>({
     disabled,
+    invalid,
+    id,
     name,
     readOnly,
     value: valueProp,
@@ -36,17 +43,20 @@ export function TimePickerSegment<T extends string>({
 }: TimePickerSegmentProps<T>) {
     const ref = useRef<HTMLElement | null>(null);
 
+    // Selects the text a tick later, so the next digit replaces it. Only while the segment still has focus: selecting
+    // text also sends key presses there, so a late selection would pull typing back from the next segment.
     const selectAll = (element: HTMLElement | null = ref.current) => {
         if (!element) return;
         setTimeout(() => {
-            window.getSelection()?.selectAllChildren(element);
+            const root = element.getRootNode() as Document | ShadowRoot;
+            if (root.activeElement === element) window.getSelection()?.selectAllChildren(element);
         }, 10);
     };
 
     const valueToContent = useCallback(
         (value: number | string | undefined) => {
-            if (kind === 'meridiem') return value?.toString() || 'AM';
-            if (typeof value === 'undefined') return NUMBER_PLACEHOLDER;
+            if (typeof value === 'undefined' || value === '') return NUMBER_PLACEHOLDER;
+            if (kind === 'meridiem') return value.toString();
             const boundedValue = bound({
                 num: value,
                 rollover: true,
@@ -68,17 +78,23 @@ export function TimePickerSegment<T extends string>({
     const handleIncrement = useCallback(
         (increment: number) => {
             const currentValue = ref.current?.textContent;
+            // A placeholder has nothing to step from, so ArrowUp starts at the first value and ArrowDown at the last,
+            // as a native time input does.
+            const empty = currentValue === NUMBER_PLACEHOLDER;
 
             if (kind === 'meridiem') {
-                const nextMeridiem = currentValue === 'AM' ? 'PM' : 'AM';
+                const nextMeridiem = empty ? (increment > 0 ? 'AM' : 'PM') : currentValue === 'AM' ? 'PM' : 'AM';
                 onChange(nextMeridiem as T);
                 return;
             }
-            const nextValue = bound({
-                num: Number(currentValue) + increment,
-                rollover: true,
-                ...(kind === 'minutes' ? MINUTE_BOUNDS : HOUR_BOUNDS),
-            })
+            const bounds = kind === 'minutes' ? MINUTE_BOUNDS : HOUR_BOUNDS;
+            const nextValue = (
+                empty
+                    ? increment > 0
+                        ? bounds.min
+                        : bounds.max
+                    : bound({ num: Number(currentValue) + increment, rollover: true, ...bounds })
+            )
                 .toString()
                 .padStart(2, '0');
 
@@ -94,7 +110,7 @@ export function TimePickerSegment<T extends string>({
 
     const handleInputKeyDown = useCallback(
         (event: React.KeyboardEvent) => {
-            // Prevent default behavior for all keys - we handle them manually
+            // Prevent default behavior for all keys: we handle them manually
             if (
                 handleKeyDown({
                     ArrowRight: () => {
@@ -113,9 +129,17 @@ export function TimePickerSegment<T extends string>({
                         handleIncrement(-1);
                         event.preventDefault();
                     },
-                    Enter: () => ref.current?.blur(),
+                    // The segment is contenteditable: without preventDefault, Enter inserts a line break and Backspace
+                    // edits the text React renders (or, at the start of the segment, the node before it).
+                    Enter: () => {
+                        ref.current?.blur();
+                        event.preventDefault();
+                    },
                     Escape: () => ref.current?.blur(),
-                    Backspace: () => onChange(null),
+                    Backspace: () => {
+                        onChange(null);
+                        event.preventDefault();
+                    },
                     Tab: () => {
                         // do nothing
                     },
@@ -143,7 +167,9 @@ export function TimePickerSegment<T extends string>({
             if (!/^\d$/.test(event.key)) return;
 
             let nextNumber = Number(event.key);
-            const currentValue = ref.current?.textContent;
+            // A placeholder holds no digits yet, so the minutes take a leading zero as they would from 00.
+            const text = ref.current?.textContent;
+            const currentValue = text === NUMBER_PLACEHOLDER ? '' : text;
 
             const addToExisting =
                 (kind === 'hours' && currentValue === '01' && nextNumber < 3) ||
@@ -181,6 +207,7 @@ export function TimePickerSegment<T extends string>({
     return (
         <span
             aria-disabled={!!disabled}
+            aria-invalid={invalid || undefined}
             aria-label={kind}
             aria-readonly={readOnly}
             aria-valuemax={kind === 'hours' ? 12 : kind === 'minutes' ? 59 : undefined}
@@ -190,7 +217,7 @@ export function TimePickerSegment<T extends string>({
             data-input
             data-type={kind}
             data-value={valueProp || undefined}
-            id={`${name}`}
+            id={id || name}
             inputMode={kind === 'meridiem' ? 'text' : 'numeric'}
             onBlur={handleBlur}
             onClick={() => {

@@ -45,13 +45,14 @@ export type MenuProps<As extends ElementType = ElementType> = CommonProps<'id' |
  *     import { Menu } from '@ptrn/react/Menu';
  *
  *     <Menu>
- *         <ListItem label="List Item" />
- *         <ListItem label="List Item" />
- *         <ListItem label="List Item" />
+ *         <ListItem label="Item 1" />
+ *         <ListItem label="Item 2" />
+ *         <ListItem label="Item 3" />
  *     </Menu>;
  *
  * @name Menu
  * @phase Stable
+ * @ptrnOnly
  */
 export function Menu({ as, innerRef, id: idProp, children, owner, label, ...props }: ElementProps<MenuProps, 'div'>) {
     const menuId = useId(idProp);
@@ -62,8 +63,8 @@ export function Menu({ as, innerRef, id: idProp, children, owner, label, ...prop
         <As
             {...props}
             aria-label={label || undefined}
-            data-pttrn-owner={owner || undefined}
-            data-pttrn-utility="menu"
+            data-ptrn-owner={owner || undefined}
+            data-ptrn-utility="menu"
             id={menuId}
             ref={innerRef}
             style={{ ...props.style, width: props.width }}

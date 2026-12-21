@@ -8,14 +8,14 @@ import { describeBehaviors } from '-/rtl/spec';
 import { render, screen } from '-/rtl/util';
 
 const icon = <svg data-testid="icon" />;
-const fab = () => document.querySelector('[data-pttrn="fab"]') as HTMLElement;
+const fab = () => document.querySelector('[data-ptrn="fab"]') as HTMLElement;
 const tooltip = () => document.querySelector('[role="tooltip"]') as HTMLElement | null;
 
 describe('Fab (RTL)', () => {
     it('renders', () => {
-        render(<Fab label="Example label" placement="bottom-right" variant="neutral" />);
+        render(<Fab label="Quick action" placement="bottom-right" variant="neutral" />);
 
-        expect(screen.getByLabelText('Example label')).toBeInTheDocument();
+        expect(screen.getByLabelText('Quick action')).toBeInTheDocument();
     });
 });
 

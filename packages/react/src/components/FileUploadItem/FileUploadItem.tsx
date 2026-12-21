@@ -1,6 +1,6 @@
 import './file-upload-item.scss';
 import { SvgDelete } from '@ptrn/icons/Delete';
-import { SvgDraft } from '@ptrn/icons/Draft';
+import { SvgFilePresent } from '@ptrn/icons/FilePresent';
 import { Button } from '-/components/Button';
 import { InlineAlert } from '-/components/InlineAlert';
 import { ProgressBar } from '-/components/ProgressBar';
@@ -31,12 +31,15 @@ export type FileUploadItemProps = FileEntry & {
  *     import { FileUploadItem } from '@ptrn/react/FileUploadItem';
  *
  *     <FileUploadItem
- *         fileName="dunder-mifflin-paper-co.jpg"
- *         fileSize="1.43 mb"
- *         status="Uploading"
- *         onCancel={() => sendSnackbar('Cancel item clicked!')}
+ *         id="team-photo"
+ *         fileName="team-photo.jpg"
+ *         fileSize={1.43}
+ *         status="uploading"
+ *         progress={40}
+ *         onCancel={() => sendSnackbar('Upload cancelled.')}
  *     />;
  *
+ * @uswds File input
  * @name FileUploadItem
  * @phase Stable
  */
@@ -52,16 +55,19 @@ export function FileUploadItem({
     const subText = [fileSizeFormat(fileSize), status].filter(Boolean).join(' • ');
 
     return (
-        <div data-pttrn="file-upload-item">
+        <div data-ptrn="file-upload-item">
             <div data-row>
                 <div data-icon>
-                    <SvgDraft />
+                    <SvgFilePresent aria-hidden />
                 </div>
                 <div data-info>
                     <Truncated data-file-name>{fileName}</Truncated>
                     <span data-file-details>{subText}</span>
                 </div>
                 <Button
+                    // Each item in a list has a cancel button; the name says which file it cancels, starting with the
+                    // visible tooltip text so voice control still matches it.
+                    aria-label={`${onCancelToolTip || 'Cancel'} ${fileName}`}
                     icon={<SvgDelete />}
                     iconOnly
                     label={onCancelToolTip || 'Cancel'}

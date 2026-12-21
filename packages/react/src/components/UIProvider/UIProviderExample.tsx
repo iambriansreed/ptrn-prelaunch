@@ -9,23 +9,59 @@ export const UIProviderExample: ComponentExample<UIProviderProps> = {
     presets,
     sections: [
         {
-            title: 'Theme Switching',
+            title: 'Starting theme',
             content: ({ Syntax }) => (
                 <div style={{}}>
                     <Syntax
-                        code={`// Example usage of theme switching
-import { useContext } from 'react';
-import { useUIContext } from '-/hooks/useUIContext';
+                        code={`// Start on the theme the user chose on an earlier visit. setTheme changes it after.
+import { ReactNode } from 'react';
+import { UIProvider } from '@ptrn/react/UIProvider';
+import { COLOR_THEMES, ColorTheme } from '@ptrn/react/utils/uiContext';
+
+const saved = localStorage.getItem('theme') as ColorTheme | null;
+
+export function App({ children }: { children: ReactNode }) {
+    return (
+        <UIProvider defaultTheme={saved && COLOR_THEMES.includes(saved) ? saved : 'default'}>
+            {children}
+        </UIProvider>
+    );
+}`}
+                        language="typescript"
+                    />
+                </div>
+            ),
+        },
+        {
+            title: 'Theme switching',
+            content: ({ Syntax }) => (
+                <div style={{}}>
+                    <Syntax
+                        code={`// A theme menu and a dark mode button. Every theme has a dark version, so the button keeps the colors.
+import { Button } from '@ptrn/react/Button';
+import { useUIContext } from '@ptrn/react/hooks/useUIContext';
+import { Select } from '@ptrn/react/Select';
+import { LIGHT_THEMES, LightTheme, isDarkTheme, lightThemeOf, withDarkMode } from '@ptrn/react/utils/uiContext';
+
+const THEME_OPTIONS = LIGHT_THEMES.map((name) => ({ id: name, label: name, value: name }));
 
 export function ThemeSwitcher() {
-    const {theme, setTheme} = useUIContext();
+    const { theme, setTheme } = useUIContext();
+    const dark = isDarkTheme(theme);
 
     return (
-        <div>
-            <p>Current theme: {theme}</p>
-            <button onClick={() => setTheme('default')}>Default</button>
-            <button onClick={() => setTheme('project-theme')}>Project</button>
-            <button onClick={() => setTheme('project-theme-dark')}>Project dark</button>
+        <div style={{ display: 'flex', gap: 8 }}>
+            <Select
+                aria-label="Theme"
+                onChange={(value) => setTheme(withDarkMode(value as LightTheme, dark))}
+                options={THEME_OPTIONS}
+                value={lightThemeOf(theme)}
+            />
+            <Button
+                label={dark ? 'Light mode' : 'Dark mode'}
+                onClick={() => setTheme(withDarkMode(theme, !dark))}
+                variant="secondary"
+            />
         </div>
     );
 }`}
@@ -35,13 +71,12 @@ export function ThemeSwitcher() {
             ),
         },
         {
-            title: 'Responsive Helpers',
+            title: 'Responsive helpers',
             content: ({ Syntax }) => (
                 <div style={{}}>
                     <Syntax
                         code={`// Example usage of isMobile, isTablet, and isDesktop
-import { useContext } from 'react';
-import { useUIContext } from '-/hooks/useUIContext';
+import { useUIContext } from '@ptrn/react/hooks/useUIContext';
 
 export function ResponsiveComponent() {
     const {isMobile, isTablet, isDesktop} = useUIContext();

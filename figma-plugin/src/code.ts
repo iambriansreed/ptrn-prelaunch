@@ -4,7 +4,7 @@ declare const PLUGIN_VERSION: string;
 const WINDOW_WIDTH = 320;
 
 figma.showUI(__html__, {
-    title: 'pttrn - Export Tokens',
+    title: 'ptrn - Export Tokens',
     themeColors: true,
     width: WINDOW_WIDTH,
     height: 120,
@@ -13,6 +13,11 @@ figma.showUI(__html__, {
 interface Value {
     text: string;
     refs: string[];
+    /**
+     * The token for the token files when the CSS text is not the variable's own value: a STRING variable's token is the
+     * string as Figma holds it ("extra bold"), while the stylesheet gets its CSS (`800`).
+     */
+    token?: { $type: string; $value: unknown };
 }
 
 interface Prop {
@@ -57,6 +62,8 @@ interface TokenFile {
     text: string;
 }
 
+// CSS font weights by name, keyed without spaces or hyphens: the common weight names of CSS Fonts Level 4, which the
+// design token format's fontWeight names follow. packages/styles/scripts/dtcg.ts keeps the same table.
 const WEIGHTS: Record<string, number> = {
     thin: 100,
     hairline: 100,
@@ -72,9 +79,33 @@ const WEIGHTS: Record<string, number> = {
     bold: 700,
     extrabold: 800,
     ultrabold: 800,
-    heavy: 800,
     black: 900,
+    heavy: 900,
+    extrablack: 950,
+    ultrablack: 950,
 };
+
+/** A weight name's CSS number, or undefined: "Extra Bold", "extra-bold" and "extrabold" are all 800. */
+function weightOf(name: string): number | undefined {
+    const key = name.toLowerCase().replace(/[\s-]+/g, '');
+    return Object.prototype.hasOwnProperty.call(WEIGHTS, key) ? WEIGHTS[key] : undefined;
+}
+
+// A font weight variable holds a Figma style name ("bold"), and `font-weight` only takes a number, so the stylesheet
+// gets the number. A name that is not a weight is an error rather than a guess.
+function fontWeight(name: string) {
+    const weight = weightOf(name);
+    if (weight === undefined) throw new Error(`unknown font weight "${name}"`);
+    return weight;
+}
+
+// A STRING that is a plain CSS identifier is written without quotes, so it works as a keyword: `outline-style` takes
+// `solid`, not `"solid"`. packages/styles/scripts/dtcg.ts uses the same pattern.
+const PLAIN_IDENTIFIER = /^[a-z][a-z-]*$/;
+
+// Whether a variable or style property is a font family or weight, by its Figma and CSS names: a variable called
+// "font-family/sans", or a text style's "(font weight)" property.
+const isAbout = (what: 'family' | 'weight', names: string) => new RegExp(`font[-\\s/]?${what}`, 'i').test(names);
 
 const IMAGE_DIR = 'images';
 
@@ -84,6 +115,8 @@ const IMAGE_DIR = 'images';
 const DEFAULT_THEME_COLLECTION = 'USWDS Theme';
 const THEME_SETTING = 'themeCollection';
 const NO_THEME = 'none';
+/** The link to this Figma file, pasted in the panel and stored in the file, so the manifest can record its key. */
+const FILE_LINK_SETTING = 'fileLink';
 const BASE_FILE = 'tokens.css';
 const THEME_DIR = 'themes';
 
@@ -116,6 +149,33 @@ function readThemeSetting() {
         return figma.root.getPluginData(THEME_SETTING);
     } catch {
         return '';
+    }
+}
+
+/**
+ * The key of a Figma file from its link (`figma.com/design/<key>/…`, `/file/`, `/proto/` or `/board/`) or the bare key.
+ * Null when the text is neither.
+ */
+function fileKeyFrom(text: string): string | null {
+    const trimmed = text.trim();
+    const fromLink = trimmed.match(/figma\.com\/(?:design|file|proto|board)\/([A-Za-z0-9]{10,})/);
+    if (fromLink) return fromLink[1];
+    return /^[A-Za-z0-9]{10,}$/.test(trimmed) ? trimmed : null;
+}
+
+function readFileLink() {
+    try {
+        return figma.root.getPluginData(FILE_LINK_SETTING);
+    } catch {
+        return '';
+    }
+}
+
+function saveFileLink(value: string) {
+    try {
+        figma.root.setPluginData(FILE_LINK_SETTING, value);
+    } catch {
+        // A view-only file cannot store plugin data; the link still applies to this export.
     }
 }
 
@@ -264,7 +324,7 @@ function parseFontStyle(style: string | undefined) {
     const key = (style ?? '').toLowerCase().replace(/[\s-]+/g, '');
     return {
         italic: /italic|oblique/.test(key),
-        weight: WEIGHTS[key.replace(/italic|oblique/g, '')] ?? 400,
+        weight: weightOf(key.replace(/italic|oblique/g, '')) ?? 400,
     };
 }
 
@@ -285,7 +345,14 @@ const yieldToUi = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
 
 const send = (label: string, fraction: number) => figma.ui.postMessage({ type: 'EXPORT_PROGRESS', label, fraction });
 
-async function buildStylesheet(themeCollectionId: string | null): Promise<{
+/**
+ * Builds every output. `figmaFileKey` is the file's key when it is known (from the plugin API, which only gives it to
+ * private plugins, or from the link pasted in the panel); the manifest and the stylesheet header then record it.
+ */
+async function buildStylesheet(
+    themeCollectionId: string | null,
+    figmaFileKey: string | null = null,
+): Promise<{
     css: string;
     files: CssFile[];
     tokenFiles: TokenFile[];
@@ -363,7 +430,7 @@ async function buildStylesheet(themeCollectionId: string | null): Promise<{
         return { text: text ?? literal, refs };
     }
 
-    async function variableValue({ variable }: Entry, modeId: string): Promise<Value | null> {
+    async function variableValue({ variable, name }: Entry, modeId: string): Promise<Value | null> {
         const raw = variable.valuesByMode[modeId];
         if (raw === undefined) return null;
 
@@ -378,8 +445,19 @@ async function buildStylesheet(themeCollectionId: string | null): Promise<{
                 return { text: rgb(raw as RGBA), refs };
             case 'FLOAT':
                 return { text: isUnitless(variable) ? num(raw as number) : px(raw as number), refs };
-            case 'STRING':
-                return { text: JSON.stringify(raw), refs };
+            case 'STRING': {
+                const value = raw as string;
+                const names = `${variable.name} ${name}`;
+                if (isAbout('family', names)) {
+                    return { text: JSON.stringify(value), refs, token: { $type: 'fontFamily', $value: value } };
+                }
+                if (isAbout('weight', names)) {
+                    return { text: num(fontWeight(value)), refs, token: { $type: 'fontWeight', $value: value } };
+                }
+                // No DTCG type fits a plain string (a size name, a focus style); `string` is ptrn's extension.
+                const text = PLAIN_IDENTIFIER.test(value) ? value : JSON.stringify(value);
+                return { text, refs, token: { $type: 'string', $value: value } };
+            }
             default:
                 return { text: String(raw), refs };
         }
@@ -897,7 +975,7 @@ async function buildStylesheet(themeCollectionId: string | null): Promise<{
         interface TokenJson {
             $type?: string;
             $value: unknown;
-            $extensions: { pttrn: { css: string; figma: string } };
+            $extensions: { ptrn: { css: string; figma: string } };
         }
         interface Json {
             [key: string]: Json | TokenJson;
@@ -987,16 +1065,19 @@ async function buildStylesheet(themeCollectionId: string | null): Promise<{
             }
             const pixels = text.match(/^(-?\d*\.?\d+)px$/);
             if (pixels) return { $type: 'dimension', $value: dimension(pixels[1]) };
-            if (/^-?\d*\.?\d+$/.test(text)) return { $type: 'number', $value: Number(text) };
+            const names = `${prop.comment} ${prop.name}`;
+            // A FLOAT scoped to font weight, or a text style's "(font weight)" property, is a weight, not a plain number.
+            if (/^-?\d*\.?\d+$/.test(text)) {
+                return { $type: isAbout('weight', names) ? 'fontWeight' : 'number', $value: Number(text) };
+            }
             if (text === 'true' || text === 'false') return { $type: 'boolean', $value: text === 'true' };
+            // STRING variables carry their token (Value.token), so a bare word here is a text style's `normal` or
+            // `underline`, or a grid alignment, which have no DTCG form; only quoted text is a string.
             const quoted = text.match(/^"(.*)"$/);
             if (quoted) {
-                // A variable named "font-family/sans" or a text style's "(font family)" property.
-                const about = (what: string) =>
-                    new RegExp(`font[-\\s/]?${what}`, 'i').test(`${prop.comment} ${prop.name}`);
-                if (about('family')) return { $type: 'fontFamily', $value: quoted[1] };
-                if (about('weight')) return { $type: 'fontWeight', $value: quoted[1] };
-                // No DTCG type fits a plain string (a size name, a focus style); `string` is pttrn's extension.
+                if (isAbout('family', names)) return { $type: 'fontFamily', $value: quoted[1] };
+                if (isAbout('weight', names)) return { $type: 'fontWeight', $value: quoted[1] };
+                // No DTCG type fits a plain string (a size name, a focus style); `string` is ptrn's extension.
                 return { $type: 'string', $value: quoted[1] };
             }
             const layers = text.split(/,(?![^(]*\))/).map((layer) => {
@@ -1038,7 +1119,7 @@ async function buildStylesheet(themeCollectionId: string | null): Promise<{
             const root: Json = {};
             for (const prop of collection.props) {
                 const value = mode && mode !== collection.defaultMode ? prop.modes.get(mode) || prop.def : prop.def;
-                const token = toToken(value.text, prop);
+                const token = value.token ? Object.assign({}, value.token) : toToken(value.text, prop);
                 if (!token) {
                     skip(prop);
                     continue;
@@ -1046,7 +1127,7 @@ async function buildStylesheet(themeCollectionId: string | null): Promise<{
                 const placed = place(
                     root,
                     pathOf(collection, prop).split('.'),
-                    Object.assign(token, { $extensions: { pttrn: { css: prop.name, figma: prop.comment } } }),
+                    Object.assign(token, { $extensions: { ptrn: { css: prop.name, figma: prop.comment } } }),
                 );
                 if (!placed) skip(prop);
             }
@@ -1086,8 +1167,11 @@ async function buildStylesheet(themeCollectionId: string | null): Promise<{
             text: json({
                 source: {
                     figmaFile: figma.root.name,
+                    ...(figmaFileKey
+                        ? { figmaFileKey, figmaFileUrl: `https://www.figma.com/design/${figmaFileKey}` }
+                        : {}),
                     exportedAt,
-                    exporter: 'pttrn Export Tokens',
+                    exporter: 'ptrn Export Tokens',
                     pluginVersion: PLUGIN_VERSION,
                 },
                 collections: manifestCollections,
@@ -1096,7 +1180,11 @@ async function buildStylesheet(themeCollectionId: string | null): Promise<{
     }
 
     const images = Array.from(imageFiles.values());
-    const generated = [`Figma file: ${figma.root.name}`, `Generated by pttrn Export Tokens on ${exportedAt}`];
+    const generated = [
+        `Figma file: ${figma.root.name}`,
+        ...(figmaFileKey ? [`Figma file key: ${figmaFileKey}`] : []),
+        `Generated by ptrn Export Tokens on ${exportedAt}`,
+    ];
     const header = [
         ...generated,
         '',
@@ -1246,6 +1334,8 @@ interface UiMessage {
     height?: number;
     /** The theme collection to use: an id, null for none, or absent to use the saved or detected one. */
     themeCollection?: string | null;
+    /** The link to this Figma file, or absent to use the saved one. An empty string clears it. */
+    fileLink?: string;
 }
 
 figma.ui.onmessage = async (message: UiMessage) => {
@@ -1268,7 +1358,12 @@ figma.ui.onmessage = async (message: UiMessage) => {
             saveThemeSetting(themeCollection ?? NO_THEME);
         }
 
-        const result = await buildStylesheet(themeCollection);
+        if (message.fileLink !== undefined) saveFileLink(message.fileLink.trim());
+        const fileLink = message.fileLink !== undefined ? message.fileLink.trim() : readFileLink();
+        // The plugin API gives the key only to private plugins; otherwise it comes from the pasted link.
+        const figmaFileKey = figma.fileKey || fileKeyFrom(fileLink);
+
+        const result = await buildStylesheet(themeCollection, figmaFileKey);
         figma.ui.postMessage({
             type: 'EXPORT_RESULT',
             ...result,
@@ -1277,6 +1372,10 @@ figma.ui.onmessage = async (message: UiMessage) => {
             fileName: slug(figma.root.name) || 'tokens',
             imageDir: IMAGE_DIR,
             figmaFile: figma.root.name,
+            fileLink,
+            figmaFileKey,
+            // A key from the plugin API needs no link, so the panel can hide the field.
+            fileKeyFromApi: Boolean(figma.fileKey),
         });
     } catch (error) {
         figma.ui.postMessage({ type: 'EXPORT_ERROR', message: errorMessage(error) });

@@ -8,8 +8,7 @@
  * - A component with a spec has a React suite that registers its behaviors with `describeBehaviors`.
  * - A Web Component in `@ptrn/web` requires a spec for its React counterpart and a Playwright suite that registers the
  *   behaviors with `describeBehaviors`, so the two implementations are held to the same cases.
- *
- * Stable components without a spec are listed, not failed, until every one has one.
+ * - Every Stable component has a spec. A component cannot reach Stable without its behavior contract.
  */
 import fs from 'fs';
 import path from 'path';
@@ -22,34 +21,39 @@ const componentsDir = path.resolve('./src/components');
 const webComponentsDir = path.resolve('../web/src/components');
 const webTestsDir = path.resolve('../web/tests');
 
-const kebab = (name: string) => name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
+/** The Web Component file name, as the @ptrn/web scaffold makes it: an acronym stays one word (OTPInput is otp-input). */
+const kebab = (name: string) =>
+    name
+        .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
+        .replace(/([A-Z])([A-Z][a-z])/g, '$1-$2')
+        .toLowerCase();
 
 function checkSpec(name: string, spec: ComponentSpec | undefined, errors: string[]) {
     const where = `${name}/spec.ts`;
-    if (!spec) return errors.push(`❌ ${where} does not export \`spec\``);
-    if (spec.name !== name) errors.push(`❌ ${where} is named "${spec.name}", not "${name}"`);
-    if (!spec.summary?.trim()) errors.push(`❌ ${where} has no summary`);
-    if (!spec.anatomy?.length) errors.push(`❌ ${where} lists no anatomy`);
-    if (!spec.behaviors?.length) errors.push(`❌ ${where} lists no behaviors`);
+    if (!spec) return errors.push(`${where} does not export \`spec\``);
+    if (spec.name !== name) errors.push(`${where} is named "${spec.name}", not "${name}"`);
+    if (!spec.summary?.trim()) errors.push(`${where} has no summary`);
+    if (!spec.anatomy?.length) errors.push(`${where} lists no anatomy`);
+    if (!spec.behaviors?.length) errors.push(`${where} lists no behaviors`);
     for (const key of ['roles', 'labels', 'focus'] as const) {
-        if (!spec.accessibility?.[key]?.trim()) errors.push(`❌ ${where} accessibility.${key} is empty`);
+        if (!spec.accessibility?.[key]?.trim()) errors.push(`${where} accessibility.${key} is empty`);
     }
     const ids = new Set<string>();
     for (const behavior of spec.behaviors ?? []) {
         if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(behavior.id)) {
-            errors.push(`❌ ${where} behavior id "${behavior.id}" is not kebab-case`);
+            errors.push(`${where} behavior id "${behavior.id}" is not kebab-case`);
         }
-        if (ids.has(behavior.id)) errors.push(`❌ ${where} lists "${behavior.id}" twice`);
+        if (ids.has(behavior.id)) errors.push(`${where} lists "${behavior.id}" twice`);
         ids.add(behavior.id);
-        if (!behavior.description?.trim()) errors.push(`❌ ${where} behavior "${behavior.id}" has no description`);
+        if (!behavior.description?.trim()) errors.push(`${where} behavior "${behavior.id}" has no description`);
     }
     for (const part of spec.anatomy ?? []) {
         if (!part.part?.trim() || !part.description?.trim())
-            errors.push(`❌ ${where} has an anatomy entry without a part or description`);
+            errors.push(`${where} has an anatomy entry without a part or description`);
     }
     for (const key of spec.keyboard ?? []) {
         if (!key.keys?.length || !key.description?.trim())
-            errors.push(`❌ ${where} has a keyboard entry without keys or a description`);
+            errors.push(`${where} has a keyboard entry without keys or a description`);
     }
 }
 
@@ -75,7 +79,7 @@ async function main() {
 
         const suite = path.join(dir, `${name}.rtl.test.tsx`);
         if (!usesBehaviors(suite)) {
-            errors.push(`❌ ${name} has a spec but ${name}.rtl.test.tsx does not call describeBehaviors(spec, …)`);
+            errors.push(`${name} has a spec but ${name}.rtl.test.tsx does not call describeBehaviors(spec, ...)`);
         }
     }
 
@@ -84,27 +88,27 @@ async function main() {
             if (!dirent.isDirectory()) continue;
             const name = dirent.name;
             if (!fs.existsSync(path.join(componentsDir, name, 'spec.ts'))) {
-                errors.push(`❌ @ptrn/web has ${name} but @ptrn/react has no ${name}/spec.ts; write the spec first`);
+                errors.push(`@ptrn/web has ${name} but @ptrn/react has no ${name}/spec.ts; write the spec first`);
             }
             const suite = path.join(webTestsDir, `${kebab(name)}.spec.ts`);
             if (!usesBehaviors(suite)) {
                 errors.push(
-                    `❌ @ptrn/web has ${name} but tests/${kebab(name)}.spec.ts does not call describeBehaviors(spec, …)`,
+                    `@ptrn/web has ${name} but tests/${kebab(name)}.spec.ts does not call describeBehaviors(spec, ...)`,
                 );
             }
         }
     }
 
     console.log(`${withSpec.length} components have a spec: ${withSpec.join(', ') || 'none'}`);
-    if (stableWithout.length) {
-        console.log(`${stableWithout.length} Stable components have none yet: ${stableWithout.join(', ')}`);
-    }
+    stableWithout.forEach((name) =>
+        errors.push(`${name} is Stable but has no spec.ts; write its spec and register the behaviors in its suite`),
+    );
 
     if (errors.length) {
         errors.forEach((error) => console.error(error));
         process.exit(1);
     }
-    console.log('✅ specs are consistent with their suites');
+    console.log('Specs are consistent with their suites.');
 }
 
 main();

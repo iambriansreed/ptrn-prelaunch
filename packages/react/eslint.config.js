@@ -9,6 +9,12 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import globals from 'globals';
 import tsEslint from 'typescript-eslint';
 
+// eslint-disable-next-line no-restricted-imports -- the rule is shared by every package's config
+import ptrnDemos from '../../scripts/eslint/no-native-controls.mjs';
+
+// eslint-disable-next-line no-restricted-imports -- the rule is shared by every package's config
+import ptrn from '../../scripts/eslint/unique-exported-type-names.mjs';
+
 export default defineConfig([
     {
         files: ['src/**/*.{ts,tsx}', 'build.ts', '.scripts/**/*', 'eslint.config.js'],
@@ -32,9 +38,9 @@ export default defineConfig([
     jsxA11y.flatConfigs.recommended,
     eslintConfigPrettier,
     cspellESLintPluginRecommended,
-    globalIgnores(['node_modules/**', '.github', 'dist/', '*/.tmp/']),
+    globalIgnores(['node_modules/**', '.github', 'dist/', '**/.tmp/']),
     {
-        plugins: { 'react-hooks': reactHooks },
+        plugins: { 'react-hooks': reactHooks, ptrn },
 
         rules: {
             'no-restricted-imports': [
@@ -97,10 +103,21 @@ export default defineConfig([
             'import/named': 'off',
             'import/order': ['warn', { alphabetize: { order: 'asc' } }],
 
+            'ptrn/unique-exported-type-names': [
+                'error',
+                { root: import.meta.dirname, files: ['**/*.{ts,tsx,mts,cts}', '.scripts/**/*.ts'] },
+            ],
+
             '@cspell/spellchecker': [
                 'error',
-                { configFile: new URL('./cspell.config.yaml', import.meta.url).toString() },
+                { configFile: new URL('../../cspell.config.yaml', import.meta.url).toString() },
             ],
         },
+    },
+    {
+        // Component demos show ptrn components, never a plain browser button, link or input.
+        files: ['src/components/**/*Example.tsx'],
+        plugins: { 'ptrn-demos': ptrnDemos },
+        rules: { 'ptrn-demos/no-native-controls': 'error' },
     },
 ]);

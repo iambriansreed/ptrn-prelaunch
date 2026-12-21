@@ -3,7 +3,7 @@ import { ComponentExample, Preset } from '-/utils/demo';
 
 export const presets: Preset<CheckboxGroupProps>[] = [
     {
-        label: 'With Descriptions',
+        label: 'With descriptions',
         propState: {
             value: ['option2'],
             disabled: false,

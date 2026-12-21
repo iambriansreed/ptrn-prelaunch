@@ -4,9 +4,9 @@ import { gotoUrl } from '../utils';
 
 test(`checkbox group`, async ({ page }) => {
     const getGroupCheckbox = (nth: number) =>
-        page.locator(`[data-main-example] [data-example] [data-pttrn-owner="checkbox-option"]:nth-child(${nth})`);
+        page.locator(`[data-main-example] [data-example] [data-ptrn-owner="checkbox-option"]:nth-child(${nth})`);
 
-    await gotoUrl(page, '/checkbox-group');
+    await gotoUrl(page, '/components/checkbox-group');
 
     await page.waitForLoadState('networkidle');
 

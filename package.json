@@ -1,5 +1,5 @@
 {
-    "name": "pttrn",
+    "name": "ptrn",
     "private": true,
     "version": "0.0.1",
     "license": "MIT",
@@ -24,17 +24,18 @@
         "pretty": "prettier --write .",
         "prepare": "husky",
         "changeset": "changeset",
-        "release": "npm run build && changeset publish",
+        "build:packages": "npm run build && npm run build --workspace @ptrn/mcp",
+        "release": "npm run build:packages && changeset publish",
         "check:pack": "node scripts/check-pack.mjs",
         "smoke:consumer": "node scripts/consumer-smoke.mjs"
     },
     "devDependencies": {
-        "@changesets/cli": "^3.0.3",
-        "@commitlint/cli": "^21.2.4",
+        "@changesets/cli": "^3.2.0",
+        "@commitlint/cli": "^21.3.0",
         "@commitlint/config-conventional": "^21.2.4",
         "husky": "^9.1.7",
-        "prettier": "^3.5.3",
+        "prettier": "^3.10.3",
         "prettier-plugin-jsdoc": "^1.3.2",
-        "tsx": "^4.23.15"
+        "tsx": "^4.23.16"
     }
 }

@@ -39,13 +39,13 @@ export type TabOption = {
     /**
      * The icon to display on the left side of the tab.
      *
-     * @type PttrnIcon
+     * @type PtrnIcon
      */
     icon?: ReactNode;
     /**
      * The icon to display on the left side of the tab when the tab is currently selected.
      *
-     * @type PttrnIcon
+     * @type PtrnIcon
      */
     iconSelected?: ReactNode;
     /** The badge count to display on the tab */
@@ -56,12 +56,12 @@ export type TabListProps<O extends TabOption = TabOption> = {
     /**
      * The tabs to display.
      *
-     * If **less than 2** items are provided, the component will not render.
+     * If **fewer than 2** items are provided, the component does not render.
      *
      * @example
      *     [
      *         { value: '1', label: 'Option 1' },
-     *         { value: '2', label: 'Disabled 2 ', disabled: true },
+     *         { value: '2', label: 'Option 2', disabled: true },
      *         { value: '3', label: 'Option 3' },
      *     ];
      *
@@ -118,7 +118,7 @@ export type TabListProps<O extends TabOption = TabOption> = {
 };
 
 /**
- * Navigation tool that organizes content across different screens and views.
+ * A navigation tool that organizes content across different screens and views.
  *
  * See TabGroup or SegmentedControl for examples.
  *
@@ -130,6 +130,7 @@ export type TabListProps<O extends TabOption = TabOption> = {
  *
  *         return (
  *             <TabList
+ *                 label="Example tab list"
  *                 onChange={setSelectedTab}
  *                 options={[
  *                     { value: '1', label: 'Option 1' },
@@ -191,7 +192,7 @@ export function TabList({
             {...containerProps}
             aria-label={label}
             data-hug={width === 'hug' || undefined}
-            data-pttrn-utility="tab-list"
+            data-ptrn-utility="tab-list"
             data-size={size}
             data-width={width}
             id={id}
@@ -225,7 +226,6 @@ export function TabList({
                                 // eslint-disable-next-line jsx-a11y/click-events-have-key-events
                                 <li
                                     {...triggerProps}
-                                    aria-controls={id}
                                     aria-disabled={item.disabled || undefined}
                                     aria-selected={isSelected}
                                     data-active={isActive}

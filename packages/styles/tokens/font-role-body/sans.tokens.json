@@ -5,7 +5,7 @@
                 "body": {
                     "$value": "{font-type-sans.usa.font-family.sans}",
                     "$extensions": {
-                        "pttrn": {
+                        "ptrn": {
                             "css": "--usa-font-family-body",
                             "figma": "!-usa/font-family/body"
                         }
@@ -17,7 +17,7 @@
                     "1": {
                         "$value": "{font-type-sans.usa.font-size.sans.1}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-font-size-body-1",
                                 "figma": "!-usa/font-size/body/1"
                             }
@@ -26,7 +26,7 @@
                     "2": {
                         "$value": "{font-type-sans.usa.font-size.sans.2}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-font-size-body-2",
                                 "figma": "!-usa/font-size/body/2"
                             }
@@ -35,7 +35,7 @@
                     "3": {
                         "$value": "{font-type-sans.usa.font-size.sans.3}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-font-size-body-3",
                                 "figma": "!-usa/font-size/body/3"
                             }
@@ -44,7 +44,7 @@
                     "4": {
                         "$value": "{font-type-sans.usa.font-size.sans.4}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-font-size-body-4",
                                 "figma": "!-usa/font-size/body/4"
                             }
@@ -53,7 +53,7 @@
                     "5": {
                         "$value": "{font-type-sans.usa.font-size.sans.5}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-font-size-body-5",
                                 "figma": "!-usa/font-size/body/5"
                             }
@@ -62,7 +62,7 @@
                     "6": {
                         "$value": "{font-type-sans.usa.font-size.sans.6}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-font-size-body-6",
                                 "figma": "!-usa/font-size/body/6"
                             }
@@ -71,7 +71,7 @@
                     "7": {
                         "$value": "{font-type-sans.usa.font-size.sans.7}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-font-size-body-7",
                                 "figma": "!-usa/font-size/body/7"
                             }
@@ -80,7 +80,7 @@
                     "8": {
                         "$value": "{font-type-sans.usa.font-size.sans.8}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-font-size-body-8",
                                 "figma": "!-usa/font-size/body/8"
                             }
@@ -89,7 +89,7 @@
                     "9": {
                         "$value": "{font-type-sans.usa.font-size.sans.9}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-font-size-body-9",
                                 "figma": "!-usa/font-size/body/9"
                             }
@@ -98,7 +98,7 @@
                     "10": {
                         "$value": "{font-type-sans.usa.font-size.sans.10}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-font-size-body-10",
                                 "figma": "!-usa/font-size/body/10"
                             }
@@ -107,7 +107,7 @@
                     "11": {
                         "$value": "{font-type-sans.usa.font-size.sans.11}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-font-size-body-11",
                                 "figma": "!-usa/font-size/body/11"
                             }
@@ -116,7 +116,7 @@
                     "12": {
                         "$value": "{font-type-sans.usa.font-size.sans.12}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-font-size-body-12",
                                 "figma": "!-usa/font-size/body/12"
                             }
@@ -125,7 +125,7 @@
                     "13": {
                         "$value": "{font-type-sans.usa.font-size.sans.13}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-font-size-body-13",
                                 "figma": "!-usa/font-size/body/13"
                             }
@@ -134,7 +134,7 @@
                     "14": {
                         "$value": "{font-type-sans.usa.font-size.sans.14}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-font-size-body-14",
                                 "figma": "!-usa/font-size/body/14"
                             }
@@ -143,7 +143,7 @@
                     "15": {
                         "$value": "{font-type-sans.usa.font-size.sans.15}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-font-size-body-15",
                                 "figma": "!-usa/font-size/body/15"
                             }
@@ -152,7 +152,7 @@
                     "16": {
                         "$value": "{font-type-sans.usa.font-size.sans.16}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-font-size-body-16",
                                 "figma": "!-usa/font-size/body/16"
                             }
@@ -161,7 +161,7 @@
                     "17": {
                         "$value": "{font-type-sans.usa.font-size.sans.17}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-font-size-body-17",
                                 "figma": "!-usa/font-size/body/17"
                             }
@@ -170,7 +170,7 @@
                     "18": {
                         "$value": "{font-type-sans.usa.font-size.sans.18}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-font-size-body-18",
                                 "figma": "!-usa/font-size/body/18"
                             }
@@ -179,7 +179,7 @@
                     "19": {
                         "$value": "{font-type-sans.usa.font-size.sans.19}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-font-size-body-19",
                                 "figma": "!-usa/font-size/body/19"
                             }
@@ -188,7 +188,7 @@
                     "20": {
                         "$value": "{font-type-sans.usa.font-size.sans.20}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-font-size-body-20",
                                 "figma": "!-usa/font-size/body/20"
                             }
@@ -197,7 +197,7 @@
                     "micro": {
                         "$value": "{font-type-sans.usa.font-size.sans.micro}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--usa-font-size-body-micro",
                                 "figma": "!-usa/font-size/body/micro"
                             }
@@ -212,7 +212,7 @@
                     "3xs": {
                         "$value": "{uswds-theme.theme.font-size.sans.3xs}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-font-size-body-3xs",
                                 "figma": "#-theme/font-size/body/3xs"
                             }
@@ -221,7 +221,7 @@
                     "2xs": {
                         "$value": "{uswds-theme.theme.font-size.sans.2xs}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-font-size-body-2xs",
                                 "figma": "#-theme/font-size/body/2xs"
                             }
@@ -230,7 +230,7 @@
                     "xs": {
                         "$value": "{uswds-theme.theme.font-size.sans.xs}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-font-size-body-xs",
                                 "figma": "#-theme/font-size/body/xs"
                             }
@@ -239,7 +239,7 @@
                     "sm": {
                         "$value": "{uswds-theme.theme.font-size.sans.sm}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-font-size-body-sm",
                                 "figma": "#-theme/font-size/body/sm"
                             }
@@ -248,7 +248,7 @@
                     "md": {
                         "$value": "{uswds-theme.theme.font-size.sans.md}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-font-size-body-md",
                                 "figma": "#-theme/font-size/body/md"
                             }
@@ -257,7 +257,7 @@
                     "lg": {
                         "$value": "{uswds-theme.theme.font-size.sans.lg}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-font-size-body-lg",
                                 "figma": "#-theme/font-size/body/lg"
                             }
@@ -266,7 +266,7 @@
                     "xl": {
                         "$value": "{uswds-theme.theme.font-size.sans.xl}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-font-size-body-xl",
                                 "figma": "#-theme/font-size/body/xl"
                             }
@@ -275,7 +275,7 @@
                     "2xl": {
                         "$value": "{uswds-theme.theme.font-size.sans.2xl}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-font-size-body-2xl",
                                 "figma": "#-theme/font-size/body/2xl"
                             }
@@ -284,7 +284,7 @@
                     "3xl": {
                         "$value": "{uswds-theme.theme.font-size.sans.3xl}",
                         "$extensions": {
-                            "pttrn": {
+                            "ptrn": {
                                 "css": "--theme-font-size-body-3xl",
                                 "figma": "#-theme/font-size/body/3xl"
                             }

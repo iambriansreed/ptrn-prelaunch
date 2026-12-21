@@ -11,13 +11,13 @@ const control = () => screen.getByRole('checkbox') as HTMLInputElement;
 describe('Checkbox (RTL)', () => {
     it('renders inside a label', () => {
         render(
-            <label htmlFor="sample-checkbox">
-                <Checkbox checked id="sample-checkbox" name="sample-checkbox" onChange={() => {}} value="sample" />
-                Checkbox Label
+            <label htmlFor="terms-checkbox">
+                <Checkbox checked id="terms-checkbox" name="terms" onChange={() => {}} value="accepted" />I accept the
+                terms
             </label>,
         );
 
-        expect(screen.getByRole('checkbox', { name: 'Checkbox Label' })).toBeChecked();
+        expect(screen.getByRole('checkbox', { name: 'I accept the terms' })).toBeChecked();
     });
 });
 

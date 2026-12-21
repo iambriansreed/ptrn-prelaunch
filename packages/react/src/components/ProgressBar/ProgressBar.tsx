@@ -47,16 +47,18 @@ export type ProgressBarProps = {
 };
 
 /**
- * A progress bar is a horizontal visual indicator that let’s the user know the progression of a task or operation
- * occurring in the background.
+ * A progress bar is a horizontal visual indicator that lets the user know the progress of a task or operation running
+ * in the background.
  *
  * @example
  *     import { ProgressBar } from '@ptrn/react/ProgressBar';
  *
- *     <ProgressBar label="Example label" completion={50} />;
+ *     <ProgressBar label="Uploading 3 of 6 files" completion={50} />;
  *
  * @name ProgressBar
  * @phase Stable
+ * @ptrnOnly
+ * @uswdsSimilar Step indicator
  */
 export function ProgressBar({
     size = 'large',
@@ -74,7 +76,7 @@ export function ProgressBar({
     return (
         <div
             data-align={align}
-            data-pttrn="progress-bar"
+            data-ptrn="progress-bar"
             data-size={size}
             data-success={successColor && completion === 100 ? 'color' : undefined}
         >

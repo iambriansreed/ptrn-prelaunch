@@ -5,28 +5,36 @@ import { Input, InputProps } from '-/components/Input';
 import { useId } from '-/hooks/useId';
 import { FieldControlProps } from '-/types/common';
 
-export type PasswordProps = FieldControlProps & Pick<InputProps, 'containerRef' | 'inputProps' | 'inputRef' | 'size'>;
+export type PasswordProps = FieldControlProps &
+    Pick<InputProps, 'containerRef' | 'inputProps' | 'inputRef' | 'requirements' | 'requirementsHeading' | 'size'> & {
+        /**
+         * The autocomplete attribute of the input, so the browser can offer the user's saved password. Pass
+         * `new-password` on a sign-up or change-password form, where the browser suggests a new one instead.
+         *
+         * https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete
+         *
+         * @default current-password
+         * @type {'current-password' | 'new-password' | 'off' | string}
+         */
+        autoComplete?: InputProps['autoComplete'];
+    };
 
 /**
- * An input field that is specifically built with a show/hide toggle for entering security passwords.
+ * An input field for entering a password, with a toggle to show or hide it.
  *
- * For a more complete example with field usage, see the PasswordField component.
+ * For a more complete example with field usage, see the PasswordField component. Pass `requirements` to tick off the
+ * password rules under the field as the user types.
  *
  * @example
- *     import { Password } from '-/components/Password';
+ *     import { Password } from '@ptrn/react/Password';
  *
  *     () => {
  *         const [value, setValue] = useState<string | undefined>('');
  *
  *         return (
  *             <div>
- *                 <Field
- *                     controlId="example-password"
- *                     helperText="The password field allows you to enter a secure password."
- *                     label="Password"
- *                 >
+ *                 <Field controlId="example-password" helperText="Use at least 12 characters." label="Password">
  *                     <Password
- *                         aria-label="password"
  *                         id="example-password"
  *                         name="password"
  *                         onChange={(next) => setValue(next)}
@@ -39,6 +47,8 @@ export type PasswordProps = FieldControlProps & Pick<InputProps, 'containerRef' 
  *
  * @name Password
  * @phase Stable
+ * @ptrnOnly
+ * @uswdsSimilar Text input
  */
 export function Password({
     inputProps,
@@ -51,6 +61,7 @@ export function Password({
     readOnly,
     disabled,
     id: idProp,
+    autoComplete = 'current-password',
     'aria-label': ariaLabel,
     'aria-describedby': ariaDescribedBy,
     'aria-errormessage': ariaErrorMessage,
@@ -71,9 +82,9 @@ export function Password({
             aria-describedby={ariaDescribedBy}
             aria-errormessage={ariaErrorMessage}
             aria-label={ariaLabel || undefined}
-            autoComplete="off"
+            autoComplete={autoComplete}
             containerRef={containerRef}
-            data-pttrn-owner="password"
+            data-ptrn-owner="password"
             id={id}
             inputProps={inputProps}
             inputRef={inputRef}

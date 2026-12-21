@@ -1,5 +1,6 @@
-[data-pttrn='otp-input'] {
+[data-ptrn='otp-input'] {
     width: fit-content;
+    max-width: 100%;
     position: relative;
 
     --border-color: var(--theme-color-base-medium);
@@ -12,6 +13,7 @@
         justify-content: center;
         gap: var(--usa-spacing-1);
         width: fit-content;
+        max-width: 100%;
         position: relative;
 
         [data-digit] {
@@ -21,9 +23,11 @@
             justify-content: center;
             border-radius: var(--theme-border-radius-md);
             border: var(--usa-spacing-1px) solid var(--border-color);
-            flex-grow: 1;
+
+            // Each box is --width wide and shrinks evenly when the row is short; the dots overlay mirrors it.
+            flex: 0 1 var(--width);
+            min-width: 0;
             aspect-ratio: 1;
-            width: var(--width);
             position: relative;
             outline: none;
             text-align: center;
@@ -97,17 +101,27 @@
     [data-secure-dots] {
         position: absolute;
         inset: 0;
+
+        // The row spans the field, as the boxes do, so each dot sits over its box. Left at the fit-content width of
+        // [data-digits], it shrank to its dots and bunched them at the start.
+        width: auto;
         display: flex;
         align-items: center;
         pointer-events: none;
 
         [data-dot] {
-            width: var(--width);
+            flex: 0 1 var(--width);
+            min-width: 0;
             display: flex;
             justify-content: center;
 
-            svg {
-                width: var(--dot);
+            // A filled circle for each digit typed, drawn in CSS since the icon set has no plain dot. It spans five
+            // sixths of the dot's width, as the icon it replaces did.
+            [data-dot-fill] {
+                width: calc(var(--dot) * 5 / 6);
+                aspect-ratio: 1;
+                border-radius: 50%;
+                background: currentcolor;
             }
         }
     }

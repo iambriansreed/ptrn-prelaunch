@@ -12,6 +12,9 @@ export type CarouselProps = {
     /**
      * A label for the carousel for screen readers.
      *
+     * @example
+     *     Featured stories
+     *
      * @required
      */
     label: string;
@@ -24,11 +27,11 @@ export type CarouselProps = {
     /**
      * The width of each item/child.
      *
-     * If number is provided, it is treated as pixels.
+     * If a number is provided, it is treated as pixels.
      *
-     * If string is provided, it is treated as a CSS width value (%, px, em, rem, etc).
+     * If a string is provided, it is treated as a width value, such as %, px, em or rem.
      *
-     * If a percentage (%) is provided, the item is sized based on the carousel container's width
+     * If a percentage (%) is provided, the item is sized based on the carousel container's width.
      *
      * @default 80%
      *
@@ -51,7 +54,7 @@ export type CarouselProps = {
  * @example
  *     import { Carousel } from '@ptrn/react/Carousel';
  *
- *     <Carousel label="Example Carousel" width="1/2">
+ *     <Carousel label="Featured stories" itemWidth="50%">
  *         <ExamplePlaceholder>Slide 1</ExamplePlaceholder>
  *         <ExamplePlaceholder>Slide 2</ExamplePlaceholder>
  *         <ExamplePlaceholder>Slide 3</ExamplePlaceholder>
@@ -63,6 +66,7 @@ export type CarouselProps = {
  *
  * @name Carousel
  * @phase Stable
+ * @ptrnOnly
  */
 
 export function Carousel({
@@ -103,7 +107,7 @@ export function Carousel({
         <div
             aria-label={label}
             aria-roledescription="carousel"
-            data-pttrn="carousel"
+            data-ptrn="carousel"
             role="region"
             style={cssWithVars({
                 ...style,
@@ -144,7 +148,7 @@ export function Carousel({
             </div>
             <div data-controls>
                 <Button
-                    aria-label="Previous Slide"
+                    aria-label="Previous slide"
                     disabled={currentIndex === 0}
                     icon={<SvgChevronLeft aria-hidden />}
                     iconOnly
@@ -154,7 +158,7 @@ export function Carousel({
                 />
                 <PageControl currentPage={currentIndex + 1} numPages={total} />
                 <Button
-                    aria-label="Next Slide"
+                    aria-label="Next slide"
                     disabled={currentIndex === total - 1}
                     icon={<SvgChevronRight aria-hidden />}
                     iconOnly

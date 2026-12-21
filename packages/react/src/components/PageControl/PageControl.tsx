@@ -4,7 +4,7 @@ const MAX_DOT_COUNT = 5 as const;
 
 export type PageControlProps = {
     /**
-     * The current page (NOT zero-based).
+     * The current page, counted from 1.
      *
      * @example
      *     1;
@@ -34,16 +34,18 @@ export type PageControlProps = {
 export type DotSize = 'medium' | 'small' | 'x-small';
 
 /**
- * A visual indicator that displays a series of dots representing the number of pages or elements within a moving
- * carousel or flow. The active page is often differentiated with a usage of a high contrasting color.
+ * A visual indicator that shows a series of dots for the number of pages or elements in a moving carousel or flow. The
+ * active page is usually shown in a high-contrast color.
  *
  * @example
  *     import { PageControl } from '@ptrn/react/PageControl';
  *
- *     <PageControl value={1} numPages={3} />;
+ *     <PageControl currentPage={1} numPages={3} />;
  *
  * @name PageControl
  * @phase Stable
+ * @ptrnOnly
+ * @uswdsSimilar Pagination
  */
 export function PageControl({ currentPage: currentProp, numPages: numPagesProp, variant = 'flat' }: PageControlProps) {
     const numPages = Number(numPagesProp);
@@ -54,7 +56,7 @@ export function PageControl({ currentPage: currentProp, numPages: numPagesProp, 
     return (
         <span
             aria-label={`Page ${current} of ${numPages}`}
-            data-pttrn="page-control"
+            data-ptrn="page-control"
             data-variant={variant || undefined}
             role="img"
         >

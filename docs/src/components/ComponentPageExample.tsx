@@ -22,13 +22,19 @@ export function ComponentPageExample() {
 
     const errorId = useId();
 
-    // On the Web Component tab the example gets a Code tab with the HTML for the current prop state.
+    // On the Web Component tab the example gets a Code tab with the markup for the current prop state.
     const [framework] = useFramework();
     const webComponent = webComponents[component.name as keyof typeof webComponents];
     const [html, setHtml] = useState('');
     useEffect(() => {
         if (framework !== 'web-component' || !webComponent) return;
-        pretty(webComponent.toHtml(propState), { parser: 'html' }).then(setHtml);
+        let current = true;
+        Promise.resolve(webComponent.toHtml(propState))
+            .then((code) => pretty(code, { parser: 'html' }))
+            .then((code) => current && setHtml(code));
+        return () => {
+            current = false;
+        };
     }, [framework, webComponent, propState]);
 
     if (!components[component.name as keyof typeof components]) {
@@ -48,7 +54,6 @@ export function ComponentPageExample() {
             {component.showExample && (
                 <ErrorLogContext id={errorId}>
                     <CodeExample
-                        accessibility
                         code={
                             framework === 'web-component' && webComponent ? { language: 'html', str: html } : undefined
                         }
@@ -62,13 +67,7 @@ export function ComponentPageExample() {
             )}
             {component.props?.length > 0 && (
                 <>
-                    <div
-                        style={{
-                            display: 'flex',
-                            justifyContent: 'space-between',
-                            marginTop: 'var(--usa-spacing-3)',
-                        }}
-                    >
+                    <div data-heading-row>
                         <h2 title="Props">{component.name}Props</h2>
                         {component.showExample && (
                             <Flex>
@@ -98,7 +97,7 @@ export function ComponentPageExample() {
                                                                     <Tag
                                                                         {...triggerProps}
                                                                         color="info"
-                                                                        label="Design Pattern"
+                                                                        label="Design pattern"
                                                                         size="x-small"
                                                                     />
                                                                 )}
@@ -106,7 +105,7 @@ export function ComponentPageExample() {
                                                         ) : null,
                                                     })) || []
                                             }
-                                            placeholder="Select Preset"
+                                            placeholder="Select preset"
                                             size="small"
                                             value={preset?.value}
                                         />
