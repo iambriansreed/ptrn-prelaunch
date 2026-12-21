@@ -5,7 +5,6 @@ import { DemoAction, DemoSetState } from './demo';
 import { Avatar } from '-/components/Avatar';
 import { Button } from '-/components/Button';
 import { Checkbox } from '-/components/Checkbox';
-import { Img } from '-/components/Img';
 import { Radio } from '-/components/Radio';
 import { Switch } from '-/components/Switch';
 import { Tag } from '-/components/Tag';
@@ -62,8 +61,6 @@ export function createExampleChildElement({ exampleState, name, setState, action
             ),
             componentName,
         };
-
-    if (componentName === 'Img') return { element: <Img alt="placeholder" src="/placeholder.svg" /> };
 
     if (componentName === 'Avatar') return { element: <Avatar hideTooltip={false} name="Maya Patel" /> };
 

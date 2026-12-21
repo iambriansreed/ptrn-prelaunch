@@ -9,6 +9,7 @@ const ARTICLES: ListCollectionProps['items'] = [
         date: '2026-12-02',
         meta: ['By Office of Public Affairs'],
         tags: ['Announcement'],
+        isNew: true,
     },
     {
         heading: 'How we cut application wait times by half',
@@ -29,12 +30,12 @@ const ARTICLES: ListCollectionProps['items'] = [
 ];
 
 // Presets follow the distinctive USWDS collection demos: the default list of articles, thumbnails, calendar dates for
-// events, the condensed list and headings only.
+// events, the condensed list and headings only with the source of each link.
 export const presets: Preset<ListCollectionProps>[] = [
     { label: 'Articles', propState: { items: ARTICLES } },
     {
         label: 'Thumbnails',
-        designPattern: 'Each item has an image beside it. On a phone the image moves above the text.',
+        designPattern: 'Each item has an image to the left of the text, at its own proportions.',
         propState: {
             items: ARTICLES.map((item, i) => ({
                 ...item,
@@ -82,9 +83,24 @@ export const presets: Preset<ListCollectionProps>[] = [
     },
     {
         label: 'Headings only',
+        designPattern: 'Like the USWDS headings-only demo: each link names its source, with a globe for other sites.',
         propState: {
             condensed: true,
-            items: ARTICLES.map(({ heading, href }) => ({ heading, href })),
+            items: [
+                {
+                    heading: 'The eight principles of mobile-friendliness',
+                    href: '#mobile-principles',
+                    meta: ['Digital.gov'],
+                    metaIcon: 'Public' as never,
+                },
+                {
+                    heading: 'Plain language guidelines',
+                    href: '#plain-language',
+                    meta: ['PlainLanguage.gov'],
+                    metaIcon: 'Public' as never,
+                },
+                { heading: 'A news item on our own site', href: '#our-news' },
+            ],
         },
     },
 ];

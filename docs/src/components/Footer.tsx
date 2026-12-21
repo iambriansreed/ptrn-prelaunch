@@ -24,6 +24,7 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
     {
         title: 'Community',
         links: [
+            { label: 'About', to: '/about' },
             { label: 'Contributing', to: '/contributing' },
             { label: 'Governance', to: '/governance' },
             { label: 'Report an issue', href: `${REPOSITORY}/issues` },

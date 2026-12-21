@@ -24,6 +24,7 @@ const PAGES = [
     '/typography',
     '/figma-plugin',
     '/ai-readiness',
+    '/about',
     '/contributing',
     '/governance',
     '/changelog',

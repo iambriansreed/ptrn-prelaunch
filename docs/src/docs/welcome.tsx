@@ -324,7 +324,8 @@ export function Welcome() {
                                 <div>
                                     <dt>No model on our side</dt>
                                     <dd>
-                                        The assistant you already use writes the code. No key, no cost, no rate limit.
+                                        The assistant you already use writes the code. No key and no cost. Run it with
+                                        npx for no limits at all.
                                     </dd>
                                 </div>
                                 <div>

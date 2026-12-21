@@ -397,14 +397,6 @@
             "types": "./dist/components/Identifier/*.d.ts",
             "default": "./dist/components/Identifier/*.js"
         },
-        "./Img": {
-            "types": "./dist/components/Img/index.d.ts",
-            "default": "./dist/components/Img/index.js"
-        },
-        "./Img/*": {
-            "types": "./dist/components/Img/*.d.ts",
-            "default": "./dist/components/Img/*.js"
-        },
         "./InlineAlert": {
             "types": "./dist/components/InlineAlert/index.d.ts",
             "default": "./dist/components/InlineAlert/index.js"

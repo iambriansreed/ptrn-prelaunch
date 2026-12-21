@@ -47,6 +47,28 @@ describeBehaviors(spec, {
         expect(time).toHaveTextContent('Oct1');
         expect(screen.queryByRole('img')).toBeNull();
     },
+    'new-tag': () => {
+        const { rerender } = render(<ListCollection items={[ITEM]} />);
+        expect(screen.queryByText('New')).toBeNull();
+        rerender(<ListCollection items={[{ ...ITEM, isNew: true }]} />);
+        const topics = within(screen.getByRole('list', { name: 'Topics' })).getAllByRole('listitem');
+        expect(topics.map((li) => li.textContent)).toEqual(['New', 'Accessibility']);
+        expect(topics[0]).toHaveAttribute('data-new');
+        expect(topics[1]).not.toHaveAttribute('data-new');
+    },
+    'meta-icon': () => {
+        render(
+            <ListCollection
+                items={[{ ...ITEM, meta: ['Digital.gov', 'Guide'], metaIcon: <svg data-testid="globe" /> }]}
+            />,
+        );
+        const entries = within(screen.getByRole('list', { name: 'More information' })).getAllByRole('listitem');
+        const icon = screen.getByTestId('globe');
+        expect(entries[1]).toContainElement(icon);
+        expect(entries[1]).toHaveTextContent('Digital.gov');
+        expect(icon.parentElement).toHaveAttribute('aria-hidden', 'true');
+        expect(entries[2].querySelector('svg')).toBeNull();
+    },
     condensed: () => {
         const { rerender } = render(<ListCollection items={[ITEM]} />);
         expect(screen.getByText('What we changed this year.')).toBeInTheDocument();
@@ -58,7 +80,7 @@ describeBehaviors(spec, {
         expect(screen.queryByText('What we changed this year.')).toBeNull();
         expect(screen.queryByRole('img')).toBeNull();
         expect(screen.queryByRole('list', { name: 'Topics' })).toBeNull();
-        expect(screen.getByRole('list', { name: 'Details' })).toHaveTextContent('PDF, 2.4 MB');
+        expect(screen.getByRole('list', { name: 'More information' })).toHaveTextContent('PDF, 2.4 MB');
     },
     'passes-attributes': () => {
         const innerRef = jest.fn();

@@ -188,7 +188,6 @@ const RAW_ELEMENTS: Record<string, string> = {
     table: 'Table',
     textarea: 'Textarea',
     select: 'Select',
-    img: 'Img',
     progress: 'ProgressBar',
 };
 

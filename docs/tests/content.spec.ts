@@ -22,6 +22,7 @@ const PAGES = [
     '/typography',
     '/figma-plugin',
     '/ai-readiness',
+    '/about',
     '/contributing',
     '/governance',
     '/changelog',
@@ -88,7 +89,7 @@ for (const path of PAGES) {
 test('the footer links the project pages that left the side nav', async ({ page }) => {
     await gotoUrl(page, '/get-started');
     const footer = page.locator('footer[data-footer]');
-    for (const name of ['Contributing', 'Governance', 'Changelog']) {
+    for (const name of ['About', 'Contributing', 'Governance', 'Changelog']) {
         await expect(footer.getByRole('link', { name, exact: true })).toBeVisible();
     }
     await expect(page.locator('[data-navigation]').getByRole('link', { name: 'Contributing' })).toHaveCount(0);

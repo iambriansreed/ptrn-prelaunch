@@ -7,6 +7,7 @@ import { ComponentPage } from 'components/ComponentPage';
 import { Markdown } from 'components/Markdown.tsx';
 import { Page } from 'components/Page';
 import { Page404 } from 'components/Page404.tsx';
+import { About, aboutMarkdown } from 'src/docs/about';
 import AiReadiness from 'src/docs/ai-readiness.md?raw';
 import { Changelog } from 'src/docs/changelog';
 import { Colors } from 'src/docs/colors';
@@ -132,6 +133,13 @@ export const routes: RouteLink[] = [
         // Linked from the footer rather than the side nav, as most design system sites do with their project pages.
         title: 'Community',
         children: [
+            {
+                path: '/about',
+                Component: About,
+                title: 'About',
+                markdown: aboutMarkdown,
+                footerOnly: true,
+            },
             {
                 path: '/contributing',
                 Component: () => (

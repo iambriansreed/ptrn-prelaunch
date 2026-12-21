@@ -1,7 +1,7 @@
 import { LitElement, html, nothing } from 'lit';
+import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import { html as staticHtml, unsafeStatic } from 'lit/static-html.js';
 import { define } from '../../utils/define';
-import '../Tag/tag';
 import './list-collection-item';
 import styles from './list-collection.scss';
 
@@ -12,6 +12,8 @@ type Item = {
     date?: string;
     meta: string[];
     tags: string[];
+    isNew: boolean;
+    metaIcon?: string;
     thumbnailSrc?: string;
     thumbnailAlt?: string;
 };
@@ -20,6 +22,9 @@ const LEVELS = new Set([2, 3, 4, 5, 6]);
 const TEXT_DATE = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 const MONTH = new Intl.DateTimeFormat('en-US', { month: 'short', timeZone: 'UTC' });
 const DAY = new Intl.DateTimeFormat('en-US', { day: 'numeric', timeZone: 'UTC' });
+
+/** An svg's markup, hidden from assistive technology like the React icons. */
+const iconMarkup = (svg: Element | null) => svg?.outerHTML.replace('<svg', '<svg aria-hidden="true"');
 
 const split = (value: string | null) =>
     (value ?? '')
@@ -41,7 +46,8 @@ function parseDate(value?: string) {
  * How the React props carry over:
  *
  * - `items` becomes `ptrn-list-collection-item` child elements with `heading`, `href`, `description`, `date`,
- *   `thumbnail-src` and `thumbnail-alt`; `meta` and `tags` are `|`-separated attributes.
+ *   `thumbnail-src` and `thumbnail-alt`; `meta` and `tags` are `|`-separated attributes; `isNew` is the `is-new`
+ *   boolean attribute; `metaIcon` is an `svg` inside the item.
  * - `condensed` becomes the `condensed` boolean attribute; `dateStyle` and `headingLevel` become `date-style` and
  *   `heading-level`.
  *
@@ -95,6 +101,8 @@ export class PtrnListCollection extends LitElement {
             date: item.getAttribute('date') ?? undefined,
             meta: split(item.getAttribute('meta')),
             tags: split(item.getAttribute('tags')),
+            isNew: item.hasAttribute('is-new'),
+            metaIcon: iconMarkup(item.querySelector(':scope > svg')),
             thumbnailSrc: item.getAttribute('thumbnail-src') ?? undefined,
             thumbnailAlt: item.getAttribute('thumbnail-alt') ?? undefined,
         }));
@@ -107,8 +115,13 @@ export class PtrnListCollection extends LitElement {
         const thumbnail = !this.condensed && !calendar && item.thumbnailSrc;
         const meta = [
             ...(!calendar && date ? [html`<time datetime=${item.date!}>${TEXT_DATE.format(date)}</time>`] : []),
-            ...item.meta,
+            ...item.meta.map((entry, i) =>
+                i === 0 && item.metaIcon
+                    ? html`<span aria-hidden="true" data-meta-icon>${unsafeSVG(item.metaIcon)}</span>${entry}`
+                    : entry,
+            ),
         ];
+        const tags = [...(item.isNew ? ['New'] : []), ...item.tags];
 
         return html`<li data-item>
             ${
@@ -133,15 +146,15 @@ export class PtrnListCollection extends LitElement {
                 ${!this.condensed && item.description ? html`<p data-description>${item.description}</p>` : nothing}
                 ${
                     meta.length
-                        ? html`<ul aria-label="Details" data-meta>
+                        ? html`<ul aria-label="More information" data-meta>
                               ${meta.map((entry) => html`<li>${entry}</li>`)}
                           </ul>`
                         : nothing
                 }
                 ${
-                    !this.condensed && item.tags.length
+                    !this.condensed && tags.length
                         ? html`<ul aria-label="Topics" data-tags>
-                              ${item.tags.map((tag) => html`<li><ptrn-tag label=${tag} size="x-small"></ptrn-tag></li>`)}
+                              ${tags.map((tag, i) => html`<li ?data-new=${item.isNew && i === 0}>${tag}</li>`)}
                           </ul>`
                         : nothing
                 }

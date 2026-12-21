@@ -1,6 +1,5 @@
 import './list-collection.scss';
-import { ReactNode } from 'react';
-import { Tag } from '-/components/Tag';
+import { isValidElement, ReactNode } from 'react';
 import { ElementProps, SetRef } from '-/types/common';
 
 export type ListCollectionItem = {
@@ -18,9 +17,21 @@ export type ListCollectionItem = {
     date?: string;
     /** Short facts shown beside the date, such as the author or the source. */
     meta?: string[];
+    /**
+     * An icon before the first meta entry, such as a globe beside the name of another site. It's hidden from screen
+     * readers, so the entry's text must say everything.
+     *
+     * @type PtrnIcon
+     */
+    metaIcon?: ReactNode;
     /** Topics, shown as tags under the item. */
     tags?: string[];
-    /** The URL of a thumbnail image beside the item. Hidden when the collection is condensed or uses calendar dates. */
+    /** Puts a "New" tag first among the topics, in the accent color. Hidden when the collection is condensed. */
+    isNew?: boolean;
+    /**
+     * The URL of a thumbnail image to the left of the item. It keeps its own proportions. Hidden when the collection is
+     * condensed or uses calendar dates.
+     */
     thumbnailSrc?: string;
     /** The alternative text of the thumbnail. Leave it empty when the image only decorates. */
     thumbnailAlt?: string;
@@ -68,6 +79,7 @@ export type ListCollectionProps = {
     innerRef?: SetRef<HTMLElement>;
 };
 
+const NEW = 'New';
 const TEXT_DATE = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 const MONTH = new Intl.DateTimeFormat('en-US', { month: 'short', timeZone: 'UTC' });
 const DAY = new Intl.DateTimeFormat('en-US', { day: 'numeric', timeZone: 'UTC' });
@@ -81,7 +93,7 @@ function parseDate(value?: string) {
 
 /**
  * A list of related items, such as articles, events or reports, each with a heading and the facts that help someone
- * pick one: a date, an author, a sentence, tags and an optional thumbnail.
+ * pick one: a date, an author, a sentence, tags and an optional thumbnail. It follows the USWDS collection.
  *
  * @example
  *     import { ListCollection } from '@ptrn/react/ListCollection';
@@ -95,6 +107,7 @@ function parseDate(value?: string) {
  *                 date: '2026-04-18',
  *                 meta: ['County Recycling Office'],
  *                 tags: ['Event'],
+ *                 isNew: true,
  *             },
  *         ]}
  *     />;
@@ -131,8 +144,20 @@ export function ListCollection({
                             {TEXT_DATE.format(date)}
                         </time>
                     ),
-                    ...(item.meta ?? []),
+                    ...(item.meta ?? []).map((entry, i) =>
+                        i === 0 && isValidElement(item.metaIcon) ? (
+                            <>
+                                <span aria-hidden data-meta-icon>
+                                    {item.metaIcon}
+                                </span>
+                                {entry}
+                            </>
+                        ) : (
+                            entry
+                        ),
+                    ),
                 ].filter(Boolean);
+                const tags = [...(item.isNew ? [NEW] : []), ...(item.tags ?? [])];
 
                 return (
                     <li data-item key={index}>
@@ -151,17 +176,17 @@ export function ListCollection({
                             </Heading>
                             {!condensed && item.description && <p data-description>{item.description}</p>}
                             {meta.length > 0 && (
-                                <ul aria-label="Details" data-meta>
+                                <ul aria-label="More information" data-meta>
                                     {meta.map((entry, i) => (
                                         <li key={i}>{entry}</li>
                                     ))}
                                 </ul>
                             )}
-                            {!condensed && item.tags && item.tags.length > 0 && (
+                            {!condensed && tags.length > 0 && (
                                 <ul aria-label="Topics" data-tags>
-                                    {item.tags.map((tag) => (
-                                        <li key={tag}>
-                                            <Tag label={tag} size="x-small" />
+                                    {tags.map((tag, i) => (
+                                        <li data-new={(item.isNew && i === 0) || undefined} key={i}>
+                                            {tag}
                                         </li>
                                     ))}
                                 </ul>

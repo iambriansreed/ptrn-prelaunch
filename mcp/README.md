@@ -38,7 +38,7 @@ To set the service up from scratch:
 
 Railway sets `PORT`; the server listens on it.
 
-`mcp/railway.json` is the old Config as Code file, which Railway stops reading on 2027-01-01. It stays until the live service has been cut over (`railway config migrate cutover`), then goes.
+Railway redeploys only for changes under `packages/mcp/` or `.railway/`, so pushes that touch only other packages or the docs leave the server running.
 
 ## Run it locally
 

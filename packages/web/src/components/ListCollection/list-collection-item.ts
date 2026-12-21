@@ -5,7 +5,8 @@ import { define } from '../../utils/define';
  * One item of a `ptrn-list-collection`. It renders nothing itself: the collection reads its attributes and draws the
  * items in its own list.
  *
- * `meta` and `tags` take several values separated by `|`, since the values themselves can hold commas.
+ * `meta` and `tags` take several values separated by `|`, since the values themselves can hold commas. An `svg` inside
+ * the item is the icon before its first meta entry.
  *
  * @element ptrn-list-collection-item
  */
@@ -17,6 +18,7 @@ export class PtrnListCollectionItem extends LitElement {
         date: { type: String, reflect: true },
         meta: { type: String, reflect: true },
         tags: { type: String, reflect: true },
+        isNew: { type: Boolean, reflect: true, attribute: 'is-new' },
         thumbnailSrc: { type: String, reflect: true, attribute: 'thumbnail-src' },
         thumbnailAlt: { type: String, reflect: true, attribute: 'thumbnail-alt' },
     };
@@ -33,7 +35,9 @@ export class PtrnListCollectionItem extends LitElement {
     declare meta: string | undefined;
     /** Topics shown as tags, separated by `|`. */
     declare tags: string | undefined;
-    /** The URL of a thumbnail image. */
+    /** Puts a "New" tag first among the topics. */
+    declare isNew: boolean;
+    /** The URL of a thumbnail image, shown left of the text at its own proportions. */
     declare thumbnailSrc: string | undefined;
     /** The alternative text of the thumbnail; empty by default. */
     declare thumbnailAlt: string | undefined;
@@ -41,6 +45,7 @@ export class PtrnListCollectionItem extends LitElement {
     constructor() {
         super();
         this.heading = '';
+        this.isNew = false;
     }
 
     createRenderRoot() {

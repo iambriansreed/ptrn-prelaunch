@@ -1,6 +1,6 @@
 /**
- * Railway Infrastructure as Code for the hosted MCP server (https://mcp.ptrn.iambrian.com), which replaces
- * `mcp/railway.json` before Railway drops Config as Code on 2027-01-01. The server is `packages/mcp/src/http.ts`.
+ * Railway Infrastructure as Code for the hosted MCP server (https://mcp.ptrn.iambrian.com). The server is
+ * `packages/mcp/src/http.ts`.
  *
  * A partial: this repository declares the one service and leaves the rest of the Railway project alone. Preview with
  * `railway config plan`, apply with `railway config apply`. See https://docs.railway.com/infrastructure-as-code.
@@ -16,7 +16,9 @@ export default defineRailway(() => {
         build: {
             builder: 'RAILPACK',
             buildCommand: 'npm run build && npm run build --workspace @ptrn/mcp',
-            watchPatterns: ['packages/**', 'mcp/**', '.railway/**', 'package-lock.json'],
+            // Only the server's own code redeploys it, so pushes elsewhere in the repo don't recycle it. Catalogs come
+            // from npm, so a React release needs no redeploy.
+            watchPatterns: ['packages/mcp/**', '.railway/**'],
         },
         deploy: {
             startCommand: 'node packages/mcp/dist/http.js',

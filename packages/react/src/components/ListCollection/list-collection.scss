@@ -1,4 +1,4 @@
-// USWDS collection (usa-collection): items separated by a rule, with the calendar date block and the thumbnail beside
+// USWDS collection (usa-collection): items under a rule, with the calendar date block or the thumbnail to the left of
 // the text. Fonts come from the kit's collection tokens.
 
 [data-ptrn='list-collection'] {
@@ -10,20 +10,21 @@
     font-size: var(--component-collection-font-size, var(--theme-font-size-ui-sm));
     line-height: 1.5;
 
+    // As in USWDS, every item, the first too, sits under a rule with the same space above and below it.
     > [data-item] {
         display: flex;
         gap: var(--usa-spacing-2);
         align-items: flex-start;
-        padding: var(--usa-spacing-3) 0;
+        margin: var(--usa-spacing-2) 0;
+        padding-top: var(--usa-spacing-2);
         border-top: var(--usa-spacing-1px) solid var(--theme-color-base-lighter);
 
         &:first-child {
-            padding-top: 0;
-            border-top: 0;
+            margin-top: 0;
         }
 
         &:last-child {
-            padding-bottom: 0;
+            margin-bottom: 0;
         }
     }
 
@@ -80,7 +81,7 @@
 
     [data-meta] {
         color: var(--theme-color-base-dark);
-        font-size: var(--theme-font-size-ui-xs);
+        font-size: var(--theme-font-size-ui-2xs);
 
         // A bar between facts, drawn by the list so the text stays clean for screen readers.
         > li + li::before {
@@ -94,60 +95,96 @@
         }
     }
 
+    [data-meta-icon] {
+        display: inline-flex;
+        margin-right: var(--usa-spacing-05);
+        vertical-align: -0.15em;
+
+        svg {
+            width: 1.15em;
+            height: 1.15em;
+            fill: currentcolor;
+        }
+    }
+
+    // USWDS topic tags: uppercase ink on base-lighter, and the "New" tag white on accent-warm-dark.
     [data-tags] {
         gap: var(--usa-spacing-05);
+
+        > li {
+            padding: var(--usa-spacing-05) var(--usa-spacing-1);
+            border-radius: var(--theme-border-radius-sm);
+            background: var(--theme-color-base-lighter);
+            color: var(--theme-color-ink);
+            font-size: var(--usa-font-size-sans-1);
+            line-height: 1;
+            text-transform: uppercase;
+        }
+
+        > [data-new] {
+            background: var(--theme-color-accent-warm-dark);
+            color: var(--theme-color-ink-reverse);
+        }
+    }
+
+    // The thumbnail and the calendar date sit to the left of the text, 64px wide on a phone and 80px from tablet up.
+    // The thumbnail keeps its own proportions.
+    :is([data-thumbnail], [data-calendar]) {
+        flex: none;
+        width: var(--usa-spacing-8);
+
+        @media (width >= 640px) {
+            width: var(--usa-spacing-10);
+        }
     }
 
     [data-thumbnail] {
-        flex: none;
-        order: 1;
-        width: var(--usa-spacing-10);
-        height: var(--usa-spacing-10);
-        object-fit: cover;
-        border-radius: var(--theme-border-radius-md);
+        height: auto;
     }
 
     [data-calendar] {
         display: flex;
-        flex: none;
         flex-direction: column;
-        align-items: center;
-        width: var(--usa-spacing-7);
-        overflow: hidden;
-        border: var(--usa-spacing-1px) solid var(--theme-color-base-lighter);
-        border-radius: var(--theme-border-radius-md);
         font-family: var(--usa-font-family-ui);
+        font-size: var(--usa-font-size-sans-6);
+        font-weight: var(--theme-font-weight-bold);
+        line-height: 1;
         text-align: center;
 
+        :is([data-month], [data-day]) {
+            padding: var(--usa-spacing-05);
+
+            @media (width >= 640px) {
+                padding: var(--usa-spacing-1);
+            }
+        }
+
         [data-month] {
-            align-self: stretch;
-            padding: var(--usa-spacing-2px) 0;
-            background: var(--theme-color-primary-dark);
-            color: var(--theme-color-ink-reverse);
-            font-size: var(--theme-font-size-ui-3xs);
-            font-weight: var(--theme-font-weight-bold);
-            letter-spacing: 0.05em;
+            border-radius: var(--theme-border-radius-sm) var(--theme-border-radius-sm) 0 0;
+            background: var(--theme-color-primary-medium);
+            color: var(--usa-color-white);
             text-transform: uppercase;
         }
 
         [data-day] {
-            padding: var(--usa-spacing-05) 0;
-            font-size: var(--theme-font-size-ui-lg);
-            font-weight: var(--theme-font-weight-bold);
-            line-height: 1;
+            border: var(--usa-spacing-1px) solid var(--component-link-color);
+            border-top: 0;
+            border-radius: 0 0 var(--theme-border-radius-sm) var(--theme-border-radius-sm);
+            color: var(--component-link-color);
         }
     }
 
     &[data-condensed] {
         > [data-item] {
-            padding: var(--usa-spacing-105) 0;
+            margin: var(--usa-spacing-1) 0;
+            padding-top: var(--usa-spacing-1);
 
             &:first-child {
-                padding-top: 0;
+                margin-top: 0;
             }
 
             &:last-child {
-                padding-bottom: 0;
+                margin-bottom: 0;
             }
         }
 
@@ -157,20 +194,6 @@
 
         [data-heading] {
             font-size: var(--theme-font-size-ui-sm);
-        }
-    }
-
-    // On a phone the thumbnail moves above the text rather than squeezing it.
-    @media (width < 480px) {
-        > [data-item]:has([data-thumbnail]) {
-            flex-direction: column;
-        }
-
-        [data-thumbnail] {
-            order: 0;
-            width: 100%;
-            height: auto;
-            aspect-ratio: 16 / 9;
         }
     }
 }

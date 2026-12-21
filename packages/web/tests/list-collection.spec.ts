@@ -11,6 +11,7 @@ const PRESETS = {
     Articles: `<ptrn-list-collection>${ITEM}<ptrn-list-collection-item heading="Second" href="#second" date="2026-11-14"></ptrn-list-collection-item></ptrn-list-collection>`,
     Events: `<ptrn-list-collection date-style="calendar">${ITEM}</ptrn-list-collection>`,
     Condensed: `<ptrn-list-collection condensed>${ITEM}</ptrn-list-collection>`,
+    New: `<ptrn-list-collection>${ITEM.replace('<ptrn-list-collection-item ', '<ptrn-list-collection-item is-new ')}</ptrn-list-collection>`,
 };
 
 const root = (page: import('@playwright/test').Page) => page.locator('ptrn-list-collection');
@@ -43,6 +44,25 @@ describeBehaviors(spec, {
         await expect(time).toHaveText('Oct1');
         await expect(root(page).getByRole('img')).toHaveCount(0);
     },
+    'new-tag': async ({ page }) => {
+        await mount(page, PRESETS.Articles);
+        await expect(root(page).getByText('New', { exact: true })).toHaveCount(0);
+        await mount(page, PRESETS.New);
+        const topics = root(page).getByRole('list', { name: 'Topics' }).getByRole('listitem');
+        await expect(topics).toHaveText(['New', 'Accessibility']);
+        await expect(topics.first()).toHaveAttribute('data-new', '');
+        await expect(topics.nth(1)).not.toHaveAttribute('data-new');
+    },
+    'meta-icon': async ({ page }) => {
+        await mount(
+            page,
+            `<ptrn-list-collection><ptrn-list-collection-item heading="Guide" meta="Digital.gov|Guide"><svg viewBox="0 0 24 24"><path d="M0 0h24v24H0z"/></svg></ptrn-list-collection-item></ptrn-list-collection>`,
+        );
+        const entries = root(page).getByRole('list', { name: 'More information' }).getByRole('listitem');
+        await expect(entries.first().locator('[data-meta-icon][aria-hidden="true"] svg')).toHaveCount(1);
+        await expect(entries.first()).toHaveText('Digital.gov');
+        await expect(entries.nth(1).locator('svg')).toHaveCount(0);
+    },
     condensed: async ({ page }) => {
         await mount(page, PRESETS.Articles);
         await expect(root(page).getByText('What we changed this year.')).toBeVisible();
@@ -51,7 +71,7 @@ describeBehaviors(spec, {
         await expect(root(page).getByText('What we changed this year.')).toHaveCount(0);
         await expect(root(page).locator('img')).toHaveCount(0);
         await expect(root(page).getByRole('list', { name: 'Topics' })).toHaveCount(0);
-        await expect(root(page).getByRole('list', { name: 'Details' })).toContainText('PDF, 2.4 MB');
+        await expect(root(page).getByRole('list', { name: 'More information' })).toContainText('PDF, 2.4 MB');
     },
     'passes-attributes': async ({ page }) => {
         await mount(page, `<ptrn-list-collection data-testid="news">${ITEM}</ptrn-list-collection>`);

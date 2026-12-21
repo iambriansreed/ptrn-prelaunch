@@ -25,10 +25,10 @@ export type ListItemProps<As extends ElementType = ElementType> = CommonProps<'a
         /**
          * The leading element to display in the ListItem.
          *
-         * Leading elements should only be one of the following: [Icon](/icons), Img, Avatar.
+         * Leading elements should only be one of the following: [Icon](/icons), an image or Avatar.
          *
          * @exampleType select
-         * @options Icon, Img, Avatar
+         * @options Icon, Avatar
          */
         leading?: ReactNode;
         /** Props to pass to the leading element wrapper span. */
@@ -112,7 +112,7 @@ export type ListItemProps<As extends ElementType = ElementType> = CommonProps<'a
  *
  * The ListItem has three main elements: the leading element, the label and the trailing element.
  *
- * Leading elements should be one of the following: [Icon](/icons), Img, Avatar.
+ * Leading elements should be one of the following: [Icon](/icons), an image or Avatar.
  *
  * Trailing elements should be one of the following: [Icon](/icons), Checkbox, Button, Radio, Switch, Tag, Txt.
  *
